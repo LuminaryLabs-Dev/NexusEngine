@@ -1,5 +1,6 @@
 import { copyFile, mkdir, mkdtemp, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { normalizeAndroidApplication, escapeAndroidXml, validateAndroidApk } from "../../../android-package.js";
 
 import { contentIntegrity, stableJson, stableValue } from "../../../../contracts.js";
 import { defineBuildTargetProvider } from "../../../kits/target-registry-kit/services.js";
@@ -51,20 +52,21 @@ target_link_libraries(nexus_quickjs_host PRIVATE qjs log)` : ""}
 }
 
 function gradleFiles(options) {
+  const app = options.app ?? normalizeAndroidApplication();
   const quickJsArgument = options.quickJs ? `, "-DQUICKJS_ROOT=${options.quickJsRoot.replaceAll("\\", "/")}"` : "";
   return Object.freeze({
     "settings.gradle": `pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }\ndependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }\nrootProject.name = "NexusEngineAndroidXR"\ninclude ":app"\n`,
     "build.gradle": `plugins { id "com.android.application" version "8.7.3" apply false }\n`,
     "gradle.properties": `org.gradle.daemon=false\norg.gradle.caching=false\nandroid.useAndroidX=false\n`,
-    "app/build.gradle": `plugins { id "com.android.application" }\n\nandroid {\n  namespace "dev.luminarylabs.nexusengine"\n  compileSdk ${COMPILE_SDK}\n  ndkVersion "${options.ndkVersion}"\n  defaultConfig {\n    applicationId "dev.luminarylabs.nexusengine.showcase"\n    minSdk ${ANDROID_API}\n    targetSdk ${COMPILE_SDK}\n    versionCode 4\n    versionName "0.0.4"\n    ndk { abiFilters "arm64-v8a" }\n    externalNativeBuild { cmake { arguments "-DOPENXR_SOURCE_ROOT=${options.openxrRoot.replaceAll("\\", "/")}", "-DOPENXR_INCLUDE_ROOT=${options.includeRoot.replaceAll("\\", "/")}"${quickJsArgument} } }\n  }\n  externalNativeBuild { cmake { path "src/main/cpp/CMakeLists.txt"; version "3.22.1" } }\n  sourceSets { main { jniLibs.srcDirs = ["src/main/jniLibs"] } }\n}\n`
+    "app/build.gradle": `plugins { id "com.android.application" }\n\nandroid {\n  namespace "dev.luminarylabs.nexusengine"\n  compileSdk ${app.compileSdk}\n  ndkVersion "${options.ndkVersion}"\n  defaultConfig {\n    applicationId "${app.applicationId}"\n    minSdk ${app.minSdk}\n    targetSdk ${app.targetSdk}\n    versionCode ${app.versionCode}\n    versionName "${app.versionName}"\n    ndk { abiFilters "arm64-v8a" }\n    externalNativeBuild { cmake { arguments "-DOPENXR_SOURCE_ROOT=${options.openxrRoot.replaceAll("\\", "/")}", "-DOPENXR_INCLUDE_ROOT=${options.includeRoot.replaceAll("\\", "/")}"${quickJsArgument} } }\n  }\n  externalNativeBuild { cmake { path "src/main/cpp/CMakeLists.txt"; version "3.22.1" } }\n  sourceSets { main { jniLibs.srcDirs = ["src/main/jniLibs"] } }\n}\n`
   });
 }
 
-function androidManifest() {
+function androidManifest(app) {
   return `<manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-feature android:name="android.hardware.vr.headtracking" android:required="true" />
-  <application android:label="NexusEngine 0.0.4 Showcase" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" android:hasCode="true">
-    <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="landscape" android:configChanges="keyboardHidden|orientation|screenSize">
+  <application android:label="${escapeAndroidXml(app.label)}" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" android:hasCode="true">
+    <activity android:name="dev.luminarylabs.nexusengine.MainActivity" android:exported="true" android:screenOrientation="landscape" android:configChanges="keyboardHidden|orientation|screenSize">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="org.khronos.openxr.intent.category.IMMERSIVE_HMD" />
@@ -119,9 +121,13 @@ async function androidLinker(ndkRoot) {
 }
 
 async function createAndroidPackage(context, config) {
-  const sdkRoot = path.resolve(process.env.ANDROID_SDK_ROOT);
-  const ndkRoot = path.resolve(process.env.ANDROID_NDK_HOME);
-  const ndkVersion = await ndkIdentity(ndkRoot);
+  const approved = context.targetPlan?.androidToolchain;
+  if (!approved || approved.status !== "ready") return { ok:false, error:"Approved Android toolchain is required." };
+  const current = config.toolchainDiscovery?.inspectAndroid({
+    sdkRoot:approved.sdkRoot,ndkRoot:approved.ndkRoot,ndkVersion:approved.ndkVersion,restrictRoots:true
+  });
+  if (!current || current.id !== approved.id) return {ok:false,error:"Android toolchain identity changed after plan approval."};
+  const { sdkRoot, ndkRoot, ndkVersion } = current;
   const processExecution = config.processExecution;
   const sourceRecord = config.toolchainSource.get(OPENXR_SOURCE_ID);
   const openxr = await config.toolchainProvision.materialize(sourceRecord, {
@@ -174,7 +180,7 @@ async function createAndroidPackage(context, config) {
   }
 
   await writeFile(path.join(cppRoot, "CMakeLists.txt"), cmakeProject({ quickJs: context.executionSelection.mode === "javascript" }));
-  const gradle = gradleFiles({ openxrRoot: openxr.path, includeRoot, quickJsRoot, ndkVersion });
+  const gradle = gradleFiles({ openxrRoot: openxr.path, includeRoot, quickJsRoot, ndkVersion, app: context.targetPlan.androidApp });
   for (const [relative, contents] of Object.entries(gradle)) {
     const destination = path.join(appRoot, relative);
     await mkdir(path.dirname(destination), { recursive: true });
@@ -182,7 +188,7 @@ async function createAndroidPackage(context, config) {
   }
   const javaRoot = path.join(appRoot, "app", "src", "main", "java", "dev", "luminarylabs", "nexusengine");
   await mkdir(javaRoot, { recursive: true });
-  await writeFile(path.join(appRoot, "app", "src", "main", "AndroidManifest.xml"), androidManifest());
+  await writeFile(path.join(appRoot, "app", "src", "main", "AndroidManifest.xml"), androidManifest(context.targetPlan.androidApp));
   await writeFile(path.join(javaRoot, "MainActivity.java"), mainActivity(context.executionSelection.mode));
   const built = await processExecution.run(process.platform === "win32" ? "gradle.bat" : "gradle", ["--no-daemon", "--stacktrace", "assembleDebug"], {
     cwd: appRoot,
@@ -190,9 +196,10 @@ async function createAndroidPackage(context, config) {
   });
   if (!built.ok) return { ok: false, error: built.stderr || built.error };
   const apk = path.join(appRoot, "app", "build", "outputs", "apk", "debug", "app-debug.apk");
-  const listed = await processExecution.run("unzip", ["-Z1", apk], { cwd: appRoot });
-  if (!listed.ok) return { ok: false, error: listed.stderr || listed.error };
-  const entries = new Set(listed.stdout.split(/\r?\n/).filter(Boolean));
+  const packageRoot = path.join(context.stage, "package");
+  await mkdir(packageRoot, { recursive: true });
+  const packagedApk = path.join(packageRoot, "NexusEngine-Android-XR-debug.apk");
+  await copyFile(apk, packagedApk);
   const required = [
     "AndroidManifest.xml",
     "classes.dex",
@@ -202,24 +209,15 @@ async function createAndroidPackage(context, config) {
       ? "lib/arm64-v8a/libnexus_quickjs_host.so"
       : "lib/arm64-v8a/libnexus_generated_runtime.so"
   ];
-  const missing = required.filter((entry) => !entries.has(entry));
-  if (missing.length) return { ok: false, error: `APK is missing required entries: ${missing.join(", ")}.` };
-  const packageRoot = path.join(context.stage, "package");
-  await mkdir(packageRoot, { recursive: true });
-  const packagedApk = path.join(packageRoot, "NexusEngine-Android-XR-debug.apk");
-  await copyFile(apk, packagedApk);
-  const bytes = await readFile(packagedApk);
-  if (bytes[0] !== 0x50 || bytes[1] !== 0x4b) return { ok: false, error: "Android XR artifact is not an APK archive." };
-  const toolchain = commandToolchain(context, ["cargo", "cmake", "gradle", "java", "rustc"]);
+  const verified = await validateAndroidApk({
+    processExecution, apk: packagedApk, stage: appRoot, toolchain: current, requiredEntries: required
+  });
+  if (!verified.ok) return { ok: false, error: verified.error, missingEntries: verified.missingEntries };
+  const toolchain = Object.freeze({...commandToolchain(context, ["cargo","cmake","gradle","java","rustc"]),android:current.id});
   const packageValidation = Object.freeze({
     schema: "nexusengine.android-xr-package-validation/1",
-    status: "package-proven",
-    apk: "package/NexusEngine-Android-XR-debug.apk",
-    apkIntegrity: contentIntegrity(bytes),
-    requiredEntries: Object.freeze(required),
-    missingEntries: Object.freeze([]),
-    signed: entries.has("META-INF/CERT.RSA") || entries.has("META-INF/CERT.EC"),
-    hardware: false
+    ...verified,
+    apk: "package/NexusEngine-Android-XR-debug.apk"
   });
   await writeFile(path.join(context.stage, "nexusengine-android-xr-package.json"), `${JSON.stringify(stableValue({
     schema: "nexusengine.android-xr-package/1",
@@ -242,12 +240,18 @@ export function createAndroidXrTargetProvider(config = {}) {
     capabilities: ["apk", "no-runtime-validation", "openxr-loader", "openxr-stereo"],
     sourceRecords: config.sourceRecords ?? [],
     plan(context) {
-      return nativeTargetPlan(context, {
+      const baseline = nativeTargetPlan(context, {
         id: "android-xr",
-        commands: ["cargo", "cmake", "gradle", "java", "rustc"],
-        environment: ["ANDROID_SDK_ROOT", "ANDROID_NDK_HOME"],
+        commands: ["cargo", "cmake", "rustc"],
         packageBuilder
       });
+      const androidToolchain = config.toolchainDiscovery?.inspectAndroid() ?? {
+        status:"blocked",requirements:[{code:"android-toolchain-service-unavailable"}]
+      };
+      const androidApp = normalizeAndroidApplication(config.androidApp ?? {});
+      const requirements = [...baseline.requirements,...androidToolchain.requirements];
+      return Object.freeze({...baseline,androidToolchain,androidApp,requirements,
+        status:requirements.length?"blocked":"ready"});
     },
     execute(context) {
       return executeNativeTarget(context, packageBuilder);

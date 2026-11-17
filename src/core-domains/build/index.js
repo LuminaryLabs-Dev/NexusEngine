@@ -75,7 +75,7 @@ export function createBuildDomain(config = {}) {
   const openxrInput = createOpenXrInputService();
   const openxrRender = createOpenXrRenderService();
   const rustLowering = createRustLoweringService();
-  const toolchainDiscovery = createToolchainDiscoveryService(config.toolchainDiscovery);
+  const toolchainDiscovery = createToolchainDiscoveryService({ ...(config.toolchainDiscovery ?? {}), stateRoot });
   const toolchainRegistry=createToolchainRegistryService(config.toolchainRegistry);
   const toolchainResolution=createToolchainResolutionService({registry:toolchainRegistry,discovery:toolchainDiscovery});
   const isolatedStage=createIsolatedStageService({root:path.join(stateRoot,'builds')});
@@ -104,6 +104,7 @@ export function createBuildDomain(config = {}) {
         processExecution,
         toolchainSource,
         toolchainProvision,
+        toolchainDiscovery,
         rustLowering,
         javascriptFallback,
         openxrRuntime,

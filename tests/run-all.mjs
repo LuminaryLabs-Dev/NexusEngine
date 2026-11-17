@@ -110,6 +110,8 @@ const tests = [
   "src/core-domains/build/tests/domain-tree.mjs",
   "src/core-domains/build/tests/dependency-resolution.mjs",
   "src/core-domains/build/tests/project-immutability.mjs",
+  "src/core-domains/build/tests/android-toolchain.mjs",
+  "src/core-domains/build/tests/android-package.mjs",
   "src/core-domains/build/tests/multi-target.mjs",
   "src/core-domains/build/tests/full-build-loop.mjs",
   "src/core-domains/build/tests/native-lowering.mjs",

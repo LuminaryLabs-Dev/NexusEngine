@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { contentIntegrity } from '../../../contracts.js';
+import { inspectAndroidToolchain } from './android-profile.js';
 
 const COMMANDS = Object.freeze({
   cargo: ["--version"],
@@ -47,7 +48,9 @@ export function createToolchainDiscoveryService(config = {}) {
     return Object.freeze({ok:false,standard,probeHash:contentIntegrity(source),attempts});
   }
 
-  return Object.freeze({ inspect, inspectTool, discover, selectCpp });
+  return Object.freeze({ inspect, inspectTool, discover, selectCpp,
+    inspectAndroid(options = {}) { return inspectAndroidToolchain({ stateRoot: config.stateRoot, ...(config.android ?? {}), ...options, inspectCommand: inspect }); }
+  });
 }
 
 export default createToolchainDiscoveryService;

@@ -1,5 +1,6 @@
 import { lstat, mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { provisionAndroidSdk } from "./android-sdk.js";
 
 import { assertInside, contentIntegrity, requireText, stableValue } from "../../../contracts.js";
 
@@ -98,7 +99,16 @@ export function createToolchainProvisionService(config = {}) {
     return Object.freeze({ status: provisioned.status, record, path: destination, receipt });
   }
 
-  return Object.freeze({ provision, materialize });
+  return Object.freeze({ provision, materialize,
+    provisionAndroid(request = {}, dependencies = {}) {
+      return provisionAndroidSdk({
+        stateRoot: processExecution?.allowedRoot,
+        processExecution,
+        sdkManager: dependencies.sdkManager,
+        inspectAndroid: dependencies.inspectAndroid
+      }, request);
+    }
+  });
 }
 
 export default createToolchainProvisionService;

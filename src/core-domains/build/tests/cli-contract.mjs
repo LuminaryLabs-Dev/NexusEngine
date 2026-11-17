@@ -18,6 +18,18 @@ function run(args) {
   });
 }
 
+const androidInspection = run(["toolchain", "inspect", "android", "--state-root", stateRoot, "--json"]);
+assert.equal(androidInspection.status, 0, androidInspection.stderr);
+const androidProfile = JSON.parse(androidInspection.stdout);
+assert.equal(androidProfile.schema, "nexusengine.android-toolchain/1");
+assert.ok(["ready", "blocked"].includes(androidProfile.status));
+
+const provisionWithoutApproval = run([
+  "toolchain", "provision", "android", "--state-root", stateRoot, "--ndk-version", "26.3.11579264"
+]);
+assert.equal(provisionWithoutApproval.status, 2);
+assert.equal(JSON.parse(provisionWithoutApproval.stdout).status, "approval-required");
+
 const missingTarget = run(["plan", fixture]);
 assert.equal(missingTarget.status, 1);
 assert.match(missingTarget.stderr, /at least one --target/);

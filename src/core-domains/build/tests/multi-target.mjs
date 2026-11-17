@@ -29,7 +29,7 @@ const plan = await withEnvironmentVariablesUnset(
 const android = plan.targets.find((target) => target.id === "android-xr");
 assert.equal(android.status, "blocked");
 assert.equal(android.sourceRecords.every((source) => source.resolutionStatus === "resolved"), true);
-assert.ok(android.requirements.some((requirement) => requirement.code === "environment-variable-missing"));
+assert.ok(android.requirements.some((requirement) => requirement.code.startsWith("android-")));
 assert.equal(android.requirements.some((requirement) => requirement.code === "immutable-source-unresolved"), false);
 
 const first = await build.apply(plan.id, plan.id, { out: outputRoot });

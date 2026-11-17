@@ -6,10 +6,13 @@ import { createBuildDomain } from "../src/core-domains/build/index.js";
 
 function parseArgs(argv) {
   const positional = [];
-  const options = { targets: [] };
+  const options = { targets: [], acceptedLicenses: [] };
   for (let index = 0; index < argv.length; index += 1) {
     const value = argv[index];
-    if (value === "--target") options.targets.push(String(argv[++index] ?? ""));
+    if (value === "--allow-network") options.allowNetwork = true;
+    else if (value === "--accept-license") options.acceptedLicenses.push(String(argv[++index] ?? ""));
+    else if (value === "--ndk-version") options.ndkVersion = String(argv[++index] ?? "");
+    else if (value === "--target") options.targets.push(String(argv[++index] ?? ""));
     else if (value.startsWith("--target=")) options.targets.push(value.slice("--target=".length));
     else if (value === "--profile") options.profile = String(argv[++index] ?? "");
     else if (value.startsWith("--profile=")) options.profile = value.slice("--profile=".length);
@@ -29,6 +32,8 @@ function parseArgs(argv) {
 
 function usage() {
   return `Usage:
+  nexusengine toolchain inspect android [--state-root <directory>] [--json]
+  nexusengine toolchain provision android --ndk-version <exact> --allow-network --accept-license android-sdk-license [--state-root <directory>]
   nexusengine inspect <project> [--state-root <directory>] [--json]
   nexusengine plan <project> --target <target> [--target <target> ...] [--profile <profile>] [--json]
   nexusengine build <project> --target <target> [--target <target> ...] [--profile <profile>] [--out <directory>] [--approve-plan <hash>] [--json]
@@ -65,6 +70,24 @@ async function main() {
     return;
   }
   const [command, project] = positional;
+  if (command === "toolchain") {
+    if (project !== "inspect" && project !== "provision") throw new RangeError("Use toolchain inspect android or toolchain provision android.");
+    if (positional.length !== 3 || positional[2] !== "android") throw new TypeError("A single android toolchain is required.");
+    const build = createBuildDomain({ ...(options.stateRoot ? { stateRoot: options.stateRoot } : {}) });
+    const current = build.services.toolchainDiscovery.inspectAndroid();
+    if (project === "inspect") { print(current, true); return; }
+    const result = await build.services.toolchainProvision.provisionAndroid({
+      allowNetwork: options.allowNetwork === true,
+      acceptedLicenses: options.acceptedLicenses,
+      ndkVersion: options.ndkVersion
+    }, {
+      sdkManager: current.sdkManager,
+      inspectAndroid: config => build.services.toolchainDiscovery.inspectAndroid(config)
+    });
+    print(result, true);
+    if (!["cached","provisioned"].includes(result.status)) process.exitCode = 2;
+    return;
+  }
   if (!project) throw new TypeError(`${command} requires a project path.`);
   if (positional.length > 2) throw new TypeError(`Unexpected positional arguments: ${positional.slice(2).join(" ")}.`);
   const build = createBuildDomain({ ...(options.stateRoot ? { stateRoot: options.stateRoot } : {}) });
