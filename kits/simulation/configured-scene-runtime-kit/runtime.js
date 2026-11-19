@@ -9,6 +9,7 @@ import { compositionFor, factories } from "./composition.js";
 import { defineDomainServiceKit } from "nexusengine/domain-service-kit";
 import { sha256Integrity } from "nexusengine/foundation";
 import { platformOffset } from "./platform-motion.js";
+import { canonical } from '../../../src/core-domains/authoring/contracts/value.js';
 export function createSceneRuntime(
   data,
   geometry,
@@ -25,7 +26,9 @@ export function createSceneRuntime(
   geometry = structuredClone(geometry);
   const { bindings, settings } = data,
     composition = compositionFor(bindings, data.kits);
-  if (JSON.stringify(composition.tree) !== JSON.stringify(data.composition))
+  // JSON property order is not composition meaning. Streaming/package codecs
+  // canonicalize keys; still reject every semantic capability/config difference.
+  if (JSON.stringify(canonical(composition.tree)) !== JSON.stringify(canonical(data.composition)))
     throw Error("Saved capabilities differ from trusted Engine composition.");
   const controllerId = Object.keys(bindings).find(
       (id) => bindings[id].player && geometry[id],

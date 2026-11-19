@@ -4,17 +4,35 @@ const PACKAGE_BYTES=512*1024*1024,OBJECT_BYTES=256*1024*1024;
 /** Node-only implementation, loaded on demand; importing Authoring never imports Node modules. */
 export function createFilesystemAuthoringStorageProvider(){return {
   id:'authoring-filesystem-storage/1',version:'1',format:'filesystem',profile:'filesystem-atomic-cas/1',capabilities:{persistent:true,atomic:true},
-  async read(target){
-    const fs=await import('node:fs/promises'),path=await import('node:path'),{randomUUID}=await import('node:crypto');
-    const root=await fs.realpath(target.path);await rejectLinks(fs,path,root,'authoring-project.json');const m=JSON.parse(await fs.readFile(path.join(root,'authoring-project.json'),'utf8'));
-    if(!Number.isSafeInteger(m.generation)||m.generation<1||m.schema!=='nexusengine.authoring-package/1')throw fail('AUTHORING_STORAGE_CORRUPT','Malformed project manifest.');
-    const files=Object.create(null);let total=0;
+  async open(target,{signal}={}){
+    abort(signal);
+    const fs=await import('node:fs/promises'),path=await import('node:path');
+    const root=await fs.realpath(target.path);await rejectLinks(fs,path,root,'authoring-project.json');
+    const m=JSON.parse(await fs.readFile(path.join(root,'authoring-project.json'),'utf8'));
+    if(!Number.isSafeInteger(m.generation)||m.generation<1||!['nexusengine.authoring-package/1','nexusengine.authoring-package/2'].includes(m.schema)||!m.files||typeof m.files!=='object'||Array.isArray(m.files))throw fail('AUTHORING_STORAGE_CORRUPT','Malformed project manifest.');
     for(const [p,hash] of Object.entries(m.files)){
-      const full=path.join(root,...safePath(p).split('/'));await rejectLinks(fs,path,root,p);
-      const stat=await fs.stat(full);if(stat.size>OBJECT_BYTES||(total+=stat.size)>PACKAGE_BYTES)throw fail('AUTHORING_BYTE_BUDGET','Project package exceeds read budget.');
-      const bytes=new Uint8Array(await fs.readFile(full));if(digest(bytes)!==hash)throw fail('AUTHORING_STORAGE_CORRUPT',`Corrupt ${p}.`);files[p]=bytes;
+      safePath(p);if(!/^sha256:[0-9a-f]{64}$/.test(hash))throw fail('AUTHORING_STORAGE_CORRUPT','Malformed object hash.');
     }
-    return {...m,files,manifest:m};
+    if(!m.root||m.files[m.root.path]!==m.root.hash)throw fail('AUTHORING_STORAGE_CORRUPT','Missing checkpoint in manifest.');
+    // Pin one committed manifest. Content-addressed objects are immutable across saves.
+    return {schema:m.schema,projectId:m.projectId,root:m.root,generation:m.generation,manifest:m,async readObject(p,{signal:requestSignal=signal}={}){
+      abort(signal);abort(requestSignal);safePath(p);
+      if(!Object.hasOwn(m.files,p))throw fail('AUTHORING_STORAGE_CORRUPT','Object is outside the pinned manifest.');
+      await rejectLinks(fs,path,root,p);
+      const full=path.join(root,...p.split('/')),stat=await fs.stat(full);
+      // A per-object buffer safeguard remains. V2 splits large documents into
+      // individually bounded chunks rather than lifting this allocation guard.
+      if(!stat.isFile()||stat.size>256*1024*1024)throw fail('AUTHORING_BYTE_BUDGET','Object exceeds the individual read buffer; use a chunked package.');
+      const bytes=new Uint8Array(await fs.readFile(full));
+      abort(signal);abort(requestSignal);
+      if(digest(bytes)!==m.files[p])throw fail('AUTHORING_STORAGE_CORRUPT',`Corrupt ${p}.`);
+      return bytes;
+    }};
+  },
+  async read(target,options={}){
+    const bundle=await this.open(target,options),files=Object.create(null);
+    for(const p of Object.keys(bundle.manifest.files))files[p]=await bundle.readObject(p,options);
+    const {readObject,...header}=bundle;return {...header,files};
   },
   async writeStream(...args){return this.write(...args);},
   async write(target,bundle,{expectedGeneration=0,signal}={}){
@@ -25,7 +43,7 @@ export function createFilesystemAuthoringStorageProvider(){return {
     const tmp=`authoring-project-${randomUUID()}.json`;
     try{
       await rejectLinks(fs,path,root,'authoring-project.json');let prior=null;try{prior=JSON.parse(await fs.readFile(path.join(root,'authoring-project.json'),'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
-      if(prior&&(prior.schema!=='nexusengine.authoring-package/1'||!Number.isSafeInteger(prior.generation)||prior.generation<1))throw fail('AUTHORING_STORAGE_CORRUPT','Malformed prior manifest.');
+      if(prior&&(!['nexusengine.authoring-package/1','nexusengine.authoring-package/2'].includes(prior.schema)||!Number.isSafeInteger(prior.generation)||prior.generation<1))throw fail('AUTHORING_STORAGE_CORRUPT','Malformed prior manifest.');
       if(prior&&prior.projectId!==bundle.projectId)throw fail('AUTHORING_STORAGE_CONFLICT','Cannot overwrite a different project.');
       if((prior?.generation??0)!==expectedGeneration)throw fail('AUTHORING_STORAGE_CONFLICT','Saved generation changed.');
       const {createHash}=await import('node:crypto');
@@ -34,6 +52,18 @@ export function createFilesystemAuthoringStorageProvider(){return {
       const entries=bundle.entries ? bundle.entries() : (function*(){for(const [path,bytes] of Object.entries(bundle.files))yield {path,bytes};})();
       for(const entry of entries){
         abort(signal);
+        // Reuse a verified immutable object before allocating a staging file.
+        // This avoids rewriting every unchanged document on incremental saves.
+        if(entry.bytes&&!entry.checkpoint) {
+          const p=safePath(entry.path),integrity=digest(entry.bytes);
+          if(prior?.files?.[p]===integrity) {
+            await rejectLinks(fs,path,root,p);
+            const existingHash=createHash('sha256');
+            for await(const chunk of createReadStream(path.join(root,...p.split('/')))){abort(signal);existingHash.update(chunk);}
+            if(`sha256:${existingHash.digest('hex')}`!==integrity)throw fail('AUTHORING_STORAGE_CORRUPT','Existing immutable object differs.');
+            hashes[p]=integrity;continue;
+          }
+        }
         const staging=path.join(root,`.authoring-object-${randomUUID()}`);
         let output;
         try {

@@ -13,7 +13,11 @@ test('root installs complete Authoring APIs without Editor or experimental kits'
  const e=make();for(const name of ['authoringCreate','authoringImport','authoringValidation','authoringPersistence','authoringExport']) assert.ok(e.n[name],name);
  assert.deepEqual(e.n.authoringExport.formats().map(x=>x.format).sort(),['fbx','glb','usdz']);
  assert.deepEqual(e.n.authoringImport.formats().map(x=>x.format).sort(),['fbx','glb','obj','usdz']);
- for(const m of authoringDomainManifest.publicKits){assert.ok(e.n.ownersOf(m.domainPath).includes(m.id));assert.equal(e.n.api(m.apiName).ownerKitId,m.id);}
+ const optional = new Set(['authoring-design-kit','authoring-art-kit','authoring-interaction-kit','authoring-craft-kit','authoring-agent-kit']);
+ for(const m of authoringDomainManifest.publicKits){
+  if (optional.has(m.id)) { assert.ok(!e.n.ownersOf(m.domainPath).includes(m.id), m.id); continue; }
+  assert.ok(e.n.ownersOf(m.domainPath).includes(m.id),m.id);assert.equal(e.n.api(m.apiName).ownerKitId,m.id);
+ }
 });
 test('create routes typed operations, duplicate ID rejects and identical request retries once',()=>{
  const e=make();const result=create(e,'mesh','cube',{primitive:'box'});const before=e.n.authoringProject.getSnapshot();

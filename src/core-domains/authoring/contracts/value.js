@@ -54,7 +54,10 @@ export function requireFields(value, fields, label) {
 }
 const sharedValues = new WeakSet();
 export const sharedCanonical = (value) => canonical(value, new WeakSet(), true);
-export function canonical(value, active = new WeakSet(), share = false) {
+// Snapshot graphs may share immutable document versions across current state and
+// history. Preserve those aliases while still rejecting cycles and accessors.
+export const canonicalGraph = value => canonical(value, new WeakSet(), false, new WeakMap());
+export function canonical(value, active = new WeakSet(), share = false, memo = null) {
   if (share && value && typeof value === "object" && sharedValues.has(value))
     return value;
   if (value === null || typeof value === "string" || typeof value === "boolean")
@@ -78,6 +81,7 @@ export function canonical(value, active = new WeakSet(), share = false) {
       "AUTHORING_INVALID_INPUT",
       "Symbol properties are unsupported.",
     );
+  if (memo?.has(value)) return memo.get(value);
   active.add(value);
   let result;
   if (Array.isArray(value)) {
@@ -99,7 +103,7 @@ export function canonical(value, active = new WeakSet(), share = false) {
           "AUTHORING_INVALID_INPUT",
           "Accessors are unsupported.",
         );
-      return canonical(descriptor.value, active, share);
+      return canonical(descriptor.value, active, share, memo);
     });
   } else {
     result = Object.fromEntries(
@@ -112,11 +116,12 @@ export function canonical(value, active = new WeakSet(), share = false) {
               "AUTHORING_INVALID_INPUT",
               "Accessors are unsupported.",
             );
-          return [key, canonical(descriptor.value, active, share)];
+          return [key, canonical(descriptor.value, active, share, memo)];
         }),
     );
   }
   active.delete(value);
+  memo?.set(value,result);
   return result;
 }
 export function freeze(value) {

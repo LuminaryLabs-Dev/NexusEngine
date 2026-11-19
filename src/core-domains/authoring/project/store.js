@@ -31,16 +31,19 @@ export function createAuthoringProjectStore({
   read,
   write,
   projectId = "project",
-  maxHistory = 128,
-  maxReceipts = 10000,
+  maxHistory = null,
+  maxReceipts = null,
   maxHistoryBytes = Infinity,
   historyArchive = null,
   maxReceiptBytes = Infinity,
   receiptArchive = null,
 }) {
   requireText(projectId, "projectId");
-  requireInteger(maxHistory, "maxHistory", 1, 10000);
-  requireInteger(maxReceipts, "maxReceipts", 1, 1000000);
+  // null means no count ceiling. Hosts can still opt into a retention policy;
+  // byte-bounded archives control hot memory without discarding durable records.
+  if (maxHistory !== null) requireInteger(maxHistory, "maxHistory", 1);
+  if (maxReceipts !== null) requireInteger(maxReceipts, "maxReceipts", 1);
+  const retainHistory = stack => maxHistory === null ? stack : stack.slice(-maxHistory);
   const kinds = new Map(),
     operations = new Map();
   let executing = false;
@@ -169,19 +172,21 @@ export function createAuthoringProjectStore({
     // Source dependencies are acyclic. Assembly hierarchy has its own typed validation.
     const visiting = new Set(),
       visited = new Set();
-    const visit = (id) => {
-      if (visiting.has(id))
-        throw error(
-          "AUTHORING_DEPENDENCY_CYCLE",
-          `Document dependency cycle at ${id}.`,
-        );
-      if (visited.has(id)) return;
-      visiting.add(id);
-      for (const ref of documents[id].dependencies) visit(ref.id);
-      visiting.delete(id);
-      visited.add(id);
-    };
-    for (const id of Object.keys(documents)) visit(id);
+    for (const id of Object.keys(documents)) {
+      if (visited.has(id)) continue;
+      const stack = [{ id, exit: false }];
+      while (stack.length) {
+        const step = stack.pop();
+        if (step.exit) { visiting.delete(step.id); visited.add(step.id); continue; }
+        if (visited.has(step.id)) continue;
+        if (visiting.has(step.id))
+          throw error("AUTHORING_DEPENDENCY_CYCLE", `Document dependency cycle at ${step.id}.`);
+        visiting.add(step.id);
+        stack.push({id: step.id, exit: true});
+        for (const ref of [...documents[step.id].dependencies].reverse())
+          stack.push({id: ref.id, exit: false});
+      }
+    }
     for (const doc of Object.values(documents))
       kindOf(doc.kind).validateReferences?.(doc.content, (id) =>
         required(documents, id),
@@ -231,7 +236,7 @@ export function createAuthoringProjectStore({
     }
     if (request.epoch !== current.epoch)
       throw error("AUTHORING_STALE_EPOCH", "The project epoch changed.");
-    if (Object.keys(current.receipts).length >= maxReceipts)
+    if (maxReceipts !== null && Object.keys(current.receipts).length >= maxReceipts)
       throw error(
         "AUTHORING_RECEIPT_CAPACITY",
         "Receipt retention is full. Preserve a checkpoint and open a new project with the source documents; reset discards this project.",
@@ -406,8 +411,8 @@ export function createAuthoringProjectStore({
           else delete documents[d.id];
           return false;
         });
-      validateDocuments(documents);
-      if (preview)
+      if (preview) {
+        validateDocuments(documents);
         return freeze({
           schema: "nexusengine.authoring-preview/1",
           epoch: current.epoch,
@@ -418,8 +423,9 @@ export function createAuthoringProjectStore({
           ),
           documents: deltas.filter((d) => d.after).map((d) => d.after),
         });
+      }
       const undo = deltas.length
-        ? [...current.undo, { deltas }].slice(-maxHistory)
+        ? retainHistory([...current.undo, { deltas }])
         : current.undo;
       return commit(
         current,
@@ -466,11 +472,11 @@ export function createAuthoringProjectStore({
     const undo =
       direction === "undo"
         ? current.undo.slice(0, -1)
-        : [...current.undo, change].slice(-maxHistory);
+        : retainHistory([...current.undo, change]);
     const redo =
       direction === "redo"
         ? current.redo.slice(0, -1)
-        : [...current.redo, change].slice(-maxHistory);
+        : retainHistory([...current.redo, change]);
     return commit(current, request, documents, deltas, clock, undo, redo);
   }
 
@@ -511,8 +517,14 @@ export function createAuthoringProjectStore({
           `${field} must be an object.`,
         );
     value = { ...value, documents: { ...value.documents } };
+    const checked = new WeakMap();
     const checkDoc = (doc, id) => {
       if (doc === null) return null;
+      if(checked.has(doc)) {
+        const normalized=checked.get(doc);
+        if(normalized.id!==id)throw error("AUTHORING_INVALID_SNAPSHOT",`Invalid document identity ${id}.`);
+        return normalized;
+      }
       const normalized = normalizeDocument(doc, doc.revision);
       if (
         normalized.id !== id ||
@@ -524,6 +536,7 @@ export function createAuthoringProjectStore({
           "AUTHORING_INVALID_SNAPSHOT",
           `Invalid document identity/content ${id}.`,
         );
+      checked.set(doc,normalized);
       return normalized;
     };
     for (const [id, doc] of Object.entries(value.documents)) {
@@ -533,7 +546,7 @@ export function createAuthoringProjectStore({
     }
     validateDocuments(value.documents);
     for (const field of ["undo", "redo"]) {
-      if (!Array.isArray(value[field]) || value[field].length > maxHistory)
+      if (!Array.isArray(value[field]) || (maxHistory !== null && value[field].length > maxHistory))
         throw error("AUTHORING_INVALID_SNAPSHOT", "Invalid history size.");
       for (const change of value[field]) {
         requireFields(change, ["deltas"], "history change");
@@ -567,7 +580,7 @@ export function createAuthoringProjectStore({
           else delete cursor[d.id];
         }
     }
-    if (Object.keys(value.receipts).length > maxReceipts)
+    if (maxReceipts !== null && Object.keys(value.receipts).length > maxReceipts)
       throw error(
         "AUTHORING_RECEIPT_CAPACITY",
         "Snapshot exceeds receipt capacity.",
@@ -765,6 +778,12 @@ export function createAuthoringProjectStore({
     },
     getStorageSnapshot() { return state(); },
     loadStorageSnapshot(input) { return this.loadSnapshot(portableSnapshot(input)); },
+    historySummary() {
+      const current = state(), last = current.undo.at(-1);
+      // Resolve only the newest history record, never the full snapshot.
+      return freeze({ undo: current.undo.length, redo: current.redo.length,
+        latestUndoDocuments: last ? resolveChange(last).deltas.map(d => ({id:d.id,created:d.before === null})) : [] });
+    },
     historyDiagnostics() {
       const stacks = [...state().undo, ...state().redo];
       return { entries: stacks.length, archived: stacks.filter(c => c.archive).length,
@@ -808,7 +827,7 @@ export function createAuthoringProjectStore({
       assertWritable();
       if (executing || recoveryState)
         throw error("AUTHORING_REENTRANT", "Cannot nest recovery.");
-      if (!Array.isArray(journal) || journal.length > maxReceipts)
+      if (!Array.isArray(journal) || (maxReceipts !== null && journal.length > maxReceipts))
         throw error(
           "AUTHORING_INVALID_JOURNAL",
           "Invalid recovery journal size.",

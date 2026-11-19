@@ -7,6 +7,7 @@ import {
 import { createEngine } from "nexusengine";
 import { createAuthoringDomain } from "nexusengine/domains/authoring";
 import { compositionFor, resolveKits } from "./composition.js";
+import { canonical } from '../../../src/core-domains/authoring/contracts/value.js';
 export const PROJECT_COMPATIBILITY_COMMIT = "081fea1cdd9ca1662bc15116e7174d9c27821630";
 // Legacy source-format alias; release manifests record the actual runtime pin.
 export const ENGINE_COMMIT = PROJECT_COMPATIBILITY_COMMIT;
@@ -35,16 +36,15 @@ function normalizeMeta(value) {
   if (
     !Array.isArray(c.scenes) ||
     !c.scenes.length ||
-    c.scenes.length > 30 ||
     new Set(c.scenes.map((s) => s.id)).size !== c.scenes.length
   )
-    throw Error("Use 1–30 uniquely identified scenes.");
+    throw Error("Use one or more uniquely identified scenes.");
   if (
     !c.scenes.some((s) => s.id === c.activeScene) ||
     !c.scenes.some((s) => s.id === c.entryScene)
   )
     throw Error("Active and starting scenes must exist.");
-  if (!Array.isArray(c.prefabs) || c.prefabs.length > 100)
+  if (!Array.isArray(c.prefabs))
     throw Error("Invalid reusable object library.");
   if (
     c.world &&
@@ -177,16 +177,13 @@ export class SceneProject {
           },
         ]),
       validateReferences(c, get) {
-        if (
-          c.scenes.reduce((n, s) => n + get(s.id).content.nodes.length, 0) > 500
-        )
-          throw Error("Project exceeds the 500-object limit.");
         for (const s of c.scenes) {
-          const ids = new Set(get(s.id).content.nodes.map((n) => n.id));
+          const sceneNodes=get(s.id).content.nodes;
+          const nodesById=new Map(sceneNodes.map(n=>[n.id,n])),parents=new Set(sceneNodes.map(n=>n.parent).filter(Boolean));
           for (const [id, b] of Object.entries(c.bindings[s.id] ?? {})) {
-            if (!ids.has(id))
+            if (!nodesById.has(id))
               throw Error("Gameplay references an absent object.");
-            const node = get(s.id).content.nodes.find((n) => n.id === id);
+            const node = nodesById.get(id);
             if (
               (b.player ||
                 b.identity ||
@@ -196,13 +193,11 @@ export class SceneProject {
               !node.meshId
             )
               throw Error("Gameplay capability requires a mesh object.");
-            if (b.movingPlatform && (node.parent || get(s.id).content.nodes.some(n => n.parent === id)))
+            if (b.movingPlatform && (node.parent || parents.has(id)))
               throw Error("Moving platforms must be root objects without children.");
             if (
               b.characterId &&
-              !get(s.id).content.nodes.some(
-                (n) => n.id === b.characterId && n.meshId,
-              )
+              !nodesById.get(b.characterId)?.meshId
             )
               throw Error("Connected character must be a mesh in this scene.");
             if (b.identity || b.player) {
@@ -324,12 +319,14 @@ export class SceneProject {
       }
     });
   }
+  assetNames(ids) {
+    const instances = new Map(), overrides = this.meta.assetNames ?? {};
+    for(const node of this.nodes())if(node.meshId&&!instances.has(node.meshId))instances.set(node.meshId,node.name);
+    return Object.fromEntries(ids.map(id=>[id,overrides[id]??instances.get(id)??(id.startsWith("mesh-")?"Model":id.replace(/[-_]/g," "))]));
+  }
   assetName(id) {
-    return (
-      this.meta.assetNames?.[id] ??
-      this.nodes().find((n) => n.meshId === id)?.name ??
-      (id.startsWith("mesh-") ? "Model" : id.replace(/[-_]/g, " "))
-    );
+    return this.meta.assetNames?.[id] ?? this.nodes().find(node=>node.meshId===id)?.name ??
+      (id.startsWith("mesh-") ? "Model" : id.replace(/[-_]/g," "));
   }
   addKits(ids, nodeId) {
     const resolved = resolveKits(ids);
@@ -373,22 +370,25 @@ export class SceneProject {
   }
   execute(operations) {
     const metadata = operations.find((op) => op.id === "studio-game.set");
-    if (metadata)
+    if (metadata) {
+      const documents=new Map(this.project.listDocuments().map(d=>[d.id,d]));
       for (const s of metadata.args.content.scenes) {
         const id = "composition-" + s.id,
-          doc = this.project.listDocuments().find((d) => d.id === id);
+          doc = documents.get(id),
+          desired=this.engine.n.authoringDomainComposition.normalize(compositionFor(metadata.args.content.bindings[s.id],metadata.args.content.kits?.[s.id]).tree);
+        // Unchanged scene compositions are not writes. A project may contain
+        // many scenes without every metadata edit exhausting one transaction.
+        if(doc&&JSON.stringify(canonical(this.project.getDocument(id).content))===JSON.stringify(canonical(desired)))continue;
         operations.push({
           id: "domain-composition.set",
           args: {
             id,
             ...(doc ? { expectedRevision: doc.revision } : {}),
-            content: compositionFor(
-              metadata.args.content.bindings[s.id],
-              metadata.args.content.kits?.[s.id],
-            ).tree,
+            content: desired,
           },
         });
       }
+    }
     for (const op of operations)
       if (op.id === "assembly.set")
         op.args.content = this.stableAssembly(op.args.content);
@@ -606,6 +606,33 @@ export class SceneProject {
   packet(sceneId = this.sceneId) {
     return this.engine.n.authoringPublishing.prepare({ assemblyId: sceneId });
   }
+  portableHeader() { return {schema: FORMAT, engineCommit: ENGINE_COMMIT}; }
+  portableChunks({chunkBytes = 1024 * 1024} = {}) {
+    const captured = this.project.getPortableSnapshotStream();
+    const encode = value => this.engine.n.authoringProjectPackage.serialize(value,{chunkBytes});
+    const literal = value => new TextEncoder().encode(value);
+    return (function* () {
+    yield literal('{"schema":'); yield* encode(FORMAT);
+    yield literal(',"engineCommit":'); yield* encode(ENGINE_COMMIT);
+    yield literal(',"source":{');
+    let comma = '';
+    for (const name of ['schema','projectId','clock','epoch','documents','receipts','undo','redo']) {
+      yield literal(comma + JSON.stringify(name) + ':'); comma = ',';
+      if (name === 'documents' || name === 'receipts') {
+        yield literal('{'); let separator = '';
+        for (const [id,value] of captured[name]()) {
+          yield literal(separator); yield* encode(id); yield literal(':'); yield* encode(value); separator = ',';
+        }
+        yield literal('}');
+      } else if (name === 'undo' || name === 'redo') {
+        yield literal('['); let separator = '';
+        for (const value of captured[name]()) { yield literal(separator); yield* encode(value); separator = ','; }
+        yield literal(']');
+      } else yield* encode(captured[name]);
+    }
+    yield literal('}}');
+    })();
+  }
   snapshot() {
     return {
       schema: FORMAT,
@@ -681,16 +708,12 @@ export class SceneProject {
           ]),
       );
     }
-    if (
-      candidate.meta.scenes.reduce(
-        (n, s) => n + candidate.nodes(s.id).length,
-        0,
-      ) > 500
-    )
-      throw Error("Project exceeds the 500-object limit.");
     if (candidate.validate().errors)
       throw Error("Engine project validation failed.");
-    for (const s of candidate.meta.scenes) candidate.packet(s.id);
+    // Source validation above covers every document/reference. Prepare derived
+    // render data only for the workspace being opened; inactive scenes prepare
+    // their packets when selected or exported.
+    candidate.packet(candidate.sceneId);
     const migrated =
       registryMigrated || input.schema !== FORMAT ||
       candidate.meta.editorVersion !== 3 ||

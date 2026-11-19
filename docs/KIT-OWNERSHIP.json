@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1356,
-    "manifestProvenPublicAtoms": 399,
-    "optionalProviderModules": 48,
+    "manifestOwnedInternalModules": 1381,
+    "manifestProvenPublicAtoms": 404,
+    "optionalProviderModules": 51,
     "rootContractModules": 26,
-    "sourceModules": 1829,
+    "sourceModules": 1862,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -15,6 +15,25 @@
     "src and optional kits production inventory"
   ],
   "records": [
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Agent loop host",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:agent:loop",
+      "ownershipBasis": "kits/agent/loop-host/index.mjs",
+      "packageEntrypoints": [],
+      "path": "kits/agent/loop-host/authoring-steps.mjs",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createAuthoringProgramRunner",
+        "createAuthoringStepProgram"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
     {
       "atomic": null,
       "currentConsumers": [
@@ -32,6 +51,8 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "createAuthoringProgramRunner",
+        "createAuthoringStepProgram",
         "createLoopCheckpointStore",
         "createOpenAICompatibleInference",
         "createProductionLoopDispatcher",
@@ -140,6 +161,25 @@
     },
     {
       "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Agent production host",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:agent",
+      "ownershipBasis": "kits/agent/production/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/agent/production/authoring-harnesses/index.mjs",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "AUTHORING_HARNESS_APIS",
+        "createCreativeAuthoringRunner"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
       "currentConsumers": [
         "./kits/agent/production/recipes"
       ],
@@ -224,7 +264,9 @@
       "publicExports": [
         "PRODUCTION_WORKFLOWS",
         "TOOL_DEFINITIONS",
-        "createEngineProductionHost"
+        "createCreativeAuthoringRunner",
+        "createEngineProductionHost",
+        "createGoalProductionWorkers"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -368,6 +410,24 @@
       "proof": null,
       "publicExports": [
         "inspectAuthoringAsset"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Agent production host",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:agent",
+      "ownershipBasis": "kits/agent/production/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/agent/production/worker.mjs",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createGoalProductionWorkers"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -938,6 +998,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "exportGameFiles",
         "exportGameHTML"
       ],
       "responsibility": null,
@@ -1945,8 +2006,10 @@
         "advanceLoopControl",
         "checkpointLoopControl",
         "createLoopControl",
+        "createLoopProgram",
         "loopIsTerminal",
-        "restoreLoopControl"
+        "restoreLoopControl",
+        "validateLoopCheckpoint"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -2138,6 +2201,25 @@
     },
     {
       "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:agent",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/agent/loop/runner.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "runAgentLoop",
+        "runSelfPropagation"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
       "currentConsumers": [
         "./domains/agent/loop/step"
       ],
@@ -2156,6 +2238,27 @@
         "createLoopStep",
         "isLoopStepTerminal",
         "transitionLoopStep"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:agent",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/agent/worker/context.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createWorkerContext",
+        "resolveWorkerContext",
+        "validateWorkerContextReference",
+        "workerContextReference"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -2389,6 +2492,121 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/authoring/agent"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:authoring",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/authoring/agent"
+      ],
+      "path": "src/core-domains/authoring/agent/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "authoring-agent-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "authoring-agent-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-authoring-agent.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createAuthoringAgentGuidance",
+        "createAuthoringAgentKit",
+        "reviewAuthoringAgentEvidence"
+      ],
+      "responsibility": "Provide evidence-driven methods and review contracts to Authoring Workers.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/agent/kits/authoring-agent-kit/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createAuthoringAgentKit"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/agent/kits/authoring-agent-kit/kit.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/agent/services.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createAuthoringAgentGuidance",
+        "reviewAuthoringAgentEvidence"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/agent/subdomain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
       "atomic": null,
       "currentConsumers": [],
       "destination": "NexusEngine Core",
@@ -2501,6 +2719,100 @@
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
       "path": "src/core-domains/authoring/animation/subdomain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/authoring/art"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:authoring",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/authoring/art"
+      ],
+      "path": "src/core-domains/authoring/art/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "authoring-art-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "authoring-art-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-authoring-creative-harnesses.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createAuthoringArtKit"
+      ],
+      "responsibility": "Select modeling approaches and review editable visual assets.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/art/kits/authoring-art-kit/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createAuthoringArtKit"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/art/kits/authoring-art-kit/kit.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/art/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [],
@@ -3008,6 +3320,53 @@
       "owner": "n:authoring",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/contracts/creative-harness.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "CREATIVE_HARNESS_KINDS",
+        "authoringSource",
+        "createCreativeHarnessContract",
+        "sameSource"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/contracts/harness.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "AUTHORING_DISCIPLINES",
+        "HARNESS_STATUSES",
+        "harnessData",
+        "harnessObject",
+        "harnessReferences",
+        "harnessRevision",
+        "harnessText",
+        "normalizeHarnessRequest",
+        "normalizeHarnessResult"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
       "path": "src/core-domains/authoring/contracts/io-kit.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -3193,6 +3552,7 @@
       "publicExports": [
         "authoringError",
         "canonical",
+        "canonicalGraph",
         "freeze",
         "hash",
         "owns",
@@ -3204,6 +3564,100 @@
         "sharedCanonical",
         "vector"
       ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/authoring/craft"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:authoring",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/authoring/craft"
+      ],
+      "path": "src/core-domains/authoring/craft/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "authoring-craft-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "authoring-craft-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-authoring-creative-harnesses.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createAuthoringCraftKit"
+      ],
+      "responsibility": "Coordinate discipline quality and targeted revision directions.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/craft/kits/authoring-craft-kit/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createAuthoringCraftKit"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/craft/kits/authoring-craft-kit/kit.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/craft/subdomain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
     },
@@ -3431,6 +3885,100 @@
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
       "path": "src/core-domains/authoring/curve/subdomain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/authoring/design"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:authoring",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/authoring/design"
+      ],
+      "path": "src/core-domains/authoring/design/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "authoring-design-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "authoring-design-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-authoring-creative-harnesses.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createAuthoringDesignKit"
+      ],
+      "responsibility": "Define layout, intent and reusable scene structures.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/design/kits/authoring-design-kit/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createAuthoringDesignKit"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/design/kits/authoring-design-kit/kit.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/design/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [],
@@ -4213,14 +4761,20 @@
         "MODELING_HELP",
         "authoringDomainManifest",
         "bindSelection",
+        "createAuthoringAgentGuidance",
+        "createAuthoringAgentKit",
         "createAuthoringAnimationServiceKit",
+        "createAuthoringArtKit",
         "createAuthoringAssemblyServiceKit",
         "createAuthoringBrushServiceKit",
+        "createAuthoringCraftKit",
         "createAuthoringCurveServiceKit",
+        "createAuthoringDesignKit",
         "createAuthoringDomain",
         "createAuthoringDomainCompositionServiceKit",
         "createAuthoringDomainContractKit",
         "createAuthoringEditingSessionKit",
+        "createAuthoringInteractionKit",
         "createAuthoringMaterialServiceKit",
         "createAuthoringMeshDocumentKit",
         "createAuthoringModifierServiceKit",
@@ -4234,9 +4788,104 @@
         "createAuthoringUVServiceKit",
         "createAuthoringWorkspaceServiceKit",
         "inspectGeometry",
+        "reviewAuthoringAgentEvidence",
         "selectGeometry",
         "validateSelection"
       ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/authoring/interaction"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:authoring",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/authoring/interaction"
+      ],
+      "path": "src/core-domains/authoring/interaction/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "authoring-interaction-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "authoring-interaction-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-authoring-creative-harnesses.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createAuthoringInteractionKit"
+      ],
+      "responsibility": "Define interaction behavior and scenario acceptance.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/interaction/kits/authoring-interaction-kit/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createAuthoringInteractionKit"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/interaction/kits/authoring-interaction-kit/kit.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/interaction/subdomain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
     },
@@ -5096,6 +5745,22 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/persistence/json-chunks.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
       "atomic": true,
       "currentConsumers": [
         "./domains/authoring/persistence/load"
@@ -5402,6 +6067,24 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/persistence/package-reader.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "openProjectPackage"
+      ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
     },
@@ -12195,6 +12878,26 @@
     },
     {
       "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/target/android-package.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "escapeAndroidXml",
+        "normalizeAndroidApplication",
+        "validateAndroidApk"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
       "currentConsumers": [
         "./domains/build/target/android-xr"
       ],
@@ -13852,6 +14555,25 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
+      "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/android-profile.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "ANDROID_BASELINE",
+        "inspectAndroidToolchain"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
       "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/contracts.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -13960,6 +14682,24 @@
       "proof": null,
       "publicExports": [
         "createInitialState"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/toolchain/kits/toolchain-provision-kit/android-sdk.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "provisionAndroidSdk"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -17100,7 +17840,8 @@
         "createInferenceFailure",
         "createInferenceRequest",
         "createInferenceResult",
-        "normalizeDecisionResponse"
+        "normalizeDecisionResponse",
+        "normalizeInferenceUsage"
       ],
       "responsibility": "Validate neutral inference request and result envelopes.",
       "reviewStatus": "manifest-proven-public-atom"
@@ -46542,7 +47283,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb",
+  "registrySha256": "2a5bfcaad27820b9b520e1d048b4c45a99840e1be03e10b1efeee4992874d95b",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

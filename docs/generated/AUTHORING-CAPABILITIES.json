@@ -52,6 +52,76 @@
       "declaredProofStatus": "proven"
     },
     {
+      "id": "authoring-design-kit",
+      "domainPath": "n:authoring:design",
+      "apiName": "authoringDesign",
+      "source": {
+        "module": "./src/core-domains/authoring/design/index.js",
+        "exportName": "createAuthoringDesignKit",
+        "publicSubpath": "./domains/authoring/design"
+      },
+      "proofReferences": [
+        "tests/core-domains/core-authoring-creative-harnesses.mjs"
+      ],
+      "declaredProofStatus": "proven"
+    },
+    {
+      "id": "authoring-art-kit",
+      "domainPath": "n:authoring:art",
+      "apiName": "authoringArt",
+      "source": {
+        "module": "./src/core-domains/authoring/art/index.js",
+        "exportName": "createAuthoringArtKit",
+        "publicSubpath": "./domains/authoring/art"
+      },
+      "proofReferences": [
+        "tests/core-domains/core-authoring-creative-harnesses.mjs"
+      ],
+      "declaredProofStatus": "proven"
+    },
+    {
+      "id": "authoring-interaction-kit",
+      "domainPath": "n:authoring:interaction",
+      "apiName": "authoringInteraction",
+      "source": {
+        "module": "./src/core-domains/authoring/interaction/index.js",
+        "exportName": "createAuthoringInteractionKit",
+        "publicSubpath": "./domains/authoring/interaction"
+      },
+      "proofReferences": [
+        "tests/core-domains/core-authoring-creative-harnesses.mjs"
+      ],
+      "declaredProofStatus": "proven"
+    },
+    {
+      "id": "authoring-craft-kit",
+      "domainPath": "n:authoring:craft",
+      "apiName": "authoringCraft",
+      "source": {
+        "module": "./src/core-domains/authoring/craft/index.js",
+        "exportName": "createAuthoringCraftKit",
+        "publicSubpath": "./domains/authoring/craft"
+      },
+      "proofReferences": [
+        "tests/core-domains/core-authoring-creative-harnesses.mjs"
+      ],
+      "declaredProofStatus": "proven"
+    },
+    {
+      "id": "authoring-agent-kit",
+      "domainPath": "n:authoring:agent",
+      "apiName": "authoringAgent",
+      "source": {
+        "module": "./src/core-domains/authoring/agent/index.js",
+        "exportName": "createAuthoringAgentKit",
+        "publicSubpath": "./domains/authoring/agent"
+      },
+      "proofReferences": [
+        "tests/core-domains/core-authoring-agent.mjs"
+      ],
+      "declaredProofStatus": "proven"
+    },
+    {
       "id": "authoring-create-service-kit",
       "domainPath": "n:authoring:create",
       "apiName": "authoringCreate",
@@ -1407,6 +1477,134 @@
             "type": "string"
           },
           "node": {
+            "additionalProperties": false,
+            "properties": {
+              "animationIds": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              },
+              "collection": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "export": {
+                "type": "boolean"
+              },
+              "id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "materials": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              },
+              "meshId": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "parent": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rigId": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "shapeId": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "skinId": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "transform": {
+                "additionalProperties": false,
+                "properties": {
+                  "rotation": {
+                    "description": "Quaternion [x,y,z,w], not Euler angles.",
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 4,
+                    "minItems": 4,
+                    "type": "array"
+                  },
+                  "scale": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "translation": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "visible": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
             "type": "object"
           }
         },
@@ -1690,6 +1888,288 @@
         "additionalProperties": false,
         "properties": {
           "content": {
+            "additionalProperties": false,
+            "properties": {
+              "cameras": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "far": {
+                      "maximum": 1000000000000,
+                      "minimum": 0.000001,
+                      "type": "number"
+                    },
+                    "id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "near": {
+                      "maximum": 1000000000,
+                      "minimum": 0.000001,
+                      "type": "number"
+                    },
+                    "nodeId": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "yfov": {
+                      "maximum": 3.1405926535897932,
+                      "minimum": 0.001,
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "nodeId",
+                    "yfov",
+                    "near",
+                    "far"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "lights": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "items": {
+                        "maximum": 1,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    },
+                    "id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "intensity": {
+                      "maximum": 1000000000,
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "nodeId": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "range": {
+                      "maximum": 1000000000,
+                      "minimum": 0.000001,
+                      "type": "number"
+                    },
+                    "type": {
+                      "enum": [
+                        "directional",
+                        "point",
+                        "spot"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "nodeId",
+                    "type",
+                    "color",
+                    "intensity"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "nodes": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "animationIds": {
+                      "items": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "collection": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "export": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "materials": {
+                      "items": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "meshId": {
+                      "anyOf": [
+                        {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "name": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "parent": {
+                      "anyOf": [
+                        {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "rigId": {
+                      "anyOf": [
+                        {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "shapeId": {
+                      "anyOf": [
+                        {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "skinId": {
+                      "anyOf": [
+                        {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "transform": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "rotation": {
+                          "description": "Quaternion [x,y,z,w], not Euler angles.",
+                          "items": {
+                            "type": "number"
+                          },
+                          "maxItems": 4,
+                          "minItems": 4,
+                          "type": "array"
+                        },
+                        "scale": {
+                          "items": {
+                            "type": "number"
+                          },
+                          "maxItems": 3,
+                          "minItems": 3,
+                          "type": "array"
+                        },
+                        "translation": {
+                          "items": {
+                            "type": "number"
+                          },
+                          "maxItems": 3,
+                          "minItems": 3,
+                          "type": "array"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "visible": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 100000,
+                "type": "array"
+              },
+              "units": {
+                "additionalProperties": false,
+                "properties": {
+                  "handedness": {
+                    "enum": [
+                      "right"
+                    ]
+                  },
+                  "metersPerUnit": {
+                    "maximum": 1000000,
+                    "minimum": 0.000001,
+                    "type": "number"
+                  },
+                  "upAxis": {
+                    "enum": [
+                      "Y"
+                    ]
+                  }
+                },
+                "required": [
+                  "metersPerUnit",
+                  "upAxis",
+                  "handedness"
+                ],
+                "type": "object"
+              },
+              "variants": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "visibleNodes": {
+                      "items": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "visibleNodes"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "nodes"
+            ],
             "type": "object"
           },
           "expectedRevision": {
@@ -3222,6 +3702,438 @@
         "additionalProperties": false,
         "properties": {
           "content": {
+            "additionalProperties": false,
+            "properties": {
+              "alphaCutoff": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "alphaMode": {
+                "enum": [
+                  "OPAQUE",
+                  "MASK",
+                  "BLEND"
+                ]
+              },
+              "baseColor": {
+                "items": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "doubleSided": {
+                "type": "boolean"
+              },
+              "emissive": {
+                "items": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "graph": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "nodes": {
+                        "items": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "id": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "enum": [
+                                    "constant"
+                                  ]
+                                },
+                                "value": {
+                                  "items": {
+                                    "type": "number"
+                                  },
+                                  "maxItems": 4,
+                                  "minItems": 4,
+                                  "type": "array"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "value"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "a": {
+                                  "items": {
+                                    "type": "number"
+                                  },
+                                  "maxItems": 4,
+                                  "minItems": 4,
+                                  "type": "array"
+                                },
+                                "b": {
+                                  "items": {
+                                    "type": "number"
+                                  },
+                                  "maxItems": 4,
+                                  "minItems": 4,
+                                  "type": "array"
+                                },
+                                "id": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "scale": {
+                                  "maximum": 10000,
+                                  "minimum": 0.001,
+                                  "type": "number"
+                                },
+                                "seed": {
+                                  "maximum": 4294967295,
+                                  "minimum": 0,
+                                  "type": "integer"
+                                },
+                                "type": {
+                                  "enum": [
+                                    "checker",
+                                    "noise"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "scale",
+                                "a",
+                                "b"
+                              ],
+                              "type": "object"
+                            },
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "a": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "b": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "factor": {
+                                  "maximum": 1,
+                                  "minimum": 0,
+                                  "type": "number"
+                                },
+                                "id": {
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "enum": [
+                                    "multiply",
+                                    "mix"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "type",
+                                "a",
+                                "b"
+                              ],
+                              "type": "object"
+                            }
+                          ]
+                        },
+                        "maxItems": 256,
+                        "type": "array"
+                      },
+                      "output": {
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "nodes",
+                      "output"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "metallic": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "normalScale": {
+                "maximum": 10,
+                "minimum": 0,
+                "type": "number"
+              },
+              "occlusionStrength": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "roughness": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "textures": {
+                "additionalProperties": false,
+                "properties": {
+                  "baseColor": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "imageId": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "magFilter": {
+                        "enum": [
+                          "LINEAR",
+                          "NEAREST"
+                        ]
+                      },
+                      "minFilter": {
+                        "enum": [
+                          "LINEAR",
+                          "NEAREST"
+                        ]
+                      },
+                      "uvSet": {
+                        "enum": [
+                          0
+                        ],
+                        "type": "integer"
+                      },
+                      "wrapS": {
+                        "enum": [
+                          "REPEAT",
+                          "CLAMP_TO_EDGE",
+                          "MIRRORED_REPEAT"
+                        ]
+                      },
+                      "wrapT": {
+                        "enum": [
+                          "REPEAT",
+                          "CLAMP_TO_EDGE",
+                          "MIRRORED_REPEAT"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "imageId"
+                    ],
+                    "type": "object"
+                  },
+                  "emissive": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "imageId": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "magFilter": {
+                        "enum": [
+                          "LINEAR",
+                          "NEAREST"
+                        ]
+                      },
+                      "minFilter": {
+                        "enum": [
+                          "LINEAR",
+                          "NEAREST"
+                        ]
+                      },
+                      "uvSet": {
+                        "enum": [
+                          0
+                        ],
+                        "type": "integer"
+                      },
+                      "wrapS": {
+                        "enum": [
+                          "REPEAT",
+                          "CLAMP_TO_EDGE",
+                          "MIRRORED_REPEAT"
+                        ]
+                      },
+                      "wrapT": {
+                        "enum": [
+                          "REPEAT",
+                          "CLAMP_TO_EDGE",
+                          "MIRRORED_REPEAT"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "imageId"
+                    ],
+                    "type": "object"
+                  },
+                  "metallicRoughness": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "imageId": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "magFilter": {
+                        "enum": [
+                          "LINEAR",
+                          "NEAREST"
+                        ]
+                      },
+                      "minFilter": {
+                        "enum": [
+                          "LINEAR",
+                          "NEAREST"
+                        ]
+                      },
+                      "uvSet": {
+                        "enum": [
+                          0
+                        ],
+                        "type": "integer"
+                      },
+                      "wrapS": {
+                        "enum": [
+                          "REPEAT",
+                          "CLAMP_TO_EDGE",
+                          "MIRRORED_REPEAT"
+                        ]
+                      },
+                      "wrapT": {
+                        "enum": [
+                          "REPEAT",
+                          "CLAMP_TO_EDGE",
+                          "MIRRORED_REPEAT"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "imageId"
+                    ],
+                    "type": "object"
+                  },
+                  "normal": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "imageId": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "magFilter": {
+                        "enum": [
+                          "LINEAR",
+                          "NEAREST"
+                        ]
+                      },
+                      "minFilter": {
+                        "enum": [
+                          "LINEAR",
+                          "NEAREST"
+                        ]
+                      },
+                      "uvSet": {
+                        "enum": [
+                          0
+                        ],
+                        "type": "integer"
+                      },
+                      "wrapS": {
+                        "enum": [
+                          "REPEAT",
+                          "CLAMP_TO_EDGE",
+                          "MIRRORED_REPEAT"
+                        ]
+                      },
+                      "wrapT": {
+                        "enum": [
+                          "REPEAT",
+                          "CLAMP_TO_EDGE",
+                          "MIRRORED_REPEAT"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "imageId"
+                    ],
+                    "type": "object"
+                  },
+                  "occlusion": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "imageId": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "magFilter": {
+                        "enum": [
+                          "LINEAR",
+                          "NEAREST"
+                        ]
+                      },
+                      "minFilter": {
+                        "enum": [
+                          "LINEAR",
+                          "NEAREST"
+                        ]
+                      },
+                      "uvSet": {
+                        "enum": [
+                          0
+                        ],
+                        "type": "integer"
+                      },
+                      "wrapS": {
+                        "enum": [
+                          "REPEAT",
+                          "CLAMP_TO_EDGE",
+                          "MIRRORED_REPEAT"
+                        ]
+                      },
+                      "wrapT": {
+                        "enum": [
+                          "REPEAT",
+                          "CLAMP_TO_EDGE",
+                          "MIRRORED_REPEAT"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "imageId"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              }
+            },
+            "required": [],
             "type": "object"
           },
           "expectedRevision": {
@@ -7080,7 +7992,7 @@
   ],
   "ledger": {
     "schema": "nexusengine.authoring-capability-ledger/1",
-    "implementationIdentity": "sha256:52b266a6c6281411402ae4ceeb6d722f5268b5130c392d1e7a12d62152e1dbaa",
+    "implementationIdentity": "sha256:d248f6056910cf36727ee39c7c45c539a040d8a3f07776e914c81e749be5740d",
     "executionAuthority": false,
     "capabilities": [
       {
@@ -7331,7 +8243,7 @@
           "authoring-assembly-service-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:eb598752a8a7f06d196679b119f6a73f936efc789a0c2669e2141ce5dbf7bbd9",
+        "contractHash": "sha256:2c51544daa6c6e208087e06cc8935bbc8b0f915ffcd11b9711efd111f472dc47",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -7409,7 +8321,7 @@
           "authoring-assembly-service-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:73df742f0e156636f7fb2ac69da350a5f82ebed6d756ff877fd9503a14cf9e92",
+        "contractHash": "sha256:cd20e2a7137624a9a434655e8f69c120dc87a6350c49d0578e0fc84151472439",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -7960,7 +8872,7 @@
           "authoring-material-service-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:c7758819a8bc41b981a5f6ddae9bb3de116fe7f110655b68d11f00def5d417c1",
+        "contractHash": "sha256:bd4f5d5c1ec5cbc9b94cb1c50fdfb48c4e11a6e8988643f22d9796b0206d45be",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {

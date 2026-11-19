@@ -54,10 +54,16 @@ export function normalizeAuthoringDomainComposition(input) {
 export function installAuthoringDomainCompositionServices(project) {
   const registry = () => createEngineRegistrySnapshot(),
     validate = (c) => validateCompositionTree(c, registry());
+  // Project kinds receive deeply immutable normalized content. The trusted Core
+  // registry is fixed for this installed service; unrelated document edits must
+  // not rebuild/revalidate it for every unchanged scene composition. Keep the
+  // public validate() path fresh for arbitrary caller-owned mutable inputs.
+  const validatedContent = new WeakSet();
   const register = registerDocumentService(project, {
     kind: "domain-composition",
     normalize: normalizeAuthoringDomainComposition,
     validateReferences(c) {
+      if(validatedContent.has(c))return;
       const result = validate(c);
       if (!result.ok)
         throw error(
@@ -65,6 +71,7 @@ export function installAuthoringDomainCompositionServices(project) {
           "Composition does not match the trusted Core registry.",
           { errors: result.errors },
         );
+      validatedContent.add(c);
     },
     profile: "trusted-core-registry-composition-tree/1",
   });

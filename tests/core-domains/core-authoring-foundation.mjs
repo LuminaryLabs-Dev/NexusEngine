@@ -211,3 +211,18 @@ assert.equal(fresh.execute(pending).requestId, "after-checkpoint");
   assert.equal(after.faces, before.faces);
   assert.ok(Object.isFrozen(after.vertices[1]));
 }
+
+// Discovery must expose nested native data rather than an arbitrary object.
+{
+ const tools=p.tools();
+ const material=tools.find(tool=>tool.id==='material.set').inputSchema.properties.content;
+ assert.equal(material.additionalProperties,false);
+ assert.equal(material.properties.baseColor.minItems,4);
+ const assembly=tools.find(tool=>tool.id==='assembly.set').inputSchema.properties.content;
+ assert.equal(assembly.properties.nodes.items.additionalProperties,false);
+ assert.equal(assembly.properties.nodes.items.properties.transform.properties.rotation.maxItems,4);
+ assert.equal(assembly.properties.nodes.items.properties.translation,undefined);
+ const before=p.listDocuments();
+ assert.throws(()=>p.preview(request('invalid-node-contract',[{id:'assembly.set',args:{id:'bad-contract',content:{nodes:[{id:'node',name:'Node',translation:[0,0,0]}]}}}])));
+ assert.deepEqual(p.listDocuments(),before);
+}

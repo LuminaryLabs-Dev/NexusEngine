@@ -29,7 +29,6 @@ export function validateLibrary(library) {
   if (!library) return;
   if (
     !Array.isArray(library.folders) ||
-    library.folders.length > 250 ||
     !library.locations ||
     typeof library.locations !== "object" ||
     Array.isArray(library.locations)
@@ -47,15 +46,14 @@ export function validateLibrary(library) {
       throw Error("Asset folder IDs must be unique.");
     ids.add(f.id);
   }
+  const parents = new Map(library.folders.map(f => [f.id,f.parent])), valid = new Set([ROOT]);
   for (const f of library.folders) {
-    const visited = new Set([f.id]);
-    let parent = f.parent;
-    while (parent !== ROOT) {
-      if (!ids.has(parent) || visited.has(parent))
-        throw Error("Asset folder parent is missing or cyclic.");
-      visited.add(parent);
-      parent = library.folders.find((row) => row.id === parent).parent;
+    const chain = [], active = new Set(); let parent = f.id;
+    while (!valid.has(parent)) {
+      if (!ids.has(parent) || active.has(parent)) throw Error("Asset folder parent is missing or cyclic.");
+      chain.push(parent); active.add(parent); parent = parents.get(parent);
     }
+    for (const id of chain) valid.add(id);
   }
   for (const dest of Object.values(library.locations))
     if (!ids.has(dest)) throw Error("Asset destination folder is missing.");

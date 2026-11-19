@@ -7,8 +7,8 @@ import {encodeUSDZ,decodeUSDZ} from '../../src/core-domains/authoring/publishing
 import {encodePNG,decodePNG} from '../../src/core-domains/authoring/publishing/export/codecs/png.js';
 const copy=x=>structuredClone(x);
 const makeFile=()=>mkdtemp(join(tmpdir(),'authoring-proof-'));
-test('all 41 installed kits retain declared owners and duplicate installs do not alter source',async()=>{
- const e=building(),p=e.n.authoringProject,snapshot=p.getSnapshot();assert.equal(authoringDomainManifest.publicKits.length,41);
+test('all public kits retain declared owners and duplicate installs do not alter source',async()=>{
+ const e=building(),p=e.n.authoringProject,snapshot=p.getSnapshot();assert.equal(authoringDomainManifest.publicKits.length,46);
  for(const m of authoringDomainManifest.publicKits){const module=await import('nexusengine/'+m.source.publicSubpath.slice(2)),kit=module[m.source.exportName]();e.installKit(kit);assert.ok(e.n.ownersOf(m.domainPath).includes(m.id));assert.equal(e.n.api(m.apiName).ownerKitId,m.id);}
  assert.deepEqual(p.getSnapshot(),snapshot);
 });
@@ -75,4 +75,185 @@ import {createFilesystemAuthoringStorageProvider} from '../../src/core-domains/a
 test('filesystem streaming rejects unreadable oversized objects before publishing a manifest',async()=>{
  const directory=await makeFile();try{const provider=createFilesystemAuthoringStorageProvider(),chunk=new Uint8Array(1024*1024);const bundle={schema:'nexusengine.authoring-package/1',projectId:'budget',entries:function*(){yield {path:'documents/oversized.json',chunks:(function*(){for(let i=0;i<257;i++)yield chunk;})()};}};await assert.rejects(()=>provider.write({path:directory},bundle),e=>e.code==='AUTHORING_BYTE_BUDGET');assert.equal((await readdir(directory)).includes('authoring-project.json'),false);assert.equal((await readdir(directory)).some(p=>p.startsWith('.authoring-')),false);}
  finally{await rm(directory,{recursive:true,force:true});}
+});
+test('indexed package opening reads only checkpoint and requested documents with bounded retention',async()=>{
+ const e=building(),snapshot=e.n.authoringProject.getSnapshot(),bundle=e.n.authoringProjectPackage.encode(snapshot),reads=[];
+ const indexed={schema:bundle.schema,projectId:bundle.projectId,root:bundle.root,manifest:{files:Object.fromEntries(Object.entries(bundle.files).map(([p,b])=>[p,digest(b)]))},async readObject(path){reads.push(path);return bundle.files[path];}};
+ const reader=await e.n.authoringProjectPackage.open(indexed,{cacheBytes:0});
+ assert.deepEqual(reads,[bundle.root.path]);assert.deepEqual(reader.listDocuments(),Object.keys(snapshot.documents));
+ const id=reader.listDocuments().find(id=>snapshot.documents[id].kind!=='image');
+ assert.deepEqual(await reader.getDocument(id),snapshot.documents[id]);assert.equal(reads.length,2);assert.equal(reader.diagnostics().retainedBytes,0);
+ assert.deepEqual(await reader.materialize(),snapshot);reader.close();assert.equal(reader.diagnostics().closed,true);await assert.rejects(reader.getDocument(id),{code:'AUTHORING_PACKAGE_CLOSED'});
+});
+test('indexed reader defers unrelated corrupt data but atomic load rejects it without replacing source',async()=>{
+ const e=building(),dir=await makeFile();try{
+  const target={storage:'filesystem',path:dir};await e.n.authoringPersistence.save({requestId:'indexed',target});
+  const provider=e.n.authoringStorageRegistry.get('filesystem'),bundle=await provider.open(target),reader=await e.n.authoringProjectPackage.open(bundle);
+  assert.equal(reader.diagnostics().objectsRead,1);
+  const id=reader.listDocuments()[0],ref=reader.checkpoint.documents[id];await writeFile(join(dir,ref.path),'corrupt');
+  await assert.rejects(reader.getDocument(id),{code:'AUTHORING_STORAGE_CORRUPT'});reader.close();
+  const fresh=newEngine(),before=fresh.n.authoringProject.getSnapshot();await assert.rejects(fresh.n.authoringPersistence.load({source:target}),{code:'AUTHORING_STORAGE_CORRUPT'});assert.deepEqual(fresh.n.authoringProject.getSnapshot(),before);
+ }finally{await rm(dir,{recursive:true,force:true});}
+});
+test('indexed loads honor cancellation and source changes during object reads',async()=>{
+ const e=building(),dir=await makeFile();try{
+  const source={storage:'filesystem',path:dir};await e.n.authoringPersistence.save({requestId:'source',target:source});
+  const fresh=newEngine(),before=fresh.n.authoringProject.getSnapshot(),controller=new AbortController();
+  await assert.rejects(fresh.n.authoringPersistence.load({source,signal:controller.signal,onProgress:()=>controller.abort()}),{code:'AUTHORING_CANCELLED'});assert.deepEqual(fresh.n.authoringProject.getSnapshot(),before);
+  let changed=false;await assert.rejects(fresh.n.authoringPersistence.load({source,onProgress:()=>{if(!changed){changed=true;fresh.n.authoringCreate.create({requestId:'during-load',kind:'material',id:'keep',content:{}});}}}),{code:'AUTHORING_STALE_SOURCE'});assert.equal(fresh.n.authoringProject.getDocument('keep').kind,'material');
+ }finally{await rm(dir,{recursive:true,force:true});}
+});
+test('indexed reader checks manifest membership and document identities',async()=>{
+ const e=building(),bundle=e.n.authoringProjectPackage.encode(e.n.authoringProject.getSnapshot());
+ await assert.rejects(e.n.authoringProjectPackage.open({...bundle,manifest:{files:{}}}),{code:'AUTHORING_STORAGE_CORRUPT'});
+ const reader=await e.n.authoringProjectPackage.open(bundle,{cacheBytes:1024});await assert.rejects(reader.getDocument('does-not-exist'),{code:'AUTHORING_DOCUMENT_MISSING'});reader.close();
+ const controller=new AbortController();controller.abort();await assert.rejects(e.n.authoringProjectPackage.open(bundle,{signal:controller.signal}),{code:'AUTHORING_CANCELLED'});
+ await assert.rejects(e.n.authoringProjectPackage.open(bundle,{cacheBytes:Infinity}));
+});
+test('compact history summary preserves creation guard without copying snapshot documents',()=>{
+ const e=building(),p=e.n.authoringProject,before=p.getSnapshot(),summary=p.historySummary();
+ assert.equal(summary.undo,before.undo.length);assert.equal(summary.redo,before.redo.length);
+ assert.deepEqual(summary.latestUndoDocuments,before.undo.at(-1).deltas.map(d=>({id:d.id,created:d.before===null})));
+ assert.deepEqual(p.getSnapshot(),before);assert.ok(JSON.stringify(summary).length<JSON.stringify(before).length);
+});
+test('v2 chunked filesystem packages preserve documents, image tiles and history',async()=>{
+ const e=building(undefined,{animated:true}),dir=await makeFile();try{
+  const target={storage:'filesystem',path:dir},original=e.n.authoringProject.getSnapshot();
+  await e.n.authoringPersistence.save({requestId:'chunks',target,packageVersion:2,documentChunkBytes:128});
+  const provider=e.n.authoringStorageRegistry.get('filesystem'),bundle=await provider.open(target);
+  assert.equal(bundle.schema,'nexusengine.authoring-package/2');assert.ok(Object.keys(bundle.manifest.files).some(p=>p.startsWith('chunks/')));
+  const reader=await e.n.authoringProjectPackage.open(bundle,{cacheBytes:0});assert.equal(reader.diagnostics().objectsRead,1);assert.deepEqual(await reader.materialize(),original);reader.close();
+  const loaded=newEngine();await loaded.n.authoringPersistence.load({source:target});for(const d of loaded.n.authoringProject.listDocuments())assert.deepEqual(loaded.n.authoringProject.getDocument(d.id).content,original.documents[d.id].content);
+  const materialized=await provider.read(target);assert.deepEqual(e.n.authoringProjectPackage.decode(structuredClone(materialized)),original);
+  assert.throws(()=>e.n.authoringProjectPackage.decode(materialized,{maxDecodedBytes:1}),{code:'AUTHORING_BYTE_BUDGET'});
+  const manifest=await readFile(join(dir,'authoring-project.json'));await e.n.authoringPersistence.save({requestId:'chunks-next',target,expectedGeneration:1,packageVersion:2,documentChunkBytes:128});assert.notDeepEqual(await readFile(join(dir,'authoring-project.json')),manifest);
+ }finally{await rm(dir,{recursive:true,force:true});}
+});
+test('v2 corrupt chunks reject load without replacing active project',async()=>{
+ const e=building(),dir=await makeFile();try{
+  const target={storage:'filesystem',path:dir};await e.n.authoringPersistence.save({requestId:'chunks-corrupt',target,packageVersion:2,documentChunkBytes:128});
+  const m=JSON.parse(await readFile(join(dir,'authoring-project.json'),'utf8')),chunk=Object.keys(m.files).find(p=>p.startsWith('chunks/'));await writeFile(join(dir,chunk),'damaged');
+  const next=newEngine(),before=next.n.authoringProject.getSnapshot();await assert.rejects(next.n.authoringPersistence.load({source:target}),{code:'AUTHORING_STORAGE_CORRUPT'});assert.deepEqual(next.n.authoringProject.getSnapshot(),before);
+ }finally{await rm(dir,{recursive:true,force:true});}
+});
+test('streaming JSON matches canonical encoding across Unicode and byte boundaries',async()=>{
+ const {jsonChunks}=await import('../../src/core-domains/authoring/persistence/json-chunks.js');
+ const {jsonBytes,concat}=await import('../../src/core-domains/authoring/contracts/io.js');
+ const value={nested:[null,true,false,-0,7.5,'quoted " slash \\ newline\n'],source:('a'.repeat(8191)+'🙂héllo').repeat(3)};
+ for(const size of [1,7,128,1024])assert.deepEqual(concat([...jsonChunks(value,size)]),jsonBytes(value));
+ assert.throws(()=>[...jsonChunks(value,0)]);assert.throws(()=>[...jsonChunks({bad:NaN},128)]);
+});
+test('default project retains more than 128 undo records without silently truncating history',()=>{
+ const e=newEngine(),p=e.n.authoringProject;
+ for(let i=0;i<140;i++)e.n.authoringCreate.create({requestId:`retained-${i}`,kind:'material',id:`retained-${i}`,content:{}});
+ assert.equal(p.historySummary().undo,140);const snapshot=p.getSnapshot();assert.equal(Object.keys(snapshot.receipts).length,140);
+ const fresh=newEngine();fresh.n.authoringProject.loadSnapshot(snapshot);assert.equal(fresh.n.authoringProject.historySummary().undo,140);
+});
+
+test('short JSON chunks do not retain full transfer-sized backing buffers',async()=>{
+ const {jsonChunks}=await import('../../src/core-domains/authoring/persistence/json-chunks.js');
+ const chunks=[...jsonChunks({small:true},1024*1024)];assert.equal(chunks.length,1);
+ assert.equal(chunks[0].buffer.byteLength,chunks[0].byteLength);assert.ok(chunks[0].byteLength<64);
+});
+test('v2 dependency plans use verified index without eagerly decoding unrelated documents',async()=>{
+ const e=building(),dir=await makeFile();try {
+  const target={storage:'filesystem',path:dir};await e.n.authoringPersistence.save({requestId:'index-plan',target,packageVersion:2});
+  const bundle=await e.n.authoringStorageRegistry.get('filesystem').open(target),reader=await e.n.authoringProjectPackage.open(bundle,{cacheBytes:0});
+  const id=e.n.authoringProject.listDocuments().find(d=>!e.n.authoringProject.getDocument(d.id).dependencies.length).id;
+  const plan=await reader.planRead([id]);assert.deepEqual(plan.ids,[id]);assert.equal(reader.diagnostics().objectsRead,1);assert.equal(plan.documentsVerified,false);
+  const documents=await reader.readDocuments([id]);assert.deepEqual(Object.keys(documents),[id]);assert.deepEqual(documents[id],e.n.authoringProject.getDocument(id));
+  await assert.rejects(reader.planRead(['absent']),{code:'AUTHORING_DOCUMENT_MISSING'});reader.close();
+ }finally {await rm(dir,{recursive:true,force:true});}
+});
+test('portable scene stream captures original state before iteration',async()=>{
+ const {SceneProject}=await import('../../kits/simulation/configured-scene-runtime-kit/project.js');
+ const scene=new SceneProject();scene.create('Original 🙂');const expected=scene.snapshot(),chunks=scene.portableChunks({chunkBytes:31});
+ scene.updateMeta(m=>m.title='Edited after capture');const pieces=[...chunks];
+ assert.ok(pieces.every(p=>p.length<=31));assert.deepEqual(JSON.parse(Buffer.concat(pieces).toString('utf8')),expected);
+});
+test('durable archives retain unbounded history and retries with bounded hot payloads',async()=>{
+ const {createEngine}=await import('nexusengine');const {createAuthoringDomain}=await import('nexusengine/domains/authoring');
+ const {createProductionStorage}=await import('../../kits/agent/production/storage.mjs');
+ const dir=await makeFile();try {
+  const storage=createProductionStorage(join(dir,'archive'),{maxCacheBytes:0,maxCacheEntries:0});
+  const e=createEngine({kits:createAuthoringDomain({project:{maxHistory:null,maxReceipts:null,maxHistoryBytes:512,maxReceiptBytes:512,historyArchive:storage.historyArchive,receiptArchive:storage.historyArchive}})}),p=e.n.authoringProject;
+  let first;
+  for(let i=0;i<150;i++){const receipt=e.n.authoringCreate.create({requestId:`durable-${i}`,kind:'material',id:`durable-${i}`,content:{}});if(!i)first=receipt;}
+  const d=p.historyDiagnostics();assert.equal(d.entries,150);assert.ok(d.archived>128);assert.ok(d.hotBytes<=512);
+  assert.deepEqual(e.n.authoringCreate.create({requestId:'durable-0',kind:'material',id:'durable-0',content:{}}),first);
+  p.undo({requestId:'durable-undo',epoch:p.context().epoch});assert.throws(()=>p.getDocument('durable-149'));
+  p.redo({requestId:'durable-redo',epoch:p.context().epoch});assert.equal(p.getDocument('durable-149').kind,'material');
+  const target={storage:'filesystem',path:join(dir,'package')};await e.n.authoringPersistence.save({requestId:'durable-save',target,packageVersion:2});
+  const fresh=newEngine();await fresh.n.authoringPersistence.load({source:target});assert.equal(fresh.n.authoringProject.historySummary().undo,150);assert.equal(fresh.n.authoringProject.getDocument('durable-149').kind,'material');
+ }finally{await rm(dir,{recursive:true,force:true});}
+});
+test('package reader owns storage connection cleanup on close and failed opening',async()=>{
+ const e=building(),bundle=e.n.authoringProjectPackage.encode(e.n.authoringProject.getSnapshot());let closed=0;
+ const reader=await e.n.authoringProjectPackage.open({...bundle,close(){closed++;}});reader.close();reader.close();assert.equal(closed,1);
+ await assert.rejects(e.n.authoringProjectPackage.open({...bundle,close(){closed++;}},{cacheBytes:-1}));assert.equal(closed,2);
+});
+test('asset folder library accepts more than 250 folders and still rejects cycles',async()=>{
+ const {validateLibrary}=await import('../../kits/simulation/configured-scene-runtime-kit/asset-library.js');
+ const library={folders:Array.from({length:1000},(_,i)=>({id:`folder-${i}`,name:`Folder ${i}`,parent:i?`folder-${i-1}`:'assets'})),locations:{}};
+ validateLibrary(library);library.folders[0].parent='folder-999';assert.throws(()=>validateLibrary(library),/cyclic/);
+});
+test('snapshot canonicalization preserves shared versions without accepting cycles or wrong identities',async()=>{
+ const {canonicalGraph}=await import('../../src/core-domains/authoring/contracts/value.js');
+ const shared={value:1},value=canonicalGraph({a:shared,b:shared});assert.equal(value.a,value.b);assert.notEqual(value.a,shared);
+ const cyclic={};cyclic.self=cyclic;assert.throws(()=>canonicalGraph(cyclic));
+ const accessor={get value(){throw Error('getter must not run');}};assert.throws(()=>canonicalGraph(accessor),/Accessors/);
+ const e=building(),snapshot=e.n.authoringProject.getSnapshot();snapshot.documents.zzAlias=snapshot.documents.roof;
+ assert.throws(()=>newEngine().n.authoringProject.loadSnapshot(snapshot),{code:'AUTHORING_INVALID_SNAPSHOT'});
+});
+test('paged checkpoint metadata opens and windows history without loading all records',async()=>{
+ const e=building();for(let i=0;i<140;i++)e.n.authoringCreate.create({requestId:'page-'+i,kind:'material',id:'page-'+i});
+ const bundle=e.n.authoringProjectPackage.stream(e.n.authoringProject.getPortableSnapshotStream(),{packageVersion:2,documentChunkBytes:256});
+ const files={};for(const entry of bundle.entries()){
+  if(entry.checkpoint){const parts=[...entry.chunks].map(v=>typeof v==='string'?new TextEncoder().encode(v):v);const bytes=Buffer.concat(parts);bundle.root={path:'checkpoints/'+digest(bytes).slice(7)+'.json',hash:digest(bytes)};files[bundle.root.path]=bytes;}
+  else files[entry.path]=entry.bytes;
+ }
+ const portable={schema:bundle.schema,projectId:bundle.projectId,root:bundle.root,files};
+ let reads=0;const reader=await e.n.authoringProjectPackage.open({...portable,files:undefined,readObject:async path=>{reads++;return files[path];}});
+ assert.equal(reads,1);const counts=reader.historyCounts();assert.ok(counts.undo>128);assert.equal(reads,1);
+ const before=reads;assert.equal((await reader.readHistory('undo',{offset:128,limit:1})).length,1);assert.ok(reads-before<counts.undo);
+ assert.ok(await reader.getReceipt('page-139'));const materialized=await reader.materialize();assert.deepEqual(materialized,e.n.authoringProject.getSnapshot());
+ assert.deepEqual(e.n.authoringProjectPackage.decode(portable),materialized);reader.close();
+});
+test('deep document dependencies validate iteratively and cyclic edits remain atomic',async()=>{
+ const {createAuthoringProjectStore}=await import('../../src/core-domains/authoring/project/store.js');let value;const p=createAuthoringProjectStore({read:()=>value,write:v=>value=v});
+ p.registerKind({id:'link',version:1,normalize:c=>c,dependencies:c=>c.parent?[{id:c.parent,kind:'link',revision:'latest'}]:[]});
+ p.registerOperation({id:'link.batch',domainPath:'n:authoring:project',execute(tx,args){for(let i=0;i<args.count;i++)tx.put({id:'d'+i,kind:'link',content:{parent:i+1<args.count?'d'+(i+1):null}});}});
+ p.registerOperation({id:'link.close',domainPath:'n:authoring:project',execute(tx){const d=tx.get('d11999');tx.put({...d,content:{parent:'d0'}},d.revision);}});
+ p.execute({requestId:'deep',epoch:p.context().epoch,operations:[{id:'link.batch',args:{count:12000}}]});assert.equal(p.listDocuments().length,12000);
+ const before=p.context();assert.throws(()=>p.execute({requestId:'cycle',epoch:before.epoch,operations:[{id:'link.close',args:{}}]}),{code:'AUTHORING_DEPENDENCY_CYCLE'});assert.deepEqual(p.context(),before);
+});
+test('static game directory uses hashed chunks, exact Unicode and index-last readiness',async()=>{
+ const {exportGameFiles}=await import('../../kits/simulation/configured-scene-runtime-kit/export.js');
+ const data={title:'Lightkeeper </script> 海 🌊',packet:{values:Array.from({length:500},(_,i)=>i)},settings:{},bindings:{}};
+ const entries=[...exportGameFiles(data,'globalThis.NexusSceneGame={boot(){}}',{chunkBytes:127,licenses:[{name:'nexusengine',text:'license'}]})];
+ assert.equal(entries.at(-1).path,'index.html');const manifest=JSON.parse(new TextDecoder().decode(entries.at(-2).bytes));const files=new Map(entries.map(e=>[e.path,e.bytes]));
+ const parts=manifest.chunks.map(ref=>{assert.equal(digest(files.get(ref.path)).slice(7),ref.sha256);return files.get(ref.path);});
+ assert.deepEqual(JSON.parse(Buffer.concat(parts).toString('utf8')),data);for(const[path,ref]of Object.entries(manifest.files))assert.equal(digest(files.get(path)).slice(7),ref.sha256);
+ assert.ok(new TextDecoder().decode(files.get('index.html')).includes('Integrity check failed'));assert.throws(()=>exportGameFiles(data,'',{}));
+});
+test('runtime composition accepts key-order roundtrips but rejects changed capabilities',async()=>{
+ const {compositionFor}=await import('../../kits/simulation/configured-scene-runtime-kit/composition.js');
+ const {createSceneRuntime}=await import('../../kits/simulation/configured-scene-runtime-kit/runtime.js');
+ const {jsonChunks}=await import('../../src/core-domains/authoring/persistence/json-chunks.js');
+ const data={title:'Portable runtime',settings:{bounds:12,goal:1,seconds:60,mode:'proximity'},bindings:{},kits:[],composition:compositionFor({}).tree};
+ const roundtrip=JSON.parse(Buffer.concat([...jsonChunks(data,256)]).toString('utf8'));
+ assert.doesNotThrow(()=>createSceneRuntime(roundtrip,{}));roundtrip.composition.nodes[0].config={unexpected:true};
+ assert.throws(()=>createSceneRuntime(roundtrip,{}),/Saved capabilities differ/);
+});
+test('scene projects exceed former aggregate ceilings without rewriting unchanged compositions',async()=>{
+ const {SceneProject}=await import('../../kits/simulation/configured-scene-runtime-kit/project.js');
+ const p=new SceneProject();p.create('Larger project');const id=p.addObject('box');p.savePrefab(id);
+ p.updateMeta(m=>{const item=m.prefabs[0];m.prefabs=Array.from({length:120},(_,i)=>({...structuredClone(item),id:'prefab-'+i}));});
+ const main=p.sceneId,assembly=structuredClone(p.project.getDocument(main).content),seed=assembly.nodes[0];
+ assembly.nodes=Array.from({length:900},(_,i)=>({...structuredClone(seed),id:'object-'+i,name:'Placement '+i}));p.execute([p.assemblyOperation(assembly)]);
+ for(let i=1;i<40;i++)p.addScene('Region '+i);
+ assert.equal(p.meta.scenes.length,40);assert.equal(p.meta.prefabs.length,120);assert.equal(p.nodes(main).length,900);
+ const before=p.project.getDocument('composition-'+main).revision,m=structuredClone(p.meta);m.title='Renamed large project';const receipt=p.execute([p.metaOperation(m)]);assert.equal(receipt.results.length,1);assert.equal(p.project.getDocument('composition-'+main).revision,before);
+ const composition=p.project.getDocument('composition-'+main),bad=structuredClone(composition.content);bad.nodes[0].registryId='missing-kit';assert.throws(()=>p.execute([{id:'domain-composition.set',args:{id:composition.id,expectedRevision:composition.revision,content:bad}}]),{code:'AUTHORING_INVALID_COMPOSITION'});
+ const restored=new SceneProject();await restored.load(p.snapshot());assert.equal(restored.nodes(main).length,900);assert.equal(restored.meta.scenes.length,40);assert.equal(restored.meta.prefabs.length,120);
 });

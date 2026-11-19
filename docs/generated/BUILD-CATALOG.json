@@ -5179,7 +5179,7 @@
     "./domains/build/toolchain/toolchain-resolution": "./src/core-domains/build/toolchain/kits/toolchain-resolution-kit/index.js",
     "./domains/build/toolchain/toolchain-source": "./src/core-domains/build/toolchain/kits/toolchain-source-kit/index.js"
   },
-  "registryHash": "917cf7aa3780539a410fc3928ffe5678aa5187e0b1542cd2d0938a6ab6547884",
+  "registryHash": "2a5bfcaad27820b9b520e1d048b4c45a99840e1be03e10b1efeee4992874d95b",
   "schema": "nexusengine.build-catalog/1",
   "sourceFiles": [
     {
@@ -5644,7 +5644,7 @@
     },
     {
       "path": "src/core-domains/build/index.js",
-      "sha256": "d0b8e2d8475e3f8fdb6703a2cd6aade1a156e52dea7db966ce9ee608442dec71"
+      "sha256": "30bdaa9a3a36a14a25cfe277c67559e51477ba6f22d5537e82f39fbf3560dabf"
     },
     {
       "path": "src/core-domains/build/ir/index.js",
@@ -6123,6 +6123,10 @@
       "sha256": "7644bd03e3fcb019c9360a263ee59f8657019bded134e79d4acd180c74ba5d04"
     },
     {
+      "path": "src/core-domains/build/target/android-package.js",
+      "sha256": "94355c7ddf4321123b17195af75272985aadc2c8b9859cfdc4b1de55826ea9d1"
+    },
+    {
       "path": "src/core-domains/build/target/android-xr/index.js",
       "sha256": "97997f8e4abe479543834cb76f267607893475bfd5737f4bbfc669870dc85281"
     },
@@ -6140,7 +6144,7 @@
     },
     {
       "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/services.js",
-      "sha256": "ac6ac920bf90cbcc0a98c06332af13f35c31b1b89e6350383524c9b7c2708a4a"
+      "sha256": "c5daed33ecab27299d95fffc90346b69df3b671d65c767d5bf13390b366e26f2"
     },
     {
       "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/sources.json",
@@ -6415,8 +6419,16 @@
       "sha256": "a96f78f653e5b1b34388313ee06346d0d1eb4f61fe3976e50d13d552ed19a825"
     },
     {
+      "path": "src/core-domains/build/tests/android-package.mjs",
+      "sha256": "49d16d485a1284546ab7278c3aab3b388f616d5b4e1d4b6a5146c45697813dee"
+    },
+    {
+      "path": "src/core-domains/build/tests/android-toolchain.mjs",
+      "sha256": "fe5b4833c5a69cbd0ca40b19c11470b7b3cfd2c44d795c1d436c26ddbf7f42b6"
+    },
+    {
       "path": "src/core-domains/build/tests/cli-contract.mjs",
-      "sha256": "365b8b0a088cda5d8ff04e5a895f37e36ebad5907661fc6efaba85813d209a9a"
+      "sha256": "3d72f3c921302379f53d029927e94ed2113429239b710439301d12e9fd8cf47a"
     },
     {
       "path": "src/core-domains/build/tests/dependency-resolution.mjs",
@@ -6492,7 +6504,7 @@
     },
     {
       "path": "src/core-domains/build/tests/multi-target.mjs",
-      "sha256": "7995cb5bdc018921ee44089c67b8c096c1b9214889250d111cf564fac5487d77"
+      "sha256": "49302fbb992c448bfacbf6ae801f39f5242c14b8ab463bc186bf234d15b05e58"
     },
     {
       "path": "src/core-domains/build/tests/native-lowering.mjs",
@@ -6567,6 +6579,10 @@
       "sha256": "67f6d2eaf5b8a6bf31ac6087563532e276f177ba71175c044da62cae8f7c518f"
     },
     {
+      "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/android-profile.js",
+      "sha256": "63964fddecd6130800f9e7b8976db61c5fc09864659f59edd8393db0141b8234"
+    },
+    {
       "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/contracts.js",
       "sha256": "c0185da9d15769756600356e7e1d3b9ed37f9748ceac8c5147e39dab9cfaa024"
     },
@@ -6580,7 +6596,7 @@
     },
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/services.js",
-      "sha256": "c9726b69d7854196897ef0dee75131b5852c88adf0a2f1a69908f7bf02d3a99a"
+      "sha256": "4c27be6c62698a4abd282c7f9b4c33860470a6458c0a09fa88de79447e1cb1f8"
     },
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/sources.json",
@@ -6589,6 +6605,10 @@
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/state.js",
       "sha256": "4a9844213cef6d6317a8202c68297a9a18912afb77d7830505ecd0d8f8c4df31"
+    },
+    {
+      "path": "src/core-domains/build/toolchain/kits/toolchain-provision-kit/android-sdk.js",
+      "sha256": "5c95b76ef33b8d793c27af369e466066a05d83d0b0075af0f249b6500e75fcab"
     },
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-provision-kit/contracts.js",
@@ -6604,7 +6624,7 @@
     },
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-provision-kit/services.js",
-      "sha256": "4d361ce40a26184347872a683e5e6f35b038dc7064cf0375ec7d86db631afeef"
+      "sha256": "52385c67339be14cb52839b05dda7c2e6daa79054ee9100781a7a87c95ee4bfe"
     },
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-provision-kit/sources.json",

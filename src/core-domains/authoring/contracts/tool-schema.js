@@ -14,6 +14,21 @@ const tuple = (n) => ({
   }),
   ids = { type: "array", uniqueItems: true, items: text },
   object = { type: "object" };
+// Discoverable contracts mirror the existing native normalizers. They describe
+// portable authored data; host/provider schema restrictions belong in adapters.
+const closed=(properties,required=[])=>({type:'object',properties,required,additionalProperties:false});
+const nullable=value=>({anyOf:[value,{type:'null'}]});
+const ranged=(min,max)=>({type:'number',minimum:min,maximum:max});
+const transform=closed({translation:tuple(3),rotation:{...tuple(4),description:'Quaternion [x,y,z,w], not Euler angles.'},scale:tuple(3)});
+const textureBinding=closed({imageId:text,uvSet:{type:'integer',enum:[0]},wrapS:{enum:['REPEAT','CLAMP_TO_EDGE','MIRRORED_REPEAT']},wrapT:{enum:['REPEAT','CLAMP_TO_EDGE','MIRRORED_REPEAT']},magFilter:{enum:['LINEAR','NEAREST']},minFilter:{enum:['LINEAR','NEAREST']}},['imageId']);
+const graphNode={anyOf:[
+ closed({id:text,type:{enum:['constant']},value:tuple(4)},['id','type','value']),
+ closed({id:text,type:{enum:['checker','noise']},scale:ranged(0.001,10000),seed:{type:'integer',minimum:0,maximum:4294967295},a:tuple(4),b:tuple(4)},['id','type','scale','a','b']),
+ closed({id:text,type:{enum:['multiply','mix']},a:text,b:text,factor:ranged(0,1)},['id','type','a','b'])
+]};
+const materialContent=closed({baseColor:{...tuple(4),items:ranged(0,1)},metallic:ranged(0,1),roughness:ranged(0,1),emissive:{...tuple(3),items:ranged(0,1)},normalScale:ranged(0,10),occlusionStrength:ranged(0,1),alphaMode:{enum:['OPAQUE','MASK','BLEND']},alphaCutoff:ranged(0,1),doubleSided:{type:'boolean'},textures:closed(Object.fromEntries(['baseColor','metallicRoughness','normal','occlusion','emissive'].map(key=>[key,textureBinding]))),graph:nullable(closed({nodes:{type:'array',maxItems:256,items:graphNode},output:text},['nodes','output']))});
+const assemblyNode=closed({id:text,name:text,parent:nullable(text),transform,meshId:nullable(text),materials:ids,rigId:nullable(text),skinId:nullable(text),shapeId:nullable(text),animationIds:ids,visible:{type:'boolean'},export:{type:'boolean'},collection:text},['id','name']);
+const assemblyContent=closed({nodes:{type:'array',maxItems:100000,items:assemblyNode},units:closed({metersPerUnit:ranged(1e-6,1e6),upAxis:{enum:['Y']},handedness:{enum:['right']}},['metersPerUnit','upAxis','handedness']),variants:{type:'array',items:closed({id:text,visibleNodes:ids},['id','visibleNodes'])},cameras:{type:'array',items:closed({id:text,nodeId:text,yfov:ranged(0.001,Math.PI-0.001),near:ranged(1e-6,1e9),far:ranged(1e-6,1e12)},['id','nodeId','yfov','near','far'])},lights:{type:'array',items:closed({id:text,nodeId:text,type:{enum:['directional','point','spot']},color:{...tuple(3),items:ranged(0,1)},intensity:ranged(0,1e9),range:ranged(1e-6,1e9)},['id','nodeId','type','color','intensity'])}},['nodes']);
 const requiredByOperation = {
   'code.set':['id','content'],
   'code.delete':['id','expectedRevision'],
@@ -239,6 +254,9 @@ export function authoringToolInputSchema(id, fields) {
                       : text,
       ]),
     );
+  if(id==='material.set'&&properties.content)properties.content=materialContent;
+  if(id==='assembly.set'&&properties.content)properties.content=assemblyContent;
+  if(id==='assembly.node'&&properties.node)properties.node=assemblyNode;
   if(id.startsWith('code.')){
     if(properties.edits)properties.edits={type:'array',maxItems:10000,items:{type:'object',required:['start','end','text'],additionalProperties:false,properties:{start:{type:'integer',minimum:0},end:{type:'integer',minimum:0},text:{type:'string'}}}};
     if(properties.documents)properties.documents={type:'array',minItems:1,maxItems:256,items:{type:'object'}};
