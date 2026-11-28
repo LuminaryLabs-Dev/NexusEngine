@@ -114,3 +114,7 @@ Own canonical headless creation, import, editing, validation, persistence and pu
 - Duplicate install: Return the installed Authoring API without duplicate state or systems.
 - Snapshot: Serialize Authoring state and descriptors.
 - Reset: Restore the configured Authoring baseline.
+
+## Indexed package access
+
+See [indexed and chunked packages](../../../docs/AUTHORING-PACKAGES.md) for the existing Persistence Kits’ v1/v2 readers, explicit chunked saves, host compatibility and remaining lazy-store limitations.
