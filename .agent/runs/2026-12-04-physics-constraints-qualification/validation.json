@@ -1,0 +1,63 @@
+{
+  "runId": "2026-12-04-physics-constraints-qualification",
+  "baseline": {
+    "repository": "LuminaryLabs-Dev/NexusEngine",
+    "branch": "main",
+    "sha": "e26a7bc19cd8b91834ac7373fcd0fe6c1c27898e",
+    "packageVersion": "0.0.4"
+  },
+  "environment": {
+    "node": "v22.16.0",
+    "npm": "10.9.2",
+    "repositoryCheckout": false,
+    "githubDns": "unavailable",
+    "engineHost": "unavailable"
+  },
+  "sandboxRunnerHarness": [
+    {
+      "id": "syntax",
+      "status": "passed",
+      "command": "node --check scripts/test-physics-constraints.mjs",
+      "scope": "isolated harness script"
+    },
+    {
+      "id": "process-order-and-exit-propagation",
+      "status": "passed",
+      "command": "node scripts/test-physics-constraints.mjs",
+      "scope": "four temporary fixture scripts; not repository tests"
+    }
+  ],
+  "repositoryValidation": [
+    {
+      "id": "physics-constraints-descriptors",
+      "status": "pending",
+      "command": "node tests/core-domains/core-physics-constraints-descriptors.mjs"
+    },
+    {
+      "id": "physics-constraints-registry",
+      "status": "pending",
+      "command": "node tests/core-domains/core-physics-constraints-registry.mjs"
+    },
+    {
+      "id": "physics-constraints-integration",
+      "status": "pending",
+      "command": "node tests/core-domains/core-physics-constraints-integration.mjs"
+    },
+    {
+      "id": "physics-constraints-public",
+      "status": "pending",
+      "command": "node tests/core-domains/core-physics-constraints-public.mjs"
+    },
+    {
+      "id": "strict-core-catalogue",
+      "status": "pending",
+      "command": "node scripts/generate-core-catalog.mjs --check"
+    }
+  ],
+  "protected": {
+    "githubActions": "unchanged",
+    "draftPullRequest4": "untouched",
+    "agentTarget": "untouched",
+    "releasePublication": "not-authorized"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "runId": "2026-12-04-physics-constraints-qualification",
+  "workspace": null,
+  "taskId": null,
+  "sessionId": null,
+  "goal": "goal.md",
+  "validation": "validation.json",
+  "report": "report.md",
+  "workspaceNote": "No Engine production host, Nexus Engine Kit CLI, MCP task/session API, or repository checkout is exposed in this session. The container sandbox has a tested isolated runner harness but cannot resolve github.com. GitHub connector access is used for repository inspection and writes. No Engine task/session IDs are fabricated."
+}
