@@ -1,36 +1,38 @@
-# Physics Constraints qualification preflight
+# Physics Constraints qualification evidence audit
 
 ## Baseline
 
 - Repository: `LuminaryLabs-Dev/NexusEngine`
-- Branch: `main`
+- Starting branch: `main`
 - Starting SHA: `e26a7bc19cd8b91834ac7373fcd0fe6c1c27898e`
-- Package version: `0.0.4` (must remain unchanged)
-- Release target: qualify the existing 0.0.5 development state; do not publish.
+- Package version: `0.0.4`
+- Target: qualify the existing 0.0.5 development state without assigning a new version or publishing a release.
 
 ## Goal
 
-Run the four existing Physics Constraints test suites on the current main source before the strict core-catalogue gate, without weakening or bypassing that gate.
+Establish the actual test evidence and remaining 0.0.5 proof requirements for Physics Constraints. Preserve existing implementation unless a reproducible failure or a concrete missing requirement justifies a change.
 
-## Authorized scope
+## Scope
 
-- Add an explicit `test:physics:constraints` npm script.
-- Make `core:check` execute that focused test script before the strict catalogue check.
-- Preserve all existing test files and release records.
-- Record current-main CI evidence and continue only from observed results.
+- Audit current and historical GitHub Actions evidence.
+- Compare the tested commit with the current main baseline for Physics source, tests, package exports and dependencies.
+- Preserve the four existing Constraints suites and their existing full-suite registration.
+- Reconcile the 12 Kits against the seven qualification gates: contract, implementation, lifecycle, proof, composition, documentation and release/package integrity.
+- Identify missing documentation and consumer proof without prematurely marking the package complete.
+
+## Protected state
+
+- Do not change GitHub Actions.
+- Do not change package or release version numbers.
+- Do not publish a release.
+- Preserve draft PR #4.
+- Preserve `.agent/target.md`, which belongs to separate Agora work.
+- Preserve all existing 0.0.4–0.0.5 development history.
 
 ## Acceptance
 
-1. Each existing test runs in its own Node process and a nonzero exit stops the runner.
-2. `npm run core:check` executes the four focused suites before `generate-core-catalog.mjs --check`.
-3. The push-triggered CI log records the four test results against the resulting main SHA.
-4. The strict catalogue gate remains fail-closed while the Constraints package is unproven.
-5. No version bump, release publication, GitHub Actions edit, PR #4 change, or unrelated target-file change occurs.
-
-## Next work after this preflight
-
-- Inspect the exact CI output.
-- Repair only failures reproduced by the focused tests.
-- Complete the missing Constraints migration documentation.
-- Reconcile per-Kit evidence and package readiness only after validation.
-- Continue through the remaining Physics, Render, provider, integration, consumer, and release gates.
+1. Test evidence is classified accurately as exact-SHA, source-equivalent, historical or pending.
+2. The normal CI workflow and the separate 0.0.5 package-proof gate are not conflated.
+3. No production source change is made without a reproduced defect or a demonstrated acceptance gap.
+4. The missing Constraints migration documentation is identified and completed before package documentation proof is promoted.
+5. The 84 outstanding atomic actions remain pending until each has traceable evidence.
