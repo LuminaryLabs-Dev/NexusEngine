@@ -520,6 +520,13 @@
     "./runtime-kit": "./src/runtime-kit.js"
   },
   "scripts": {
+    "qualify:inventory": "node scripts/qualify-version.mjs inventory",
+    "qualify:dependencies": "node scripts/qualify-version.mjs dependencies",
+    "qualify:coverage": "node scripts/qualify-version.mjs coverage",
+    "qualify:evidence": "node scripts/qualify-version.mjs evidence",
+    "qualify:regression": "node scripts/qualify-version.mjs regression",
+    "qualify:release": "node scripts/qualify-version.mjs release",
+    "qualify:self-test": "node --test tests/qualification-inventory.mjs",
     "automation:preflight": "node scripts/automation-preflight.mjs",
     "boundaries:check": "node scripts/check-core-boundaries.mjs",
     "core:generate": "node scripts/generate-core-catalog.mjs",

@@ -1,0 +1,10 @@
+{
+  "version": "0.0.5",
+  "baselineCommit": "e964a4dc6921053acd465468f47fdce00b6110de",
+  "blobs": {
+    "master-matrix.jsonl": "e9706d6f5e7949610323531907ab8cfe527bf7c7",
+    "feature-matrix.jsonl": "34a0369864de88392b0ac23d140818e0bd31afc9"
+  },
+  "expected": { "master": 74, "detail": 3343, "packages": 67, "kits": 461, "actions": 3268, "additional": 41 },
+  "releaseGates": ["source-freeze", "feature-validation", "actual-physics-providers", "actual-render-providers", "composition-and-mcp", "clean-package-consumer", "the-open-above", "documentation", "hosted-checks", "sensitive-data-scan", "clean-candidate-history", "test-change-review", "release-approval"]
+}
