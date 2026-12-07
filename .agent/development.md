@@ -1,40 +1,20 @@
 # Engine-backed repository development
 
-Status: active. The Editor controller requirement and completion tracker are retired.
+Use the existing Engine Agent task/session and optional production host; no replacement controller, tracker, or runtime layer is required.
 
-## 1. Start or resume
+1. Read AGENTS.md, the current authorized goal, applicable source and relevant entries in lesson.json; preserve unrelated targets.
+2. Execute the existing workflow in an untracked workspace (including .agent/runs/ if necessary), retaining transient goal, plan, task/session IDs, command records and checkpoints only while work is active or blocked.
+3. Validate actual source, tests, installed consumers and required artifacts; retain essential proof outside transient state at a stable reference with source identity and hashes, and keep release matrices and project requirements authoritative.
+4. At a meaningful completed, partial or blocked outcome, append one JSON object to records/outcomes-0001.jsonl (or the current numbered shard): id, status, a single-sentence summary, and evidence/source references; do not append for routine steps or duplicate results.
+5. Add or refine a lesson in lesson.json only when the outcome teaches reusable engineering knowledge; cite the outcome ID and consolidate duplicate lessons rather than copying a workflow.
+6. Verify evidence is recoverable before discarding completed temporary workflow records; keep unresolved work recoverable locally, and never commit raw workflow packets, logs, plans, stage receipts or new run directories.
 
-Read `AGENTS.md` and the current request. Reuse the applicable run folder. Read `.agent/target.md` only as an applicable task input; preserve it when unrelated. Store the task-specific goal and acceptance criteria in the run's `goal.md`.
+## Records
 
-Record the existing Engine host workspace and Agent task/session IDs in `run.json`. Bind that workspace using the optional Engine production host, Nexus Engine Kit, MCP or CLI; discover available operations. Use the existing task/session APIs rather than creating another controller. Filesystem host state persists under the recorded workspace's `.nexus-engine-kit/`; retain its object store with the checkpoint. Do not copy large geometry or full logs into Agent working context.
+- [Outcome records](records/outcomes-0001.jsonl) are the single logical historical outcome collection; rotate to a new numbered UTF-8 JSONL shard at 10 MB and retrieve relevant lines only.
+- [Lessons](lesson.json) is the single deduplicated lesson collection.
+- Historical migration: all 57 former run folders are indexed in the outcome shard; their exact original files are recoverable at [pinned Git history](https://github.com/LuminaryLabs-Dev/NexusEngine/tree/5e9d6e260febd165c8779879e2858375c7ff98cc/.agent/runs) or via `git show 5e9d6e260febd165c8779879e2858375c7ff98cc:<original-path>`. The archive commit is an ancestor, not a new copy or branch. These recorded historical results are not current-SHA qualification.
+- The configured-scene runtime's existing manifest directly references .agent/runs/2026-10-24-drift-runtime/validation.json; retain this exact proof file until a separately validated manifest migration relocates it. No new permanent workflow records.
+- Older evidence and integration ledgers retain original relative references; resolve removed run paths against the pinned archive commit. Do not rewrite historical evidence or release acceptance gates.
 
-## 2. Execute and verify
-
-Find the owning Domain and Kit, inspect composition, make the authorized change and run relevant existing checks. Record commands, exit codes, source/distribution identity and evidence paths/hashes in the run folder. Use Engine task dependencies and session handoffs for progress. Failure or missing evidence keeps the affected work unfinished. Revise dependent work when its inputs change.
-
-A successful receipt proves that its specific operation ran. External test results must be checked against the actual validator output and referenced explicitly; a status call cannot serve as proof that tests passed. Task completion is progress state, not an independent validation verdict. Review images or gameplay when required by the goal.
-
-## 3. Handoff and completion
-
-Persist Engine state through the selected host. On reopen, read the same task/session and verify its evidence references. Record blockers and next actions explicitly. Finish only after acceptance checks pass and the report identifies material limits. Keep commit/push/release authorization separate from validation.
-
-Current integration run: `runs/2026-10-23-integration-commit/`; workspace and task/session IDs are in its `run.json`. Previous retirement evidence remains historical.
-
-## 4. History
-
-The old tracker and contract are archived at `archive/2026-10-23-editor-controller/` with SHA-256 preservation records. Existing historical run state is unchanged. Historical `nexus-editor` routes and historical completion claims are not current instructions. The Editor remains an optional consumer; this retirement does not remove Editor product features or build capabilities.
-
-
-## Optional Worker-driven repository development
-
-The goal-bound Worker controller provides a higher-level route for bounded
-outcomes using existing Engine task/session state and retained evidence.
-Continue to bootstrap through AGENTS.md and this guide, preserve the active
-`.agent/runs/<run-id>/` handoff, and use the canonical Agent Graph and Goal
-for goal-map authority. Do not create a replacement tracker or controller.
-
-Workers can pursue eligible goals, delegate independent subtasks with
-evidence-linked context, or wait for dependencies. Source modifications still
-run through authorized host operations and exact revision checks. A child
-receipt never proves the parent's full acceptance. Adopt this route as default
-only after installed-composition, recovery, and task-specific validation pass.
+The original retired Editor tracker remains historical. Preserve the Engine Agent runtime and current authorization boundaries; task completion is not proof of correctness. No publication or ref mutation follows from a successful check.

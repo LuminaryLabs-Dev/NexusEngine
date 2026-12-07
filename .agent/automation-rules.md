@@ -4,7 +4,7 @@ Status: active
 
 ## Before Running
 
-- Read `AGENTS.md`, `.agent/start-here.md`, `.agent/development.md` and the applicable run goal. Resume Engine task/session state from the recorded workspace; the old tracker is historical only.
+- Read `AGENTS.md`, `.agent/start-here.md`, `.agent/development.md` and the applicable temporary goal. Resume Engine task/session state from the recorded workspace; the old tracker is historical only.
 - Run `npm run automation:preflight` before writing an automation packet.
 - Prefer current source, tests, and canonical docs over packet history.
 
@@ -28,7 +28,7 @@ Status: active
 - Name what was inspected and the exact command, file, or public URL.
 - Preserve failures and identify one next repair.
 - A suggestion is not an implementation decision.
-- Generated packets are evidence, not current architecture.
+- Use temporary packets for execution; retain only required evidence and the compact outcome/lesson records defined in development.md. Do not commit raw workflow packets.
 
 ## Priority
 

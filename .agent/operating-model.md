@@ -1,22 +1,7 @@
 # NexusEngine Agent Operating Model
 
-Status: active
+Use existing Engine task/session state and authorized host workspaces for temporary execution, and the existing canonical requirements, source and test evidence for correctness.
 
-Agents gather live evidence, follow the Core ownership gate, and write concise
-results into the repository without silently changing architecture.
+Durable development knowledge is limited to the compact outcome JSONL shards and the single lesson.json; do not persist workflow stage packets or duplicate lessons. Existing automation manifests, required operational state, release matrices and independent evidence remain authoritative within their own scopes. See [development.md](development.md).
 
-## Outputs
-
-- `state/automation/`: manifests, lane prompts, trackers, and packets
-- `state/automation/*/knowledge_nodes/`: reusable evidence-backed lessons
-- `memory.md`: durable current decisions only
-- `.agent/CHANGE_LOG.md`: agent-operating-layer changes
-
-## Scope
-
-Track NexusEngine Core, NexusEngine-Kits, experiments and games, public package
-consumption, and runtime risks.
-
-Do not turn suggestions into implementations. Do not direct work to the retired
-ProtoKit workflow. Use `docs/KIT-OWNERSHIP.md` to route every production
-capability.
+Do not turn suggestions into implementations or direct work to the retired ProtoKit workflow. Use docs/KIT-OWNERSHIP.md for production ownership.

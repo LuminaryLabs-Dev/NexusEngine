@@ -1,1 +1,0 @@
-Verify current authoring implementation

@@ -1,3 +1,0 @@
-# Guided Development Report
-
-Pending.

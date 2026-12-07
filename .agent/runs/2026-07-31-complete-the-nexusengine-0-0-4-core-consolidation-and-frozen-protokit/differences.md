@@ -1,3 +1,0 @@
-# Observed Differences
-
-Pending.

@@ -1,1 +1,0 @@
-Verify current constraints implementation

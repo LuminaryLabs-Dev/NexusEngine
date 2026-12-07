@@ -40,7 +40,7 @@ An old full engine installation or broad Graphics snapshot is not implicitly con
 
 ## Scope and evidence
 
-The run record is `.agent/runs/2026-10-18-render-ownership-migration/`. It contains the original focused baseline, path mapping, preservation hashes and current validation results. The shared `.agent/target.md` and tracker remain assigned to the separate build-provider work. The required guided-development controller was unavailable in the local Editor checkout; these are direct execution records, not controller receipts.
+The run record is [historical evidence](https://github.com/LuminaryLabs-Dev/NexusEngine/tree/5e9d6e260febd165c8779879e2858375c7ff98cc/.agent/runs/2026-10-18-render-ownership-migration/). It contains the original focused baseline, path mapping, preservation hashes and current validation results. The shared `.agent/target.md` and tracker remain assigned to the separate build-provider work. The required guided-development controller was unavailable in the local Editor checkout; these are direct execution records, not controller receipts.
 
 Core generation uses `--allow-pending` because the existing Authoring manifest includes pending proof. This does not promote that proof. The full suite and broad boundary gates remain subject to the unrelated failures recorded in the validation report. Native/browser rendering and performance were not exercised: no renderer or host implementation changed.
 

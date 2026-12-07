@@ -31,3 +31,6 @@ memory.md
 # Local audit and Engine Kit evidence
 Auditor/runs/
 .nexus-engine-kit/
+
+# Temporary Engine workflow state (existing tracked proof exception stays tracked)
+/.agent/runs/

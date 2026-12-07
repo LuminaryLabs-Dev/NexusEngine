@@ -1,0 +1,88 @@
+{
+  "lessons": [
+    {
+      "id": "L-ownership",
+      "topic": "ownership",
+      "lesson": "Keep one mutable state owner per capability and let specialist Kits normalize inputs rather than maintain competing databases.",
+      "source": "2026-08-08-nexusengine-0-0-5-physics-render-master-cycle-020"
+    },
+    {
+      "id": "L-provider-boundaries",
+      "topic": "provider-boundaries",
+      "lesson": "Keep concrete solver algorithms, GPU handles, platform execution and provider repair outside portable Core contracts.",
+      "source": "2026-08-08-nexusengine-0-0-5-physics-render-master-cycle-022"
+    },
+    {
+      "id": "L-determinism",
+      "topic": "determinism",
+      "lesson": "Test exact operation replay, changed-content rejection, rollback and snapshot recovery at the installed public API.",
+      "source": "2026-08-08-nexusengine-0-0-5-physics-render-master-cycle-008"
+    },
+    {
+      "id": "L-generated-surfaces",
+      "topic": "generated-surfaces",
+      "lesson": "Regenerate manifest-derived outputs after source changes and rerun freshness checks rather than manually patching generated surfaces.",
+      "source": "2026-08-05-nexusengine-0-0-5-physics-render-cycle-003"
+    },
+    {
+      "id": "L-installed-proof",
+      "topic": "installed-proof",
+      "lesson": "Qualify a capability through a clean packed consumer rather than relying on source imports or sibling aliases.",
+      "source": "2026-10-09-physics-first-slice"
+    },
+    {
+      "id": "L-proof-scope",
+      "topic": "proof-scope",
+      "lesson": "Do not treat source inspection, simulated providers or historical passing checks as exact-candidate runtime qualification.",
+      "source": "2026-12-07-m07-qualification"
+    },
+    {
+      "id": "L-baseline-regression",
+      "topic": "baseline-regression",
+      "lesson": "Reproduce a suspected regression on unchanged baseline source before rewriting code or adding a new runner.",
+      "source": "2026-12-04-physics-constraints-qualification"
+    },
+    {
+      "id": "L-memory",
+      "topic": "memory",
+      "lesson": "Use bounded hot state, content-addressed history and streaming persistence instead of retaining repeated whole-state copies.",
+      "source": "2026-10-23-streaming-saves"
+    },
+    {
+      "id": "L-integration",
+      "topic": "integration",
+      "lesson": "Preserve concurrent and unrelated changes before resolving conflicts or publishing a scoped candidate.",
+      "source": "2026-10-26-main-reconciliation"
+    },
+    {
+      "id": "L-authorization",
+      "topic": "authorization",
+      "lesson": "Separate task progress, evidence verdicts and authorization for source mutation or publication.",
+      "source": "2026-10-28-worker-ledger-publish"
+    },
+    {
+      "id": "L-build-targets",
+      "topic": "build-targets",
+      "lesson": "Reconcile provider registration and target selection contracts before assuming a registered external target is usable.",
+      "source": "2026-10-17-external-build-providers"
+    },
+    {
+      "id": "L-tooling",
+      "topic": "tooling",
+      "lesson": "Use existing Engine task and session APIs for temporary workflow state without introducing a replacement controller.",
+      "source": "2026-10-23-controller-retirement"
+    },
+    {
+      "id": "L-gui-coverage",
+      "topic": "gui-coverage",
+      "lesson": "Factory importability and catalog visibility do not establish usable per-Kit GUI operations or settings.",
+      "source": "nexus-studio-kit-coverage-20261025"
+    },
+    {
+      "id": "L-graphics",
+      "topic": "graphics",
+      "lesson": "Keep resident immutable resource payloads separate from instance updates and bound output ownership to avoid allocation growth.",
+      "source": "2026-10-27-graphics-efficiency"
+    }
+  ]
+}

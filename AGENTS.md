@@ -7,10 +7,10 @@ This file defines how agents must work inside NexusEngine.
 For every planning, implementation, repair, promotion or validation task:
 
 1. Read this file and `.agent/development.md`.
-2. Read the current user request and the applicable target. Preserve `.agent/target.md` when it belongs to another task; record this task's goal under `.agent/runs/<run-id>/goal.md` instead.
-3. Resume the applicable Engine Agent task/session using the workspace and IDs recorded in the run's `run.json`, or create them through the existing Engine workflow APIs.
+2. Read the current user request and the applicable target. Preserve `.agent/target.md` when it belongs to another task; record this task's goal in an untracked temporary workspace instead.
+3. Resume the applicable Engine Agent task/session using the temporary workspace and task/session IDs, or create them through the existing Engine workflow APIs.
 4. Read the associated validation reports and evidence before claiming completion.
-5. Record plans, changes, failures, repairs, commands, results and remaining work in the run folder. Keep large artifacts outside Agent working context and reference them by path/hash.
+5. Use transient workflow records during execution; preserve only actual required evidence and a single-sentence outcome in the existing JSONL shard, plus any new deduplicated lesson in `.agent/lesson.json`. Do not commit raw workflow packets.
 6. Run checks appropriate to the actual changes. Mark work complete only when the required evidence passes; record failures, missing evidence and blockers explicitly.
 
 Engine task/session state is the execution resume point. Validation reports establish correctness. The agent selects work within the user's authority; optional hosts execute filesystem, terminal and browser actions. No Editor application, `nexus-editor` executable or separate guided-development controller is required.
@@ -185,10 +185,10 @@ On failure, preserve the evidence, revise affected work and repair it before rep
 | --- | --- |
 | `AGENTS.md`, `.agent/development.md` | Active repository development contract |
 | `.agent/target.md` | Applicable task input; preserve unrelated targets |
-| `.agent/runs/<id>/goal.md` | Task-specific goal and acceptance criteria |
-| `.agent/runs/<id>/run.json` | Workspace, Engine task/session IDs and evidence locations; a resume pointer, not a completion tracker |
+| Untracked task workspace | Temporary goal, workspace IDs and resumable progress |
 | Engine Agent task/session state | Durable progress and handoff state, persisted by the selected host |
-| `.agent/runs/<id>/` reports and evidence | Actual commands, results, hashes, failures and remaining work |
+| `.agent/records/outcomes-*.jsonl` | One sentence per meaningful outcome with evidence references |
+| `.agent/lesson.json` | Deduplicated reusable lessons |
 | `.agent/tracker.md` | Retired historical pointer; no active completion authority |
 | `.agent/archive/2026-10-23-editor-controller/` | Original instructions/tracker and preservation hashes |
 
@@ -384,11 +384,11 @@ Preserve the useful evidence sequence without requiring an Editor controller:
 read -> capture-before -> plan -> validate -> apply -> observe -> verify -> capture-after -> compare
 ```
 
-Store actual observations and test results in the run folder. Inspect visual output when applicable. Missing evidence remains missing; no task state, report heading or confidence score can convert an unexecuted check into a pass.
+Keep actual observations and required test evidence at stable references outside temporary workflow records. Inspect visual output when applicable. Missing evidence remains missing; no task state, report heading or confidence score can convert an unexecuted check into a pass.
 
 ## Resume and Completion State
 
-A resumable run records the goal, workspace, Engine task/session IDs, pending work, evidence locations, failures and next action. Keep only compact references in Agent context. Read actual reports to determine whether acceptance criteria pass.
+A resumable run temporarily records the goal, workspace, Engine task/session IDs, pending work, evidence locations, failures and next action; discard process records on closure once required proof is retained. Keep only compact references in Agent context. Read actual reports to determine whether acceptance criteria pass.
 
 The archived tracker is historical evidence. Do not resume its old controller routes or treat its completed release run as evidence for current changes.
 
@@ -406,7 +406,7 @@ Do not move concrete host execution into portable Core or create another mandato
 
 A domain kit should remain importable, installable, runnable, exportable, and disposable.
 
-Repository development uses run folders and an explicitly recorded Engine host workspace so progress and validation evidence can be resumed and audited.
+Repository development uses untracked temporary workflow state and an explicitly recorded Engine host workspace; commit only compact outcomes and deduplicated lessons, never new workflow records. See `.agent/development.md` for the archive and evidence exception.
 
 ## Reporting Requirements
 
