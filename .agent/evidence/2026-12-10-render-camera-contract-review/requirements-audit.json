@@ -1,0 +1,1003 @@
+{
+  "schema": "nexusengine.camera-contract-review/1",
+  "sourceCommit": "bd386fde911b43438af4bcacae1b56f62aeeaae8",
+  "featureMatrixBlob": "34a0369864de88392b0ac23d140818e0bd31afc9",
+  "coreCatalogBlob": "ddab746d24c2094307c06ded72815e81126c0052",
+  "package": "master-package-n-render-camera",
+  "owner": "n:camera",
+  "scope": "Source-slice execution plus static release-requirement mapping; not installed Engine or release qualification.",
+  "candidate": {
+    "status": "local-tested-not-integrated",
+    "baseBlob": "b03c6392a38fac6fdc12b659273e528f71eea360",
+    "candidateBlob": "6144f7bec19ee7be8e5f4842e1b35d176ee8b829",
+    "dependencyBlob": "f33fd7bb229c0436534394a1bde11e9eaa3d4b07",
+    "archiveName": "NexusEngine-Camera-Contract-Candidate.zip",
+    "archiveSha256": "21c7ff6979128faa5ec37463df1a462ef48a1f0cb7cfe28255904396a49d6973",
+    "patchSha256": "3d067426e74c893563b564aae0135cfc1960ac38aa3bf99ec9885aba820b8c1f",
+    "recovery": "Verified archive retained in owning project evidence folder; apply only to matching blob and execute full Engine and consumer checks before integration."
+  },
+  "execution": {
+    "node": "v22.16.0",
+    "method": "Both original source files reconstructed in an isolated sandbox and Git blob identities matched exactly. The temporary package export resolves the existing Render Contracts public canonicalizePortableValue re-export to its exact implementation; no mocked Engine API or substituted contract behavior. Source-slice tests, not full package resolution.",
+    "baseline": {
+      "passed": 16,
+      "failed": 4,
+      "tapSha256": "206ca24aa3cd1542d3e27cf3d4dcc6ec073efc7621c89c501f77c6eb473502ac"
+    },
+    "candidate": {
+      "passed": 20,
+      "failed": 0,
+      "tapSha256": "8bca67cca87a73dcc742ebf5adb3ced35779385ca57f18fe0eeada7a81eb70a5",
+      "ordinaryDifferentialCases": 1000,
+      "extremeOrientationCases": 18,
+      "differentialSha256": "46798b73ec4af1072d772949f671fe4d1de5fea9ee84d221eec5335fd8b660d0"
+    },
+    "observedFailures": [
+      "Large finite quaternion and up vectors normalize to zero when hypot overflows (two tests).",
+      "Prototype-inherited keys resolve as Kit definitions.",
+      "The shallow-frozen definition table exposes mutable nested definitions and field arrays."
+    ],
+    "candidateChanges": [
+      "Scale before normalizing only when the original magnitude overflows; preserve existing ordinary finite behavior and zero-length rejection.",
+      "Require an own string Kit ID.",
+      "Freeze each definition and its field list."
+    ]
+  },
+  "declaredGraphicsProof": {
+    "path": "tests/core-domains/core-graphics-domain-smoke.mjs",
+    "blob": "eec55ccff0784309bae6d9bf71da24f6011b8f43",
+    "explicitCameraExecutionMatches": [],
+    "note": "Declared reference is not per-Kit current runtime proof; absence of explicit matches does not establish absence of indirect coverage."
+  },
+  "kits": [
+    {
+      "id": "camera-binding-kit",
+      "owner": "n:camera",
+      "api": "renderCameraBinding",
+      "requires": [
+        "n:render",
+        "render:provider-contract"
+      ],
+      "provides": [
+        "render:camera-binding"
+      ],
+      "factory": "createCameraBindingKit",
+      "publicSubpath": "./domains/camera/execution/camera-binding",
+      "source": [
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-binding-kit/index.js",
+          "blob": "116d4e1a96b228ef03960c967195d4e1e1c64359"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-binding-kit/contracts.js",
+          "blob": "75b912e8ed822900d4d1beb3aad9673172815af7"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-binding-kit/kit.manifest.js",
+          "blob": "d2f09016eaf8d974db2174ff13dbfda62367c5e8"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-kit.js",
+          "blob": "3e7e023cc0e56010ef2bd752b25be40798246a01"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-contracts.js",
+          "blob": "b03c6392a38fac6fdc12b659273e528f71eea360"
+        }
+      ],
+      "declaredProof": [
+        {
+          "path": "tests/core-domains/core-graphics-domain-smoke.mjs",
+          "blob": "eec55ccff0784309bae6d9bf71da24f6011b8f43"
+        }
+      ]
+    },
+    {
+      "id": "camera-jitter-kit",
+      "owner": "n:camera",
+      "api": "renderCameraJitter",
+      "requires": [
+        "n:render",
+        "render:provider-contract"
+      ],
+      "provides": [
+        "render:camera-jitter"
+      ],
+      "factory": "createCameraJitterKit",
+      "publicSubpath": "./domains/camera/execution/camera-jitter",
+      "source": [
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-jitter-kit/index.js",
+          "blob": "ccdb100524103d78982eb06e5297e61a76f38fd2"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-jitter-kit/contracts.js",
+          "blob": "3751edfc8a0f0d3f9bd3d9e055bea074be8f1971"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-jitter-kit/kit.manifest.js",
+          "blob": "affde5d322b5643db3a8a4abed989c9bdef0f701"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-kit.js",
+          "blob": "3e7e023cc0e56010ef2bd752b25be40798246a01"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-contracts.js",
+          "blob": "b03c6392a38fac6fdc12b659273e528f71eea360"
+        }
+      ],
+      "declaredProof": [
+        {
+          "path": "tests/core-domains/core-graphics-domain-smoke.mjs",
+          "blob": "eec55ccff0784309bae6d9bf71da24f6011b8f43"
+        }
+      ]
+    },
+    {
+      "id": "camera-projection-kit",
+      "owner": "n:camera",
+      "api": "renderCameraProjection",
+      "requires": [
+        "n:render",
+        "render:provider-contract"
+      ],
+      "provides": [
+        "render:camera-projection"
+      ],
+      "factory": "createCameraProjectionKit",
+      "publicSubpath": "./domains/camera/execution/camera-projection",
+      "source": [
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-projection-kit/index.js",
+          "blob": "81723f297c20ab934166053ec370186fc8d6501e"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-projection-kit/contracts.js",
+          "blob": "e8a6d85834d3492e66f4f2feb01f32a9211c61a2"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-projection-kit/kit.manifest.js",
+          "blob": "c4f4038665145b8a9ec967b0496478f3d0cdecd5"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-kit.js",
+          "blob": "3e7e023cc0e56010ef2bd752b25be40798246a01"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-contracts.js",
+          "blob": "b03c6392a38fac6fdc12b659273e528f71eea360"
+        }
+      ],
+      "declaredProof": [
+        {
+          "path": "tests/core-domains/core-graphics-domain-smoke.mjs",
+          "blob": "eec55ccff0784309bae6d9bf71da24f6011b8f43"
+        }
+      ]
+    },
+    {
+      "id": "camera-reprojection-kit",
+      "owner": "n:camera",
+      "api": "renderCameraReprojection",
+      "requires": [
+        "n:render",
+        "render:provider-contract"
+      ],
+      "provides": [
+        "render:camera-reprojection"
+      ],
+      "factory": "createCameraReprojectionKit",
+      "publicSubpath": "./domains/camera/execution/camera-reprojection",
+      "source": [
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-reprojection-kit/index.js",
+          "blob": "766006a80a020cfca8d51406c4057d5c80bc230b"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-reprojection-kit/contracts.js",
+          "blob": "7e4fba854a8739872b4cf9a5be0a663aff3031f8"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-reprojection-kit/kit.manifest.js",
+          "blob": "0f3ca699d69dcb1b4b1be38e7c7c82f5c1390e87"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-kit.js",
+          "blob": "3e7e023cc0e56010ef2bd752b25be40798246a01"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-contracts.js",
+          "blob": "b03c6392a38fac6fdc12b659273e528f71eea360"
+        }
+      ],
+      "declaredProof": [
+        {
+          "path": "tests/core-domains/core-graphics-domain-smoke.mjs",
+          "blob": "eec55ccff0784309bae6d9bf71da24f6011b8f43"
+        }
+      ]
+    },
+    {
+      "id": "camera-view-kit",
+      "owner": "n:camera",
+      "api": "renderCameraView",
+      "requires": [
+        "n:render",
+        "render:provider-contract"
+      ],
+      "provides": [
+        "render:camera-view"
+      ],
+      "factory": "createCameraViewKit",
+      "publicSubpath": "./domains/camera/execution/camera-view",
+      "source": [
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-view-kit/index.js",
+          "blob": "ba4bffbbc0a7ef528136b8988a79f51c317978e2"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-view-kit/contracts.js",
+          "blob": "18bedcecff807a90b980e601ea2ba869ad70b296"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-view-kit/kit.manifest.js",
+          "blob": "82fd768d35bd99f30df81df498fbdfdd30583f36"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-kit.js",
+          "blob": "3e7e023cc0e56010ef2bd752b25be40798246a01"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-contracts.js",
+          "blob": "b03c6392a38fac6fdc12b659273e528f71eea360"
+        }
+      ],
+      "declaredProof": [
+        {
+          "path": "tests/core-domains/core-graphics-domain-smoke.mjs",
+          "blob": "eec55ccff0784309bae6d9bf71da24f6011b8f43"
+        }
+      ]
+    },
+    {
+      "id": "camera-viewport-kit",
+      "owner": "n:camera",
+      "api": "renderCameraViewport",
+      "requires": [
+        "n:render",
+        "render:provider-contract"
+      ],
+      "provides": [
+        "render:camera-viewport"
+      ],
+      "factory": "createCameraViewportKit",
+      "publicSubpath": "./domains/camera/execution/camera-viewport",
+      "source": [
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-viewport-kit/index.js",
+          "blob": "cac22d191a0f67aae9d37e394c37d2fe94c7f9f8"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-viewport-kit/contracts.js",
+          "blob": "e7a9556ca59b67b37d37f9a6df4931d78f68c340"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/camera-viewport-kit/kit.manifest.js",
+          "blob": "c88b860cba34573e28abff297d6d68d37c18fe43"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-kit.js",
+          "blob": "3e7e023cc0e56010ef2bd752b25be40798246a01"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-contracts.js",
+          "blob": "b03c6392a38fac6fdc12b659273e528f71eea360"
+        }
+      ],
+      "declaredProof": [
+        {
+          "path": "tests/core-domains/core-graphics-domain-smoke.mjs",
+          "blob": "eec55ccff0784309bae6d9bf71da24f6011b8f43"
+        }
+      ]
+    },
+    {
+      "id": "multiview-camera-kit",
+      "owner": "n:camera",
+      "api": "renderMultiviewCamera",
+      "requires": [
+        "n:render",
+        "render:provider-contract"
+      ],
+      "provides": [
+        "render:multiview-camera"
+      ],
+      "factory": "createMultiviewCameraKit",
+      "publicSubpath": "./domains/camera/execution/multiview-camera",
+      "source": [
+        {
+          "path": "src/core-domains/camera/execution/kits/multiview-camera-kit/index.js",
+          "blob": "ee39de936f8a9958b05b82262f9f9c1ede05196f"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/multiview-camera-kit/contracts.js",
+          "blob": "73a0a5c3e66b0789df7ab3e262987091538e159a"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/multiview-camera-kit/kit.manifest.js",
+          "blob": "bbd6d628be695a73e9156d285a2c61ce8fe1ae43"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-kit.js",
+          "blob": "3e7e023cc0e56010ef2bd752b25be40798246a01"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-contracts.js",
+          "blob": "b03c6392a38fac6fdc12b659273e528f71eea360"
+        }
+      ],
+      "declaredProof": [
+        {
+          "path": "tests/core-domains/core-graphics-domain-smoke.mjs",
+          "blob": "eec55ccff0784309bae6d9bf71da24f6011b8f43"
+        }
+      ]
+    },
+    {
+      "id": "stereo-camera-kit",
+      "owner": "n:camera",
+      "api": "renderStereoCamera",
+      "requires": [
+        "n:render",
+        "render:provider-contract"
+      ],
+      "provides": [
+        "render:stereo-camera"
+      ],
+      "factory": "createStereoCameraKit",
+      "publicSubpath": "./domains/camera/execution/stereo-camera",
+      "source": [
+        {
+          "path": "src/core-domains/camera/execution/kits/stereo-camera-kit/index.js",
+          "blob": "ba2793418cda671ecb06e3ad68280493fb7890c4"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/stereo-camera-kit/contracts.js",
+          "blob": "83748f198fc8eff6d58bad3554ce05816ec8e7cb"
+        },
+        {
+          "path": "src/core-domains/camera/execution/kits/stereo-camera-kit/kit.manifest.js",
+          "blob": "ae08cfadc57e04ec1d5356bb3cbe759aed13518c"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-kit.js",
+          "blob": "3e7e023cc0e56010ef2bd752b25be40798246a01"
+        },
+        {
+          "path": "src/core-domains/camera/execution/camera-contracts.js",
+          "blob": "b03c6392a38fac6fdc12b659273e528f71eea360"
+        }
+      ],
+      "declaredProof": [
+        {
+          "path": "tests/core-domains/core-graphics-domain-smoke.mjs",
+          "blob": "eec55ccff0784309bae6d9bf71da24f6011b8f43"
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "goal-kit-n-render-camera-camera-binding-kit-c",
+      "kit": "camera-binding-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependencies": [],
+      "canonicalStatus": "pending",
+      "assessment": "Static catalog, owner, manifest and public export identity checked; no current accepted receipt.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-binding-kit-i",
+      "kit": "camera-binding-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-binding-kit-c"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Canonical implementation present; baseline defects observed in shared contract module; locally tested candidate not integrated.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-binding-kit-l",
+      "kit": "camera-binding-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-binding-kit-i"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Snapshot and update envelope contracts executed; actual installed Engine duplicate install, reset, receipts, and state transitions untested.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-binding-kit-p",
+      "kit": "camera-binding-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-binding-kit-l"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Focused source-slice direct checks executed on baseline and candidate; candidate 20/20, baseline 16/20; no independent current-commit acceptance.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-binding-kit-g",
+      "kit": "camera-binding-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-binding-kit-p"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Core composition and actual provider/consumer execution not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-binding-kit-d",
+      "kit": "camera-binding-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-binding-kit-g"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Existing generated camera domain README and package exports identified; generated docs/MCP/migration consistency not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-binding-kit-r",
+      "kit": "camera-binding-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-binding-kit-d"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Full checkout, lock installation, clean consumer and package integrity not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-projection-kit-c",
+      "kit": "camera-projection-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependencies": [],
+      "canonicalStatus": "pending",
+      "assessment": "Static catalog, owner, manifest and public export identity checked; no current accepted receipt.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-projection-kit-i",
+      "kit": "camera-projection-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-projection-kit-c"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Canonical implementation present; baseline defects observed in shared contract module; locally tested candidate not integrated.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-projection-kit-l",
+      "kit": "camera-projection-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-projection-kit-i"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Snapshot and update envelope contracts executed; actual installed Engine duplicate install, reset, receipts, and state transitions untested.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-projection-kit-p",
+      "kit": "camera-projection-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-projection-kit-l"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Focused source-slice direct checks executed on baseline and candidate; candidate 20/20, baseline 16/20; no independent current-commit acceptance.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-projection-kit-g",
+      "kit": "camera-projection-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-projection-kit-p"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Core composition and actual provider/consumer execution not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-projection-kit-d",
+      "kit": "camera-projection-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-projection-kit-g"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Existing generated camera domain README and package exports identified; generated docs/MCP/migration consistency not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-projection-kit-r",
+      "kit": "camera-projection-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-projection-kit-d"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Full checkout, lock installation, clean consumer and package integrity not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-view-kit-c",
+      "kit": "camera-view-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependencies": [],
+      "canonicalStatus": "pending",
+      "assessment": "Static catalog, owner, manifest and public export identity checked; no current accepted receipt.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-view-kit-i",
+      "kit": "camera-view-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-view-kit-c"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Canonical implementation present; baseline defects observed in shared contract module; locally tested candidate not integrated.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-view-kit-l",
+      "kit": "camera-view-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-view-kit-i"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Snapshot and update envelope contracts executed; actual installed Engine duplicate install, reset, receipts, and state transitions untested.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-view-kit-p",
+      "kit": "camera-view-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-view-kit-l"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Focused source-slice direct checks executed on baseline and candidate; candidate 20/20, baseline 16/20; no independent current-commit acceptance.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-view-kit-g",
+      "kit": "camera-view-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-view-kit-p"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Core composition and actual provider/consumer execution not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-view-kit-d",
+      "kit": "camera-view-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-view-kit-g"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Existing generated camera domain README and package exports identified; generated docs/MCP/migration consistency not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-view-kit-r",
+      "kit": "camera-view-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-view-kit-d"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Full checkout, lock installation, clean consumer and package integrity not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-stereo-camera-kit-c",
+      "kit": "stereo-camera-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependencies": [],
+      "canonicalStatus": "pending",
+      "assessment": "Static catalog, owner, manifest and public export identity checked; no current accepted receipt.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-stereo-camera-kit-i",
+      "kit": "stereo-camera-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-stereo-camera-kit-c"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Canonical implementation present; baseline defects observed in shared contract module; locally tested candidate not integrated.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-stereo-camera-kit-l",
+      "kit": "stereo-camera-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-stereo-camera-kit-i"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Snapshot and update envelope contracts executed; actual installed Engine duplicate install, reset, receipts, and state transitions untested.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-stereo-camera-kit-p",
+      "kit": "stereo-camera-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-stereo-camera-kit-l"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Focused source-slice direct checks executed on baseline and candidate; candidate 20/20, baseline 16/20; no independent current-commit acceptance.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-stereo-camera-kit-g",
+      "kit": "stereo-camera-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-stereo-camera-kit-p"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Core composition and actual provider/consumer execution not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-stereo-camera-kit-d",
+      "kit": "stereo-camera-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-stereo-camera-kit-g"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Existing generated camera domain README and package exports identified; generated docs/MCP/migration consistency not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-stereo-camera-kit-r",
+      "kit": "stereo-camera-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-stereo-camera-kit-d"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Full checkout, lock installation, clean consumer and package integrity not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-multiview-camera-kit-c",
+      "kit": "multiview-camera-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependencies": [],
+      "canonicalStatus": "pending",
+      "assessment": "Static catalog, owner, manifest and public export identity checked; no current accepted receipt.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-multiview-camera-kit-i",
+      "kit": "multiview-camera-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-multiview-camera-kit-c"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Canonical implementation present; baseline defects observed in shared contract module; locally tested candidate not integrated.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-multiview-camera-kit-l",
+      "kit": "multiview-camera-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-multiview-camera-kit-i"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Snapshot and update envelope contracts executed; actual installed Engine duplicate install, reset, receipts, and state transitions untested.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-multiview-camera-kit-p",
+      "kit": "multiview-camera-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-multiview-camera-kit-l"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Focused source-slice direct checks executed on baseline and candidate; candidate 20/20, baseline 16/20; no independent current-commit acceptance.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-multiview-camera-kit-g",
+      "kit": "multiview-camera-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-multiview-camera-kit-p"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Core composition and actual provider/consumer execution not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-multiview-camera-kit-d",
+      "kit": "multiview-camera-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-multiview-camera-kit-g"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Existing generated camera domain README and package exports identified; generated docs/MCP/migration consistency not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-multiview-camera-kit-r",
+      "kit": "multiview-camera-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-multiview-camera-kit-d"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Full checkout, lock installation, clean consumer and package integrity not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-jitter-kit-c",
+      "kit": "camera-jitter-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependencies": [],
+      "canonicalStatus": "pending",
+      "assessment": "Static catalog, owner, manifest and public export identity checked; no current accepted receipt.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-jitter-kit-i",
+      "kit": "camera-jitter-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-jitter-kit-c"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Canonical implementation present; baseline defects observed in shared contract module; locally tested candidate not integrated.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-jitter-kit-l",
+      "kit": "camera-jitter-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-jitter-kit-i"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Snapshot and update envelope contracts executed; actual installed Engine duplicate install, reset, receipts, and state transitions untested.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-jitter-kit-p",
+      "kit": "camera-jitter-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-jitter-kit-l"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Focused source-slice direct checks executed on baseline and candidate; candidate 20/20, baseline 16/20; no independent current-commit acceptance.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-jitter-kit-g",
+      "kit": "camera-jitter-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-jitter-kit-p"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Core composition and actual provider/consumer execution not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-jitter-kit-d",
+      "kit": "camera-jitter-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-jitter-kit-g"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Existing generated camera domain README and package exports identified; generated docs/MCP/migration consistency not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-jitter-kit-r",
+      "kit": "camera-jitter-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-jitter-kit-d"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Full checkout, lock installation, clean consumer and package integrity not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-reprojection-kit-c",
+      "kit": "camera-reprojection-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependencies": [],
+      "canonicalStatus": "pending",
+      "assessment": "Static catalog, owner, manifest and public export identity checked; no current accepted receipt.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-reprojection-kit-i",
+      "kit": "camera-reprojection-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-reprojection-kit-c"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Canonical implementation present; baseline defects observed in shared contract module; locally tested candidate not integrated.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-reprojection-kit-l",
+      "kit": "camera-reprojection-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-reprojection-kit-i"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Snapshot and update envelope contracts executed; actual installed Engine duplicate install, reset, receipts, and state transitions untested.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-reprojection-kit-p",
+      "kit": "camera-reprojection-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-reprojection-kit-l"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Focused source-slice direct checks executed on baseline and candidate; candidate 20/20, baseline 16/20; no independent current-commit acceptance.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-reprojection-kit-g",
+      "kit": "camera-reprojection-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-reprojection-kit-p"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Core composition and actual provider/consumer execution not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-reprojection-kit-d",
+      "kit": "camera-reprojection-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-reprojection-kit-g"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Existing generated camera domain README and package exports identified; generated docs/MCP/migration consistency not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-reprojection-kit-r",
+      "kit": "camera-reprojection-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-reprojection-kit-d"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Full checkout, lock installation, clean consumer and package integrity not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-viewport-kit-c",
+      "kit": "camera-viewport-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependencies": [],
+      "canonicalStatus": "pending",
+      "assessment": "Static catalog, owner, manifest and public export identity checked; no current accepted receipt.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-viewport-kit-i",
+      "kit": "camera-viewport-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-viewport-kit-c"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Canonical implementation present; baseline defects observed in shared contract module; locally tested candidate not integrated.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-viewport-kit-l",
+      "kit": "camera-viewport-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-viewport-kit-i"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Snapshot and update envelope contracts executed; actual installed Engine duplicate install, reset, receipts, and state transitions untested.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-viewport-kit-p",
+      "kit": "camera-viewport-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-viewport-kit-l"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Focused source-slice direct checks executed on baseline and candidate; candidate 20/20, baseline 16/20; no independent current-commit acceptance.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-viewport-kit-g",
+      "kit": "camera-viewport-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-viewport-kit-p"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Core composition and actual provider/consumer execution not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-viewport-kit-d",
+      "kit": "camera-viewport-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-viewport-kit-g"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Existing generated camera domain README and package exports identified; generated docs/MCP/migration consistency not run.",
+      "currentQualification": "unverified"
+    },
+    {
+      "id": "goal-kit-n-render-camera-camera-viewport-kit-r",
+      "kit": "camera-viewport-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependencies": [
+        "goal-kit-n-render-camera-camera-viewport-kit-d"
+      ],
+      "canonicalStatus": "pending",
+      "assessment": "Full checkout, lock installation, clean consumer and package integrity not run.",
+      "currentQualification": "unverified"
+    }
+  ],
+  "summary": {
+    "kits": 8,
+    "mapped": 56,
+    "pending": 56,
+    "currentReceipts": 0,
+    "baselineFailures": 4,
+    "candidateFocusedPassed": 20,
+    "fullEngine": "blocked: github.com DNS lookup failed",
+    "constraints": "84 still pending; no new Constraints execution",
+    "releaseStatus": "unchanged"
+  }
+}
