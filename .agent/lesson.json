@@ -83,6 +83,12 @@
       "topic": "graphics",
       "lesson": "Keep resident immutable resource payloads separate from instance updates and bound output ownership to avoid allocation growth.",
       "source": "2026-10-27-graphics-efficiency"
+    },
+    {
+      "id": "L-canonical-kit-identity",
+      "topic": "reconciliation",
+      "lesson": "Join release requirement IDs to canonical manifest/catalog Kit IDs before considering directory names or semantic capability candidates; a source match does not qualify every acceptance scope sharing that ID.",
+      "source": "2026-12-10-spine-source-reconciliation"
     }
   ]
 }
