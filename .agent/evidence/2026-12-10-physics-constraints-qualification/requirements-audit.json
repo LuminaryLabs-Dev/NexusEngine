@@ -1,0 +1,2434 @@
+{
+  "schema": "nexusengine.constraints-reconciliation-evidence/1",
+  "scope": "Static source-to-acceptance mapping and historical CI review; not an actual execution receipt or a release status projection.",
+  "date": "2026-12-10",
+  "sourceCommit": "b12515f426114e94161be037e2f6dc78ac656a1d",
+  "featureMatrixBlob": "34a0369864de88392b0ac23d140818e0bd31afc9",
+  "coreCatalogBlob": "ddab746d24c2094307c06ded72815e81126c0052",
+  "packageVersion": "0.0.4",
+  "packageId": "master-package-n-physics-constraints",
+  "historicalCi": {
+    "sourceCommit": "71d48721f71da501dda30533364640bb61e4bc32",
+    "runId": 40434054848,
+    "jobId": 121958387638,
+    "url": "https://github.com/LuminaryLabs-Dev/NexusEngine/actions/runs/40434054848",
+    "observedSuiteLines": [
+      "2026-10-27T01:50:58.4521871Z Constraints descriptors: all ten types, units/defaults, boundaries, portability, large finite normalization and break thresholds passed",
+      "2026-10-27T01:50:58.9428895Z Constraints registry: atomic failures, prototype-safe IDs, retries, revisions, terminal breaks, guards, snapshot recovery and deterministic replay passed",
+      "2026-10-27T01:50:59.3583438Z Constraints integration: twelve installed kits, public discovery, direct behavior, duplicate installation, snapshot identity, reset/load and isolated instances passed",
+      "2026-10-27T01:50:59.7734265Z Constraints public exports: all twelve independent factories install and execute through Engine APIs"
+    ],
+    "limitations": "Historical tests and package dry-run, not exact-current receipts. Other Engine sources differ."
+  },
+  "comparison": {
+    "physics": {
+      "current": 309,
+      "historical": 309,
+      "changed": []
+    },
+    "constraintsTests": {
+      "current": 5,
+      "historical": 5,
+      "changed": []
+    },
+    "runtimeBase": {
+      "current": 47,
+      "historical": 47,
+      "changed": []
+    },
+    "allSource": {
+      "current": 2382,
+      "historical": 2341,
+      "changed": [
+        "src/core-domains/agent/README.md",
+        "src/core-domains/agent/decision/index.js",
+        "src/core-domains/agent/domain.manifest.js",
+        "src/core-domains/agent/goal/goals.js",
+        "src/core-domains/agent/goal/index.js",
+        "src/core-domains/agent/graph/graph.js",
+        "src/core-domains/agent/graph/index.js",
+        "src/core-domains/agent/index.js",
+        "src/core-domains/agent/kits/agent-kit/context-store.js",
+        "src/core-domains/agent/loop/README.md",
+        "src/core-domains/agent/loop/control/index.js",
+        "src/core-domains/agent/loop/coordination/index.js",
+        "src/core-domains/agent/loop/index.js",
+        "src/core-domains/agent/loop/kits/coding-loop-kit/index.js",
+        "src/core-domains/agent/loop/kits/goal-graph-loop-kit/index.js",
+        "src/core-domains/agent/loop/kits/self-propagation-loop-kit/index.js",
+        "src/core-domains/agent/loop/runner.js",
+        "src/core-domains/agent/worker/README.md",
+        "src/core-domains/agent/worker/context.js",
+        "src/core-domains/agent/worker/index.js",
+        "src/core-domains/agent/worker/worker.js",
+        "src/core-domains/authoring/README.md",
+        "src/core-domains/authoring/agent/index.js",
+        "src/core-domains/authoring/agent/kits/authoring-agent-kit/index.js",
+        "src/core-domains/authoring/agent/kits/authoring-agent-kit/kit.manifest.js",
+        "src/core-domains/authoring/agent/services.js",
+        "src/core-domains/authoring/agent/subdomain.manifest.js",
+        "src/core-domains/authoring/art/index.js",
+        "src/core-domains/authoring/art/kits/authoring-art-kit/index.js",
+        "src/core-domains/authoring/art/kits/authoring-art-kit/kit.manifest.js",
+        "src/core-domains/authoring/art/subdomain.manifest.js",
+        "src/core-domains/authoring/contracts/capabilities.js",
+        "src/core-domains/authoring/contracts/creative-harness.js",
+        "src/core-domains/authoring/contracts/harness.js",
+        "src/core-domains/authoring/contracts/io.js",
+        "src/core-domains/authoring/contracts/services.js",
+        "src/core-domains/authoring/contracts/tool-schema.js",
+        "src/core-domains/authoring/contracts/value.js",
+        "src/core-domains/authoring/craft/index.js",
+        "src/core-domains/authoring/craft/kits/authoring-craft-kit/index.js",
+        "src/core-domains/authoring/craft/kits/authoring-craft-kit/kit.manifest.js",
+        "src/core-domains/authoring/craft/subdomain.manifest.js",
+        "src/core-domains/authoring/design/index.js",
+        "src/core-domains/authoring/design/kits/authoring-design-kit/index.js",
+        "src/core-domains/authoring/design/kits/authoring-design-kit/kit.manifest.js",
+        "src/core-domains/authoring/design/subdomain.manifest.js",
+        "src/core-domains/authoring/domain-composition/services.js",
+        "src/core-domains/authoring/domain.manifest.js",
+        "src/core-domains/authoring/importing/providers/fbx/decode.js",
+        "src/core-domains/authoring/importing/providers/fbx/index.js",
+        "src/core-domains/authoring/importing/scene-documents.js",
+        "src/core-domains/authoring/index.js",
+        "src/core-domains/authoring/interaction/index.js",
+        "src/core-domains/authoring/interaction/kits/authoring-interaction-kit/index.js",
+        "src/core-domains/authoring/interaction/kits/authoring-interaction-kit/kit.manifest.js",
+        "src/core-domains/authoring/interaction/subdomain.manifest.js",
+        "src/core-domains/authoring/mesh/evaluate.js",
+        "src/core-domains/authoring/mesh/geometry.js",
+        "src/core-domains/authoring/mesh/inspection.js",
+        "src/core-domains/authoring/mesh/services.js",
+        "src/core-domains/authoring/mesh/topology.js",
+        "src/core-domains/authoring/modifier/decimation.js",
+        "src/core-domains/authoring/modifier/services.js",
+        "src/core-domains/authoring/persistence/json-chunks.js",
+        "src/core-domains/authoring/persistence/package-reader.js",
+        "src/core-domains/authoring/persistence/project-package.js",
+        "src/core-domains/authoring/persistence/providers/filesystem/index.js",
+        "src/core-domains/authoring/persistence/providers/indexeddb/index.js",
+        "src/core-domains/authoring/persistence/services.js",
+        "src/core-domains/authoring/project/store.js",
+        "src/core-domains/authoring/publishing/export/codecs/fbx-binary.js",
+        "src/core-domains/authoring/publishing/export/providers/fbx/encode.js",
+        "src/core-domains/build/index.js",
+        "src/core-domains/build/target/android-package.js",
+        "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/services.js",
+        "src/core-domains/build/tests/android-package.mjs",
+        "src/core-domains/build/tests/android-toolchain.mjs",
+        "src/core-domains/build/tests/cli-contract.mjs",
+        "src/core-domains/build/tests/multi-target.mjs",
+        "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/android-profile.js",
+        "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/services.js",
+        "src/core-domains/build/toolchain/kits/toolchain-provision-kit/android-sdk.js",
+        "src/core-domains/build/toolchain/kits/toolchain-provision-kit/services.js",
+        "src/core-domains/catalog.js",
+        "src/core-domains/composition/adapters/mcp/generated-guide-resources.js",
+        "src/core-domains/inference/contract/index.js",
+        "src/core-domains/inference/execution/index.js",
+        "src/core-domains/world/scene/kits/scene-kit/descriptors.js",
+        "src/core-domains/world/scene/kits/scene-kit/host-contract.js",
+        "src/core-domains/world/scene/kits/scene-kit/index.js"
+      ]
+    },
+    "lockfiles": {
+      "current": 1,
+      "historical": 1,
+      "changed": []
+    },
+    "dependencyFields": {
+      "dependencies": true,
+      "devDependencies": true,
+      "peerDependencies": true,
+      "optionalDependencies": true
+    },
+    "physicsExports": true
+  },
+  "kits": [
+    {
+      "id": "ball-socket-constraint-kit",
+      "domain": "n:physics:constraints",
+      "api": "physicsBallSocketConstraint",
+      "responsibility": "Normalize portable ball-socket constraint descriptors without provider or solver execution.",
+      "requires": [
+        "n:physics"
+      ],
+      "provides": [
+        "n:physics:constraints",
+        "physics:ball-socket-constraint"
+      ],
+      "factory": "createBallSocketConstraintKit",
+      "publicSubpath": "./domains/physics/constraints/ball-socket",
+      "sourceFiles": [
+        {
+          "path": "src/core-domains/physics/constraints/kits/ball-socket-constraint-kit/index.js",
+          "blob": "4eb44da6e762fdaa1e89915f8407780deb0cd9ea"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/ball-socket-constraint-kit/kit.manifest.js",
+          "blob": "90b28f646cf4f1671e1a4724b0739f5032bd56a2"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/ball-socket-constraint-kit/contracts.js",
+          "blob": "4c1912cbbfadcbec9bc205582aa455931d2236a5"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+          "blob": "1cb7ffab300ed9b69d3d14182bc09587d332005f"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/constraints-contracts.js",
+          "blob": "8f4b03712d7e9171f625ad5c8f1c434eea1b8674"
+        }
+      ],
+      "proofFiles": [
+        {
+          "path": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+          "blob": "9b56a591e1672a787d7ca06b4913023011d1beb0"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-integration.mjs",
+          "blob": "2661009d186ebe258455c66f6b6e86060fed9d0a"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-public.mjs",
+          "blob": "024d529057543adda9255b890a5dd8dfed7003d9"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-registry.mjs",
+          "blob": "d7be247e7cd1f2d59ad8ebb4dca3ee01ca8993ad"
+        }
+      ],
+      "recordedManifestProof": "proven"
+    },
+    {
+      "id": "cone-twist-constraint-kit",
+      "domain": "n:physics:constraints",
+      "api": "physicsConeTwistConstraint",
+      "responsibility": "Normalize portable cone-twist constraint descriptors without provider or solver execution.",
+      "requires": [
+        "n:physics"
+      ],
+      "provides": [
+        "n:physics:constraints",
+        "physics:cone-twist-constraint"
+      ],
+      "factory": "createConeTwistConstraintKit",
+      "publicSubpath": "./domains/physics/constraints/cone-twist",
+      "sourceFiles": [
+        {
+          "path": "src/core-domains/physics/constraints/kits/cone-twist-constraint-kit/index.js",
+          "blob": "da1b7e96c024c2c27fd3613d7cc9fcfcce404b3a"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/cone-twist-constraint-kit/kit.manifest.js",
+          "blob": "1e7915135ed5ed6a8f1fa7f9836f22f5a71f7529"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/cone-twist-constraint-kit/contracts.js",
+          "blob": "4c9f339ac68517b935a6ad95dedab78ad8c5dbf2"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+          "blob": "1cb7ffab300ed9b69d3d14182bc09587d332005f"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/constraints-contracts.js",
+          "blob": "8f4b03712d7e9171f625ad5c8f1c434eea1b8674"
+        }
+      ],
+      "proofFiles": [
+        {
+          "path": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+          "blob": "9b56a591e1672a787d7ca06b4913023011d1beb0"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-integration.mjs",
+          "blob": "2661009d186ebe258455c66f6b6e86060fed9d0a"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-public.mjs",
+          "blob": "024d529057543adda9255b890a5dd8dfed7003d9"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-registry.mjs",
+          "blob": "d7be247e7cd1f2d59ad8ebb4dca3ee01ca8993ad"
+        }
+      ],
+      "recordedManifestProof": "proven"
+    },
+    {
+      "id": "constraint-break-kit",
+      "domain": "n:physics:constraints",
+      "api": "physicsConstraintBreak",
+      "responsibility": "Normalize and purely evaluate portable constraint break thresholds.",
+      "requires": [
+        "n:physics"
+      ],
+      "provides": [
+        "n:physics:constraints",
+        "physics:constraint-break"
+      ],
+      "factory": "createConstraintBreakKit",
+      "publicSubpath": "./domains/physics/constraints/break",
+      "sourceFiles": [
+        {
+          "path": "src/core-domains/physics/constraints/kits/constraint-break-kit/index.js",
+          "blob": "8bafc8e036ed02f3b0c87c5bcb2424c4adb4397d"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/constraint-break-kit/kit.manifest.js",
+          "blob": "e3ed7cf154f21f147e39fe60748675a439f1d6d0"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/constraint-break-kit/contracts.js",
+          "blob": "a18c9e578af7e8b142c07e4973633041d3690586"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+          "blob": "1cb7ffab300ed9b69d3d14182bc09587d332005f"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/constraints-contracts.js",
+          "blob": "8f4b03712d7e9171f625ad5c8f1c434eea1b8674"
+        }
+      ],
+      "proofFiles": [
+        {
+          "path": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+          "blob": "9b56a591e1672a787d7ca06b4913023011d1beb0"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-integration.mjs",
+          "blob": "2661009d186ebe258455c66f6b6e86060fed9d0a"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-public.mjs",
+          "blob": "024d529057543adda9255b890a5dd8dfed7003d9"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-registry.mjs",
+          "blob": "d7be247e7cd1f2d59ad8ebb4dca3ee01ca8993ad"
+        }
+      ],
+      "recordedManifestProof": "proven"
+    },
+    {
+      "id": "constraint-registry-kit",
+      "domain": "n:physics:constraints",
+      "api": "physicsConstraintRegistry",
+      "responsibility": "Own deterministic portable constraint records, terminal break state, and exact-once mutations.",
+      "requires": [
+        "n:physics",
+        "physics:ball-socket-constraint",
+        "physics:body-registry",
+        "physics:command-schema",
+        "physics:cone-twist-constraint",
+        "physics:constraint-break",
+        "physics:distance-constraint",
+        "physics:drive-constraint",
+        "physics:event-schema",
+        "physics:fixed-constraint",
+        "physics:hinge-constraint",
+        "physics:limit-constraint",
+        "physics:motor-constraint",
+        "physics:slider-constraint",
+        "physics:spring-constraint",
+        "physics:state-schema"
+      ],
+      "provides": [
+        "n:physics:constraints",
+        "physics:constraint",
+        "physics:constraint-registry"
+      ],
+      "factory": "createConstraintRegistryKit",
+      "publicSubpath": "./domains/physics/constraints/registry",
+      "sourceFiles": [
+        {
+          "path": "src/core-domains/physics/constraints/kits/constraint-registry-kit/index.js",
+          "blob": "f826546c48858b928a1ab9c0c4d05713c5f5d6d0"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/constraint-registry-kit/kit.manifest.js",
+          "blob": "73074df2780628d0561e31bc5b210505467ac524"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/constraint-registry-kit/contracts.js",
+          "blob": "ba5edbfce66a56f086be0b211621e00d05d56535"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+          "blob": "1cb7ffab300ed9b69d3d14182bc09587d332005f"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/constraints-contracts.js",
+          "blob": "8f4b03712d7e9171f625ad5c8f1c434eea1b8674"
+        }
+      ],
+      "proofFiles": [
+        {
+          "path": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+          "blob": "9b56a591e1672a787d7ca06b4913023011d1beb0"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-integration.mjs",
+          "blob": "2661009d186ebe258455c66f6b6e86060fed9d0a"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-public.mjs",
+          "blob": "024d529057543adda9255b890a5dd8dfed7003d9"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-registry.mjs",
+          "blob": "d7be247e7cd1f2d59ad8ebb4dca3ee01ca8993ad"
+        }
+      ],
+      "recordedManifestProof": "proven"
+    },
+    {
+      "id": "distance-constraint-kit",
+      "domain": "n:physics:constraints",
+      "api": "physicsDistanceConstraint",
+      "responsibility": "Normalize portable bounded-distance constraint descriptors without provider or solver execution.",
+      "requires": [
+        "n:physics"
+      ],
+      "provides": [
+        "n:physics:constraints",
+        "physics:distance-constraint"
+      ],
+      "factory": "createDistanceConstraintKit",
+      "publicSubpath": "./domains/physics/constraints/distance",
+      "sourceFiles": [
+        {
+          "path": "src/core-domains/physics/constraints/kits/distance-constraint-kit/index.js",
+          "blob": "aa9e6dffd443aa0a1daa99c2d4ae69f504bde667"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/distance-constraint-kit/kit.manifest.js",
+          "blob": "43c02a707ef5e186d182f88de49a5b6dc6e4ffe6"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/distance-constraint-kit/contracts.js",
+          "blob": "306c0f53f229941ecdbfc7a3afac20ddd530a794"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+          "blob": "1cb7ffab300ed9b69d3d14182bc09587d332005f"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/constraints-contracts.js",
+          "blob": "8f4b03712d7e9171f625ad5c8f1c434eea1b8674"
+        }
+      ],
+      "proofFiles": [
+        {
+          "path": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+          "blob": "9b56a591e1672a787d7ca06b4913023011d1beb0"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-integration.mjs",
+          "blob": "2661009d186ebe258455c66f6b6e86060fed9d0a"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-public.mjs",
+          "blob": "024d529057543adda9255b890a5dd8dfed7003d9"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-registry.mjs",
+          "blob": "d7be247e7cd1f2d59ad8ebb4dca3ee01ca8993ad"
+        }
+      ],
+      "recordedManifestProof": "proven"
+    },
+    {
+      "id": "drive-constraint-kit",
+      "domain": "n:physics:constraints",
+      "api": "physicsDriveConstraint",
+      "responsibility": "Normalize portable positional and velocity drive constraint descriptors.",
+      "requires": [
+        "n:physics"
+      ],
+      "provides": [
+        "n:physics:constraints",
+        "physics:drive-constraint"
+      ],
+      "factory": "createDriveConstraintKit",
+      "publicSubpath": "./domains/physics/constraints/drive",
+      "sourceFiles": [
+        {
+          "path": "src/core-domains/physics/constraints/kits/drive-constraint-kit/index.js",
+          "blob": "193593476976a8db8701ca36e0420555971bbf9a"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/drive-constraint-kit/kit.manifest.js",
+          "blob": "630fcb64f0d15869122bbaaef747bd7aeae9cc9d"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/drive-constraint-kit/contracts.js",
+          "blob": "42dbf53152b795104999508b96998285cd3e274e"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+          "blob": "1cb7ffab300ed9b69d3d14182bc09587d332005f"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/constraints-contracts.js",
+          "blob": "8f4b03712d7e9171f625ad5c8f1c434eea1b8674"
+        }
+      ],
+      "proofFiles": [
+        {
+          "path": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+          "blob": "9b56a591e1672a787d7ca06b4913023011d1beb0"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-integration.mjs",
+          "blob": "2661009d186ebe258455c66f6b6e86060fed9d0a"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-public.mjs",
+          "blob": "024d529057543adda9255b890a5dd8dfed7003d9"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-registry.mjs",
+          "blob": "d7be247e7cd1f2d59ad8ebb4dca3ee01ca8993ad"
+        }
+      ],
+      "recordedManifestProof": "proven"
+    },
+    {
+      "id": "fixed-constraint-kit",
+      "domain": "n:physics:constraints",
+      "api": "physicsFixedConstraint",
+      "responsibility": "Normalize portable fixed constraint descriptors without provider or solver execution.",
+      "requires": [
+        "n:physics"
+      ],
+      "provides": [
+        "n:physics:constraints",
+        "physics:fixed-constraint"
+      ],
+      "factory": "createFixedConstraintKit",
+      "publicSubpath": "./domains/physics/constraints/fixed",
+      "sourceFiles": [
+        {
+          "path": "src/core-domains/physics/constraints/kits/fixed-constraint-kit/index.js",
+          "blob": "78435c985b690d4d39a61fb33e58f4538ab930b2"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/fixed-constraint-kit/kit.manifest.js",
+          "blob": "79207ff494509c6f7c061f04577c87083593a829"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/fixed-constraint-kit/contracts.js",
+          "blob": "b3b406b5257f0b5695ccf5bb6e6ca8a7cc083fe2"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+          "blob": "1cb7ffab300ed9b69d3d14182bc09587d332005f"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/constraints-contracts.js",
+          "blob": "8f4b03712d7e9171f625ad5c8f1c434eea1b8674"
+        }
+      ],
+      "proofFiles": [
+        {
+          "path": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+          "blob": "9b56a591e1672a787d7ca06b4913023011d1beb0"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-integration.mjs",
+          "blob": "2661009d186ebe258455c66f6b6e86060fed9d0a"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-public.mjs",
+          "blob": "024d529057543adda9255b890a5dd8dfed7003d9"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-registry.mjs",
+          "blob": "d7be247e7cd1f2d59ad8ebb4dca3ee01ca8993ad"
+        }
+      ],
+      "recordedManifestProof": "proven"
+    },
+    {
+      "id": "hinge-constraint-kit",
+      "domain": "n:physics:constraints",
+      "api": "physicsHingeConstraint",
+      "responsibility": "Normalize portable local-axis hinge constraint descriptors.",
+      "requires": [
+        "n:physics"
+      ],
+      "provides": [
+        "n:physics:constraints",
+        "physics:hinge-constraint"
+      ],
+      "factory": "createHingeConstraintKit",
+      "publicSubpath": "./domains/physics/constraints/hinge",
+      "sourceFiles": [
+        {
+          "path": "src/core-domains/physics/constraints/kits/hinge-constraint-kit/index.js",
+          "blob": "b45ad0866b73fcfefca75d398d63124c8f25528d"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/hinge-constraint-kit/kit.manifest.js",
+          "blob": "37d6536e5857cb91bd8cb1985d114fac1572e2ad"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/hinge-constraint-kit/contracts.js",
+          "blob": "9564e1384681366a655160727cc1338fe5f109c0"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+          "blob": "1cb7ffab300ed9b69d3d14182bc09587d332005f"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/constraints-contracts.js",
+          "blob": "8f4b03712d7e9171f625ad5c8f1c434eea1b8674"
+        }
+      ],
+      "proofFiles": [
+        {
+          "path": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+          "blob": "9b56a591e1672a787d7ca06b4913023011d1beb0"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-integration.mjs",
+          "blob": "2661009d186ebe258455c66f6b6e86060fed9d0a"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-public.mjs",
+          "blob": "024d529057543adda9255b890a5dd8dfed7003d9"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-registry.mjs",
+          "blob": "d7be247e7cd1f2d59ad8ebb4dca3ee01ca8993ad"
+        }
+      ],
+      "recordedManifestProof": "proven"
+    },
+    {
+      "id": "limit-constraint-kit",
+      "domain": "n:physics:constraints",
+      "api": "physicsLimitConstraint",
+      "responsibility": "Normalize portable linear and angular limit constraint descriptors.",
+      "requires": [
+        "n:physics"
+      ],
+      "provides": [
+        "n:physics:constraints",
+        "physics:limit-constraint"
+      ],
+      "factory": "createLimitConstraintKit",
+      "publicSubpath": "./domains/physics/constraints/limit",
+      "sourceFiles": [
+        {
+          "path": "src/core-domains/physics/constraints/kits/limit-constraint-kit/index.js",
+          "blob": "66d5687aff3b7a6cbdec267a1f305430fb39bed2"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/limit-constraint-kit/kit.manifest.js",
+          "blob": "0ff1b21116329cb26a0bfbd199f44ed62a557bd5"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/limit-constraint-kit/contracts.js",
+          "blob": "04f6d098d7287922cec3f26b260da992a7fcda0b"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+          "blob": "1cb7ffab300ed9b69d3d14182bc09587d332005f"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/constraints-contracts.js",
+          "blob": "8f4b03712d7e9171f625ad5c8f1c434eea1b8674"
+        }
+      ],
+      "proofFiles": [
+        {
+          "path": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+          "blob": "9b56a591e1672a787d7ca06b4913023011d1beb0"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-integration.mjs",
+          "blob": "2661009d186ebe258455c66f6b6e86060fed9d0a"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-public.mjs",
+          "blob": "024d529057543adda9255b890a5dd8dfed7003d9"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-registry.mjs",
+          "blob": "d7be247e7cd1f2d59ad8ebb4dca3ee01ca8993ad"
+        }
+      ],
+      "recordedManifestProof": "proven"
+    },
+    {
+      "id": "motor-constraint-kit",
+      "domain": "n:physics:constraints",
+      "api": "physicsMotorConstraint",
+      "responsibility": "Normalize portable bounded motor constraint descriptors.",
+      "requires": [
+        "n:physics"
+      ],
+      "provides": [
+        "n:physics:constraints",
+        "physics:motor-constraint"
+      ],
+      "factory": "createMotorConstraintKit",
+      "publicSubpath": "./domains/physics/constraints/motor",
+      "sourceFiles": [
+        {
+          "path": "src/core-domains/physics/constraints/kits/motor-constraint-kit/index.js",
+          "blob": "4256880b87bdbfe1b96349c8ac9b6ddf78b6bb07"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/motor-constraint-kit/kit.manifest.js",
+          "blob": "b4de6504eade97e7937aad7c2bdb1ebc7e637276"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/motor-constraint-kit/contracts.js",
+          "blob": "cdfe7bb4027fcab2b8686a96f9a848b7f27b775b"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+          "blob": "1cb7ffab300ed9b69d3d14182bc09587d332005f"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/constraints-contracts.js",
+          "blob": "8f4b03712d7e9171f625ad5c8f1c434eea1b8674"
+        }
+      ],
+      "proofFiles": [
+        {
+          "path": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+          "blob": "9b56a591e1672a787d7ca06b4913023011d1beb0"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-integration.mjs",
+          "blob": "2661009d186ebe258455c66f6b6e86060fed9d0a"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-public.mjs",
+          "blob": "024d529057543adda9255b890a5dd8dfed7003d9"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-registry.mjs",
+          "blob": "d7be247e7cd1f2d59ad8ebb4dca3ee01ca8993ad"
+        }
+      ],
+      "recordedManifestProof": "proven"
+    },
+    {
+      "id": "slider-constraint-kit",
+      "domain": "n:physics:constraints",
+      "api": "physicsSliderConstraint",
+      "responsibility": "Normalize portable local-axis slider constraint descriptors.",
+      "requires": [
+        "n:physics"
+      ],
+      "provides": [
+        "n:physics:constraints",
+        "physics:slider-constraint"
+      ],
+      "factory": "createSliderConstraintKit",
+      "publicSubpath": "./domains/physics/constraints/slider",
+      "sourceFiles": [
+        {
+          "path": "src/core-domains/physics/constraints/kits/slider-constraint-kit/index.js",
+          "blob": "91e04303ed0ff61d7a2972720645ec1fd28084e0"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/slider-constraint-kit/kit.manifest.js",
+          "blob": "2904e30e45ae7cfd68e74c12db4e858d453cc3d8"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/slider-constraint-kit/contracts.js",
+          "blob": "ae6b8d76261d591ab810b35224390db825d84ca0"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+          "blob": "1cb7ffab300ed9b69d3d14182bc09587d332005f"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/constraints-contracts.js",
+          "blob": "8f4b03712d7e9171f625ad5c8f1c434eea1b8674"
+        }
+      ],
+      "proofFiles": [
+        {
+          "path": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+          "blob": "9b56a591e1672a787d7ca06b4913023011d1beb0"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-integration.mjs",
+          "blob": "2661009d186ebe258455c66f6b6e86060fed9d0a"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-public.mjs",
+          "blob": "024d529057543adda9255b890a5dd8dfed7003d9"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-registry.mjs",
+          "blob": "d7be247e7cd1f2d59ad8ebb4dca3ee01ca8993ad"
+        }
+      ],
+      "recordedManifestProof": "proven"
+    },
+    {
+      "id": "spring-constraint-kit",
+      "domain": "n:physics:constraints",
+      "api": "physicsSpringConstraint",
+      "responsibility": "Normalize portable linear and angular spring constraint descriptors.",
+      "requires": [
+        "n:physics"
+      ],
+      "provides": [
+        "n:physics:constraints",
+        "physics:spring-constraint"
+      ],
+      "factory": "createSpringConstraintKit",
+      "publicSubpath": "./domains/physics/constraints/spring",
+      "sourceFiles": [
+        {
+          "path": "src/core-domains/physics/constraints/kits/spring-constraint-kit/index.js",
+          "blob": "8746918ac38aa47a0ad154f596ca5459f5107dbe"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/spring-constraint-kit/kit.manifest.js",
+          "blob": "8337983c37caec51cc973bfac866cb26d9a33b78"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/kits/spring-constraint-kit/contracts.js",
+          "blob": "3911a3008ca7df2caaa3607827037d31765b7a61"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+          "blob": "1cb7ffab300ed9b69d3d14182bc09587d332005f"
+        },
+        {
+          "path": "src/core-domains/physics/constraints/constraints-contracts.js",
+          "blob": "8f4b03712d7e9171f625ad5c8f1c434eea1b8674"
+        }
+      ],
+      "proofFiles": [
+        {
+          "path": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+          "blob": "9b56a591e1672a787d7ca06b4913023011d1beb0"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-integration.mjs",
+          "blob": "2661009d186ebe258455c66f6b6e86060fed9d0a"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-public.mjs",
+          "blob": "024d529057543adda9255b890a5dd8dfed7003d9"
+        },
+        {
+          "path": "tests/core-domains/core-physics-constraints-registry.mjs",
+          "blob": "d7be247e7cd1f2d59ad8ebb4dca3ee01ca8993ad"
+        }
+      ],
+      "recordedManifestProof": "proven"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "goal-kit-n-physics-constraints-constraint-registry-kit-c",
+      "kit": "constraint-registry-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [],
+      "canonicalMatrixStatus": "pending",
+      "gate": "c",
+      "assessment": "static-source-mapped",
+      "why": "Catalog ID, domain, factory, API, capabilities, manifest path and source blob verified; source-path and public-subpath identity checked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/constraint-registry-kit/index.js",
+        "src/core-domains/physics/constraints/kits/constraint-registry-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/constraint-registry-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-constraint-registry-kit-i",
+      "kit": "constraint-registry-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-constraint-registry-kit-c"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "i",
+      "assessment": "source-present-historical-tests",
+      "why": "Existing factory and contract implementation source identified; historical suite executed. No new behavior proof or independently reviewed receipt.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/constraint-registry-kit/index.js",
+        "src/core-domains/physics/constraints/kits/constraint-registry-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/constraint-registry-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-constraint-registry-kit-l",
+      "kit": "constraint-registry-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-constraint-registry-kit-i"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "l",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical integration and registry suites exercised installed API lifecycle and state; no exact-current execution.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-constraint-registry-kit-p",
+      "kit": "constraint-registry-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-constraint-registry-kit-l"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "p",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical descriptor, registry and installed/public suites exercised direct and failure paths; per-requirement current receipt absent.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-constraint-registry-kit-g",
+      "kit": "constraint-registry-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-constraint-registry-kit-p"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "g",
+      "assessment": "partial-historical-composition",
+      "why": "Historical Core installed composition and dependency behavior observed. Actual solver/provider behavior and later integration remain unproved; do not transfer ownership to Constraints.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-constraint-registry-kit-d",
+      "kit": "constraint-registry-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-constraint-registry-kit-g"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "d",
+      "assessment": "migration-candidate-added",
+      "why": "Canonical contract and package exports exist; this commit adds missing migration reference. Generated docs/MCP/current consistency checks not executed.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "docs/migrations/0.0.5-physics-constraints.md",
+        "src/core-domains/physics/constraints/CONTRACT.md",
+        "package.json",
+        "docs/generated/CORE-CATALOG.json"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-constraint-registry-kit-r",
+      "kit": "constraint-registry-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-constraint-registry-kit-d"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "r",
+      "assessment": "blocked-clean-consumer",
+      "why": "Historical npm pack dry-run and legacy 0.0.4 release tests are not a clean installed 0.0.5 consumer proof. Full checkout and exact-SHA execution blocked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "package.json",
+        "https://github.com/LuminaryLabs-Dev/NexusEngine/actions/runs/40434054848"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-distance-constraint-kit-c",
+      "kit": "distance-constraint-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [],
+      "canonicalMatrixStatus": "pending",
+      "gate": "c",
+      "assessment": "static-source-mapped",
+      "why": "Catalog ID, domain, factory, API, capabilities, manifest path and source blob verified; source-path and public-subpath identity checked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/distance-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/distance-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/distance-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-distance-constraint-kit-i",
+      "kit": "distance-constraint-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-distance-constraint-kit-c"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "i",
+      "assessment": "source-present-historical-tests",
+      "why": "Existing factory and contract implementation source identified; historical suite executed. No new behavior proof or independently reviewed receipt.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/distance-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/distance-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/distance-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-distance-constraint-kit-l",
+      "kit": "distance-constraint-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-distance-constraint-kit-i"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "l",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical integration and registry suites exercised installed API lifecycle and state; no exact-current execution.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-distance-constraint-kit-p",
+      "kit": "distance-constraint-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-distance-constraint-kit-l"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "p",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical descriptor, registry and installed/public suites exercised direct and failure paths; per-requirement current receipt absent.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-distance-constraint-kit-g",
+      "kit": "distance-constraint-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-distance-constraint-kit-p"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "g",
+      "assessment": "partial-historical-composition",
+      "why": "Historical Core installed composition and dependency behavior observed. Actual solver/provider behavior and later integration remain unproved; do not transfer ownership to Constraints.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-distance-constraint-kit-d",
+      "kit": "distance-constraint-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-distance-constraint-kit-g"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "d",
+      "assessment": "migration-candidate-added",
+      "why": "Canonical contract and package exports exist; this commit adds missing migration reference. Generated docs/MCP/current consistency checks not executed.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "docs/migrations/0.0.5-physics-constraints.md",
+        "src/core-domains/physics/constraints/CONTRACT.md",
+        "package.json",
+        "docs/generated/CORE-CATALOG.json"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-distance-constraint-kit-r",
+      "kit": "distance-constraint-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-distance-constraint-kit-d"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "r",
+      "assessment": "blocked-clean-consumer",
+      "why": "Historical npm pack dry-run and legacy 0.0.4 release tests are not a clean installed 0.0.5 consumer proof. Full checkout and exact-SHA execution blocked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "package.json",
+        "https://github.com/LuminaryLabs-Dev/NexusEngine/actions/runs/40434054848"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-fixed-constraint-kit-c",
+      "kit": "fixed-constraint-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [],
+      "canonicalMatrixStatus": "pending",
+      "gate": "c",
+      "assessment": "static-source-mapped",
+      "why": "Catalog ID, domain, factory, API, capabilities, manifest path and source blob verified; source-path and public-subpath identity checked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/fixed-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/fixed-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/fixed-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-fixed-constraint-kit-i",
+      "kit": "fixed-constraint-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-fixed-constraint-kit-c"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "i",
+      "assessment": "source-present-historical-tests",
+      "why": "Existing factory and contract implementation source identified; historical suite executed. No new behavior proof or independently reviewed receipt.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/fixed-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/fixed-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/fixed-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-fixed-constraint-kit-l",
+      "kit": "fixed-constraint-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-fixed-constraint-kit-i"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "l",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical integration and registry suites exercised installed API lifecycle and state; no exact-current execution.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-fixed-constraint-kit-p",
+      "kit": "fixed-constraint-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-fixed-constraint-kit-l"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "p",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical descriptor, registry and installed/public suites exercised direct and failure paths; per-requirement current receipt absent.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-fixed-constraint-kit-g",
+      "kit": "fixed-constraint-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-fixed-constraint-kit-p"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "g",
+      "assessment": "partial-historical-composition",
+      "why": "Historical Core installed composition and dependency behavior observed. Actual solver/provider behavior and later integration remain unproved; do not transfer ownership to Constraints.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-fixed-constraint-kit-d",
+      "kit": "fixed-constraint-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-fixed-constraint-kit-g"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "d",
+      "assessment": "migration-candidate-added",
+      "why": "Canonical contract and package exports exist; this commit adds missing migration reference. Generated docs/MCP/current consistency checks not executed.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "docs/migrations/0.0.5-physics-constraints.md",
+        "src/core-domains/physics/constraints/CONTRACT.md",
+        "package.json",
+        "docs/generated/CORE-CATALOG.json"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-fixed-constraint-kit-r",
+      "kit": "fixed-constraint-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-fixed-constraint-kit-d"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "r",
+      "assessment": "blocked-clean-consumer",
+      "why": "Historical npm pack dry-run and legacy 0.0.4 release tests are not a clean installed 0.0.5 consumer proof. Full checkout and exact-SHA execution blocked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "package.json",
+        "https://github.com/LuminaryLabs-Dev/NexusEngine/actions/runs/40434054848"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-hinge-constraint-kit-c",
+      "kit": "hinge-constraint-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [],
+      "canonicalMatrixStatus": "pending",
+      "gate": "c",
+      "assessment": "static-source-mapped",
+      "why": "Catalog ID, domain, factory, API, capabilities, manifest path and source blob verified; source-path and public-subpath identity checked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/hinge-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/hinge-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/hinge-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-hinge-constraint-kit-i",
+      "kit": "hinge-constraint-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-hinge-constraint-kit-c"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "i",
+      "assessment": "source-present-historical-tests",
+      "why": "Existing factory and contract implementation source identified; historical suite executed. No new behavior proof or independently reviewed receipt.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/hinge-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/hinge-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/hinge-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-hinge-constraint-kit-l",
+      "kit": "hinge-constraint-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-hinge-constraint-kit-i"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "l",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical integration and registry suites exercised installed API lifecycle and state; no exact-current execution.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-hinge-constraint-kit-p",
+      "kit": "hinge-constraint-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-hinge-constraint-kit-l"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "p",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical descriptor, registry and installed/public suites exercised direct and failure paths; per-requirement current receipt absent.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-hinge-constraint-kit-g",
+      "kit": "hinge-constraint-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-hinge-constraint-kit-p"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "g",
+      "assessment": "partial-historical-composition",
+      "why": "Historical Core installed composition and dependency behavior observed. Actual solver/provider behavior and later integration remain unproved; do not transfer ownership to Constraints.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-hinge-constraint-kit-d",
+      "kit": "hinge-constraint-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-hinge-constraint-kit-g"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "d",
+      "assessment": "migration-candidate-added",
+      "why": "Canonical contract and package exports exist; this commit adds missing migration reference. Generated docs/MCP/current consistency checks not executed.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "docs/migrations/0.0.5-physics-constraints.md",
+        "src/core-domains/physics/constraints/CONTRACT.md",
+        "package.json",
+        "docs/generated/CORE-CATALOG.json"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-hinge-constraint-kit-r",
+      "kit": "hinge-constraint-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-hinge-constraint-kit-d"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "r",
+      "assessment": "blocked-clean-consumer",
+      "why": "Historical npm pack dry-run and legacy 0.0.4 release tests are not a clean installed 0.0.5 consumer proof. Full checkout and exact-SHA execution blocked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "package.json",
+        "https://github.com/LuminaryLabs-Dev/NexusEngine/actions/runs/40434054848"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-slider-constraint-kit-c",
+      "kit": "slider-constraint-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [],
+      "canonicalMatrixStatus": "pending",
+      "gate": "c",
+      "assessment": "static-source-mapped",
+      "why": "Catalog ID, domain, factory, API, capabilities, manifest path and source blob verified; source-path and public-subpath identity checked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/slider-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/slider-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/slider-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-slider-constraint-kit-i",
+      "kit": "slider-constraint-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-slider-constraint-kit-c"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "i",
+      "assessment": "source-present-historical-tests",
+      "why": "Existing factory and contract implementation source identified; historical suite executed. No new behavior proof or independently reviewed receipt.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/slider-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/slider-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/slider-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-slider-constraint-kit-l",
+      "kit": "slider-constraint-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-slider-constraint-kit-i"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "l",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical integration and registry suites exercised installed API lifecycle and state; no exact-current execution.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-slider-constraint-kit-p",
+      "kit": "slider-constraint-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-slider-constraint-kit-l"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "p",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical descriptor, registry and installed/public suites exercised direct and failure paths; per-requirement current receipt absent.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-slider-constraint-kit-g",
+      "kit": "slider-constraint-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-slider-constraint-kit-p"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "g",
+      "assessment": "partial-historical-composition",
+      "why": "Historical Core installed composition and dependency behavior observed. Actual solver/provider behavior and later integration remain unproved; do not transfer ownership to Constraints.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-slider-constraint-kit-d",
+      "kit": "slider-constraint-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-slider-constraint-kit-g"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "d",
+      "assessment": "migration-candidate-added",
+      "why": "Canonical contract and package exports exist; this commit adds missing migration reference. Generated docs/MCP/current consistency checks not executed.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "docs/migrations/0.0.5-physics-constraints.md",
+        "src/core-domains/physics/constraints/CONTRACT.md",
+        "package.json",
+        "docs/generated/CORE-CATALOG.json"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-slider-constraint-kit-r",
+      "kit": "slider-constraint-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-slider-constraint-kit-d"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "r",
+      "assessment": "blocked-clean-consumer",
+      "why": "Historical npm pack dry-run and legacy 0.0.4 release tests are not a clean installed 0.0.5 consumer proof. Full checkout and exact-SHA execution blocked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "package.json",
+        "https://github.com/LuminaryLabs-Dev/NexusEngine/actions/runs/40434054848"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-ball-socket-constraint-kit-c",
+      "kit": "ball-socket-constraint-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [],
+      "canonicalMatrixStatus": "pending",
+      "gate": "c",
+      "assessment": "static-source-mapped",
+      "why": "Catalog ID, domain, factory, API, capabilities, manifest path and source blob verified; source-path and public-subpath identity checked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/ball-socket-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/ball-socket-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/ball-socket-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-ball-socket-constraint-kit-i",
+      "kit": "ball-socket-constraint-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-ball-socket-constraint-kit-c"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "i",
+      "assessment": "source-present-historical-tests",
+      "why": "Existing factory and contract implementation source identified; historical suite executed. No new behavior proof or independently reviewed receipt.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/ball-socket-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/ball-socket-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/ball-socket-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-ball-socket-constraint-kit-l",
+      "kit": "ball-socket-constraint-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-ball-socket-constraint-kit-i"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "l",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical integration and registry suites exercised installed API lifecycle and state; no exact-current execution.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-ball-socket-constraint-kit-p",
+      "kit": "ball-socket-constraint-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-ball-socket-constraint-kit-l"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "p",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical descriptor, registry and installed/public suites exercised direct and failure paths; per-requirement current receipt absent.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-ball-socket-constraint-kit-g",
+      "kit": "ball-socket-constraint-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-ball-socket-constraint-kit-p"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "g",
+      "assessment": "partial-historical-composition",
+      "why": "Historical Core installed composition and dependency behavior observed. Actual solver/provider behavior and later integration remain unproved; do not transfer ownership to Constraints.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-ball-socket-constraint-kit-d",
+      "kit": "ball-socket-constraint-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-ball-socket-constraint-kit-g"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "d",
+      "assessment": "migration-candidate-added",
+      "why": "Canonical contract and package exports exist; this commit adds missing migration reference. Generated docs/MCP/current consistency checks not executed.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "docs/migrations/0.0.5-physics-constraints.md",
+        "src/core-domains/physics/constraints/CONTRACT.md",
+        "package.json",
+        "docs/generated/CORE-CATALOG.json"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-ball-socket-constraint-kit-r",
+      "kit": "ball-socket-constraint-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-ball-socket-constraint-kit-d"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "r",
+      "assessment": "blocked-clean-consumer",
+      "why": "Historical npm pack dry-run and legacy 0.0.4 release tests are not a clean installed 0.0.5 consumer proof. Full checkout and exact-SHA execution blocked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "package.json",
+        "https://github.com/LuminaryLabs-Dev/NexusEngine/actions/runs/40434054848"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-cone-twist-constraint-kit-c",
+      "kit": "cone-twist-constraint-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [],
+      "canonicalMatrixStatus": "pending",
+      "gate": "c",
+      "assessment": "static-source-mapped",
+      "why": "Catalog ID, domain, factory, API, capabilities, manifest path and source blob verified; source-path and public-subpath identity checked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/cone-twist-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/cone-twist-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/cone-twist-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-cone-twist-constraint-kit-i",
+      "kit": "cone-twist-constraint-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-cone-twist-constraint-kit-c"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "i",
+      "assessment": "source-present-historical-tests",
+      "why": "Existing factory and contract implementation source identified; historical suite executed. No new behavior proof or independently reviewed receipt.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/cone-twist-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/cone-twist-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/cone-twist-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-cone-twist-constraint-kit-l",
+      "kit": "cone-twist-constraint-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-cone-twist-constraint-kit-i"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "l",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical integration and registry suites exercised installed API lifecycle and state; no exact-current execution.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-cone-twist-constraint-kit-p",
+      "kit": "cone-twist-constraint-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-cone-twist-constraint-kit-l"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "p",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical descriptor, registry and installed/public suites exercised direct and failure paths; per-requirement current receipt absent.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-cone-twist-constraint-kit-g",
+      "kit": "cone-twist-constraint-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-cone-twist-constraint-kit-p"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "g",
+      "assessment": "partial-historical-composition",
+      "why": "Historical Core installed composition and dependency behavior observed. Actual solver/provider behavior and later integration remain unproved; do not transfer ownership to Constraints.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-cone-twist-constraint-kit-d",
+      "kit": "cone-twist-constraint-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-cone-twist-constraint-kit-g"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "d",
+      "assessment": "migration-candidate-added",
+      "why": "Canonical contract and package exports exist; this commit adds missing migration reference. Generated docs/MCP/current consistency checks not executed.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "docs/migrations/0.0.5-physics-constraints.md",
+        "src/core-domains/physics/constraints/CONTRACT.md",
+        "package.json",
+        "docs/generated/CORE-CATALOG.json"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-cone-twist-constraint-kit-r",
+      "kit": "cone-twist-constraint-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-cone-twist-constraint-kit-d"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "r",
+      "assessment": "blocked-clean-consumer",
+      "why": "Historical npm pack dry-run and legacy 0.0.4 release tests are not a clean installed 0.0.5 consumer proof. Full checkout and exact-SHA execution blocked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "package.json",
+        "https://github.com/LuminaryLabs-Dev/NexusEngine/actions/runs/40434054848"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-spring-constraint-kit-c",
+      "kit": "spring-constraint-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [],
+      "canonicalMatrixStatus": "pending",
+      "gate": "c",
+      "assessment": "static-source-mapped",
+      "why": "Catalog ID, domain, factory, API, capabilities, manifest path and source blob verified; source-path and public-subpath identity checked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/spring-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/spring-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/spring-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-spring-constraint-kit-i",
+      "kit": "spring-constraint-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-spring-constraint-kit-c"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "i",
+      "assessment": "source-present-historical-tests",
+      "why": "Existing factory and contract implementation source identified; historical suite executed. No new behavior proof or independently reviewed receipt.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/spring-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/spring-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/spring-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-spring-constraint-kit-l",
+      "kit": "spring-constraint-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-spring-constraint-kit-i"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "l",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical integration and registry suites exercised installed API lifecycle and state; no exact-current execution.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-spring-constraint-kit-p",
+      "kit": "spring-constraint-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-spring-constraint-kit-l"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "p",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical descriptor, registry and installed/public suites exercised direct and failure paths; per-requirement current receipt absent.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-spring-constraint-kit-g",
+      "kit": "spring-constraint-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-spring-constraint-kit-p"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "g",
+      "assessment": "partial-historical-composition",
+      "why": "Historical Core installed composition and dependency behavior observed. Actual solver/provider behavior and later integration remain unproved; do not transfer ownership to Constraints.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-spring-constraint-kit-d",
+      "kit": "spring-constraint-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-spring-constraint-kit-g"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "d",
+      "assessment": "migration-candidate-added",
+      "why": "Canonical contract and package exports exist; this commit adds missing migration reference. Generated docs/MCP/current consistency checks not executed.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "docs/migrations/0.0.5-physics-constraints.md",
+        "src/core-domains/physics/constraints/CONTRACT.md",
+        "package.json",
+        "docs/generated/CORE-CATALOG.json"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-spring-constraint-kit-r",
+      "kit": "spring-constraint-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-spring-constraint-kit-d"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "r",
+      "assessment": "blocked-clean-consumer",
+      "why": "Historical npm pack dry-run and legacy 0.0.4 release tests are not a clean installed 0.0.5 consumer proof. Full checkout and exact-SHA execution blocked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "package.json",
+        "https://github.com/LuminaryLabs-Dev/NexusEngine/actions/runs/40434054848"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-limit-constraint-kit-c",
+      "kit": "limit-constraint-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [],
+      "canonicalMatrixStatus": "pending",
+      "gate": "c",
+      "assessment": "static-source-mapped",
+      "why": "Catalog ID, domain, factory, API, capabilities, manifest path and source blob verified; source-path and public-subpath identity checked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/limit-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/limit-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/limit-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-limit-constraint-kit-i",
+      "kit": "limit-constraint-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-limit-constraint-kit-c"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "i",
+      "assessment": "source-present-historical-tests",
+      "why": "Existing factory and contract implementation source identified; historical suite executed. No new behavior proof or independently reviewed receipt.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/limit-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/limit-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/limit-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-limit-constraint-kit-l",
+      "kit": "limit-constraint-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-limit-constraint-kit-i"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "l",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical integration and registry suites exercised installed API lifecycle and state; no exact-current execution.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-limit-constraint-kit-p",
+      "kit": "limit-constraint-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-limit-constraint-kit-l"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "p",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical descriptor, registry and installed/public suites exercised direct and failure paths; per-requirement current receipt absent.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-limit-constraint-kit-g",
+      "kit": "limit-constraint-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-limit-constraint-kit-p"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "g",
+      "assessment": "partial-historical-composition",
+      "why": "Historical Core installed composition and dependency behavior observed. Actual solver/provider behavior and later integration remain unproved; do not transfer ownership to Constraints.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-limit-constraint-kit-d",
+      "kit": "limit-constraint-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-limit-constraint-kit-g"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "d",
+      "assessment": "migration-candidate-added",
+      "why": "Canonical contract and package exports exist; this commit adds missing migration reference. Generated docs/MCP/current consistency checks not executed.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "docs/migrations/0.0.5-physics-constraints.md",
+        "src/core-domains/physics/constraints/CONTRACT.md",
+        "package.json",
+        "docs/generated/CORE-CATALOG.json"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-limit-constraint-kit-r",
+      "kit": "limit-constraint-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-limit-constraint-kit-d"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "r",
+      "assessment": "blocked-clean-consumer",
+      "why": "Historical npm pack dry-run and legacy 0.0.4 release tests are not a clean installed 0.0.5 consumer proof. Full checkout and exact-SHA execution blocked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "package.json",
+        "https://github.com/LuminaryLabs-Dev/NexusEngine/actions/runs/40434054848"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-motor-constraint-kit-c",
+      "kit": "motor-constraint-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [],
+      "canonicalMatrixStatus": "pending",
+      "gate": "c",
+      "assessment": "static-source-mapped",
+      "why": "Catalog ID, domain, factory, API, capabilities, manifest path and source blob verified; source-path and public-subpath identity checked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/motor-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/motor-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/motor-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-motor-constraint-kit-i",
+      "kit": "motor-constraint-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-motor-constraint-kit-c"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "i",
+      "assessment": "source-present-historical-tests",
+      "why": "Existing factory and contract implementation source identified; historical suite executed. No new behavior proof or independently reviewed receipt.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/motor-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/motor-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/motor-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-motor-constraint-kit-l",
+      "kit": "motor-constraint-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-motor-constraint-kit-i"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "l",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical integration and registry suites exercised installed API lifecycle and state; no exact-current execution.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-motor-constraint-kit-p",
+      "kit": "motor-constraint-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-motor-constraint-kit-l"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "p",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical descriptor, registry and installed/public suites exercised direct and failure paths; per-requirement current receipt absent.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-motor-constraint-kit-g",
+      "kit": "motor-constraint-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-motor-constraint-kit-p"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "g",
+      "assessment": "partial-historical-composition",
+      "why": "Historical Core installed composition and dependency behavior observed. Actual solver/provider behavior and later integration remain unproved; do not transfer ownership to Constraints.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-motor-constraint-kit-d",
+      "kit": "motor-constraint-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-motor-constraint-kit-g"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "d",
+      "assessment": "migration-candidate-added",
+      "why": "Canonical contract and package exports exist; this commit adds missing migration reference. Generated docs/MCP/current consistency checks not executed.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "docs/migrations/0.0.5-physics-constraints.md",
+        "src/core-domains/physics/constraints/CONTRACT.md",
+        "package.json",
+        "docs/generated/CORE-CATALOG.json"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-motor-constraint-kit-r",
+      "kit": "motor-constraint-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-motor-constraint-kit-d"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "r",
+      "assessment": "blocked-clean-consumer",
+      "why": "Historical npm pack dry-run and legacy 0.0.4 release tests are not a clean installed 0.0.5 consumer proof. Full checkout and exact-SHA execution blocked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "package.json",
+        "https://github.com/LuminaryLabs-Dev/NexusEngine/actions/runs/40434054848"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-drive-constraint-kit-c",
+      "kit": "drive-constraint-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [],
+      "canonicalMatrixStatus": "pending",
+      "gate": "c",
+      "assessment": "static-source-mapped",
+      "why": "Catalog ID, domain, factory, API, capabilities, manifest path and source blob verified; source-path and public-subpath identity checked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/drive-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/drive-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/drive-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-drive-constraint-kit-i",
+      "kit": "drive-constraint-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-drive-constraint-kit-c"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "i",
+      "assessment": "source-present-historical-tests",
+      "why": "Existing factory and contract implementation source identified; historical suite executed. No new behavior proof or independently reviewed receipt.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/drive-constraint-kit/index.js",
+        "src/core-domains/physics/constraints/kits/drive-constraint-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/drive-constraint-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-drive-constraint-kit-l",
+      "kit": "drive-constraint-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-drive-constraint-kit-i"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "l",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical integration and registry suites exercised installed API lifecycle and state; no exact-current execution.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-drive-constraint-kit-p",
+      "kit": "drive-constraint-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-drive-constraint-kit-l"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "p",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical descriptor, registry and installed/public suites exercised direct and failure paths; per-requirement current receipt absent.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-drive-constraint-kit-g",
+      "kit": "drive-constraint-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-drive-constraint-kit-p"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "g",
+      "assessment": "partial-historical-composition",
+      "why": "Historical Core installed composition and dependency behavior observed. Actual solver/provider behavior and later integration remain unproved; do not transfer ownership to Constraints.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-drive-constraint-kit-d",
+      "kit": "drive-constraint-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-drive-constraint-kit-g"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "d",
+      "assessment": "migration-candidate-added",
+      "why": "Canonical contract and package exports exist; this commit adds missing migration reference. Generated docs/MCP/current consistency checks not executed.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "docs/migrations/0.0.5-physics-constraints.md",
+        "src/core-domains/physics/constraints/CONTRACT.md",
+        "package.json",
+        "docs/generated/CORE-CATALOG.json"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-drive-constraint-kit-r",
+      "kit": "drive-constraint-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-drive-constraint-kit-d"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "r",
+      "assessment": "blocked-clean-consumer",
+      "why": "Historical npm pack dry-run and legacy 0.0.4 release tests are not a clean installed 0.0.5 consumer proof. Full checkout and exact-SHA execution blocked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "package.json",
+        "https://github.com/LuminaryLabs-Dev/NexusEngine/actions/runs/40434054848"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-constraint-break-kit-c",
+      "kit": "constraint-break-kit",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [],
+      "canonicalMatrixStatus": "pending",
+      "gate": "c",
+      "assessment": "static-source-mapped",
+      "why": "Catalog ID, domain, factory, API, capabilities, manifest path and source blob verified; source-path and public-subpath identity checked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/constraint-break-kit/index.js",
+        "src/core-domains/physics/constraints/kits/constraint-break-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/constraint-break-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-constraint-break-kit-i",
+      "kit": "constraint-break-kit",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-constraint-break-kit-c"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "i",
+      "assessment": "source-present-historical-tests",
+      "why": "Existing factory and contract implementation source identified; historical suite executed. No new behavior proof or independently reviewed receipt.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "src/core-domains/physics/constraints/kits/constraint-break-kit/index.js",
+        "src/core-domains/physics/constraints/kits/constraint-break-kit/kit.manifest.js",
+        "src/core-domains/physics/constraints/kits/constraint-break-kit/contracts.js",
+        "src/core-domains/physics/constraints/atomic-constraint-kit.js",
+        "src/core-domains/physics/constraints/constraints-contracts.js"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-constraint-break-kit-l",
+      "kit": "constraint-break-kit",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-constraint-break-kit-i"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "l",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical integration and registry suites exercised installed API lifecycle and state; no exact-current execution.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-constraint-break-kit-p",
+      "kit": "constraint-break-kit",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-constraint-break-kit-l"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "p",
+      "assessment": "historical-suite-evidence",
+      "why": "Historical descriptor, registry and installed/public suites exercised direct and failure paths; per-requirement current receipt absent.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-constraint-break-kit-g",
+      "kit": "constraint-break-kit",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-constraint-break-kit-p"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "g",
+      "assessment": "partial-historical-composition",
+      "why": "Historical Core installed composition and dependency behavior observed. Actual solver/provider behavior and later integration remain unproved; do not transfer ownership to Constraints.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "tests/core-domains/core-physics-constraints-integration.mjs",
+        "tests/core-domains/core-physics-constraints-public.mjs",
+        "tests/core-domains/core-physics-constraints-registry.mjs"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-constraint-break-kit-d",
+      "kit": "constraint-break-kit",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-constraint-break-kit-g"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "d",
+      "assessment": "migration-candidate-added",
+      "why": "Canonical contract and package exports exist; this commit adds missing migration reference. Generated docs/MCP/current consistency checks not executed.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "docs/migrations/0.0.5-physics-constraints.md",
+        "src/core-domains/physics/constraints/CONTRACT.md",
+        "package.json",
+        "docs/generated/CORE-CATALOG.json"
+      ]
+    },
+    {
+      "id": "goal-kit-n-physics-constraints-constraint-break-kit-r",
+      "kit": "constraint-break-kit",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-constraint-break-kit-d"
+      ],
+      "canonicalMatrixStatus": "pending",
+      "gate": "r",
+      "assessment": "blocked-clean-consumer",
+      "why": "Historical npm pack dry-run and legacy 0.0.4 release tests are not a clean installed 0.0.5 consumer proof. Full checkout and exact-SHA execution blocked.",
+      "currentQualification": "unverified",
+      "evidenceReferences": [
+        "package.json",
+        "https://github.com/LuminaryLabs-Dev/NexusEngine/actions/runs/40434054848"
+      ]
+    }
+  ],
+  "summary": {
+    "kitCount": 12,
+    "requirementCount": 84,
+    "sourceMappings": 84,
+    "canonicalPending": 84,
+    "currentReceipts": 0,
+    "gateCounts": {
+      "c": 12,
+      "i": 12,
+      "l": 12,
+      "p": 12,
+      "g": 12,
+      "d": 12,
+      "r": 12
+    },
+    "migrationDocument": "docs/migrations/0.0.5-physics-constraints.md",
+    "localRuntime": "BLOCKED: git and curl could not resolve github.com",
+    "engineTaskSession": "BLOCKED: executable checkout unavailable",
+    "exactCurrentCi": "No push-triggered run returned for inspected main SHA",
+    "freshQualification": "NOT_RUN"
+  },
+  "protected": "No changes to runtime source, package exports, package lock, matrices, release status, Actions, or unrelated target. No new implementation or qualification claims."
+}
