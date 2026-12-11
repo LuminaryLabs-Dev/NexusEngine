@@ -1,0 +1,905 @@
+{
+  "schema": "nexusengine.physics-contact-candidate-review/1",
+  "sourceCommit": "e41d94ac854a414a40a3caceef14f0363232efa0",
+  "featureMatrixBlob": "34a0369864de88392b0ac23d140818e0bd31afc9",
+  "coreCatalogBlob": "ddab746d24c2094307c06ded72815e81126c0052",
+  "scope": "Portable source-slice candidate only; no installed Engine, actual Kit registration, provider or release qualification.",
+  "sourceDependencies": {
+    "src/core-domains/physics/contracts/portable-value.js": "74e615ff386bd4c33b8db3da1a404b93ce06af91",
+    "src/core-domains/physics/contracts/kits/physics-event-schema-kit/contracts.js": "4d3610ee63f9ff39e18928e926b8a8c0fa012d53"
+  },
+  "candidate": {
+    "archive": "https://drive.google.com/file/d/1d5lUtAEalC0TV56PpJ9TXXUJU77NUakI/view",
+    "archiveName": "NexusEngine-Physics-Contact-Candidate.zip",
+    "archiveSha256": "8e851b759fe09e8f3d120aee3560c67dee6ec286f3990d025ffb772d48c72cb0",
+    "archiveBytes": 21789,
+    "downloadChecksumVerified": true,
+    "sourceBlob": "927430a28f6ab402e52c3f8156d97b9e41ef7613",
+    "testBlob": "9a73ebb9a963f2f1aac8ef290e5b0081928bb0d4",
+    "sourcePath": "src/core-domains/physics/contact/contact-contracts.js",
+    "testPath": "tests/contact.test.mjs",
+    "status": "tested-not-integrated"
+  },
+  "execution": {
+    "node": "v22.16.0",
+    "command": "node --test tests/contact.test.mjs",
+    "initial": {
+      "passed": 24,
+      "failed": 2,
+      "failure": "Optional tickId:null rejected by existing Physics event contract; omit absent tickId."
+    },
+    "final": {
+      "passed": 26,
+      "failed": 0,
+      "normalChecks": 1000,
+      "inputPermutationChecks": 1000,
+      "logSha256": "cdb0bfa0b8ba331e083e806aa8fb6fa717abbde3bbe41128a885735e97b22741"
+    },
+    "repoRelativeMirror": {
+      "passed": 26,
+      "failed": 0
+    },
+    "cameraRerun": {
+      "sourceBlob": "b03c6392a38fac6fdc12b659273e528f71eea360",
+      "candidateBlob": "6144f7bec19ee7be8e5f4842e1b35d176ee8b829",
+      "focusedPass": 20,
+      "ordinaryDifferentialCases": 1000,
+      "extremeOrientationCases": 18,
+      "integrated": false
+    },
+    "checkout": {
+      "status": "blocked",
+      "command": "git ls-remote https://github.com/LuminaryLabs-Dev/NexusEngine.git refs/heads/main",
+      "error": "Could not resolve host: github.com"
+    }
+  },
+  "kits": [
+    {
+      "kit": "contact-pair-kit",
+      "catalogExactMatch": false,
+      "primitive": "normalizeContactPair",
+      "status": "candidate-functional-surface-not-registered"
+    },
+    {
+      "kit": "contact-point-kit",
+      "catalogExactMatch": false,
+      "primitive": "normalizeContactPoint",
+      "status": "candidate-functional-surface-not-registered"
+    },
+    {
+      "kit": "contact-normal-kit",
+      "catalogExactMatch": false,
+      "primitive": "normalizeContactNormal",
+      "status": "candidate-functional-surface-not-registered"
+    },
+    {
+      "kit": "contact-manifold-kit",
+      "catalogExactMatch": false,
+      "primitive": "normalizeContactManifold",
+      "status": "candidate-functional-surface-not-registered"
+    },
+    {
+      "kit": "contact-persistence-kit",
+      "catalogExactMatch": false,
+      "primitive": "advanceContactPersistence, normalizeContactSnapshot, createContactSnapshot",
+      "status": "candidate-functional-surface-not-registered"
+    },
+    {
+      "kit": "contact-impulse-kit",
+      "catalogExactMatch": false,
+      "primitive": "normalizeContactImpulse",
+      "status": "candidate-functional-surface-not-registered"
+    },
+    {
+      "kit": "contact-enter-kit",
+      "catalogExactMatch": false,
+      "primitive": "contactEnterEvents",
+      "status": "candidate-functional-surface-not-registered"
+    },
+    {
+      "kit": "contact-stay-kit",
+      "catalogExactMatch": false,
+      "primitive": "contactStayEvents",
+      "status": "candidate-functional-surface-not-registered"
+    },
+    {
+      "kit": "contact-exit-kit",
+      "catalogExactMatch": false,
+      "primitive": "contactExitEvents",
+      "status": "candidate-functional-surface-not-registered"
+    },
+    {
+      "kit": "sensor-enter-kit",
+      "catalogExactMatch": false,
+      "primitive": "sensorEnterEvents",
+      "status": "candidate-functional-surface-not-registered"
+    },
+    {
+      "kit": "sensor-stay-kit",
+      "catalogExactMatch": false,
+      "primitive": "sensorStayEvents",
+      "status": "candidate-functional-surface-not-registered"
+    },
+    {
+      "kit": "sensor-exit-kit",
+      "catalogExactMatch": false,
+      "primitive": "sensorExitEvents",
+      "status": "candidate-functional-surface-not-registered"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "goal-kit-n-physics-contact-contact-pair-kit-c",
+      "kit": "contact-pair-kit",
+      "gate": "C",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactPair"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-pair-kit-i",
+      "kit": "contact-pair-kit",
+      "gate": "I",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactPair"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-pair-kit-l",
+      "kit": "contact-pair-kit",
+      "gate": "L",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactPair"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-pair-kit-p",
+      "kit": "contact-pair-kit",
+      "gate": "P",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactPair"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-pair-kit-g",
+      "kit": "contact-pair-kit",
+      "gate": "G",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactPair"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-pair-kit-d",
+      "kit": "contact-pair-kit",
+      "gate": "D",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactPair"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-pair-kit-r",
+      "kit": "contact-pair-kit",
+      "gate": "R",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactPair"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-point-kit-c",
+      "kit": "contact-point-kit",
+      "gate": "C",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactPoint"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-point-kit-i",
+      "kit": "contact-point-kit",
+      "gate": "I",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactPoint"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-point-kit-l",
+      "kit": "contact-point-kit",
+      "gate": "L",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactPoint"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-point-kit-p",
+      "kit": "contact-point-kit",
+      "gate": "P",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactPoint"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-point-kit-g",
+      "kit": "contact-point-kit",
+      "gate": "G",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactPoint"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-point-kit-d",
+      "kit": "contact-point-kit",
+      "gate": "D",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactPoint"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-point-kit-r",
+      "kit": "contact-point-kit",
+      "gate": "R",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactPoint"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-normal-kit-c",
+      "kit": "contact-normal-kit",
+      "gate": "C",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactNormal"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-normal-kit-i",
+      "kit": "contact-normal-kit",
+      "gate": "I",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactNormal"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-normal-kit-l",
+      "kit": "contact-normal-kit",
+      "gate": "L",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactNormal"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-normal-kit-p",
+      "kit": "contact-normal-kit",
+      "gate": "P",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactNormal"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-normal-kit-g",
+      "kit": "contact-normal-kit",
+      "gate": "G",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactNormal"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-normal-kit-d",
+      "kit": "contact-normal-kit",
+      "gate": "D",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactNormal"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-normal-kit-r",
+      "kit": "contact-normal-kit",
+      "gate": "R",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactNormal"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-manifold-kit-c",
+      "kit": "contact-manifold-kit",
+      "gate": "C",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactManifold"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-manifold-kit-i",
+      "kit": "contact-manifold-kit",
+      "gate": "I",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactManifold"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-manifold-kit-l",
+      "kit": "contact-manifold-kit",
+      "gate": "L",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactManifold"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-manifold-kit-p",
+      "kit": "contact-manifold-kit",
+      "gate": "P",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactManifold"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-manifold-kit-g",
+      "kit": "contact-manifold-kit",
+      "gate": "G",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactManifold"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-manifold-kit-d",
+      "kit": "contact-manifold-kit",
+      "gate": "D",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactManifold"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-manifold-kit-r",
+      "kit": "contact-manifold-kit",
+      "gate": "R",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactManifold"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-persistence-kit-c",
+      "kit": "contact-persistence-kit",
+      "gate": "C",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "advanceContactPersistence, normalizeContactSnapshot, createContactSnapshot"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-persistence-kit-i",
+      "kit": "contact-persistence-kit",
+      "gate": "I",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "advanceContactPersistence, normalizeContactSnapshot, createContactSnapshot"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-persistence-kit-l",
+      "kit": "contact-persistence-kit",
+      "gate": "L",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "advanceContactPersistence, normalizeContactSnapshot, createContactSnapshot"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-persistence-kit-p",
+      "kit": "contact-persistence-kit",
+      "gate": "P",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "advanceContactPersistence, normalizeContactSnapshot, createContactSnapshot"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-persistence-kit-g",
+      "kit": "contact-persistence-kit",
+      "gate": "G",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "advanceContactPersistence, normalizeContactSnapshot, createContactSnapshot"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-persistence-kit-d",
+      "kit": "contact-persistence-kit",
+      "gate": "D",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "advanceContactPersistence, normalizeContactSnapshot, createContactSnapshot"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-persistence-kit-r",
+      "kit": "contact-persistence-kit",
+      "gate": "R",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "advanceContactPersistence, normalizeContactSnapshot, createContactSnapshot"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-impulse-kit-c",
+      "kit": "contact-impulse-kit",
+      "gate": "C",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactImpulse"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-impulse-kit-i",
+      "kit": "contact-impulse-kit",
+      "gate": "I",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactImpulse"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-impulse-kit-l",
+      "kit": "contact-impulse-kit",
+      "gate": "L",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactImpulse"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-impulse-kit-p",
+      "kit": "contact-impulse-kit",
+      "gate": "P",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactImpulse"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-impulse-kit-g",
+      "kit": "contact-impulse-kit",
+      "gate": "G",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactImpulse"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-impulse-kit-d",
+      "kit": "contact-impulse-kit",
+      "gate": "D",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactImpulse"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-impulse-kit-r",
+      "kit": "contact-impulse-kit",
+      "gate": "R",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "normalizeContactImpulse"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-enter-kit-c",
+      "kit": "contact-enter-kit",
+      "gate": "C",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactEnterEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-enter-kit-i",
+      "kit": "contact-enter-kit",
+      "gate": "I",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactEnterEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-enter-kit-l",
+      "kit": "contact-enter-kit",
+      "gate": "L",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactEnterEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-enter-kit-p",
+      "kit": "contact-enter-kit",
+      "gate": "P",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactEnterEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-enter-kit-g",
+      "kit": "contact-enter-kit",
+      "gate": "G",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactEnterEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-enter-kit-d",
+      "kit": "contact-enter-kit",
+      "gate": "D",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactEnterEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-enter-kit-r",
+      "kit": "contact-enter-kit",
+      "gate": "R",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactEnterEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-stay-kit-c",
+      "kit": "contact-stay-kit",
+      "gate": "C",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactStayEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-stay-kit-i",
+      "kit": "contact-stay-kit",
+      "gate": "I",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactStayEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-stay-kit-l",
+      "kit": "contact-stay-kit",
+      "gate": "L",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactStayEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-stay-kit-p",
+      "kit": "contact-stay-kit",
+      "gate": "P",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactStayEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-stay-kit-g",
+      "kit": "contact-stay-kit",
+      "gate": "G",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactStayEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-stay-kit-d",
+      "kit": "contact-stay-kit",
+      "gate": "D",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactStayEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-stay-kit-r",
+      "kit": "contact-stay-kit",
+      "gate": "R",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactStayEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-exit-kit-c",
+      "kit": "contact-exit-kit",
+      "gate": "C",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactExitEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-exit-kit-i",
+      "kit": "contact-exit-kit",
+      "gate": "I",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactExitEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-exit-kit-l",
+      "kit": "contact-exit-kit",
+      "gate": "L",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactExitEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-exit-kit-p",
+      "kit": "contact-exit-kit",
+      "gate": "P",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactExitEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-exit-kit-g",
+      "kit": "contact-exit-kit",
+      "gate": "G",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactExitEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-exit-kit-d",
+      "kit": "contact-exit-kit",
+      "gate": "D",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactExitEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-contact-exit-kit-r",
+      "kit": "contact-exit-kit",
+      "gate": "R",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "contactExitEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-enter-kit-c",
+      "kit": "sensor-enter-kit",
+      "gate": "C",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorEnterEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-enter-kit-i",
+      "kit": "sensor-enter-kit",
+      "gate": "I",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorEnterEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-enter-kit-l",
+      "kit": "sensor-enter-kit",
+      "gate": "L",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorEnterEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-enter-kit-p",
+      "kit": "sensor-enter-kit",
+      "gate": "P",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorEnterEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-enter-kit-g",
+      "kit": "sensor-enter-kit",
+      "gate": "G",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorEnterEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-enter-kit-d",
+      "kit": "sensor-enter-kit",
+      "gate": "D",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorEnterEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-enter-kit-r",
+      "kit": "sensor-enter-kit",
+      "gate": "R",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorEnterEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-stay-kit-c",
+      "kit": "sensor-stay-kit",
+      "gate": "C",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorStayEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-stay-kit-i",
+      "kit": "sensor-stay-kit",
+      "gate": "I",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorStayEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-stay-kit-l",
+      "kit": "sensor-stay-kit",
+      "gate": "L",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorStayEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-stay-kit-p",
+      "kit": "sensor-stay-kit",
+      "gate": "P",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorStayEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-stay-kit-g",
+      "kit": "sensor-stay-kit",
+      "gate": "G",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorStayEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-stay-kit-d",
+      "kit": "sensor-stay-kit",
+      "gate": "D",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorStayEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-stay-kit-r",
+      "kit": "sensor-stay-kit",
+      "gate": "R",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorStayEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-exit-kit-c",
+      "kit": "sensor-exit-kit",
+      "gate": "C",
+      "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorExitEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-exit-kit-i",
+      "kit": "sensor-exit-kit",
+      "gate": "I",
+      "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorExitEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-exit-kit-l",
+      "kit": "sensor-exit-kit",
+      "gate": "L",
+      "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorExitEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-exit-kit-p",
+      "kit": "sensor-exit-kit",
+      "gate": "P",
+      "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorExitEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-exit-kit-g",
+      "kit": "sensor-exit-kit",
+      "gate": "G",
+      "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorExitEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-exit-kit-d",
+      "kit": "sensor-exit-kit",
+      "gate": "D",
+      "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorExitEvents"
+    },
+    {
+      "id": "goal-kit-n-physics-contact-sensor-exit-kit-r",
+      "kit": "sensor-exit-kit",
+      "gate": "R",
+      "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+      "status": "pending",
+      "currentReceipt": null,
+      "candidatePrimitive": "sensorExitEvents"
+    }
+  ],
+  "summary": {
+    "kitsTargeted": 12,
+    "kitFactoriesIntegrated": 0,
+    "requirementsMapped": 84,
+    "requirementsQualified": 0
+  },
+  "gates": [
+    "Recover complete pinned workspace and locked dependencies; resume existing Engine-backed task/session.",
+    "Run Constraints exact-candidate acceptance and clean consumer checks; integrate Camera candidate only with required regression and provider proof.",
+    "Register 12 Contact Kit manifests and APIs; integrate complete provider frames, detection, collider trigger/reportContacts and global event sequencing; qualify full lifecycle and cross-domain behavior.",
+    "Regenerate catalog, public exports, docs and MCP surfaces through maintained generators; run integrated Engine, graphics, release and clean consumer proof."
+  ],
+  "decisions": [
+    "Provider supplies stable feature IDs and complete consecutive frames; no solver execution or fabricated contacts.",
+    "Candidate pair identity uses JSON tuple of exact collider IDs; direction and tangent impulse orientation canonicalized together.",
+    "Sensor geometry reporting and global event-bus sequencing not yet qualified; no production promotion."
+  ]
+}

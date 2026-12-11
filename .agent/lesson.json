@@ -89,6 +89,12 @@
       "topic": "reconciliation",
       "lesson": "Join release requirement IDs to canonical manifest/catalog Kit IDs before considering directory names or semantic capability candidates; a source match does not qualify every acceptance scope sharing that ID.",
       "source": "2026-12-10-spine-source-reconciliation"
+    },
+    {
+      "id": "L-complete-contact-frame",
+      "topic": "physics-contact",
+      "lesson": "Emit contact exits only from explicitly complete ordered provider observations; canonicalize both pair orientation and associated geometry/impulses, and reject changed-content replays before mutating contact state.",
+      "source": "2026-12-10-physics-contact-portable-candidate"
     }
   ]
 }
