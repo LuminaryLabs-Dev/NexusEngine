@@ -3,6 +3,7 @@ import { normalizeRenderPass } from "nexusengine/domains/render/pass-schema";
 import { normalizeRenderFrame } from "nexusengine/domains/render/frame-schema";
 import { CAPABILITIES, normalizeResource, normalizeResourceUpdate, normalizeFrame, normalizeDraw, integer, record } from "./contracts.js";
 import { loadNexusGLRuntime } from "./runtime/loader.js";
+import { renderNativeTiles } from "./native-tiles.mjs";
 
 const materialFields = { roughness:5, metallic:6, opacity:7, alphaCutoff:8, normalStrength:9, bands:10, outlinePixels:11, softness:12, highlight:13, rim:14 };
 function materialValues(runtime, d) {
@@ -53,6 +54,11 @@ function resourceBytes(r) {
 const equal=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
 
 export function createNexusGLProvider(options = {}) {
+  const nativeTileSize = integer(options.nativeTileSize ?? 0, "native tile size", 0, CAPABILITIES.maxDimension);
+  if (nativeTileSize && nativeTileSize < 64) throw RangeError("Native tile size must be 0 or at least 64");
+  const limits = Object.freeze({...CAPABILITIES,
+    maxDimension: integer(options.maxFrameDimension ?? CAPABILITIES.maxDimension, "frame dimension limit", 1, CAPABILITIES.maxDimension),
+    maxPixels: integer(options.maxFramePixels ?? CAPABILITIES.maxPixels, "frame pixel limit", 1, CAPABILITIES.maxPixels)});
   const budget = integer(options.memoryBudgetBytes ?? 128*1024*1024, "memory budget", 1024*1024);
   const fragments = integer(options.maxFragments ?? 262144, "fragment budget", 1, 8388608);
   const resourceBudget = integer(options.maxResourceBytes ?? 32*1024*1024, "resource byte budget", 1);
@@ -108,7 +114,7 @@ export function createNexusGLProvider(options = {}) {
     }catch(error){try{runtime.abortUpdate(device,scene);}catch{}throw error;}
   };
   const provider={
-    id:"nexusgl", version:"2", replayStable:true, capabilities:CAPABILITIES,
+    id:"nexusgl", version:"2", replayStable:true, capabilities:limits,
     initialize() {
       if(disposed)return Promise.reject(Error("Graphics provider is disposed"));
       if(initialization)return initialization;
@@ -118,7 +124,7 @@ export function createNexusGLProvider(options = {}) {
     createResource(input) {idle();const r=normalizeResource(input);if(resources.has(r.id))throw Error(`Duplicate resource: ${r.id}`);commit(new Map([...resources,[r.id,r]]),r.kind);return {resourceId:r.id,revision};},
     updateResource(input) {idle();const id=normalizeResource(input).id,r=normalizeResourceUpdate(input,resources.get(id));if(JSON.stringify(r)!==JSON.stringify(resources.get(r.id))){const next=new Map(resources);next.set(r.id,r);commit(next,r.kind);}return {resourceId:r.id,revision};},
     releaseResource(id) {idle();if(!resources.has(id))throw Error(`Unknown resource: ${id}`);for(const r of resources.values())if(r.kind==='material'&&(r.data.colorTexture===id||r.data.normalTexture===id))throw Error(`Resource ${id} is still referenced by ${r.id}`);const kind=resources.get(id).kind;const next=new Map(resources);next.delete(id);commit(next,kind,true);return {resourceId:id,released:true};},
-    beginFrame(input) {ready();if(active)throw Error("A frame is already active");const frame=normalizeFrame(input),contract=input?.schema==='nexusengine.render-frame/1'?normalizeRenderFrame(input):null;if(contract?.surfaceId&&contract.surfaceId!==(options.surfaceId??'graphics-language:surface'))throw Error('Frame targets an incompatible surface');for(const id of contract?.resourceIds??[])if(!resources.has(id))throw Error(`Unknown frame resource: ${id}`);active={frame,contract,draws:[],sequence:-1,passes:new Set()};return {frameId:frame.frameId,status:'begun'};},
+    beginFrame(input) {ready();if(active)throw Error("A frame is already active");const frame=normalizeFrame(input);if(frame.width>limits.maxDimension||frame.height>limits.maxDimension||frame.width*frame.height>limits.maxPixels)throw RangeError("Frame exceeds configured provider limits");const contract=input?.schema==='nexusengine.render-frame/1'?normalizeRenderFrame(input):null;if(contract?.surfaceId&&contract.surfaceId!==(options.surfaceId??'graphics-language:surface'))throw Error('Frame targets an incompatible surface');for(const id of contract?.resourceIds??[])if(!resources.has(id))throw Error(`Unknown frame resource: ${id}`);active={frame,contract,draws:[],sequence:-1,passes:new Set()};return {frameId:frame.frameId,status:'begun'};},
     executePass(input, draws) {
       ready();if(!active)throw Error("No active frame");const pass=normalizeRenderPass(input);
       if(pass.frameId!==active.frame.frameId||pass.kind!=='render'||pass.sequence<=active.sequence||active.passes.has(pass.passId))throw Error("Unsupported pass or invalid frame ordering");
@@ -138,9 +144,12 @@ export function createNexusGLProvider(options = {}) {
         const {frame,draws}=pending,start=now();
         const destination=frames.acquireDestination({frameId:id,width:frame.width,height:frame.height,serial:serial+1});
         try {
-          stage(frame,draws);const updated=now();timings.updateMs=updated-start;
-          runtime.renderInto(device,scene,frame.width,frame.height,CAPABILITIES.qualityModes.indexOf(frame.quality),destination.pixels);
-          timings.renderMs=now()-updated;frames.publishOwned(destination);serial++;
+          timings.updateMs=0;
+          timings.nativeTiles=renderNativeTiles(frame,destination.pixels,nativeTileSize,(tile,pixels)=>{
+            const updateStart=now();stage(tile,draws);timings.updateMs+=now()-updateStart;
+            runtime.renderInto(device,scene,tile.width,tile.height,CAPABILITIES.qualityModes.indexOf(tile.quality),pixels);
+          });
+          timings.renderMs=now()-start-timings.updateMs;frames.publishOwned(destination);serial++;
         }catch(error){frames.discardDestination(destination);throw error;}
         return {frameId:id,status:'completed',serial,providerId:'nexusgl'};
       }catch(error){throw error;}

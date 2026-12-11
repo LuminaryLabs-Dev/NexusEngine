@@ -1,6 +1,6 @@
 export const GRAPHICS_LANGUAGE_SCHEMA = "nexusengine.graphics-language/1";
 export const GRAPHICS_KIT_ID = "nexus-graphics-language-kit";
-export const CAPABILITIES = Object.freeze(Object.fromEntries(Object.entries({ presentation: "rgba8", backend: "nexusgl-cpu", resourceKinds: ["geometry", "material", "texture"], passKinds: ["render"], shading: ["reference", "toon", "pbr", "unlit"], alphaModes: ["opaque", "mask", "blend"], qualityModes: ["gaussian-half", "native", "guided-half"], vertexColors: false, programmableShaders: false, compute: false, xr: false, nativePlatforms: ["darwin-arm64"], maxDimension: 4096, maxPixels: 4_194_304 }).map(([k,v])=>[k,Array.isArray(v)?Object.freeze(v):v])));
+export const CAPABILITIES = Object.freeze(Object.fromEntries(Object.entries({ presentation: "rgba8", backend: "nexusgl-cpu", resourceKinds: ["geometry", "material", "texture"], passKinds: ["render"], shading: ["reference", "toon", "pbr", "unlit"], alphaModes: ["opaque", "mask", "blend"], qualityModes: ["gaussian-half", "native", "guided-half"], vertexColors: false, programmableShaders: false, compute: false, xr: false, nativePlatforms: ["darwin-arm64"], maxDimension: 8192, maxPixels: 16_777_216, maxGuidedPixels: 4_194_304 }).map(([k,v])=>[k,Array.isArray(v)?Object.freeze(v):v])));
 export function record(input, allowed, label) {
   if (!input || typeof input !== "object" || Array.isArray(input) || Object.getPrototypeOf(input) !== Object.prototype) throw TypeError(`${label} must be a plain object`);
   for (const k of Object.keys(input)) if (!allowed.includes(k)) throw TypeError(`${label}: unsupported field ${k}`);
@@ -91,6 +91,8 @@ export function normalizeFrame(input) {
   for (const [k,n] of [["projection",16],["camera",3],["shadowProjection",16],["lightDirection",3]]) if (v[k] !== undefined) v[k] = array(v[k], k, n, n);
   if (v.shadowResolution !== undefined) integer(v.shadowResolution, 'shadowResolution', 1, 4096);
   if (v.sampleScale !== undefined) integer(v.sampleScale, 'sampleScale', 1, 2);
+  // Guided reconstruction retains its actual native surface limit; native output does not inherit it.
+  if (quality === 'guided-half' && width * height * (v.sampleScale ?? 1) ** 2 > CAPABILITIES.maxGuidedPixels) throw RangeError('Guided rendering exceeds its surface pixel budget; use native mode');
   if (v.shadowFilterRadius !== undefined) integer(v.shadowFilterRadius, 'shadowFilterRadius', 0, 2);
   if (v.lightDirection && Math.hypot(...v.lightDirection)<1e-12) throw TypeError('Light direction must be nonzero');
   if (v.shadowProjection && (v.shadowProjection[3]!==0||v.shadowProjection[7]!==0||v.shadowProjection[11]!==0||v.shadowProjection[15]!==1)) throw TypeError('Directional shadows require an orthographic affine projection');

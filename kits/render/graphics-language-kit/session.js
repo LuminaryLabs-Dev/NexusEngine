@@ -30,7 +30,7 @@ function compatible(p, required) {
 }
 function defaultSelection(backend, config) {
   return { provider: createNexusGLProvider({ ...config, backend }),
-    reservationBytes: (config.memoryBudgetBytes ?? 128 * 1024 ** 2) + 3 * (config.maxResourceBytes ?? 32 * 1024 ** 2) + 32 * 1024 ** 2 };
+    reservationBytes: (config.memoryBudgetBytes ?? 128 * 1024 ** 2) + 3 * (config.maxResourceBytes ?? 32 * 1024 ** 2) + 32 * 1024 ** 2 + (config.nativeTileSize ? 2 * (config.nativeTileSize + 16) ** 2 * 4 : 0) };
 }
 function verifyReferences(resources) {
   for (const r of resources.values()) if (r.kind === 'material') {

@@ -32,7 +32,7 @@ function sameOptions(a, b) {
   return [...keys].every(k => Object.is(a[k], b[k]));
 }
 export function createGraphicsLanguageKit(config = {}) {
-  record(config,['host','canvas','nativeWindow','surfaceOptions','surfaceId','selection','backend','memoryBudgetBytes','maxResourceBytes','maxFragments','shadowCacheBytes','handoverBudgetBytes','handoverTimeoutMs','xr'],'Graphics Language Kit options');
+  record(config,['host','canvas','nativeWindow','surfaceOptions','surfaceId','selection','backend','memoryBudgetBytes','maxResourceBytes','maxFragments','shadowCacheBytes','maxFrameDimension','maxFramePixels','nativeTileSize','handoverBudgetBytes','handoverTimeoutMs','xr'],'Graphics Language Kit options');
   const options = { ...config };
   return defineDomainServiceKit({
     id: graphicsLanguageManifest.id,
