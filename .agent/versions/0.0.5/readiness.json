@@ -4,7 +4,7 @@
   "updatedAt": "2026-12-11",
   "phase": "milestone-03-recovered-on-0.0.5-current-branch-qualification-pending",
   "baseSha": "16aee598c06efcb7b511e4827ee3f7e23ce3549b",
-  "lastCommittedDevelopmentSha": "ab9870ee5497183e70c8605f3baaa22d9db5b3c9",
+  "lastCommittedDevelopmentSha": "fb07e6397490920c6e4548cd06bbc833a9dcf159",
   "candidateSha": null,
   "sanitizedSourceSnapshotSha": "d2a32b01e21446a593cf037a68fce3051b7af45c",
   "masterPackages": {
@@ -57,6 +57,7 @@
     "integratedUnprovenCountIsHistorical": true,
     "hostedCutover": "pending actual replacement validation",
     "scopedConstraintsEvidence": ".agent/evidence/2026-12-05-physics-constraints-normalization/validation.json",
-    "branchBaseSha": "ab9870ee5497183e70c8605f3baaa22d9db5b3c9"
+    "branchBaseSha": "ab9870ee5497183e70c8605f3baaa22d9db5b3c9",
+    "branchHeadBeforeOutcome": "fb07e6397490920c6e4548cd06bbc833a9dcf159"
   }
 }

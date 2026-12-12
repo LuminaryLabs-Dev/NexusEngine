@@ -34,11 +34,14 @@
   },
   "branchPolicy": {
     "origin004Immutable": true,
-    "developmentBranch": "main",
-    "createNumericVersionBranch": false,
-    "createDevelopmentBranch": false,
+    "developmentBranch": "0.0.5",
+    "developmentBranchBase": "main",
+    "developmentBranchBaseSha": "ab9870ee5497183e70c8605f3baaa22d9db5b3c9",
+    "pullRequestTarget": "main",
+    "developmentBranchRole": "mutable-pre-release-candidate",
     "mainPushRequiresUserAuthorization": true,
-    "forcePushAllowed": false
+    "forcePushAllowed": false,
+    "releasePromotionRequiresExactShaApproval": true
   },
   "completion": {
     "allMasterPackagesProven": true,
@@ -48,9 +51,9 @@
     "hostedChecksRequired": true
   },
   "currentMilestone": {
-    "id": "physics-first-slice",
-    "execution": "coherent-existing-kit-composition",
-    "policySource": ".agent/target.md",
+    "id": "milestone-03-constraints-normalization-recovery",
+    "execution": "scoped-constraints-normalization-and-local-validation",
+    "policySource": ".agent/versions/0.0.5/HANDOFF.md",
     "fullVersionCompletion": false
   }
 }
