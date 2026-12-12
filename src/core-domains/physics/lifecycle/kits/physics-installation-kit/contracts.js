@@ -60,11 +60,7 @@ export function normalizeInstallCommand(command) {
   return normalized;
 }
 
-export function normalizeSimpleInstallationCommand(command, label) {
-  const normalized = normalizeOperationCommand(command, ["metadata"], label);
-  normalized.metadata = canonicalPortable(normalized.metadata ?? {}, `${label}.metadata`);
-  return normalized;
-}
+export { normalizeSimpleInstallationCommand } from "../../../../../foundation/lifecycle-contracts.js";
 
 export function normalizeReadyCommand(command) {
   const normalized = normalizeOperationCommand(command, ["providerReceipt", "metadata"], "physics startup completion command");

@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `8774c8c885072aacf6a15163e28fd6413d70482d098e6fe533c71e3cdbac71c7`
+Registry SHA-256: `47f3e098b4ba7e244c8979a16e9d6736ff66719f9b35916d56fcf22c26e7b243`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.

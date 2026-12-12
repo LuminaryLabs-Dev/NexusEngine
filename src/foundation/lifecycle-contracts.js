@@ -51,6 +51,12 @@ export function normalizeOperationCommand(command, allowedFields, label) {
   return normalized;
 }
 
+export function normalizeSimpleInstallationCommand(command, label) {
+  const normalized = normalizeOperationCommand(command, ["metadata"], label);
+  normalized.metadata = canonicalPortable(normalized.metadata ?? {}, `${label}.metadata`);
+  return normalized;
+}
+
 export function normalizeFailure(value) {
   requireObject(value, "failure");
   rejectUnknownFields(value, ["code", "message", "details"], "failure");

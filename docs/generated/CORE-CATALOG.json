@@ -51688,7 +51688,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "8774c8c885072aacf6a15163e28fd6413d70482d098e6fe533c71e3cdbac71c7",
+  "registryHash": "47f3e098b4ba7e244c8979a16e9d6736ff66719f9b35916d56fcf22c26e7b243",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -56157,7 +56157,7 @@
     },
     {
       "path": "src/core-domains/physics/lifecycle/kits/physics-installation-kit/contracts.js",
-      "sha256": "436aeeb7eff4203ea3b2552bd0ac7e5a0aabff327351ce29f6ed5b1cb1417f66"
+      "sha256": "7e7945a3254dd51f9ef9edbdc56176354779c394eed467357820df51090c0a01"
     },
     {
       "path": "src/core-domains/physics/lifecycle/kits/physics-installation-kit/index.js",
@@ -57037,7 +57037,7 @@
     },
     {
       "path": "src/core-domains/render/lifecycle/kits/render-installation-kit/contracts.js",
-      "sha256": "f6c0b5d3ddec0e6922157f86319fc4e87317fab8672dc89e7093899e0baf5001"
+      "sha256": "4876210adb9c5caaa53cdc75609aa89b8a839a4995aa77919bea7aba7a06b39d"
     },
     {
       "path": "src/core-domains/render/lifecycle/kits/render-installation-kit/index.js",
@@ -59013,7 +59013,7 @@
     },
     {
       "path": "src/foundation/lifecycle-contracts.js",
-      "sha256": "cc3ce713dd599869a1f5bc5ff5a9823ca7ea3094fdd8be37c7d2260679145f7a"
+      "sha256": "948c90780d83e98a6bf1bfd4f31ba19a3e42817dd49c710d303cb2fbef99d012"
     },
     {
       "path": "src/foundation/namespace.js",
