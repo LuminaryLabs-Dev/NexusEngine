@@ -11,7 +11,8 @@ approval. Preserve the unrelated `.agent/target.md`.
 
 ## Source and release status
 
-- Inspected main: `e964a4dc6921053acd465468f47fdce00b6110de`.
+- Milestone 03 source/evidence base: `e964a4dc6921053acd465468f47fdce00b6110de` (historical).
+- Development branch `0.0.5` was created from `main` at `ab9870ee5497183e70c8605f3baaa22d9db5b3c9`.
 - Package metadata and historical release test remain at `0.0.4`.
 - Recorded master completion: 17 of 67; 50 pending.
 - Recorded atomic completion: 1,099 of 3,268; 2,169 pending.
