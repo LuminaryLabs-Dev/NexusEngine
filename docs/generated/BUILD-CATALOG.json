@@ -5179,7 +5179,7 @@
     "./domains/build/toolchain/toolchain-resolution": "./src/core-domains/build/toolchain/kits/toolchain-resolution-kit/index.js",
     "./domains/build/toolchain/toolchain-source": "./src/core-domains/build/toolchain/kits/toolchain-source-kit/index.js"
   },
-  "registryHash": "2ecd5dea4b01b9379d61a61c185afe3646ed5b05517facb4f352d8df2a3960f5",
+  "registryHash": "7dfc3f6c8ae575bd369c3991c7ce87b2a59cd3e3f8b3160c204c45b1686ff2db",
   "schema": "nexusengine.build-catalog/1",
   "sourceFiles": [
     {
@@ -5189,10 +5189,6 @@
     {
       "path": "src/core-domains/build/analysis/index.js",
       "sha256": "e6b44ccb1b7ab684228f4f517c7114109cd837646b796e4188df7f832f4fe088"
-    },
-    {
-      "path": "src/core-domains/build/analysis/kits/dependency-analysis-kit/contracts.js",
-      "sha256": "b960c7b0aa01ebd4534a7eaeb472896c6e78117fe5d42a78647a3b348f9757e3"
     },
     {
       "path": "src/core-domains/build/analysis/kits/dependency-analysis-kit/index.js",
@@ -5211,14 +5207,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/analysis/kits/dependency-analysis-kit/state.js",
-      "sha256": "3e70fa6a00ea6ec1a704ba6a2926af36b6c60e683a1f28d58a0a67f7cfb3be8e"
-    },
-    {
-      "path": "src/core-domains/build/analysis/kits/effect-analysis-kit/contracts.js",
-      "sha256": "252b38a3ff50b0e5a5aa061943f0560707f316dde662b360e3defa4b10671f77"
-    },
-    {
       "path": "src/core-domains/build/analysis/kits/effect-analysis-kit/index.js",
       "sha256": "a08ab31626198640ca32a8c6b50d0e4ee42d4374d6202f3a19f6ca6c56878186"
     },
@@ -5233,14 +5221,6 @@
     {
       "path": "src/core-domains/build/analysis/kits/effect-analysis-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/analysis/kits/effect-analysis-kit/state.js",
-      "sha256": "d8ba706a31b7804e4377a7abd8e30e9797ebd160387e4ef2020f103b52225962"
-    },
-    {
-      "path": "src/core-domains/build/analysis/kits/javascript-ast-kit/contracts.js",
-      "sha256": "c35805a784b2ede334034212c60ed66078a67621e9dc2c9a03be3e3e4f5bd95f"
     },
     {
       "path": "src/core-domains/build/analysis/kits/javascript-ast-kit/index.js",
@@ -5259,14 +5239,6 @@
       "sha256": "a2fd58aba4a211f5e0a6aa16a239c5600764ce0cfb554e4b979427c1d24c3351"
     },
     {
-      "path": "src/core-domains/build/analysis/kits/javascript-ast-kit/state.js",
-      "sha256": "5a55d04a7c4ee421a4ee12623eac8cf9298c944b004c681c44328f4eaec75ce6"
-    },
-    {
-      "path": "src/core-domains/build/analysis/kits/type-analysis-kit/contracts.js",
-      "sha256": "c308e0a991b113847cb5205ea680eed42d34832b93d6460f63d1d1c130268191"
-    },
-    {
       "path": "src/core-domains/build/analysis/kits/type-analysis-kit/index.js",
       "sha256": "27584291fce05ffe1e52c130c006d5670418aceb8f4cfe2a9a3f96bb0dab7866"
     },
@@ -5283,20 +5255,12 @@
       "sha256": "a2fd58aba4a211f5e0a6aa16a239c5600764ce0cfb554e4b979427c1d24c3351"
     },
     {
-      "path": "src/core-domains/build/analysis/kits/type-analysis-kit/state.js",
-      "sha256": "86d6352d98207d9c410b5db20039b10f2949070cbcd0b0cf02bda355f04f2b69"
-    },
-    {
       "path": "src/core-domains/build/analysis/subdomain.manifest.js",
       "sha256": "15d87c323f38b2f45d9954fcee79d63c1ee4c66a4766671f53cbe365ec0f2f53"
     },
     {
       "path": "src/core-domains/build/artifact/index.js",
       "sha256": "85175a21f5140efdec221a21bcc796ad9525eda8aa0e540cf3568dd299a9cec4"
-    },
-    {
-      "path": "src/core-domains/build/artifact/kits/artifact-cache-kit/contracts.js",
-      "sha256": "848d4ffe0f7face7ac10495e0fbc414c4e80267761807991a1f28009ebc5059f"
     },
     {
       "path": "src/core-domains/build/artifact/kits/artifact-cache-kit/index.js",
@@ -5315,14 +5279,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/artifact/kits/artifact-cache-kit/state.js",
-      "sha256": "1b6ad42dd8a139a2f37f4c3357443365409021330767810207aea4f81a959f3a"
-    },
-    {
-      "path": "src/core-domains/build/artifact/kits/artifact-integrity-kit/contracts.js",
-      "sha256": "e91cfb6cd16e58ab6c92748fd4b05db3ba9759e0f706b8ed44d815c9af02ebf0"
-    },
-    {
       "path": "src/core-domains/build/artifact/kits/artifact-integrity-kit/index.js",
       "sha256": "5cd105506c2ea9fea5f3e43e2d905826a576cc1e68c3884de13e48c7ac92801d"
     },
@@ -5337,14 +5293,6 @@
     {
       "path": "src/core-domains/build/artifact/kits/artifact-integrity-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/artifact/kits/artifact-integrity-kit/state.js",
-      "sha256": "4f58f7525bfb64924a75a2932efd73b9ee2b72676f0836ea94f7aa143104ae42"
-    },
-    {
-      "path": "src/core-domains/build/artifact/kits/artifact-manifest-kit/contracts.js",
-      "sha256": "9f8e2464214ca3c234c7d2d0a54980488414be111a914b633e274a784ca3a0cb"
     },
     {
       "path": "src/core-domains/build/artifact/kits/artifact-manifest-kit/index.js",
@@ -5363,14 +5311,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/artifact/kits/artifact-manifest-kit/state.js",
-      "sha256": "c453f37f537d873869b76b116ea1eac36160ba370b0c06c6848d544ba55b78e6"
-    },
-    {
-      "path": "src/core-domains/build/artifact/kits/artifact-output-kit/contracts.js",
-      "sha256": "23481b43c0e8608a2933083956892892fa96436f7ac42afbd986c93175b21748"
-    },
-    {
       "path": "src/core-domains/build/artifact/kits/artifact-output-kit/index.js",
       "sha256": "58a19e1960947c8f87078c56fc09d623d0dbeb26829ab68ec42b8d1d3b7858d8"
     },
@@ -5387,10 +5327,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/artifact/kits/artifact-output-kit/state.js",
-      "sha256": "0a08b384dca3d45cf13c4665b768c584e7f43abcfec9be618291aa96816542b9"
-    },
-    {
       "path": "src/core-domains/build/artifact/subdomain.manifest.js",
       "sha256": "30360c4058752ea12c6c75fd1eaff277e5df989f4646c5b9bf70c6bb5196cce4"
     },
@@ -5401,10 +5337,6 @@
     {
       "path": "src/core-domains/build/classification/index.js",
       "sha256": "f8f4558ea4f8b04759f766ca3a83f507b2dd72d917dcbc2e8f859cd723503692"
-    },
-    {
-      "path": "src/core-domains/build/classification/kits/capability-resolution-kit/contracts.js",
-      "sha256": "c1e35de8472dfd36cb32d8a5255ff5256218f0448b6080ae7bcbce42ea39cfe7"
     },
     {
       "path": "src/core-domains/build/classification/kits/capability-resolution-kit/index.js",
@@ -5421,14 +5353,6 @@
     {
       "path": "src/core-domains/build/classification/kits/capability-resolution-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/classification/kits/capability-resolution-kit/state.js",
-      "sha256": "245dca89613a88fd8cacd580baf2eec84941a321e67026d838ce2e3210ab95fe"
-    },
-    {
-      "path": "src/core-domains/build/classification/kits/fallback-selection-kit/contracts.js",
-      "sha256": "ca91373e94a9a6d8f5d69d6f5b99c4b8192a6d4531c66a2cb164edc48c4c31a7"
     },
     {
       "path": "src/core-domains/build/classification/kits/fallback-selection-kit/index.js",
@@ -5451,14 +5375,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/classification/kits/fallback-selection-kit/state.js",
-      "sha256": "05babfe5fdd8ada088b951df4f0ee59ab04cecb1929d2acb17b36ff816895076"
-    },
-    {
-      "path": "src/core-domains/build/classification/kits/portability-classifier-kit/contracts.js",
-      "sha256": "ee0584fef4a8783baec457d7fca7ec79a2511591f87fd9ea83d03bb7f4f9ac49"
-    },
-    {
       "path": "src/core-domains/build/classification/kits/portability-classifier-kit/index.js",
       "sha256": "f45ff7b5c0656b8b22877619ee0548a351e4b553d1ce804cfc67977cbea6d232"
     },
@@ -5475,20 +5391,12 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/classification/kits/portability-classifier-kit/state.js",
-      "sha256": "ef2c9db289add67a72254aaff26928200bc358665eeff0e9aa9269c1ea952d57"
-    },
-    {
       "path": "src/core-domains/build/classification/subdomain.manifest.js",
       "sha256": "742e3c3e3558df9ab565af61993f8d2899a16ecd77328fe21da1754e15ba4c8e"
     },
     {
       "path": "src/core-domains/build/compile/index.js",
       "sha256": "52668dd68aabb90b9aa83593bdd0c63dde5d15fa2a8144643b4b69646477a908"
-    },
-    {
-      "path": "src/core-domains/build/compile/kits/compiler-driver-kit/contracts.js",
-      "sha256": "187ee0919bc4bf8b0dbdfa38603fe3f84dbeb2b5d6c0db277a91fd7a7e96fe9a"
     },
     {
       "path": "src/core-domains/build/compile/kits/compiler-driver-kit/index.js",
@@ -5507,14 +5415,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/compile/kits/compiler-driver-kit/state.js",
-      "sha256": "ecb63763d94459c9df8bf5cbf1a367afe2e241bcfa5cfd2811b3d2d11f9768eb"
-    },
-    {
-      "path": "src/core-domains/build/compile/kits/javascript-fallback-kit/contracts.js",
-      "sha256": "cae9982b18462f736e766b1c4738f79971f9f590593df1aa1e5caa2394020fee"
-    },
-    {
       "path": "src/core-domains/build/compile/kits/javascript-fallback-kit/index.js",
       "sha256": "cebf41e3ee0986a31eb9d934faabacdfa12a969ede55a022c32deaed6b0e555b"
     },
@@ -5529,14 +5429,6 @@
     {
       "path": "src/core-domains/build/compile/kits/javascript-fallback-kit/sources.json",
       "sha256": "dd01823793191b2adb0a29ccc7571f112e7f131d104d8951d876a08de2c28526"
-    },
-    {
-      "path": "src/core-domains/build/compile/kits/javascript-fallback-kit/state.js",
-      "sha256": "976e50fbfb0bb90849ac8c4d419fe6044d471111c7a8c107cfddb29c86e447fb"
-    },
-    {
-      "path": "src/core-domains/build/compile/kits/native-runtime-link-kit/contracts.js",
-      "sha256": "2e8b02b582b93d7470070fa5107f535082e0f3ee7e6a695d1872ce3b87bb8a8f"
     },
     {
       "path": "src/core-domains/build/compile/kits/native-runtime-link-kit/index.js",
@@ -5555,14 +5447,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/compile/kits/native-runtime-link-kit/state.js",
-      "sha256": "53a0add38263c3448824b60ddaa5b2e15f69a1c89a5fd3b3c5ef7e7d02df6812"
-    },
-    {
-      "path": "src/core-domains/build/compile/kits/runtime-abi-kit/contracts.js",
-      "sha256": "6a3b7537cd4d6cd4d5ac428a73f5cfdd7eafc99aa43d9942da36c6418be64266"
-    },
-    {
       "path": "src/core-domains/build/compile/kits/runtime-abi-kit/index.js",
       "sha256": "95eb4cce50904b68f46eacf3c2eb16d9b220080c9c089d8ed9e34e05be71f918"
     },
@@ -5577,14 +5461,6 @@
     {
       "path": "src/core-domains/build/compile/kits/runtime-abi-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/compile/kits/runtime-abi-kit/state.js",
-      "sha256": "17dea87cbc9d182bafb9fe159184c48d87db4026e37e2a0f1fecb22089a2445d"
-    },
-    {
-      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/contracts.js",
-      "sha256": "0a1532721648930a360aa426bdf62d8b6852772fdb351e6e78e1552c9ffa14ad"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/index.js",
@@ -5603,14 +5479,6 @@
       "sha256": "ac2c92ffd1cd423cee92f08fe1a9d114e15022c09b8c273d521686fe896b9f59"
     },
     {
-      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/state.js",
-      "sha256": "c55935a02d280477866b069531d4038276f5529f59e5b0fe7d1e582627cd6a9c"
-    },
-    {
-      "path": "src/core-domains/build/compile/kits/web-module-linker-kit/contracts.js",
-      "sha256": "e31148e813fcd5207fc94281d93c55d601649e67b2b78d97b5e1b5782ac852fa"
-    },
-    {
       "path": "src/core-domains/build/compile/kits/web-module-linker-kit/index.js",
       "sha256": "a59f822cc768544e572c4b47110d77d3efb84377e2c92f3c0e7ba4399074e16d"
     },
@@ -5625,10 +5493,6 @@
     {
       "path": "src/core-domains/build/compile/kits/web-module-linker-kit/sources.json",
       "sha256": "3cd6461363b11e05b1c9beab452742929f948e25c3ca156b5df044b6e37fbe3c"
-    },
-    {
-      "path": "src/core-domains/build/compile/kits/web-module-linker-kit/state.js",
-      "sha256": "d422fac3d92e9e54a4ef139071ba07cc16afb378cf178412625af485963d0f7a"
     },
     {
       "path": "src/core-domains/build/compile/subdomain.manifest.js",
@@ -5651,10 +5515,6 @@
       "sha256": "cf1c068ef5677f7d0133c8ff7679772fa92323f78b3279385b2553582707d5a9"
     },
     {
-      "path": "src/core-domains/build/ir/kits/execution-ir-kit/contracts.js",
-      "sha256": "673e4d3c1f2ba5fbf09ea54d9d6649888c4ef1bb6605714284db10ab94dedfcf"
-    },
-    {
       "path": "src/core-domains/build/ir/kits/execution-ir-kit/index.js",
       "sha256": "40a5d988070b1d10a4fb04c5ca70e6c527527f0e34130aa1be34cc9fa01b3cea"
     },
@@ -5669,14 +5529,6 @@
     {
       "path": "src/core-domains/build/ir/kits/execution-ir-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/ir/kits/execution-ir-kit/state.js",
-      "sha256": "4b0c359fef3aaf6954fdccd8bb55d49c4d31c348dd89999cacd21f5c5917a614"
-    },
-    {
-      "path": "src/core-domains/build/ir/kits/ir-validation-kit/contracts.js",
-      "sha256": "88701f8e682328c1028270238acde74fee283d80e88cee3c31584fcdb1133305"
     },
     {
       "path": "src/core-domains/build/ir/kits/ir-validation-kit/index.js",
@@ -5695,14 +5547,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/ir/kits/ir-validation-kit/state.js",
-      "sha256": "4b68102cf9aca2459ee05f71d96c0415908a1c0488c474e28441b70f18de2fd1"
-    },
-    {
-      "path": "src/core-domains/build/ir/kits/kit-ir-kit/contracts.js",
-      "sha256": "a42f99a6ba6a818fcb091b579eaef1352aedae9771b2092fd3dd753eb762b031"
-    },
-    {
       "path": "src/core-domains/build/ir/kits/kit-ir-kit/index.js",
       "sha256": "4e067dd71aee8871664671035d12d6cc545142172e1ce5647619f420836433a7"
     },
@@ -5717,14 +5561,6 @@
     {
       "path": "src/core-domains/build/ir/kits/kit-ir-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/ir/kits/kit-ir-kit/state.js",
-      "sha256": "d3fec80fba26ab90a28b8497dd478088c10946b5c1204a73ea4c57609d558d9f"
-    },
-    {
-      "path": "src/core-domains/build/ir/kits/source-map-kit/contracts.js",
-      "sha256": "efea5b0dbf8264ce3563c557547d82cf57b60d8627ebad99dcaed4e62539d47d"
     },
     {
       "path": "src/core-domains/build/ir/kits/source-map-kit/index.js",
@@ -5743,10 +5579,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/ir/kits/source-map-kit/state.js",
-      "sha256": "e9aa8bbe3468cbfcd46d147e669e5821105b5f99edcc7cc51963630fd7540f79"
-    },
-    {
       "path": "src/core-domains/build/ir/subdomain.manifest.js",
       "sha256": "c92dd73e96b6a09d02d98ebe3fe96b94f5cca53dba0b605efd87bff5c43ed089"
     },
@@ -5761,10 +5593,6 @@
     {
       "path": "src/core-domains/build/orchestration/index.js",
       "sha256": "0ffc839f0f34feb0b77f6fac317c269db23a5a48c1bc87458bcdab9f65cb08db"
-    },
-    {
-      "path": "src/core-domains/build/orchestration/kits/build-approval-kit/contracts.js",
-      "sha256": "0ca2361d460f1d8b8c9f9f14a10d464bd72db2f3e7caa12fb13ecac5d585bf60"
     },
     {
       "path": "src/core-domains/build/orchestration/kits/build-approval-kit/index.js",
@@ -5783,14 +5611,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/orchestration/kits/build-approval-kit/state.js",
-      "sha256": "8d86960ca9aa745a0343660a3386f90a72e6157ed3a2f953327380e6b0282d58"
-    },
-    {
-      "path": "src/core-domains/build/orchestration/kits/build-execution-kit/contracts.js",
-      "sha256": "38ea167d015e462ae1f13726d90374604e727e176a1fdab286e428259bda71ac"
-    },
-    {
       "path": "src/core-domains/build/orchestration/kits/build-execution-kit/index.js",
       "sha256": "2cdff284a2b7b8e9584dcc5b721ddb4a1b40d90aa48cf57db55fac581ce1f94f"
     },
@@ -5805,14 +5625,6 @@
     {
       "path": "src/core-domains/build/orchestration/kits/build-execution-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/orchestration/kits/build-execution-kit/state.js",
-      "sha256": "6ff6c5ade875c77b4d1e83bc206b82176e92946a7563a36039cd2c2ef36a6f9c"
-    },
-    {
-      "path": "src/core-domains/build/orchestration/kits/build-plan-kit/contracts.js",
-      "sha256": "c702691d1959d8b45865e797bec5d83b4871fe46112a32bd17721801ef56bd3e"
     },
     {
       "path": "src/core-domains/build/orchestration/kits/build-plan-kit/index.js",
@@ -5831,14 +5643,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/orchestration/kits/build-plan-kit/state.js",
-      "sha256": "272ad87c42456fb4f4419de095218b9da45da641500652d642de040dcb8c990b"
-    },
-    {
-      "path": "src/core-domains/build/orchestration/kits/build-receipt-kit/contracts.js",
-      "sha256": "a30b908f2f223472506e858f2614f66f0f93ac3fa35f9179b0d9c5b5d2109489"
-    },
-    {
       "path": "src/core-domains/build/orchestration/kits/build-receipt-kit/index.js",
       "sha256": "ed5d9824282017134bae0480296ea6719080fe9ff1e831d929fc9b65a5aebd77"
     },
@@ -5853,14 +5657,6 @@
     {
       "path": "src/core-domains/build/orchestration/kits/build-receipt-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/orchestration/kits/build-receipt-kit/state.js",
-      "sha256": "7bf3d4660ea6eb7ac2390ec46eb6f161287f2eb92dfcc704c58f974aadf8a3fd"
-    },
-    {
-      "path": "src/core-domains/build/orchestration/kits/build-request-kit/contracts.js",
-      "sha256": "4474203d3a79d7f85698f2406de145777a0dbfa1140b1796d74e5814885fc52e"
     },
     {
       "path": "src/core-domains/build/orchestration/kits/build-request-kit/index.js",
@@ -5879,14 +5675,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/orchestration/kits/build-request-kit/state.js",
-      "sha256": "e70ec2e8e0ddce347200d0a17fd677fd2a1bf56a02552bcd29716b981e7282cb"
-    },
-    {
-      "path": "src/core-domains/build/orchestration/kits/target-set-kit/contracts.js",
-      "sha256": "835cf8bc4d41d184af777a2fe36c719facd5f2e7710d7b688e0611de5899f5c9"
-    },
-    {
       "path": "src/core-domains/build/orchestration/kits/target-set-kit/index.js",
       "sha256": "94c32b4f6db08151330d5bf3a35794d0d8fb8da849531968f830040b87bdc62b"
     },
@@ -5903,20 +5691,12 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/orchestration/kits/target-set-kit/state.js",
-      "sha256": "57d348f2cb01e8dc146390291181b55ea0506393b9f434435b171d813c1ca683"
-    },
-    {
       "path": "src/core-domains/build/orchestration/subdomain.manifest.js",
       "sha256": "a40f3b56a1d61405252ecbcdc988c0c44c05ae4f640696feecd7692c050572e7"
     },
     {
       "path": "src/core-domains/build/proof/index.js",
       "sha256": "c28b0a911603e2793b5aa1595707f39bb7b5c912a3bfd9df0ad1952a5fada293"
-    },
-    {
-      "path": "src/core-domains/build/proof/kits/cross-runtime-parity-kit/contracts.js",
-      "sha256": "edbd0a0fdcaf2ac230e3374da69bf7130ab9572dd8ec16b2e753c63529c25b7b"
     },
     {
       "path": "src/core-domains/build/proof/kits/cross-runtime-parity-kit/index.js",
@@ -5935,14 +5715,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/proof/kits/cross-runtime-parity-kit/state.js",
-      "sha256": "712c8ea783e7eaf199c2ff00ebdaeef5a5fe94758f7d6e70e2b29229b15f0750"
-    },
-    {
-      "path": "src/core-domains/build/proof/kits/project-immutability-kit/contracts.js",
-      "sha256": "80777903c48b6339a28c3cbd5d85d6c352404b35d67fc28be585917ce2e0709d"
-    },
-    {
       "path": "src/core-domains/build/proof/kits/project-immutability-kit/index.js",
       "sha256": "05147448690c95613291f27798dc3dd84f897f95bc64c82d3e42fa5d9208da8d"
     },
@@ -5957,14 +5729,6 @@
     {
       "path": "src/core-domains/build/proof/kits/project-immutability-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/proof/kits/project-immutability-kit/state.js",
-      "sha256": "f18dcf17f0863fe9a4179c853454ec267e3a2454e73d6258479d13c8d51240df"
-    },
-    {
-      "path": "src/core-domains/build/proof/kits/target-validation-kit/contracts.js",
-      "sha256": "993a19b1d6543a3cdb8a37d010229d660e46932d188ebb0105f7974ff10e2826"
     },
     {
       "path": "src/core-domains/build/proof/kits/target-validation-kit/index.js",
@@ -5983,20 +5747,12 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/proof/kits/target-validation-kit/state.js",
-      "sha256": "2768f990af5b19b766274a7f449e0d05d9e4ca1e8df28d29bccbb84ef41bbb42"
-    },
-    {
       "path": "src/core-domains/build/proof/subdomain.manifest.js",
       "sha256": "1e9896a5476e8b5d4e9c8b4eea691b7dfe10997c0601547e287fcd2239418c73"
     },
     {
       "path": "src/core-domains/build/source/index.js",
       "sha256": "f9323f5e48b254b93afa84446980600c0bf5081701301ffb6a72c69e15eb541b"
-    },
-    {
-      "path": "src/core-domains/build/source/kits/dependency-source-kit/contracts.js",
-      "sha256": "00dfb94cd77c46aa6d16013af153b038d70b5943207b190f002e8b3c7a53558d"
     },
     {
       "path": "src/core-domains/build/source/kits/dependency-source-kit/index.js",
@@ -6015,14 +5771,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/source/kits/dependency-source-kit/state.js",
-      "sha256": "12797e8642ba844847fc07c06cdb050c30e607f6a0be9f3c9dc96c3e3614ba02"
-    },
-    {
-      "path": "src/core-domains/build/source/kits/module-graph-kit/contracts.js",
-      "sha256": "86a222a1122be128d0a4205c4d9658b00a55884b0ecb13859337f68081d96555"
-    },
-    {
       "path": "src/core-domains/build/source/kits/module-graph-kit/index.js",
       "sha256": "874f16e159bc33b9d55bd453cbfc88661b45dfefa60c9be82f9551d1326fb64b"
     },
@@ -6037,14 +5785,6 @@
     {
       "path": "src/core-domains/build/source/kits/module-graph-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/source/kits/module-graph-kit/state.js",
-      "sha256": "ff858a717c2c959861d264f212bd9e47c827855efbd5b84b0a3655757966ffe5"
-    },
-    {
-      "path": "src/core-domains/build/source/kits/project-source-kit/contracts.js",
-      "sha256": "747e5c950744a1939104798612e04b63a43d71372ed2a56b95881c20686538a1"
     },
     {
       "path": "src/core-domains/build/source/kits/project-source-kit/index.js",
@@ -6063,14 +5803,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/source/kits/project-source-kit/state.js",
-      "sha256": "228d0cdd4d4f5a9d92eb7048f337078007fe24373bc184ad0c671e0887a453ac"
-    },
-    {
-      "path": "src/core-domains/build/source/kits/source-cache-kit/contracts.js",
-      "sha256": "3074ff1a4fd5c9e4bd4a133a7867195dab1ba5ec0ecc879f3cf6025061161fb7"
-    },
-    {
       "path": "src/core-domains/build/source/kits/source-cache-kit/index.js",
       "sha256": "524a87d4e03251909e0b3994f6fe0f24c66927447f6b3439d33557ed818ff0ef"
     },
@@ -6085,14 +5817,6 @@
     {
       "path": "src/core-domains/build/source/kits/source-cache-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/source/kits/source-cache-kit/state.js",
-      "sha256": "27d2de71d18507465f26a6f0b1d8dad5eb5b474788449ffede1f1084f6a45845"
-    },
-    {
-      "path": "src/core-domains/build/source/kits/source-fingerprint-kit/contracts.js",
-      "sha256": "74ee7fbacc5c5fbede2d454d78502d417c1745964b130e0726d68a48d04b07de"
     },
     {
       "path": "src/core-domains/build/source/kits/source-fingerprint-kit/index.js",
@@ -6111,10 +5835,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/source/kits/source-fingerprint-kit/state.js",
-      "sha256": "0a0b0ad804a8f82cdac113a612cb72e236694c55c8159af96adfcb41e0ea21fc"
-    },
-    {
       "path": "src/core-domains/build/source/subdomain.manifest.js",
       "sha256": "e630f30a64c3c6943a0e85cf8a4e5d448110d47ffcc2d0920cecb9f5229bdc35"
     },
@@ -6131,10 +5851,6 @@
       "sha256": "97997f8e4abe479543834cb76f267607893475bfd5737f4bbfc669870dc85281"
     },
     {
-      "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/contracts.js",
-      "sha256": "e2c07c30cf93030cb3666551a0c3565ca61368d648daa1e4dccbaf3f13b57494"
-    },
-    {
       "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/index.js",
       "sha256": "885e202896aff5e063e5c1562ddcbe85cdfee014891b53d901614df3394b13a9"
     },
@@ -6149,10 +5865,6 @@
     {
       "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/state.js",
-      "sha256": "df335f7c8878e9779953a96691f3825b9952b6cb704f65d8d7e2e0a4f78176d8"
     },
     {
       "path": "src/core-domains/build/target/android-xr/subdomain.manifest.js",
@@ -6191,10 +5903,6 @@
       "sha256": "497759975c2c91897d94797cfed74b54abc14d491525f79d0c68c964fd680b37"
     },
     {
-      "path": "src/core-domains/build/target/kits/target-registry-kit/contracts.js",
-      "sha256": "8d7ea53adcf35fddcaf9e234d890ddb7bfb366dcdc61923e6c1e93a3748baa76"
-    },
-    {
       "path": "src/core-domains/build/target/kits/target-registry-kit/index.js",
       "sha256": "7e6c6e264fca60e894cf868dc72b9ceb229ef9aca77928f8e6a64b12ea0366a6"
     },
@@ -6211,20 +5919,12 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/target/kits/target-registry-kit/state.js",
-      "sha256": "3768b1512e2f09dec3bc4f7b81319eee74aff848be88285c9dae2ddce384c6f4"
-    },
-    {
       "path": "src/core-domains/build/target/native-target-helpers.js",
       "sha256": "354672a421db5b2f46f8474ae2674aa622c4f471e355813be2c40c57330437cb"
     },
     {
       "path": "src/core-domains/build/target/openxr/index.js",
       "sha256": "31c041473a74aca6e02e65de5101c7c8c7a71ea9400259b236ea345e83eb8e3e"
-    },
-    {
-      "path": "src/core-domains/build/target/openxr/kits/openxr-input-kit/contracts.js",
-      "sha256": "d3274dee238ba6838dbea514167e7f67360d73bc891249104c8d4bd94b086980"
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-input-kit/index.js",
@@ -6247,14 +5947,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/target/openxr/kits/openxr-input-kit/state.js",
-      "sha256": "defa978aea0517a4ac36e3553632754d07eae1d688318611162286815ef34a0a"
-    },
-    {
-      "path": "src/core-domains/build/target/openxr/kits/openxr-render-kit/contracts.js",
-      "sha256": "dd4085fc32e0d3ef776c5181158824e7a18e2e9261ac220343e77e4af20aa286"
-    },
-    {
       "path": "src/core-domains/build/target/openxr/kits/openxr-render-kit/index.js",
       "sha256": "164bedb7b64dc23370f70acc9067f8b3544d3afa1e8d7c608ba979541a7c6291"
     },
@@ -6273,14 +5965,6 @@
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-render-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/target/openxr/kits/openxr-render-kit/state.js",
-      "sha256": "08ec30e030d993b0b9a045eba80ed386581d74175abeda469b1da47f068984cd"
-    },
-    {
-      "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/contracts.js",
-      "sha256": "21e099a14b9e5fac41dcaf658579ce7cd4e70398698dfe473659aae3568b577a"
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/index.js",
@@ -6307,20 +5991,12 @@
       "sha256": "f0a262837ab55f84c0993a3afa1606db6abcda066bcc29fc6e765be7e91dcb22"
     },
     {
-      "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/state.js",
-      "sha256": "272d502e73c3e51fd80822a07a0a2499d13f8f322c58c10a308f66f8bb4229e6"
-    },
-    {
       "path": "src/core-domains/build/target/openxr/subdomain.manifest.js",
       "sha256": "81ee0665f60951579c51b063776953935d6f23e7fb10110f1193595f413dc8d4"
     },
     {
       "path": "src/core-domains/build/target/pcvr/index.js",
       "sha256": "4f00cb5fafe3c74d6e3fceadef4be57d42d216ff612133b142b7592d0ae1e9e6"
-    },
-    {
-      "path": "src/core-domains/build/target/pcvr/kits/pcvr-target-kit/contracts.js",
-      "sha256": "f9e76107bab0910dd4c03c1af0a1858cf44d7c455555fc2500606b813ee0cbda"
     },
     {
       "path": "src/core-domains/build/target/pcvr/kits/pcvr-target-kit/index.js",
@@ -6339,10 +6015,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/target/pcvr/kits/pcvr-target-kit/state.js",
-      "sha256": "6b3705072846bba4949bb9d81d747708564f11a7302f89c5499d654144f8320b"
-    },
-    {
       "path": "src/core-domains/build/target/pcvr/subdomain.manifest.js",
       "sha256": "3c8863da9ed402badad5d92d9e2a10d209e79ab5be921ba7db0369e9d20f7fd8"
     },
@@ -6353,10 +6025,6 @@
     {
       "path": "src/core-domains/build/target/web-live/index.js",
       "sha256": "ba281d9481c319757b954bcf932da9938a3b39494111c9915b9707b4110adba7"
-    },
-    {
-      "path": "src/core-domains/build/target/web-live/kits/web-live-target-kit/contracts.js",
-      "sha256": "4f51250a9cfb621394066e9ae85a5ff1bb78db2662444b39d0ee9ccfa8bead50"
     },
     {
       "path": "src/core-domains/build/target/web-live/kits/web-live-target-kit/index.js",
@@ -6375,20 +6043,12 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/target/web-live/kits/web-live-target-kit/state.js",
-      "sha256": "0bddb5aca5d74c4f2a502ab594a070b3bc8b706d8261728a38c4b3a9d192518e"
-    },
-    {
       "path": "src/core-domains/build/target/web-live/subdomain.manifest.js",
       "sha256": "4bbe45da96b92c28c7db95cc85bb8bd305807df798453f20504e5d0bfc032b94"
     },
     {
       "path": "src/core-domains/build/target/web-static/index.js",
       "sha256": "1c84363fc6025ba26d30bb421ddbca6ccff6d7ab0a54b9963b5df6fac939e609"
-    },
-    {
-      "path": "src/core-domains/build/target/web-static/kits/web-static-target-kit/contracts.js",
-      "sha256": "3238675df0afa92caa85c7375068e3bb3bcfb0c646dce948768227a78a62e1be"
     },
     {
       "path": "src/core-domains/build/target/web-static/kits/web-static-target-kit/index.js",
@@ -6405,10 +6065,6 @@
     {
       "path": "src/core-domains/build/target/web-static/kits/web-static-target-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/target/web-static/kits/web-static-target-kit/state.js",
-      "sha256": "627184780c5550cafa50bdd10f2d8e4fe40e905184c7a6d81cecbba6ee3f2287"
     },
     {
       "path": "src/core-domains/build/target/web-static/subdomain.manifest.js",
@@ -6531,10 +6187,6 @@
       "sha256": "51ed10c4b59711fda80eb5476468ca85e6445c649dfca9ad0ff7bb3433ad6595"
     },
     {
-      "path": "src/core-domains/build/toolchain/kits/isolated-stage-kit/contracts.js",
-      "sha256": "ed5e339be00473d62f800311af85f33bd8fce51e6f6b5aa1727da2d0c228daea"
-    },
-    {
       "path": "src/core-domains/build/toolchain/kits/isolated-stage-kit/index.js",
       "sha256": "27d4e0b7a8a914d17b81dcb165f3b2bdd6ca0c5d654feb5441c1eaa1aecd0860"
     },
@@ -6549,14 +6201,6 @@
     {
       "path": "src/core-domains/build/toolchain/kits/isolated-stage-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/toolchain/kits/isolated-stage-kit/state.js",
-      "sha256": "9d7b27b708914914ac529c80412e79754ce5170d46306f521ed4744e6f22a5e8"
-    },
-    {
-      "path": "src/core-domains/build/toolchain/kits/process-execution-kit/contracts.js",
-      "sha256": "4ca81a8d2079ddddb5b0296143838011283d7511da2009c5d193bede87bc9129"
     },
     {
       "path": "src/core-domains/build/toolchain/kits/process-execution-kit/index.js",
@@ -6575,16 +6219,8 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/toolchain/kits/process-execution-kit/state.js",
-      "sha256": "67f6d2eaf5b8a6bf31ac6087563532e276f177ba71175c044da62cae8f7c518f"
-    },
-    {
       "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/android-profile.js",
       "sha256": "63964fddecd6130800f9e7b8976db61c5fc09864659f59edd8393db0141b8234"
-    },
-    {
-      "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/contracts.js",
-      "sha256": "c0185da9d15769756600356e7e1d3b9ed37f9748ceac8c5147e39dab9cfaa024"
     },
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/index.js",
@@ -6603,16 +6239,8 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/state.js",
-      "sha256": "4a9844213cef6d6317a8202c68297a9a18912afb77d7830505ecd0d8f8c4df31"
-    },
-    {
       "path": "src/core-domains/build/toolchain/kits/toolchain-provision-kit/android-sdk.js",
       "sha256": "5c95b76ef33b8d793c27af369e466066a05d83d0b0075af0f249b6500e75fcab"
-    },
-    {
-      "path": "src/core-domains/build/toolchain/kits/toolchain-provision-kit/contracts.js",
-      "sha256": "02db3446ae21c07d64170d3c24a2d80beb8e6f955e75347575f155953edcb500"
     },
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-provision-kit/index.js",
@@ -6629,10 +6257,6 @@
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-provision-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-    },
-    {
-      "path": "src/core-domains/build/toolchain/kits/toolchain-provision-kit/state.js",
-      "sha256": "58839983527ced9372e0205fdc673e92b921128bfa9e43a5c364a937f85e6db3"
     },
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-registry-kit/contracts.js",
@@ -6655,14 +6279,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/toolchain/kits/toolchain-registry-kit/state.js",
-      "sha256": "932ac8a7421f963acbc4d33c6f49c981794e9e4bdaa394eb52740a9b9cbb6f13"
-    },
-    {
-      "path": "src/core-domains/build/toolchain/kits/toolchain-resolution-kit/contracts.js",
-      "sha256": "cb18bd1a7238b4fedd8394252adf3ff2620c4e06b61fef58969834faf217774b"
-    },
-    {
       "path": "src/core-domains/build/toolchain/kits/toolchain-resolution-kit/index.js",
       "sha256": "cd4027e181aab4c0cac8a7a7e5e6af2a8186da26f8bb59ec7cb3ab58f8c51ebe"
     },
@@ -6679,14 +6295,6 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "path": "src/core-domains/build/toolchain/kits/toolchain-resolution-kit/state.js",
-      "sha256": "7567458294859179a5a5d2b69225128d272f6c1e33e1b1a65c2803bdf2bfa91d"
-    },
-    {
-      "path": "src/core-domains/build/toolchain/kits/toolchain-source-kit/contracts.js",
-      "sha256": "6dd0991a861e5a8ac33b38c04c2dc8b96aa38fbc257d0bbb2b01ab9b7631c8e5"
-    },
-    {
       "path": "src/core-domains/build/toolchain/kits/toolchain-source-kit/index.js",
       "sha256": "38d1a8cca5c8b1cd9a0eef85ab76a83e82dd2b59ca02f7b7fd31162d05926b61"
     },
@@ -6701,10 +6309,6 @@
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-source-kit/sources.json",
       "sha256": "763f0dc7f33a221dd9394f88cf46516feed95975f937a9db1f984245a9c64f28"
-    },
-    {
-      "path": "src/core-domains/build/toolchain/kits/toolchain-source-kit/state.js",
-      "sha256": "2490cbba2521f8f58dfbf873f43224a961c5cd482f2825147c50713265913c63"
     },
     {
       "path": "src/core-domains/build/toolchain/subdomain.manifest.js",

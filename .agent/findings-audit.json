@@ -18424,6 +18424,13 @@
       "evidence": ".agent/findings-audit.json",
       "scope": "NexusEngine 0.0.5",
       "observations": 1476
+    },
+    {
+      "id": "cleanup-modules",
+      "summary": "Removed 132 unreferenced private modules after import, package and coverage review. Added the exact legacy Kits Three.js peer after isolated GPU mocks, 12 Rapier tests and browser entry import succeeded. Recheck installation without peer overrides.",
+      "evidence": ".agent/findings-audit.json",
+      "scope": "NexusEngine 0.0.5",
+      "observations": 1476
     }
   ]
 }

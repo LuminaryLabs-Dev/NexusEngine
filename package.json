@@ -624,7 +624,7 @@
   },
   "peerDependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "three": "^0.186.1"
+    "three": "0.180.0 || ^0.186.1"
   },
   "peerDependenciesMeta": {
     "@modelcontextprotocol/sdk": {

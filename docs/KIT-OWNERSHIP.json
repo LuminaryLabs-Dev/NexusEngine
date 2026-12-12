@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1382,
+    "manifestOwnedInternalModules": 1250,
     "manifestProvenPublicAtoms": 404,
     "optionalProviderModules": 52,
     "rootContractModules": 28,
-    "sourceModules": 1866,
+    "sourceModules": 1734,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -8203,26 +8203,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/analysis/kits/dependency-analysis-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/analysis/dependency-analysis"
@@ -8301,44 +8281,6 @@
       "proof": null,
       "publicExports": [
         "createDependencyAnalysisService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/analysis/kits/dependency-analysis-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/analysis/kits/effect-analysis-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -8427,44 +8369,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/analysis/kits/effect-analysis-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/analysis/kits/javascript-ast-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/analysis/javascript-ast"
@@ -8543,44 +8447,6 @@
       "proof": null,
       "publicExports": [
         "createJavascriptAstService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/analysis/kits/javascript-ast-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/analysis/kits/type-analysis-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -8677,24 +8543,6 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/build/analysis/kits/type-analysis-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/build/analysis/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -8722,26 +8570,6 @@
       "proof": null,
       "publicExports": [
         "*"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/artifact/kits/artifact-cache-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -8830,44 +8658,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/artifact/kits/artifact-cache-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/artifact/kits/artifact-integrity-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/artifact/artifact-integrity"
@@ -8951,44 +8741,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/artifact/kits/artifact-integrity-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/artifact/kits/artifact-manifest-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/artifact/artifact-manifest"
@@ -9067,44 +8819,6 @@
       "proof": null,
       "publicExports": [
         "createArtifactManifestService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/artifact/kits/artifact-manifest-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/artifact/kits/artifact-output-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -9201,24 +8915,6 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/build/artifact/kits/artifact-output-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/build/artifact/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -9264,26 +8960,6 @@
       "proof": null,
       "publicExports": [
         "*"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/classification/kits/capability-resolution-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -9367,44 +9043,6 @@
       "proof": null,
       "publicExports": [
         "createCapabilityResolutionService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/classification/kits/capability-resolution-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/classification/kits/fallback-selection-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -9512,44 +9150,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/classification/kits/fallback-selection-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/classification/kits/portability-classifier-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/classification/portability-classifier"
@@ -9641,24 +9241,6 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/build/classification/kits/portability-classifier-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/build/classification/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -9686,26 +9268,6 @@
       "proof": null,
       "publicExports": [
         "*"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/compile/kits/compiler-driver-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -9788,44 +9350,6 @@
       "proof": null,
       "publicExports": [
         "createCompilerDriverService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/compile/kits/compiler-driver-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/compile/kits/javascript-fallback-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -9914,44 +9438,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/compile/kits/javascript-fallback-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/compile/kits/native-runtime-link-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/compile/native-runtime-link"
@@ -10030,44 +9516,6 @@
       "proof": null,
       "publicExports": [
         "createNativeRuntimeLinkService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/compile/kits/native-runtime-link-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/compile/kits/runtime-abi-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -10157,44 +9605,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/compile/kits/runtime-abi-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/compile/rust-lowering"
@@ -10273,44 +9683,6 @@
       "proof": null,
       "publicExports": [
         "createRustLoweringService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/compile/kits/web-module-linker-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -10396,24 +9768,6 @@
         "ESBUILD_WASM_SOURCE",
         "createCanonicalGitTransportEnvironment",
         "createWebModuleLinkerService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/compile/kits/web-module-linker-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -10543,26 +9897,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/ir/kits/execution-ir-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/ir/execution-ir"
@@ -10641,44 +9975,6 @@
       "proof": null,
       "publicExports": [
         "createExecutionIrService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/ir/kits/execution-ir-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/ir/kits/ir-validation-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -10767,44 +10063,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/ir/kits/ir-validation-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/ir/kits/kit-ir-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/ir/kit-ir"
@@ -10883,44 +10141,6 @@
       "proof": null,
       "publicExports": [
         "createKitIrService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/ir/kits/kit-ir-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/ir/kits/source-map-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -11017,24 +10237,6 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/build/ir/kits/source-map-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/build/ir/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -11099,26 +10301,6 @@
       "proof": null,
       "publicExports": [
         "*"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/orchestration/kits/build-approval-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -11207,44 +10389,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/orchestration/kits/build-approval-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/orchestration/kits/build-execution-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/orchestration/build-execution"
@@ -11323,44 +10467,6 @@
       "proof": null,
       "publicExports": [
         "createBuildExecutionService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/orchestration/kits/build-execution-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/orchestration/kits/build-plan-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -11449,44 +10555,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/orchestration/kits/build-plan-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/orchestration/kits/build-receipt-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/orchestration/build-receipt"
@@ -11570,44 +10638,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/orchestration/kits/build-receipt-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/orchestration/kits/build-request-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/orchestration/build-request"
@@ -11686,44 +10716,6 @@
       "proof": null,
       "publicExports": [
         "createBuildRequestService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/orchestration/kits/build-request-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/orchestration/kits/target-set-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -11821,24 +10813,6 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/build/orchestration/kits/target-set-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/build/orchestration/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -11866,26 +10840,6 @@
       "proof": null,
       "publicExports": [
         "*"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/proof/kits/cross-runtime-parity-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -11974,44 +10928,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/proof/kits/cross-runtime-parity-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/proof/kits/project-immutability-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/proof/project-immutability"
@@ -12090,44 +11006,6 @@
       "proof": null,
       "publicExports": [
         "createProjectImmutabilityService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/proof/kits/project-immutability-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/proof/kits/target-validation-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -12224,24 +11102,6 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/build/proof/kits/target-validation-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/build/proof/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -12269,26 +11129,6 @@
       "proof": null,
       "publicExports": [
         "*"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/source/kits/dependency-source-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -12379,44 +11219,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/source/kits/dependency-source-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/source/kits/module-graph-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/source/module-graph"
@@ -12495,44 +11297,6 @@
       "proof": null,
       "publicExports": [
         "createModuleGraphService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/source/kits/module-graph-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/source/kits/project-source-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -12621,44 +11385,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/source/kits/project-source-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/source/kits/source-cache-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/source/source-cache"
@@ -12737,44 +11463,6 @@
       "proof": null,
       "publicExports": [
         "createSourceCacheService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/source/kits/source-cache-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/source/kits/source-fingerprint-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -12871,24 +11559,6 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/build/source/kits/source-fingerprint-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/build/source/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -12955,26 +11625,6 @@
       "proof": null,
       "publicExports": [
         "*"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -13058,24 +11708,6 @@
       "proof": null,
       "publicExports": [
         "createAndroidXrTargetProvider"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -13259,26 +11891,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/kits/target-registry-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/target/target-registry"
@@ -13371,24 +11983,6 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/kits/target-registry-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/build/target/native-target-helpers.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -13417,26 +12011,6 @@
       "proof": null,
       "publicExports": [
         "*"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/openxr/kits/openxr-input-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -13525,44 +12099,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/openxr/kits/openxr-input-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/openxr/kits/openxr-render-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/target/openxr/openxr-render"
@@ -13641,44 +12177,6 @@
       "proof": null,
       "publicExports": [
         "createOpenXrRenderService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/openxr/kits/openxr-render-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -13775,24 +12273,6 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/build/target/openxr/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -13820,26 +12300,6 @@
       "proof": null,
       "publicExports": [
         "*"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/pcvr/kits/pcvr-target-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -13936,24 +12396,6 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/pcvr/kits/pcvr-target-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/build/target/pcvr/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -13999,26 +12441,6 @@
       "proof": null,
       "publicExports": [
         "*"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/web-live/kits/web-live-target-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -14115,24 +12537,6 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/web-live/kits/web-live-target-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/build/target/web-live/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -14160,26 +12564,6 @@
       "proof": null,
       "publicExports": [
         "*"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/web-static/kits/web-static-target-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -14276,24 +12660,6 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/build/target/web-static/kits/web-static-target-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/build/target/web-static/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -14341,26 +12707,6 @@
       "proof": null,
       "publicExports": [
         "*"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/toolchain/kits/isolated-stage-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -14444,44 +12790,6 @@
       "proof": null,
       "publicExports": [
         "createIsolatedStageService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/toolchain/kits/isolated-stage-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/toolchain/kits/process-execution-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -14578,50 +12886,12 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/build/toolchain/kits/process-execution-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/android-profile.js",
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
         "ANDROID_BASELINE",
         "inspectAndroidToolchain"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -14718,49 +12988,11 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/build/toolchain/kits/toolchain-provision-kit/android-sdk.js",
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
         "provisionAndroidSdk"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/toolchain/kits/toolchain-provision-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -14844,24 +13076,6 @@
       "proof": null,
       "publicExports": [
         "createToolchainProvisionService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/toolchain/kits/toolchain-provision-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -14968,44 +13182,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/toolchain/kits/toolchain-registry-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/toolchain/kits/toolchain-resolution-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/toolchain/toolchain-resolution"
@@ -15083,44 +13259,6 @@
       "proof": null,
       "publicExports": [
         "createToolchainResolutionService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/toolchain/kits/toolchain-resolution-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/toolchain/kits/toolchain-source-kit/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "BUILD_TIME_ONLY",
-        "DOMAIN_PATH",
-        "KIT_ID"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -15205,24 +13343,6 @@
       "publicExports": [
         "BUILD_TOOLCHAIN_SOURCES",
         "createToolchainSourceService"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:build",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/build/toolchain/kits/toolchain-source-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createInitialState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -16685,24 +14805,6 @@
       "proof": null,
       "publicExports": [
         "createThirdPersonCameraServices"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:camera",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/camera/third-person/kits/third-person-camera-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createThirdPersonCameraState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -18469,24 +16571,6 @@
       "owner": "n:interaction",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/interaction/assistance-target/kits/assistance-target-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createAssistanceTargetState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:interaction",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/interaction/assistance-target/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -18628,24 +16712,6 @@
       "proof": null,
       "publicExports": [
         "createEnvironmentalAffordanceServices"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:interaction",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/interaction/environmental-affordance/kits/environmental-affordance-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createEnvironmentalAffordanceState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -19122,24 +17188,6 @@
       "owner": "n:interaction",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/interaction/request/fulfillment/kits/request-fulfillment-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createRequestFulfillmentState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:interaction",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/interaction/request/fulfillment/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -19284,24 +17332,6 @@
       "proof": null,
       "publicExports": [
         "createRequestQueueServices"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:interaction",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/interaction/request/queue/kits/request-queue-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createRequestQueueState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -19478,24 +17508,6 @@
       "proof": null,
       "publicExports": [
         "createTransferZoneServices"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:interaction",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/interaction/transfer-zone/kits/transfer-zone-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createTransferZoneState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -29225,26 +27237,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:physics",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/physics/shape/kits/box-shape/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "SHAPE_SCHEMA",
-        "normalize",
-        "shapeParameters"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/physics/shape/box"
@@ -29301,26 +27293,6 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:physics",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/physics/shape/kits/capsule-shape/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "SHAPE_SCHEMA",
-        "normalize",
-        "shapeParameters"
-      ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
     },
@@ -29385,26 +27357,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:physics",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/physics/shape/kits/compound-shape/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "SHAPE_SCHEMA",
-        "normalize",
-        "shapeParameters"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/physics/shape/compound"
@@ -29461,26 +27413,6 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:physics",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/physics/shape/kits/cone-shape/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "SHAPE_SCHEMA",
-        "normalize",
-        "shapeParameters"
-      ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
     },
@@ -29545,26 +27477,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:physics",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/physics/shape/kits/convex-shape/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "SHAPE_SCHEMA",
-        "normalize",
-        "shapeParameters"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/physics/shape/convex"
@@ -29621,26 +27533,6 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:physics",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/physics/shape/kits/cylinder-shape/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "SHAPE_SCHEMA",
-        "normalize",
-        "shapeParameters"
-      ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
     },
@@ -29705,26 +27597,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:physics",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/physics/shape/kits/heightfield-shape/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "SHAPE_SCHEMA",
-        "normalize",
-        "shapeParameters"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/physics/shape/heightfield"
@@ -29785,26 +27657,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:physics",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/physics/shape/kits/plane-shape/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "SHAPE_SCHEMA",
-        "normalize",
-        "shapeParameters"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/physics/shape/plane"
@@ -29861,26 +27713,6 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:physics",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/physics/shape/kits/scaled-shape/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "SHAPE_SCHEMA",
-        "normalize",
-        "shapeParameters"
-      ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
     },
@@ -30188,26 +28020,6 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:physics",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/physics/shape/kits/sphere-shape/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "SHAPE_SCHEMA",
-        "normalize",
-        "shapeParameters"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
       "atomic": true,
       "currentConsumers": [
         "./domains/physics/shape/sphere"
@@ -30264,26 +28076,6 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:physics",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/physics/shape/kits/triangle-mesh-shape/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "SHAPE_SCHEMA",
-        "normalize",
-        "shapeParameters"
-      ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
     },
@@ -37240,24 +35032,6 @@
     },
     {
       "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:render",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/render/surface/contracts.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "*"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
       "currentConsumers": [
         "./domains/render/surface"
       ],
@@ -39986,24 +37760,6 @@
       "owner": "n:runtime",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/runtime/sequence/schedule/kits/schedule-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createScheduleState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:runtime",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/runtime/sequence/schedule/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -40862,24 +38618,6 @@
       "owner": "n:simulation",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/simulation/economy/accounts/kits/economy-account-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createEconomyAccountState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:simulation",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/simulation/economy/accounts/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -41003,24 +38741,6 @@
       "proof": null,
       "publicExports": [
         "createCargoManifestServices"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:simulation",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createCargoManifestState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -41196,24 +38916,6 @@
       "proof": null,
       "publicExports": [
         "createHazardFieldServices"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:simulation",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/simulation/hazard-field/kits/hazard-field-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createHazardFieldState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -41815,24 +39517,6 @@
       "owner": "n:simulation",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/simulation/motion/locomotion/kits/action-locomotion-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createActionLocomotionState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:simulation",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/simulation/motion/locomotion/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -41956,24 +39640,6 @@
       "proof": null,
       "publicExports": [
         "createVehicleDynamicsServices"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:simulation",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/simulation/motion/vehicle/kits/vehicle-dynamics-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createVehicleDynamicsState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -42112,24 +39778,6 @@
       "proof": null,
       "publicExports": [
         "createFacilityOperationsServices"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:simulation",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/simulation/operations/facility/kits/facility-operations-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createFacilityOperationsState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -42300,24 +39948,6 @@
       "owner": "n:simulation",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/simulation/operations/occupant-flow/kits/occupant-flow-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createOccupantFlowState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:simulation",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/simulation/operations/occupant-flow/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -42457,24 +40087,6 @@
       "proof": null,
       "publicExports": [
         "createTransportRouteServices"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:simulation",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/simulation/operations/transport-route/kits/transport-route-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createTransportRouteState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -42851,24 +40463,6 @@
       "owner": "n:simulation",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/simulation/physics/world-contact/kits/world-contact-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createWorldContactState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:simulation",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/simulation/physics/world-contact/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -43015,24 +40609,6 @@
       "proof": null,
       "publicExports": [
         "createLifecycleProgressionServices"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:simulation",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createLifecycleProgressionState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -43200,24 +40776,6 @@
       "owner": "n:simulation",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
-      "path": "src/core-domains/simulation/pursuit-pressure/kits/pursuit-pressure-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createPursuitPressureState"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:simulation",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
       "path": "src/core-domains/simulation/pursuit-pressure/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -43360,24 +40918,6 @@
       "proof": null,
       "publicExports": [
         "createSoftRespawnServices"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:simulation",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/simulation/recovery/soft-respawn/kits/soft-respawn-kit/state.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createSoftRespawnState"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -45222,49 +42762,6 @@
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
       "path": "src/core-domains/world/scene/kits/scene-kit/ledgers.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "addVisitedScene",
-        "ledgerValues",
-        "ledgerWith"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:world",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/world/scene/kits/scene-kit/scene-registry.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "createSceneDescriptor",
-        "createSceneExit",
-        "createSceneRegistry",
-        "createSceneRequirements",
-        "hostBindingForSceneKind",
-        "normalizeSceneExits"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-owned-internal"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:world",
-      "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
-      "path": "src/core-domains/world/scene/kits/scene-kit/scene-transition-ledger.js",
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
@@ -47377,7 +44874,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "2ecd5dea4b01b9379d61a61c185afe3646ed5b05517facb4f352d8df2a3960f5",
+  "registrySha256": "7dfc3f6c8ae575bd369c3991c7ce87b2a59cd3e3f8b3160c204c45b1686ff2db",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }
