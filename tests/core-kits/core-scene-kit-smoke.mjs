@@ -69,6 +69,8 @@ const toCrossroads = engine.n.scene.requestTransition({
   payload: { spawnPoint: "south" }
 });
 assert.equal(toCrossroads.accepted, true, "manifest exit transition is accepted");
+toCrossroads.state.visitedSceneIds.length = 0;
+assert.ok(engine.n.scene.getVisitedScenes().includes("crossroads"));
 assert.equal(toCrossroads.transition.toSceneId, "crossroads", "transition targets the exit scene");
 assert.equal(toCrossroads.transition.scene.entry, "./crossroads.html", "transition carries host entry descriptor");
 assert.equal(engine.n.scene.getCurrentScene().id, "crossroads", "accepted transition changes current scene");
@@ -85,6 +87,8 @@ const blocked = engine.n.scene.requestTransition({
   exitId: "forest"
 });
 assert.equal(blocked.accepted, false, "missing requirement rejects transition");
+blocked.state.transitionSequence = -1;
+assert.ok(engine.n.scene.getSnapshot().transitionSequence > 0);
 assert.equal(blocked.transition.reason, "missing-requirements", "rejection reports missing requirement reason");
 assert.deepEqual(blocked.transition.missingRequirements, ["has-lantern"], "rejection reports missing tokens");
 assert.equal(engine.n.scene.getCurrentScene().id, "crossroads", "rejected transition does not change current scene");
