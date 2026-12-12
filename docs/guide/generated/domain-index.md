@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c`
+Registry SHA-256: `220276664123a1d5adec6e565a3252f38786d69eb6d8e293d4cbc63426bdb9c6`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -170,6 +170,9 @@ Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa
 - `n:render:lighting`: Evaluate material lighting, light sets and shadow visibility.
 - `n:render:frame`: Sequence frame submission and device recovery.
 - `n:render:scene`: Order scene instances and build draw batches.
+- `n:render:animation`: Skin and deform indexed geometry.
+- `n:render:effects`: Prepare effect samples and graph passes.
+- `n:render:visibility`: Determine multi-view visibility and detail.
 - `n:render:pipeline`: Validate rendering state and order attachment execution.
 - `n:render:batch`: Own portable rendering batch state and validation.
 - `n:render:execution`: Own realization-family semantics for portable Render work.

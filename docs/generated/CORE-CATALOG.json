@@ -17827,6 +17827,465 @@
       ]
     },
     {
+      "domainPath": "n:render:animation",
+      "forbiddenResponsibilities": [
+        "animation timelines or native handles"
+      ],
+      "id": "render-animation-domain",
+      "inputs": [
+        {
+          "description": "Render Animation required capability.",
+          "deterministic": true,
+          "id": "n:render",
+          "schema": null
+        },
+        {
+          "description": "Render Animation required capability.",
+          "deterministic": true,
+          "id": "render:skinning-buffer",
+          "schema": null
+        },
+        {
+          "description": "Render Animation required capability.",
+          "deterministic": true,
+          "id": "render:morph-target",
+          "schema": null
+        }
+      ],
+      "label": "Render Animation",
+      "lifecycle": {
+        "duplicateInstall": "Return the installed Render Animation API without duplicate state or systems.",
+        "install": "Create one Render Animation state owner and public API.",
+        "replay": "Reapply equivalent Render Animation inputs deterministically.",
+        "reset": "Restore the configured Render Animation baseline.",
+        "snapshot": "Serialize Render Animation state and descriptors."
+      },
+      "optionalDependencies": [],
+      "outputs": [
+        {
+          "description": "Render Animation provided capability.",
+          "deterministic": true,
+          "id": "n:render:animation",
+          "schema": null
+        },
+        {
+          "description": "Render Animation provided capability.",
+          "deterministic": true,
+          "id": "render:animation-render-state",
+          "schema": null
+        },
+        {
+          "description": "Render Animation provided capability.",
+          "deterministic": true,
+          "id": "render:pose-upload",
+          "schema": null
+        },
+        {
+          "description": "Render Animation provided capability.",
+          "deterministic": true,
+          "id": "render:skinning-render",
+          "schema": null
+        },
+        {
+          "description": "Render Animation provided capability.",
+          "deterministic": true,
+          "id": "render:skeletal-buffer",
+          "schema": null
+        },
+        {
+          "description": "Render Animation provided capability.",
+          "deterministic": true,
+          "id": "render:morph-render",
+          "schema": null
+        },
+        {
+          "description": "Render Animation provided capability.",
+          "deterministic": true,
+          "id": "render:blend-render",
+          "schema": null
+        },
+        {
+          "description": "Render Animation provided capability.",
+          "deterministic": true,
+          "id": "render:gpu-animation",
+          "schema": null
+        },
+        {
+          "description": "Render Animation provided capability.",
+          "deterministic": true,
+          "id": "render:animation-culling",
+          "schema": null
+        }
+      ],
+      "ownedMeaning": [
+        "Skin and deform indexed geometry"
+      ],
+      "ownedState": [
+        {
+          "description": "Serializable Render Animation state and registry records.",
+          "id": "render-animation-domain-state",
+          "owner": "render-animation-domain",
+          "persistence": "snapshot",
+          "schema": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        }
+      ],
+      "parentDomainPath": "n:render",
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct Render Animation contract fixture.",
+            "deterministic": true,
+            "id": "render-animation-domain-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Render Animation composition fixture.",
+            "deterministic": true,
+            "id": "render-animation-domain-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "requires": [
+        "n:render",
+        "render:morph-target",
+        "render:skinning-buffer"
+      ],
+      "responsibility": "Skin and deform indexed geometry.",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "status": "stable-candidate",
+      "systems": [
+        {
+          "description": "Install, validate, snapshot, reset, and replay Render Animation behavior.",
+          "deterministic": true,
+          "id": "n:render:animation:lifecycle",
+          "schema": null
+        }
+      ]
+    },
+    {
+      "domainPath": "n:render:effects",
+      "forbiddenResponsibilities": [
+        "world simulation or GPU lifetime"
+      ],
+      "id": "render-effects-domain",
+      "inputs": [
+        {
+          "description": "Render Effects required capability.",
+          "deterministic": true,
+          "id": "n:render",
+          "schema": null
+        },
+        {
+          "description": "Render Effects required capability.",
+          "deterministic": true,
+          "id": "render:render-graph",
+          "schema": null
+        },
+        {
+          "description": "Render Effects required capability.",
+          "deterministic": true,
+          "id": "render:terrain-geometry",
+          "schema": null
+        }
+      ],
+      "label": "Render Effects",
+      "lifecycle": {
+        "duplicateInstall": "Return the installed Render Effects API without duplicate state or systems.",
+        "install": "Create one Render Effects state owner and public API.",
+        "replay": "Reapply equivalent Render Effects inputs deterministically.",
+        "reset": "Restore the configured Render Effects baseline.",
+        "snapshot": "Serialize Render Effects state and descriptors."
+      },
+      "optionalDependencies": [],
+      "outputs": [
+        {
+          "description": "Render Effects provided capability.",
+          "deterministic": true,
+          "id": "n:render:effects",
+          "schema": null
+        },
+        {
+          "description": "Render Effects provided capability.",
+          "deterministic": true,
+          "id": "render:particle-render",
+          "schema": null
+        },
+        {
+          "description": "Render Effects provided capability.",
+          "deterministic": true,
+          "id": "render:trail-render",
+          "schema": null
+        },
+        {
+          "description": "Render Effects provided capability.",
+          "deterministic": true,
+          "id": "render:decal-render",
+          "schema": null
+        },
+        {
+          "description": "Render Effects provided capability.",
+          "deterministic": true,
+          "id": "render:billboard-render",
+          "schema": null
+        },
+        {
+          "description": "Render Effects provided capability.",
+          "deterministic": true,
+          "id": "render:foliage-render",
+          "schema": null
+        },
+        {
+          "description": "Render Effects provided capability.",
+          "deterministic": true,
+          "id": "render:volumetric-render",
+          "schema": null
+        },
+        {
+          "description": "Render Effects provided capability.",
+          "deterministic": true,
+          "id": "render:fog-render",
+          "schema": null
+        },
+        {
+          "description": "Render Effects provided capability.",
+          "deterministic": true,
+          "id": "render:cloud-render",
+          "schema": null
+        },
+        {
+          "description": "Render Effects provided capability.",
+          "deterministic": true,
+          "id": "render:water-render",
+          "schema": null
+        },
+        {
+          "description": "Render Effects provided capability.",
+          "deterministic": true,
+          "id": "render:terrain-render",
+          "schema": null
+        }
+      ],
+      "ownedMeaning": [
+        "Prepare effect samples and graph passes"
+      ],
+      "ownedState": [
+        {
+          "description": "Serializable Render Effects state and registry records.",
+          "id": "render-effects-domain-state",
+          "owner": "render-effects-domain",
+          "persistence": "snapshot",
+          "schema": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        }
+      ],
+      "parentDomainPath": "n:render",
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct Render Effects contract fixture.",
+            "deterministic": true,
+            "id": "render-effects-domain-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Render Effects composition fixture.",
+            "deterministic": true,
+            "id": "render-effects-domain-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "requires": [
+        "n:render",
+        "render:render-graph",
+        "render:terrain-geometry"
+      ],
+      "responsibility": "Prepare effect samples and graph passes.",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "status": "stable-candidate",
+      "systems": [
+        {
+          "description": "Install, validate, snapshot, reset, and replay Render Effects behavior.",
+          "deterministic": true,
+          "id": "n:render:effects:lifecycle",
+          "schema": null
+        }
+      ]
+    },
+    {
+      "domainPath": "n:render:visibility",
+      "forbiddenResponsibilities": [
+        "physics line of sight or world state"
+      ],
+      "id": "render-visibility-domain",
+      "inputs": [
+        {
+          "description": "Render Visibility required capability.",
+          "deterministic": true,
+          "id": "n:render",
+          "schema": null
+        },
+        {
+          "description": "Render Visibility required capability.",
+          "deterministic": true,
+          "id": "render:scene-instance",
+          "schema": null
+        },
+        {
+          "description": "Render Visibility required capability.",
+          "deterministic": true,
+          "id": "render:camera-view",
+          "schema": null
+        }
+      ],
+      "label": "Render Visibility",
+      "lifecycle": {
+        "duplicateInstall": "Return the installed Render Visibility API without duplicate state or systems.",
+        "install": "Create one Render Visibility state owner and public API.",
+        "replay": "Reapply equivalent Render Visibility inputs deterministically.",
+        "reset": "Restore the configured Render Visibility baseline.",
+        "snapshot": "Serialize Render Visibility state and descriptors."
+      },
+      "optionalDependencies": [],
+      "outputs": [
+        {
+          "description": "Render Visibility provided capability.",
+          "deterministic": true,
+          "id": "n:render:visibility",
+          "schema": null
+        },
+        {
+          "description": "Render Visibility provided capability.",
+          "deterministic": true,
+          "id": "render:render-visibility-query",
+          "schema": null
+        },
+        {
+          "description": "Render Visibility provided capability.",
+          "deterministic": true,
+          "id": "render:frustum-culling",
+          "schema": null
+        },
+        {
+          "description": "Render Visibility provided capability.",
+          "deterministic": true,
+          "id": "render:occlusion-culling",
+          "schema": null
+        },
+        {
+          "description": "Render Visibility provided capability.",
+          "deterministic": true,
+          "id": "render:portal-culling",
+          "schema": null
+        },
+        {
+          "description": "Render Visibility provided capability.",
+          "deterministic": true,
+          "id": "render:distance-culling",
+          "schema": null
+        },
+        {
+          "description": "Render Visibility provided capability.",
+          "deterministic": true,
+          "id": "render:layer-culling",
+          "schema": null
+        },
+        {
+          "description": "Render Visibility provided capability.",
+          "deterministic": true,
+          "id": "render:lod-selection",
+          "schema": null
+        },
+        {
+          "description": "Render Visibility provided capability.",
+          "deterministic": true,
+          "id": "render:impostor-selection",
+          "schema": null
+        },
+        {
+          "description": "Render Visibility provided capability.",
+          "deterministic": true,
+          "id": "render:visibility-cache",
+          "schema": null
+        }
+      ],
+      "ownedMeaning": [
+        "Determine multi-view visibility and detail"
+      ],
+      "ownedState": [
+        {
+          "description": "Serializable Render Visibility state and registry records.",
+          "id": "render-visibility-domain-state",
+          "owner": "render-visibility-domain",
+          "persistence": "snapshot",
+          "schema": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        }
+      ],
+      "parentDomainPath": "n:render",
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct Render Visibility contract fixture.",
+            "deterministic": true,
+            "id": "render-visibility-domain-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Render Visibility composition fixture.",
+            "deterministic": true,
+            "id": "render-visibility-domain-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "requires": [
+        "n:render",
+        "render:camera-view",
+        "render:scene-instance"
+      ],
+      "responsibility": "Determine multi-view visibility and detail.",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "status": "stable-candidate",
+      "systems": [
+        {
+          "description": "Install, validate, snapshot, reset, and replay Render Visibility behavior.",
+          "deterministic": true,
+          "id": "n:render:visibility:lifecycle",
+          "schema": null
+        }
+      ]
+    },
+    {
       "domainPath": "n:render:pipeline",
       "forbiddenResponsibilities": [
         "concrete backend allocation"
@@ -54731,6 +55190,1953 @@
       "version": "0.0.4"
     },
     {
+      "apiName": "renderAnimationRenderState",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:animation",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "animation-render-state-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "animation-render-state-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "animation-render-state-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "n:render:animation",
+        "render:animation-render-state"
+      ],
+      "requires": [
+        "n:render",
+        "render:morph-target",
+        "render:skinning-buffer"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Evaluate visible poses at the current sample time.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createAnimationRenderStateKit",
+        "module": "./src/core-domains/render/animation/kits/animation-render-state-kit/index.js",
+        "publicSubpath": "./domains/render/animation/animation-render-state"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderPoseUpload",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:animation",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "pose-upload-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "pose-upload-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "pose-upload-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:pose-upload"
+      ],
+      "requires": [
+        "n:render",
+        "render:morph-target",
+        "render:skinning-buffer"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Encode affine pose matrices for upload.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createPoseUploadKit",
+        "module": "./src/core-domains/render/animation/kits/pose-upload-kit/index.js",
+        "publicSubpath": "./domains/render/animation/pose-upload"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderSkinningRender",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:animation",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "skinning-render-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "skinning-render-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "skinning-render-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:skinning-render"
+      ],
+      "requires": [
+        "n:render",
+        "render:morph-target",
+        "render:skinning-buffer"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Apply weighted affine skinning.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createSkinningRenderKit",
+        "module": "./src/core-domains/render/animation/kits/skinning-render-kit/index.js",
+        "publicSubpath": "./domains/render/animation/skinning-render"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderSkeletalBuffer",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:animation",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "skeletal-buffer-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "skeletal-buffer-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "skeletal-buffer-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:skeletal-buffer"
+      ],
+      "requires": [
+        "n:render",
+        "render:morph-target",
+        "render:skinning-buffer"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Build joint palettes from world and inverse bind transforms.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createSkeletalBufferKit",
+        "module": "./src/core-domains/render/animation/kits/skeletal-buffer-kit/index.js",
+        "publicSubpath": "./domains/render/animation/skeletal-buffer"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderMorphRender",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:animation",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "morph-render-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "morph-render-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "morph-render-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:morph-render"
+      ],
+      "requires": [
+        "n:render",
+        "render:morph-target",
+        "render:skinning-buffer"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Apply a stack of morph targets.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createMorphRenderKit",
+        "module": "./src/core-domains/render/animation/kits/morph-render-kit/index.js",
+        "publicSubpath": "./domains/render/animation/morph-render"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderBlendRender",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:animation",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "blend-render-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "blend-render-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "blend-render-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:blend-render"
+      ],
+      "requires": [
+        "n:render",
+        "render:morph-target",
+        "render:skinning-buffer"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Blend corresponding vertex positions.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createBlendRenderKit",
+        "module": "./src/core-domains/render/animation/kits/blend-render-kit/index.js",
+        "publicSubpath": "./domains/render/animation/blend-render"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderGpuAnimation",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:animation",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "gpu-animation-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "gpu-animation-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "gpu-animation-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:gpu-animation"
+      ],
+      "requires": [
+        "n:render",
+        "render:morph-target",
+        "render:skinning-buffer"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Prepare normalized GPU joint and weight attributes.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createGpuAnimationKit",
+        "module": "./src/core-domains/render/animation/kits/gpu-animation-kit/index.js",
+        "publicSubpath": "./domains/render/animation/gpu-animation"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderAnimationCulling",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:animation",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "animation-culling-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "animation-culling-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "animation-culling-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:animation-culling"
+      ],
+      "requires": [
+        "n:render",
+        "render:morph-target",
+        "render:skinning-buffer"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Decide animation work from view visibility.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createAnimationCullingKit",
+        "module": "./src/core-domains/render/animation/kits/animation-culling-kit/index.js",
+        "publicSubpath": "./domains/render/animation/animation-culling"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderParticleRender",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:effects",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "particle-render-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "particle-render-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "particle-render-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "n:render:effects",
+        "render:particle-render"
+      ],
+      "requires": [
+        "n:render",
+        "render:render-graph",
+        "render:terrain-geometry"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Evaluate live particle positions.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createParticleRenderKit",
+        "module": "./src/core-domains/render/effects/kits/particle-render-kit/index.js",
+        "publicSubpath": "./domains/render/effects/particle-render"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderTrailRender",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:effects",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "trail-render-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "trail-render-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "trail-render-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:trail-render"
+      ],
+      "requires": [
+        "n:render",
+        "render:render-graph",
+        "render:terrain-geometry"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Build an indexed trail ribbon.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createTrailRenderKit",
+        "module": "./src/core-domains/render/effects/kits/trail-render-kit/index.js",
+        "publicSubpath": "./domains/render/effects/trail-render"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderDecalRender",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:effects",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "decal-render-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "decal-render-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "decal-render-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:decal-render"
+      ],
+      "requires": [
+        "n:render",
+        "render:render-graph",
+        "render:terrain-geometry"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Project a decal inside local bounds.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createDecalRenderKit",
+        "module": "./src/core-domains/render/effects/kits/decal-render-kit/index.js",
+        "publicSubpath": "./domains/render/effects/decal-render"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderBillboardRender",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:effects",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "billboard-render-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "billboard-render-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "billboard-render-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:billboard-render"
+      ],
+      "requires": [
+        "n:render",
+        "render:render-graph",
+        "render:terrain-geometry"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Construct a camera-facing quad.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createBillboardRenderKit",
+        "module": "./src/core-domains/render/effects/kits/billboard-render-kit/index.js",
+        "publicSubpath": "./domains/render/effects/billboard-render"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderFoliageRender",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:effects",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "foliage-render-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "foliage-render-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "foliage-render-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:foliage-render"
+      ],
+      "requires": [
+        "n:render",
+        "render:render-graph",
+        "render:terrain-geometry"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Displace foliage with a weighted wind phase.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFoliageRenderKit",
+        "module": "./src/core-domains/render/effects/kits/foliage-render-kit/index.js",
+        "publicSubpath": "./domains/render/effects/foliage-render"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderVolumetricRender",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:effects",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "volumetric-render-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "volumetric-render-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "volumetric-render-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:volumetric-render"
+      ],
+      "requires": [
+        "n:render",
+        "render:render-graph",
+        "render:terrain-geometry"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Integrate volume transmittance.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createVolumetricRenderKit",
+        "module": "./src/core-domains/render/effects/kits/volumetric-render-kit/index.js",
+        "publicSubpath": "./domains/render/effects/volumetric-render"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderFogRender",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:effects",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "fog-render-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "fog-render-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "fog-render-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:fog-render"
+      ],
+      "requires": [
+        "n:render",
+        "render:render-graph",
+        "render:terrain-geometry"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Mix fog by optical depth.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFogRenderKit",
+        "module": "./src/core-domains/render/effects/kits/fog-render-kit/index.js",
+        "publicSubpath": "./domains/render/effects/fog-render"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderCloudRender",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:effects",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "cloud-render-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "cloud-render-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "cloud-render-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:cloud-render"
+      ],
+      "requires": [
+        "n:render",
+        "render:render-graph",
+        "render:terrain-geometry"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Composite cloud density layers.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createCloudRenderKit",
+        "module": "./src/core-domains/render/effects/kits/cloud-render-kit/index.js",
+        "publicSubpath": "./domains/render/effects/cloud-render"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderWaterRender",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:effects",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "water-render-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "water-render-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "water-render-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:water-render"
+      ],
+      "requires": [
+        "n:render",
+        "render:render-graph",
+        "render:terrain-geometry"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Shade a water surface with Fresnel reflection.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createWaterRenderKit",
+        "module": "./src/core-domains/render/effects/kits/water-render-kit/index.js",
+        "publicSubpath": "./domains/render/effects/water-render"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderTerrainRender",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:effects",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "terrain-render-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "terrain-render-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "terrain-render-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:terrain-render"
+      ],
+      "requires": [
+        "n:render",
+        "render:render-graph",
+        "render:terrain-geometry"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Build terrain geometry with vertex slope attributes.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createTerrainRenderKit",
+        "module": "./src/core-domains/render/effects/kits/terrain-render-kit/index.js",
+        "publicSubpath": "./domains/render/effects/terrain-render"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderVisibilityQuery",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:visibility",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "render-visibility-query-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-visibility-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-visibility-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "n:render:visibility",
+        "render:render-visibility-query"
+      ],
+      "requires": [
+        "n:render",
+        "render:camera-view",
+        "render:scene-instance"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Union visible views for a bounded scene instance.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createRenderVisibilityQueryKit",
+        "module": "./src/core-domains/render/visibility/kits/render-visibility-query-kit/index.js",
+        "publicSubpath": "./domains/render/visibility/render-visibility-query"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderFrustumCulling",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:visibility",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "frustum-culling-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "frustum-culling-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "frustum-culling-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:frustum-culling"
+      ],
+      "requires": [
+        "n:render",
+        "render:camera-view",
+        "render:scene-instance"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Test sphere against clip planes.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFrustumCullingKit",
+        "module": "./src/core-domains/render/visibility/kits/frustum-culling-kit/index.js",
+        "publicSubpath": "./domains/render/visibility/frustum-culling"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderOcclusionCulling",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:visibility",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "occlusion-culling-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "occlusion-culling-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "occlusion-culling-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:occlusion-culling"
+      ],
+      "requires": [
+        "n:render",
+        "render:camera-view",
+        "render:scene-instance"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Apply per-view occlusion evidence.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createOcclusionCullingKit",
+        "module": "./src/core-domains/render/visibility/kits/occlusion-culling-kit/index.js",
+        "publicSubpath": "./domains/render/visibility/occlusion-culling"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderPortalCulling",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:visibility",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "portal-culling-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "portal-culling-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "portal-culling-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:portal-culling"
+      ],
+      "requires": [
+        "n:render",
+        "render:camera-view",
+        "render:scene-instance"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Traverse open directed portals.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createPortalCullingKit",
+        "module": "./src/core-domains/render/visibility/kits/portal-culling-kit/index.js",
+        "publicSubpath": "./domains/render/visibility/portal-culling"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderDistanceCulling",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:visibility",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "distance-culling-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "distance-culling-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "distance-culling-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:distance-culling"
+      ],
+      "requires": [
+        "n:render",
+        "render:camera-view",
+        "render:scene-instance"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Test distance to the nearest extent.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createDistanceCullingKit",
+        "module": "./src/core-domains/render/visibility/kits/distance-culling-kit/index.js",
+        "publicSubpath": "./domains/render/visibility/distance-culling"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderLayerCulling",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:visibility",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "layer-culling-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "layer-culling-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "layer-culling-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:layer-culling"
+      ],
+      "requires": [
+        "n:render",
+        "render:camera-view",
+        "render:scene-instance"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Intersect layer masks.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createLayerCullingKit",
+        "module": "./src/core-domains/render/visibility/kits/layer-culling-kit/index.js",
+        "publicSubpath": "./domains/render/visibility/layer-culling"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderLodSelection",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:visibility",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "lod-selection-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "lod-selection-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "lod-selection-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:lod-selection"
+      ],
+      "requires": [
+        "n:render",
+        "render:camera-view",
+        "render:scene-instance"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Select distance detail tier.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createLodSelectionKit",
+        "module": "./src/core-domains/render/visibility/kits/lod-selection-kit/index.js",
+        "publicSubpath": "./domains/render/visibility/lod-selection"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderImpostorSelection",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:visibility",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "impostor-selection-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "impostor-selection-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "impostor-selection-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:impostor-selection"
+      ],
+      "requires": [
+        "n:render",
+        "render:camera-view",
+        "render:scene-instance"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Choose a far-distance impostor.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createImpostorSelectionKit",
+        "module": "./src/core-domains/render/visibility/kits/impostor-selection-kit/index.js",
+        "publicSubpath": "./domains/render/visibility/impostor-selection"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderVisibilityCache",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:visibility",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "visibility-cache-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "visibility-cache-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "visibility-cache-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-motion.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:visibility-cache"
+      ],
+      "requires": [
+        "n:render",
+        "render:camera-view",
+        "render:scene-instance"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Key visibility results by scene and view state.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createVisibilityCacheKit",
+        "module": "./src/core-domains/render/visibility/kits/visibility-cache-kit/index.js",
+        "publicSubpath": "./domains/render/visibility/visibility-cache"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
       "apiName": "renderPass",
       "atomic": true,
       "composes": [],
@@ -60606,6 +63012,15 @@
     "./domains/presentation/ui": "./src/core-domains/presentation/ui/kits/ui-kit/index.js",
     "./domains/presentation/ui/scale": "./src/core-domains/presentation/ui/kits/ui-scale-kit/index.js",
     "./domains/render": "./src/core-domains/render/index.js",
+    "./domains/render/animation": "./src/core-domains/render/animation/index.js",
+    "./domains/render/animation/animation-culling": "./src/core-domains/render/animation/kits/animation-culling-kit/index.js",
+    "./domains/render/animation/animation-render-state": "./src/core-domains/render/animation/kits/animation-render-state-kit/index.js",
+    "./domains/render/animation/blend-render": "./src/core-domains/render/animation/kits/blend-render-kit/index.js",
+    "./domains/render/animation/gpu-animation": "./src/core-domains/render/animation/kits/gpu-animation-kit/index.js",
+    "./domains/render/animation/morph-render": "./src/core-domains/render/animation/kits/morph-render-kit/index.js",
+    "./domains/render/animation/pose-upload": "./src/core-domains/render/animation/kits/pose-upload-kit/index.js",
+    "./domains/render/animation/skeletal-buffer": "./src/core-domains/render/animation/kits/skeletal-buffer-kit/index.js",
+    "./domains/render/animation/skinning-render": "./src/core-domains/render/animation/kits/skinning-render-kit/index.js",
     "./domains/render/batch": "./src/core-domains/render/batch/index.js",
     "./domains/render/buffer": "./src/core-domains/render/buffer/index.js",
     "./domains/render/buffer/index": "./src/core-domains/render/buffer/kits/index-buffer-kit/index.js",
@@ -60629,6 +63044,17 @@
     "./domains/render/device/loss": "./src/core-domains/render/device/kits/device-loss-kit/index.js",
     "./domains/render/device/memory": "./src/core-domains/render/device/kits/device-memory-kit/index.js",
     "./domains/render/device/queue": "./src/core-domains/render/device/kits/device-queue-kit/index.js",
+    "./domains/render/effects": "./src/core-domains/render/effects/index.js",
+    "./domains/render/effects/billboard-render": "./src/core-domains/render/effects/kits/billboard-render-kit/index.js",
+    "./domains/render/effects/cloud-render": "./src/core-domains/render/effects/kits/cloud-render-kit/index.js",
+    "./domains/render/effects/decal-render": "./src/core-domains/render/effects/kits/decal-render-kit/index.js",
+    "./domains/render/effects/fog-render": "./src/core-domains/render/effects/kits/fog-render-kit/index.js",
+    "./domains/render/effects/foliage-render": "./src/core-domains/render/effects/kits/foliage-render-kit/index.js",
+    "./domains/render/effects/particle-render": "./src/core-domains/render/effects/kits/particle-render-kit/index.js",
+    "./domains/render/effects/terrain-render": "./src/core-domains/render/effects/kits/terrain-render-kit/index.js",
+    "./domains/render/effects/trail-render": "./src/core-domains/render/effects/kits/trail-render-kit/index.js",
+    "./domains/render/effects/volumetric-render": "./src/core-domains/render/effects/kits/volumetric-render-kit/index.js",
+    "./domains/render/effects/water-render": "./src/core-domains/render/effects/kits/water-render-kit/index.js",
     "./domains/render/event-schema": "./src/core-domains/render/contracts/kits/render-event-schema-kit/index.js",
     "./domains/render/frame": "./src/core-domains/render/frame/index.js",
     "./domains/render/frame-schema": "./src/core-domains/render/contracts/kits/render-frame-schema-kit/index.js",
@@ -60755,6 +63181,16 @@
     "./domains/render/texture/resource": "./src/core-domains/render/texture/kits/texture-resource-kit/index.js",
     "./domains/render/texture/shadow": "./src/core-domains/render/texture/kits/shadow-texture-kit/index.js",
     "./domains/render/texture/stream": "./src/core-domains/render/texture/kits/texture-stream-kit/index.js",
+    "./domains/render/visibility": "./src/core-domains/render/visibility/index.js",
+    "./domains/render/visibility/distance-culling": "./src/core-domains/render/visibility/kits/distance-culling-kit/index.js",
+    "./domains/render/visibility/frustum-culling": "./src/core-domains/render/visibility/kits/frustum-culling-kit/index.js",
+    "./domains/render/visibility/impostor-selection": "./src/core-domains/render/visibility/kits/impostor-selection-kit/index.js",
+    "./domains/render/visibility/layer-culling": "./src/core-domains/render/visibility/kits/layer-culling-kit/index.js",
+    "./domains/render/visibility/lod-selection": "./src/core-domains/render/visibility/kits/lod-selection-kit/index.js",
+    "./domains/render/visibility/occlusion-culling": "./src/core-domains/render/visibility/kits/occlusion-culling-kit/index.js",
+    "./domains/render/visibility/portal-culling": "./src/core-domains/render/visibility/kits/portal-culling-kit/index.js",
+    "./domains/render/visibility/render-visibility-query": "./src/core-domains/render/visibility/kits/render-visibility-query-kit/index.js",
+    "./domains/render/visibility/visibility-cache": "./src/core-domains/render/visibility/kits/visibility-cache-kit/index.js",
     "./domains/runtime": "./src/core-domains/runtime/index.js",
     "./domains/runtime/data": "./src/core-domains/runtime/data/kits/data-kit/index.js",
     "./domains/runtime/data/observation": "./src/core-domains/runtime/data/observation/kits/observation-history-kit/index.js",
@@ -60821,7 +63257,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c",
+  "registryHash": "220276664123a1d5adec6e565a3252f38786d69eb6d8e293d4cbc63426bdb9c6",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -61330,7 +63766,7 @@
     },
     {
       "path": "src/core-domains/authoring/editing/selection.js",
-      "sha256": "d56888fd6ea986a9445e76af2a4e124695fc82d3c2de058c2683aecd8f15fd0b"
+      "sha256": "920b53b7d059a2a98a73311d7e9781d274052502d1ad64f2d306f574ee543dfa"
     },
     {
       "path": "src/core-domains/authoring/editing/services.js",
@@ -66045,12 +68481,56 @@
       "sha256": "e3334656ac7e3ed5e939bfff322deb24c7341122db94ed63bfdc2edd390aff06"
     },
     {
+      "path": "src/core-domains/render/animation/animation-manifests.js",
+      "sha256": "4d86038fa40fefb59396687db6c7728f7f51e0e83d2a743e63e221968da9751e"
+    },
+    {
+      "path": "src/core-domains/render/animation/animation.js",
+      "sha256": "879eb148450841e0de2d5022a0358b8963456668cbacfd89fbfdc0745fa54a67"
+    },
+    {
+      "path": "src/core-domains/render/animation/index.js",
+      "sha256": "bd82cbe9ccc2517ec36fb911e139e59e7a1cbdb166f4953f47832faad87b8a7c"
+    },
+    {
+      "path": "src/core-domains/render/animation/kits/animation-culling-kit/index.js",
+      "sha256": "0c3a11a99bc1d01c8b9a64bf0e072e911dfa2eba1fb1a21d55a0222336c449e5"
+    },
+    {
+      "path": "src/core-domains/render/animation/kits/animation-render-state-kit/index.js",
+      "sha256": "ba55210ef77ea99bb07b26ccd70e1dac9948d7fabacbebb9ee95f2bfca13adec"
+    },
+    {
+      "path": "src/core-domains/render/animation/kits/blend-render-kit/index.js",
+      "sha256": "34d79d66b1c43844a546120c98367ceaf9a9bbd0e0cb1eed07cee4eb8c018372"
+    },
+    {
+      "path": "src/core-domains/render/animation/kits/gpu-animation-kit/index.js",
+      "sha256": "4076ae721e90dfe142bf022d0a2ca4ae6c2a42e0c8ad3c9a7598b7d0e4f06911"
+    },
+    {
+      "path": "src/core-domains/render/animation/kits/morph-render-kit/index.js",
+      "sha256": "708db736f54f3c32b0daae46c2a9a80d16a428b7e37b7692196500eee9444928"
+    },
+    {
+      "path": "src/core-domains/render/animation/kits/pose-upload-kit/index.js",
+      "sha256": "136c81881a0ca2e6ee56ddea2336288563ec18bce5d4d7965159611eebb204a1"
+    },
+    {
+      "path": "src/core-domains/render/animation/kits/skeletal-buffer-kit/index.js",
+      "sha256": "56d15095d7d5e2f67bb93a39f2e20dd3e986220a198f67a7a7b3bcff986dbf2c"
+    },
+    {
+      "path": "src/core-domains/render/animation/kits/skinning-render-kit/index.js",
+      "sha256": "1d5939b33462e30eae1920fed7e8809df27b1b2f146ffca11cdcbf049c5f6f4a"
+    },
+    {
       "path": "src/core-domains/render/batch/index.js",
-      "sha256": "ea117535c507018ec4031c9b7b168aea0949a84d7cbe7e91f6f662d5877fd0d1"
+      "sha256": "129f8b623581f5c1b93c3cb59c400f0987a59c5c43471a8ecf70d4a8295589cb"
     },
     {
       "path": "src/core-domains/render/batch/instance-batches.js",
-      "sha256": "015d972cf00fe53cdf2d7d5d663c45bae6fe750285f092403931b40e105ee905"
+      "sha256": "6bbc97c02873a759e0ce0fdb2363e3e0d28293f4445880074a82a09c1a18595b"
     },
     {
       "path": "src/core-domains/render/buffer/buffer-contracts.js",
@@ -66398,7 +68878,59 @@
     },
     {
       "path": "src/core-domains/render/domain.manifest.js",
-      "sha256": "f1d4c4c10dc5299fab473c50a7844e9d6f8edaf8276c78fb73d1ff61bd3e9b2a"
+      "sha256": "479f6a9409b963556ba0ca74fd7a9d2391303070b31d381af5a9f314deeae540"
+    },
+    {
+      "path": "src/core-domains/render/effects/effects-manifests.js",
+      "sha256": "e32a65258b5c4b67e27440a795d94efc833cb0fba095adfd1a2604d5fb4fe62b"
+    },
+    {
+      "path": "src/core-domains/render/effects/effects.js",
+      "sha256": "608370ed437a0c1a5962861262bb4eaf73ebd866c370169562a6bae3ddb23561"
+    },
+    {
+      "path": "src/core-domains/render/effects/index.js",
+      "sha256": "d5e8d449fed9da7e8a09847b85f5f9c030225397ee4404f80155e546e7b76946"
+    },
+    {
+      "path": "src/core-domains/render/effects/kits/billboard-render-kit/index.js",
+      "sha256": "205383d3c65fbace02e1a2d9a2a9a0bdea6cc558055486cc9dc1fd4486dbbb5c"
+    },
+    {
+      "path": "src/core-domains/render/effects/kits/cloud-render-kit/index.js",
+      "sha256": "78efa295db29ef5a6e066e19d126f987a9c3f760d1ede7526dda54e8d9ff66df"
+    },
+    {
+      "path": "src/core-domains/render/effects/kits/decal-render-kit/index.js",
+      "sha256": "f647ca11270ba7b0bce164765f9966d7f74930451d2eaaaca42d941731833594"
+    },
+    {
+      "path": "src/core-domains/render/effects/kits/fog-render-kit/index.js",
+      "sha256": "df44e3b5d022f436ca1921b719c1171c74d110e07d51f9a07db10b1e9633c585"
+    },
+    {
+      "path": "src/core-domains/render/effects/kits/foliage-render-kit/index.js",
+      "sha256": "8adc3dfca4630de230af8aac1ae7e4e4b27e04f3fc008f23faca7265eb10715f"
+    },
+    {
+      "path": "src/core-domains/render/effects/kits/particle-render-kit/index.js",
+      "sha256": "fd583ca642a7862d51bd82163066fca40175c4a00833feca79064356d56319d1"
+    },
+    {
+      "path": "src/core-domains/render/effects/kits/terrain-render-kit/index.js",
+      "sha256": "1017de6f2dbe9320f3155699939628bdfccde5eae18a6f444a18d74f06430ee4"
+    },
+    {
+      "path": "src/core-domains/render/effects/kits/trail-render-kit/index.js",
+      "sha256": "e269c7803ff43fbb92e007db1bb30697e67764e8ec234e70de2b07a8ca06a896"
+    },
+    {
+      "path": "src/core-domains/render/effects/kits/volumetric-render-kit/index.js",
+      "sha256": "3d2e2f8c174a12dab43586f06f70c5baeccc3da4e8e6d92ad3396ba0c6c0c747"
+    },
+    {
+      "path": "src/core-domains/render/effects/kits/water-render-kit/index.js",
+      "sha256": "cc0c2e37f658fa9c62968429cee707664d91bc95a29cc89c406a359f4238bbdb"
     },
     {
       "path": "src/core-domains/render/frame/frame-manifests.js",
@@ -66509,8 +69041,12 @@
       "sha256": "5e3614190b34b1a9e475b542772c8a02614a91b5faaecd29a1d8480ebdce5f43"
     },
     {
+      "path": "src/core-domains/render/geometry/transforms.js",
+      "sha256": "efd8ba5c53b73cd4b9a8e06ce3e909fc8cc5797357060afa68bbab8438930b42"
+    },
+    {
       "path": "src/core-domains/render/index.js",
-      "sha256": "87d90dbec0e1ed7a20381361a46b95d3edb9d472347610a37838dc9200fe44f4"
+      "sha256": "97934bf62b042637ac9a789e638d3b1796bfbe81c299bb52fd3d60e1da87a96e"
     },
     {
       "path": "src/core-domains/render/lifecycle/index.js",
@@ -67395,6 +69931,54 @@
     {
       "path": "src/core-domains/render/texture/texture-registry-kit.js",
       "sha256": "ca1831f3ab2059304c8c557e5865a5640bd6d2049d10c057e93fab8020f04af1"
+    },
+    {
+      "path": "src/core-domains/render/visibility/index.js",
+      "sha256": "13ad9ce45b28e1f8b1d669f8c1313a7fd0773dfa83905eb8a24d0274049c88c2"
+    },
+    {
+      "path": "src/core-domains/render/visibility/kits/distance-culling-kit/index.js",
+      "sha256": "902112b5e631b8bdf6ed897968803738e52284416160399797d5dbba2840ed63"
+    },
+    {
+      "path": "src/core-domains/render/visibility/kits/frustum-culling-kit/index.js",
+      "sha256": "53056fb5c6c87f921d0a427f01368c2d1c2c902c19c9c9f67346c4c3fbe19453"
+    },
+    {
+      "path": "src/core-domains/render/visibility/kits/impostor-selection-kit/index.js",
+      "sha256": "9c7a7857046612270ed18a93948e1ab4b4845edf23fddb8a3d83e43994159b35"
+    },
+    {
+      "path": "src/core-domains/render/visibility/kits/layer-culling-kit/index.js",
+      "sha256": "545b2e05ee83c6f270142e30b6748a200387b3a2df25fdbeb988c6889b9811c8"
+    },
+    {
+      "path": "src/core-domains/render/visibility/kits/lod-selection-kit/index.js",
+      "sha256": "f604bdaf88d2ee3a6823bf20be4bcdd66f5da36554ac0665cde7ec9f1b88db84"
+    },
+    {
+      "path": "src/core-domains/render/visibility/kits/occlusion-culling-kit/index.js",
+      "sha256": "3cdc3351d880732aadf1269c575c1f191c95edd2c687771f192535bc38dbd7f1"
+    },
+    {
+      "path": "src/core-domains/render/visibility/kits/portal-culling-kit/index.js",
+      "sha256": "6ad300cba25aecc38f221d2f037da693ac2275417bc1b7375128ba50820fc4d0"
+    },
+    {
+      "path": "src/core-domains/render/visibility/kits/render-visibility-query-kit/index.js",
+      "sha256": "2324cda1cccb5b1bb27dcdf4124ba74d456502e1e11692f290edf3d2582e91a1"
+    },
+    {
+      "path": "src/core-domains/render/visibility/kits/visibility-cache-kit/index.js",
+      "sha256": "bd7c2880aa0d98b34f55870ed5c9abceee73c1c85d2eb0ced1174e857f01bd63"
+    },
+    {
+      "path": "src/core-domains/render/visibility/visibility-manifests.js",
+      "sha256": "7d1bcd83fb696642d05e75d36e2e61112a94512b8faf314bdb107e7f9ca8c872"
+    },
+    {
+      "path": "src/core-domains/render/visibility/visibility.js",
+      "sha256": "88fa56799df839c54d80a395dba5d85fa832890e80683f673d43b70a109f8dd3"
     },
     {
       "path": "src/core-domains/runtime/data/kits/data-kit/index.js",

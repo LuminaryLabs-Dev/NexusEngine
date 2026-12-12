@@ -43,3 +43,21 @@ priority, layer, opaque before translucent, camera depth, then stable ID.
 Depth is nonnegative and supplied by the caller. Batches merge adjacent
 compatible instances only. The draw index distinguishes separate runs of
 the same material.
+
+Use `renderVisibilityQuery.evaluate(item, views)` with Camera frames and a
+world bounding sphere. A visible result in either eye retains the instance.
+Attach occludedIds and reachable rooms separately to each frame when the
+provider has those results. The caller must discard stale occlusion samples
+when a view changes. The Render Kit ID is `render-visibility-query-kit`
+because Physics owns `visibility-query-kit` for segment tests against solids.
+
+Animation takes column-major affine world and inverse bind transforms and
+four joint indices and weights per vertex. Supply the current sampled
+pose when a culled object becomes visible. Apply morph targets before
+skinning. GPU preparation returns a float32 palette, uint16 joint IDs and
+normalized float32 weights. The backend owns native buffers.
+
+Effects evaluate CPU samples. The `effectGraph` helper orders source-over
+passes against a shared color target. The backend reads effect data from
+pass metadata and owns drawing. The graph test checks payloads, ordering
+and cleanup. It does not certify the appearance of each effect.

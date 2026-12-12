@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:render`
 - Status: `stable-candidate`
-- Registry SHA-256: `f13f2256ff1ace75c1bae5d7e17fabf31b930772fa0767f1d3605e6bfb2231fc`
+- Registry SHA-256: `220276664123a1d5adec6e565a3252f38786d69eb6d8e293d4cbc63426bdb9c6`
 - Public entry: `nexusengine/domains/render`
 
 ## Responsibility
@@ -42,6 +42,9 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 | `n:render:lighting` | Evaluate material lighting, light sets and shadow visibility. |
 | `n:render:frame` | Sequence frame submission and device recovery. |
 | `n:render:scene` | Order scene instances and build draw batches. |
+| `n:render:animation` | Skin and deform indexed geometry. |
+| `n:render:effects` | Prepare effect samples and graph passes. |
+| `n:render:visibility` | Determine multi-view visibility and detail. |
 | `n:render:pipeline` | Validate rendering state and order attachment execution. |
 | `n:render:batch` | Own portable rendering batch state and validation. |
 | `n:render:execution` | Own realization-family semantics for portable Render work. |
@@ -167,6 +170,33 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 | `transparent-sort-kit` | `nexusengine/domains/render/scene/transparent-sort` | Order translucent instances back to front. |
 | `opaque-sort-kit` | `nexusengine/domains/render/scene/opaque-sort` | Order opaque instances front to back. |
 | `render-order-kit` | `nexusengine/domains/render/scene/render-order` | Resolve layer priority and transparency order. |
+| `animation-render-state-kit` | `nexusengine/domains/render/animation/animation-render-state` | Evaluate visible poses at the current sample time. |
+| `pose-upload-kit` | `nexusengine/domains/render/animation/pose-upload` | Encode affine pose matrices for upload. |
+| `skinning-render-kit` | `nexusengine/domains/render/animation/skinning-render` | Apply weighted affine skinning. |
+| `skeletal-buffer-kit` | `nexusengine/domains/render/animation/skeletal-buffer` | Build joint palettes from world and inverse bind transforms. |
+| `morph-render-kit` | `nexusengine/domains/render/animation/morph-render` | Apply a stack of morph targets. |
+| `blend-render-kit` | `nexusengine/domains/render/animation/blend-render` | Blend corresponding vertex positions. |
+| `gpu-animation-kit` | `nexusengine/domains/render/animation/gpu-animation` | Prepare normalized GPU joint and weight attributes. |
+| `animation-culling-kit` | `nexusengine/domains/render/animation/animation-culling` | Decide animation work from view visibility. |
+| `particle-render-kit` | `nexusengine/domains/render/effects/particle-render` | Evaluate live particle positions. |
+| `trail-render-kit` | `nexusengine/domains/render/effects/trail-render` | Build an indexed trail ribbon. |
+| `decal-render-kit` | `nexusengine/domains/render/effects/decal-render` | Project a decal inside local bounds. |
+| `billboard-render-kit` | `nexusengine/domains/render/effects/billboard-render` | Construct a camera-facing quad. |
+| `foliage-render-kit` | `nexusengine/domains/render/effects/foliage-render` | Displace foliage with a weighted wind phase. |
+| `volumetric-render-kit` | `nexusengine/domains/render/effects/volumetric-render` | Integrate volume transmittance. |
+| `fog-render-kit` | `nexusengine/domains/render/effects/fog-render` | Mix fog by optical depth. |
+| `cloud-render-kit` | `nexusengine/domains/render/effects/cloud-render` | Composite cloud density layers. |
+| `water-render-kit` | `nexusengine/domains/render/effects/water-render` | Shade a water surface with Fresnel reflection. |
+| `terrain-render-kit` | `nexusengine/domains/render/effects/terrain-render` | Build terrain geometry with vertex slope attributes. |
+| `render-visibility-query-kit` | `nexusengine/domains/render/visibility/render-visibility-query` | Union visible views for a bounded scene instance. |
+| `frustum-culling-kit` | `nexusengine/domains/render/visibility/frustum-culling` | Test sphere against clip planes. |
+| `occlusion-culling-kit` | `nexusengine/domains/render/visibility/occlusion-culling` | Apply per-view occlusion evidence. |
+| `portal-culling-kit` | `nexusengine/domains/render/visibility/portal-culling` | Traverse open directed portals. |
+| `distance-culling-kit` | `nexusengine/domains/render/visibility/distance-culling` | Test distance to the nearest extent. |
+| `layer-culling-kit` | `nexusengine/domains/render/visibility/layer-culling` | Intersect layer masks. |
+| `lod-selection-kit` | `nexusengine/domains/render/visibility/lod-selection` | Select distance detail tier. |
+| `impostor-selection-kit` | `nexusengine/domains/render/visibility/impostor-selection` | Choose a far-distance impostor. |
+| `visibility-cache-kit` | `nexusengine/domains/render/visibility/visibility-cache` | Key visibility results by scene and view state. |
 | `render-pass-kit` | `nexusengine/domains/render/pipeline/render-pass` | Normalize a render pass contract. |
 | `render-graph-kit` | `nexusengine/domains/render/pipeline/render-graph` | Compile ordered passes and attachment bindings. |
 | `render-graph-validation-kit` | `nexusengine/domains/render/pipeline/render-graph-validation` | Inspect dependencies and resource compatibility. |

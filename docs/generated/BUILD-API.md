@@ -2,7 +2,7 @@
 
 This file is generated from Build Domain and atomic Kit manifests.
 
-Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c`
+Registry SHA-256: `220276664123a1d5adec6e565a3252f38786d69eb6d8e293d4cbc63426bdb9c6`
 
 ## Domain Service
 

@@ -1,3 +1,6 @@
+export * from "./visibility/index.js";
+export * from "./effects/index.js";
+export * from "./animation/index.js";
 export * from "./scene/index.js";
 export * from "./frame/index.js";
 export * from "./pipeline/operations.js";

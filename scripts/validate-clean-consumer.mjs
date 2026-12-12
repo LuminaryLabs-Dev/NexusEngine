@@ -29,7 +29,7 @@ const suites = [
   'linear-solver',
   'queries'
 ].map(name => 'physics-' + name);
-suites.push('camera-frame', 'render-execution', 'surface-frame-scene');
+suites.push('camera-frame', 'render-execution', 'surface-frame-scene', 'render-motion');
 for (const name of suites) {
   const test = `tests/core-domains/core-${name}.mjs`;
   copyFileSync(join(root, test), join(consumer, test));

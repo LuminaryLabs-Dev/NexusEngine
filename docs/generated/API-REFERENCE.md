@@ -2,7 +2,7 @@
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c`
+Registry SHA-256: `220276664123a1d5adec6e565a3252f38786d69eb6d8e293d4cbc63426bdb9c6`
 
 ## Domains
 
@@ -176,6 +176,9 @@ Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa
 | `n:render:lighting` | `n:render` | Evaluate material lighting, light sets and shadow visibility. | stable-candidate |
 | `n:render:frame` | `n:render` | Sequence frame submission and device recovery. | stable-candidate |
 | `n:render:scene` | `n:render` | Order scene instances and build draw batches. | stable-candidate |
+| `n:render:animation` | `n:render` | Skin and deform indexed geometry. | stable-candidate |
+| `n:render:effects` | `n:render` | Prepare effect samples and graph passes. | stable-candidate |
+| `n:render:visibility` | `n:render` | Determine multi-view visibility and detail. | stable-candidate |
 | `n:render:pipeline` | `n:render` | Validate rendering state and order attachment execution. | stable-candidate |
 | `n:render:batch` | `n:render` | Own portable rendering batch state and validation. | stable-candidate |
 | `n:render:execution` | `n:render` | Own realization-family semantics for portable Render work. | stable-candidate |
@@ -668,6 +671,33 @@ Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa
 | `transparent-sort-kit` | `n:render:scene` | `nexusengine/domains/render/scene/transparent-sort` | Order translucent instances back to front. |
 | `opaque-sort-kit` | `n:render:scene` | `nexusengine/domains/render/scene/opaque-sort` | Order opaque instances front to back. |
 | `render-order-kit` | `n:render:scene` | `nexusengine/domains/render/scene/render-order` | Resolve layer priority and transparency order. |
+| `animation-render-state-kit` | `n:render:animation` | `nexusengine/domains/render/animation/animation-render-state` | Evaluate visible poses at the current sample time. |
+| `pose-upload-kit` | `n:render:animation` | `nexusengine/domains/render/animation/pose-upload` | Encode affine pose matrices for upload. |
+| `skinning-render-kit` | `n:render:animation` | `nexusengine/domains/render/animation/skinning-render` | Apply weighted affine skinning. |
+| `skeletal-buffer-kit` | `n:render:animation` | `nexusengine/domains/render/animation/skeletal-buffer` | Build joint palettes from world and inverse bind transforms. |
+| `morph-render-kit` | `n:render:animation` | `nexusengine/domains/render/animation/morph-render` | Apply a stack of morph targets. |
+| `blend-render-kit` | `n:render:animation` | `nexusengine/domains/render/animation/blend-render` | Blend corresponding vertex positions. |
+| `gpu-animation-kit` | `n:render:animation` | `nexusengine/domains/render/animation/gpu-animation` | Prepare normalized GPU joint and weight attributes. |
+| `animation-culling-kit` | `n:render:animation` | `nexusengine/domains/render/animation/animation-culling` | Decide animation work from view visibility. |
+| `particle-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/particle-render` | Evaluate live particle positions. |
+| `trail-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/trail-render` | Build an indexed trail ribbon. |
+| `decal-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/decal-render` | Project a decal inside local bounds. |
+| `billboard-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/billboard-render` | Construct a camera-facing quad. |
+| `foliage-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/foliage-render` | Displace foliage with a weighted wind phase. |
+| `volumetric-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/volumetric-render` | Integrate volume transmittance. |
+| `fog-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/fog-render` | Mix fog by optical depth. |
+| `cloud-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/cloud-render` | Composite cloud density layers. |
+| `water-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/water-render` | Shade a water surface with Fresnel reflection. |
+| `terrain-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/terrain-render` | Build terrain geometry with vertex slope attributes. |
+| `render-visibility-query-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/render-visibility-query` | Union visible views for a bounded scene instance. |
+| `frustum-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/frustum-culling` | Test sphere against clip planes. |
+| `occlusion-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/occlusion-culling` | Apply per-view occlusion evidence. |
+| `portal-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/portal-culling` | Traverse open directed portals. |
+| `distance-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/distance-culling` | Test distance to the nearest extent. |
+| `layer-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/layer-culling` | Intersect layer masks. |
+| `lod-selection-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/lod-selection` | Select distance detail tier. |
+| `impostor-selection-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/impostor-selection` | Choose a far-distance impostor. |
+| `visibility-cache-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/visibility-cache` | Key visibility results by scene and view state. |
 | `render-pass-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/render-pass` | Normalize a render pass contract. |
 | `render-graph-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/render-graph` | Compile ordered passes and attachment bindings. |
 | `render-graph-validation-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/render-graph-validation` | Inspect dependencies and resource compatibility. |

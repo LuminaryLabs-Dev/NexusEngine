@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.4`<br>
-Core registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c`<br>
-Guide content SHA-256: `2089b45dfaf99156acd5e60c6dd3abae9a97de7a7a04eebe028ee3bdc20ab651`
+Core registry SHA-256: `220276664123a1d5adec6e565a3252f38786d69eb6d8e293d4cbc63426bdb9c6`<br>
+Guide content SHA-256: `66326366712912853838b9d02262887ed1c20368fee6e192fb42d042be404729`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1400,7 +1400,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c`
+Registry SHA-256: `220276664123a1d5adec6e565a3252f38786d69eb6d8e293d4cbc63426bdb9c6`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1570,6 +1570,9 @@ Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa
 - `n:render:lighting`: Evaluate material lighting, light sets and shadow visibility.
 - `n:render:frame`: Sequence frame submission and device recovery.
 - `n:render:scene`: Order scene instances and build draw batches.
+- `n:render:animation`: Skin and deform indexed geometry.
+- `n:render:effects`: Prepare effect samples and graph passes.
+- `n:render:visibility`: Determine multi-view visibility and detail.
 - `n:render:pipeline`: Validate rendering state and order attachment execution.
 - `n:render:batch`: Own portable rendering batch state and validation.
 - `n:render:execution`: Own realization-family semantics for portable Render work.
@@ -1632,7 +1635,7 @@ Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa
 
 # Core Dependency Table
 
-Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c`
+Registry SHA-256: `220276664123a1d5adec6e565a3252f38786d69eb6d8e293d4cbc63426bdb9c6`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1804,6 +1807,9 @@ Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa
 | `n:render:lighting` | `n:render`, `render:material-parameter` | - |
 | `n:render:frame` | `n:render`, `render:frame-schema`, `render:render-graph`, `render:surface` | - |
 | `n:render:scene` | `n:render`, `n:render:batch`, `render:light-binding`, `render:mesh-resource` | - |
+| `n:render:animation` | `n:render`, `render:morph-target`, `render:skinning-buffer` | - |
+| `n:render:effects` | `n:render`, `render:render-graph`, `render:terrain-geometry` | - |
+| `n:render:visibility` | `n:render`, `render:camera-view`, `render:scene-instance` | - |
 | `n:render:pipeline` | `n:render`, `render:pass-schema` | - |
 | `n:render:batch` | `n:render` | - |
 | `n:render:execution` | `n:render` | - |
@@ -1868,7 +1874,7 @@ Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c`
+Registry SHA-256: `220276664123a1d5adec6e565a3252f38786d69eb6d8e293d4cbc63426bdb9c6`
 
 ## Domains
 
@@ -2042,6 +2048,9 @@ Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa
 | `n:render:lighting` | `n:render` | Evaluate material lighting, light sets and shadow visibility. | stable-candidate |
 | `n:render:frame` | `n:render` | Sequence frame submission and device recovery. | stable-candidate |
 | `n:render:scene` | `n:render` | Order scene instances and build draw batches. | stable-candidate |
+| `n:render:animation` | `n:render` | Skin and deform indexed geometry. | stable-candidate |
+| `n:render:effects` | `n:render` | Prepare effect samples and graph passes. | stable-candidate |
+| `n:render:visibility` | `n:render` | Determine multi-view visibility and detail. | stable-candidate |
 | `n:render:pipeline` | `n:render` | Validate rendering state and order attachment execution. | stable-candidate |
 | `n:render:batch` | `n:render` | Own portable rendering batch state and validation. | stable-candidate |
 | `n:render:execution` | `n:render` | Own realization-family semantics for portable Render work. | stable-candidate |
@@ -2534,6 +2543,33 @@ Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa
 | `transparent-sort-kit` | `n:render:scene` | `nexusengine/domains/render/scene/transparent-sort` | Order translucent instances back to front. |
 | `opaque-sort-kit` | `n:render:scene` | `nexusengine/domains/render/scene/opaque-sort` | Order opaque instances front to back. |
 | `render-order-kit` | `n:render:scene` | `nexusengine/domains/render/scene/render-order` | Resolve layer priority and transparency order. |
+| `animation-render-state-kit` | `n:render:animation` | `nexusengine/domains/render/animation/animation-render-state` | Evaluate visible poses at the current sample time. |
+| `pose-upload-kit` | `n:render:animation` | `nexusengine/domains/render/animation/pose-upload` | Encode affine pose matrices for upload. |
+| `skinning-render-kit` | `n:render:animation` | `nexusengine/domains/render/animation/skinning-render` | Apply weighted affine skinning. |
+| `skeletal-buffer-kit` | `n:render:animation` | `nexusengine/domains/render/animation/skeletal-buffer` | Build joint palettes from world and inverse bind transforms. |
+| `morph-render-kit` | `n:render:animation` | `nexusengine/domains/render/animation/morph-render` | Apply a stack of morph targets. |
+| `blend-render-kit` | `n:render:animation` | `nexusengine/domains/render/animation/blend-render` | Blend corresponding vertex positions. |
+| `gpu-animation-kit` | `n:render:animation` | `nexusengine/domains/render/animation/gpu-animation` | Prepare normalized GPU joint and weight attributes. |
+| `animation-culling-kit` | `n:render:animation` | `nexusengine/domains/render/animation/animation-culling` | Decide animation work from view visibility. |
+| `particle-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/particle-render` | Evaluate live particle positions. |
+| `trail-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/trail-render` | Build an indexed trail ribbon. |
+| `decal-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/decal-render` | Project a decal inside local bounds. |
+| `billboard-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/billboard-render` | Construct a camera-facing quad. |
+| `foliage-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/foliage-render` | Displace foliage with a weighted wind phase. |
+| `volumetric-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/volumetric-render` | Integrate volume transmittance. |
+| `fog-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/fog-render` | Mix fog by optical depth. |
+| `cloud-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/cloud-render` | Composite cloud density layers. |
+| `water-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/water-render` | Shade a water surface with Fresnel reflection. |
+| `terrain-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/terrain-render` | Build terrain geometry with vertex slope attributes. |
+| `render-visibility-query-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/render-visibility-query` | Union visible views for a bounded scene instance. |
+| `frustum-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/frustum-culling` | Test sphere against clip planes. |
+| `occlusion-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/occlusion-culling` | Apply per-view occlusion evidence. |
+| `portal-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/portal-culling` | Traverse open directed portals. |
+| `distance-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/distance-culling` | Test distance to the nearest extent. |
+| `layer-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/layer-culling` | Intersect layer masks. |
+| `lod-selection-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/lod-selection` | Select distance detail tier. |
+| `impostor-selection-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/impostor-selection` | Choose a far-distance impostor. |
+| `visibility-cache-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/visibility-cache` | Key visibility results by scene and view state. |
 | `render-pass-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/render-pass` | Normalize a render pass contract. |
 | `render-graph-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/render-graph` | Compile ordered passes and attachment bindings. |
 | `render-graph-validation-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/render-graph-validation` | Inspect dependencies and resource compatibility. |
@@ -2620,11 +2656,11 @@ Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c`
+Registry SHA-256: `220276664123a1d5adec6e565a3252f38786d69eb6d8e293d4cbc63426bdb9c6`
 
-- Source modules: 1874
-- Manifest-proven public atoms: 509
-- Manifest-owned internal modules: 1281
+- Source modules: 1911
+- Manifest-proven public atoms: 536
+- Manifest-owned internal modules: 1291
 - Root contract modules: 32
 - Optional provider modules: 52
 - Unreviewed modules: 0
@@ -3844,6 +3880,17 @@ Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa
 | `src/core-domains/presentation/ui/kits/ui-scale-kit/index.js` | `n:presentation` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/presentation/ui/kits/ui-scale-kit/math.js` | `n:presentation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/pure-operation-kit.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
+| `src/core-domains/render/animation/animation-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/animation/animation.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/animation/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/animation/kits/animation-culling-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/animation/kits/animation-render-state-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/animation/kits/blend-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/animation/kits/gpu-animation-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/animation/kits/morph-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/animation/kits/pose-upload-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/animation/kits/skeletal-buffer-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/animation/kits/skinning-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/batch/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/batch/instance-batches.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/buffer/buffer-contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
@@ -3933,6 +3980,19 @@ Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa
 | `src/core-domains/render/device/kits/render-device-contract-kit/kit.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/device/subdomain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/domain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/effects/effects-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/effects/effects.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/effects/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/effects/kits/billboard-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/effects/kits/cloud-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/effects/kits/decal-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/effects/kits/fog-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/effects/kits/foliage-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/effects/kits/particle-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/effects/kits/terrain-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/effects/kits/trail-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/effects/kits/volumetric-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/effects/kits/water-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/frame/frame-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/frame/frame.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/frame/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
@@ -3960,6 +4020,7 @@ Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa
 | `src/core-domains/render/geometry/kits/submesh-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/geometry/kits/terrain-geometry-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/geometry/kits/vertex-layout-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/transforms.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/lifecycle/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/lifecycle/kits/render-installation-kit/contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
@@ -4180,6 +4241,18 @@ Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa
 | `src/core-domains/render/texture/texture-contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/texture/texture-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/texture/texture-registry-kit.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/visibility/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/visibility/kits/distance-culling-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/visibility/kits/frustum-culling-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/visibility/kits/impostor-selection-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/visibility/kits/layer-culling-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/visibility/kits/lod-selection-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/visibility/kits/occlusion-culling-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/visibility/kits/portal-culling-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/visibility/kits/render-visibility-query-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/visibility/kits/visibility-cache-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/visibility/visibility-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/visibility/visibility.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/data/kits/data-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/runtime/data/kits/data-kit/ledger.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/data/kits/data-kit/migration.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
