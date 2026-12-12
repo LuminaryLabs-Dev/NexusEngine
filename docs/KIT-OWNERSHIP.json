@@ -20304,7 +20304,11 @@
       "publicExports": [
         "*",
         "CORE_OBJECT_SHAPE_VERSION",
-        "createObjectShapeKit"
+        "clonePortableGeometry",
+        "compareShapeMetrics",
+        "computeShapeMetrics",
+        "createObjectShapeKit",
+        "validatePortableTriangleGeometry"
       ],
       "responsibility": "Derive and qualify renderer-neutral geometric shape candidates.",
       "reviewStatus": "manifest-proven-public-atom"
@@ -41781,8 +41785,12 @@
       "proof": null,
       "publicExports": [
         "*",
+        "assertPortableValue",
+        "clonePortableValue",
         "createSceneKit",
         "createWorldDomain",
+        "inspectPortableValue",
+        "portableError",
         "worldDomainManifest"
       ],
       "responsibility": null,
@@ -44961,7 +44969,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "47f3e098b4ba7e244c8979a16e9d6736ff66719f9b35916d56fcf22c26e7b243",
+  "registrySha256": "ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

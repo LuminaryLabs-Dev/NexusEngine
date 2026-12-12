@@ -18452,6 +18452,13 @@
       "evidence": ".agent/findings-audit.json",
       "scope": "NexusEngine 0.0.5",
       "observations": 1476
+    },
+    {
+      "id": "cleanup-surface",
+      "summary": "The installed namespace comparison found two helpers leaking through five wildcard exports. Named re-exports now restrict Object Shape and World to their previous public contracts. Rechecking every binding in the packaged consumer.",
+      "evidence": ".agent/findings-audit.json",
+      "scope": "NexusEngine 0.0.5",
+      "observations": 1476
     }
   ]
 }

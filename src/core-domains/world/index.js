@@ -1,6 +1,6 @@
 export { worldDomainManifest } from "./domain.manifest.js";
 export { createWorldDomain } from "./world-domain.js";
-export * from "./portable.js";
+export { inspectPortableValue, assertPortableValue, clonePortableValue, portableError } from "./portable.js";
 export * from "./state.js";
 export * from "./snapshot.js";
 export * from "./validation.js";

@@ -21,7 +21,7 @@ import {
 import { CORE_OBJECT_SHAPE_PROFILES } from "./profiles.js";
 
 export * from "./descriptors.js";
-export * from "./metrics.js";
+export { validatePortableTriangleGeometry, computeShapeMetrics, compareShapeMetrics, clonePortableGeometry } from "./metrics.js";
 export * from "./profiles.js";
 export * from "./provider.js";
 export * from "./qualification.js";
