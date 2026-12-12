@@ -60,3 +60,18 @@ for (let i=-64;i<=64;i++) {
   if (Math.abs(y)>1) assert.equal(hit,null);
   else assert.ok(Math.abs(hit.distance-(5-Math.sqrt(1-y*y)))<1e-12);
 }
+
+// Camera-to-player segment. A collider at the exact midpoint must occlude
+// along every axis, including oblique rays and reversed endpoints.
+for (const end of [[10,0,0],[0,-10,0],[0,0,10],[6,8,0],[30,40,120]]) {
+  const obstacle = {...ball,pose:{position:end.map(x=>x/2)}};
+  const length = Math.hypot(...end);
+  for (const [from,to] of [[origin,end],[end,origin]]) {
+    assert.equal(n.physicsVisibilityQuery.query([obstacle],{origin:from,end:to}),false);
+    const direction = to.map((x,i)=>x-from[i]);
+    const hit = n.physicsRaycast.query([obstacle],{origin:from,direction,maxDistance:length});
+    assert.ok(Math.abs(hit.distance-(length/2-1))<1e-10);
+    const sweep = n.physicsSweepQuery.query([obstacle],{origin:from,end:to,shape});
+    assert.ok(Math.abs(sweep.distance-(length/2-2))<1e-10);
+  }
+}

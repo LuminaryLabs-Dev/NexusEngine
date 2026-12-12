@@ -106,7 +106,9 @@ function firstContact(origin,direction,max,extents,radius) {
     const initial = addVector(origin,scaleVector(direction,start));
     const offset = initial.map((x,j)=>x-Math.min(extents[j],Math.max(-extents[j],x)));
     if (Math.hypot(...offset)<=radius) return start;
-    const velocity = direction.map((v,j)=>Math.abs(initial[j]+v*span/2)>extents[j] ? v : 0);
+    // A sphere has zero box extents. Its distance changes along every
+    // moving axis, even when a component is exactly zero at mid-segment.
+    const velocity = direction.map((v,j)=>extents[j]===0 || Math.abs(initial[j]+v*span/2)>extents[j] ? v : 0);
     const a = dotVector(velocity,velocity);
     if (!a) continue;
     const center = -dotVector(velocity,offset)/a;
