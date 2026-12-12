@@ -59,4 +59,26 @@ unchanged(() => r.loadSnapshot(snapshot));
 assert.equal(createConstraintsFixture().registry.listRecords().length, 0);
 const replay = () => { const { registry } = createConstraintsFixture(); registry.defineConstraint(create); registry.transitionConstraint({ operationId: "disable", constraintId: "joint", status: "disabled" }); return registry.getSnapshot(); };
 assert.deepEqual(replay(), replay());
+// Regress non-cardinal directions through the actual installed registry, not a stub.
+const { registry: stable } = createConstraintsFixture();
+const raw = { operationId: "stable-define", constraint: descriptor("hinge", "stable-joint", {
+  parameters: { axisA: [0.23884253622964025, -0.1552464123815298, 0.937566579785198] },
+  frames: { bodyA: { rotation: [-0.5537769952788949, 0.8190693431533873, -0.1294516623020172, 0.9439426804892719] } }
+}) };
+const first = stable.defineConstraint(raw);
+const canonical = stable.normalize(raw.constraint);
+assert.deepEqual(first.result.record.constraint, canonical);
+assert.deepEqual(stable.defineConstraint({ ...raw, constraint: canonical }), first);
+const repeatedDefinition = stable.defineConstraint({ operationId: "stable-repeat", constraint: canonical });
+assert.equal(repeatedDefinition.result.created, false);
+assert.equal(repeatedDefinition.result.changed, false);
+const repeatedReplacement = stable.replaceConstraint({ operationId: "stable-replace", constraint: canonical, expectedRevision: 1 });
+assert.equal(repeatedReplacement.result.changed, false);
+assert.equal(repeatedReplacement.result.record.revision, 1);
+const stableSnapshot = stable.getSnapshot();
+stable.reset();
+stable.loadSnapshot(JSON.parse(JSON.stringify(stableSnapshot)));
+assert.deepEqual(stable.getSnapshot(), stableSnapshot);
+assert.deepEqual(stable.defineConstraint({ ...raw, constraint: canonical }), first);
+assert.deepEqual(stable.defineConstraint(raw), first);
 console.log("Constraints registry: atomic failures, prototype-safe IDs, retries, revisions, terminal breaks, guards, snapshot recovery and deterministic replay passed");

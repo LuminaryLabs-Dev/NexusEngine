@@ -149,25 +149,31 @@ export function normalizeConstraintVector(value, label, fallback = [0, 0, 0]) {
   return Array.from(source, (entry, index) => requireConstraintNumber(entry, `${label}[${index}]`));
 }
 
-export function normalizeConstraintAxis(value, label, fallback = [1, 0, 0]) {
-  const axis = normalizeConstraintVector(value, label, fallback);
-  const scale = Math.max(...axis.map(Math.abs));
-  const magnitude = Math.hypot(...axis.map(entry => entry / (scale || 1)));
-  if (scale <= 1e-12 / magnitude || scale === 0) throw new TypeError(`${label} must have nonzero length.`);
-  return axis.map((entry) => {
+// Preserve already-normalized values exactly across command and snapshot replay.
+// Scaling first keeps non-unit inputs safe even near Number.MAX_VALUE.
+const CONSTRAINT_UNIT_TOLERANCE = 4 * Number.EPSILON;
+
+function normalizeConstraintUnitVector(vector, label) {
+  if (Math.abs(Math.hypot(...vector) - 1) <= CONSTRAINT_UNIT_TOLERANCE) return vector;
+  const scale = Math.max(...vector.map(Math.abs));
+  const magnitude = Math.hypot(...vector.map(entry => entry / (scale || 1)));
+  if (scale === 0 || scale <= 1e-12 / magnitude) throw new TypeError(`${label} must have nonzero length.`);
+  return vector.map((entry) => {
     const normalized = (entry / scale) / magnitude;
     return Object.is(normalized, -0) ? 0 : normalized;
   });
+}
+
+export function normalizeConstraintAxis(value, label, fallback = [1, 0, 0]) {
+  const axis = normalizeConstraintVector(value, label, fallback);
+  return normalizeConstraintUnitVector(axis, label);
 }
 
 export function normalizeConstraintQuaternion(value, label, fallback = [0, 0, 0, 1]) {
   const source = value ?? fallback;
   if (!Array.isArray(source) || source.length !== 4) throw new TypeError(`${label} must be a four-number array.`);
   const quaternion = Array.from(source, (entry, index) => requireConstraintNumber(entry, `${label}[${index}]`));
-  const scale = Math.max(...quaternion.map(Math.abs));
-  const magnitude = Math.hypot(...quaternion.map(entry => entry / (scale || 1)));
-  if (scale <= 1e-12 / magnitude || scale === 0) throw new TypeError(`${label} must have nonzero length.`);
-  const normalized = quaternion.map((entry) => (entry / scale) / magnitude);
+  const normalized = normalizeConstraintUnitVector(quaternion, label);
   const decisive = [normalized[3], normalized[0], normalized[1], normalized[2]].find((entry) => Math.abs(entry) > 1e-12) ?? 1;
   const sign = decisive < 0 ? -1 : 1;
   return normalized.map((entry) => {

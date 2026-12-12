@@ -38,12 +38,17 @@ const linuxHomePrefix = [slash, "home", slash].join("");
 const privateTempPrefix = [slash, "private", slash, "tmp"].join("");
 const macTemporaryPrefix = [slash, "var", slash, "folders", slash].join("");
 
+// Match escaped path separators in serialized logs without consuming the
+// quotation or backslash that terminates a JSON string. Windows must precede
+// Unix homes so drive-letter paths using forward slashes remain portable.
+const homeSegment = String.raw`[^/\\\s"'\x60]+`;
+const temporaryPath = String.raw`[^\\\s"'\x60]+`;
 const locationRules = [
-  { name: "mac-home", scan: new RegExp(`${escapeRegExp(macHomePrefix)}[^/\\s]+`, "g"), history: `${macHomePrefix}[^/[:space:]]+`, replacement: "${HOME}" },
-  { name: "linux-home", scan: new RegExp(`${escapeRegExp(linuxHomePrefix)}[^/\\s]+`, "g"), history: `${linuxHomePrefix}[^/[:space:]]+`, replacement: "${HOME}" },
-  { name: "windows-home", scan: /[A-Za-z]:\\Users\\[^\\\s]+/g, history: "[A-Za-z]:\\\\Users\\\\[^\\\\[:space:]]+", replacement: "${HOME}" },
+  { name: "windows-home", scan: /[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s]+/gi, rewrite: /[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s"'\x60]+/gi, history: String.raw`[A-Za-z]:[\\/]+[Uu][Ss][Ee][Rr][Ss][\\/]+[^\\/[:space:]]+`, replacement: "${HOME}" },
+  { name: "mac-home", scan: new RegExp(`${escapeRegExp(macHomePrefix)}[^/\\s]+`, "g"), rewrite: new RegExp(`${escapeRegExp(macHomePrefix)}${homeSegment}`, "g"), history: `${macHomePrefix}[^/[:space:]]+`, replacement: "${HOME}" },
+  { name: "linux-home", scan: new RegExp(`${escapeRegExp(linuxHomePrefix)}[^/\\s]+`, "g"), rewrite: new RegExp(`${escapeRegExp(linuxHomePrefix)}${homeSegment}`, "g"), history: `${linuxHomePrefix}[^/[:space:]]+`, replacement: "${HOME}" },
   { name: "mac-private-temp", scan: new RegExp(`${escapeRegExp(privateTempPrefix)}(?=/|\\b)`, "g"), history: privateTempPrefix, replacement: "${TMPDIR}" },
-  { name: "mac-var-folders", scan: new RegExp(`${escapeRegExp(macTemporaryPrefix)}[^\\s\"'\\x60]+`, "g"), history: macTemporaryPrefix, replacement: "${TMPDIR}" }
+  { name: "mac-var-folders", scan: new RegExp(`${escapeRegExp(macTemporaryPrefix)}[^\\s\"'\\x60]+`, "g"), rewrite: new RegExp(`${escapeRegExp(macTemporaryPrefix)}${temporaryPath}`, "g"), history: macTemporaryPrefix, replacement: "${TMPDIR}" }
 ];
 
 const credentialRules = [
@@ -74,9 +79,13 @@ function rewriteTree() {
   for (const path of repositoryFiles()) {
     const source = readText(path);
     if (source === null) continue;
+    // Never mask a credential by redacting a larger location that contains it.
+    // Leave that file intact so scanTree reports the blocking finding.
+    if (credentialRules.some(rule => new RegExp(rule.scan.source, rule.scan.flags).test(source))) continue;
     let output = source;
     for (const rule of locationRules) {
-      const expression = new RegExp(rule.scan.source, rule.scan.flags);
+      const rewrite = rule.rewrite ?? rule.scan;
+      const expression = new RegExp(rewrite.source, rewrite.flags);
       output = output.replace(expression, () => {
         replacements += 1;
         return rule.replacement;

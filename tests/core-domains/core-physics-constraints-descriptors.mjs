@@ -4,7 +4,10 @@ import {
   normalizeConstraintQuaternion, normalizeConstraintVector, normalizeConstraintBreakMeasurement,
   normalizeConstraintRecord, evaluateConstraintBreak
 } from "../../src/core-domains/physics/constraints/constraints-contracts.js";
-import { descriptor } from "../helpers/physics-constraints-fixture.mjs";
+import "./core-physics-constraints-normalization.mjs";
+
+// Direct contract tests must not require the installed Engine or a provider.
+const descriptor = (type = "hinge", id = "joint", extra = {}) => ({ type, id, bodyA: "a", bodyB: "b", ...extra });
 
 for (const type of CONSTRAINT_TYPES) {
   const input = descriptor(type, type, { frames: { bodyA: { position: [1, 2, 3], rotation: [0, 0, 0, -2] } } });

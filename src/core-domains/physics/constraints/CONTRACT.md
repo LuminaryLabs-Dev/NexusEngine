@@ -8,6 +8,11 @@ Attachment frames are `frames.bodyA` and `frames.bodyB`, each in its body's loca
 coordinates. Positions default to zero. Rotations use normalized XYZW quaternions
 with a canonical sign. Axes default to positive X and normalize without overflow.
 Vectors with magnitude at most 1e-12 reject. Input objects remain unchanged.
+Unit-length values within `4 * Number.EPSILON` retain their components exactly
+(except signed zero and quaternion sign canonicalization). This makes repeated
+normalization and JSON round trips stable without rounding arbitrary directions.
+The same tolerance applies to newly normalized results. Do not interpret this
+as a promise of exact equivalence for arbitrarily rescaled floating-point inputs.
 
 | Type | Parameter contract |
 | --- | --- |
@@ -18,11 +23,12 @@ Vectors with magnitude at most 1e-12 reject. Input objects remain unchanged.
 | Spring | Linear/angular mode, positive stiffness, nonnegative damping; linear rest is nonnegative |
 | Limit | Linear/angular mode, ordered minimum/maximum |
 | Motor | Target velocity, positive maxForce for linear or maxTorque for angular |
-| Drive | Target position/velocity, positive stiffness, nonnegative damping, mode-specific effort |
+| Drive | Target position/velocity, nonnegative stiffness and damping, mode-specific effort |
 
 Linear units follow the owning Physics world; angular values use radians. The
-constraint schema does not introduce a unit conversion. Default spring/drive
-stiffness and maximum effort are 1; damping and targets default to zero.
+constraint schema does not introduce a unit conversion. Spring stiffness defaults
+to 1, drive stiffness to 0, and mode-specific maximum effort to 1. Damping and
+targets default to zero.
 
 Break policies default disabled. Enabled policies require positive force and/or
 torque thresholds. Equality reaches a threshold. Only enabled constraints can
@@ -36,6 +42,9 @@ snapshot restore. Reusing an ID with different content rejects. New successful
 commands advance the operation sequence; only changed records advance record and
 registry revisions. Expected revisions reject stale edits. All counters must be
 safe integers; exhaustion fails before any state change.
+Existing receipt hashes are not rewritten. Validate saved development snapshots
+and raw-request replay against their originating source before migration: an
+already near-unit input can normalize differently from the pre-correction source.
 
 Constraint IDs may include `constructor` or `__proto__`. Operation IDs reserve
 own property names of Object.prototype because the shared Runtime command ledger
@@ -53,5 +62,6 @@ not automatically call this guard. `validateReferences()` detects missing bodies
 after an external removal. Automatic cross-domain deletion coordination remains
 the integration owner's responsibility.
 
-Proof: the four `tests/core-domains/core-physics-constraints-*.mjs` tests cover
-descriptors, registry mutations, all installed kits and public factories.
+Proof: the `tests/core-domains/core-physics-constraints-*.mjs` suites cover
+descriptors (including standalone normalization regressions), registry mutations,
+all installed kits and public factories.
