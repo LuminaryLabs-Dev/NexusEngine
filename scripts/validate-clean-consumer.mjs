@@ -26,13 +26,15 @@ copyFileSync(join(root, fixture), join(consumer, fixture));
 const suites = [
   ...['normalization', ...cases].map(name => 'constraints-' + name),
   'render-contact-geometry',
-  'linear-solver'
-];
+  'linear-solver',
+  'queries'
+].map(name => 'physics-' + name);
+suites.push('camera-frame', 'render-execution');
 for (const name of suites) {
-  const test = `tests/core-domains/core-physics-${name}.mjs`;
+  const test = `tests/core-domains/core-${name}.mjs`;
   copyFileSync(join(root, test), join(consumer, test));
   // The descriptor suite imports the normalization regression.
-  if (name === 'constraints-normalization') continue;
+  if (name === 'physics-constraints-normalization') continue;
   const run = spawnSync(process.execPath, [test], { cwd: consumer, encoding: 'utf8' });
   process.stdout.write(run.stdout ?? '');
   process.stderr.write(run.stderr ?? '');
@@ -40,5 +42,5 @@ for (const name of suites) {
   checks.push({ test, result: 'passed', sha256: createHash('sha256').update(readFileSync(join(consumer, test))).digest('hex') });
 }
 const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
-writeFileSync(join(workspace,'package-proof.json'),JSON.stringify({schema:'nexusengine.clean-consumer-proof/1',version:installed.version,packageSha256:hash(tar),lockSha256:hash(join(consumer,'package-lock.json')),checks,scope:'Installed Constraints descriptors, normalization, registry, lifecycle, public factories, integration, contact transitions, indexed geometry and linear solver. External solver proof is separate.'},null,2)+'\n');
+writeFileSync(join(workspace,'package-proof.json'),JSON.stringify({schema:'nexusengine.clean-consumer-proof/1',version:installed.version,packageSha256:hash(tar),lockSha256:hash(join(consumer,'package-lock.json')),checks,scope:'Installed Constraints descriptors, normalization, registry, lifecycle, public factories, integration, contact transitions, indexed geometry, joint rows, spatial queries, camera frames, lighting and render graph execution. External solver proof is separate.'},null,2)+'\n');
 console.log('Clean independent consumer proof retained in validation evidence.');

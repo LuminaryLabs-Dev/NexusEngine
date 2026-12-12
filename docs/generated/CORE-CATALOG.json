@@ -17153,9 +17153,173 @@
       ]
     },
     {
+      "domainPath": "n:render:lighting",
+      "forbiddenResponsibilities": [
+        "authoring light descriptors and GPU ownership"
+      ],
+      "id": "render-lighting-domain",
+      "inputs": [
+        {
+          "description": "Render Lighting required capability.",
+          "deterministic": true,
+          "id": "n:render",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting required capability.",
+          "deterministic": true,
+          "id": "render:material-parameter",
+          "schema": null
+        }
+      ],
+      "label": "Render Lighting",
+      "lifecycle": {
+        "duplicateInstall": "Return the installed Render Lighting API without duplicate state or systems.",
+        "install": "Create one Render Lighting state owner and public API.",
+        "replay": "Reapply equivalent Render Lighting inputs deterministically.",
+        "reset": "Restore the configured Render Lighting baseline.",
+        "snapshot": "Serialize Render Lighting state and descriptors."
+      },
+      "optionalDependencies": [],
+      "outputs": [
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "n:render:lighting",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "render:light-binding",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "render:directional-light",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "render:point-light",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "render:spot-light",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "render:area-light",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "render:ambient-light",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "render:light-cluster",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "render:shadow-caster",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "render:shadow-map",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "render:cascaded-shadow",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "render:contact-shadow",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "render:light-culling",
+          "schema": null
+        }
+      ],
+      "ownedMeaning": [
+        "Evaluate material lighting, light sets and shadow visibility"
+      ],
+      "ownedState": [
+        {
+          "description": "Serializable Render Lighting state and registry records.",
+          "id": "render-lighting-domain-state",
+          "owner": "render-lighting-domain",
+          "persistence": "snapshot",
+          "schema": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        }
+      ],
+      "parentDomainPath": "n:render",
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct Render Lighting contract fixture.",
+            "deterministic": true,
+            "id": "render-lighting-domain-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Render Lighting composition fixture.",
+            "deterministic": true,
+            "id": "render-lighting-domain-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "requires": [
+        "n:render",
+        "render:material-parameter"
+      ],
+      "responsibility": "Evaluate material lighting, light sets and shadow visibility.",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "status": "stable-candidate",
+      "systems": [
+        {
+          "description": "Install, validate, snapshot, reset, and replay Render Lighting behavior.",
+          "deterministic": true,
+          "id": "n:render:lighting:lifecycle",
+          "schema": null
+        }
+      ]
+    },
+    {
       "domainPath": "n:render:pipeline",
       "forbiddenResponsibilities": [
-        "provider execution"
+        "concrete backend allocation"
       ],
       "id": "render-pipeline-domain",
       "inputs": [
@@ -17163,6 +17327,12 @@
           "description": "Render Pipeline required capability.",
           "deterministic": true,
           "id": "n:render",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline required capability.",
+          "deterministic": true,
+          "id": "render:pass-schema",
           "schema": null
         }
       ],
@@ -17181,10 +17351,106 @@
           "deterministic": true,
           "id": "n:render:pipeline",
           "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:render-pass",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:render-graph",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:render-graph-validation",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:render-attachment",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:color-attachment",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:depth-attachment",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:stencil-attachment",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:resolve-attachment",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:pipeline-state",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:depth-state",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:stencil-state",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:blend-state",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:raster-state",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:culling-state",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:polygon-offset",
+          "schema": null
+        },
+        {
+          "description": "Render Pipeline provided capability.",
+          "deterministic": true,
+          "id": "render:pipeline-cache",
+          "schema": null
         }
       ],
       "ownedMeaning": [
-        "pipeline state"
+        "Validate rendering state and order attachment execution"
       ],
       "ownedState": [
         {
@@ -17215,15 +17481,15 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-graphics-domain-smoke.mjs",
-          "tests/core-kits/core-graphics-kit-smoke.mjs"
+          "tests/core-domains/core-render-execution.mjs"
         ],
         "status": "proven"
       },
       "requires": [
-        "n:render"
+        "n:render",
+        "render:pass-schema"
       ],
-      "responsibility": "Own portable rendering pipeline state and validation.",
+      "responsibility": "Validate rendering state and order attachment execution.",
       "settingsSchema": {
         "additionalProperties": true,
         "type": "object"
@@ -50763,6 +51029,1996 @@
       "version": "0.0.4"
     },
     {
+      "apiName": "renderLightBinding",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "light-binding-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "light-binding-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "light-binding-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "n:render:lighting",
+        "render:light-binding"
+      ],
+      "requires": [
+        "n:render",
+        "render:material-parameter"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Bind diffuse Material parameters to a light set.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createLightBindingKit",
+        "module": "./src/core-domains/render/lighting/kits/light-binding-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/light-binding"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderDirectionalLight",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "directional-light-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "directional-light-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "directional-light-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:directional-light"
+      ],
+      "requires": [
+        "n:render",
+        "render:material-parameter"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Sample directional irradiance.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createDirectionalLightKit",
+        "module": "./src/core-domains/render/lighting/kits/directional-light-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/directional-light"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderPointLight",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "point-light-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "point-light-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "point-light-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:point-light"
+      ],
+      "requires": [
+        "n:render",
+        "render:material-parameter"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Sample range-limited point lighting.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createPointLightKit",
+        "module": "./src/core-domains/render/lighting/kits/point-light-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/point-light"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderSpotLight",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "spot-light-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "spot-light-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "spot-light-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:spot-light"
+      ],
+      "requires": [
+        "n:render",
+        "render:material-parameter"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Sample conical spot lighting.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createSpotLightKit",
+        "module": "./src/core-domains/render/lighting/kits/spot-light-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/spot-light"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderAreaLight",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "area-light-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "area-light-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "area-light-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:area-light"
+      ],
+      "requires": [
+        "n:render",
+        "render:material-parameter"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Integrate rectangular emitters by quadrature.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createAreaLightKit",
+        "module": "./src/core-domains/render/lighting/kits/area-light-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/area-light"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderAmbientLight",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "ambient-light-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "ambient-light-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "ambient-light-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:ambient-light"
+      ],
+      "requires": [
+        "n:render",
+        "render:material-parameter"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Sample ambient irradiance.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createAmbientLightKit",
+        "module": "./src/core-domains/render/lighting/kits/ambient-light-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/ambient-light"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderLightCluster",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "light-cluster-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "light-cluster-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "light-cluster-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:light-cluster"
+      ],
+      "requires": [
+        "n:render",
+        "render:material-parameter"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Partition finite lights across cluster volumes.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createLightClusterKit",
+        "module": "./src/core-domains/render/lighting/kits/light-cluster-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/light-cluster"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderShadowCaster",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "shadow-caster-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "shadow-caster-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "shadow-caster-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:shadow-caster"
+      ],
+      "requires": [
+        "n:render",
+        "render:material-parameter"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Select eligible shadow casters.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createShadowCasterKit",
+        "module": "./src/core-domains/render/lighting/kits/shadow-caster-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/shadow-caster"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderShadowMap",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "shadow-map-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "shadow-map-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "shadow-map-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:shadow-map"
+      ],
+      "requires": [
+        "n:render",
+        "render:material-parameter"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Compare receiver depth with a shadow texel.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createShadowMapKit",
+        "module": "./src/core-domains/render/lighting/kits/shadow-map-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/shadow-map"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderCascadedShadow",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "cascaded-shadow-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "cascaded-shadow-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "cascaded-shadow-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:cascaded-shadow"
+      ],
+      "requires": [
+        "n:render",
+        "render:material-parameter"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Select a depth cascade.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createCascadedShadowKit",
+        "module": "./src/core-domains/render/lighting/kits/cascaded-shadow-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/cascaded-shadow"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderContactShadow",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "contact-shadow-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "contact-shadow-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "contact-shadow-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:contact-shadow"
+      ],
+      "requires": [
+        "n:render",
+        "render:material-parameter"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Evaluate contact visibility along a depth trace.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createContactShadowKit",
+        "module": "./src/core-domains/render/lighting/kits/contact-shadow-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/contact-shadow"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderLightCulling",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "light-culling-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "light-culling-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "light-culling-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:light-culling"
+      ],
+      "requires": [
+        "n:render",
+        "render:material-parameter"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Cull lights against bounding spheres.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createLightCullingKit",
+        "module": "./src/core-domains/render/lighting/kits/light-culling-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/light-culling"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderPass",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "render-pass-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-pass-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-pass-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "n:render:pipeline",
+        "render:render-pass"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Normalize a render pass contract.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createRenderPassKit",
+        "module": "./src/core-domains/render/pipeline/kits/render-pass-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/render-pass"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderGraph",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "render-graph-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-graph-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-graph-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:render-graph"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Compile ordered passes and attachment bindings.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createRenderGraphKit",
+        "module": "./src/core-domains/render/pipeline/kits/render-graph-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/render-graph"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderGraphValidation",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "render-graph-validation-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-graph-validation-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-graph-validation-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:render-graph-validation"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Inspect dependencies and resource compatibility.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createRenderGraphValidationKit",
+        "module": "./src/core-domains/render/pipeline/kits/render-graph-validation-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/render-graph-validation"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderAttachment",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "render-attachment-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-attachment-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-attachment-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:render-attachment"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Validate a typed render attachment.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createRenderAttachmentKit",
+        "module": "./src/core-domains/render/pipeline/kits/render-attachment-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/render-attachment"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderColorAttachment",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "color-attachment-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "color-attachment-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "color-attachment-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:color-attachment"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Validate a color target.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createColorAttachmentKit",
+        "module": "./src/core-domains/render/pipeline/kits/color-attachment-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/color-attachment"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderDepthAttachment",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "depth-attachment-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "depth-attachment-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "depth-attachment-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:depth-attachment"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Validate a depth target.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createDepthAttachmentKit",
+        "module": "./src/core-domains/render/pipeline/kits/depth-attachment-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/depth-attachment"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderStencilAttachment",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "stencil-attachment-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "stencil-attachment-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "stencil-attachment-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:stencil-attachment"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Validate a stencil target.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createStencilAttachmentKit",
+        "module": "./src/core-domains/render/pipeline/kits/stencil-attachment-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/stencil-attachment"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderResolveAttachment",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "resolve-attachment-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "resolve-attachment-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "resolve-attachment-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:resolve-attachment"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Validate multisample resolve compatibility.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createResolveAttachmentKit",
+        "module": "./src/core-domains/render/pipeline/kits/resolve-attachment-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/resolve-attachment"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderPipelineState",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "pipeline-state-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "pipeline-state-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "pipeline-state-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:pipeline-state"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Assemble pipeline state.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createPipelineStateKit",
+        "module": "./src/core-domains/render/pipeline/kits/pipeline-state-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/pipeline-state"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderDepthState",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "depth-state-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "depth-state-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "depth-state-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:depth-state"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Validate depth comparison and write state.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createDepthStateKit",
+        "module": "./src/core-domains/render/pipeline/kits/depth-state-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/depth-state"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderStencilState",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "stencil-state-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "stencil-state-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "stencil-state-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:stencil-state"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Validate stencil operations and reference.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createStencilStateKit",
+        "module": "./src/core-domains/render/pipeline/kits/stencil-state-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/stencil-state"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderBlendState",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "blend-state-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "blend-state-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "blend-state-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:blend-state"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Normalize color blending policy.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createBlendStateKit",
+        "module": "./src/core-domains/render/pipeline/kits/blend-state-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/blend-state"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderRasterState",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "raster-state-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "raster-state-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "raster-state-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:raster-state"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Validate raster face orientation.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createRasterStateKit",
+        "module": "./src/core-domains/render/pipeline/kits/raster-state-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/raster-state"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderCullingState",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "culling-state-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "culling-state-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "culling-state-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:culling-state"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Select culled faces.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createCullingStateKit",
+        "module": "./src/core-domains/render/pipeline/kits/culling-state-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/culling-state"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderPolygonOffset",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "polygon-offset-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "polygon-offset-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "polygon-offset-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:polygon-offset"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Validate polygon depth bias.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createPolygonOffsetKit",
+        "module": "./src/core-domains/render/pipeline/kits/polygon-offset-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/polygon-offset"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderPipelineCache",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:pipeline",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "pipeline-cache-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "pipeline-cache-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "pipeline-cache-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:pipeline-cache"
+      ],
+      "requires": [
+        "n:render",
+        "render:pass-schema"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Key and deduplicate immutable pipeline states.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createPipelineCacheKit",
+        "module": "./src/core-domains/render/pipeline/kits/pipeline-cache-kit/index.js",
+        "publicSubpath": "./domains/render/pipeline/pipeline-cache"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
       "apiName": "renderLayerGraph",
       "atomic": true,
       "composes": [],
@@ -55533,10 +57789,39 @@
     "./domains/render/lifecycle/shutdown": "./src/core-domains/render/lifecycle/kits/render-shutdown-kit/index.js",
     "./domains/render/lifecycle/snapshot": "./src/core-domains/render/lifecycle/kits/render-snapshot-kit/index.js",
     "./domains/render/lifecycle/startup": "./src/core-domains/render/lifecycle/kits/render-startup-kit/index.js",
+    "./domains/render/lighting": "./src/core-domains/render/lighting/index.js",
+    "./domains/render/lighting/ambient-light": "./src/core-domains/render/lighting/kits/ambient-light-kit/index.js",
+    "./domains/render/lighting/area-light": "./src/core-domains/render/lighting/kits/area-light-kit/index.js",
+    "./domains/render/lighting/cascaded-shadow": "./src/core-domains/render/lighting/kits/cascaded-shadow-kit/index.js",
+    "./domains/render/lighting/contact-shadow": "./src/core-domains/render/lighting/kits/contact-shadow-kit/index.js",
+    "./domains/render/lighting/directional-light": "./src/core-domains/render/lighting/kits/directional-light-kit/index.js",
+    "./domains/render/lighting/light-binding": "./src/core-domains/render/lighting/kits/light-binding-kit/index.js",
+    "./domains/render/lighting/light-cluster": "./src/core-domains/render/lighting/kits/light-cluster-kit/index.js",
+    "./domains/render/lighting/light-culling": "./src/core-domains/render/lighting/kits/light-culling-kit/index.js",
+    "./domains/render/lighting/point-light": "./src/core-domains/render/lighting/kits/point-light-kit/index.js",
+    "./domains/render/lighting/shadow-caster": "./src/core-domains/render/lighting/kits/shadow-caster-kit/index.js",
+    "./domains/render/lighting/shadow-map": "./src/core-domains/render/lighting/kits/shadow-map-kit/index.js",
+    "./domains/render/lighting/spot-light": "./src/core-domains/render/lighting/kits/spot-light-kit/index.js",
     "./domains/render/pass-schema": "./src/core-domains/render/contracts/kits/render-pass-schema-kit/index.js",
     "./domains/render/pipeline": "./src/core-domains/render/pipeline/index.js",
+    "./domains/render/pipeline/blend-state": "./src/core-domains/render/pipeline/kits/blend-state-kit/index.js",
+    "./domains/render/pipeline/color-attachment": "./src/core-domains/render/pipeline/kits/color-attachment-kit/index.js",
+    "./domains/render/pipeline/culling-state": "./src/core-domains/render/pipeline/kits/culling-state-kit/index.js",
+    "./domains/render/pipeline/depth-attachment": "./src/core-domains/render/pipeline/kits/depth-attachment-kit/index.js",
+    "./domains/render/pipeline/depth-state": "./src/core-domains/render/pipeline/kits/depth-state-kit/index.js",
     "./domains/render/pipeline/descriptors": "./src/core-domains/render/pipeline/render-descriptors.js",
+    "./domains/render/pipeline/pipeline-cache": "./src/core-domains/render/pipeline/kits/pipeline-cache-kit/index.js",
+    "./domains/render/pipeline/pipeline-state": "./src/core-domains/render/pipeline/kits/pipeline-state-kit/index.js",
+    "./domains/render/pipeline/polygon-offset": "./src/core-domains/render/pipeline/kits/polygon-offset-kit/index.js",
     "./domains/render/pipeline/quality": "./src/core-domains/render/pipeline/quality-profiles.js",
+    "./domains/render/pipeline/raster-state": "./src/core-domains/render/pipeline/kits/raster-state-kit/index.js",
+    "./domains/render/pipeline/render-attachment": "./src/core-domains/render/pipeline/kits/render-attachment-kit/index.js",
+    "./domains/render/pipeline/render-graph": "./src/core-domains/render/pipeline/kits/render-graph-kit/index.js",
+    "./domains/render/pipeline/render-graph-validation": "./src/core-domains/render/pipeline/kits/render-graph-validation-kit/index.js",
+    "./domains/render/pipeline/render-pass": "./src/core-domains/render/pipeline/kits/render-pass-kit/index.js",
+    "./domains/render/pipeline/resolve-attachment": "./src/core-domains/render/pipeline/kits/resolve-attachment-kit/index.js",
+    "./domains/render/pipeline/stencil-attachment": "./src/core-domains/render/pipeline/kits/stencil-attachment-kit/index.js",
+    "./domains/render/pipeline/stencil-state": "./src/core-domains/render/pipeline/kits/stencil-state-kit/index.js",
     "./domains/render/provider-contract": "./src/core-domains/render/contracts/kits/render-provider-contract-kit/index.js",
     "./domains/render/resource": "./src/core-domains/render/resource/index.js",
     "./domains/render/resource-schema": "./src/core-domains/render/contracts/kits/render-resource-schema-kit/index.js",
@@ -55652,7 +57937,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab",
+  "registryHash": "0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -58240,8 +60525,12 @@
       "sha256": "fb1238f8c9cda64866bfa8e63867ac5a8ec857607a60e9ac649f39c621ab9c7c"
     },
     {
+      "path": "src/core-domains/camera/execution/frame.js",
+      "sha256": "bdca7a5217bb4fb811b5d72db7f4f264dc9c44698b096615a1831383ac50dd6a"
+    },
+    {
       "path": "src/core-domains/camera/execution/index.js",
-      "sha256": "c7a37e9e6cc05577c408168ddb2e8ff3dbc555faffff8a0a482af01d739af8c8"
+      "sha256": "32d99ee88964c4b2b7e3ccd08febf5bc5860774a0f943b834dc901e89f1dc9b8"
     },
     {
       "path": "src/core-domains/camera/execution/kits/camera-binding-kit/contracts.js",
@@ -61177,7 +63466,7 @@
     },
     {
       "path": "src/core-domains/render/domain.manifest.js",
-      "sha256": "3b26b145222594d3cf973e50802f8ac3d2fdbb9396a47c7786bbccd9908d3520"
+      "sha256": "152f2ec21ba7ad953000d96b9b4b8240624ff4870cca27c9086d31a9027749e5"
     },
     {
       "path": "src/core-domains/render/geometry/geometry-manifests.js",
@@ -61185,7 +63474,7 @@
     },
     {
       "path": "src/core-domains/render/geometry/geometry.js",
-      "sha256": "fea5af1363ee96c26f8be2cc935c7735c5c60c968c60bf320b6c5538ec80cf57"
+      "sha256": "e4b4f8ad01fd694943512d1834ad1448b7fee3d44bb45dcd2d81b007c442c3c5"
     },
     {
       "path": "src/core-domains/render/geometry/index.js",
@@ -61205,7 +63494,7 @@
     },
     {
       "path": "src/core-domains/render/geometry/kits/mesh-resource-kit/index.js",
-      "sha256": "28c727008ce6b0e21eadf78ff7f694f3fa439dd5a4523c68591f36bba17a10c9"
+      "sha256": "6a4f75a95314d4a81ad0b423cb5b1e1422bd2d6e04f939ec17a282af91cf24e9"
     },
     {
       "path": "src/core-domains/render/geometry/kits/morph-target-kit/index.js",
@@ -61229,7 +63518,7 @@
     },
     {
       "path": "src/core-domains/render/index.js",
-      "sha256": "c4d053d07c796a0f2a22d7ad78fd77b65478eeb87533726700dfc2a9f9213631"
+      "sha256": "aeb813099b5e4e1d647351494297afd2864a8c9f0ba7b438a82ffd4190515670"
     },
     {
       "path": "src/core-domains/render/lifecycle/index.js",
@@ -61320,20 +63609,156 @@
       "sha256": "b81cb8d7b0726f53f6e89e9fb63f260aaabe3a1258b564eaac3e5bb30dc5db11"
     },
     {
+      "path": "src/core-domains/render/lighting/index.js",
+      "sha256": "9dc460ec8e0e9fa14e15367639a07f2837a1bcb95c6f099ee0e5be573a9db646"
+    },
+    {
+      "path": "src/core-domains/render/lighting/kits/ambient-light-kit/index.js",
+      "sha256": "4b8fa126cf53f4a35e2699b21c87f2794cf012cc37a9c656e9acb9fdaa71dbbb"
+    },
+    {
+      "path": "src/core-domains/render/lighting/kits/area-light-kit/index.js",
+      "sha256": "a9fe01f2a2a7e3851179e94375a3c4fda8cb5ab0293f5c922f83a4b593cd9216"
+    },
+    {
+      "path": "src/core-domains/render/lighting/kits/cascaded-shadow-kit/index.js",
+      "sha256": "00ab1dc6a6ed501764d3bed39b04de26c361e960c51122f97c50aabe3aaa3c87"
+    },
+    {
+      "path": "src/core-domains/render/lighting/kits/contact-shadow-kit/index.js",
+      "sha256": "4fb71bd3ce4bbbf9e980bd64773cc281698f0b2369d349450eaecf1725ebb9db"
+    },
+    {
+      "path": "src/core-domains/render/lighting/kits/directional-light-kit/index.js",
+      "sha256": "7d73d219d8bf65b8dc63a80b20af35ae1d7242ce2bdd4f472523b869083f8821"
+    },
+    {
+      "path": "src/core-domains/render/lighting/kits/light-binding-kit/index.js",
+      "sha256": "4d4cdb243ce524bbdc9d4580cda9f2a12b22bb58978efab1db74b94d916dad2f"
+    },
+    {
+      "path": "src/core-domains/render/lighting/kits/light-cluster-kit/index.js",
+      "sha256": "7f20d80d154cc9d3a8f7e7a5adc19e59dd58b13aaa19799d28d805f999a10b37"
+    },
+    {
+      "path": "src/core-domains/render/lighting/kits/light-culling-kit/index.js",
+      "sha256": "45380e3ed976eb5182ddbcdc2b0a308ed0e1caca3cbda34256f66e3f7ca96b63"
+    },
+    {
+      "path": "src/core-domains/render/lighting/kits/point-light-kit/index.js",
+      "sha256": "abe9757d7dd6b00580ed7e50c91b3e63ef1d3dce66ef442db7116a904378cd09"
+    },
+    {
+      "path": "src/core-domains/render/lighting/kits/shadow-caster-kit/index.js",
+      "sha256": "3333cde91133bf912ae45b60071ce23c29a5e0d948a1351374893b88bade4684"
+    },
+    {
+      "path": "src/core-domains/render/lighting/kits/shadow-map-kit/index.js",
+      "sha256": "6fdbebf177cb44b7595278b451c2f85a9f1febaedac1d906d92b656da5c145ce"
+    },
+    {
+      "path": "src/core-domains/render/lighting/kits/spot-light-kit/index.js",
+      "sha256": "bd93d7512600e4776c4222bb96be1766324c760624a3c4212d6ac84d2702f53e"
+    },
+    {
+      "path": "src/core-domains/render/lighting/lighting-manifests.js",
+      "sha256": "9607cae125cce21d2f63ca907cb5f563da60de453ed013d53cbf1b061c2c7646"
+    },
+    {
+      "path": "src/core-domains/render/lighting/lighting.js",
+      "sha256": "2d1d29f989d6f50d07541cad9d6152d19fe3e106a14d43718c125de80bc21294"
+    },
+    {
       "path": "src/core-domains/render/pipeline/contract.js",
       "sha256": "02cf51db0b8be5894ad346f3b77da6e6e6f77d0ad70d203b590e7a9aa2a73a1e"
     },
     {
+      "path": "src/core-domains/render/pipeline/execution.js",
+      "sha256": "1379ea3f69fe467075aaee40865f1a880af5cb2d2dbc54cf8c9fb421c230017d"
+    },
+    {
       "path": "src/core-domains/render/pipeline/index.js",
-      "sha256": "537b7a8249a450e8e74032b9c67906003abef4d26a93a7d9db194a56d47c05ce"
+      "sha256": "1c1ac5db22cdcb612b7546b64b339a24e8d6da5d7f817d077b3fbf5ad57e36e7"
     },
     {
       "path": "src/core-domains/render/pipeline/kit.json",
       "sha256": "70a3970e44078e73db6d02088e503853c8b51f518727211478a00bea2c6d2bc3"
     },
     {
+      "path": "src/core-domains/render/pipeline/kits/blend-state-kit/index.js",
+      "sha256": "794fe0e0df95b1015d059d157e6f9cd76675a097af60f5b6d2b52fd4a3b1c00d"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/color-attachment-kit/index.js",
+      "sha256": "0f34386fea33447433d8d6971ad53a7367c145fdce43bae6a9ffe35508f0fe66"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/culling-state-kit/index.js",
+      "sha256": "944d49d8924524ef762a33aa1b523cb671f403646204ba3e455d0c4f800b7a4a"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/depth-attachment-kit/index.js",
+      "sha256": "90538a6f5b8981ebc6a4addfdbb5db7a9347572d05b336193adc1f2ef5f371f6"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/depth-state-kit/index.js",
+      "sha256": "47807d5330febcf5fe54b532109ae807e8c7ada8ba706f7aa4c54b61f10da351"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/pipeline-cache-kit/index.js",
+      "sha256": "99ce7799e4bdf42d39ebface04ff5c0f96c1ee4b0e92cb8941178b3b202bdeba"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/pipeline-state-kit/index.js",
+      "sha256": "9b6fb74017efefac90f5ed54ec3262f6a75c4fc81346c0e32ffa101456399cb3"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/polygon-offset-kit/index.js",
+      "sha256": "322cdb7e11e3e9ee8aea1562fc11f053639a688d02ff5223a49840a26b35232c"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/raster-state-kit/index.js",
+      "sha256": "6e4cd0d6dafb1a26af274f7068fb9fb440355b54965eed3b67ef828c96d0de38"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/render-attachment-kit/index.js",
+      "sha256": "5db16b194543c2c227675da38b32a94b382fa1ecfc419e957cd9b71e466e69b2"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/render-graph-kit/index.js",
+      "sha256": "5660be920c69f7a6b5c5c240012b483e76c4eabd0f36f0f855025877251a8f53"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/render-graph-validation-kit/index.js",
+      "sha256": "244bb3c7d5213df5c1676d0dd817418f016255e1dab7fcbd86ce9975651d7c80"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/render-pass-kit/index.js",
+      "sha256": "90e6e00b16d11f355e13ad6275ba70dc3bbdeb403aab8377f12a54e31d88f763"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/resolve-attachment-kit/index.js",
+      "sha256": "b3dcfbd55ec712a8490d2f0de16b484a5d52ec7e52b9298d47244189ae46c673"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/stencil-attachment-kit/index.js",
+      "sha256": "34ac1dd8c64c5339545584910d052f316eaefc56f0357b29e4224a8e37355149"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/kits/stencil-state-kit/index.js",
+      "sha256": "b64ff152748894a2374c12eef49fc1a775d03190c889dc7b3ebc74d96faeb035"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/operations.js",
+      "sha256": "c31bd47f865559eb39739d6fc96c0790b92ea4da9e8fee4d85f820a2a733429f"
+    },
+    {
       "path": "src/core-domains/render/pipeline/package.json",
       "sha256": "e167b034001cc1606d1b38ab56d6583324dfbe299541e00b68d6c1b7401904dc"
+    },
+    {
+      "path": "src/core-domains/render/pipeline/pipeline-manifests.js",
+      "sha256": "2b0ed290c0a9966b64b16c4f0df77a3f7ba726b040e78bea5d30519d610c04f8"
     },
     {
       "path": "src/core-domains/render/pipeline/quality-profiles.js",

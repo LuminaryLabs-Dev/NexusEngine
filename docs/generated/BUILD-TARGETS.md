@@ -2,7 +2,7 @@
 
 Planning is not execution proof. Native targets remain blocked until every listed environment, source, toolchain, runtime, and hardware validator passes.
 
-Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
+Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8`
 
 | Target | Domain | Status | Environments |
 | --- | --- | --- | --- |

@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:render`
 - Status: `stable-candidate`
-- Registry SHA-256: `8fd1786fa6a296a4eda6e142358ea282e62d98c90b5f0482768d5adc04b52e25`
+- Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8`
 - Public entry: `nexusengine/domains/render`
 
 ## Responsibility
@@ -39,7 +39,8 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 | `n:render:texture` | Own portable logical Texture descriptors, typed views, formats, mip plans, streaming records, and proven subresource residency. |
 | `n:render:shader` | Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links. |
 | `n:render:geometry` | Indexed triangle data, layout validation and deformation inputs. |
-| `n:render:pipeline` | Own portable rendering pipeline state and validation. |
+| `n:render:lighting` | Evaluate material lighting, light sets and shadow visibility. |
+| `n:render:pipeline` | Validate rendering state and order attachment execution. |
 | `n:render:batch` | Own portable rendering batch state and validation. |
 | `n:render:execution` | Own realization-family semantics for portable Render work. |
 | `n:render:execution:gpu` | Own semantics common to GPU-class rendering over Host GPU resources. |
@@ -129,6 +130,34 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 | `instance-geometry-kit` | `nexusengine/domains/render/geometry/instance-geometry` | Prepare finite per-instance transform matrices. |
 | `terrain-geometry-kit` | `nexusengine/domains/render/geometry/terrain-geometry` | Triangulate a regular height grid with upward winding. |
 | `geometry-validation-kit` | `nexusengine/domains/render/geometry/geometry-validation` | Report portable bounds and triangle counts or diagnostic failure. |
+| `light-binding-kit` | `nexusengine/domains/render/lighting/light-binding` | Bind diffuse Material parameters to a light set. |
+| `directional-light-kit` | `nexusengine/domains/render/lighting/directional-light` | Sample directional irradiance. |
+| `point-light-kit` | `nexusengine/domains/render/lighting/point-light` | Sample range-limited point lighting. |
+| `spot-light-kit` | `nexusengine/domains/render/lighting/spot-light` | Sample conical spot lighting. |
+| `area-light-kit` | `nexusengine/domains/render/lighting/area-light` | Integrate rectangular emitters by quadrature. |
+| `ambient-light-kit` | `nexusengine/domains/render/lighting/ambient-light` | Sample ambient irradiance. |
+| `light-cluster-kit` | `nexusengine/domains/render/lighting/light-cluster` | Partition finite lights across cluster volumes. |
+| `shadow-caster-kit` | `nexusengine/domains/render/lighting/shadow-caster` | Select eligible shadow casters. |
+| `shadow-map-kit` | `nexusengine/domains/render/lighting/shadow-map` | Compare receiver depth with a shadow texel. |
+| `cascaded-shadow-kit` | `nexusengine/domains/render/lighting/cascaded-shadow` | Select a depth cascade. |
+| `contact-shadow-kit` | `nexusengine/domains/render/lighting/contact-shadow` | Evaluate contact visibility along a depth trace. |
+| `light-culling-kit` | `nexusengine/domains/render/lighting/light-culling` | Cull lights against bounding spheres. |
+| `render-pass-kit` | `nexusengine/domains/render/pipeline/render-pass` | Normalize a render pass contract. |
+| `render-graph-kit` | `nexusengine/domains/render/pipeline/render-graph` | Compile ordered passes and attachment bindings. |
+| `render-graph-validation-kit` | `nexusengine/domains/render/pipeline/render-graph-validation` | Inspect dependencies and resource compatibility. |
+| `render-attachment-kit` | `nexusengine/domains/render/pipeline/render-attachment` | Validate a typed render attachment. |
+| `color-attachment-kit` | `nexusengine/domains/render/pipeline/color-attachment` | Validate a color target. |
+| `depth-attachment-kit` | `nexusengine/domains/render/pipeline/depth-attachment` | Validate a depth target. |
+| `stencil-attachment-kit` | `nexusengine/domains/render/pipeline/stencil-attachment` | Validate a stencil target. |
+| `resolve-attachment-kit` | `nexusengine/domains/render/pipeline/resolve-attachment` | Validate multisample resolve compatibility. |
+| `pipeline-state-kit` | `nexusengine/domains/render/pipeline/pipeline-state` | Assemble pipeline state. |
+| `depth-state-kit` | `nexusengine/domains/render/pipeline/depth-state` | Validate depth comparison and write state. |
+| `stencil-state-kit` | `nexusengine/domains/render/pipeline/stencil-state` | Validate stencil operations and reference. |
+| `blend-state-kit` | `nexusengine/domains/render/pipeline/blend-state` | Normalize color blending policy. |
+| `raster-state-kit` | `nexusengine/domains/render/pipeline/raster-state` | Validate raster face orientation. |
+| `culling-state-kit` | `nexusengine/domains/render/pipeline/culling-state` | Select culled faces. |
+| `polygon-offset-kit` | `nexusengine/domains/render/pipeline/polygon-offset` | Validate polygon depth bias. |
+| `pipeline-cache-kit` | `nexusengine/domains/render/pipeline/pipeline-cache` | Key and deduplicate immutable pipeline states. |
 | `render-layer-graph-kit` | `nexusengine/domains/render/pipeline` | Validate renderer-neutral render layers, dependencies, and pass ordering. |
 | `render-batch-kit` | `nexusengine/domains/render/batch` | Own portable instance batch state, capacity, cell updates and flush records. |
 

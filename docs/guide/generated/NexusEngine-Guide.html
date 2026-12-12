@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.4</strong><br>
-      Core registry SHA-256: baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab<br>
-      Guide content SHA-256: bf0711e8ce167c9712fe99b978d51b104d630b5d1658f140e5ae8d7a504a5290<br><br>
+      Core registry SHA-256: 0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8<br>
+      Guide content SHA-256: 788ff4bf16d9811b0ff2b31bd5435f76ae550e822b8bc296b444094bf75caf03<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1377,7 +1377,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab</code></p>
+<p>Registry SHA-256: <code>0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1543,7 +1543,8 @@ npm pack --dry-run --json
 <li><code>n:render:texture</code>: Own portable logical Texture descriptors, typed views, formats, mip plans, streaming records, and proven subresource residency.</li>
 <li><code>n:render:shader</code>: Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links.</li>
 <li><code>n:render:geometry</code>: Indexed triangle data, layout validation and deformation inputs.</li>
-<li><code>n:render:pipeline</code>: Own portable rendering pipeline state and validation.</li>
+<li><code>n:render:lighting</code>: Evaluate material lighting, light sets and shadow visibility.</li>
+<li><code>n:render:pipeline</code>: Validate rendering state and order attachment execution.</li>
 <li><code>n:render:batch</code>: Own portable rendering batch state and validation.</li>
 <li><code>n:render:execution</code>: Own realization-family semantics for portable Render work.</li>
 <li><code>n:render:execution:gpu</code>: Own semantics common to GPU-class rendering over Host GPU resources.</li>
@@ -1605,7 +1606,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab</code></p>
+<p>Registry SHA-256: <code>0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8</code></p>
 <table>
 <thead>
 <tr>
@@ -2435,8 +2436,13 @@ npm pack --dry-run --json
 <td>-</td>
 </tr>
 <tr>
+<td><code>n:render:lighting</code></td>
+<td><code>n:render</code>, <code>render:material-parameter</code></td>
+<td>-</td>
+</tr>
+<tr>
 <td><code>n:render:pipeline</code></td>
-<td><code>n:render</code></td>
+<td><code>n:render</code>, <code>render:pass-schema</code></td>
 <td>-</td>
 </tr>
 <tr>
@@ -2717,7 +2723,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab</code></p>
+<p>Registry SHA-256: <code>0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -3713,9 +3719,15 @@ npm pack --dry-run --json
 <td>stable-candidate</td>
 </tr>
 <tr>
+<td><code>n:render:lighting</code></td>
+<td><code>n:render</code></td>
+<td>Evaluate material lighting, light sets and shadow visibility.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
 <td><code>n:render:pipeline</code></td>
 <td><code>n:render</code></td>
-<td>Own portable rendering pipeline state and validation.</td>
+<td>Validate rendering state and order attachment execution.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -6382,6 +6394,174 @@ npm pack --dry-run --json
 <td>Report portable bounds and triangle counts or diagnostic failure.</td>
 </tr>
 <tr>
+<td><code>light-binding-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/light-binding</code></td>
+<td>Bind diffuse Material parameters to a light set.</td>
+</tr>
+<tr>
+<td><code>directional-light-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/directional-light</code></td>
+<td>Sample directional irradiance.</td>
+</tr>
+<tr>
+<td><code>point-light-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/point-light</code></td>
+<td>Sample range-limited point lighting.</td>
+</tr>
+<tr>
+<td><code>spot-light-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/spot-light</code></td>
+<td>Sample conical spot lighting.</td>
+</tr>
+<tr>
+<td><code>area-light-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/area-light</code></td>
+<td>Integrate rectangular emitters by quadrature.</td>
+</tr>
+<tr>
+<td><code>ambient-light-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/ambient-light</code></td>
+<td>Sample ambient irradiance.</td>
+</tr>
+<tr>
+<td><code>light-cluster-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/light-cluster</code></td>
+<td>Partition finite lights across cluster volumes.</td>
+</tr>
+<tr>
+<td><code>shadow-caster-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/shadow-caster</code></td>
+<td>Select eligible shadow casters.</td>
+</tr>
+<tr>
+<td><code>shadow-map-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/shadow-map</code></td>
+<td>Compare receiver depth with a shadow texel.</td>
+</tr>
+<tr>
+<td><code>cascaded-shadow-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/cascaded-shadow</code></td>
+<td>Select a depth cascade.</td>
+</tr>
+<tr>
+<td><code>contact-shadow-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/contact-shadow</code></td>
+<td>Evaluate contact visibility along a depth trace.</td>
+</tr>
+<tr>
+<td><code>light-culling-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/light-culling</code></td>
+<td>Cull lights against bounding spheres.</td>
+</tr>
+<tr>
+<td><code>render-pass-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/render-pass</code></td>
+<td>Normalize a render pass contract.</td>
+</tr>
+<tr>
+<td><code>render-graph-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/render-graph</code></td>
+<td>Compile ordered passes and attachment bindings.</td>
+</tr>
+<tr>
+<td><code>render-graph-validation-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/render-graph-validation</code></td>
+<td>Inspect dependencies and resource compatibility.</td>
+</tr>
+<tr>
+<td><code>render-attachment-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/render-attachment</code></td>
+<td>Validate a typed render attachment.</td>
+</tr>
+<tr>
+<td><code>color-attachment-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/color-attachment</code></td>
+<td>Validate a color target.</td>
+</tr>
+<tr>
+<td><code>depth-attachment-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/depth-attachment</code></td>
+<td>Validate a depth target.</td>
+</tr>
+<tr>
+<td><code>stencil-attachment-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/stencil-attachment</code></td>
+<td>Validate a stencil target.</td>
+</tr>
+<tr>
+<td><code>resolve-attachment-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/resolve-attachment</code></td>
+<td>Validate multisample resolve compatibility.</td>
+</tr>
+<tr>
+<td><code>pipeline-state-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/pipeline-state</code></td>
+<td>Assemble pipeline state.</td>
+</tr>
+<tr>
+<td><code>depth-state-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/depth-state</code></td>
+<td>Validate depth comparison and write state.</td>
+</tr>
+<tr>
+<td><code>stencil-state-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/stencil-state</code></td>
+<td>Validate stencil operations and reference.</td>
+</tr>
+<tr>
+<td><code>blend-state-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/blend-state</code></td>
+<td>Normalize color blending policy.</td>
+</tr>
+<tr>
+<td><code>raster-state-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/raster-state</code></td>
+<td>Validate raster face orientation.</td>
+</tr>
+<tr>
+<td><code>culling-state-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/culling-state</code></td>
+<td>Select culled faces.</td>
+</tr>
+<tr>
+<td><code>polygon-offset-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/polygon-offset</code></td>
+<td>Validate polygon depth bias.</td>
+</tr>
+<tr>
+<td><code>pipeline-cache-kit</code></td>
+<td><code>n:render:pipeline</code></td>
+<td><code>nexusengine/domains/render/pipeline/pipeline-cache</code></td>
+<td>Key and deduplicate immutable pipeline states.</td>
+</tr>
+<tr>
 <td><code>render-layer-graph-kit</code></td>
 <td><code>n:render:pipeline</code></td>
 <td><code>nexusengine/domains/render/pipeline</code></td>
@@ -6755,11 +6935,11 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab</code></p>
+<p>Registry SHA-256: <code>0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8</code></p>
 <ul>
-<li>Source modules: 1798</li>
-<li>Manifest-proven public atoms: 449</li>
-<li>Manifest-owned internal modules: 1265</li>
+<li>Source modules: 1833</li>
+<li>Manifest-proven public atoms: 477</li>
+<li>Manifest-owned internal modules: 1272</li>
 <li>Root contract modules: 32</li>
 <li>Optional provider modules: 52</li>
 <li>Unreviewed modules: 0</li>
@@ -10148,6 +10328,12 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/camera/execution/camera-manifests.js</code></td>
+<td><code>n:camera</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/camera/execution/frame.js</code></td>
 <td><code>n:camera</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -14713,7 +14899,103 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/render/lighting/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/kits/ambient-light-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/kits/area-light-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/kits/cascaded-shadow-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/kits/contact-shadow-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/kits/directional-light-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/kits/light-binding-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/kits/light-cluster-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/kits/light-culling-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/kits/point-light-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/kits/shadow-caster-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/kits/shadow-map-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/kits/spot-light-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/lighting-manifests.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/lighting.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/render/pipeline/contract.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/execution.js</code></td>
 <td><code>n:render</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -14722,6 +15004,114 @@ npm pack --dry-run --json
 <td><code>src/core-domains/render/pipeline/index.js</code></td>
 <td><code>n:render</code></td>
 <td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/blend-state-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/color-attachment-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/culling-state-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/depth-attachment-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/depth-state-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/pipeline-cache-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/pipeline-state-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/polygon-offset-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/raster-state-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/render-attachment-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/render-graph-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/render-graph-validation-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/render-pass-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/resolve-attachment-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/stencil-attachment-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/kits/stencil-state-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/operations.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/pipeline/pipeline-manifests.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
 </tr>
 <tr>

@@ -98,3 +98,12 @@ export function terrainGeometry({ id, columns, rows, heights, spacing = 1 }) {
   }
   return meshResource({ id, positions, indices });
 }
+
+// Finish range and precision checks before any provider allocates a buffer.
+export function prepareMeshUpload(input) {
+  const mesh = meshResource(input);
+  const positions = new Float32Array(mesh.positions);
+  if (!positions.every(Number.isFinite)) throw new RangeError("Vertex exceeds float32 range");
+  const Index = mesh.format === "uint16" ? Uint16Array : Uint32Array;
+  return {...mesh,positions,indices:new Index(mesh.indices),vertexBytes:positions.byteLength};
+}

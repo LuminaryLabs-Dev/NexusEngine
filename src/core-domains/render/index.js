@@ -1,3 +1,5 @@
+export * from "./pipeline/operations.js";
+export * from "./lighting/index.js";
 export * from "./geometry/index.js";
 export { renderDomainManifest } from "./domain.manifest.js";
 export * from "./contracts/index.js";

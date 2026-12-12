@@ -1,6 +1,6 @@
 # Core Dependency Table
 
-Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
+Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -168,7 +168,8 @@ Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea5
 | `n:render:texture` | `n:render`, `n:render:buffer`, `n:render:resource`, `render:buffer-resource`, `render:device-queue`, `render:resource-identity`, `render:resource-lifecycle` | - |
 | `n:render:shader` | `n:render`, `n:render:contracts`, `n:render:device`, `n:render:resource`, `render:device-capability`, `render:device-queue`, `render:resource-identity`, `render:resource-lifecycle`, `render:shader-schema` | - |
 | `n:render:geometry` | `n:render`, `render:buffer-layout` | - |
-| `n:render:pipeline` | `n:render` | - |
+| `n:render:lighting` | `n:render`, `render:material-parameter` | - |
+| `n:render:pipeline` | `n:render`, `render:pass-schema` | - |
 | `n:render:batch` | `n:render` | - |
 | `n:render:execution` | `n:render` | - |
 | `n:render:execution:gpu` | `n:host:gpu`, `n:render:execution` | - |

@@ -69,3 +69,13 @@ const layout = {layoutId:"position", role:"vertex", strideBytes:12, members:[{me
 assert.equal(n.renderVertexLayout.normalize(layout).strideBytes,12);
 assert.throws(() => n.renderVertexLayout.normalize({...layout, members:[]}));
 console.log("Installed contact transitions and indexed geometry passed.");
+const prepared = n.renderMeshResource.prepareUpload(mesh);
+assert.deepEqual([...prepared.indices],[0,2,1,1,2,3]);
+assert.equal(prepared.vertexBytes,48);
+assert.ok(prepared.indices instanceof Uint16Array);
+for (const last of [65535,65536]) {
+  const upload = n.renderMeshResource.prepareUpload({id:"edge",positions:Array((last+1)*3).fill(0),indices:[0,1,last]});
+  assert.equal(upload.indices[2],last);
+  assert.equal(upload.indices.byteLength,last===65535?6:12);
+}
+assert.throws(()=>n.renderMeshResource.prepareUpload({...mesh,positions:mesh.positions.map(()=>1e55)}));

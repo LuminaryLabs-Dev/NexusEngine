@@ -1,3 +1,4 @@
+export * from "./operations.js";
 import { createDomainKit } from "../../domain-kit.js";
 import {
   RENDER_LAYER_GRAPH_CAPABILITIES,

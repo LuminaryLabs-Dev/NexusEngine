@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
+Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -166,7 +166,8 @@ Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea5
 - `n:render:texture`: Own portable logical Texture descriptors, typed views, formats, mip plans, streaming records, and proven subresource residency.
 - `n:render:shader`: Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links.
 - `n:render:geometry`: Indexed triangle data, layout validation and deformation inputs.
-- `n:render:pipeline`: Own portable rendering pipeline state and validation.
+- `n:render:lighting`: Evaluate material lighting, light sets and shadow visibility.
+- `n:render:pipeline`: Validate rendering state and order attachment execution.
 - `n:render:batch`: Own portable rendering batch state and validation.
 - `n:render:execution`: Own realization-family semantics for portable Render work.
 - `n:render:execution:gpu`: Own semantics common to GPU-class rendering over Host GPU resources.

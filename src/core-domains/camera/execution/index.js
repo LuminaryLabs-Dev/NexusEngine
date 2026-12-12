@@ -1,3 +1,4 @@
+export { buildCameraFrame } from "./frame.js";
 export { createCameraBindingKit } from "./kits/camera-binding-kit/index.js";
 export { createCameraJitterKit } from "./kits/camera-jitter-kit/index.js";
 export { createCameraProjectionKit } from "./kits/camera-projection-kit/index.js";

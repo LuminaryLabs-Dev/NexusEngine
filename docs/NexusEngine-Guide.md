@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.4`<br>
-Core registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`<br>
-Guide content SHA-256: `bf0711e8ce167c9712fe99b978d51b104d630b5d1658f140e5ae8d7a504a5290`
+Core registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8`<br>
+Guide content SHA-256: `788ff4bf16d9811b0ff2b31bd5435f76ae550e822b8bc296b444094bf75caf03`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1400,7 +1400,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
+Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1566,7 +1566,8 @@ Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea5
 - `n:render:texture`: Own portable logical Texture descriptors, typed views, formats, mip plans, streaming records, and proven subresource residency.
 - `n:render:shader`: Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links.
 - `n:render:geometry`: Indexed triangle data, layout validation and deformation inputs.
-- `n:render:pipeline`: Own portable rendering pipeline state and validation.
+- `n:render:lighting`: Evaluate material lighting, light sets and shadow visibility.
+- `n:render:pipeline`: Validate rendering state and order attachment execution.
 - `n:render:batch`: Own portable rendering batch state and validation.
 - `n:render:execution`: Own realization-family semantics for portable Render work.
 - `n:render:execution:gpu`: Own semantics common to GPU-class rendering over Host GPU resources.
@@ -1628,7 +1629,7 @@ Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea5
 
 # Core Dependency Table
 
-Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
+Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1796,7 +1797,8 @@ Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea5
 | `n:render:texture` | `n:render`, `n:render:buffer`, `n:render:resource`, `render:buffer-resource`, `render:device-queue`, `render:resource-identity`, `render:resource-lifecycle` | - |
 | `n:render:shader` | `n:render`, `n:render:contracts`, `n:render:device`, `n:render:resource`, `render:device-capability`, `render:device-queue`, `render:resource-identity`, `render:resource-lifecycle`, `render:shader-schema` | - |
 | `n:render:geometry` | `n:render`, `render:buffer-layout` | - |
-| `n:render:pipeline` | `n:render` | - |
+| `n:render:lighting` | `n:render`, `render:material-parameter` | - |
+| `n:render:pipeline` | `n:render`, `render:pass-schema` | - |
 | `n:render:batch` | `n:render` | - |
 | `n:render:execution` | `n:render` | - |
 | `n:render:execution:gpu` | `n:host:gpu`, `n:render:execution` | - |
@@ -1860,7 +1862,7 @@ Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea5
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
+Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8`
 
 ## Domains
 
@@ -2030,7 +2032,8 @@ Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea5
 | `n:render:texture` | `n:render` | Own portable logical Texture descriptors, typed views, formats, mip plans, streaming records, and proven subresource residency. | stable-candidate |
 | `n:render:shader` | `n:render` | Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links. | stable-candidate |
 | `n:render:geometry` | `n:render` | Indexed triangle data, layout validation and deformation inputs. | stable-candidate |
-| `n:render:pipeline` | `n:render` | Own portable rendering pipeline state and validation. | stable-candidate |
+| `n:render:lighting` | `n:render` | Evaluate material lighting, light sets and shadow visibility. | stable-candidate |
+| `n:render:pipeline` | `n:render` | Validate rendering state and order attachment execution. | stable-candidate |
 | `n:render:batch` | `n:render` | Own portable rendering batch state and validation. | stable-candidate |
 | `n:render:execution` | `n:render` | Own realization-family semantics for portable Render work. | stable-candidate |
 | `n:render:execution:gpu` | `n:render:execution` | Own semantics common to GPU-class rendering over Host GPU resources. | stable-candidate |
@@ -2478,6 +2481,34 @@ Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea5
 | `instance-geometry-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/instance-geometry` | Prepare finite per-instance transform matrices. |
 | `terrain-geometry-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/terrain-geometry` | Triangulate a regular height grid with upward winding. |
 | `geometry-validation-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/geometry-validation` | Report portable bounds and triangle counts or diagnostic failure. |
+| `light-binding-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/light-binding` | Bind diffuse Material parameters to a light set. |
+| `directional-light-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/directional-light` | Sample directional irradiance. |
+| `point-light-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/point-light` | Sample range-limited point lighting. |
+| `spot-light-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/spot-light` | Sample conical spot lighting. |
+| `area-light-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/area-light` | Integrate rectangular emitters by quadrature. |
+| `ambient-light-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/ambient-light` | Sample ambient irradiance. |
+| `light-cluster-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/light-cluster` | Partition finite lights across cluster volumes. |
+| `shadow-caster-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/shadow-caster` | Select eligible shadow casters. |
+| `shadow-map-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/shadow-map` | Compare receiver depth with a shadow texel. |
+| `cascaded-shadow-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/cascaded-shadow` | Select a depth cascade. |
+| `contact-shadow-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/contact-shadow` | Evaluate contact visibility along a depth trace. |
+| `light-culling-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/light-culling` | Cull lights against bounding spheres. |
+| `render-pass-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/render-pass` | Normalize a render pass contract. |
+| `render-graph-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/render-graph` | Compile ordered passes and attachment bindings. |
+| `render-graph-validation-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/render-graph-validation` | Inspect dependencies and resource compatibility. |
+| `render-attachment-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/render-attachment` | Validate a typed render attachment. |
+| `color-attachment-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/color-attachment` | Validate a color target. |
+| `depth-attachment-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/depth-attachment` | Validate a depth target. |
+| `stencil-attachment-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/stencil-attachment` | Validate a stencil target. |
+| `resolve-attachment-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/resolve-attachment` | Validate multisample resolve compatibility. |
+| `pipeline-state-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/pipeline-state` | Assemble pipeline state. |
+| `depth-state-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/depth-state` | Validate depth comparison and write state. |
+| `stencil-state-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/stencil-state` | Validate stencil operations and reference. |
+| `blend-state-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/blend-state` | Normalize color blending policy. |
+| `raster-state-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/raster-state` | Validate raster face orientation. |
+| `culling-state-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/culling-state` | Select culled faces. |
+| `polygon-offset-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/polygon-offset` | Validate polygon depth bias. |
+| `pipeline-cache-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/pipeline-cache` | Key and deduplicate immutable pipeline states. |
 | `render-layer-graph-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline` | Validate renderer-neutral render layers, dependencies, and pass ordering. |
 | `render-batch-kit` | `n:render:batch` | `nexusengine/domains/render/batch` | Own portable instance batch state, capacity, cell updates and flush records. |
 | `runtime-lifecycle-kit` | `n:runtime` | `nexusengine/domains/runtime/lifecycle` | Own deterministic runtime lifecycle and Kit installation receipts. |
@@ -2548,11 +2579,11 @@ Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea5
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
+Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8`
 
-- Source modules: 1798
-- Manifest-proven public atoms: 449
-- Manifest-owned internal modules: 1265
+- Source modules: 1833
+- Manifest-proven public atoms: 477
+- Manifest-owned internal modules: 1272
 - Root contract modules: 32
 - Optional provider modules: 52
 - Unreviewed modules: 0
@@ -3123,6 +3154,7 @@ Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea5
 | `src/core-domains/camera/execution/camera-contracts.js` | `n:camera` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/camera/execution/camera-kit.js` | `n:camera` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/camera/execution/camera-manifests.js` | `n:camera` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/camera/execution/frame.js` | `n:camera` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/camera/execution/index.js` | `n:camera` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/camera/execution/kits/camera-binding-kit/contracts.js` | `n:camera` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/camera/execution/kits/camera-binding-kit/index.js` | `n:camera` | manifest-proven-public-atom | NexusEngine Core |
@@ -3883,8 +3915,42 @@ Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea5
 | `src/core-domains/render/lifecycle/lifecycle-contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/lifecycle/lifecycle-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/lifecycle/subdomain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/lighting/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/ambient-light-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/area-light-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/cascaded-shadow-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/contact-shadow-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/directional-light-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/light-binding-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/light-cluster-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/light-culling-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/point-light-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/shadow-caster-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/shadow-map-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/spot-light-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/lighting-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/lighting/lighting.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/pipeline/contract.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/pipeline/execution.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/pipeline/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/blend-state-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/color-attachment-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/culling-state-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/depth-attachment-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/depth-state-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/pipeline-cache-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/pipeline-state-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/polygon-offset-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/raster-state-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/render-attachment-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/render-graph-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/render-graph-validation-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/render-pass-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/resolve-attachment-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/stencil-attachment-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/stencil-state-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/operations.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/pipeline/pipeline-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/pipeline/quality-profiles.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/pipeline/render-descriptors.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/resource/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |

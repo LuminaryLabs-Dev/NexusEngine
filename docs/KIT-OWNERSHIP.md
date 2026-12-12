@@ -2,11 +2,11 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
+Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8`
 
-- Source modules: 1798
-- Manifest-proven public atoms: 449
-- Manifest-owned internal modules: 1265
+- Source modules: 1833
+- Manifest-proven public atoms: 477
+- Manifest-owned internal modules: 1272
 - Root contract modules: 32
 - Optional provider modules: 52
 - Unreviewed modules: 0
@@ -577,6 +577,7 @@ Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea5
 | `src/core-domains/camera/execution/camera-contracts.js` | `n:camera` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/camera/execution/camera-kit.js` | `n:camera` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/camera/execution/camera-manifests.js` | `n:camera` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/camera/execution/frame.js` | `n:camera` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/camera/execution/index.js` | `n:camera` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/camera/execution/kits/camera-binding-kit/contracts.js` | `n:camera` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/camera/execution/kits/camera-binding-kit/index.js` | `n:camera` | manifest-proven-public-atom | NexusEngine Core |
@@ -1337,8 +1338,42 @@ Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea5
 | `src/core-domains/render/lifecycle/lifecycle-contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/lifecycle/lifecycle-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/lifecycle/subdomain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/lighting/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/ambient-light-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/area-light-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/cascaded-shadow-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/contact-shadow-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/directional-light-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/light-binding-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/light-cluster-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/light-culling-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/point-light-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/shadow-caster-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/shadow-map-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/spot-light-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/lighting-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/lighting/lighting.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/pipeline/contract.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/pipeline/execution.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/pipeline/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/blend-state-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/color-attachment-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/culling-state-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/depth-attachment-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/depth-state-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/pipeline-cache-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/pipeline-state-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/polygon-offset-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/raster-state-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/render-attachment-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/render-graph-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/render-graph-validation-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/render-pass-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/resolve-attachment-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/stencil-attachment-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/kits/stencil-state-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/pipeline/operations.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/pipeline/pipeline-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/pipeline/quality-profiles.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/pipeline/render-descriptors.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/resource/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
