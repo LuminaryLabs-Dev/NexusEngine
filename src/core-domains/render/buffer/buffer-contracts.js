@@ -1,8 +1,10 @@
 import {
+  normalizeSchema,
+  requireMinimumInteger as requireBufferInteger,
   rejectFields as rejectBufferFields,
   requireNonemptyText as requireBufferText
 } from "../../../foundation/contract-fields.js";
-export { rejectBufferFields, requireBufferText };
+export { requireBufferInteger, rejectBufferFields, requireBufferText };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
 export const RENDER_BUFFER_DESCRIPTOR_SCHEMA = "nexusengine.render-buffer-descriptor/1";
@@ -83,13 +85,6 @@ export function optionalBufferText(value, label, fallback = null) {
   return value === undefined || value === null ? fallback : requireBufferText(value, label);
 }
 
-export function requireBufferInteger(value, label, { minimum = 0 } = {}) {
-  if (!Number.isSafeInteger(value) || value < minimum) {
-    throw new TypeError(`${label} must be a safe integer of at least ${minimum}.`);
-  }
-  return value;
-}
-
 export function requireBufferBoolean(value, label, fallback = false) {
   if (value === undefined) return fallback;
   if (typeof value !== "boolean") throw new TypeError(`${label} must be boolean.`);
@@ -99,12 +94,6 @@ export function requireBufferBoolean(value, label, fallback = false) {
 export function requirePowerOfTwo(value, label, { minimum = 1 } = {}) {
   const normalized = requireBufferInteger(value, label, { minimum });
   if (!Number.isInteger(Math.log2(normalized))) throw new TypeError(`${label} must be a power of two.`);
-  return normalized;
-}
-
-function normalizeSchema(value, expected, label) {
-  const normalized = value ?? expected;
-  if (normalized !== expected) throw new TypeError(`${label}.schema must equal ${expected}.`);
   return normalized;
 }
 

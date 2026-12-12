@@ -1,23 +1,9 @@
-import { computeShapeMetrics, validatePortableTriangleGeometry } from "../../kits/object-shape-kit/metrics.js";
-
+import { computeShapeMetrics, validatePortableTriangleGeometry, protectedVertices } from "../../kits/object-shape-kit/metrics.js";
 function firstAttribute(geometry, names) {
   for (const name of names) {
     if (geometry.attributes?.[name]) return geometry.attributes[name];
   }
   return null;
-}
-
-function protectedVertices(source) {
-  const metadata = source.metadata ?? {};
-  const constraints = metadata.vertexConstraints ?? {};
-  const skinning = metadata.skinning ?? metadata.deformation ?? {};
-  return new Set([
-    ...(metadata.protectedVertices ?? []),
-    ...(constraints.lockPosition ?? []),
-    ...(constraints.lockTopology ?? []),
-    ...(constraints.preserveWeights ?? []),
-    ...(skinning.protectedVertices ?? [])
-  ].map(Number).filter(Number.isInteger));
 }
 
 function semanticPartitionMap(source, vertexCount) {

@@ -1,3 +1,4 @@
+import { stringifyWithViews as stableStringify, hashText } from "../../../../../foundation/stable-values.js";
 export const NEXUS_VEGETATION_SPECIES_SCHEMA = "nexus-vegetation-species/1";
 export const NEXUS_VEGETATION_INSTANCE_SCHEMA = "nexus-vegetation-instance/1";
 export const VEGETATION_LIFECYCLE_STATES = Object.freeze([
@@ -11,19 +12,6 @@ export const VEGETATION_LIFECYCLE_STATES = Object.freeze([
 ]);
 
 const clone = (value) => value === undefined ? undefined : structuredClone(value);
-
-function stableStringify(value) {
-  if (value === null || typeof value !== "object") return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
-  if (ArrayBuffer.isView(value)) return stableStringify(Array.from(value));
-  return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(",")}}`;
-}
-
-function hashText(value) {
-  let hash = 2166136261;
-  for (const character of String(value)) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
-  return (hash >>> 0).toString(16).padStart(8, "0");
-}
 
 function text(value, fallback, label) {
   const next = String(value ?? fallback ?? "").trim();

@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.4</strong><br>
-      Core registry SHA-256: 6622a9d9ae6cb741fc50679e9e076193d9a94d61f6ebd64c7c69a2cf1c7d3746<br>
-      Guide content SHA-256: ee58b924170a0422524a65010b4612319c18e3f2a7d215b457789f9f2636c922<br><br>
+      Core registry SHA-256: 8774c8c885072aacf6a15163e28fd6413d70482d098e6fe533c71e3cdbac71c7<br>
+      Guide content SHA-256: 5d435042229497b65a870e8107e975e95873e278dd01d1bb065728b8e2097b4b<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1377,7 +1377,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>6622a9d9ae6cb741fc50679e9e076193d9a94d61f6ebd64c7c69a2cf1c7d3746</code></p>
+<p>Registry SHA-256: <code>8774c8c885072aacf6a15163e28fd6413d70482d098e6fe533c71e3cdbac71c7</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1601,7 +1601,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>6622a9d9ae6cb741fc50679e9e076193d9a94d61f6ebd64c7c69a2cf1c7d3746</code></p>
+<p>Registry SHA-256: <code>8774c8c885072aacf6a15163e28fd6413d70482d098e6fe533c71e3cdbac71c7</code></p>
 <table>
 <thead>
 <tr>
@@ -2693,7 +2693,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>6622a9d9ae6cb741fc50679e9e076193d9a94d61f6ebd64c7c69a2cf1c7d3746</code></p>
+<p>Registry SHA-256: <code>8774c8c885072aacf6a15163e28fd6413d70482d098e6fe533c71e3cdbac71c7</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -6437,12 +6437,12 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>6622a9d9ae6cb741fc50679e9e076193d9a94d61f6ebd64c7c69a2cf1c7d3746</code></p>
+<p>Registry SHA-256: <code>8774c8c885072aacf6a15163e28fd6413d70482d098e6fe533c71e3cdbac71c7</code></p>
 <ul>
-<li>Source modules: 1734</li>
+<li>Source modules: 1739</li>
 <li>Manifest-proven public atoms: 404</li>
-<li>Manifest-owned internal modules: 1250</li>
-<li>Root contract modules: 28</li>
+<li>Manifest-owned internal modules: 1252</li>
+<li>Root contract modules: 31</li>
 <li>Optional provider modules: 52</li>
 <li>Unreviewed modules: 0</li>
 <li>Violations: 0</li>
@@ -11443,6 +11443,12 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/object/vegetation/vector.js</code></td>
+<td><code>n:object</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/physics/body/atomic-body-kit.js</code></td>
 <td><code>n:physics</code></td>
 <td>manifest-owned-internal</td>
@@ -15199,6 +15205,12 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/simulation/adapters/lifecycle-effects.js</code></td>
+<td><code>n:simulation</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/simulation/adapters/lifecycle-facility-adapter-kit/contracts.js</code></td>
 <td><code>n:simulation</code></td>
 <td>manifest-owned-internal</td>
@@ -16801,6 +16813,18 @@ npm pack --dry-run --json
 <td>NexusEngine foundation</td>
 </tr>
 <tr>
+<td><code>src/foundation/lifecycle-contracts.js</code></td>
+<td><code>engine-foundation</code></td>
+<td>root-contract</td>
+<td>NexusEngine foundation</td>
+</tr>
+<tr>
+<td><code>src/foundation/namespace.js</code></td>
+<td><code>engine-foundation</code></td>
+<td>root-contract</td>
+<td>NexusEngine foundation</td>
+</tr>
+<tr>
 <td><code>src/foundation/portable-value.js</code></td>
 <td><code>engine-foundation</code></td>
 <td>root-contract</td>
@@ -16838,6 +16862,12 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/foundation/snapshot.js</code></td>
+<td><code>engine-foundation</code></td>
+<td>root-contract</td>
+<td>NexusEngine foundation</td>
+</tr>
+<tr>
+<td><code>src/foundation/stable-values.js</code></td>
 <td><code>engine-foundation</code></td>
 <td>root-contract</td>
 <td>NexusEngine foundation</td>

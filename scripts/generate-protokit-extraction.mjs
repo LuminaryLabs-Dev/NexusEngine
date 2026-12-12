@@ -1,3 +1,4 @@
+import { stable } from "../src/foundation/stable-values.js";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -42,12 +43,6 @@ function sha256(value) {
 
 function posix(value) {
   return value.split(path.sep).join("/");
-}
-
-function stable(value) {
-  if (Array.isArray(value)) return value.map(stable);
-  if (!value || typeof value !== "object") return value;
-  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stable(value[key])]));
 }
 
 function stableJson(value) {

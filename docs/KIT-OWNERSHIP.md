@@ -2,12 +2,12 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `6622a9d9ae6cb741fc50679e9e076193d9a94d61f6ebd64c7c69a2cf1c7d3746`
+Registry SHA-256: `8774c8c885072aacf6a15163e28fd6413d70482d098e6fe533c71e3cdbac71c7`
 
-- Source modules: 1734
+- Source modules: 1739
 - Manifest-proven public atoms: 404
-- Manifest-owned internal modules: 1250
-- Root contract modules: 28
+- Manifest-owned internal modules: 1252
+- Root contract modules: 31
 - Optional provider modules: 52
 - Unreviewed modules: 0
 - Violations: 0
@@ -845,6 +845,7 @@ Registry SHA-256: `6622a9d9ae6cb741fc50679e9e076193d9a94d61f6ebd64c7c69a2cf1c7d3
 | `src/core-domains/object/vegetation/kits/object-vegetation-kit/contracts.js` | `n:object` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/object/vegetation/kits/object-vegetation-kit/index.js` | `n:object` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/object/vegetation/tree-domain/index.js` | `n:object` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/object/vegetation/vector.js` | `n:object` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/body/atomic-body-kit.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/body/body-contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/body/body-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
@@ -1471,6 +1472,7 @@ Registry SHA-256: `6622a9d9ae6cb741fc50679e9e076193d9a94d61f6ebd64c7c69a2cf1c7d3
 | `src/core-domains/simulation/adapters/lifecycle-economy-adapter-kit/kit.manifest.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/adapters/lifecycle-economy-adapter-kit/services.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/adapters/lifecycle-economy-adapter-kit/state.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/simulation/adapters/lifecycle-effects.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/adapters/lifecycle-facility-adapter-kit/contracts.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/adapters/lifecycle-facility-adapter-kit/index.js` | `n:simulation` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/simulation/adapters/lifecycle-facility-adapter-kit/kit.manifest.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
@@ -1738,6 +1740,8 @@ Registry SHA-256: `6622a9d9ae6cb741fc50679e9e076193d9a94d61f6ebd64c7c69a2cf1c7d3
 | `src/foundation/deterministic-replay.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/idempotency-ledger.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/index.js` | `engine-foundation` | root-contract | NexusEngine foundation |
+| `src/foundation/lifecycle-contracts.js` | `engine-foundation` | root-contract | NexusEngine foundation |
+| `src/foundation/namespace.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/portable-value.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/progress-timer.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/promotion-guard.js` | `engine-foundation` | root-contract | NexusEngine foundation |
@@ -1745,6 +1749,7 @@ Registry SHA-256: `6622a9d9ae6cb741fc50679e9e076193d9a94d61f6ebd64c7c69a2cf1c7d3
 | `src/foundation/serializable-state.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/sha256.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/snapshot.js` | `engine-foundation` | root-contract | NexusEngine foundation |
+| `src/foundation/stable-values.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/index.js` | `engine-root` | root-contract | NexusEngine minimal root |
 | `src/release.js` | `engine-root` | root-contract | NexusEngine minimal root |
 | `src/runtime-kit.js` | `engine-root` | root-contract | NexusEngine minimal root |

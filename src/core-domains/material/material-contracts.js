@@ -1,4 +1,5 @@
-import { requireInteger as requireMaterialInteger } from "../../foundation/contract-fields.js";
+import { requireInteger as requireMaterialInteger, normalizeSchema, rejectFields as rejectMaterialFields } from "../../foundation/contract-fields.js";
+export { rejectMaterialFields };
 export { requireMaterialInteger };
 import { sha256Integrity } from "../../foundation/sha256.js";
 import { canonicalizePortableValue } from "nexusengine/domains/render/contracts";
@@ -50,12 +51,6 @@ export function requireMaterialObject(value, label) {
   return value;
 }
 
-export function rejectMaterialFields(value, fields, label) {
-  const allowed = new Set(fields);
-  const unknown = Object.keys(value).filter((key) => !allowed.has(key)).sort();
-  if (unknown.length) throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
-}
-
 export function requireMaterialText(value, label) {
   if (typeof value !== "string" || value.trim().length === 0) throw new TypeError(`${label} must be a non-empty string.`);
   return value.trim();
@@ -76,12 +71,6 @@ function requireFinite(value, label, { minimum = -Number.MAX_VALUE, maximum = Nu
     throw new TypeError(`${label} must be a finite number from ${minimum} through ${maximum}.`);
   }
   return Object.is(value, -0) ? 0 : value;
-}
-
-function normalizeSchema(value, expected, label) {
-  const normalized = value ?? expected;
-  if (normalized !== expected) throw new TypeError(`${label}.schema must equal ${expected}.`);
-  return normalized;
 }
 
 function normalizeEnum(value, allowed, label, fallback = undefined) {

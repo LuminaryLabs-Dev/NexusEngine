@@ -1,3 +1,4 @@
+import { stableStringify } from "../../../../../foundation/stable-values.js";
 export const NEXUS_CHARACTER_SCHEMA = "nexus-character/1";
 export const CORE_CHARACTER_STATUSES = Object.freeze(["declared", "active", "suspended", "disposed"]);
 
@@ -8,12 +9,6 @@ function text(value, fallback, label) {
   const next = String(value ?? fallback ?? "").trim();
   if (!next) throw new TypeError(`${label} requires a non-empty value.`);
   return next;
-}
-
-function stableStringify(value) {
-  if (value === null || typeof value !== "object") return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
-  return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(",")}}`;
 }
 
 export function createCharacterDescriptor(input = {}) {

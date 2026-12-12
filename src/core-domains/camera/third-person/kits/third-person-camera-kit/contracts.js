@@ -1,18 +1,10 @@
-import { finite } from "../../../../../foundation/contract-fields.js";
+import { finite, finiteVector as vector } from "../../../../../foundation/contract-fields.js";
 import { cloneSerializableState } from "../../../../../foundation/serializable-state.js";
 
 function positive(value, label, fallback) {
   const next = finite(value, label, fallback);
   if (next <= 0) throw new RangeError(`${label} must be positive.`);
   return next;
-}
-
-function vector(value = {}, label = "vector", fallback = {}) {
-  return {
-    x: finite(value.x, `${label}.x`, fallback.x ?? 0),
-    y: finite(value.y, `${label}.y`, fallback.y ?? 0),
-    z: finite(value.z, `${label}.z`, fallback.z ?? 0)
-  };
 }
 
 export function normalizeThirdPersonCameraConfig(config = {}) {

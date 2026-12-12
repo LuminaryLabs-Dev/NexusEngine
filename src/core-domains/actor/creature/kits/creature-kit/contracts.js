@@ -1,3 +1,4 @@
+import { stableStringify } from "../../../../../foundation/stable-values.js";
 export const NEXUS_CREATURE_DEFINITION_SCHEMA = "nexus-creature-definition/1";
 
 const clone = (value) => value === undefined ? undefined : structuredClone(value);
@@ -19,12 +20,6 @@ function reference(value, label) {
     contentHash: value.contentHash == null ? null : String(value.contentHash),
     metadata: clone(value.metadata ?? {})
   };
-}
-
-function stableStringify(value) {
-  if (value === null || typeof value !== "object") return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
-  return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(",")}}`;
 }
 
 export function createCreatureDefinition(input = {}) {

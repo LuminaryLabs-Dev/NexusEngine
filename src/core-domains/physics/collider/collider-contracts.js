@@ -1,4 +1,4 @@
-import { normalizeSignedZero, rejectFields as rejectColliderFields } from "../../../foundation/contract-fields.js";
+import { normalizeSignedZero, rejectFields as rejectColliderFields, normalizeSchema } from "../../../foundation/contract-fields.js";
 export { rejectColliderFields };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
@@ -75,12 +75,6 @@ export function requireColliderInteger(value, label, { minimum = 0, maximum = Nu
 function requireColliderBoolean(value, label, fallback) {
   const normalized = value === undefined ? fallback : value;
   if (typeof normalized !== "boolean") throw new TypeError(`${label} must be boolean.`);
-  return normalized;
-}
-
-function normalizeSchema(value, schema, label) {
-  const normalized = value ?? schema;
-  if (normalized !== schema) throw new TypeError(`${label}.schema must equal ${schema}.`);
   return normalized;
 }
 

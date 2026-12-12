@@ -1,3 +1,4 @@
+import { positiveInteger } from "../../../../../foundation/contract-fields.js";
 import { createScopedSeed, createSeededRandom } from "../../../../../foundation/seeded-random.js";
 
 const clone = (value) => value === undefined ? undefined : structuredClone(value);
@@ -7,12 +8,6 @@ function stableText(value, fallback, label) {
   const text = String(value ?? fallback ?? "").trim();
   if (!text) throw new TypeError(`${label} requires a non-empty value.`);
   return text;
-}
-
-function positiveInteger(value, fallback, label) {
-  const number = Number(value ?? fallback);
-  if (!Number.isInteger(number) || number < 1) throw new TypeError(`${label} must be a positive integer.`);
-  return number;
 }
 
 function canonicalize(value, seen = new WeakSet()) {

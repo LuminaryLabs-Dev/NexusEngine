@@ -1,8 +1,10 @@
 import {
+  normalizeSchema,
+  requireMinimumInteger as requireResourceInteger,
   rejectFields as rejectResourceFields,
   requireNonemptyText as requireResourceText
 } from "../../../foundation/contract-fields.js";
-export { rejectResourceFields, requireResourceText };
+export { requireResourceInteger, rejectResourceFields, requireResourceText };
 import { sha256Integrity } from "../../../foundation/sha256.js";
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 import { normalizeRenderResource } from "../contracts/kits/render-resource-schema-kit/contracts.js";
@@ -66,23 +68,10 @@ export function optionalResourceText(value, label, fallback = null) {
   return value === undefined || value === null ? fallback : requireResourceText(value, label);
 }
 
-export function requireResourceInteger(value, label, { minimum = 0 } = {}) {
-  if (!Number.isSafeInteger(value) || value < minimum) {
-    throw new TypeError(`${label} must be a safe integer of at least ${minimum}.`);
-  }
-  return value;
-}
-
 export function requireResourceBoolean(value, label, fallback = false) {
   if (value === undefined) return fallback;
   if (typeof value !== "boolean") throw new TypeError(`${label} must be boolean.`);
   return value;
-}
-
-function normalizeSchema(value, expected, label) {
-  const normalized = value ?? expected;
-  if (normalized !== expected) throw new TypeError(`${label}.schema must equal ${expected}.`);
-  return normalized;
 }
 
 function normalizeEnum(value, allowed, label, fallback) {

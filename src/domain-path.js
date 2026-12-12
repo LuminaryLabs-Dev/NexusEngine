@@ -1,3 +1,4 @@
+import { defineHidden, defineReservedMethod } from "./foundation/namespace.js";
 export const DOMAIN_PATH_NAMESPACE = "n";
 export const DOMAIN_PATH_PATTERN = /^n(?::[a-z][a-z0-9-]*)+$/;
 
@@ -21,22 +22,6 @@ function ensureNamespace(engine) {
     engine.n = {};
   }
   return engine.n;
-}
-
-function defineHidden(target, name, value) {
-  Object.defineProperty(target, name, {
-    value,
-    enumerable: false,
-    configurable: false,
-    writable: false
-  });
-}
-
-function defineReservedMethod(target, name, value, ownerLabel) {
-  if (Object.prototype.hasOwnProperty.call(target, name)) {
-    throw new TypeError(`engine.n.${name} is reserved for ${ownerLabel}.`);
-  }
-  defineHidden(target, name, value);
 }
 
 export function isDomainPath(value) {

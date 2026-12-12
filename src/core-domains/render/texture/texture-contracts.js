@@ -1,8 +1,10 @@
 import {
+  normalizeSchema,
+  requireMinimumInteger as requireTextureInteger,
   rejectFields as rejectTextureFields,
   requireNonemptyText as requireTextureText
 } from "../../../foundation/contract-fields.js";
-export { rejectTextureFields, requireTextureText };
+export { requireTextureInteger, rejectTextureFields, requireTextureText };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
 export const RENDER_TEXTURE_FORMAT_SCHEMA = "nexusengine.render-texture-format/1";
@@ -79,13 +81,6 @@ export function optionalTextureText(value, label, fallback = null) {
   return value === undefined || value === null ? fallback : requireTextureText(value, label);
 }
 
-export function requireTextureInteger(value, label, { minimum = 0 } = {}) {
-  if (!Number.isSafeInteger(value) || value < minimum) {
-    throw new TypeError(`${label} must be a safe integer of at least ${minimum}.`);
-  }
-  return value;
-}
-
 export function requireTextureBoolean(value, label, fallback = false) {
   if (value === undefined) return fallback;
   if (typeof value !== "boolean") throw new TypeError(`${label} must be boolean.`);
@@ -95,12 +90,6 @@ export function requireTextureBoolean(value, label, fallback = false) {
 export function requireTexturePowerOfTwo(value, label) {
   const normalized = requireTextureInteger(value, label, { minimum: 1 });
   if (!Number.isInteger(Math.log2(normalized))) throw new TypeError(`${label} must be a power of two.`);
-  return normalized;
-}
-
-function normalizeSchema(value, expected, label) {
-  const normalized = value ?? expected;
-  if (normalized !== expected) throw new TypeError(`${label}.schema must equal ${expected}.`);
   return normalized;
 }
 

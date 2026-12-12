@@ -1,4 +1,5 @@
-import { requireNonemptyText as requireMaterialText } from "../../../foundation/contract-fields.js";
+import { requireNonemptyText as requireMaterialText, normalizeSchema, rejectFields as rejectMaterialFields } from "../../../foundation/contract-fields.js";
+export { rejectMaterialFields };
 export { requireMaterialText };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
@@ -55,14 +56,6 @@ export function requireMaterialObject(value, label) {
   return value;
 }
 
-export function rejectMaterialFields(value, allowedFields, label) {
-  const allowed = new Set(allowedFields);
-  const unknown = Object.keys(value).filter((key) => !allowed.has(key)).sort();
-  if (unknown.length) {
-    throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
-  }
-}
-
 export function requireMaterialNumber(value, label, { minimum = -Infinity, maximum = Infinity, exclusiveMinimum = false } = {}) {
   if (!Number.isFinite(value)) throw new TypeError(`${label} must be finite.`);
   if (exclusiveMinimum ? value <= minimum : value < minimum) {
@@ -78,12 +71,6 @@ function requireNonnegativeInteger(value, label) {
     throw new TypeError(`${label} must be a nonnegative integer.`);
   }
   return value;
-}
-
-function normalizeSchema(value, schema, label) {
-  const normalized = value ?? schema;
-  if (normalized !== schema) throw new TypeError(`${label}.schema must equal ${schema}.`);
-  return normalized;
 }
 
 function normalizeMetadata(value, label) {

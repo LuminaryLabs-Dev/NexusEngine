@@ -72,3 +72,10 @@ export function portableError(error, fallbackCode = "world-provider-error") {
     message: String(error?.message ?? error ?? "Unknown error")
   };
 }
+
+export function requirePortableRecord(value, label) {
+  const cloned = clonePortableValue(value ?? {}, label);
+  const result = inspectPortableValue(cloned, { path: label });
+  if (!result.portable) throw new TypeError(`${label} must be portable: ${result.issues.join(", ")}`);
+  return cloned;
+}

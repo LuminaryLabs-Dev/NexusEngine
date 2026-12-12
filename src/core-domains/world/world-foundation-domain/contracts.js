@@ -1,5 +1,4 @@
-import { clonePortableValue, inspectPortableValue } from "../portable.js";
-
+import { requirePortableRecord as portable } from "../portable.js";
 export const FOUNDATION_BLEND_MODES = Object.freeze(["add", "subtract", "replace", "max", "min", "overlay"]);
 
 function requiredId(value, label) {
@@ -11,13 +10,6 @@ function requiredId(value, label) {
 function finite(value, fallback = 0) {
   const number = Number(value);
   return Number.isFinite(number) ? number : fallback;
-}
-
-function portable(value, label) {
-  const cloned = clonePortableValue(value ?? {}, label);
-  const result = inspectPortableValue(cloned, { path: label });
-  if (!result.portable) throw new TypeError(`${label} must be portable: ${result.issues.join(", ")}`);
-  return cloned;
 }
 
 export function createFoundationContribution(input = {}) {

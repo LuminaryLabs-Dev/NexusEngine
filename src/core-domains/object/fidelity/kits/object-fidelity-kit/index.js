@@ -1,3 +1,4 @@
+import { normalizeError } from "../../../../../foundation/contract-fields.js";
 import { defineEvent, defineResource } from "../../../../../ecs.js";
 import { defineDomainServiceKit } from "../../../../manifest-domain-service-kit.js";
 import {
@@ -43,13 +44,6 @@ function initialState() {
 function ensureRuntime(world) {
   if (!runtimes.has(world)) runtimes.set(world, { builders: new Map() });
   return runtimes.get(world);
-}
-
-function normalizeError(error) {
-  if (error == null) return null;
-  if (error instanceof Error) return { name: error.name, message: error.message };
-  if (typeof error === "object") return clone(error);
-  return { name: "Error", message: String(error) };
 }
 
 function referenceLayer(id, role, kind, reference) {

@@ -1,3 +1,4 @@
+import { stringifyWithViews as stableStringify, hashText } from "../../../../../foundation/stable-values.js";
 import { clonePortableGeometry, compareShapeMetrics, computeShapeMetrics } from "./metrics.js";
 import { createObjectShapeQualification, NEXUS_OBJECT_SHAPE_QUALIFICATION_SCHEMA } from "./qualification.js";
 
@@ -35,19 +36,6 @@ function finite(value, fallback, label) {
   const next = Number(value ?? fallback);
   if (!Number.isFinite(next)) throw new TypeError(`${label} must be finite.`);
   return next;
-}
-
-function stableStringify(value) {
-  if (value === null || typeof value !== "object") return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
-  if (ArrayBuffer.isView(value)) return stableStringify(Array.from(value));
-  return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(",")}}`;
-}
-
-function hashText(value) {
-  let hash = 2166136261;
-  for (const character of String(value)) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
-  return (hash >>> 0).toString(16).padStart(8, "0");
 }
 
 export function hashShapeValue(value) {

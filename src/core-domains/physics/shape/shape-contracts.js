@@ -1,4 +1,5 @@
 import {
+  normalizeSchema,
   normalizeSignedZero,
   rejectFields as rejectShapeFields,
   requireNonemptyText as requireShapeText,
@@ -72,12 +73,6 @@ export function requireShapeObject(value, label) {
 function requireShapeInteger(value, label, minimum = 0) {
   if (!Number.isInteger(value) || value < minimum) throw new TypeError(`${label} must be an integer at least ${minimum}.`);
   return value;
-}
-
-function normalizeSchema(value, schema, label) {
-  const normalized = value ?? schema;
-  if (normalized !== schema) throw new TypeError(`${label}.schema must equal ${schema}.`);
-  return normalized;
 }
 
 function normalizeShapeType(value, label = "shape.type") {

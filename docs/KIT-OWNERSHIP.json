@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1250,
+    "manifestOwnedInternalModules": 1252,
     "manifestProvenPublicAtoms": 404,
     "optionalProviderModules": 52,
-    "rootContractModules": 28,
-    "sourceModules": 1734,
+    "rootContractModules": 31,
+    "sourceModules": 1739,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -20325,6 +20325,7 @@
         "clonePortableGeometry",
         "compareShapeMetrics",
         "computeShapeMetrics",
+        "protectedVertices",
         "validatePortableTriangleGeometry"
       ],
       "responsibility": null,
@@ -20783,6 +20784,25 @@
       ],
       "responsibility": "Produce deterministic tree structure, canopy, growth, and fidelity descriptors.",
       "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:object",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/object/vegetation/vector.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "finite",
+        "vector"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
     },
     {
       "atomic": null,
@@ -38120,6 +38140,24 @@
       "owner": "n:simulation",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
+      "path": "src/core-domains/simulation/adapters/lifecycle-effects.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "lifecycleEffectRecords"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
       "path": "src/core-domains/simulation/adapters/lifecycle-facility-adapter-kit/contracts.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -42566,7 +42604,8 @@
         "assertPortableValue",
         "clonePortableValue",
         "inspectPortableValue",
-        "portableError"
+        "portableError",
+        "requirePortableRecord"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -44547,12 +44586,20 @@
       "proof": null,
       "publicExports": [
         "booleanValue",
+        "enumOrDefault",
         "finite",
+        "finiteVector",
+        "normalizeError",
+        "normalizeSchema",
         "normalizeSignedZero",
+        "positiveInteger",
         "rejectFields",
         "requireInteger",
+        "requireMinimumInteger",
         "requireNonemptyText",
-        "requireNumber"
+        "requireNumber",
+        "text",
+        "uniqueTextList"
       ],
       "responsibility": null,
       "reviewStatus": "root-contract"
@@ -44614,6 +44661,55 @@
       "proof": null,
       "publicExports": [
         "*"
+      ],
+      "responsibility": null,
+      "reviewStatus": "root-contract"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine foundation",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "engine-foundation",
+      "ownershipBasis": "minimal-root-contract",
+      "packageEntrypoints": [],
+      "path": "src/foundation/lifecycle-contracts.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "canonicalPortable",
+        "derivedOperationId",
+        "normalizeFailure",
+        "normalizeLifecycleState",
+        "normalizeOperationCommand",
+        "optionalText",
+        "rejectUnknownFields",
+        "requireNonnegativeInteger",
+        "requireObject",
+        "requirePhase",
+        "requireText",
+        "rollbackSnapshots",
+        "samePortableValue"
+      ],
+      "responsibility": null,
+      "reviewStatus": "root-contract"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine foundation",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "engine-foundation",
+      "ownershipBasis": "minimal-root-contract",
+      "packageEntrypoints": [],
+      "path": "src/foundation/namespace.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "defineHidden",
+        "defineReservedMethod"
       ],
       "responsibility": null,
       "reviewStatus": "root-contract"
@@ -44766,6 +44862,27 @@
     },
     {
       "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine foundation",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "engine-foundation",
+      "ownershipBasis": "minimal-root-contract",
+      "packageEntrypoints": [],
+      "path": "src/foundation/stable-values.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "hashText",
+        "stable",
+        "stableStringify",
+        "stringifyWithViews"
+      ],
+      "responsibility": null,
+      "reviewStatus": "root-contract"
+    },
+    {
+      "atomic": null,
       "currentConsumers": [
         "."
       ],
@@ -44843,7 +44960,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "6622a9d9ae6cb741fc50679e9e076193d9a94d61f6ebd64c7c69a2cf1c7d3746",
+  "registrySha256": "8774c8c885072aacf6a15163e28fd6413d70482d098e6fe533c71e3cdbac71c7",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

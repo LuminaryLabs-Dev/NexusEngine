@@ -1,3 +1,4 @@
+import { stable } from "../src/foundation/stable-values.js";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -46,12 +47,6 @@ function directExports(source) {
   }
   if (/\bexport\s+\*\s+from\b/.test(source)) names.add("*");
   return [...names].sort();
-}
-
-function stable(value) {
-  if (Array.isArray(value)) return value.map(stable);
-  if (!value || typeof value !== "object") return value;
-  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stable(value[key])]));
 }
 
 function stableJson(value) {

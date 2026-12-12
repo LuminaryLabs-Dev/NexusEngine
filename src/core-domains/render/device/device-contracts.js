@@ -1,8 +1,10 @@
 import {
+  normalizeSchema,
+  requireMinimumInteger as requireDeviceInteger,
   rejectFields as rejectDeviceFields,
   requireNonemptyText as requireDeviceText
 } from "../../../foundation/contract-fields.js";
-export { rejectDeviceFields, requireDeviceText };
+export { requireDeviceInteger, rejectDeviceFields, requireDeviceText };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
 export const RENDER_DEVICE_SCHEMA = "nexusengine.render-device/1";
@@ -57,13 +59,6 @@ export function optionalDeviceText(value, label, fallback = null) {
   return value === undefined || value === null ? fallback : requireDeviceText(value, label);
 }
 
-export function requireDeviceInteger(value, label, { minimum = 0 } = {}) {
-  if (!Number.isSafeInteger(value) || value < minimum) {
-    throw new TypeError(`${label} must be a safe integer of at least ${minimum}.`);
-  }
-  return value;
-}
-
 export function requireDeviceNumber(value, label, { minimum = 0, maximum = Infinity } = {}) {
   if (!Number.isFinite(value) || value < minimum || value > maximum) {
     throw new TypeError(`${label} must be finite between ${minimum} and ${maximum}.`);
@@ -75,12 +70,6 @@ function requireBoolean(value, label, fallback = false) {
   if (value === undefined) return fallback;
   if (typeof value !== "boolean") throw new TypeError(`${label} must be boolean.`);
   return value;
-}
-
-function normalizeSchema(value, expected, label) {
-  const normalized = value ?? expected;
-  if (normalized !== expected) throw new TypeError(`${label}.schema must equal ${expected}.`);
-  return normalized;
 }
 
 function normalizeEnum(value, allowed, label, fallback) {

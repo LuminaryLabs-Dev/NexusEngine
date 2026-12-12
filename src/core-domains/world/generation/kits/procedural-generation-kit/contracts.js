@@ -1,3 +1,4 @@
+import { stable } from "../../../../../foundation/stable-values.js";
 import { finite } from "../../../../../foundation/contract-fields.js";
 import { chooseSeeded, createSeededRandom } from "../../../../../foundation/seeded-random.js";
 import { cloneSerializableState } from "../../../../../foundation/serializable-state.js";
@@ -7,12 +8,6 @@ function integer(value, label, fallback, minimum) {
   const next = Math.floor(finite(value, label, fallback));
   if (next < minimum) throw new RangeError(`${label} must be at least ${minimum}.`);
   return next;
-}
-
-function stable(value) {
-  if (Array.isArray(value)) return value.map(stable);
-  if (!value || typeof value !== "object") return value;
-  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stable(value[key])]));
 }
 
 function descriptor(kind, params = {}) {

@@ -1,3 +1,4 @@
+import { stable } from "../../../../../foundation/stable-values.js";
 import { finite } from "../../../../../foundation/contract-fields.js";
 import { hashSeed } from "../../../../../foundation/seeded-random.js";
 import { cloneSerializableState } from "../../../../../foundation/serializable-state.js";
@@ -17,12 +18,6 @@ export const terrainLayers = Object.freeze({
   waterInfluence: (params = {}) => descriptor("water-influence", params),
   details: (params = {}) => descriptor("details", params)
 });
-
-function stable(value) {
-  if (Array.isArray(value)) return value.map(stable);
-  if (!value || typeof value !== "object") return value;
-  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stable(value[key])]));
-}
 
 export function normalizeTerrainConfig(input = {}) {
   if (input.preset != null) throw new TypeError("Core Terrain does not accept authored presets.");

@@ -1,3 +1,5 @@
+import { text, uniqueTextList } from "../../../../../foundation/contract-fields.js";
+import { stringifyWithViews as stableStringify, hashText } from "../../../../../foundation/stable-values.js";
 const clone = (value) => value === undefined ? undefined : structuredClone(value);
 
 export const NEXUS_CAPTURE_REQUEST_SCHEMA = "nexus-capture-request/1";
@@ -13,12 +15,6 @@ export const CAPTURE_JOB_STATES = Object.freeze([
   "cancelled"
 ]);
 
-function text(value, fallback, label) {
-  const next = String(value ?? fallback ?? "").trim();
-  if (!next) throw new TypeError(`${label} requires a non-empty value.`);
-  return next;
-}
-
 function finite(value, fallback = 0, label = "value") {
   const next = Number(value ?? fallback);
   if (!Number.isFinite(next)) throw new TypeError(`${label} must be finite.`);
@@ -29,24 +25,6 @@ function positiveInteger(value, fallback, label) {
   const next = Math.floor(finite(value, fallback, label));
   if (next < 1) throw new RangeError(`${label} must be at least 1.`);
   return next;
-}
-
-function uniqueTextList(value = [], label = "value") {
-  const source = value == null ? [] : Array.isArray(value) ? value : [value];
-  return Array.from(new Set(source.map((entry) => text(entry, null, label))));
-}
-
-function stableStringify(value) {
-  if (value === null || typeof value !== "object") return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
-  if (ArrayBuffer.isView(value)) return stableStringify(Array.from(value));
-  return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(",")}}`;
-}
-
-function hashText(value) {
-  let hash = 2166136261;
-  for (const character of String(value)) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
-  return (hash >>> 0).toString(16).padStart(8, "0");
 }
 
 function contentHash(value) {

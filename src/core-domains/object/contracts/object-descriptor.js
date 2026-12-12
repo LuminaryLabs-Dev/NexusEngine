@@ -1,3 +1,4 @@
+import { stringifyWithViews as stableStringify } from "../../../foundation/stable-values.js";
 export const NEXUS_OBJECT_DESCRIPTOR_SCHEMA = "nexus-object-descriptor/1";
 export const NEXUS_OBJECT_DESCRIPTOR_VERSION = "0.1.0";
 export const CORE_OBJECT_LIFECYCLE_STATES = Object.freeze([
@@ -10,13 +11,6 @@ export const CORE_OBJECT_LIFECYCLE_STATES = Object.freeze([
 ]);
 
 const clone = (value) => value === undefined ? undefined : structuredClone(value);
-
-function stableStringify(value) {
-  if (value === null || typeof value !== "object") return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
-  if (ArrayBuffer.isView(value)) return stableStringify(Array.from(value));
-  return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(",")}}`;
-}
 
 function hashText(value) {
   let hash = 2166136261;

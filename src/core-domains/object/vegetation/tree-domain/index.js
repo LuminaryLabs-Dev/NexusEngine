@@ -1,7 +1,7 @@
+import { finite, vector } from "../vector.js";
 import { createDomainKit } from "../../../domain-kit.js";
 
 const clone = (value) => value === undefined ? undefined : structuredClone(value);
-const finite = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
 const text = (value, fallback, label) => {
   const next = String(value ?? fallback ?? "").trim();
   if (!next) throw new TypeError(`${label} requires a non-empty value.`);
@@ -9,12 +9,6 @@ const text = (value, fallback, label) => {
 };
 const clamp01 = (value, fallback = 0) => Math.max(0, Math.min(1, finite(value, fallback)));
 const clamp = (value, minimum, maximum) => Math.max(minimum, Math.min(maximum, value));
-
-function vector(value, length, fallback, label) {
-  const source = Array.isArray(value) ? value : fallback;
-  if (!Array.isArray(source) || source.length !== length) throw new TypeError(`${label} must contain ${length} values.`);
-  return source.map((entry, index) => finite(entry, fallback[index] ?? 0));
-}
 
 function uniqueTextList(value, fallback = []) {
   const source = value == null ? fallback : Array.isArray(value) ? value : [value];

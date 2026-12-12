@@ -1,3 +1,4 @@
+import { lifecycleEffectRecords } from "../lifecycle-effects.js";
 import { cloneSerializableState } from "../../../../foundation/serializable-state.js";
 
 function finite(value, label) {
@@ -20,12 +21,6 @@ function normalizeTransfer(value, source, index) {
     source,
     metadata: value.metadata ?? {}
   });
-}
-
-function lifecycleEffectRecords(result) {
-  if (Array.isArray(result.effects)) return result.effects;
-  if (result.effects && typeof result.effects === "object") return [{ itemId: result.item?.id ?? null, effects: result.effects }];
-  return [];
 }
 
 export function collectLifecycleEconomyTransfers(lifecycleReceipt = {}) {

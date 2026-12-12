@@ -1,4 +1,6 @@
 import {
+  normalizeSchema,
+  enumOrDefault as normalizeEnum,
   normalizeSignedZero,
   rejectFields as rejectConstraintFields,
   requireNonemptyText as requireConstraintText,
@@ -106,18 +108,6 @@ export function requireConstraintPositiveInteger(value, label) {
 export function requireConstraintBoolean(value, label) {
   if (typeof value !== "boolean") throw new TypeError(`${label} must be boolean.`);
   return value;
-}
-
-function normalizeSchema(value, schema, label) {
-  const normalized = value ?? schema;
-  if (normalized !== schema) throw new TypeError(`${label}.schema must equal ${schema}.`);
-  return normalized;
-}
-
-function normalizeEnum(value, allowed, fallback, label) {
-  const normalized = value ?? fallback;
-  if (!allowed.includes(normalized)) throw new TypeError(`${label} must be one of ${allowed.join(", ")}.`);
-  return normalized;
 }
 
 export function normalizeConstraintVector(value, label, fallback = [0, 0, 0]) {

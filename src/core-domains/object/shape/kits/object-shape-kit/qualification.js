@@ -1,3 +1,4 @@
+import { stringifyWithViews as stableStringify, hashText } from "../../../../../foundation/stable-values.js";
 import { compareShapeMetrics, computeShapeMetrics, validatePortableTriangleGeometry } from "./metrics.js";
 
 const clone = (value) => value === undefined ? undefined : structuredClone(value);
@@ -18,19 +19,6 @@ const DEFAULT_VIEWS = Object.freeze([
   { azimuth: 180, elevation: 20 },
   { azimuth: 270, elevation: 20 }
 ]);
-
-function stableStringify(value) {
-  if (value === null || typeof value !== "object") return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
-  if (ArrayBuffer.isView(value)) return stableStringify(Array.from(value));
-  return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(",")}}`;
-}
-
-function hashText(value) {
-  let hash = 2166136261;
-  for (const character of String(value)) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
-  return (hash >>> 0).toString(16).padStart(8, "0");
-}
 
 function hashValue(value) {
   return hashText(stableStringify(value));

@@ -1,3 +1,4 @@
+import { stable } from "../src/foundation/stable-values.js";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -63,12 +64,6 @@ function walk(directory, predicate, output = []) {
 
 function posix(file) {
   return path.relative(root, file).split(path.sep).join("/");
-}
-
-function stable(value) {
-  if (Array.isArray(value)) return value.map(stable);
-  if (!value || typeof value !== "object") return value;
-  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stable(value[key])]));
 }
 
 function stableJson(value) {

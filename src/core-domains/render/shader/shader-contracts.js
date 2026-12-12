@@ -1,4 +1,5 @@
-import { requireInteger as requireShaderInteger } from "../../../foundation/contract-fields.js";
+import { requireInteger as requireShaderInteger, normalizeSchema, rejectFields as rejectShaderFields } from "../../../foundation/contract-fields.js";
+export { rejectShaderFields };
 export { requireShaderInteger };
 import { sha256Integrity } from "../../../foundation/sha256.js";
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
@@ -70,12 +71,6 @@ export function requireShaderObject(value, label) {
   return value;
 }
 
-export function rejectShaderFields(value, fields, label) {
-  const allowed = new Set(fields);
-  const unknown = Object.keys(value).filter((key) => !allowed.has(key)).sort();
-  if (unknown.length) throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
-}
-
 export function requireShaderText(value, label) {
   if (typeof value !== "string" || value.trim().length === 0) throw new TypeError(`${label} must be a non-empty string.`);
   return value.trim();
@@ -83,12 +78,6 @@ export function requireShaderText(value, label) {
 
 export function optionalShaderText(value, label, fallback = null) {
   return value === undefined || value === null ? fallback : requireShaderText(value, label);
-}
-
-function normalizeSchema(value, expected, label) {
-  const normalized = value ?? expected;
-  if (normalized !== expected) throw new TypeError(`${label}.schema must equal ${expected}.`);
-  return normalized;
 }
 
 function normalizeEnum(value, allowed, label, fallback = undefined) {

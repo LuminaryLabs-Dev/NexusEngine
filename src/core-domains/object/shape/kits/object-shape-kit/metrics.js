@@ -98,3 +98,16 @@ export function compareShapeMetrics(source, result) {
 export function clonePortableGeometry(value) {
   return clone(validatePortableTriangleGeometry(value));
 }
+
+export function protectedVertices(source) {
+  const metadata = source.metadata ?? {};
+  const constraints = metadata.vertexConstraints ?? {};
+  const skinning = metadata.skinning ?? metadata.deformation ?? {};
+  return new Set([
+    ...(metadata.protectedVertices ?? []),
+    ...(constraints.lockPosition ?? []),
+    ...(constraints.lockTopology ?? []),
+    ...(constraints.preserveWeights ?? []),
+    ...(skinning.protectedVertices ?? [])
+  ].map(Number).filter(Number.isInteger));
+}

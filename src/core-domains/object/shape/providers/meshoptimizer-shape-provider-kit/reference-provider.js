@@ -1,18 +1,4 @@
-import { computeShapeMetrics, validatePortableTriangleGeometry } from "../../kits/object-shape-kit/metrics.js";
-
-function protectedVertices(source) {
-  const metadata = source.metadata ?? {};
-  const constraints = metadata.vertexConstraints ?? {};
-  const skinning = metadata.skinning ?? metadata.deformation ?? {};
-  return new Set([
-    ...(metadata.protectedVertices ?? []),
-    ...(constraints.lockPosition ?? []),
-    ...(constraints.lockTopology ?? []),
-    ...(constraints.preserveWeights ?? []),
-    ...(skinning.protectedVertices ?? [])
-  ].map(Number).filter(Number.isInteger));
-}
-
+import { computeShapeMetrics, validatePortableTriangleGeometry, protectedVertices } from "../../kits/object-shape-kit/metrics.js";
 function subsetGeometry(sourceInput, targetRatio, preserveProtected = true) {
   const source = validatePortableTriangleGeometry(sourceInput.geometry ?? sourceInput);
   const targetTriangles = Math.max(1, Math.floor(source.indices.length / 3 * targetRatio));

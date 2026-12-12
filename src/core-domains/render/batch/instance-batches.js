@@ -1,15 +1,10 @@
+import { positiveInteger } from "../../../foundation/contract-fields.js";
 const clone = (value) => value === undefined ? undefined : structuredClone(value);
 
 function stableId(value, fallback, label) {
   const id = String(value ?? fallback ?? "").trim();
   if (!id) throw new TypeError(`${label} requires a stable id.`);
   return id;
-}
-
-function positiveInteger(value, fallback, label) {
-  const number = Number(value ?? fallback);
-  if (!Number.isInteger(number) || number < 1) throw new TypeError(`${label} must be a positive integer.`);
-  return number;
 }
 
 function vector3(value, fallback = [0, 0, 0]) {

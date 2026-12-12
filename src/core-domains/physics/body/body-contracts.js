@@ -1,4 +1,6 @@
 import {
+  normalizeSchema,
+  enumOrDefault as normalizeEnum,
   normalizeSignedZero,
   rejectFields as rejectBodyFields,
   requireNonemptyText as requireBodyText,
@@ -66,18 +68,6 @@ export function requireBodyNonnegativeInteger(value, label) {
 function requireBodyBoolean(value, label) {
   if (typeof value !== "boolean") throw new TypeError(`${label} must be boolean.`);
   return value;
-}
-
-function normalizeSchema(value, schema, label) {
-  const normalized = value ?? schema;
-  if (normalized !== schema) throw new TypeError(`${label}.schema must equal ${schema}.`);
-  return normalized;
-}
-
-function normalizeEnum(value, allowed, fallback, label) {
-  const normalized = value ?? fallback;
-  if (!allowed.includes(normalized)) throw new TypeError(`${label} must be one of ${allowed.join(", ")}.`);
-  return normalized;
 }
 
 function normalizeMetadata(value, label) {

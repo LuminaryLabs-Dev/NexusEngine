@@ -1,4 +1,5 @@
 import {
+  normalizeSchema,
   rejectFields as rejectWorldFields,
   requireNonemptyText as requireWorldText,
   requireNumber as requireWorldNumber
@@ -60,12 +61,6 @@ export function requireWorldObject(value, label) {
 function requireNonnegativeInteger(value, label) {
   if (!Number.isInteger(value) || value < 0) throw new TypeError(`${label} must be a nonnegative integer.`);
   return value;
-}
-
-function normalizeSchema(value, schema, label) {
-  const normalized = value ?? schema;
-  if (normalized !== schema) throw new TypeError(`${label}.schema must equal ${schema}.`);
-  return normalized;
 }
 
 function enumValue(value, allowed, label, fallback) {

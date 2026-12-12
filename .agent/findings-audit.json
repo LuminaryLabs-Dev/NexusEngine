@@ -18438,6 +18438,13 @@
       "evidence": ".agent/findings-audit.json",
       "scope": "NexusEngine 0.0.5",
       "observations": 1476
+    },
+    {
+      "id": "cleanup-contracts",
+      "summary": "Cut 24 more duplicate groups, including shared Physics and Render lifecycle state checks, Object hashing and World records. Refreshed source hashes after the concurrent scene change. The ownership ledger classifies 1739 modules with zero violations.",
+      "evidence": ".agent/findings-audit.json",
+      "scope": "NexusEngine 0.0.5",
+      "observations": 1476
     }
   ]
 }

@@ -1,13 +1,8 @@
+import { lifecycleEffectRecords } from "../lifecycle-effects.js";
 import { cloneSerializableState } from "../../../../foundation/serializable-state.js";
 
 function asList(value) {
   return value == null ? [] : Array.isArray(value) ? value : [value];
-}
-
-function lifecycleEffectRecords(result) {
-  if (Array.isArray(result.effects)) return result.effects;
-  if (result.effects && typeof result.effects === "object") return [{ itemId: result.item?.id ?? null, effects: result.effects }];
-  return [];
 }
 
 export function collectLifecycleFacilityActions(lifecycleReceipt = {}) {
