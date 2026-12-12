@@ -26512,7 +26512,7 @@
     "median_reduction_percent": {
       "engine128": 2.66,
       "resources128": 33.41,
-      "pressure128": 21.0
+      "pressure128": 21
     },
     "heap_method": "60,000 empty Engine ticks in six blocks. Forced GC after each block. Approximate remaining bytes after subtracting eight bytes per latency entry. No claim of leak freedom.",
     "configured_scene": {
@@ -27649,6 +27649,294 @@
         "physics-provider-contract-kit": "n:physics:contracts",
         "render-domain-contract-kit": "n:render",
         "shader-schema-kit": "n:render:contracts"
+      },
+      "ownerReview": {
+        "decision": "Keep portable descriptors and execution services under Material, camera transforms under Camera, domain roots under Physics and Render and provider and shader schemas under their contract nodes. n:material is shared domain membership. Each operation token has one owner. No second catalog implementation or caller migration required for these routes.",
+        "proof": "tests/core-domains/core-owner-routes.mjs",
+        "routes": [
+          {
+            "id": "camera-binding-kit",
+            "owner": "n:camera",
+            "entry": "./domains/camera/execution/camera-binding",
+            "tokens": [
+              "render:camera-binding"
+            ],
+            "declaredConsumers": [],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "camera-jitter-kit",
+            "owner": "n:camera",
+            "entry": "./domains/camera/execution/camera-jitter",
+            "tokens": [
+              "render:camera-jitter"
+            ],
+            "declaredConsumers": [],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "camera-projection-kit",
+            "owner": "n:camera",
+            "entry": "./domains/camera/execution/camera-projection",
+            "tokens": [
+              "render:camera-projection"
+            ],
+            "declaredConsumers": [],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "camera-reprojection-kit",
+            "owner": "n:camera",
+            "entry": "./domains/camera/execution/camera-reprojection",
+            "tokens": [
+              "render:camera-reprojection"
+            ],
+            "declaredConsumers": [],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "camera-view-kit",
+            "owner": "n:camera",
+            "entry": "./domains/camera/execution/camera-view",
+            "tokens": [
+              "render:camera-view"
+            ],
+            "declaredConsumers": [],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "camera-viewport-kit",
+            "owner": "n:camera",
+            "entry": "./domains/camera/execution/camera-viewport",
+            "tokens": [
+              "render:camera-viewport"
+            ],
+            "declaredConsumers": [],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "multiview-camera-kit",
+            "owner": "n:camera",
+            "entry": "./domains/camera/execution/multiview-camera",
+            "tokens": [
+              "render:multiview-camera"
+            ],
+            "declaredConsumers": [],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "stereo-camera-kit",
+            "owner": "n:camera",
+            "entry": "./domains/camera/execution/stereo-camera",
+            "tokens": [
+              "render:stereo-camera"
+            ],
+            "declaredConsumers": [],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "material-contract-kit",
+            "owner": "n:material",
+            "entry": "./domains/material/contract",
+            "tokens": [
+              "n:material",
+              "render:material-contract"
+            ],
+            "declaredConsumers": [
+              "material-binding-kit"
+            ],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "material-binding-kit",
+            "owner": "n:material",
+            "entry": "./domains/material/binding",
+            "tokens": [
+              "render:material-binding"
+            ],
+            "declaredConsumers": [
+              "material-parameter-kit",
+              "texture-binding-kit",
+              "sampler-binding-kit",
+              "material-instance-kit"
+            ],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "material-parameter-kit",
+            "owner": "n:material",
+            "entry": "./domains/material/parameter",
+            "tokens": [
+              "render:material-parameter"
+            ],
+            "declaredConsumers": [
+              "material-instance-kit"
+            ],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "texture-binding-kit",
+            "owner": "n:material",
+            "entry": "./domains/material/texture-binding",
+            "tokens": [
+              "render:material-texture-binding"
+            ],
+            "declaredConsumers": [
+              "material-instance-kit"
+            ],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "sampler-binding-kit",
+            "owner": "n:material",
+            "entry": "./domains/material/sampler-binding",
+            "tokens": [
+              "render:material-sampler-binding"
+            ],
+            "declaredConsumers": [
+              "material-instance-kit"
+            ],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "material-instance-kit",
+            "owner": "n:material",
+            "entry": "./domains/material/instance",
+            "tokens": [
+              "render:material-instance"
+            ],
+            "declaredConsumers": [
+              "material-variant-kit",
+              "material-validation-kit"
+            ],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "material-variant-kit",
+            "owner": "n:material",
+            "entry": "./domains/material/variant",
+            "tokens": [
+              "render:material-variant"
+            ],
+            "declaredConsumers": [
+              "material-validation-kit"
+            ],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "material-validation-kit",
+            "owner": "n:material",
+            "entry": "./domains/material/validation",
+            "tokens": [
+              "render:material-validation"
+            ],
+            "declaredConsumers": [
+              "material-cache-kit"
+            ],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "material-cache-kit",
+            "owner": "n:material",
+            "entry": "./domains/material/cache",
+            "tokens": [
+              "render:material-cache"
+            ],
+            "declaredConsumers": [],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "physics-domain-contract-kit",
+            "owner": "n:physics",
+            "entry": "./domains/physics/contract",
+            "tokens": [
+              "n:physics",
+              "n:physics:contracts",
+              "physics:domain-contract"
+            ],
+            "declaredConsumers": [],
+            "usageTests": [
+              "tests/core-domains/core-physics-canonical-domain-contract-smoke.mjs"
+            ]
+          },
+          {
+            "id": "physics-provider-contract-kit",
+            "owner": "n:physics:contracts",
+            "entry": "./domains/physics/provider-contract",
+            "tokens": [
+              "physics:provider-contract"
+            ],
+            "declaredConsumers": [
+              "physics-installation-kit",
+              "physics-startup-kit"
+            ],
+            "usageTests": [
+              "tests/core-domains/core-physics-canonical-domain-contract-smoke.mjs"
+            ]
+          },
+          {
+            "id": "render-domain-contract-kit",
+            "owner": "n:render",
+            "entry": "./domains/render/contract",
+            "tokens": [
+              "n:render",
+              "n:render:contracts",
+              "render:domain-contract"
+            ],
+            "declaredConsumers": [],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          },
+          {
+            "id": "shader-schema-kit",
+            "owner": "n:render:contracts",
+            "entry": "./domains/render/shader-schema",
+            "tokens": [
+              "render:shader-schema"
+            ],
+            "declaredConsumers": [
+              "shader-program-kit"
+            ],
+            "usageTests": [
+              "tests/core-domains/core-graphics-domain-smoke.mjs"
+            ]
+          }
+        ]
       }
     },
     "consumer": {
