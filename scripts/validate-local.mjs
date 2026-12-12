@@ -53,6 +53,7 @@ function execStep(root, reportDir, step, base, index, timeoutMs, kits) {
   if(step.externalKits) {
     if(!kits?.root||!kits?.sha) return {...result,reason:'Provide --kits-root and --kits-sha for the relocated provider proofs.',endedAt:stamp()};
     args.push(kits.root,kits.sha);
+    if (step.providerSuite) args.push(step.providerSuite);
   }
   if(step.security) {
     if(!base) return {...result,reason:'Provide --base with the exact integration baseline commit.',endedAt:stamp()};

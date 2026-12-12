@@ -80,7 +80,10 @@ candidate, extracts the pinned Kits revision into a disposable workspace,
 re-resolves its temporary Engine dependency to the tarball, uses a generated
 lock and clean install, verifies installed integrity, and invokes the existing
 `test:gpu` command. It does not modify or push the supporting checkout. The
-Kits tests use mock devices; no physical GPU compatibility follows from them.
+Render fixtures use mock devices. The providers group runs the pinned Kits
+`test:physics` command in its own clean installation. To isolate that check,
+run `node scripts/validate-external-kits.mjs <kits-root> <kits-sha> physics`.
+A passing runtime test only covers the actual backend and cases exercised.
 Keep the concrete provider qualification gate open until actual provider proof.
 
 To recreate the former offline workspace, supply three exact complete local

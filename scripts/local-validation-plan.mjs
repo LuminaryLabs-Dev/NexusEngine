@@ -47,7 +47,7 @@ export const suites = Object.freeze({
   'android-xr': [{...npm('android-xr-native-package', 'test:build:android-xr'), platforms: ['linux','darwin','win32']}],
   pcvr: [{...npm('pcvr-native-package','test:build:pcvr'), platforms:['win32']}],
   performance: [npm('scene-benchmark','benchmark:scene'), npm('graphics-benchmark','benchmark:graphics'), gate('performance-acceptance','Representative provider-bound Physics, Render and combined workload qualification has not yet been implemented.')],
-  providers: [test('physics-provider-contract', ck+'core-physics-provider-smoke.mjs'), gate('provider-acceptance','All nine concrete provider proofs must be implemented and executed; a portable contract smoke does not substitute for them.')],
+  providers: [{...node('external-physics-runtime','scripts/validate-external-kits.mjs'), externalKits:true, providerSuite:'physics'}, test('physics-provider-contract', ck+'core-physics-provider-smoke.mjs'), gate('provider-acceptance','All nine concrete provider proofs must be implemented and executed; a portable contract smoke does not substitute for them.')],
   consumer: [node('clean-package-consumer','scripts/validate-clean-consumer.mjs'), gate('open-above-acceptance','Exact The Open Above and provider checkout, clean integration and actual browser/gameplay evidence are still required.')],
   security: [node('sanitizer-regression','tests/publish-history-sanitizer.mjs'), { id: 'publish-safety', tool:'node', args:['scripts/sanitize-publish-history.mjs','--mode','scan'], security:true }],
   inventory: [node('inventory-graph','scripts/check-release-inventory.mjs')],
