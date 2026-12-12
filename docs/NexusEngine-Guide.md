@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.4`<br>
-Core registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf`<br>
-Guide content SHA-256: `14b87bc084e830c0f093ed20dfd2ce3ea01b52bb47c3f82791890e1483dad34f`
+Core registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`<br>
+Guide content SHA-256: `bf0711e8ce167c9712fe99b978d51b104d630b5d1658f140e5ae8d7a504a5290`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1400,7 +1400,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf`
+Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1544,6 +1544,7 @@ Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0
 - `n:physics:detection`: Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior.
 - `n:physics:contact`: Contact witnesses, manifold orientation and deterministic contact or sensor transitions.
 - `n:physics:solver`: Bounded time stepping and translational impulse resolution.
+- `n:physics:queries`: Deterministic spatial queries over collider poses.
 - `n:physics:constraints`: Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics.
 - `n:physics:world`: Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions.
 - `n:policy`: Own product-neutral permission, guard, sandbox, and runtime safety decisions.
@@ -1627,7 +1628,7 @@ Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0
 
 # Core Dependency Table
 
-Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf`
+Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1773,6 +1774,7 @@ Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0
 | `n:physics:detection` | `n:physics`, `n:physics:collider`, `n:physics:shape` | - |
 | `n:physics:contact` | `n:physics`, `physics:collision-detection-result` | - |
 | `n:physics:solver` | `n:physics`, `physics:body-registry`, `physics:contact-manifold`, `physics:distance-constraint`, `physics:material` | - |
+| `n:physics:queries` | `n:physics`, `physics:collider-registry`, `physics:narrow-phase` | - |
 | `n:physics:constraints` | `n:physics`, `physics:body-registry`, `physics:command-schema`, `physics:event-schema`, `physics:state-schema` | - |
 | `n:physics:world` | `n:physics`, `physics:command-schema`, `physics:event-schema`, `physics:state-schema` | - |
 | `n:policy` | - | - |
@@ -1858,7 +1860,7 @@ Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf`
+Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
 
 ## Domains
 
@@ -2006,6 +2008,7 @@ Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0
 | `n:physics:detection` | `n:physics` | Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior. | stable-candidate |
 | `n:physics:contact` | `n:physics` | Contact witnesses, manifold orientation and deterministic contact or sensor transitions. | stable-candidate |
 | `n:physics:solver` | `n:physics` | Bounded time stepping and translational impulse resolution. | stable-candidate |
+| `n:physics:queries` | `n:physics` | Deterministic spatial queries over collider poses. | stable-candidate |
 | `n:physics:constraints` | `n:physics` | Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics. | stable-candidate |
 | `n:physics:world` | `n:physics` | Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions. | stable-candidate |
 | `n:policy` | - | Own product-neutral permission, guard, sandbox, and runtime safety decisions. | stable-candidate |
@@ -2353,6 +2356,17 @@ Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0
 | `restitution-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/restitution-solver` | Evaluate restitution above a closing speed threshold. |
 | `stabilization-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/stabilization` | Remove small velocity noise. |
 | `solver-convergence-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/solver-convergence` | Measure residual approach speeds. |
+| `raycast-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/raycast` | Return the first hit on a finite ray. |
+| `multi-raycast-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/multi-raycast` | Sort every ray hit by distance and collider identity. |
+| `shapecast-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/shapecast` | Cast a sphere over a finite ray. |
+| `sweep-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/sweep-query` | Sweep a sphere between endpoints. |
+| `overlap-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/overlap-query` | Intersect a query volume against scene shapes. |
+| `point-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/point-query` | Select colliders containing a world point. |
+| `closest-point-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/closest-point-query` | Locate the nearest point on a solid. |
+| `distance-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/distance-query` | Measure distance from a point to the nearest solid. |
+| `visibility-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/visibility-query` | Check a finite segment for occlusion. |
+| `ground-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/ground-query` | Probe downward for the nearest ground hit. |
+| `query-filter-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/query-filter` | Select colliders by layer, exclusion and sensor policy. |
 | `ball-socket-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/ball-socket` | Normalize portable ball-socket constraint descriptors without provider or solver execution. |
 | `cone-twist-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/cone-twist` | Normalize portable cone-twist constraint descriptors without provider or solver execution. |
 | `distance-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/distance` | Normalize portable bounded-distance constraint descriptors without provider or solver execution. |
@@ -2534,11 +2548,11 @@ Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf`
+Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
 
-- Source modules: 1783
-- Manifest-proven public atoms: 438
-- Manifest-owned internal modules: 1261
+- Source modules: 1798
+- Manifest-proven public atoms: 449
+- Manifest-owned internal modules: 1265
 - Root contract modules: 32
 - Optional provider modules: 52
 - Unreviewed modules: 0
@@ -3628,6 +3642,20 @@ Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0
 | `src/core-domains/physics/material/material-contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/material/material-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/material/subdomain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/queries/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/queries/kits/closest-point-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/queries/kits/distance-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/queries/kits/ground-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/queries/kits/multi-raycast-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/queries/kits/overlap-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/queries/kits/point-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/queries/kits/query-filter-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/queries/kits/raycast-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/queries/kits/shapecast-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/queries/kits/sweep-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/queries/kits/visibility-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/queries/queries-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/queries/queries.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/shape/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/shape/kits/box-shape/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/shape/kits/box-shape/kit.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
@@ -3664,6 +3692,7 @@ Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0
 | `src/core-domains/physics/shape/shape-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/shape/subdomain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/solver/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/solver/joint-row.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/solver/kits/accumulator-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/solver/kits/constraint-solver-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/solver/kits/contact-resolution-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |

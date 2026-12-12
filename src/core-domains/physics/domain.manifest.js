@@ -1,3 +1,4 @@
+import { PHYSICS_QUERIES_KIT_MANIFESTS, physicsQueriesSubdomainManifest } from "./queries/queries-manifests.js";
 import { PHYSICS_SOLVER_KIT_MANIFESTS, physicsSolverSubdomainManifest } from "./solver/solver-manifests.js";
 import { PHYSICS_CONTACT_KIT_MANIFESTS, physicsContactSubdomainManifest } from "./contact/contact-manifests.js";
 import { defineCoreDomainManifest } from "../domain-manifest.js";
@@ -42,7 +43,7 @@ export const physicsDomainManifest = defineCoreDomainManifest(manifestShell({
     physicsShapeSubdomainManifest,
     physicsMaterialSubdomainManifest,
     physicsColliderSubdomainManifest,
-    physicsDetectionSubdomainManifest, physicsContactSubdomainManifest, physicsSolverSubdomainManifest,
+    physicsDetectionSubdomainManifest, physicsContactSubdomainManifest, physicsSolverSubdomainManifest, physicsQueriesSubdomainManifest,
     physicsConstraintsSubdomainManifest,
     physicsWorldSubdomainManifest
   ],
@@ -54,6 +55,7 @@ export const physicsDomainManifest = defineCoreDomainManifest(manifestShell({
     { domainPath: "n:physics:shape", subpath: "./domains/physics/shape", module: "./src/core-domains/physics/shape/index.js" },
     { domainPath: "n:physics:material", subpath: "./domains/physics/material", module: "./src/core-domains/physics/material/index.js" },
     { domainPath: "n:physics:collider", subpath: "./domains/physics/collider", module: "./src/core-domains/physics/collider/index.js" },
+    { domainPath: "n:physics:queries", subpath: "./domains/physics/queries", module: "./src/core-domains/physics/queries/index.js" },
     { domainPath: "n:physics:solver", subpath: "./domains/physics/solver", module: "./src/core-domains/physics/solver/index.js" },
     { domainPath: "n:physics:contact", subpath: "./domains/physics/contact", module: "./src/core-domains/physics/contact/index.js" },
     { domainPath: "n:physics:detection", subpath: "./domains/physics/detection", module: "./src/core-domains/physics/detection/index.js" },
@@ -67,7 +69,7 @@ export const physicsDomainManifest = defineCoreDomainManifest(manifestShell({
     ...PHYSICS_SHAPE_KIT_MANIFESTS,
     ...PHYSICS_MATERIAL_KIT_MANIFESTS,
     ...PHYSICS_COLLIDER_KIT_MANIFESTS,
-    ...PHYSICS_DETECTION_KIT_MANIFESTS, ...PHYSICS_CONTACT_KIT_MANIFESTS, ...PHYSICS_SOLVER_KIT_MANIFESTS,
+    ...PHYSICS_DETECTION_KIT_MANIFESTS, ...PHYSICS_CONTACT_KIT_MANIFESTS, ...PHYSICS_SOLVER_KIT_MANIFESTS, ...PHYSICS_QUERIES_KIT_MANIFESTS,
     ...PHYSICS_CONSTRAINT_KIT_MANIFESTS,
     ...PHYSICS_WORLD_KIT_MANIFESTS
   ]

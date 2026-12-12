@@ -28272,6 +28272,17 @@
       ],
       "providerLimits": "Rapier starts at step 0 on bare reattachment, which failed after four ticks. Restore the entire checkpoint on a staged host. The original 100 reset probe reproduced identical body and frame hashes. This is not a native-memory leak clearance.",
       "qualification": "The 13 policy gates require independent evidence. No matrix records changed. No immutable release or hosted checks requested."
+    },
+    "directAction": {
+      "baseline": "21fd4181",
+      "constraints": "tests/core-domains/core-physics-linear-solver.mjs covers projected spring, motor, limit, drive and distance, including torque/force and break evaluation. Five coupled rows reject. Full provider acceptance open.",
+      "contacts": "Same suite verifies reversed pair orientation, sensor swaps, fresh detection each tick and deterministic replay. Angular collision response remains open.",
+      "queries": {
+        "kits": 11,
+        "proof": "tests/core-domains/core-physics-queries.mjs",
+        "coverage": "Installed routes, 129 ray chords, tangency, finite segment sweeps, rounded corners, ties, sensors, masks and failure handling. Sphere and oriented box targets. Sphere casts only.",
+        "candidateQualified": false
+      }
     }
   }
 }

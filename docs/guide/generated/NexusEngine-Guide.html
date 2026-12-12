@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.4</strong><br>
-      Core registry SHA-256: fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf<br>
-      Guide content SHA-256: 14b87bc084e830c0f093ed20dfd2ce3ea01b52bb47c3f82791890e1483dad34f<br><br>
+      Core registry SHA-256: baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab<br>
+      Guide content SHA-256: bf0711e8ce167c9712fe99b978d51b104d630b5d1658f140e5ae8d7a504a5290<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1377,7 +1377,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf</code></p>
+<p>Registry SHA-256: <code>baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1521,6 +1521,7 @@ npm pack --dry-run --json
 <li><code>n:physics:detection</code>: Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior.</li>
 <li><code>n:physics:contact</code>: Contact witnesses, manifold orientation and deterministic contact or sensor transitions.</li>
 <li><code>n:physics:solver</code>: Bounded time stepping and translational impulse resolution.</li>
+<li><code>n:physics:queries</code>: Deterministic spatial queries over collider poses.</li>
 <li><code>n:physics:constraints</code>: Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics.</li>
 <li><code>n:physics:world</code>: Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions.</li>
 <li><code>n:policy</code>: Own product-neutral permission, guard, sandbox, and runtime safety decisions.</li>
@@ -1604,7 +1605,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf</code></p>
+<p>Registry SHA-256: <code>baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab</code></p>
 <table>
 <thead>
 <tr>
@@ -2324,6 +2325,11 @@ npm pack --dry-run --json
 <td>-</td>
 </tr>
 <tr>
+<td><code>n:physics:queries</code></td>
+<td><code>n:physics</code>, <code>physics:collider-registry</code>, <code>physics:narrow-phase</code></td>
+<td>-</td>
+</tr>
+<tr>
 <td><code>n:physics:constraints</code></td>
 <td><code>n:physics</code>, <code>physics:body-registry</code>, <code>physics:command-schema</code>, <code>physics:event-schema</code>, <code>physics:state-schema</code></td>
 <td>-</td>
@@ -2711,7 +2717,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf</code></p>
+<p>Registry SHA-256: <code>baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -3572,6 +3578,12 @@ npm pack --dry-run --json
 <td><code>n:physics:solver</code></td>
 <td><code>n:physics</code></td>
 <td>Bounded time stepping and translational impulse resolution.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:physics:queries</code></td>
+<td><code>n:physics</code></td>
+<td>Deterministic spatial queries over collider poses.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -5638,6 +5650,72 @@ npm pack --dry-run --json
 <td>Measure residual approach speeds.</td>
 </tr>
 <tr>
+<td><code>raycast-kit</code></td>
+<td><code>n:physics:queries</code></td>
+<td><code>nexusengine/domains/physics/queries/raycast</code></td>
+<td>Return the first hit on a finite ray.</td>
+</tr>
+<tr>
+<td><code>multi-raycast-kit</code></td>
+<td><code>n:physics:queries</code></td>
+<td><code>nexusengine/domains/physics/queries/multi-raycast</code></td>
+<td>Sort every ray hit by distance and collider identity.</td>
+</tr>
+<tr>
+<td><code>shapecast-kit</code></td>
+<td><code>n:physics:queries</code></td>
+<td><code>nexusengine/domains/physics/queries/shapecast</code></td>
+<td>Cast a sphere over a finite ray.</td>
+</tr>
+<tr>
+<td><code>sweep-query-kit</code></td>
+<td><code>n:physics:queries</code></td>
+<td><code>nexusengine/domains/physics/queries/sweep-query</code></td>
+<td>Sweep a sphere between endpoints.</td>
+</tr>
+<tr>
+<td><code>overlap-query-kit</code></td>
+<td><code>n:physics:queries</code></td>
+<td><code>nexusengine/domains/physics/queries/overlap-query</code></td>
+<td>Intersect a query volume against scene shapes.</td>
+</tr>
+<tr>
+<td><code>point-query-kit</code></td>
+<td><code>n:physics:queries</code></td>
+<td><code>nexusengine/domains/physics/queries/point-query</code></td>
+<td>Select colliders containing a world point.</td>
+</tr>
+<tr>
+<td><code>closest-point-query-kit</code></td>
+<td><code>n:physics:queries</code></td>
+<td><code>nexusengine/domains/physics/queries/closest-point-query</code></td>
+<td>Locate the nearest point on a solid.</td>
+</tr>
+<tr>
+<td><code>distance-query-kit</code></td>
+<td><code>n:physics:queries</code></td>
+<td><code>nexusengine/domains/physics/queries/distance-query</code></td>
+<td>Measure distance from a point to the nearest solid.</td>
+</tr>
+<tr>
+<td><code>visibility-query-kit</code></td>
+<td><code>n:physics:queries</code></td>
+<td><code>nexusengine/domains/physics/queries/visibility-query</code></td>
+<td>Check a finite segment for occlusion.</td>
+</tr>
+<tr>
+<td><code>ground-query-kit</code></td>
+<td><code>n:physics:queries</code></td>
+<td><code>nexusengine/domains/physics/queries/ground-query</code></td>
+<td>Probe downward for the nearest ground hit.</td>
+</tr>
+<tr>
+<td><code>query-filter-kit</code></td>
+<td><code>n:physics:queries</code></td>
+<td><code>nexusengine/domains/physics/queries/query-filter</code></td>
+<td>Select colliders by layer, exclusion and sensor policy.</td>
+</tr>
+<tr>
 <td><code>ball-socket-constraint-kit</code></td>
 <td><code>n:physics:constraints</code></td>
 <td><code>nexusengine/domains/physics/constraints/ball-socket</code></td>
@@ -6677,11 +6755,11 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf</code></p>
+<p>Registry SHA-256: <code>baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab</code></p>
 <ul>
-<li>Source modules: 1783</li>
-<li>Manifest-proven public atoms: 438</li>
-<li>Manifest-owned internal modules: 1261</li>
+<li>Source modules: 1798</li>
+<li>Manifest-proven public atoms: 449</li>
+<li>Manifest-owned internal modules: 1265</li>
 <li>Root contract modules: 32</li>
 <li>Optional provider modules: 52</li>
 <li>Unreviewed modules: 0</li>
@@ -13189,6 +13267,90 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/physics/queries/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/queries/kits/closest-point-query-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/queries/kits/distance-query-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/queries/kits/ground-query-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/queries/kits/multi-raycast-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/queries/kits/overlap-query-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/queries/kits/point-query-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/queries/kits/query-filter-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/queries/kits/raycast-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/queries/kits/shapecast-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/queries/kits/sweep-query-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/queries/kits/visibility-query-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/queries/queries-manifests.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/queries/queries.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/physics/shape/index.js</code></td>
 <td><code>n:physics</code></td>
 <td>manifest-owned-internal</td>
@@ -13400,6 +13562,12 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/physics/solver/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/joint-row.js</code></td>
 <td><code>n:physics</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>

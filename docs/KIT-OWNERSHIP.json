@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1261,
-    "manifestProvenPublicAtoms": 438,
+    "manifestOwnedInternalModules": 1265,
+    "manifestProvenPublicAtoms": 449,
     "optionalProviderModules": 52,
     "rootContractModules": 32,
-    "sourceModules": 1783,
+    "sourceModules": 1798,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -27820,6 +27820,572 @@
     {
       "atomic": null,
       "currentConsumers": [
+        "./domains/physics/queries"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:physics",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [
+        "./domains/physics/queries"
+      ],
+      "path": "src/core-domains/physics/queries/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "PHYSICS_QUERIES_KIT_MANIFESTS",
+        "createClosestPointQueryKit",
+        "createDistanceQueryKit",
+        "createGroundQueryKit",
+        "createMultiRaycastKit",
+        "createOverlapQueryKit",
+        "createPhysicsQueriesDomain",
+        "createPointQueryKit",
+        "createQueryFilterKit",
+        "createRaycastKit",
+        "createShapecastKit",
+        "createSweepQueryKit",
+        "createVisibilityQueryKit",
+        "physicsQueriesSubdomainManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/queries/closest-point-query"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/queries/closest-point-query"
+      ],
+      "path": "src/core-domains/physics/queries/kits/closest-point-query-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "closest-point-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "closest-point-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createClosestPointQueryKit"
+      ],
+      "responsibility": "Locate the nearest point on a solid.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/queries/distance-query"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/queries/distance-query"
+      ],
+      "path": "src/core-domains/physics/queries/kits/distance-query-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "distance-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "distance-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createDistanceQueryKit"
+      ],
+      "responsibility": "Measure distance from a point to the nearest solid.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/queries/ground-query"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/queries/ground-query"
+      ],
+      "path": "src/core-domains/physics/queries/kits/ground-query-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "ground-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "ground-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createGroundQueryKit"
+      ],
+      "responsibility": "Probe downward for the nearest ground hit.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/queries/multi-raycast"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/queries/multi-raycast"
+      ],
+      "path": "src/core-domains/physics/queries/kits/multi-raycast-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "multi-raycast-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "multi-raycast-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createMultiRaycastKit"
+      ],
+      "responsibility": "Sort every ray hit by distance and collider identity.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/queries/overlap-query"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/queries/overlap-query"
+      ],
+      "path": "src/core-domains/physics/queries/kits/overlap-query-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "overlap-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "overlap-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createOverlapQueryKit"
+      ],
+      "responsibility": "Intersect a query volume against scene shapes.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/queries/point-query"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/queries/point-query"
+      ],
+      "path": "src/core-domains/physics/queries/kits/point-query-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "point-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "point-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createPointQueryKit"
+      ],
+      "responsibility": "Select colliders containing a world point.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/queries/query-filter"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/queries/query-filter"
+      ],
+      "path": "src/core-domains/physics/queries/kits/query-filter-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "query-filter-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "query-filter-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createQueryFilterKit"
+      ],
+      "responsibility": "Select colliders by layer, exclusion and sensor policy.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/queries/raycast"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/queries/raycast"
+      ],
+      "path": "src/core-domains/physics/queries/kits/raycast-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "raycast-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "raycast-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRaycastKit"
+      ],
+      "responsibility": "Return the first hit on a finite ray.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/queries/shapecast"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/queries/shapecast"
+      ],
+      "path": "src/core-domains/physics/queries/kits/shapecast-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "shapecast-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "shapecast-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createShapecastKit"
+      ],
+      "responsibility": "Cast a sphere over a finite ray.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/queries/sweep-query"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/queries/sweep-query"
+      ],
+      "path": "src/core-domains/physics/queries/kits/sweep-query-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "sweep-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "sweep-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createSweepQueryKit"
+      ],
+      "responsibility": "Sweep a sphere between endpoints.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/queries/visibility-query"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/queries/visibility-query"
+      ],
+      "path": "src/core-domains/physics/queries/kits/visibility-query-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "visibility-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "visibility-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createVisibilityQueryKit"
+      ],
+      "responsibility": "Check a finite segment for occlusion.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:physics",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/physics/queries/queries-manifests.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "PHYSICS_QUERIES_KIT_MANIFESTS",
+        "physicsQueriesSubdomainManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:physics",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/physics/queries/queries.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "closestPointQuery",
+        "distanceQuery",
+        "groundQuery",
+        "multiRaycast",
+        "overlapQuery",
+        "pointQuery",
+        "queryFilter",
+        "raycast",
+        "shapecast",
+        "sweepQuery",
+        "visibilityQuery"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [
         "./domains/physics/shape"
       ],
       "destination": "NexusEngine Core",
@@ -28864,6 +29430,24 @@
         "createSolverIterationKit",
         "createStabilizationKit",
         "physicsSolverSubdomainManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:physics",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/physics/solver/joint-row.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "solveJointRow"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -46726,7 +47310,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf",
+  "registrySha256": "baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

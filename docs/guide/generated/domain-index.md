@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf`
+Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -144,6 +144,7 @@ Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0
 - `n:physics:detection`: Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior.
 - `n:physics:contact`: Contact witnesses, manifold orientation and deterministic contact or sensor transitions.
 - `n:physics:solver`: Bounded time stepping and translational impulse resolution.
+- `n:physics:queries`: Deterministic spatial queries over collider poses.
 - `n:physics:constraints`: Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics.
 - `n:physics:world`: Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions.
 - `n:policy`: Own product-neutral permission, guard, sandbox, and runtime safety decisions.

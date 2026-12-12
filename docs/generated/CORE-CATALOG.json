@@ -14071,6 +14071,171 @@
       ]
     },
     {
+      "domainPath": "n:physics:queries",
+      "forbiddenResponsibilities": [
+        "world mutation or provider ownership"
+      ],
+      "id": "physics-queries-domain",
+      "inputs": [
+        {
+          "description": "Physics Queries required capability.",
+          "deterministic": true,
+          "id": "n:physics",
+          "schema": null
+        },
+        {
+          "description": "Physics Queries required capability.",
+          "deterministic": true,
+          "id": "physics:narrow-phase",
+          "schema": null
+        },
+        {
+          "description": "Physics Queries required capability.",
+          "deterministic": true,
+          "id": "physics:collider-registry",
+          "schema": null
+        }
+      ],
+      "label": "Physics Queries",
+      "lifecycle": {
+        "duplicateInstall": "Return the installed Physics Queries API without duplicate state or systems.",
+        "install": "Create one Physics Queries state owner and public API.",
+        "replay": "Reapply equivalent Physics Queries inputs deterministically.",
+        "reset": "Restore the configured Physics Queries baseline.",
+        "snapshot": "Serialize Physics Queries state and descriptors."
+      },
+      "optionalDependencies": [],
+      "outputs": [
+        {
+          "description": "Physics Queries provided capability.",
+          "deterministic": true,
+          "id": "n:physics:queries",
+          "schema": null
+        },
+        {
+          "description": "Physics Queries provided capability.",
+          "deterministic": true,
+          "id": "physics:raycast",
+          "schema": null
+        },
+        {
+          "description": "Physics Queries provided capability.",
+          "deterministic": true,
+          "id": "physics:multi-raycast",
+          "schema": null
+        },
+        {
+          "description": "Physics Queries provided capability.",
+          "deterministic": true,
+          "id": "physics:shapecast",
+          "schema": null
+        },
+        {
+          "description": "Physics Queries provided capability.",
+          "deterministic": true,
+          "id": "physics:sweep-query",
+          "schema": null
+        },
+        {
+          "description": "Physics Queries provided capability.",
+          "deterministic": true,
+          "id": "physics:overlap-query",
+          "schema": null
+        },
+        {
+          "description": "Physics Queries provided capability.",
+          "deterministic": true,
+          "id": "physics:point-query",
+          "schema": null
+        },
+        {
+          "description": "Physics Queries provided capability.",
+          "deterministic": true,
+          "id": "physics:closest-point-query",
+          "schema": null
+        },
+        {
+          "description": "Physics Queries provided capability.",
+          "deterministic": true,
+          "id": "physics:distance-query",
+          "schema": null
+        },
+        {
+          "description": "Physics Queries provided capability.",
+          "deterministic": true,
+          "id": "physics:visibility-query",
+          "schema": null
+        },
+        {
+          "description": "Physics Queries provided capability.",
+          "deterministic": true,
+          "id": "physics:ground-query",
+          "schema": null
+        },
+        {
+          "description": "Physics Queries provided capability.",
+          "deterministic": true,
+          "id": "physics:query-filter",
+          "schema": null
+        }
+      ],
+      "ownedMeaning": [
+        "Deterministic spatial queries over collider poses"
+      ],
+      "ownedState": [
+        {
+          "description": "Serializable Physics Queries state and registry records.",
+          "id": "physics-queries-domain-state",
+          "owner": "physics-queries-domain",
+          "persistence": "snapshot",
+          "schema": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        }
+      ],
+      "parentDomainPath": "n:physics",
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct Physics Queries contract fixture.",
+            "deterministic": true,
+            "id": "physics-queries-domain-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Physics Queries composition fixture.",
+            "deterministic": true,
+            "id": "physics-queries-domain-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:narrow-phase"
+      ],
+      "responsibility": "Deterministic spatial queries over collider poses.",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "status": "stable-candidate",
+      "systems": [
+        {
+          "description": "Install, validate, snapshot, reset, and replay Physics Queries behavior.",
+          "deterministic": true,
+          "id": "n:physics:queries:lifecycle",
+          "schema": null
+        }
+      ]
+    },
+    {
       "domainPath": "n:physics:constraints",
       "forbiddenResponsibilities": [
         "body records or body deletion",
@@ -41766,6 +41931,799 @@
       "version": "0.0.4"
     },
     {
+      "apiName": "physicsRaycast",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:queries",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "raycast-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "raycast-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "raycast-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "n:physics:queries",
+        "physics:raycast"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:narrow-phase"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Return the first hit on a finite ray.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createRaycastKit",
+        "module": "./src/core-domains/physics/queries/kits/raycast-kit/index.js",
+        "publicSubpath": "./domains/physics/queries/raycast"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsMultiRaycast",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:queries",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "multi-raycast-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "multi-raycast-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "multi-raycast-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:multi-raycast"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:narrow-phase"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Sort every ray hit by distance and collider identity.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createMultiRaycastKit",
+        "module": "./src/core-domains/physics/queries/kits/multi-raycast-kit/index.js",
+        "publicSubpath": "./domains/physics/queries/multi-raycast"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsShapecast",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:queries",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "shapecast-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "shapecast-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "shapecast-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:shapecast"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:narrow-phase"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Cast a sphere over a finite ray.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createShapecastKit",
+        "module": "./src/core-domains/physics/queries/kits/shapecast-kit/index.js",
+        "publicSubpath": "./domains/physics/queries/shapecast"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsSweepQuery",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:queries",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "sweep-query-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "sweep-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "sweep-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:sweep-query"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:narrow-phase"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Sweep a sphere between endpoints.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createSweepQueryKit",
+        "module": "./src/core-domains/physics/queries/kits/sweep-query-kit/index.js",
+        "publicSubpath": "./domains/physics/queries/sweep-query"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsOverlapQuery",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:queries",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "overlap-query-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "overlap-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "overlap-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:overlap-query"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:narrow-phase"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Intersect a query volume against scene shapes.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createOverlapQueryKit",
+        "module": "./src/core-domains/physics/queries/kits/overlap-query-kit/index.js",
+        "publicSubpath": "./domains/physics/queries/overlap-query"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsPointQuery",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:queries",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "point-query-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "point-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "point-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:point-query"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:narrow-phase"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Select colliders containing a world point.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createPointQueryKit",
+        "module": "./src/core-domains/physics/queries/kits/point-query-kit/index.js",
+        "publicSubpath": "./domains/physics/queries/point-query"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsClosestPointQuery",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:queries",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "closest-point-query-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "closest-point-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "closest-point-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:closest-point-query"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:narrow-phase"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Locate the nearest point on a solid.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createClosestPointQueryKit",
+        "module": "./src/core-domains/physics/queries/kits/closest-point-query-kit/index.js",
+        "publicSubpath": "./domains/physics/queries/closest-point-query"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsDistanceQuery",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:queries",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "distance-query-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "distance-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "distance-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:distance-query"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:narrow-phase"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Measure distance from a point to the nearest solid.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createDistanceQueryKit",
+        "module": "./src/core-domains/physics/queries/kits/distance-query-kit/index.js",
+        "publicSubpath": "./domains/physics/queries/distance-query"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsVisibilityQuery",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:queries",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "visibility-query-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "visibility-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "visibility-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:visibility-query"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:narrow-phase"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Check a finite segment for occlusion.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createVisibilityQueryKit",
+        "module": "./src/core-domains/physics/queries/kits/visibility-query-kit/index.js",
+        "publicSubpath": "./domains/physics/queries/visibility-query"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsGroundQuery",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:queries",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "ground-query-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "ground-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "ground-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:ground-query"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:narrow-phase"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Probe downward for the nearest ground hit.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createGroundQueryKit",
+        "module": "./src/core-domains/physics/queries/kits/ground-query-kit/index.js",
+        "publicSubpath": "./domains/physics/queries/ground-query"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsQueryFilter",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:queries",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "query-filter-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "query-filter-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "query-filter-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-queries.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:query-filter"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:narrow-phase"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Select colliders by layer, exclusion and sensor policy.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createQueryFilterKit",
+        "module": "./src/core-domains/physics/queries/kits/query-filter-kit/index.js",
+        "publicSubpath": "./domains/physics/queries/query-filter"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
       "apiName": "physicsBallSocketConstraint",
       "atomic": true,
       "composes": [],
@@ -54467,6 +55425,18 @@
     "./domains/physics/material/restitution": "./src/core-domains/physics/material/kits/restitution-material-kit/index.js",
     "./domains/physics/material/surface": "./src/core-domains/physics/material/kits/surface-material-kit/index.js",
     "./domains/physics/provider-contract": "./src/core-domains/physics/contracts/kits/physics-provider-contract-kit/index.js",
+    "./domains/physics/queries": "./src/core-domains/physics/queries/index.js",
+    "./domains/physics/queries/closest-point-query": "./src/core-domains/physics/queries/kits/closest-point-query-kit/index.js",
+    "./domains/physics/queries/distance-query": "./src/core-domains/physics/queries/kits/distance-query-kit/index.js",
+    "./domains/physics/queries/ground-query": "./src/core-domains/physics/queries/kits/ground-query-kit/index.js",
+    "./domains/physics/queries/multi-raycast": "./src/core-domains/physics/queries/kits/multi-raycast-kit/index.js",
+    "./domains/physics/queries/overlap-query": "./src/core-domains/physics/queries/kits/overlap-query-kit/index.js",
+    "./domains/physics/queries/point-query": "./src/core-domains/physics/queries/kits/point-query-kit/index.js",
+    "./domains/physics/queries/query-filter": "./src/core-domains/physics/queries/kits/query-filter-kit/index.js",
+    "./domains/physics/queries/raycast": "./src/core-domains/physics/queries/kits/raycast-kit/index.js",
+    "./domains/physics/queries/shapecast": "./src/core-domains/physics/queries/kits/shapecast-kit/index.js",
+    "./domains/physics/queries/sweep-query": "./src/core-domains/physics/queries/kits/sweep-query-kit/index.js",
+    "./domains/physics/queries/visibility-query": "./src/core-domains/physics/queries/kits/visibility-query-kit/index.js",
     "./domains/physics/query-schema": "./src/core-domains/physics/contracts/kits/physics-query-schema-kit/index.js",
     "./domains/physics/shape": "./src/core-domains/physics/shape/index.js",
     "./domains/physics/shape/box": "./src/core-domains/physics/shape/kits/box-shape/index.js",
@@ -54682,7 +55652,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf",
+  "registryHash": "baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -59199,11 +60169,11 @@
     },
     {
       "path": "src/core-domains/physics/domain.manifest.js",
-      "sha256": "ed2e37009ddc562ab326038e5641c52a660f82561a64c8e79175ae30a8d3702c"
+      "sha256": "a8e99dd10b7ddced555e66f9e27024c4d7b49b73eeef6b6019d77779b33db4fe"
     },
     {
       "path": "src/core-domains/physics/index.js",
-      "sha256": "733c1390f272d3c49dd858b72b95970fb2fb34706c462fbee1818e1537e35311"
+      "sha256": "678f9f920c79961dbe816920135ddebae2eef1c19bd38e9b795490ae6e4e66b9"
     },
     {
       "path": "src/core-domains/physics/lifecycle/index.js",
@@ -59382,6 +60352,62 @@
       "sha256": "a01a62c3a39cf6842287b3af53a4b3718a1e1c855696121fc94f1703977fe5aa"
     },
     {
+      "path": "src/core-domains/physics/queries/index.js",
+      "sha256": "158a82ad9cc1c270de1bc54ae26d1f0576ad696f683f01f363c2fa5367b8e99b"
+    },
+    {
+      "path": "src/core-domains/physics/queries/kits/closest-point-query-kit/index.js",
+      "sha256": "bbca168b5370fa558dbdf1279cd1bfd1f3919044c11eb604528b339e82944a79"
+    },
+    {
+      "path": "src/core-domains/physics/queries/kits/distance-query-kit/index.js",
+      "sha256": "fc07764cba57f1692362353713fde8eadc0e5ca9499dacfa58ee78dcee5ede26"
+    },
+    {
+      "path": "src/core-domains/physics/queries/kits/ground-query-kit/index.js",
+      "sha256": "95b3464cfde7f77ddb4f99ce6019220bf8f6a08f5c3f5ae69f0b5e33051574f8"
+    },
+    {
+      "path": "src/core-domains/physics/queries/kits/multi-raycast-kit/index.js",
+      "sha256": "13e1a8e9ada534c70a83936ede4d6c7c63c7ba55413a8780f9ab486dc2616d76"
+    },
+    {
+      "path": "src/core-domains/physics/queries/kits/overlap-query-kit/index.js",
+      "sha256": "fbe4df4aa12005814ab428b2f38df024c4cd695313423c0bf7690b4c6dc482a2"
+    },
+    {
+      "path": "src/core-domains/physics/queries/kits/point-query-kit/index.js",
+      "sha256": "ddb0332bc13d97c504a694bcc7906a83baebb85e34564d614d5dbdd9f5971121"
+    },
+    {
+      "path": "src/core-domains/physics/queries/kits/query-filter-kit/index.js",
+      "sha256": "d982a04d4b54ebb200428a1ccaf4eb6e1d78fbdd02be13dda43ef2092c17ce67"
+    },
+    {
+      "path": "src/core-domains/physics/queries/kits/raycast-kit/index.js",
+      "sha256": "33dc5fe2ae09942829639bd8ecc0c95dffc18916f5615b9b0d7fa1925ab2750e"
+    },
+    {
+      "path": "src/core-domains/physics/queries/kits/shapecast-kit/index.js",
+      "sha256": "b037429ef412a1053201abb8cd064395e9f9a32901e4c687739d27d3e9994848"
+    },
+    {
+      "path": "src/core-domains/physics/queries/kits/sweep-query-kit/index.js",
+      "sha256": "76ab2c0dc34b654fa0d5bb6cd2b6b31e84471354888e52ac808b6146d2177b2b"
+    },
+    {
+      "path": "src/core-domains/physics/queries/kits/visibility-query-kit/index.js",
+      "sha256": "a6c9e9eb15f0cc0e6c120b06a1bd5e0538b1d600ff5b80fa2686566452affc67"
+    },
+    {
+      "path": "src/core-domains/physics/queries/queries-manifests.js",
+      "sha256": "3030a8e7c3a599b4e9e3b62b915daedd77f04026aca05d94268906190d687f55"
+    },
+    {
+      "path": "src/core-domains/physics/queries/queries.js",
+      "sha256": "b951a79e3291b06b516421dfa23e6f424e8c8daaed637ccc4f063472486cd533"
+    },
+    {
       "path": "src/core-domains/physics/shape/index.js",
       "sha256": "2558877c256d1617a2375177467d46bfaa737662fb52b0c9062390b985f0525b"
     },
@@ -59526,12 +60552,16 @@
       "sha256": "8608a960fc3f642284f5627edf146d15d77fde4a6a17ba4843885ae3813d2086"
     },
     {
+      "path": "src/core-domains/physics/solver/joint-row.js",
+      "sha256": "136ee00c964bf6d9fc01124c8aa3bbd76d44c5664c1a15816d824feedc280ec3"
+    },
+    {
       "path": "src/core-domains/physics/solver/kits/accumulator-kit/index.js",
       "sha256": "123ff7a1d7e20f21819ee1728ae2b23f3d0e81aeaf095d0369c6d225eff1c7f6"
     },
     {
       "path": "src/core-domains/physics/solver/kits/constraint-solver-kit/index.js",
-      "sha256": "e91a5923143c98251be799dced2a4eac4dfd8cc56bbc229c9e9996300b7c04f4"
+      "sha256": "b5902b94739fb42bd1a1cafd870a2d1146c057f959a226ea5ded478a37b0891c"
     },
     {
       "path": "src/core-domains/physics/solver/kits/contact-resolution-kit/index.js",
@@ -59579,7 +60609,7 @@
     },
     {
       "path": "src/core-domains/physics/solver/linear-solver.js",
-      "sha256": "982d13ee16ff0510df0d594472a7c072ecaeaa998e8a8db9f279cf85f5f538fb"
+      "sha256": "d2aac1d27d53888c0efa8238f5ddafab50e984c662a80e73c6b14f2a6c450d69"
     },
     {
       "path": "src/core-domains/physics/solver/solver-manifests.js",

@@ -2,7 +2,7 @@
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf`
+Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
 
 ## Domains
 
@@ -150,6 +150,7 @@ Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0
 | `n:physics:detection` | `n:physics` | Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior. | stable-candidate |
 | `n:physics:contact` | `n:physics` | Contact witnesses, manifold orientation and deterministic contact or sensor transitions. | stable-candidate |
 | `n:physics:solver` | `n:physics` | Bounded time stepping and translational impulse resolution. | stable-candidate |
+| `n:physics:queries` | `n:physics` | Deterministic spatial queries over collider poses. | stable-candidate |
 | `n:physics:constraints` | `n:physics` | Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics. | stable-candidate |
 | `n:physics:world` | `n:physics` | Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions. | stable-candidate |
 | `n:policy` | - | Own product-neutral permission, guard, sandbox, and runtime safety decisions. | stable-candidate |
@@ -497,6 +498,17 @@ Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0
 | `restitution-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/restitution-solver` | Evaluate restitution above a closing speed threshold. |
 | `stabilization-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/stabilization` | Remove small velocity noise. |
 | `solver-convergence-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/solver-convergence` | Measure residual approach speeds. |
+| `raycast-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/raycast` | Return the first hit on a finite ray. |
+| `multi-raycast-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/multi-raycast` | Sort every ray hit by distance and collider identity. |
+| `shapecast-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/shapecast` | Cast a sphere over a finite ray. |
+| `sweep-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/sweep-query` | Sweep a sphere between endpoints. |
+| `overlap-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/overlap-query` | Intersect a query volume against scene shapes. |
+| `point-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/point-query` | Select colliders containing a world point. |
+| `closest-point-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/closest-point-query` | Locate the nearest point on a solid. |
+| `distance-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/distance-query` | Measure distance from a point to the nearest solid. |
+| `visibility-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/visibility-query` | Check a finite segment for occlusion. |
+| `ground-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/ground-query` | Probe downward for the nearest ground hit. |
+| `query-filter-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/query-filter` | Select colliders by layer, exclusion and sensor policy. |
 | `ball-socket-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/ball-socket` | Normalize portable ball-socket constraint descriptors without provider or solver execution. |
 | `cone-twist-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/cone-twist` | Normalize portable cone-twist constraint descriptors without provider or solver execution. |
 | `distance-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/distance` | Normalize portable bounded-distance constraint descriptors without provider or solver execution. |
