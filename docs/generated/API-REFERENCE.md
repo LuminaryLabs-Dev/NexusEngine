@@ -2,7 +2,7 @@
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5`
+Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf`
 
 ## Domains
 
@@ -149,6 +149,7 @@ Registry SHA-256: `a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49
 | `n:physics:collider` | `n:physics` | Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records. | stable-candidate |
 | `n:physics:detection` | `n:physics` | Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior. | stable-candidate |
 | `n:physics:contact` | `n:physics` | Contact witnesses, manifold orientation and deterministic contact or sensor transitions. | stable-candidate |
+| `n:physics:solver` | `n:physics` | Bounded time stepping and translational impulse resolution. | stable-candidate |
 | `n:physics:constraints` | `n:physics` | Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics. | stable-candidate |
 | `n:physics:world` | `n:physics` | Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions. | stable-candidate |
 | `n:policy` | - | Own product-neutral permission, guard, sandbox, and runtime safety decisions. | stable-candidate |
@@ -483,6 +484,19 @@ Registry SHA-256: `a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49
 | `sensor-enter-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/sensor-enter` | Select enter transitions for sensor pairs. |
 | `sensor-stay-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/sensor-stay` | Select stay transitions for sensor pairs. |
 | `sensor-exit-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/sensor-exit` | Select exit transitions for sensor pairs. |
+| `fixed-step-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/fixed-step-solver` | Integrate a bounded fixed-step batch of linear velocities. |
+| `accumulator-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/accumulator` | Partition elapsed time into ticks, remainder and dropped time. |
+| `solver-iteration-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/solver-iteration` | Check iteration budgets. |
+| `island-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/island-solver` | Partition connected dynamic bodies without joining through static anchors. |
+| `constraint-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/constraint-solver` | Project a bilateral distance constraint. |
+| `impulse-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/impulse-solver` | Apply equal and opposite linear impulses. |
+| `sequential-impulse-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/sequential-impulse` | Sweep ordered contact rows over shared body state. |
+| `contact-resolution-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/contact-resolution` | Resolve normal and friction impulses between two bodies. |
+| `positional-correction-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/positional-correction` | Separate penetrations in proportion to inverse mass. |
+| `friction-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/friction-solver` | Clamp tangential impulses to the Coulomb bound. |
+| `restitution-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/restitution-solver` | Evaluate restitution above a closing speed threshold. |
+| `stabilization-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/stabilization` | Remove small velocity noise. |
+| `solver-convergence-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/solver-convergence` | Measure residual approach speeds. |
 | `ball-socket-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/ball-socket` | Normalize portable ball-socket constraint descriptors without provider or solver execution. |
 | `cone-twist-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/cone-twist` | Normalize portable cone-twist constraint descriptors without provider or solver execution. |
 | `distance-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/distance` | Normalize portable bounded-distance constraint descriptors without provider or solver execution. |

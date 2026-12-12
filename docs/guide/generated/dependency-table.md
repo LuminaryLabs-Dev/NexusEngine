@@ -1,6 +1,6 @@
 # Core Dependency Table
 
-Registry SHA-256: `a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5`
+Registry SHA-256: `fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -145,6 +145,7 @@ Registry SHA-256: `a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49
 | `n:physics:collider` | `n:physics`, `physics:body-registry`, `physics:command-schema`, `physics:event-schema`, `physics:material-registry`, `physics:shape-registry`, `physics:state-schema` | - |
 | `n:physics:detection` | `n:physics`, `n:physics:collider`, `n:physics:shape` | - |
 | `n:physics:contact` | `n:physics`, `physics:collision-detection-result` | - |
+| `n:physics:solver` | `n:physics`, `physics:body-registry`, `physics:contact-manifold`, `physics:distance-constraint`, `physics:material` | - |
 | `n:physics:constraints` | `n:physics`, `physics:body-registry`, `physics:command-schema`, `physics:event-schema`, `physics:state-schema` | - |
 | `n:physics:world` | `n:physics`, `physics:command-schema`, `physics:event-schema`, `physics:state-schema` | - |
 | `n:policy` | - | - |

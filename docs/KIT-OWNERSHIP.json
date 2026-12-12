@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1258,
-    "manifestProvenPublicAtoms": 425,
+    "manifestOwnedInternalModules": 1261,
+    "manifestProvenPublicAtoms": 438,
     "optionalProviderModules": 52,
     "rootContractModules": 32,
-    "sourceModules": 1767,
+    "sourceModules": 1783,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -28834,6 +28834,664 @@
     {
       "atomic": null,
       "currentConsumers": [
+        "./domains/physics/solver"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:physics",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [
+        "./domains/physics/solver"
+      ],
+      "path": "src/core-domains/physics/solver/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "PHYSICS_SOLVER_KIT_MANIFESTS",
+        "createAccumulatorKit",
+        "createConstraintSolverKit",
+        "createContactResolutionKit",
+        "createFixedStepSolverKit",
+        "createFrictionSolverKit",
+        "createImpulseSolverKit",
+        "createIslandSolverKit",
+        "createPhysicsSolverDomain",
+        "createPositionalCorrectionKit",
+        "createRestitutionSolverKit",
+        "createSequentialImpulseKit",
+        "createSolverConvergenceKit",
+        "createSolverIterationKit",
+        "createStabilizationKit",
+        "physicsSolverSubdomainManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/solver/accumulator"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/solver/accumulator"
+      ],
+      "path": "src/core-domains/physics/solver/kits/accumulator-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "accumulator-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "accumulator-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createAccumulatorKit"
+      ],
+      "responsibility": "Partition elapsed time into ticks, remainder and dropped time.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/solver/constraint-solver"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/solver/constraint-solver"
+      ],
+      "path": "src/core-domains/physics/solver/kits/constraint-solver-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "constraint-solver-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "constraint-solver-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createConstraintSolverKit"
+      ],
+      "responsibility": "Project a bilateral distance constraint.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/solver/contact-resolution"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/solver/contact-resolution"
+      ],
+      "path": "src/core-domains/physics/solver/kits/contact-resolution-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "contact-resolution-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "contact-resolution-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createContactResolutionKit"
+      ],
+      "responsibility": "Resolve normal and friction impulses between two bodies.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/solver/fixed-step-solver"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/solver/fixed-step-solver"
+      ],
+      "path": "src/core-domains/physics/solver/kits/fixed-step-solver-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "fixed-step-solver-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "fixed-step-solver-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createFixedStepSolverKit"
+      ],
+      "responsibility": "Integrate a bounded fixed-step batch of linear velocities.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/solver/friction-solver"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/solver/friction-solver"
+      ],
+      "path": "src/core-domains/physics/solver/kits/friction-solver-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "friction-solver-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "friction-solver-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createFrictionSolverKit"
+      ],
+      "responsibility": "Clamp tangential impulses to the Coulomb bound.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/solver/impulse-solver"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/solver/impulse-solver"
+      ],
+      "path": "src/core-domains/physics/solver/kits/impulse-solver-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "impulse-solver-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "impulse-solver-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createImpulseSolverKit"
+      ],
+      "responsibility": "Apply equal and opposite linear impulses.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/solver/island-solver"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/solver/island-solver"
+      ],
+      "path": "src/core-domains/physics/solver/kits/island-solver-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "island-solver-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "island-solver-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createIslandSolverKit"
+      ],
+      "responsibility": "Partition connected dynamic bodies without joining through static anchors.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/solver/positional-correction"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/solver/positional-correction"
+      ],
+      "path": "src/core-domains/physics/solver/kits/positional-correction-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "positional-correction-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "positional-correction-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createPositionalCorrectionKit"
+      ],
+      "responsibility": "Separate penetrations in proportion to inverse mass.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/solver/restitution-solver"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/solver/restitution-solver"
+      ],
+      "path": "src/core-domains/physics/solver/kits/restitution-solver-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "restitution-solver-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "restitution-solver-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRestitutionSolverKit"
+      ],
+      "responsibility": "Evaluate restitution above a closing speed threshold.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/solver/sequential-impulse"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/solver/sequential-impulse"
+      ],
+      "path": "src/core-domains/physics/solver/kits/sequential-impulse-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "sequential-impulse-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "sequential-impulse-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createSequentialImpulseKit"
+      ],
+      "responsibility": "Sweep ordered contact rows over shared body state.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/solver/solver-convergence"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/solver/solver-convergence"
+      ],
+      "path": "src/core-domains/physics/solver/kits/solver-convergence-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "solver-convergence-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "solver-convergence-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createSolverConvergenceKit"
+      ],
+      "responsibility": "Measure residual approach speeds.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/solver/solver-iteration"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/solver/solver-iteration"
+      ],
+      "path": "src/core-domains/physics/solver/kits/solver-iteration-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "solver-iteration-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "solver-iteration-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createSolverIterationKit"
+      ],
+      "responsibility": "Check iteration budgets.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/physics/solver/stabilization"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:physics",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/physics/solver/stabilization"
+      ],
+      "path": "src/core-domains/physics/solver/kits/stabilization-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "stabilization-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "stabilization-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createStabilizationKit"
+      ],
+      "responsibility": "Remove small velocity noise.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:physics",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/physics/solver/linear-solver.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "accumulator",
+        "constraintSolver",
+        "contactResolution",
+        "fixedStepSolver",
+        "frictionSolver",
+        "impulseSolver",
+        "islandSolver",
+        "positionalCorrection",
+        "restitutionSolver",
+        "sequentialImpulse",
+        "solverConvergence",
+        "solverIteration",
+        "stabilization"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:physics",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/physics/solver/solver-manifests.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "PHYSICS_SOLVER_KIT_MANIFESTS",
+        "physicsSolverSubdomainManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [
         "./domains/physics/world"
       ],
       "destination": "NexusEngine Core",
@@ -46068,7 +46726,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5",
+  "registrySha256": "fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

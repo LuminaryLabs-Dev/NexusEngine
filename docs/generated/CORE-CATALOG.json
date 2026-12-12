@@ -13880,6 +13880,197 @@
       ]
     },
     {
+      "domainPath": "n:physics:solver",
+      "forbiddenResponsibilities": [
+        "angular dynamics and native provider ownership"
+      ],
+      "id": "physics-solver-domain",
+      "inputs": [
+        {
+          "description": "Physics Solver required capability.",
+          "deterministic": true,
+          "id": "n:physics",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver required capability.",
+          "deterministic": true,
+          "id": "physics:contact-manifold",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver required capability.",
+          "deterministic": true,
+          "id": "physics:body-registry",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver required capability.",
+          "deterministic": true,
+          "id": "physics:material",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver required capability.",
+          "deterministic": true,
+          "id": "physics:distance-constraint",
+          "schema": null
+        }
+      ],
+      "label": "Physics Solver",
+      "lifecycle": {
+        "duplicateInstall": "Return the installed Physics Solver API without duplicate state or systems.",
+        "install": "Create one Physics Solver state owner and public API.",
+        "replay": "Reapply equivalent Physics Solver inputs deterministically.",
+        "reset": "Restore the configured Physics Solver baseline.",
+        "snapshot": "Serialize Physics Solver state and descriptors."
+      },
+      "optionalDependencies": [],
+      "outputs": [
+        {
+          "description": "Physics Solver provided capability.",
+          "deterministic": true,
+          "id": "n:physics:solver",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver provided capability.",
+          "deterministic": true,
+          "id": "physics:fixed-step-solver",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver provided capability.",
+          "deterministic": true,
+          "id": "physics:accumulator",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver provided capability.",
+          "deterministic": true,
+          "id": "physics:solver-iteration",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver provided capability.",
+          "deterministic": true,
+          "id": "physics:island-solver",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver provided capability.",
+          "deterministic": true,
+          "id": "physics:constraint-solver",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver provided capability.",
+          "deterministic": true,
+          "id": "physics:impulse-solver",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver provided capability.",
+          "deterministic": true,
+          "id": "physics:sequential-impulse",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver provided capability.",
+          "deterministic": true,
+          "id": "physics:contact-resolution",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver provided capability.",
+          "deterministic": true,
+          "id": "physics:positional-correction",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver provided capability.",
+          "deterministic": true,
+          "id": "physics:friction-solver",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver provided capability.",
+          "deterministic": true,
+          "id": "physics:restitution-solver",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver provided capability.",
+          "deterministic": true,
+          "id": "physics:stabilization",
+          "schema": null
+        },
+        {
+          "description": "Physics Solver provided capability.",
+          "deterministic": true,
+          "id": "physics:solver-convergence",
+          "schema": null
+        }
+      ],
+      "ownedMeaning": [
+        "Bounded time stepping and translational impulse resolution"
+      ],
+      "ownedState": [
+        {
+          "description": "Serializable Physics Solver state and registry records.",
+          "id": "physics-solver-domain-state",
+          "owner": "physics-solver-domain",
+          "persistence": "snapshot",
+          "schema": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        }
+      ],
+      "parentDomainPath": "n:physics",
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct Physics Solver contract fixture.",
+            "deterministic": true,
+            "id": "physics-solver-domain-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Physics Solver composition fixture.",
+            "deterministic": true,
+            "id": "physics-solver-domain-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "requires": [
+        "n:physics",
+        "physics:body-registry",
+        "physics:contact-manifold",
+        "physics:distance-constraint",
+        "physics:material"
+      ],
+      "responsibility": "Bounded time stepping and translational impulse resolution.",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "status": "stable-candidate",
+      "systems": [
+        {
+          "description": "Install, validate, snapshot, reset, and replay Physics Solver behavior.",
+          "deterministic": true,
+          "id": "n:physics:solver:lifecycle",
+          "schema": null
+        }
+      ]
+    },
+    {
       "domainPath": "n:physics:constraints",
       "forbiddenResponsibilities": [
         "body records or body deletion",
@@ -40612,6 +40803,969 @@
       "version": "0.0.4"
     },
     {
+      "apiName": "physicsFixedStepSolver",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:solver",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "fixed-step-solver-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "fixed-step-solver-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "fixed-step-solver-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "n:physics:solver",
+        "physics:fixed-step-solver"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:body-registry",
+        "physics:contact-manifold",
+        "physics:distance-constraint",
+        "physics:material"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Integrate a bounded fixed-step batch of linear velocities.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFixedStepSolverKit",
+        "module": "./src/core-domains/physics/solver/kits/fixed-step-solver-kit/index.js",
+        "publicSubpath": "./domains/physics/solver/fixed-step-solver"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsAccumulator",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:solver",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "accumulator-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "accumulator-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "accumulator-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:accumulator"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:body-registry",
+        "physics:contact-manifold",
+        "physics:distance-constraint",
+        "physics:material"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Partition elapsed time into ticks, remainder and dropped time.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createAccumulatorKit",
+        "module": "./src/core-domains/physics/solver/kits/accumulator-kit/index.js",
+        "publicSubpath": "./domains/physics/solver/accumulator"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsSolverIteration",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:solver",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "solver-iteration-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "solver-iteration-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "solver-iteration-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:solver-iteration"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:body-registry",
+        "physics:contact-manifold",
+        "physics:distance-constraint",
+        "physics:material"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Check iteration budgets.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createSolverIterationKit",
+        "module": "./src/core-domains/physics/solver/kits/solver-iteration-kit/index.js",
+        "publicSubpath": "./domains/physics/solver/solver-iteration"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsIslandSolver",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:solver",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "island-solver-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "island-solver-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "island-solver-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:island-solver"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:body-registry",
+        "physics:contact-manifold",
+        "physics:distance-constraint",
+        "physics:material"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Partition connected dynamic bodies without joining through static anchors.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createIslandSolverKit",
+        "module": "./src/core-domains/physics/solver/kits/island-solver-kit/index.js",
+        "publicSubpath": "./domains/physics/solver/island-solver"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsConstraintSolver",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:solver",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "constraint-solver-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "constraint-solver-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "constraint-solver-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:constraint-solver"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:body-registry",
+        "physics:contact-manifold",
+        "physics:distance-constraint",
+        "physics:material"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Project a bilateral distance constraint.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createConstraintSolverKit",
+        "module": "./src/core-domains/physics/solver/kits/constraint-solver-kit/index.js",
+        "publicSubpath": "./domains/physics/solver/constraint-solver"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsImpulseSolver",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:solver",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "impulse-solver-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "impulse-solver-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "impulse-solver-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:impulse-solver"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:body-registry",
+        "physics:contact-manifold",
+        "physics:distance-constraint",
+        "physics:material"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Apply equal and opposite linear impulses.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createImpulseSolverKit",
+        "module": "./src/core-domains/physics/solver/kits/impulse-solver-kit/index.js",
+        "publicSubpath": "./domains/physics/solver/impulse-solver"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsSequentialImpulse",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:solver",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "sequential-impulse-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "sequential-impulse-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "sequential-impulse-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:sequential-impulse"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:body-registry",
+        "physics:contact-manifold",
+        "physics:distance-constraint",
+        "physics:material"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Sweep ordered contact rows over shared body state.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createSequentialImpulseKit",
+        "module": "./src/core-domains/physics/solver/kits/sequential-impulse-kit/index.js",
+        "publicSubpath": "./domains/physics/solver/sequential-impulse"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsContactResolution",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:solver",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "contact-resolution-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "contact-resolution-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "contact-resolution-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:contact-resolution"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:body-registry",
+        "physics:contact-manifold",
+        "physics:distance-constraint",
+        "physics:material"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Resolve normal and friction impulses between two bodies.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createContactResolutionKit",
+        "module": "./src/core-domains/physics/solver/kits/contact-resolution-kit/index.js",
+        "publicSubpath": "./domains/physics/solver/contact-resolution"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsPositionalCorrection",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:solver",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "positional-correction-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "positional-correction-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "positional-correction-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:positional-correction"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:body-registry",
+        "physics:contact-manifold",
+        "physics:distance-constraint",
+        "physics:material"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Separate penetrations in proportion to inverse mass.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createPositionalCorrectionKit",
+        "module": "./src/core-domains/physics/solver/kits/positional-correction-kit/index.js",
+        "publicSubpath": "./domains/physics/solver/positional-correction"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsFrictionSolver",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:solver",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "friction-solver-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "friction-solver-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "friction-solver-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:friction-solver"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:body-registry",
+        "physics:contact-manifold",
+        "physics:distance-constraint",
+        "physics:material"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Clamp tangential impulses to the Coulomb bound.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFrictionSolverKit",
+        "module": "./src/core-domains/physics/solver/kits/friction-solver-kit/index.js",
+        "publicSubpath": "./domains/physics/solver/friction-solver"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsRestitutionSolver",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:solver",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "restitution-solver-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "restitution-solver-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "restitution-solver-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:restitution-solver"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:body-registry",
+        "physics:contact-manifold",
+        "physics:distance-constraint",
+        "physics:material"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Evaluate restitution above a closing speed threshold.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createRestitutionSolverKit",
+        "module": "./src/core-domains/physics/solver/kits/restitution-solver-kit/index.js",
+        "publicSubpath": "./domains/physics/solver/restitution-solver"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsStabilization",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:solver",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "stabilization-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "stabilization-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "stabilization-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:stabilization"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:body-registry",
+        "physics:contact-manifold",
+        "physics:distance-constraint",
+        "physics:material"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Remove small velocity noise.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createStabilizationKit",
+        "module": "./src/core-domains/physics/solver/kits/stabilization-kit/index.js",
+        "publicSubpath": "./domains/physics/solver/stabilization"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsSolverConvergence",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:solver",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "solver-convergence-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "solver-convergence-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "solver-convergence-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-physics-linear-solver.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:solver-convergence"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:body-registry",
+        "physics:contact-manifold",
+        "physics:distance-constraint",
+        "physics:material"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Measure residual approach speeds.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createSolverConvergenceKit",
+        "module": "./src/core-domains/physics/solver/kits/solver-convergence-kit/index.js",
+        "publicSubpath": "./domains/physics/solver/solver-convergence"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
       "apiName": "physicsBallSocketConstraint",
       "atomic": true,
       "composes": [],
@@ -53329,6 +54483,20 @@
     "./domains/physics/shape/sphere": "./src/core-domains/physics/shape/kits/sphere-shape/index.js",
     "./domains/physics/shape/triangle-mesh": "./src/core-domains/physics/shape/kits/triangle-mesh-shape/index.js",
     "./domains/physics/shape/validation": "./src/core-domains/physics/shape/kits/shape-validation/index.js",
+    "./domains/physics/solver": "./src/core-domains/physics/solver/index.js",
+    "./domains/physics/solver/accumulator": "./src/core-domains/physics/solver/kits/accumulator-kit/index.js",
+    "./domains/physics/solver/constraint-solver": "./src/core-domains/physics/solver/kits/constraint-solver-kit/index.js",
+    "./domains/physics/solver/contact-resolution": "./src/core-domains/physics/solver/kits/contact-resolution-kit/index.js",
+    "./domains/physics/solver/fixed-step-solver": "./src/core-domains/physics/solver/kits/fixed-step-solver-kit/index.js",
+    "./domains/physics/solver/friction-solver": "./src/core-domains/physics/solver/kits/friction-solver-kit/index.js",
+    "./domains/physics/solver/impulse-solver": "./src/core-domains/physics/solver/kits/impulse-solver-kit/index.js",
+    "./domains/physics/solver/island-solver": "./src/core-domains/physics/solver/kits/island-solver-kit/index.js",
+    "./domains/physics/solver/positional-correction": "./src/core-domains/physics/solver/kits/positional-correction-kit/index.js",
+    "./domains/physics/solver/restitution-solver": "./src/core-domains/physics/solver/kits/restitution-solver-kit/index.js",
+    "./domains/physics/solver/sequential-impulse": "./src/core-domains/physics/solver/kits/sequential-impulse-kit/index.js",
+    "./domains/physics/solver/solver-convergence": "./src/core-domains/physics/solver/kits/solver-convergence-kit/index.js",
+    "./domains/physics/solver/solver-iteration": "./src/core-domains/physics/solver/kits/solver-iteration-kit/index.js",
+    "./domains/physics/solver/stabilization": "./src/core-domains/physics/solver/kits/stabilization-kit/index.js",
     "./domains/physics/state-schema": "./src/core-domains/physics/contracts/kits/physics-state-schema-kit/index.js",
     "./domains/physics/world": "./src/core-domains/physics/world/index.js",
     "./domains/physics/world/force-field": "./src/core-domains/physics/world/kits/force-field-kit/index.js",
@@ -53514,7 +54682,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5",
+  "registryHash": "fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -58031,11 +59199,11 @@
     },
     {
       "path": "src/core-domains/physics/domain.manifest.js",
-      "sha256": "bd495f55b27402c28011bf714a3bb1a8e9f463b659801200dd5ab284b6322661"
+      "sha256": "ed2e37009ddc562ab326038e5641c52a660f82561a64c8e79175ae30a8d3702c"
     },
     {
       "path": "src/core-domains/physics/index.js",
-      "sha256": "cbf8f494675e08f28b83082a0a6e3cfca6f87066c694061e534da96976fdc5b3"
+      "sha256": "733c1390f272d3c49dd858b72b95970fb2fb34706c462fbee1818e1537e35311"
     },
     {
       "path": "src/core-domains/physics/lifecycle/index.js",
@@ -58352,6 +59520,70 @@
     {
       "path": "src/core-domains/physics/shape/subdomain.manifest.js",
       "sha256": "db924147b8036942a9cc38877e3af3cd436db81fdb729664fecc65795e69e9ee"
+    },
+    {
+      "path": "src/core-domains/physics/solver/index.js",
+      "sha256": "8608a960fc3f642284f5627edf146d15d77fde4a6a17ba4843885ae3813d2086"
+    },
+    {
+      "path": "src/core-domains/physics/solver/kits/accumulator-kit/index.js",
+      "sha256": "123ff7a1d7e20f21819ee1728ae2b23f3d0e81aeaf095d0369c6d225eff1c7f6"
+    },
+    {
+      "path": "src/core-domains/physics/solver/kits/constraint-solver-kit/index.js",
+      "sha256": "e91a5923143c98251be799dced2a4eac4dfd8cc56bbc229c9e9996300b7c04f4"
+    },
+    {
+      "path": "src/core-domains/physics/solver/kits/contact-resolution-kit/index.js",
+      "sha256": "3d5451e5ce2b1892e794c85a2b744e32b9d10b7e979a6ea755aae6478e9de4f6"
+    },
+    {
+      "path": "src/core-domains/physics/solver/kits/fixed-step-solver-kit/index.js",
+      "sha256": "ce5b795d70ede14cf72ec3420e7eb90d69d3ede6fc021af1f5b88043d86a1147"
+    },
+    {
+      "path": "src/core-domains/physics/solver/kits/friction-solver-kit/index.js",
+      "sha256": "3c825af2b39758bc8e22837e9961ccc7ce4500178021307c7e193c6cdfa1c522"
+    },
+    {
+      "path": "src/core-domains/physics/solver/kits/impulse-solver-kit/index.js",
+      "sha256": "ee6047d505d750aa1be7916f3ca72419f9aa577286b9cc32a47892480f0d3bb8"
+    },
+    {
+      "path": "src/core-domains/physics/solver/kits/island-solver-kit/index.js",
+      "sha256": "e83614e95cdda868fc6009a9701731a8987d29509b52f276ac477f2e3ef3ebfc"
+    },
+    {
+      "path": "src/core-domains/physics/solver/kits/positional-correction-kit/index.js",
+      "sha256": "757ea409f9918726d9ef2b138cb2978388ea12eb2d6a0aae0e812bba1a758984"
+    },
+    {
+      "path": "src/core-domains/physics/solver/kits/restitution-solver-kit/index.js",
+      "sha256": "ff2daa4dd9da3c19c177b91a1098f161d5ab42efb2fec4bc2d5f1442469594ed"
+    },
+    {
+      "path": "src/core-domains/physics/solver/kits/sequential-impulse-kit/index.js",
+      "sha256": "204ef418ef4f4388aa4aea34a218280efdd3adb9917fe621af6b5580206fbf49"
+    },
+    {
+      "path": "src/core-domains/physics/solver/kits/solver-convergence-kit/index.js",
+      "sha256": "934a29ae08c007c317487d4e0ddaa72bf6f9a1f8c5de5f4acc38041dd036605f"
+    },
+    {
+      "path": "src/core-domains/physics/solver/kits/solver-iteration-kit/index.js",
+      "sha256": "078f144149bcb124cf8e1367cf506a34d730d656d5bcebb1af95859807f01261"
+    },
+    {
+      "path": "src/core-domains/physics/solver/kits/stabilization-kit/index.js",
+      "sha256": "7d05b5aa94ef5c3892fc272f7b55f976edfd5c83ee8cefceea9c334126e5aff0"
+    },
+    {
+      "path": "src/core-domains/physics/solver/linear-solver.js",
+      "sha256": "982d13ee16ff0510df0d594472a7c072ecaeaa998e8a8db9f279cf85f5f538fb"
+    },
+    {
+      "path": "src/core-domains/physics/solver/solver-manifests.js",
+      "sha256": "b0e946ab5deb2c9c3546900a85e855e42605ebbd87a6ef8726d3f38fc76eaf06"
     },
     {
       "path": "src/core-domains/physics/world/index.js",

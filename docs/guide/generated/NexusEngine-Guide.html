@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.4</strong><br>
-      Core registry SHA-256: a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5<br>
-      Guide content SHA-256: 9eb3bf51ec34f17c7915fb0f1b74ea80a6d0b4c1d08c17459e239e016bff6af8<br><br>
+      Core registry SHA-256: fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf<br>
+      Guide content SHA-256: 14b87bc084e830c0f093ed20dfd2ce3ea01b52bb47c3f82791890e1483dad34f<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1377,7 +1377,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5</code></p>
+<p>Registry SHA-256: <code>fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1520,6 +1520,7 @@ npm pack --dry-run --json
 <li><code>n:physics:collider</code>: Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records.</li>
 <li><code>n:physics:detection</code>: Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior.</li>
 <li><code>n:physics:contact</code>: Contact witnesses, manifold orientation and deterministic contact or sensor transitions.</li>
+<li><code>n:physics:solver</code>: Bounded time stepping and translational impulse resolution.</li>
 <li><code>n:physics:constraints</code>: Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics.</li>
 <li><code>n:physics:world</code>: Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions.</li>
 <li><code>n:policy</code>: Own product-neutral permission, guard, sandbox, and runtime safety decisions.</li>
@@ -1603,7 +1604,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5</code></p>
+<p>Registry SHA-256: <code>fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf</code></p>
 <table>
 <thead>
 <tr>
@@ -2318,6 +2319,11 @@ npm pack --dry-run --json
 <td>-</td>
 </tr>
 <tr>
+<td><code>n:physics:solver</code></td>
+<td><code>n:physics</code>, <code>physics:body-registry</code>, <code>physics:contact-manifold</code>, <code>physics:distance-constraint</code>, <code>physics:material</code></td>
+<td>-</td>
+</tr>
+<tr>
 <td><code>n:physics:constraints</code></td>
 <td><code>n:physics</code>, <code>physics:body-registry</code>, <code>physics:command-schema</code>, <code>physics:event-schema</code>, <code>physics:state-schema</code></td>
 <td>-</td>
@@ -2705,7 +2711,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5</code></p>
+<p>Registry SHA-256: <code>fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -3560,6 +3566,12 @@ npm pack --dry-run --json
 <td><code>n:physics:contact</code></td>
 <td><code>n:physics</code></td>
 <td>Contact witnesses, manifold orientation and deterministic contact or sensor transitions.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:physics:solver</code></td>
+<td><code>n:physics</code></td>
+<td>Bounded time stepping and translational impulse resolution.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -5548,6 +5560,84 @@ npm pack --dry-run --json
 <td>Select exit transitions for sensor pairs.</td>
 </tr>
 <tr>
+<td><code>fixed-step-solver-kit</code></td>
+<td><code>n:physics:solver</code></td>
+<td><code>nexusengine/domains/physics/solver/fixed-step-solver</code></td>
+<td>Integrate a bounded fixed-step batch of linear velocities.</td>
+</tr>
+<tr>
+<td><code>accumulator-kit</code></td>
+<td><code>n:physics:solver</code></td>
+<td><code>nexusengine/domains/physics/solver/accumulator</code></td>
+<td>Partition elapsed time into ticks, remainder and dropped time.</td>
+</tr>
+<tr>
+<td><code>solver-iteration-kit</code></td>
+<td><code>n:physics:solver</code></td>
+<td><code>nexusengine/domains/physics/solver/solver-iteration</code></td>
+<td>Check iteration budgets.</td>
+</tr>
+<tr>
+<td><code>island-solver-kit</code></td>
+<td><code>n:physics:solver</code></td>
+<td><code>nexusengine/domains/physics/solver/island-solver</code></td>
+<td>Partition connected dynamic bodies without joining through static anchors.</td>
+</tr>
+<tr>
+<td><code>constraint-solver-kit</code></td>
+<td><code>n:physics:solver</code></td>
+<td><code>nexusengine/domains/physics/solver/constraint-solver</code></td>
+<td>Project a bilateral distance constraint.</td>
+</tr>
+<tr>
+<td><code>impulse-solver-kit</code></td>
+<td><code>n:physics:solver</code></td>
+<td><code>nexusengine/domains/physics/solver/impulse-solver</code></td>
+<td>Apply equal and opposite linear impulses.</td>
+</tr>
+<tr>
+<td><code>sequential-impulse-kit</code></td>
+<td><code>n:physics:solver</code></td>
+<td><code>nexusengine/domains/physics/solver/sequential-impulse</code></td>
+<td>Sweep ordered contact rows over shared body state.</td>
+</tr>
+<tr>
+<td><code>contact-resolution-kit</code></td>
+<td><code>n:physics:solver</code></td>
+<td><code>nexusengine/domains/physics/solver/contact-resolution</code></td>
+<td>Resolve normal and friction impulses between two bodies.</td>
+</tr>
+<tr>
+<td><code>positional-correction-kit</code></td>
+<td><code>n:physics:solver</code></td>
+<td><code>nexusengine/domains/physics/solver/positional-correction</code></td>
+<td>Separate penetrations in proportion to inverse mass.</td>
+</tr>
+<tr>
+<td><code>friction-solver-kit</code></td>
+<td><code>n:physics:solver</code></td>
+<td><code>nexusengine/domains/physics/solver/friction-solver</code></td>
+<td>Clamp tangential impulses to the Coulomb bound.</td>
+</tr>
+<tr>
+<td><code>restitution-solver-kit</code></td>
+<td><code>n:physics:solver</code></td>
+<td><code>nexusengine/domains/physics/solver/restitution-solver</code></td>
+<td>Evaluate restitution above a closing speed threshold.</td>
+</tr>
+<tr>
+<td><code>stabilization-kit</code></td>
+<td><code>n:physics:solver</code></td>
+<td><code>nexusengine/domains/physics/solver/stabilization</code></td>
+<td>Remove small velocity noise.</td>
+</tr>
+<tr>
+<td><code>solver-convergence-kit</code></td>
+<td><code>n:physics:solver</code></td>
+<td><code>nexusengine/domains/physics/solver/solver-convergence</code></td>
+<td>Measure residual approach speeds.</td>
+</tr>
+<tr>
 <td><code>ball-socket-constraint-kit</code></td>
 <td><code>n:physics:constraints</code></td>
 <td><code>nexusengine/domains/physics/constraints/ball-socket</code></td>
@@ -6587,11 +6677,11 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5</code></p>
+<p>Registry SHA-256: <code>fcb7d1e011bd52db7078788e85e5757f3f9f93f140d028d58283f8b9a86c0ddf</code></p>
 <ul>
-<li>Source modules: 1767</li>
-<li>Manifest-proven public atoms: 425</li>
-<li>Manifest-owned internal modules: 1258</li>
+<li>Source modules: 1783</li>
+<li>Manifest-proven public atoms: 438</li>
+<li>Manifest-owned internal modules: 1261</li>
 <li>Root contract modules: 32</li>
 <li>Optional provider modules: 52</li>
 <li>Unreviewed modules: 0</li>
@@ -13304,6 +13394,102 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/physics/shape/subdomain.manifest.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/kits/accumulator-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/kits/constraint-solver-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/kits/contact-resolution-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/kits/fixed-step-solver-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/kits/friction-solver-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/kits/impulse-solver-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/kits/island-solver-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/kits/positional-correction-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/kits/restitution-solver-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/kits/sequential-impulse-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/kits/solver-convergence-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/kits/solver-iteration-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/kits/stabilization-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/linear-solver.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/solver-manifests.js</code></td>
 <td><code>n:physics</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>

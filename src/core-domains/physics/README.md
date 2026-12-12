@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:physics`
 - Status: `stable-candidate`
-- Registry SHA-256: `8fd1786fa6a296a4eda6e142358ea282e62d98c90b5f0482768d5adc04b52e25`
+- Registry SHA-256: `b3f2f1b1bfdb5f54cce331a50d4f90683fe4c9f9c59f60e56f1a4bbb1b0be249`
 - Public entry: `nexusengine/domains/physics`
 
 ## Responsibility
@@ -36,6 +36,7 @@ Own the canonical backend-neutral Physics boundary and compose its atomic capabi
 | `n:physics:collider` | Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records. |
 | `n:physics:detection` | Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior. |
 | `n:physics:contact` | Contact witnesses, manifold orientation and deterministic contact or sensor transitions. |
+| `n:physics:solver` | Bounded time stepping and translational impulse resolution. |
 | `n:physics:constraints` | Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics. |
 | `n:physics:world` | Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions. |
 
@@ -123,6 +124,19 @@ Own the canonical backend-neutral Physics boundary and compose its atomic capabi
 | `sensor-enter-kit` | `nexusengine/domains/physics/contact/sensor-enter` | Select enter transitions for sensor pairs. |
 | `sensor-stay-kit` | `nexusengine/domains/physics/contact/sensor-stay` | Select stay transitions for sensor pairs. |
 | `sensor-exit-kit` | `nexusengine/domains/physics/contact/sensor-exit` | Select exit transitions for sensor pairs. |
+| `fixed-step-solver-kit` | `nexusengine/domains/physics/solver/fixed-step-solver` | Integrate a bounded fixed-step batch of linear velocities. |
+| `accumulator-kit` | `nexusengine/domains/physics/solver/accumulator` | Partition elapsed time into ticks, remainder and dropped time. |
+| `solver-iteration-kit` | `nexusengine/domains/physics/solver/solver-iteration` | Check iteration budgets. |
+| `island-solver-kit` | `nexusengine/domains/physics/solver/island-solver` | Partition connected dynamic bodies without joining through static anchors. |
+| `constraint-solver-kit` | `nexusengine/domains/physics/solver/constraint-solver` | Project a bilateral distance constraint. |
+| `impulse-solver-kit` | `nexusengine/domains/physics/solver/impulse-solver` | Apply equal and opposite linear impulses. |
+| `sequential-impulse-kit` | `nexusengine/domains/physics/solver/sequential-impulse` | Sweep ordered contact rows over shared body state. |
+| `contact-resolution-kit` | `nexusengine/domains/physics/solver/contact-resolution` | Resolve normal and friction impulses between two bodies. |
+| `positional-correction-kit` | `nexusengine/domains/physics/solver/positional-correction` | Separate penetrations in proportion to inverse mass. |
+| `friction-solver-kit` | `nexusengine/domains/physics/solver/friction-solver` | Clamp tangential impulses to the Coulomb bound. |
+| `restitution-solver-kit` | `nexusengine/domains/physics/solver/restitution-solver` | Evaluate restitution above a closing speed threshold. |
+| `stabilization-kit` | `nexusengine/domains/physics/solver/stabilization` | Remove small velocity noise. |
+| `solver-convergence-kit` | `nexusengine/domains/physics/solver/solver-convergence` | Measure residual approach speeds. |
 | `ball-socket-constraint-kit` | `nexusengine/domains/physics/constraints/ball-socket` | Normalize portable ball-socket constraint descriptors without provider or solver execution. |
 | `cone-twist-constraint-kit` | `nexusengine/domains/physics/constraints/cone-twist` | Normalize portable cone-twist constraint descriptors without provider or solver execution. |
 | `distance-constraint-kit` | `nexusengine/domains/physics/constraints/distance` | Normalize portable bounded-distance constraint descriptors without provider or solver execution. |
