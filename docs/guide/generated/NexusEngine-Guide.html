@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.4</strong><br>
-      Core registry SHA-256: 0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8<br>
-      Guide content SHA-256: 788ff4bf16d9811b0ff2b31bd5435f76ae550e822b8bc296b444094bf75caf03<br><br>
+      Core registry SHA-256: c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c<br>
+      Guide content SHA-256: 2089b45dfaf99156acd5e60c6dd3abae9a97de7a7a04eebe028ee3bdc20ab651<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1377,7 +1377,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8</code></p>
+<p>Registry SHA-256: <code>c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1522,6 +1522,7 @@ npm pack --dry-run --json
 <li><code>n:physics:contact</code>: Contact witnesses, manifold orientation and deterministic contact or sensor transitions.</li>
 <li><code>n:physics:solver</code>: Bounded time stepping and translational impulse resolution.</li>
 <li><code>n:physics:queries</code>: Deterministic spatial queries over collider poses.</li>
+<li><code>n:physics:surfaces</code>: Surface interaction and fluid response.</li>
 <li><code>n:physics:constraints</code>: Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics.</li>
 <li><code>n:physics:world</code>: Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions.</li>
 <li><code>n:policy</code>: Own product-neutral permission, guard, sandbox, and runtime safety decisions.</li>
@@ -1544,6 +1545,8 @@ npm pack --dry-run --json
 <li><code>n:render:shader</code>: Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links.</li>
 <li><code>n:render:geometry</code>: Indexed triangle data, layout validation and deformation inputs.</li>
 <li><code>n:render:lighting</code>: Evaluate material lighting, light sets and shadow visibility.</li>
+<li><code>n:render:frame</code>: Sequence frame submission and device recovery.</li>
+<li><code>n:render:scene</code>: Order scene instances and build draw batches.</li>
 <li><code>n:render:pipeline</code>: Validate rendering state and order attachment execution.</li>
 <li><code>n:render:batch</code>: Own portable rendering batch state and validation.</li>
 <li><code>n:render:execution</code>: Own realization-family semantics for portable Render work.</li>
@@ -1606,7 +1609,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8</code></p>
+<p>Registry SHA-256: <code>c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c</code></p>
 <table>
 <thead>
 <tr>
@@ -2331,6 +2334,11 @@ npm pack --dry-run --json
 <td>-</td>
 </tr>
 <tr>
+<td><code>n:physics:surfaces</code></td>
+<td><code>n:physics</code>, <code>physics:collider-registry</code>, <code>physics:ground-query</code>, <code>physics:world</code></td>
+<td>-</td>
+</tr>
+<tr>
 <td><code>n:physics:constraints</code></td>
 <td><code>n:physics</code>, <code>physics:body-registry</code>, <code>physics:command-schema</code>, <code>physics:event-schema</code>, <code>physics:state-schema</code></td>
 <td>-</td>
@@ -2438,6 +2446,16 @@ npm pack --dry-run --json
 <tr>
 <td><code>n:render:lighting</code></td>
 <td><code>n:render</code>, <code>render:material-parameter</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:render:frame</code></td>
+<td><code>n:render</code>, <code>render:frame-schema</code>, <code>render:render-graph</code>, <code>render:surface</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:render:scene</code></td>
+<td><code>n:render</code>, <code>n:render:batch</code>, <code>render:light-binding</code>, <code>render:mesh-resource</code></td>
 <td>-</td>
 </tr>
 <tr>
@@ -2723,7 +2741,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8</code></p>
+<p>Registry SHA-256: <code>c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -3593,6 +3611,12 @@ npm pack --dry-run --json
 <td>stable-candidate</td>
 </tr>
 <tr>
+<td><code>n:physics:surfaces</code></td>
+<td><code>n:physics</code></td>
+<td>Surface interaction and fluid response.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
 <td><code>n:physics:constraints</code></td>
 <td><code>n:physics</code></td>
 <td>Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics.</td>
@@ -3722,6 +3746,18 @@ npm pack --dry-run --json
 <td><code>n:render:lighting</code></td>
 <td><code>n:render</code></td>
 <td>Evaluate material lighting, light sets and shadow visibility.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:render:frame</code></td>
+<td><code>n:render</code></td>
+<td>Sequence frame submission and device recovery.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:render:scene</code></td>
+<td><code>n:render</code></td>
+<td>Order scene instances and build draw batches.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -5728,6 +5764,60 @@ npm pack --dry-run --json
 <td>Select colliders by layer, exclusion and sensor policy.</td>
 </tr>
 <tr>
+<td><code>ground-contact-kit</code></td>
+<td><code>n:physics:surfaces</code></td>
+<td><code>nexusengine/domains/physics/surfaces/ground-contact</code></td>
+<td>Probe downward for support within reach.</td>
+</tr>
+<tr>
+<td><code>slope-contact-kit</code></td>
+<td><code>n:physics:surfaces</code></td>
+<td><code>nexusengine/domains/physics/surfaces/slope-contact</code></td>
+<td>Measure walkable slope relative to world up.</td>
+</tr>
+<tr>
+<td><code>terrain-collision-kit</code></td>
+<td><code>n:physics:surfaces</code></td>
+<td><code>nexusengine/domains/physics/surfaces/terrain-collision</code></td>
+<td>Adapt a World terrain sample to a support contact.</td>
+</tr>
+<tr>
+<td><code>heightfield-collision-kit</code></td>
+<td><code>n:physics:surfaces</code></td>
+<td><code>nexusengine/domains/physics/surfaces/heightfield-collision</code></td>
+<td>Interpolate a triangulated heightfield cell.</td>
+</tr>
+<tr>
+<td><code>mesh-surface-contact-kit</code></td>
+<td><code>n:physics:surfaces</code></td>
+<td><code>nexusengine/domains/physics/surfaces/mesh-surface-contact</code></td>
+<td>Find the highest triangle beneath a point.</td>
+</tr>
+<tr>
+<td><code>water-contact-kit</code></td>
+<td><code>n:physics:surfaces</code></td>
+<td><code>nexusengine/domains/physics/surfaces/water-contact</code></td>
+<td>Compute submerged height from World water samples.</td>
+</tr>
+<tr>
+<td><code>buoyancy-query-kit</code></td>
+<td><code>n:physics:surfaces</code></td>
+<td><code>nexusengine/domains/physics/surfaces/buoyancy-query</code></td>
+<td>Evaluate displaced fluid lift.</td>
+</tr>
+<tr>
+<td><code>drag-response-kit</code></td>
+<td><code>n:physics:surfaces</code></td>
+<td><code>nexusengine/domains/physics/surfaces/drag-response</code></td>
+<td>Damp motion relative to a fluid current.</td>
+</tr>
+<tr>
+<td><code>surface-classification-kit</code></td>
+<td><code>n:physics:surfaces</code></td>
+<td><code>nexusengine/domains/physics/surfaces/surface-classification</code></td>
+<td>Classify terrain support and immersion.</td>
+</tr>
+<tr>
 <td><code>ball-socket-constraint-kit</code></td>
 <td><code>n:physics:constraints</code></td>
 <td><code>nexusengine/domains/physics/constraints/ball-socket</code></td>
@@ -6466,6 +6556,144 @@ npm pack --dry-run --json
 <td>Cull lights against bounding spheres.</td>
 </tr>
 <tr>
+<td><code>frame-lifecycle-kit</code></td>
+<td><code>n:render:frame</code></td>
+<td><code>nexusengine/domains/render/frame/frame-lifecycle</code></td>
+<td>Validate frame state transitions.</td>
+</tr>
+<tr>
+<td><code>frame-request-kit</code></td>
+<td><code>n:render:frame</code></td>
+<td><code>nexusengine/domains/render/frame/frame-request</code></td>
+<td>Normalize a frame request.</td>
+</tr>
+<tr>
+<td><code>frame-context-kit</code></td>
+<td><code>n:render:frame</code></td>
+<td><code>nexusengine/domains/render/frame/frame-context</code></td>
+<td>Acquire a frame within a device generation.</td>
+</tr>
+<tr>
+<td><code>frame-command-kit</code></td>
+<td><code>n:render:frame</code></td>
+<td><code>nexusengine/domains/render/frame/frame-command</code></td>
+<td>Record an ordered draw command.</td>
+</tr>
+<tr>
+<td><code>frame-timing-kit</code></td>
+<td><code>n:render:frame</code></td>
+<td><code>nexusengine/domains/render/frame/frame-timing</code></td>
+<td>Calculate elapsed frame time.</td>
+</tr>
+<tr>
+<td><code>frame-pacing-kit</code></td>
+<td><code>n:render:frame</code></td>
+<td><code>nexusengine/domains/render/frame/frame-pacing</code></td>
+<td>Compute a presentation deadline.</td>
+</tr>
+<tr>
+<td><code>frame-budget-kit</code></td>
+<td><code>n:render:frame</code></td>
+<td><code>nexusengine/domains/render/frame/frame-budget</code></td>
+<td>Measure overrun against a refresh rate.</td>
+</tr>
+<tr>
+<td><code>frame-fence-kit</code></td>
+<td><code>n:render:frame</code></td>
+<td><code>nexusengine/domains/render/frame/frame-fence</code></td>
+<td>Reject a stale completion fence.</td>
+</tr>
+<tr>
+<td><code>frame-submit-kit</code></td>
+<td><code>n:render:frame</code></td>
+<td><code>nexusengine/domains/render/frame/frame-submit</code></td>
+<td>Seal a frame for submission.</td>
+</tr>
+<tr>
+<td><code>frame-present-kit</code></td>
+<td><code>n:render:frame</code></td>
+<td><code>nexusengine/domains/render/frame/frame-present</code></td>
+<td>Present a completed frame once.</td>
+</tr>
+<tr>
+<td><code>context-loss-kit</code></td>
+<td><code>n:render:frame</code></td>
+<td><code>nexusengine/domains/render/frame/context-loss</code></td>
+<td>Invalidate work on a lost device.</td>
+</tr>
+<tr>
+<td><code>frame-recovery-kit</code></td>
+<td><code>n:render:frame</code></td>
+<td><code>nexusengine/domains/render/frame/frame-recovery</code></td>
+<td>Recover a lost context with a fresh generation.</td>
+</tr>
+<tr>
+<td><code>scene-render-state-kit</code></td>
+<td><code>n:render:scene</code></td>
+<td><code>nexusengine/domains/render/scene/scene-render-state</code></td>
+<td>Apply a validated scene delta.</td>
+</tr>
+<tr>
+<td><code>scene-instance-kit</code></td>
+<td><code>n:render:scene</code></td>
+<td><code>nexusengine/domains/render/scene/scene-instance</code></td>
+<td>Validate one drawable instance.</td>
+</tr>
+<tr>
+<td><code>scene-layer-kit</code></td>
+<td><code>n:render:scene</code></td>
+<td><code>nexusengine/domains/render/scene/scene-layer</code></td>
+<td>Select a layer by name.</td>
+</tr>
+<tr>
+<td><code>scene-sort-kit</code></td>
+<td><code>n:render:scene</code></td>
+<td><code>nexusengine/domains/render/scene/scene-sort</code></td>
+<td>Order opaque and transparent scene content.</td>
+</tr>
+<tr>
+<td><code>scene-batch-kit</code></td>
+<td><code>n:render:scene</code></td>
+<td><code>nexusengine/domains/render/scene/scene-batch</code></td>
+<td>Build ordered draw groups.</td>
+</tr>
+<tr>
+<td><code>instance-batch-kit</code></td>
+<td><code>n:render:scene</code></td>
+<td><code>nexusengine/domains/render/scene/instance-batch</code></td>
+<td>Flush a compatible group through the batch service.</td>
+</tr>
+<tr>
+<td><code>static-batch-kit</code></td>
+<td><code>n:render:scene</code></td>
+<td><code>nexusengine/domains/render/scene/static-batch</code></td>
+<td>Select static instances.</td>
+</tr>
+<tr>
+<td><code>dynamic-batch-kit</code></td>
+<td><code>n:render:scene</code></td>
+<td><code>nexusengine/domains/render/scene/dynamic-batch</code></td>
+<td>Select moving instances.</td>
+</tr>
+<tr>
+<td><code>transparent-sort-kit</code></td>
+<td><code>n:render:scene</code></td>
+<td><code>nexusengine/domains/render/scene/transparent-sort</code></td>
+<td>Order translucent instances back to front.</td>
+</tr>
+<tr>
+<td><code>opaque-sort-kit</code></td>
+<td><code>n:render:scene</code></td>
+<td><code>nexusengine/domains/render/scene/opaque-sort</code></td>
+<td>Order opaque instances front to back.</td>
+</tr>
+<tr>
+<td><code>render-order-kit</code></td>
+<td><code>n:render:scene</code></td>
+<td><code>nexusengine/domains/render/scene/render-order</code></td>
+<td>Resolve layer priority and transparency order.</td>
+</tr>
+<tr>
 <td><code>render-pass-kit</code></td>
 <td><code>n:render:pipeline</code></td>
 <td><code>nexusengine/domains/render/pipeline/render-pass</code></td>
@@ -6935,11 +7163,11 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8</code></p>
+<p>Registry SHA-256: <code>c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c</code></p>
 <ul>
-<li>Source modules: 1833</li>
-<li>Manifest-proven public atoms: 477</li>
-<li>Manifest-owned internal modules: 1272</li>
+<li>Source modules: 1874</li>
+<li>Manifest-proven public atoms: 509</li>
+<li>Manifest-owned internal modules: 1281</li>
 <li>Root contract modules: 32</li>
 <li>Optional provider modules: 52</li>
 <li>Unreviewed modules: 0</li>
@@ -13849,6 +14077,78 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/physics/surfaces/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/surfaces/kits/buoyancy-query-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/surfaces/kits/drag-response-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/surfaces/kits/ground-contact-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/surfaces/kits/heightfield-collision-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/surfaces/kits/mesh-surface-contact-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/surfaces/kits/slope-contact-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/surfaces/kits/surface-classification-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/surfaces/kits/terrain-collision-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/surfaces/kits/water-contact-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/surfaces/surfaces-manifests.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/surfaces/surfaces.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/physics/world/index.js</code></td>
 <td><code>n:physics</code></td>
 <td>manifest-owned-internal</td>
@@ -14689,6 +14989,96 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/render/frame/frame-manifests.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/frame/frame.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/frame/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/frame/kits/context-loss-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/frame/kits/frame-budget-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/frame/kits/frame-command-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/frame/kits/frame-context-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/frame/kits/frame-fence-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/frame/kits/frame-lifecycle-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/frame/kits/frame-pacing-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/frame/kits/frame-present-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/frame/kits/frame-recovery-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/frame/kits/frame-request-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/frame/kits/frame-submit-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/frame/kits/frame-timing-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/render/geometry/geometry-manifests.js</code></td>
 <td><code>n:render</code></td>
 <td>manifest-owned-internal</td>
@@ -15326,6 +15716,90 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/render/resource/subdomain.manifest.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/scene/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/scene/kits/dynamic-batch-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/scene/kits/instance-batch-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/scene/kits/opaque-sort-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/scene/kits/render-order-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/scene/kits/scene-batch-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/scene/kits/scene-instance-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/scene/kits/scene-layer-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/scene/kits/scene-render-state-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/scene/kits/scene-sort-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/scene/kits/static-batch-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/scene/kits/transparent-sort-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/scene/scene-manifests.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/scene/scene.js</code></td>
 <td><code>n:render</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>

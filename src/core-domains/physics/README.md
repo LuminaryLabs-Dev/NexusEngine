@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:physics`
 - Status: `stable-candidate`
-- Registry SHA-256: `baba0659b259fc08610e593ed8dafff5eb97824eb44235c413ba20b83dea51ab`
+- Registry SHA-256: `f13f2256ff1ace75c1bae5d7e17fabf31b930772fa0767f1d3605e6bfb2231fc`
 - Public entry: `nexusengine/domains/physics`
 
 ## Responsibility
@@ -38,6 +38,7 @@ Own the canonical backend-neutral Physics boundary and compose its atomic capabi
 | `n:physics:contact` | Contact witnesses, manifold orientation and deterministic contact or sensor transitions. |
 | `n:physics:solver` | Bounded time stepping and translational impulse resolution. |
 | `n:physics:queries` | Deterministic spatial queries over collider poses. |
+| `n:physics:surfaces` | Surface interaction and fluid response. |
 | `n:physics:constraints` | Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics. |
 | `n:physics:world` | Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions. |
 
@@ -149,6 +150,15 @@ Own the canonical backend-neutral Physics boundary and compose its atomic capabi
 | `visibility-query-kit` | `nexusengine/domains/physics/queries/visibility-query` | Check a finite segment for occlusion. |
 | `ground-query-kit` | `nexusengine/domains/physics/queries/ground-query` | Probe downward for the nearest ground hit. |
 | `query-filter-kit` | `nexusengine/domains/physics/queries/query-filter` | Select colliders by layer, exclusion and sensor policy. |
+| `ground-contact-kit` | `nexusengine/domains/physics/surfaces/ground-contact` | Probe downward for support within reach. |
+| `slope-contact-kit` | `nexusengine/domains/physics/surfaces/slope-contact` | Measure walkable slope relative to world up. |
+| `terrain-collision-kit` | `nexusengine/domains/physics/surfaces/terrain-collision` | Adapt a World terrain sample to a support contact. |
+| `heightfield-collision-kit` | `nexusengine/domains/physics/surfaces/heightfield-collision` | Interpolate a triangulated heightfield cell. |
+| `mesh-surface-contact-kit` | `nexusengine/domains/physics/surfaces/mesh-surface-contact` | Find the highest triangle beneath a point. |
+| `water-contact-kit` | `nexusengine/domains/physics/surfaces/water-contact` | Compute submerged height from World water samples. |
+| `buoyancy-query-kit` | `nexusengine/domains/physics/surfaces/buoyancy-query` | Evaluate displaced fluid lift. |
+| `drag-response-kit` | `nexusengine/domains/physics/surfaces/drag-response` | Damp motion relative to a fluid current. |
+| `surface-classification-kit` | `nexusengine/domains/physics/surfaces/surface-classification` | Classify terrain support and immersion. |
 | `ball-socket-constraint-kit` | `nexusengine/domains/physics/constraints/ball-socket` | Normalize portable ball-socket constraint descriptors without provider or solver execution. |
 | `cone-twist-constraint-kit` | `nexusengine/domains/physics/constraints/cone-twist` | Normalize portable cone-twist constraint descriptors without provider or solver execution. |
 | `distance-constraint-kit` | `nexusengine/domains/physics/constraints/distance` | Normalize portable bounded-distance constraint descriptors without provider or solver execution. |

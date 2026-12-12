@@ -1,3 +1,4 @@
+export * from "./surfaces/index.js";
 export * from "./queries/index.js";
 export * from "./solver/index.js";
 export * from "./contact/index.js";

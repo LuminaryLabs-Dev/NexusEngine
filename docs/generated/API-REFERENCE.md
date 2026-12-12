@@ -2,7 +2,7 @@
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8`
+Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c`
 
 ## Domains
 
@@ -151,6 +151,7 @@ Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16
 | `n:physics:contact` | `n:physics` | Contact witnesses, manifold orientation and deterministic contact or sensor transitions. | stable-candidate |
 | `n:physics:solver` | `n:physics` | Bounded time stepping and translational impulse resolution. | stable-candidate |
 | `n:physics:queries` | `n:physics` | Deterministic spatial queries over collider poses. | stable-candidate |
+| `n:physics:surfaces` | `n:physics` | Surface interaction and fluid response. | stable-candidate |
 | `n:physics:constraints` | `n:physics` | Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics. | stable-candidate |
 | `n:physics:world` | `n:physics` | Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions. | stable-candidate |
 | `n:policy` | - | Own product-neutral permission, guard, sandbox, and runtime safety decisions. | stable-candidate |
@@ -173,6 +174,8 @@ Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16
 | `n:render:shader` | `n:render` | Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links. | stable-candidate |
 | `n:render:geometry` | `n:render` | Indexed triangle data, layout validation and deformation inputs. | stable-candidate |
 | `n:render:lighting` | `n:render` | Evaluate material lighting, light sets and shadow visibility. | stable-candidate |
+| `n:render:frame` | `n:render` | Sequence frame submission and device recovery. | stable-candidate |
+| `n:render:scene` | `n:render` | Order scene instances and build draw batches. | stable-candidate |
 | `n:render:pipeline` | `n:render` | Validate rendering state and order attachment execution. | stable-candidate |
 | `n:render:batch` | `n:render` | Own portable rendering batch state and validation. | stable-candidate |
 | `n:render:execution` | `n:render` | Own realization-family semantics for portable Render work. | stable-candidate |
@@ -510,6 +513,15 @@ Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16
 | `visibility-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/visibility-query` | Check a finite segment for occlusion. |
 | `ground-query-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/ground-query` | Probe downward for the nearest ground hit. |
 | `query-filter-kit` | `n:physics:queries` | `nexusengine/domains/physics/queries/query-filter` | Select colliders by layer, exclusion and sensor policy. |
+| `ground-contact-kit` | `n:physics:surfaces` | `nexusengine/domains/physics/surfaces/ground-contact` | Probe downward for support within reach. |
+| `slope-contact-kit` | `n:physics:surfaces` | `nexusengine/domains/physics/surfaces/slope-contact` | Measure walkable slope relative to world up. |
+| `terrain-collision-kit` | `n:physics:surfaces` | `nexusengine/domains/physics/surfaces/terrain-collision` | Adapt a World terrain sample to a support contact. |
+| `heightfield-collision-kit` | `n:physics:surfaces` | `nexusengine/domains/physics/surfaces/heightfield-collision` | Interpolate a triangulated heightfield cell. |
+| `mesh-surface-contact-kit` | `n:physics:surfaces` | `nexusengine/domains/physics/surfaces/mesh-surface-contact` | Find the highest triangle beneath a point. |
+| `water-contact-kit` | `n:physics:surfaces` | `nexusengine/domains/physics/surfaces/water-contact` | Compute submerged height from World water samples. |
+| `buoyancy-query-kit` | `n:physics:surfaces` | `nexusengine/domains/physics/surfaces/buoyancy-query` | Evaluate displaced fluid lift. |
+| `drag-response-kit` | `n:physics:surfaces` | `nexusengine/domains/physics/surfaces/drag-response` | Damp motion relative to a fluid current. |
+| `surface-classification-kit` | `n:physics:surfaces` | `nexusengine/domains/physics/surfaces/surface-classification` | Classify terrain support and immersion. |
 | `ball-socket-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/ball-socket` | Normalize portable ball-socket constraint descriptors without provider or solver execution. |
 | `cone-twist-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/cone-twist` | Normalize portable cone-twist constraint descriptors without provider or solver execution. |
 | `distance-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/distance` | Normalize portable bounded-distance constraint descriptors without provider or solver execution. |
@@ -633,6 +645,29 @@ Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16
 | `cascaded-shadow-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/cascaded-shadow` | Select a depth cascade. |
 | `contact-shadow-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/contact-shadow` | Evaluate contact visibility along a depth trace. |
 | `light-culling-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/light-culling` | Cull lights against bounding spheres. |
+| `frame-lifecycle-kit` | `n:render:frame` | `nexusengine/domains/render/frame/frame-lifecycle` | Validate frame state transitions. |
+| `frame-request-kit` | `n:render:frame` | `nexusengine/domains/render/frame/frame-request` | Normalize a frame request. |
+| `frame-context-kit` | `n:render:frame` | `nexusengine/domains/render/frame/frame-context` | Acquire a frame within a device generation. |
+| `frame-command-kit` | `n:render:frame` | `nexusengine/domains/render/frame/frame-command` | Record an ordered draw command. |
+| `frame-timing-kit` | `n:render:frame` | `nexusengine/domains/render/frame/frame-timing` | Calculate elapsed frame time. |
+| `frame-pacing-kit` | `n:render:frame` | `nexusengine/domains/render/frame/frame-pacing` | Compute a presentation deadline. |
+| `frame-budget-kit` | `n:render:frame` | `nexusengine/domains/render/frame/frame-budget` | Measure overrun against a refresh rate. |
+| `frame-fence-kit` | `n:render:frame` | `nexusengine/domains/render/frame/frame-fence` | Reject a stale completion fence. |
+| `frame-submit-kit` | `n:render:frame` | `nexusengine/domains/render/frame/frame-submit` | Seal a frame for submission. |
+| `frame-present-kit` | `n:render:frame` | `nexusengine/domains/render/frame/frame-present` | Present a completed frame once. |
+| `context-loss-kit` | `n:render:frame` | `nexusengine/domains/render/frame/context-loss` | Invalidate work on a lost device. |
+| `frame-recovery-kit` | `n:render:frame` | `nexusengine/domains/render/frame/frame-recovery` | Recover a lost context with a fresh generation. |
+| `scene-render-state-kit` | `n:render:scene` | `nexusengine/domains/render/scene/scene-render-state` | Apply a validated scene delta. |
+| `scene-instance-kit` | `n:render:scene` | `nexusengine/domains/render/scene/scene-instance` | Validate one drawable instance. |
+| `scene-layer-kit` | `n:render:scene` | `nexusengine/domains/render/scene/scene-layer` | Select a layer by name. |
+| `scene-sort-kit` | `n:render:scene` | `nexusengine/domains/render/scene/scene-sort` | Order opaque and transparent scene content. |
+| `scene-batch-kit` | `n:render:scene` | `nexusengine/domains/render/scene/scene-batch` | Build ordered draw groups. |
+| `instance-batch-kit` | `n:render:scene` | `nexusengine/domains/render/scene/instance-batch` | Flush a compatible group through the batch service. |
+| `static-batch-kit` | `n:render:scene` | `nexusengine/domains/render/scene/static-batch` | Select static instances. |
+| `dynamic-batch-kit` | `n:render:scene` | `nexusengine/domains/render/scene/dynamic-batch` | Select moving instances. |
+| `transparent-sort-kit` | `n:render:scene` | `nexusengine/domains/render/scene/transparent-sort` | Order translucent instances back to front. |
+| `opaque-sort-kit` | `n:render:scene` | `nexusengine/domains/render/scene/opaque-sort` | Order opaque instances front to back. |
+| `render-order-kit` | `n:render:scene` | `nexusengine/domains/render/scene/render-order` | Resolve layer priority and transparency order. |
 | `render-pass-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/render-pass` | Normalize a render pass contract. |
 | `render-graph-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/render-graph` | Compile ordered passes and attachment bindings. |
 | `render-graph-validation-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline/render-graph-validation` | Inspect dependencies and resource compatibility. |

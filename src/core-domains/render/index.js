@@ -1,3 +1,5 @@
+export * from "./scene/index.js";
+export * from "./frame/index.js";
 export * from "./pipeline/operations.js";
 export * from "./lighting/index.js";
 export * from "./geometry/index.js";

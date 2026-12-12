@@ -14236,6 +14236,166 @@
       ]
     },
     {
+      "domainPath": "n:physics:surfaces",
+      "forbiddenResponsibilities": [
+        "world generation and water simulation"
+      ],
+      "id": "physics-surfaces-domain",
+      "inputs": [
+        {
+          "description": "Physics Surfaces required capability.",
+          "deterministic": true,
+          "id": "n:physics",
+          "schema": null
+        },
+        {
+          "description": "Physics Surfaces required capability.",
+          "deterministic": true,
+          "id": "physics:ground-query",
+          "schema": null
+        },
+        {
+          "description": "Physics Surfaces required capability.",
+          "deterministic": true,
+          "id": "physics:world",
+          "schema": null
+        },
+        {
+          "description": "Physics Surfaces required capability.",
+          "deterministic": true,
+          "id": "physics:collider-registry",
+          "schema": null
+        }
+      ],
+      "label": "Physics Surfaces",
+      "lifecycle": {
+        "duplicateInstall": "Return the installed Physics Surfaces API without duplicate state or systems.",
+        "install": "Create one Physics Surfaces state owner and public API.",
+        "replay": "Reapply equivalent Physics Surfaces inputs deterministically.",
+        "reset": "Restore the configured Physics Surfaces baseline.",
+        "snapshot": "Serialize Physics Surfaces state and descriptors."
+      },
+      "optionalDependencies": [],
+      "outputs": [
+        {
+          "description": "Physics Surfaces provided capability.",
+          "deterministic": true,
+          "id": "n:physics:surfaces",
+          "schema": null
+        },
+        {
+          "description": "Physics Surfaces provided capability.",
+          "deterministic": true,
+          "id": "physics:ground-contact",
+          "schema": null
+        },
+        {
+          "description": "Physics Surfaces provided capability.",
+          "deterministic": true,
+          "id": "physics:slope-contact",
+          "schema": null
+        },
+        {
+          "description": "Physics Surfaces provided capability.",
+          "deterministic": true,
+          "id": "physics:terrain-collision",
+          "schema": null
+        },
+        {
+          "description": "Physics Surfaces provided capability.",
+          "deterministic": true,
+          "id": "physics:heightfield-collision",
+          "schema": null
+        },
+        {
+          "description": "Physics Surfaces provided capability.",
+          "deterministic": true,
+          "id": "physics:mesh-surface-contact",
+          "schema": null
+        },
+        {
+          "description": "Physics Surfaces provided capability.",
+          "deterministic": true,
+          "id": "physics:water-contact",
+          "schema": null
+        },
+        {
+          "description": "Physics Surfaces provided capability.",
+          "deterministic": true,
+          "id": "physics:buoyancy-query",
+          "schema": null
+        },
+        {
+          "description": "Physics Surfaces provided capability.",
+          "deterministic": true,
+          "id": "physics:drag-response",
+          "schema": null
+        },
+        {
+          "description": "Physics Surfaces provided capability.",
+          "deterministic": true,
+          "id": "physics:surface-classification",
+          "schema": null
+        }
+      ],
+      "ownedMeaning": [
+        "Surface interaction and fluid response"
+      ],
+      "ownedState": [
+        {
+          "description": "Serializable Physics Surfaces state and registry records.",
+          "id": "physics-surfaces-domain-state",
+          "owner": "physics-surfaces-domain",
+          "persistence": "snapshot",
+          "schema": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        }
+      ],
+      "parentDomainPath": "n:physics",
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct Physics Surfaces contract fixture.",
+            "deterministic": true,
+            "id": "physics-surfaces-domain-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Physics Surfaces composition fixture.",
+            "deterministic": true,
+            "id": "physics-surfaces-domain-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:ground-query",
+        "physics:world"
+      ],
+      "responsibility": "Surface interaction and fluid response.",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "status": "stable-candidate",
+      "systems": [
+        {
+          "description": "Install, validate, snapshot, reset, and replay Physics Surfaces behavior.",
+          "deterministic": true,
+          "id": "n:physics:surfaces:lifecycle",
+          "schema": null
+        }
+      ]
+    },
+    {
       "domainPath": "n:physics:constraints",
       "forbiddenResponsibilities": [
         "body records or body deletion",
@@ -17312,6 +17472,356 @@
           "description": "Install, validate, snapshot, reset, and replay Render Lighting behavior.",
           "deterministic": true,
           "id": "n:render:lighting:lifecycle",
+          "schema": null
+        }
+      ]
+    },
+    {
+      "domainPath": "n:render:frame",
+      "forbiddenResponsibilities": [
+        "platform handles and device ownership"
+      ],
+      "id": "render-frame-domain",
+      "inputs": [
+        {
+          "description": "Render Frame required capability.",
+          "deterministic": true,
+          "id": "n:render",
+          "schema": null
+        },
+        {
+          "description": "Render Frame required capability.",
+          "deterministic": true,
+          "id": "render:frame-schema",
+          "schema": null
+        },
+        {
+          "description": "Render Frame required capability.",
+          "deterministic": true,
+          "id": "render:surface",
+          "schema": null
+        },
+        {
+          "description": "Render Frame required capability.",
+          "deterministic": true,
+          "id": "render:render-graph",
+          "schema": null
+        }
+      ],
+      "label": "Render Frame",
+      "lifecycle": {
+        "duplicateInstall": "Return the installed Render Frame API without duplicate state or systems.",
+        "install": "Create one Render Frame state owner and public API.",
+        "replay": "Reapply equivalent Render Frame inputs deterministically.",
+        "reset": "Restore the configured Render Frame baseline.",
+        "snapshot": "Serialize Render Frame state and descriptors."
+      },
+      "optionalDependencies": [],
+      "outputs": [
+        {
+          "description": "Render Frame provided capability.",
+          "deterministic": true,
+          "id": "n:render:frame",
+          "schema": null
+        },
+        {
+          "description": "Render Frame provided capability.",
+          "deterministic": true,
+          "id": "render:frame-lifecycle",
+          "schema": null
+        },
+        {
+          "description": "Render Frame provided capability.",
+          "deterministic": true,
+          "id": "render:frame-request",
+          "schema": null
+        },
+        {
+          "description": "Render Frame provided capability.",
+          "deterministic": true,
+          "id": "render:frame-context",
+          "schema": null
+        },
+        {
+          "description": "Render Frame provided capability.",
+          "deterministic": true,
+          "id": "render:frame-command",
+          "schema": null
+        },
+        {
+          "description": "Render Frame provided capability.",
+          "deterministic": true,
+          "id": "render:frame-timing",
+          "schema": null
+        },
+        {
+          "description": "Render Frame provided capability.",
+          "deterministic": true,
+          "id": "render:frame-pacing",
+          "schema": null
+        },
+        {
+          "description": "Render Frame provided capability.",
+          "deterministic": true,
+          "id": "render:frame-budget",
+          "schema": null
+        },
+        {
+          "description": "Render Frame provided capability.",
+          "deterministic": true,
+          "id": "render:frame-fence",
+          "schema": null
+        },
+        {
+          "description": "Render Frame provided capability.",
+          "deterministic": true,
+          "id": "render:frame-submit",
+          "schema": null
+        },
+        {
+          "description": "Render Frame provided capability.",
+          "deterministic": true,
+          "id": "render:frame-present",
+          "schema": null
+        },
+        {
+          "description": "Render Frame provided capability.",
+          "deterministic": true,
+          "id": "render:context-loss",
+          "schema": null
+        },
+        {
+          "description": "Render Frame provided capability.",
+          "deterministic": true,
+          "id": "render:frame-recovery",
+          "schema": null
+        }
+      ],
+      "ownedMeaning": [
+        "Sequence frame submission and device recovery"
+      ],
+      "ownedState": [
+        {
+          "description": "Serializable Render Frame state and registry records.",
+          "id": "render-frame-domain-state",
+          "owner": "render-frame-domain",
+          "persistence": "snapshot",
+          "schema": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        }
+      ],
+      "parentDomainPath": "n:render",
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct Render Frame contract fixture.",
+            "deterministic": true,
+            "id": "render-frame-domain-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Render Frame composition fixture.",
+            "deterministic": true,
+            "id": "render-frame-domain-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "requires": [
+        "n:render",
+        "render:frame-schema",
+        "render:render-graph",
+        "render:surface"
+      ],
+      "responsibility": "Sequence frame submission and device recovery.",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "status": "stable-candidate",
+      "systems": [
+        {
+          "description": "Install, validate, snapshot, reset, and replay Render Frame behavior.",
+          "deterministic": true,
+          "id": "n:render:frame:lifecycle",
+          "schema": null
+        }
+      ]
+    },
+    {
+      "domainPath": "n:render:scene",
+      "forbiddenResponsibilities": [
+        "world state or shader compilation"
+      ],
+      "id": "render-scene-domain",
+      "inputs": [
+        {
+          "description": "Render Scene required capability.",
+          "deterministic": true,
+          "id": "n:render",
+          "schema": null
+        },
+        {
+          "description": "Render Scene required capability.",
+          "deterministic": true,
+          "id": "n:render:batch",
+          "schema": null
+        },
+        {
+          "description": "Render Scene required capability.",
+          "deterministic": true,
+          "id": "render:mesh-resource",
+          "schema": null
+        },
+        {
+          "description": "Render Scene required capability.",
+          "deterministic": true,
+          "id": "render:light-binding",
+          "schema": null
+        }
+      ],
+      "label": "Render Scene",
+      "lifecycle": {
+        "duplicateInstall": "Return the installed Render Scene API without duplicate state or systems.",
+        "install": "Create one Render Scene state owner and public API.",
+        "replay": "Reapply equivalent Render Scene inputs deterministically.",
+        "reset": "Restore the configured Render Scene baseline.",
+        "snapshot": "Serialize Render Scene state and descriptors."
+      },
+      "optionalDependencies": [],
+      "outputs": [
+        {
+          "description": "Render Scene provided capability.",
+          "deterministic": true,
+          "id": "n:render:scene",
+          "schema": null
+        },
+        {
+          "description": "Render Scene provided capability.",
+          "deterministic": true,
+          "id": "render:scene-render-state",
+          "schema": null
+        },
+        {
+          "description": "Render Scene provided capability.",
+          "deterministic": true,
+          "id": "render:scene-instance",
+          "schema": null
+        },
+        {
+          "description": "Render Scene provided capability.",
+          "deterministic": true,
+          "id": "render:scene-layer",
+          "schema": null
+        },
+        {
+          "description": "Render Scene provided capability.",
+          "deterministic": true,
+          "id": "render:scene-sort",
+          "schema": null
+        },
+        {
+          "description": "Render Scene provided capability.",
+          "deterministic": true,
+          "id": "render:scene-batch",
+          "schema": null
+        },
+        {
+          "description": "Render Scene provided capability.",
+          "deterministic": true,
+          "id": "render:instance-batch",
+          "schema": null
+        },
+        {
+          "description": "Render Scene provided capability.",
+          "deterministic": true,
+          "id": "render:static-batch",
+          "schema": null
+        },
+        {
+          "description": "Render Scene provided capability.",
+          "deterministic": true,
+          "id": "render:dynamic-batch",
+          "schema": null
+        },
+        {
+          "description": "Render Scene provided capability.",
+          "deterministic": true,
+          "id": "render:transparent-sort",
+          "schema": null
+        },
+        {
+          "description": "Render Scene provided capability.",
+          "deterministic": true,
+          "id": "render:opaque-sort",
+          "schema": null
+        },
+        {
+          "description": "Render Scene provided capability.",
+          "deterministic": true,
+          "id": "render:render-order",
+          "schema": null
+        }
+      ],
+      "ownedMeaning": [
+        "Order scene instances and build draw batches"
+      ],
+      "ownedState": [
+        {
+          "description": "Serializable Render Scene state and registry records.",
+          "id": "render-scene-domain-state",
+          "owner": "render-scene-domain",
+          "persistence": "snapshot",
+          "schema": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        }
+      ],
+      "parentDomainPath": "n:render",
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct Render Scene contract fixture.",
+            "deterministic": true,
+            "id": "render-scene-domain-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Render Scene composition fixture.",
+            "deterministic": true,
+            "id": "render-scene-domain-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "requires": [
+        "n:render",
+        "n:render:batch",
+        "render:light-binding",
+        "render:mesh-resource"
+      ],
+      "responsibility": "Order scene instances and build draw batches.",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "status": "stable-candidate",
+      "systems": [
+        {
+          "description": "Install, validate, snapshot, reset, and replay Render Scene behavior.",
+          "deterministic": true,
+          "id": "n:render:scene:lifecycle",
           "schema": null
         }
       ]
@@ -42990,6 +43500,664 @@
       "version": "0.0.4"
     },
     {
+      "apiName": "physicsGroundContact",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:surfaces",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "ground-contact-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "ground-contact-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "ground-contact-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "n:physics:surfaces",
+        "physics:ground-contact"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:ground-query",
+        "physics:world"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Probe downward for support within reach.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createGroundContactKit",
+        "module": "./src/core-domains/physics/surfaces/kits/ground-contact-kit/index.js",
+        "publicSubpath": "./domains/physics/surfaces/ground-contact"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsSlopeContact",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:surfaces",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "slope-contact-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "slope-contact-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "slope-contact-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:slope-contact"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:ground-query",
+        "physics:world"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Measure walkable slope relative to world up.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createSlopeContactKit",
+        "module": "./src/core-domains/physics/surfaces/kits/slope-contact-kit/index.js",
+        "publicSubpath": "./domains/physics/surfaces/slope-contact"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsTerrainCollision",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:surfaces",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "terrain-collision-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "terrain-collision-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "terrain-collision-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:terrain-collision"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:ground-query",
+        "physics:world"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Adapt a World terrain sample to a support contact.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createTerrainCollisionKit",
+        "module": "./src/core-domains/physics/surfaces/kits/terrain-collision-kit/index.js",
+        "publicSubpath": "./domains/physics/surfaces/terrain-collision"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsHeightfieldCollision",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:surfaces",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "heightfield-collision-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "heightfield-collision-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "heightfield-collision-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:heightfield-collision"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:ground-query",
+        "physics:world"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Interpolate a triangulated heightfield cell.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createHeightfieldCollisionKit",
+        "module": "./src/core-domains/physics/surfaces/kits/heightfield-collision-kit/index.js",
+        "publicSubpath": "./domains/physics/surfaces/heightfield-collision"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsMeshSurfaceContact",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:surfaces",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "mesh-surface-contact-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "mesh-surface-contact-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "mesh-surface-contact-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:mesh-surface-contact"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:ground-query",
+        "physics:world"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Find the highest triangle beneath a point.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createMeshSurfaceContactKit",
+        "module": "./src/core-domains/physics/surfaces/kits/mesh-surface-contact-kit/index.js",
+        "publicSubpath": "./domains/physics/surfaces/mesh-surface-contact"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsWaterContact",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:surfaces",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "water-contact-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "water-contact-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "water-contact-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:water-contact"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:ground-query",
+        "physics:world"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Compute submerged height from World water samples.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createWaterContactKit",
+        "module": "./src/core-domains/physics/surfaces/kits/water-contact-kit/index.js",
+        "publicSubpath": "./domains/physics/surfaces/water-contact"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsBuoyancyQuery",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:surfaces",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "buoyancy-query-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "buoyancy-query-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "buoyancy-query-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:buoyancy-query"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:ground-query",
+        "physics:world"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Evaluate displaced fluid lift.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createBuoyancyQueryKit",
+        "module": "./src/core-domains/physics/surfaces/kits/buoyancy-query-kit/index.js",
+        "publicSubpath": "./domains/physics/surfaces/buoyancy-query"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsDragResponse",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:surfaces",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "drag-response-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "drag-response-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "drag-response-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:drag-response"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:ground-query",
+        "physics:world"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Damp motion relative to a fluid current.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createDragResponseKit",
+        "module": "./src/core-domains/physics/surfaces/kits/drag-response-kit/index.js",
+        "publicSubpath": "./domains/physics/surfaces/drag-response"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "physicsSurfaceClassification",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:physics:surfaces",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "surface-classification-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:physics",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "surface-classification-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "surface-classification-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "physics:surface-classification"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collider-registry",
+        "physics:ground-query",
+        "physics:world"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Classify terrain support and immersion.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createSurfaceClassificationKit",
+        "module": "./src/core-domains/physics/surfaces/kits/surface-classification-kit/index.js",
+        "publicSubpath": "./domains/physics/surfaces/surface-classification"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
       "apiName": "physicsBallSocketConstraint",
       "atomic": true,
       "composes": [],
@@ -51882,6 +53050,1687 @@
       "version": "0.0.4"
     },
     {
+      "apiName": "renderFrameLifecycle",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:frame",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "frame-lifecycle-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "frame-lifecycle-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "frame-lifecycle-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "n:render:frame",
+        "render:frame-lifecycle"
+      ],
+      "requires": [
+        "n:render",
+        "render:frame-schema",
+        "render:render-graph",
+        "render:surface"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Validate frame state transitions.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFrameLifecycleKit",
+        "module": "./src/core-domains/render/frame/kits/frame-lifecycle-kit/index.js",
+        "publicSubpath": "./domains/render/frame/frame-lifecycle"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderFrameRequest",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:frame",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "frame-request-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "frame-request-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "frame-request-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:frame-request"
+      ],
+      "requires": [
+        "n:render",
+        "render:frame-schema",
+        "render:render-graph",
+        "render:surface"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Normalize a frame request.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFrameRequestKit",
+        "module": "./src/core-domains/render/frame/kits/frame-request-kit/index.js",
+        "publicSubpath": "./domains/render/frame/frame-request"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderFrameContext",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:frame",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "frame-context-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "frame-context-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "frame-context-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:frame-context"
+      ],
+      "requires": [
+        "n:render",
+        "render:frame-schema",
+        "render:render-graph",
+        "render:surface"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Acquire a frame within a device generation.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFrameContextKit",
+        "module": "./src/core-domains/render/frame/kits/frame-context-kit/index.js",
+        "publicSubpath": "./domains/render/frame/frame-context"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderFrameCommand",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:frame",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "frame-command-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "frame-command-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "frame-command-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:frame-command"
+      ],
+      "requires": [
+        "n:render",
+        "render:frame-schema",
+        "render:render-graph",
+        "render:surface"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Record an ordered draw command.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFrameCommandKit",
+        "module": "./src/core-domains/render/frame/kits/frame-command-kit/index.js",
+        "publicSubpath": "./domains/render/frame/frame-command"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderFrameTiming",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:frame",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "frame-timing-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "frame-timing-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "frame-timing-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:frame-timing"
+      ],
+      "requires": [
+        "n:render",
+        "render:frame-schema",
+        "render:render-graph",
+        "render:surface"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Calculate elapsed frame time.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFrameTimingKit",
+        "module": "./src/core-domains/render/frame/kits/frame-timing-kit/index.js",
+        "publicSubpath": "./domains/render/frame/frame-timing"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderFramePacing",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:frame",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "frame-pacing-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "frame-pacing-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "frame-pacing-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:frame-pacing"
+      ],
+      "requires": [
+        "n:render",
+        "render:frame-schema",
+        "render:render-graph",
+        "render:surface"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Compute a presentation deadline.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFramePacingKit",
+        "module": "./src/core-domains/render/frame/kits/frame-pacing-kit/index.js",
+        "publicSubpath": "./domains/render/frame/frame-pacing"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderFrameBudget",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:frame",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "frame-budget-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "frame-budget-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "frame-budget-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:frame-budget"
+      ],
+      "requires": [
+        "n:render",
+        "render:frame-schema",
+        "render:render-graph",
+        "render:surface"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Measure overrun against a refresh rate.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFrameBudgetKit",
+        "module": "./src/core-domains/render/frame/kits/frame-budget-kit/index.js",
+        "publicSubpath": "./domains/render/frame/frame-budget"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderFrameFence",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:frame",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "frame-fence-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "frame-fence-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "frame-fence-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:frame-fence"
+      ],
+      "requires": [
+        "n:render",
+        "render:frame-schema",
+        "render:render-graph",
+        "render:surface"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Reject a stale completion fence.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFrameFenceKit",
+        "module": "./src/core-domains/render/frame/kits/frame-fence-kit/index.js",
+        "publicSubpath": "./domains/render/frame/frame-fence"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderFrameSubmit",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:frame",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "frame-submit-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "frame-submit-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "frame-submit-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:frame-submit"
+      ],
+      "requires": [
+        "n:render",
+        "render:frame-schema",
+        "render:render-graph",
+        "render:surface"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Seal a frame for submission.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFrameSubmitKit",
+        "module": "./src/core-domains/render/frame/kits/frame-submit-kit/index.js",
+        "publicSubpath": "./domains/render/frame/frame-submit"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderFramePresent",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:frame",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "frame-present-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "frame-present-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "frame-present-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:frame-present"
+      ],
+      "requires": [
+        "n:render",
+        "render:frame-schema",
+        "render:render-graph",
+        "render:surface"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Present a completed frame once.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFramePresentKit",
+        "module": "./src/core-domains/render/frame/kits/frame-present-kit/index.js",
+        "publicSubpath": "./domains/render/frame/frame-present"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderContextLoss",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:frame",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "context-loss-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "context-loss-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "context-loss-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:context-loss"
+      ],
+      "requires": [
+        "n:render",
+        "render:frame-schema",
+        "render:render-graph",
+        "render:surface"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Invalidate work on a lost device.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createContextLossKit",
+        "module": "./src/core-domains/render/frame/kits/context-loss-kit/index.js",
+        "publicSubpath": "./domains/render/frame/context-loss"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderFrameRecovery",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:frame",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "frame-recovery-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "frame-recovery-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "frame-recovery-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:frame-recovery"
+      ],
+      "requires": [
+        "n:render",
+        "render:frame-schema",
+        "render:render-graph",
+        "render:surface"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Recover a lost context with a fresh generation.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createFrameRecoveryKit",
+        "module": "./src/core-domains/render/frame/kits/frame-recovery-kit/index.js",
+        "publicSubpath": "./domains/render/frame/frame-recovery"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderSceneRenderState",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:scene",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "scene-render-state-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "scene-render-state-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "scene-render-state-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "n:render:scene",
+        "render:scene-render-state"
+      ],
+      "requires": [
+        "n:render",
+        "n:render:batch",
+        "render:light-binding",
+        "render:mesh-resource"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Apply a validated scene delta.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createSceneRenderStateKit",
+        "module": "./src/core-domains/render/scene/kits/scene-render-state-kit/index.js",
+        "publicSubpath": "./domains/render/scene/scene-render-state"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderSceneInstance",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:scene",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "scene-instance-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "scene-instance-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "scene-instance-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:scene-instance"
+      ],
+      "requires": [
+        "n:render",
+        "n:render:batch",
+        "render:light-binding",
+        "render:mesh-resource"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Validate one drawable instance.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createSceneInstanceKit",
+        "module": "./src/core-domains/render/scene/kits/scene-instance-kit/index.js",
+        "publicSubpath": "./domains/render/scene/scene-instance"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderSceneLayer",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:scene",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "scene-layer-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "scene-layer-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "scene-layer-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:scene-layer"
+      ],
+      "requires": [
+        "n:render",
+        "n:render:batch",
+        "render:light-binding",
+        "render:mesh-resource"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Select a layer by name.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createSceneLayerKit",
+        "module": "./src/core-domains/render/scene/kits/scene-layer-kit/index.js",
+        "publicSubpath": "./domains/render/scene/scene-layer"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderSceneSort",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:scene",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "scene-sort-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "scene-sort-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "scene-sort-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:scene-sort"
+      ],
+      "requires": [
+        "n:render",
+        "n:render:batch",
+        "render:light-binding",
+        "render:mesh-resource"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Order opaque and transparent scene content.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createSceneSortKit",
+        "module": "./src/core-domains/render/scene/kits/scene-sort-kit/index.js",
+        "publicSubpath": "./domains/render/scene/scene-sort"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderSceneBatch",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:scene",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "scene-batch-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "scene-batch-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "scene-batch-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:scene-batch"
+      ],
+      "requires": [
+        "n:render",
+        "n:render:batch",
+        "render:light-binding",
+        "render:mesh-resource"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Build ordered draw groups.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createSceneBatchKit",
+        "module": "./src/core-domains/render/scene/kits/scene-batch-kit/index.js",
+        "publicSubpath": "./domains/render/scene/scene-batch"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderInstanceBatch",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:scene",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "instance-batch-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "instance-batch-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "instance-batch-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:instance-batch"
+      ],
+      "requires": [
+        "n:render",
+        "n:render:batch",
+        "render:light-binding",
+        "render:mesh-resource"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Flush a compatible group through the batch service.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createInstanceBatchKit",
+        "module": "./src/core-domains/render/scene/kits/instance-batch-kit/index.js",
+        "publicSubpath": "./domains/render/scene/instance-batch"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderStaticBatch",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:scene",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "static-batch-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "static-batch-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "static-batch-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:static-batch"
+      ],
+      "requires": [
+        "n:render",
+        "n:render:batch",
+        "render:light-binding",
+        "render:mesh-resource"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Select static instances.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createStaticBatchKit",
+        "module": "./src/core-domains/render/scene/kits/static-batch-kit/index.js",
+        "publicSubpath": "./domains/render/scene/static-batch"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderDynamicBatch",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:scene",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "dynamic-batch-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "dynamic-batch-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "dynamic-batch-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:dynamic-batch"
+      ],
+      "requires": [
+        "n:render",
+        "n:render:batch",
+        "render:light-binding",
+        "render:mesh-resource"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Select moving instances.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createDynamicBatchKit",
+        "module": "./src/core-domains/render/scene/kits/dynamic-batch-kit/index.js",
+        "publicSubpath": "./domains/render/scene/dynamic-batch"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderTransparentSort",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:scene",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "transparent-sort-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "transparent-sort-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "transparent-sort-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:transparent-sort"
+      ],
+      "requires": [
+        "n:render",
+        "n:render:batch",
+        "render:light-binding",
+        "render:mesh-resource"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Order translucent instances back to front.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createTransparentSortKit",
+        "module": "./src/core-domains/render/scene/kits/transparent-sort-kit/index.js",
+        "publicSubpath": "./domains/render/scene/transparent-sort"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderOpaqueSort",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:scene",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "opaque-sort-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "opaque-sort-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "opaque-sort-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:opaque-sort"
+      ],
+      "requires": [
+        "n:render",
+        "n:render:batch",
+        "render:light-binding",
+        "render:mesh-resource"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Order opaque instances front to back.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createOpaqueSortKit",
+        "module": "./src/core-domains/render/scene/kits/opaque-sort-kit/index.js",
+        "publicSubpath": "./domains/render/scene/opaque-sort"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderOrder",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:scene",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "render-order-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-order-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-order-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-surface-frame-scene.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:render-order"
+      ],
+      "requires": [
+        "n:render",
+        "n:render:batch",
+        "render:light-binding",
+        "render:mesh-resource"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Resolve layer priority and transparency order.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createRenderOrderKit",
+        "module": "./src/core-domains/render/scene/kits/render-order-kit/index.js",
+        "publicSubpath": "./domains/render/scene/render-order"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
       "apiName": "renderPass",
       "atomic": true,
       "composes": [],
@@ -57724,6 +60573,16 @@
     "./domains/physics/solver/solver-iteration": "./src/core-domains/physics/solver/kits/solver-iteration-kit/index.js",
     "./domains/physics/solver/stabilization": "./src/core-domains/physics/solver/kits/stabilization-kit/index.js",
     "./domains/physics/state-schema": "./src/core-domains/physics/contracts/kits/physics-state-schema-kit/index.js",
+    "./domains/physics/surfaces": "./src/core-domains/physics/surfaces/index.js",
+    "./domains/physics/surfaces/buoyancy-query": "./src/core-domains/physics/surfaces/kits/buoyancy-query-kit/index.js",
+    "./domains/physics/surfaces/drag-response": "./src/core-domains/physics/surfaces/kits/drag-response-kit/index.js",
+    "./domains/physics/surfaces/ground-contact": "./src/core-domains/physics/surfaces/kits/ground-contact-kit/index.js",
+    "./domains/physics/surfaces/heightfield-collision": "./src/core-domains/physics/surfaces/kits/heightfield-collision-kit/index.js",
+    "./domains/physics/surfaces/mesh-surface-contact": "./src/core-domains/physics/surfaces/kits/mesh-surface-contact-kit/index.js",
+    "./domains/physics/surfaces/slope-contact": "./src/core-domains/physics/surfaces/kits/slope-contact-kit/index.js",
+    "./domains/physics/surfaces/surface-classification": "./src/core-domains/physics/surfaces/kits/surface-classification-kit/index.js",
+    "./domains/physics/surfaces/terrain-collision": "./src/core-domains/physics/surfaces/kits/terrain-collision-kit/index.js",
+    "./domains/physics/surfaces/water-contact": "./src/core-domains/physics/surfaces/kits/water-contact-kit/index.js",
     "./domains/physics/world": "./src/core-domains/physics/world/index.js",
     "./domains/physics/world/force-field": "./src/core-domains/physics/world/kits/force-field-kit/index.js",
     "./domains/physics/world/gravity-field": "./src/core-domains/physics/world/kits/gravity-field-kit/index.js",
@@ -57771,7 +60630,20 @@
     "./domains/render/device/memory": "./src/core-domains/render/device/kits/device-memory-kit/index.js",
     "./domains/render/device/queue": "./src/core-domains/render/device/kits/device-queue-kit/index.js",
     "./domains/render/event-schema": "./src/core-domains/render/contracts/kits/render-event-schema-kit/index.js",
+    "./domains/render/frame": "./src/core-domains/render/frame/index.js",
     "./domains/render/frame-schema": "./src/core-domains/render/contracts/kits/render-frame-schema-kit/index.js",
+    "./domains/render/frame/context-loss": "./src/core-domains/render/frame/kits/context-loss-kit/index.js",
+    "./domains/render/frame/frame-budget": "./src/core-domains/render/frame/kits/frame-budget-kit/index.js",
+    "./domains/render/frame/frame-command": "./src/core-domains/render/frame/kits/frame-command-kit/index.js",
+    "./domains/render/frame/frame-context": "./src/core-domains/render/frame/kits/frame-context-kit/index.js",
+    "./domains/render/frame/frame-fence": "./src/core-domains/render/frame/kits/frame-fence-kit/index.js",
+    "./domains/render/frame/frame-lifecycle": "./src/core-domains/render/frame/kits/frame-lifecycle-kit/index.js",
+    "./domains/render/frame/frame-pacing": "./src/core-domains/render/frame/kits/frame-pacing-kit/index.js",
+    "./domains/render/frame/frame-present": "./src/core-domains/render/frame/kits/frame-present-kit/index.js",
+    "./domains/render/frame/frame-recovery": "./src/core-domains/render/frame/kits/frame-recovery-kit/index.js",
+    "./domains/render/frame/frame-request": "./src/core-domains/render/frame/kits/frame-request-kit/index.js",
+    "./domains/render/frame/frame-submit": "./src/core-domains/render/frame/kits/frame-submit-kit/index.js",
+    "./domains/render/frame/frame-timing": "./src/core-domains/render/frame/kits/frame-timing-kit/index.js",
     "./domains/render/geometry": "./src/core-domains/render/geometry/index.js",
     "./domains/render/geometry/geometry-validation": "./src/core-domains/render/geometry/kits/geometry-validation-kit/index.js",
     "./domains/render/geometry/index-layout": "./src/core-domains/render/geometry/kits/index-layout-kit/index.js",
@@ -57835,6 +60707,18 @@
     "./domains/render/resource/release": "./src/core-domains/render/resource/kits/resource-release-kit/index.js",
     "./domains/render/resource/state": "./src/core-domains/render/resource/kits/resource-state-kit/index.js",
     "./domains/render/resource/upload": "./src/core-domains/render/resource/kits/resource-upload-kit/index.js",
+    "./domains/render/scene": "./src/core-domains/render/scene/index.js",
+    "./domains/render/scene/dynamic-batch": "./src/core-domains/render/scene/kits/dynamic-batch-kit/index.js",
+    "./domains/render/scene/instance-batch": "./src/core-domains/render/scene/kits/instance-batch-kit/index.js",
+    "./domains/render/scene/opaque-sort": "./src/core-domains/render/scene/kits/opaque-sort-kit/index.js",
+    "./domains/render/scene/render-order": "./src/core-domains/render/scene/kits/render-order-kit/index.js",
+    "./domains/render/scene/scene-batch": "./src/core-domains/render/scene/kits/scene-batch-kit/index.js",
+    "./domains/render/scene/scene-instance": "./src/core-domains/render/scene/kits/scene-instance-kit/index.js",
+    "./domains/render/scene/scene-layer": "./src/core-domains/render/scene/kits/scene-layer-kit/index.js",
+    "./domains/render/scene/scene-render-state": "./src/core-domains/render/scene/kits/scene-render-state-kit/index.js",
+    "./domains/render/scene/scene-sort": "./src/core-domains/render/scene/kits/scene-sort-kit/index.js",
+    "./domains/render/scene/static-batch": "./src/core-domains/render/scene/kits/static-batch-kit/index.js",
+    "./domains/render/scene/transparent-sort": "./src/core-domains/render/scene/kits/transparent-sort-kit/index.js",
     "./domains/render/shader": "./src/core-domains/render/shader/index.js",
     "./domains/render/shader-schema": "./src/core-domains/render/contracts/kits/shader-schema-kit/index.js",
     "./domains/render/shader/cache": "./src/core-domains/render/shader/kits/shader-cache-kit/index.js",
@@ -57937,7 +60821,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8",
+  "registryHash": "c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -62458,11 +65342,11 @@
     },
     {
       "path": "src/core-domains/physics/domain.manifest.js",
-      "sha256": "a8e99dd10b7ddced555e66f9e27024c4d7b49b73eeef6b6019d77779b33db4fe"
+      "sha256": "c908109e4ae5de24996bcb69f4bee5c412ba8cb0b91fd7651365cf6eefe60db9"
     },
     {
       "path": "src/core-domains/physics/index.js",
-      "sha256": "678f9f920c79961dbe816920135ddebae2eef1c19bd38e9b795490ae6e4e66b9"
+      "sha256": "bbf44d45da757db344afb610109520ab8014a595883b893df405691ae0656a8d"
     },
     {
       "path": "src/core-domains/physics/lifecycle/index.js",
@@ -62858,7 +65742,7 @@
     },
     {
       "path": "src/core-domains/physics/solver/kits/fixed-step-solver-kit/index.js",
-      "sha256": "ce5b795d70ede14cf72ec3420e7eb90d69d3ede6fc021af1f5b88043d86a1147"
+      "sha256": "0faaf082648e0bcf047063c18c8bdbb3e198aedf82f9948155d090255fc298f1"
     },
     {
       "path": "src/core-domains/physics/solver/kits/friction-solver-kit/index.js",
@@ -62898,11 +65782,59 @@
     },
     {
       "path": "src/core-domains/physics/solver/linear-solver.js",
-      "sha256": "d2aac1d27d53888c0efa8238f5ddafab50e984c662a80e73c6b14f2a6c450d69"
+      "sha256": "39fbd9c87b62db682da5f6dbedd03176ba785a6fb25fec395131c88c37ca1c26"
     },
     {
       "path": "src/core-domains/physics/solver/solver-manifests.js",
       "sha256": "b0e946ab5deb2c9c3546900a85e855e42605ebbd87a6ef8726d3f38fc76eaf06"
+    },
+    {
+      "path": "src/core-domains/physics/surfaces/index.js",
+      "sha256": "73e298f06d6f8df65eafa679de1a5d70b6baa8ffb95acb6f5841355461abfce4"
+    },
+    {
+      "path": "src/core-domains/physics/surfaces/kits/buoyancy-query-kit/index.js",
+      "sha256": "0e263d1af502194bb63d31b3ec58a91f80cda69d0d707dfc55e488c1d89120c6"
+    },
+    {
+      "path": "src/core-domains/physics/surfaces/kits/drag-response-kit/index.js",
+      "sha256": "9344a2c366ee4440809962bb44e381f19fc3df51fe8ad005d5e5411f2db1fc66"
+    },
+    {
+      "path": "src/core-domains/physics/surfaces/kits/ground-contact-kit/index.js",
+      "sha256": "37bc86b28a38efa03a678a8170eb9b9439d1040e98b9db43bdfa4596c1588830"
+    },
+    {
+      "path": "src/core-domains/physics/surfaces/kits/heightfield-collision-kit/index.js",
+      "sha256": "76535d20da468458b8554064859dda13fd34e549b5348e8a30d3567da83301f7"
+    },
+    {
+      "path": "src/core-domains/physics/surfaces/kits/mesh-surface-contact-kit/index.js",
+      "sha256": "9fdc9297b74ffd567a227ac842ebde13d592ef17e82166bfdf7629dfe010ea4f"
+    },
+    {
+      "path": "src/core-domains/physics/surfaces/kits/slope-contact-kit/index.js",
+      "sha256": "1622a91687db8185f5f40c11f958baba5e8e3ca990bacca9705c9f6b7aa90661"
+    },
+    {
+      "path": "src/core-domains/physics/surfaces/kits/surface-classification-kit/index.js",
+      "sha256": "974b962e1462d3c79dda9cc627498c3c2c78065ea64713ad4fcbd02a5dfb81d6"
+    },
+    {
+      "path": "src/core-domains/physics/surfaces/kits/terrain-collision-kit/index.js",
+      "sha256": "2d7d5381d95b41d1446a84687b8220e3cb7e45c4728e5397909d4bef861b9a3a"
+    },
+    {
+      "path": "src/core-domains/physics/surfaces/kits/water-contact-kit/index.js",
+      "sha256": "a273a0834e3e20559191fc654f98276ea10e632174dec9f19272a98a1d06f948"
+    },
+    {
+      "path": "src/core-domains/physics/surfaces/surfaces-manifests.js",
+      "sha256": "582ad7c6c7181d7f5a445ce143fea6f22d09ddd14dead4bd829c45dedd111704"
+    },
+    {
+      "path": "src/core-domains/physics/surfaces/surfaces.js",
+      "sha256": "6a1c18fb52760cdae95886a3d9b16de41b3e92ff940ffb43bb51209a72b1d934"
     },
     {
       "path": "src/core-domains/physics/world/index.js",
@@ -63466,7 +66398,67 @@
     },
     {
       "path": "src/core-domains/render/domain.manifest.js",
-      "sha256": "152f2ec21ba7ad953000d96b9b4b8240624ff4870cca27c9086d31a9027749e5"
+      "sha256": "f1d4c4c10dc5299fab473c50a7844e9d6f8edaf8276c78fb73d1ff61bd3e9b2a"
+    },
+    {
+      "path": "src/core-domains/render/frame/frame-manifests.js",
+      "sha256": "785db72dee106fe1865b5e80844d21d6a73508ca47fe1cba5a836f6cfb79b626"
+    },
+    {
+      "path": "src/core-domains/render/frame/frame.js",
+      "sha256": "e0e74eb81c16a9eb38cc910515febc6e9d6104f1503362e94d3c18c8a04d8857"
+    },
+    {
+      "path": "src/core-domains/render/frame/index.js",
+      "sha256": "e7287abdb7c65c1f9480595847c0c21e4b3d061b598c0b8529fb61505429c28b"
+    },
+    {
+      "path": "src/core-domains/render/frame/kits/context-loss-kit/index.js",
+      "sha256": "406a76a20b5fbdee9376b85b9a71310de52244a20f1d4d47752122212d96a81b"
+    },
+    {
+      "path": "src/core-domains/render/frame/kits/frame-budget-kit/index.js",
+      "sha256": "1d33fd941c252c9b9636c46f88bc9513493bbc4fe341a0d79aeedaa344bb0dc0"
+    },
+    {
+      "path": "src/core-domains/render/frame/kits/frame-command-kit/index.js",
+      "sha256": "d005d6fa1e9a591423322463868d723071e103307bb1c3623aa743a24ad633ed"
+    },
+    {
+      "path": "src/core-domains/render/frame/kits/frame-context-kit/index.js",
+      "sha256": "9ae92d700238d20524a4e8a4752b2ea073beb8b425c709b365e27aa0e4e28ce3"
+    },
+    {
+      "path": "src/core-domains/render/frame/kits/frame-fence-kit/index.js",
+      "sha256": "8eeb7ea1a9a3676161b8cadce9563f2a4c0580e10deff6dad1daf86a8b165e8e"
+    },
+    {
+      "path": "src/core-domains/render/frame/kits/frame-lifecycle-kit/index.js",
+      "sha256": "dd8e0ca9098722fd2f9030a2bf3607edc8c23b9cb5a3a6682929088a9f6fa5e0"
+    },
+    {
+      "path": "src/core-domains/render/frame/kits/frame-pacing-kit/index.js",
+      "sha256": "6f7938b6065d4816e1eec8917629ec65f806340b6fe6af97206d76d56fb05e87"
+    },
+    {
+      "path": "src/core-domains/render/frame/kits/frame-present-kit/index.js",
+      "sha256": "35a08a86a431d23c2425489183389e7c5bc4fe370cd44028f8c65d7060864590"
+    },
+    {
+      "path": "src/core-domains/render/frame/kits/frame-recovery-kit/index.js",
+      "sha256": "ed798adea6ab275aa68ee02aa96c879ef759294ed3adff927bc010e8850ae8ef"
+    },
+    {
+      "path": "src/core-domains/render/frame/kits/frame-request-kit/index.js",
+      "sha256": "2b785611ebe5e51155b527f06d34d96d3fd3d353cc8745af6884ca2cb0388e68"
+    },
+    {
+      "path": "src/core-domains/render/frame/kits/frame-submit-kit/index.js",
+      "sha256": "26182e737b4aad7a219dd7610575fe852ad67edabd0f582a1e3d09a83ec6c476"
+    },
+    {
+      "path": "src/core-domains/render/frame/kits/frame-timing-kit/index.js",
+      "sha256": "e7e184ac105f7e187c8521eff961dcf7b8c27b40e6d1b97aac53f62e5045af46"
     },
     {
       "path": "src/core-domains/render/geometry/geometry-manifests.js",
@@ -63518,7 +66510,7 @@
     },
     {
       "path": "src/core-domains/render/index.js",
-      "sha256": "aeb813099b5e4e1d647351494297afd2864a8c9f0ba7b438a82ffd4190515670"
+      "sha256": "87d90dbec0e1ed7a20381361a46b95d3edb9d472347610a37838dc9200fe44f4"
     },
     {
       "path": "src/core-domains/render/lifecycle/index.js",
@@ -63903,6 +66895,62 @@
     {
       "path": "src/core-domains/render/resource/subdomain.manifest.js",
       "sha256": "c7641b8f64ee6107e3f27dc383c36e96eba204719e925b4babd166ce000a7f1e"
+    },
+    {
+      "path": "src/core-domains/render/scene/index.js",
+      "sha256": "8407605a42f5b55ab4caa75695f91b0655e35f434bdb4c1a2753d388de62a167"
+    },
+    {
+      "path": "src/core-domains/render/scene/kits/dynamic-batch-kit/index.js",
+      "sha256": "b27140a7e6f1f7d7b7c5358835c534b771c003ac4ebfbbdab1ee7eb372241b75"
+    },
+    {
+      "path": "src/core-domains/render/scene/kits/instance-batch-kit/index.js",
+      "sha256": "9910074081fc7145e7f5dfa983215aad68a8c14fade48889797b1a8e03287a9e"
+    },
+    {
+      "path": "src/core-domains/render/scene/kits/opaque-sort-kit/index.js",
+      "sha256": "5f6c2c71381913ef58b988de9709ddc376dce40439f8bb3a2b18d94f1643a4e5"
+    },
+    {
+      "path": "src/core-domains/render/scene/kits/render-order-kit/index.js",
+      "sha256": "779a2d4dc5c54d1d78337e2334e65e23db34110e899fe32e34920cdd80ea7b4c"
+    },
+    {
+      "path": "src/core-domains/render/scene/kits/scene-batch-kit/index.js",
+      "sha256": "0d48c439344536cc154501cfc031357d81ccce2ddf163185c706d23236188fc4"
+    },
+    {
+      "path": "src/core-domains/render/scene/kits/scene-instance-kit/index.js",
+      "sha256": "a0c9ef53d8a9032ea00b098b89507cd03c28b364d2314e82cddf5f73edc08985"
+    },
+    {
+      "path": "src/core-domains/render/scene/kits/scene-layer-kit/index.js",
+      "sha256": "396dd184ec1a833b585d0047b8abcca015633afd4d4473e34be82a488931fe62"
+    },
+    {
+      "path": "src/core-domains/render/scene/kits/scene-render-state-kit/index.js",
+      "sha256": "3f8f7e51e41b8853003b5650fe3ab3bb8c9d45e43aa86e67c01659c9192c7f5a"
+    },
+    {
+      "path": "src/core-domains/render/scene/kits/scene-sort-kit/index.js",
+      "sha256": "dd2cbe3885ccd904f9ef19078b6ce028a4224d80ed7bad6c23ea248f290d0223"
+    },
+    {
+      "path": "src/core-domains/render/scene/kits/static-batch-kit/index.js",
+      "sha256": "9de049bd8ae1f71e5093e71a38c33c8443df2bbc09708fbdf5ff305fff22b127"
+    },
+    {
+      "path": "src/core-domains/render/scene/kits/transparent-sort-kit/index.js",
+      "sha256": "595a04e7a7b6d235bd1fdcd454c1d682989c8ebcd32b8b4c60975875be0ae9b9"
+    },
+    {
+      "path": "src/core-domains/render/scene/scene-manifests.js",
+      "sha256": "dc9b58fb554da9eeef405fa82567b89f3a257d69f78f922663058a01c288a648"
+    },
+    {
+      "path": "src/core-domains/render/scene/scene.js",
+      "sha256": "317c21dfd53c6e9972bf794a52bab285a80eca6fa97639c69c43813373296c27"
     },
     {
       "path": "src/core-domains/render/shader/index.js",

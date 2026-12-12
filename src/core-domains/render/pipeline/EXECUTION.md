@@ -30,3 +30,16 @@ and release(handle). Methods can be asynchronous. External inputs are a Map
 of borrowed handles. The result is the array of draw return values. Capture
 output before returning from the last pass. Internally allocated handles are
 released in reverse order even if drawing or cleanup fails.
+
+Use `createFrameSession(backend)` to serialize work per surface. Supply
+submit(submission) returning a completion fence, present(frame), and
+recover(generation). A device loss invalidates the current generation.
+Settle pending submissions before recovery. Each accepted frame requires a
+strictly increasing sequence and one command per declared pass. Backend
+handles never enter a frame snapshot. The host owns native resource disposal.
+
+Scene deltas consist of remove IDs and upsert records. Render order uses
+priority, layer, opaque before translucent, camera depth, then stable ID.
+Depth is nonnegative and supplied by the caller. Batches merge adjacent
+compatible instances only. The draw index distinguishes separate runs of
+the same material.

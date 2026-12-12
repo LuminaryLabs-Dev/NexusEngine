@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:render`
 - Status: `stable-candidate`
-- Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8`
+- Registry SHA-256: `f13f2256ff1ace75c1bae5d7e17fabf31b930772fa0767f1d3605e6bfb2231fc`
 - Public entry: `nexusengine/domains/render`
 
 ## Responsibility
@@ -40,6 +40,8 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 | `n:render:shader` | Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links. |
 | `n:render:geometry` | Indexed triangle data, layout validation and deformation inputs. |
 | `n:render:lighting` | Evaluate material lighting, light sets and shadow visibility. |
+| `n:render:frame` | Sequence frame submission and device recovery. |
+| `n:render:scene` | Order scene instances and build draw batches. |
 | `n:render:pipeline` | Validate rendering state and order attachment execution. |
 | `n:render:batch` | Own portable rendering batch state and validation. |
 | `n:render:execution` | Own realization-family semantics for portable Render work. |
@@ -142,6 +144,29 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 | `cascaded-shadow-kit` | `nexusengine/domains/render/lighting/cascaded-shadow` | Select a depth cascade. |
 | `contact-shadow-kit` | `nexusengine/domains/render/lighting/contact-shadow` | Evaluate contact visibility along a depth trace. |
 | `light-culling-kit` | `nexusengine/domains/render/lighting/light-culling` | Cull lights against bounding spheres. |
+| `frame-lifecycle-kit` | `nexusengine/domains/render/frame/frame-lifecycle` | Validate frame state transitions. |
+| `frame-request-kit` | `nexusengine/domains/render/frame/frame-request` | Normalize a frame request. |
+| `frame-context-kit` | `nexusengine/domains/render/frame/frame-context` | Acquire a frame within a device generation. |
+| `frame-command-kit` | `nexusengine/domains/render/frame/frame-command` | Record an ordered draw command. |
+| `frame-timing-kit` | `nexusengine/domains/render/frame/frame-timing` | Calculate elapsed frame time. |
+| `frame-pacing-kit` | `nexusengine/domains/render/frame/frame-pacing` | Compute a presentation deadline. |
+| `frame-budget-kit` | `nexusengine/domains/render/frame/frame-budget` | Measure overrun against a refresh rate. |
+| `frame-fence-kit` | `nexusengine/domains/render/frame/frame-fence` | Reject a stale completion fence. |
+| `frame-submit-kit` | `nexusengine/domains/render/frame/frame-submit` | Seal a frame for submission. |
+| `frame-present-kit` | `nexusengine/domains/render/frame/frame-present` | Present a completed frame once. |
+| `context-loss-kit` | `nexusengine/domains/render/frame/context-loss` | Invalidate work on a lost device. |
+| `frame-recovery-kit` | `nexusengine/domains/render/frame/frame-recovery` | Recover a lost context with a fresh generation. |
+| `scene-render-state-kit` | `nexusengine/domains/render/scene/scene-render-state` | Apply a validated scene delta. |
+| `scene-instance-kit` | `nexusengine/domains/render/scene/scene-instance` | Validate one drawable instance. |
+| `scene-layer-kit` | `nexusengine/domains/render/scene/scene-layer` | Select a layer by name. |
+| `scene-sort-kit` | `nexusengine/domains/render/scene/scene-sort` | Order opaque and transparent scene content. |
+| `scene-batch-kit` | `nexusengine/domains/render/scene/scene-batch` | Build ordered draw groups. |
+| `instance-batch-kit` | `nexusengine/domains/render/scene/instance-batch` | Flush a compatible group through the batch service. |
+| `static-batch-kit` | `nexusengine/domains/render/scene/static-batch` | Select static instances. |
+| `dynamic-batch-kit` | `nexusengine/domains/render/scene/dynamic-batch` | Select moving instances. |
+| `transparent-sort-kit` | `nexusengine/domains/render/scene/transparent-sort` | Order translucent instances back to front. |
+| `opaque-sort-kit` | `nexusengine/domains/render/scene/opaque-sort` | Order opaque instances front to back. |
+| `render-order-kit` | `nexusengine/domains/render/scene/render-order` | Resolve layer priority and transparency order. |
 | `render-pass-kit` | `nexusengine/domains/render/pipeline/render-pass` | Normalize a render pass contract. |
 | `render-graph-kit` | `nexusengine/domains/render/pipeline/render-graph` | Compile ordered passes and attachment bindings. |
 | `render-graph-validation-kit` | `nexusengine/domains/render/pipeline/render-graph-validation` | Inspect dependencies and resource compatibility. |

@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16aa8`
+Registry SHA-256: `c5faea5e643c7c91352f9a5f7659febe0361db6b513df3335fbf13d49feaa46c`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -145,6 +145,7 @@ Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16
 - `n:physics:contact`: Contact witnesses, manifold orientation and deterministic contact or sensor transitions.
 - `n:physics:solver`: Bounded time stepping and translational impulse resolution.
 - `n:physics:queries`: Deterministic spatial queries over collider poses.
+- `n:physics:surfaces`: Surface interaction and fluid response.
 - `n:physics:constraints`: Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics.
 - `n:physics:world`: Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions.
 - `n:policy`: Own product-neutral permission, guard, sandbox, and runtime safety decisions.
@@ -167,6 +168,8 @@ Registry SHA-256: `0a8abb65b2f712a79d653adf80941adc9762683ae2e2f3dd01c0283a63d16
 - `n:render:shader`: Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links.
 - `n:render:geometry`: Indexed triangle data, layout validation and deformation inputs.
 - `n:render:lighting`: Evaluate material lighting, light sets and shadow visibility.
+- `n:render:frame`: Sequence frame submission and device recovery.
+- `n:render:scene`: Order scene instances and build draw batches.
 - `n:render:pipeline`: Validate rendering state and order attachment execution.
 - `n:render:batch`: Own portable rendering batch state and validation.
 - `n:render:execution`: Own realization-family semantics for portable Render work.

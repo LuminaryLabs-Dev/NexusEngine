@@ -1,0 +1,78 @@
+import { domainNode, atomicKit } from "../../manifest-input.js";
+
+const domainPath = "n:physics:surfaces";
+const requires = ["n:physics", "physics:ground-query","physics:world","physics:collider-registry"];
+const proofReferences = ["tests/core-domains/core-surface-frame-scene.mjs"];
+
+export const PHYSICS_SURFACES_KIT_MANIFESTS = Object.freeze([
+  atomicKit({
+    id: "ground-contact-kit", domainPath, apiName: "physicsGroundContact", requires,
+    responsibility: "Probe downward for support within reach.",
+    provides: ["n:physics:surfaces", "physics:ground-contact"], proofReferences,
+    module: "./src/core-domains/physics/surfaces/kits/ground-contact-kit/index.js",
+    exportName: "createGroundContactKit", publicSubpath: "./domains/physics/surfaces/ground-contact"
+  }),
+  atomicKit({
+    id: "slope-contact-kit", domainPath, apiName: "physicsSlopeContact", requires,
+    responsibility: "Measure walkable slope relative to world up.",
+    provides: ["physics:slope-contact"], proofReferences,
+    module: "./src/core-domains/physics/surfaces/kits/slope-contact-kit/index.js",
+    exportName: "createSlopeContactKit", publicSubpath: "./domains/physics/surfaces/slope-contact"
+  }),
+  atomicKit({
+    id: "terrain-collision-kit", domainPath, apiName: "physicsTerrainCollision", requires,
+    responsibility: "Adapt a World terrain sample to a support contact.",
+    provides: ["physics:terrain-collision"], proofReferences,
+    module: "./src/core-domains/physics/surfaces/kits/terrain-collision-kit/index.js",
+    exportName: "createTerrainCollisionKit", publicSubpath: "./domains/physics/surfaces/terrain-collision"
+  }),
+  atomicKit({
+    id: "heightfield-collision-kit", domainPath, apiName: "physicsHeightfieldCollision", requires,
+    responsibility: "Interpolate a triangulated heightfield cell.",
+    provides: ["physics:heightfield-collision"], proofReferences,
+    module: "./src/core-domains/physics/surfaces/kits/heightfield-collision-kit/index.js",
+    exportName: "createHeightfieldCollisionKit", publicSubpath: "./domains/physics/surfaces/heightfield-collision"
+  }),
+  atomicKit({
+    id: "mesh-surface-contact-kit", domainPath, apiName: "physicsMeshSurfaceContact", requires,
+    responsibility: "Find the highest triangle beneath a point.",
+    provides: ["physics:mesh-surface-contact"], proofReferences,
+    module: "./src/core-domains/physics/surfaces/kits/mesh-surface-contact-kit/index.js",
+    exportName: "createMeshSurfaceContactKit", publicSubpath: "./domains/physics/surfaces/mesh-surface-contact"
+  }),
+  atomicKit({
+    id: "water-contact-kit", domainPath, apiName: "physicsWaterContact", requires,
+    responsibility: "Compute submerged height from World water samples.",
+    provides: ["physics:water-contact"], proofReferences,
+    module: "./src/core-domains/physics/surfaces/kits/water-contact-kit/index.js",
+    exportName: "createWaterContactKit", publicSubpath: "./domains/physics/surfaces/water-contact"
+  }),
+  atomicKit({
+    id: "buoyancy-query-kit", domainPath, apiName: "physicsBuoyancyQuery", requires,
+    responsibility: "Evaluate displaced fluid lift.",
+    provides: ["physics:buoyancy-query"], proofReferences,
+    module: "./src/core-domains/physics/surfaces/kits/buoyancy-query-kit/index.js",
+    exportName: "createBuoyancyQueryKit", publicSubpath: "./domains/physics/surfaces/buoyancy-query"
+  }),
+  atomicKit({
+    id: "drag-response-kit", domainPath, apiName: "physicsDragResponse", requires,
+    responsibility: "Damp motion relative to a fluid current.",
+    provides: ["physics:drag-response"], proofReferences,
+    module: "./src/core-domains/physics/surfaces/kits/drag-response-kit/index.js",
+    exportName: "createDragResponseKit", publicSubpath: "./domains/physics/surfaces/drag-response"
+  }),
+  atomicKit({
+    id: "surface-classification-kit", domainPath, apiName: "physicsSurfaceClassification", requires,
+    responsibility: "Classify terrain support and immersion.",
+    provides: ["physics:surface-classification"], proofReferences,
+    module: "./src/core-domains/physics/surfaces/kits/surface-classification-kit/index.js",
+    exportName: "createSurfaceClassificationKit", publicSubpath: "./domains/physics/surfaces/surface-classification"
+  }),
+]);
+
+export const physicsSurfacesSubdomainManifest = domainNode({
+  id: "physics-surfaces-domain", domainPath, parentDomainPath: "n:physics",
+  label: "Physics Surfaces", responsibility: "Surface interaction and fluid response.",
+  owns: ["Surface interaction and fluid response"], forbiddenResponsibilities: ["world generation and water simulation"],
+  requires, provides: PHYSICS_SURFACES_KIT_MANIFESTS.flatMap(kit => kit.provides), proofReferences
+});
