@@ -81,3 +81,15 @@ The fixed-step solver accepts either static contact rows or a synchronous
 `(bodies, tickIndex, step) => rows` callback. Recompute collision witnesses
 from the isolated body snapshot each tick and omit sensors from solid rows.
 Tick indices start at zero per batch.
+
+For rigid contacts supply a world-space row `point`, XYZW body `rotation`,
+world-space `angularVelocity` and nonnegative scalar `inverseInertia`.
+The scalar assumes an isotropic inertia tensor. Omit angular fields for the
+linear response. The fixed-step solver advances orientation at the solved
+angular velocity and measures residuals at contact points.
+
+For two isolated spheres use `physicsFixedStepSolver.advanceSpherePair`
+with two bodies and an options object containing shapeA, shapeB and step.
+The method advances to impact, resolves restitution and friction, corrects
+initial penetration and integrates the remainder. A miss returns null time
+of impact. General multi-body continuous response remains outside this API.

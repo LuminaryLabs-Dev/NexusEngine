@@ -28276,12 +28276,145 @@
     "directAction": {
       "baseline": "21fd4181",
       "constraints": "tests/core-domains/core-physics-linear-solver.mjs covers projected spring, motor, limit, drive and distance, including torque/force and break evaluation. Five coupled rows reject. Full provider acceptance open.",
-      "contacts": "Same suite verifies reversed pair orientation, sensor swaps, fresh detection each tick and deterministic replay. Angular collision response remains open.",
+      "contacts": "Same suite verifies reversed pair orientation, sensor swaps, fresh detection each tick and deterministic replay. Subsequent solver coverage below.",
       "queries": {
         "kits": 11,
         "proof": "tests/core-domains/core-physics-queries.mjs",
         "coverage": "Installed routes, 129 ray chords, tangency, finite segment sweeps, rounded corners, ties, sensors, masks and failure handling. Sphere and oriented box targets. Sphere casts only.",
         "candidateQualified": false
+      },
+      "integrationAt5d822c98": {
+        "regressionEntriesPassed": 149,
+        "execution": "Independent run-all entries, concurrency four. Release suite 34/34 and qualification unit tests 13/13.",
+        "coreKits": 477,
+        "publicImportsWithThree": 588,
+        "guidePages": 233,
+        "providers": [
+          {
+            "schema": "nexusengine.external-kits-physics-proof/1",
+            "engineSha": "5d822c98eba7704a06d56e72166b297b073d5563",
+            "kitsSha": "d824620b77da9a30e1b7d8dd49304bc172da1d47",
+            "enginePackageSha256": "a3aa5336f57d83bf8c17af89a816966748dcfffb06a476f21ec6b967d5ccf6d5",
+            "originalKitsLockSha256": "4e79423a61721f0fcd2b57958d9a87871ad9a0db115298ff2035b7c6dba0f846",
+            "consumerLockSha256": "7a40103355461902a097cd0360815ab0aff2bc62964cd3117c095c6fe7a1c171",
+            "test": "npm run test:physics",
+            "result": "passed",
+            "handover": {
+              "verifierSha256": "5addd13f0d07dd358b6a207aa8b005d07976c36f91d1fcccbae34d91f1e260a5",
+              "resets": 100,
+              "replayTicks": 60,
+              "result": "passed"
+            },
+            "scope": "Rapier runtime tests and staged host replacement. No in-place provider swap or other backend qualification."
+          },
+          {
+            "schema": "nexusengine.external-kits-gpu-proof/1",
+            "engineSha": "5d822c98eba7704a06d56e72166b297b073d5563",
+            "kitsSha": "d824620b77da9a30e1b7d8dd49304bc172da1d47",
+            "enginePackageSha256": "a3aa5336f57d83bf8c17af89a816966748dcfffb06a476f21ec6b967d5ccf6d5",
+            "originalKitsLockSha256": "4e79423a61721f0fcd2b57958d9a87871ad9a0db115298ff2035b7c6dba0f846",
+            "consumerLockSha256": "7a40103355461902a097cd0360815ab0aff2bc62964cd3117c095c6fe7a1c171",
+            "test": "npm run test:gpu",
+            "result": "passed",
+            "scope": "Existing provider mock-device GPU fixtures only; no physical GPU certification."
+          }
+        ],
+        "cleanConsumer": {
+          "schema": "nexusengine.clean-consumer-proof/1",
+          "version": "0.0.4",
+          "packageSha256": "a3aa5336f57d83bf8c17af89a816966748dcfffb06a476f21ec6b967d5ccf6d5",
+          "lockSha256": "989b34a8c7605f90cfa89392a535a93d8c132060807672f05ba3f8a8240bfee3",
+          "checks": [
+            {
+              "test": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+              "result": "passed",
+              "sha256": "c592881eb468bf4de645e36f73a9af531437c3fa870659f66845cf5177cb22e3"
+            },
+            {
+              "test": "tests/core-domains/core-physics-constraints-registry.mjs",
+              "result": "passed",
+              "sha256": "e5760f9d3fa7102aa903e10f24e7829b25a757e704991eff1fafa256b426c12b"
+            },
+            {
+              "test": "tests/core-domains/core-physics-constraints-integration.mjs",
+              "result": "passed",
+              "sha256": "2c7cdb9004981534843df4dfc3a3fc8ee2f3c23f3b2bab63fc815b5bc967266f"
+            },
+            {
+              "test": "tests/core-domains/core-physics-constraints-public.mjs",
+              "result": "passed",
+              "sha256": "a34032b0c8eb3dcbf97a67120f85b68fc1039a9261fe92b9c53008dd739868ad"
+            },
+            {
+              "test": "tests/core-domains/core-physics-render-contact-geometry.mjs",
+              "result": "passed",
+              "sha256": "efcedc62ca62a35d004fe5559aa1c94798398a7c804fe46abb2153e5f7be0113"
+            },
+            {
+              "test": "tests/core-domains/core-physics-linear-solver.mjs",
+              "result": "passed",
+              "sha256": "ec4e4ee44d03e855ecf49c09af1a16c87abb9833aae8bbcd839501b72fa40172"
+            },
+            {
+              "test": "tests/core-domains/core-physics-queries.mjs",
+              "result": "passed",
+              "sha256": "feb4fc9807b501243780060b631b9596115cf42bccf79e4c97b68130e86fe0ff"
+            },
+            {
+              "test": "tests/core-domains/core-camera-frame.mjs",
+              "result": "passed",
+              "sha256": "75097830cd9e67826d71709f109f3b63be05ceda40f974f4273576bc8fa48beb"
+            },
+            {
+              "test": "tests/core-domains/core-render-execution.mjs",
+              "result": "passed",
+              "sha256": "4d6f8e49fe226ab04c7ac86fb96df34927dab0309b2aafb2749a348e34bea8f6"
+            }
+          ],
+          "scope": "Installed Constraints descriptors, normalization, registry, lifecycle, public factories, integration, contact transitions, indexed geometry, joint rows, spatial queries, camera frames, lighting and render graph execution. External solver proof is separate."
+        },
+        "device": "Chromium SwiftShader WebGL2 pixels [255,128,0,255], [0,0,0,255], [0,0,0,0], reset matched first frame. No hardware certification.",
+        "consumer": "Staged The Open Above fixture, 70400 triangles, 20 ticks, 7 hits, movement, pause and restart, zero browser errors. No consumer repository changes.",
+        "qualification": "No independent proof bundle. 3268 pending in current-candidate coverage."
+      },
+      "solver": {
+        "scope": "Isotropic rotation and contact point velocity, isolated constant-speed sphere pair, zero spin fallback. Coupled joints, full tensors and multi-body continuous response open.",
+        "test": "tests/core-domains/core-physics-linear-solver.mjs",
+        "benchmark": "Node 24.24.0, 1 static and 2 moving unit inverse mass bodies, unit Y rows (0,1) (1,2), speed -1 both movers, 1/60 s step, 32 iteration ceiling, 1000 warm-up, three trials of 1000 solves. Milliseconds p50/p95/p99. Shared host, indicative only.",
+        "before": [
+          [
+            0.255738000000008,
+            0.3741740000000391,
+            0.46734600000002047
+          ],
+          [
+            0.25509500000009666,
+            0.37854600000002847,
+            0.48812899999995807
+          ],
+          [
+            0.2716100000000097,
+            0.5644979999999578,
+            0.8839570000000094
+          ]
+        ],
+        "after": [
+          [
+            0.08600200000000768,
+            0.21933100000001104,
+            0.35048499999999194
+          ],
+          [
+            0.08553499999999303,
+            0.19324399999999287,
+            0.3175340000000233
+          ],
+          [
+            0.0852570000000128,
+            0.19259099999999307,
+            0.29124500000000353
+          ]
+        ]
       }
     }
   }

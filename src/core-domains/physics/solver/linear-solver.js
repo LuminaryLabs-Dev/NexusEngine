@@ -1,5 +1,8 @@
+import { continuousSphereCollision } from "../detection/detection-algorithms.js";
+import { normalizeShape } from "../shape/shape-contracts.js";
 import { contactNormal } from "../contact/contacts.js";
-import { normalizeDetectionVector } from "../detection/detection-contracts.js";
+import { crossVector } from "../detection/detection-math.js";
+import { normalizeDetectionVector, normalizeDetectionQuaternion } from "../detection/detection-contracts.js";
 
 function scalar(x, max = Infinity) {
   if (!Number.isFinite(x) || x < 0 || x > max) throw new RangeError("Solver scalar out of range");
@@ -8,8 +11,38 @@ function scalar(x, max = Infinity) {
 function vector(v) { return normalizeDetectionVector(v, "Solver vector"); }
 function add(a,b,k = 1) { return vector(a.map((x,i) => x + k*b[i])); }
 function dot(a,b) { return a.reduce((s,x,i) => s+x*b[i],0); }
-function body({position,velocity,inverseMass}) {
-  return {position: vector(position), velocity: vector(velocity), inverseMass: scalar(inverseMass)};
+function body({position,velocity,inverseMass,rotation,angularVelocity,inverseInertia}) {
+  const result = {position: vector(position), velocity: vector(velocity), inverseMass: scalar(inverseMass)};
+  if (rotation !== undefined || angularVelocity !== undefined || inverseInertia !== undefined) {
+    result.rotation = normalizeDetectionQuaternion(rotation);
+    result.angularVelocity = vector(angularVelocity ?? [0,0,0]);
+    result.inverseInertia = scalar(inverseInertia ?? 0);
+  }
+  return result;
+}
+
+// World-space angular velocity, XYZW orientation and isotropic inverse inertia.
+function integrate(b,step) {
+  if (b.inverseMass) b.position = add(b.position,b.velocity,step);
+  if (!b.angularVelocity) return;
+  const speed = scalar(Math.hypot(...b.angularVelocity));
+  if (!speed) return;
+  const half = speed*step/2, c = Math.cos(half);
+  const axis = b.angularVelocity.map(x=>x/speed*Math.sin(half));
+  const v = b.rotation.slice(0,3), w = b.rotation[3];
+  const xyz = add(add(crossVector(axis,v),v,c),axis,w);
+  b.rotation = normalizeDetectionQuaternion([...xyz,c*w-dot(axis,v)]);
+}
+function offset(b,point) { return point && b.angularVelocity ? add(point,b.position,-1) : null; }
+function speedAt(b,r) { return r ? add(b.velocity,crossVector(b.angularVelocity,r)) : b.velocity; }
+function effectiveInverse(b,r,axis) {
+  if (!r) return b.inverseMass;
+  const torque = crossVector(r,axis);
+  return b.inverseMass + b.inverseInertia * dot(torque,torque);
+}
+function applyAt(b,r,impulse,sign) {
+  b.velocity = add(b.velocity,impulse,sign*b.inverseMass);
+  if (r) b.angularVelocity = add(b.angularVelocity,crossVector(r,impulse),sign*b.inverseInertia);
 }
 export function solverIteration(count) {
   if (!Number.isInteger(count) || count < 1 || count > 1024) throw new RangeError("Expected 1 to 1024 iterations");
@@ -65,18 +98,37 @@ export function constraintSolver(a,b,distance) {
   const length = Math.hypot(...delta);
   return project(a,b,length ? contactNormal(delta) : [1,0,0],scalar(distance)-length);
 }
-export function contactResolution(first,second,{normal,friction = 0,restitution = 0,threshold = 0}) {
-  const a = body(first), b = body(second), n = contactNormal(normal);
-  const rel = add(b.velocity,a.velocity,-1);
-  const speed = dot(n,rel), closing = Math.max(0,-speed);
-  const bounce = restitutionSolver(closing,restitution,threshold);
-  const mass = scalar(a.inverseMass+b.inverseMass);
-  const impulse = mass ? (closing+bounce)/mass : 0;
-  const tangent = add(rel,n,-speed);
+export function contactResolution(first,second,row) {
+  return resolveRow(body(first),body(second),prepare(row),true);
+}
+function prepare({a,b,normal,point,friction=0,restitution=0,threshold=0}) {
+  return {a,b,n:contactNormal(normal),witness:point===undefined ? null : vector(point),
+    friction:scalar(friction),restitution:scalar(restitution,1),threshold:scalar(threshold)};
+}
+// Iterate over owned body copies. Normalize rows once per solve, never per sweep.
+function resolveRow(a,b,{n,witness,friction,restitution,threshold},first) {
+  const ra = offset(a,witness), rb = offset(b,witness);
+  const relative = () => add(speedAt(b,rb),speedAt(a,ra),-1);
+  const mass = axis => scalar(effectiveInverse(a,ra,axis)+effectiveInverse(b,rb,axis));
+  function push(change) {
+    applyAt(a,ra,change,-1);
+    applyAt(b,rb,change,1);
+  }
+  const closing = Math.max(0,-dot(n,relative()));
+  const bounce = first ? restitutionSolver(closing,restitution,threshold) : 0;
+  const inverse = mass(n);
+  const impulse = inverse ? (closing+bounce)/inverse : 0;
+  if (!impulse) return {a,b,impulse,drag:0};
+  push(n.map(x=>x*impulse));
+  if (!friction) return {a,b,impulse,drag:0};
+  const rel = relative();
+  const tangent = add(rel,n,-dot(n,rel));
   const length = Math.hypot(...tangent);
-  const drag = frictionSolver(mass ? length/mass : 0,impulse,friction);
-  const change = add(n.map(x => x*impulse),tangent,length ? -drag/length : 0);
-  return {...impulseSolver(a,b,change), impulse, drag};
+  const axis = length ? tangent.map(x=>x/length) : tangent;
+  const tangentialInverse = mass(axis);
+  const drag = frictionSolver(tangentialInverse ? length/tangentialInverse : 0,impulse,friction);
+  if (drag) push(axis.map(x=>-x*drag));
+  return {a,b,impulse,drag};
 }
 function checkRows(bodies,rows) {
   if (!Array.isArray(rows)) throw new TypeError("Expected contact rows");
@@ -110,16 +162,15 @@ export function sequentialImpulse(inputs,rows,iterations = 8,tolerance = 1e-6) {
   const bodies = Array.from(inputs,body);
   checkRows(bodies,rows);
   solverIteration(iterations);
+  const prepared = rows.map(prepare);
   let convergence;
   for (let i=1; i<=iterations; i++) {
-    for (const row of rows) {
-      const {a,b} = row;
-      const result = contactResolution(bodies[a],bodies[b],i===1 ? row : {...row,restitution:0});
-      bodies[a] = result.a;
-      bodies[b] = result.b;
-    }
-    convergence = solverConvergence(rows.map(({a,b,normal}) =>
-      Math.max(0,dot(contactNormal(normal),add(bodies[a].velocity,bodies[b].velocity,-1)))), tolerance);
+    for (const row of prepared) resolveRow(bodies[row.a],bodies[row.b],row,i===1);
+    convergence = solverConvergence(prepared.map(({a,b,n,witness:point}) => {
+      const va = speedAt(bodies[a],offset(bodies[a],point));
+      const vb = speedAt(bodies[b],offset(bodies[b],point));
+      return Math.max(0,dot(n,add(va,vb,-1)));
+    }), tolerance);
     if (convergence.converged) return {bodies, iterations:i, ...convergence};
   }
   return {bodies, iterations, ...convergence};
@@ -137,7 +188,33 @@ export function fixedStepSolver(inputs,time,rows = [],iterations = 8) {
     const result = sequentialImpulse(bodies,contacts,iterations);
     convergence = {residual:result.residual, converged:result.converged};
     bodies = result.bodies;
-    for (const b of bodies) if (b.inverseMass) b.position = add(b.position,b.velocity,time.step);
+    for (const b of bodies) integrate(b,time.step);
   }
   return {...clock,bodies,convergence};
+}
+
+// Isolated pair with constant velocities between impacts. Advance to the
+// first contact, resolve, then consume the remaining time exactly once.
+export function advanceSpherePair(first,second,{shapeA,shapeB,step,friction=0,restitution=0,threshold=0}) {
+  if (!scalar(step)) throw new RangeError("Expected positive step");
+  const material = {friction:scalar(friction),restitution:scalar(restitution,1),threshold:scalar(threshold)};
+  let a = body(first), b = body(second);
+  const velocity = b=>b.inverseMass ? b.velocity : [0,0,0];
+  const hit = continuousSphereCollision({
+    shapeA:normalizeShape(shapeA,"sphere"),shapeB:normalizeShape(shapeB,"sphere"),
+    poseA:{position:a.position},poseB:{position:b.position},
+    velocityA:velocity(a),velocityB:velocity(b),maxTime:step
+  });
+  const time = hit.intersects ? hit.timeOfImpact : step;
+  integrate(a,time);
+  integrate(b,time);
+  let impulse = 0;
+  if (hit.intersects) {
+    const point = hit.pointA.map((x,i)=>x/2+hit.pointB[i]/2);
+    ({a,b,impulse} = contactResolution(a,b,{normal:hit.normal,point,...material}));
+    if (hit.depth>0) ({a,b} = positionalCorrection(a,b,hit.normal,hit.depth));
+    integrate(a,step-time);
+    integrate(b,step-time);
+  }
+  return {a,b,impulse,timeOfImpact:hit.intersects ? time : null};
 }
