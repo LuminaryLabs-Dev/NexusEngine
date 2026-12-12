@@ -1,6 +1,6 @@
 # Core Dependency Table
 
-Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34`
+Registry SHA-256: `a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -144,6 +144,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `n:physics:material` | `n:physics`, `physics:command-schema`, `physics:event-schema`, `physics:state-schema` | - |
 | `n:physics:collider` | `n:physics`, `physics:body-registry`, `physics:command-schema`, `physics:event-schema`, `physics:material-registry`, `physics:shape-registry`, `physics:state-schema` | - |
 | `n:physics:detection` | `n:physics`, `n:physics:collider`, `n:physics:shape` | - |
+| `n:physics:contact` | `n:physics`, `physics:collision-detection-result` | - |
 | `n:physics:constraints` | `n:physics`, `physics:body-registry`, `physics:command-schema`, `physics:event-schema`, `physics:state-schema` | - |
 | `n:physics:world` | `n:physics`, `physics:command-schema`, `physics:event-schema`, `physics:state-schema` | - |
 | `n:policy` | - | - |
@@ -164,6 +165,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `n:render:buffer` | `n:render`, `n:render:resource`, `render:device-queue`, `render:resource-identity`, `render:resource-lifecycle` | - |
 | `n:render:texture` | `n:render`, `n:render:buffer`, `n:render:resource`, `render:buffer-resource`, `render:device-queue`, `render:resource-identity`, `render:resource-lifecycle` | - |
 | `n:render:shader` | `n:render`, `n:render:contracts`, `n:render:device`, `n:render:resource`, `render:device-capability`, `render:device-queue`, `render:resource-identity`, `render:resource-lifecycle`, `render:shader-schema` | - |
+| `n:render:geometry` | `n:render`, `render:buffer-layout` | - |
 | `n:render:pipeline` | `n:render` | - |
 | `n:render:batch` | `n:render` | - |
 | `n:render:execution` | `n:render` | - |

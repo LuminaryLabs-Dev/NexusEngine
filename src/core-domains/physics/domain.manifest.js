@@ -1,3 +1,4 @@
+import { PHYSICS_CONTACT_KIT_MANIFESTS, physicsContactSubdomainManifest } from "./contact/contact-manifests.js";
 import { defineCoreDomainManifest } from "../domain-manifest.js";
 import { domainNode, manifestShell } from "../manifest-input.js";
 import { PHYSICS_BODY_KIT_MANIFESTS } from "./body/body-manifests.js";
@@ -40,7 +41,7 @@ export const physicsDomainManifest = defineCoreDomainManifest(manifestShell({
     physicsShapeSubdomainManifest,
     physicsMaterialSubdomainManifest,
     physicsColliderSubdomainManifest,
-    physicsDetectionSubdomainManifest,
+    physicsDetectionSubdomainManifest, physicsContactSubdomainManifest,
     physicsConstraintsSubdomainManifest,
     physicsWorldSubdomainManifest
   ],
@@ -52,6 +53,7 @@ export const physicsDomainManifest = defineCoreDomainManifest(manifestShell({
     { domainPath: "n:physics:shape", subpath: "./domains/physics/shape", module: "./src/core-domains/physics/shape/index.js" },
     { domainPath: "n:physics:material", subpath: "./domains/physics/material", module: "./src/core-domains/physics/material/index.js" },
     { domainPath: "n:physics:collider", subpath: "./domains/physics/collider", module: "./src/core-domains/physics/collider/index.js" },
+    { domainPath: "n:physics:contact", subpath: "./domains/physics/contact", module: "./src/core-domains/physics/contact/index.js" },
     { domainPath: "n:physics:detection", subpath: "./domains/physics/detection", module: "./src/core-domains/physics/detection/index.js" },
     { domainPath: "n:physics:constraints", subpath: "./domains/physics/constraints", module: "./src/core-domains/physics/constraints/index.js" },
     { domainPath: "n:physics:world", subpath: "./domains/physics/world", module: "./src/core-domains/physics/world/index.js" }
@@ -63,7 +65,7 @@ export const physicsDomainManifest = defineCoreDomainManifest(manifestShell({
     ...PHYSICS_SHAPE_KIT_MANIFESTS,
     ...PHYSICS_MATERIAL_KIT_MANIFESTS,
     ...PHYSICS_COLLIDER_KIT_MANIFESTS,
-    ...PHYSICS_DETECTION_KIT_MANIFESTS,
+    ...PHYSICS_DETECTION_KIT_MANIFESTS, ...PHYSICS_CONTACT_KIT_MANIFESTS,
     ...PHYSICS_CONSTRAINT_KIT_MANIFESTS,
     ...PHYSICS_WORLD_KIT_MANIFESTS
   ]

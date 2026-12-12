@@ -1,3 +1,4 @@
+export * from "./contact/index.js";
 export { physicsDomainManifest } from "./domain.manifest.js";
 export * from "./contracts/index.js";
 export * from "./lifecycle/index.js";

@@ -2,12 +2,12 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34`
+Registry SHA-256: `a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5`
 
-- Source modules: 1739
-- Manifest-proven public atoms: 404
-- Manifest-owned internal modules: 1252
-- Root contract modules: 31
+- Source modules: 1767
+- Manifest-proven public atoms: 425
+- Manifest-owned internal modules: 1258
+- Root contract modules: 32
 - Optional provider modules: 52
 - Unreviewed modules: 0
 - Violations: 0
@@ -973,6 +973,21 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `src/core-domains/physics/constraints/kits/spring-constraint-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/constraints/kits/spring-constraint-kit/kit.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/constraints/subdomain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/contact/contact-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/contact/contacts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/contact/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-enter-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-exit-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-impulse-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-manifold-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-normal-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-pair-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-persistence-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-point-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-stay-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/sensor-enter-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/sensor-exit-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/sensor-stay-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/contracts/contract-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/contracts/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/contracts/kits/physics-command-schema-kit/contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
@@ -1166,6 +1181,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `src/core-domains/presentation/ui/kits/ui-kit/spatial-panel.js` | `n:presentation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/presentation/ui/kits/ui-scale-kit/index.js` | `n:presentation` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/presentation/ui/kits/ui-scale-kit/math.js` | `n:presentation` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/pure-operation-kit.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
 | `src/core-domains/render/batch/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/batch/instance-batches.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/buffer/buffer-contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
@@ -1255,6 +1271,18 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `src/core-domains/render/device/kits/render-device-contract-kit/kit.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/device/subdomain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/domain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/geometry/geometry-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/geometry/geometry.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/geometry/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/geometry-validation-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/index-layout-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/instance-geometry-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/mesh-resource-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/morph-target-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/skinning-buffer-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/submesh-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/terrain-geometry-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/vertex-layout-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/lifecycle/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/lifecycle/kits/render-installation-kit/contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |

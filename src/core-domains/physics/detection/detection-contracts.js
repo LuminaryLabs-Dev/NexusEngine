@@ -99,7 +99,7 @@ function normalizeSchema(value, expected, label) {
 export function normalizeDetectionVector(value, label, fallback) {
   const source = value ?? fallback;
   if (!Array.isArray(source) || source.length !== 3) throw new TypeError(`${label} must contain three numbers.`);
-  return source.map((entry, index) => requireDetectionNumber(entry, `${label}[${index}]`));
+  return Array.from(source, (entry, index) => requireDetectionNumber(entry, `${label}[${index}]`));
 }
 
 export function normalizeDetectionQuaternion(value, label = "Detection quaternion") {

@@ -1,3 +1,4 @@
+export * from "./geometry/index.js";
 export { renderDomainManifest } from "./domain.manifest.js";
 export * from "./contracts/index.js";
 export * from "./lifecycle/index.js";

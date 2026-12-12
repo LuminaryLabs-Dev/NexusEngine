@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.4</strong><br>
-      Core registry SHA-256: ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34<br>
-      Guide content SHA-256: 935d8994498a2ff8027f6174e17e7fd5990ce5f6aaaafc0cc525de038fad4175<br><br>
+      Core registry SHA-256: a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5<br>
+      Guide content SHA-256: 9eb3bf51ec34f17c7915fb0f1b74ea80a6d0b4c1d08c17459e239e016bff6af8<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1377,7 +1377,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34</code></p>
+<p>Registry SHA-256: <code>a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1519,6 +1519,7 @@ npm pack --dry-run --json
 <li><code>n:physics:material</code>: Own portable physical material identity, coefficients, surface classification, and deterministic pair-combine policy.</li>
 <li><code>n:physics:collider</code>: Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records.</li>
 <li><code>n:physics:detection</code>: Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior.</li>
+<li><code>n:physics:contact</code>: Contact witnesses, manifold orientation and deterministic contact or sensor transitions.</li>
 <li><code>n:physics:constraints</code>: Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics.</li>
 <li><code>n:physics:world</code>: Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions.</li>
 <li><code>n:policy</code>: Own product-neutral permission, guard, sandbox, and runtime safety decisions.</li>
@@ -1539,6 +1540,7 @@ npm pack --dry-run --json
 <li><code>n:render:buffer</code>: Own portable logical Buffer descriptors, explicit layouts, semantic typed views, and bounded provider update receipts.</li>
 <li><code>n:render:texture</code>: Own portable logical Texture descriptors, typed views, formats, mip plans, streaming records, and proven subresource residency.</li>
 <li><code>n:render:shader</code>: Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links.</li>
+<li><code>n:render:geometry</code>: Indexed triangle data, layout validation and deformation inputs.</li>
 <li><code>n:render:pipeline</code>: Own portable rendering pipeline state and validation.</li>
 <li><code>n:render:batch</code>: Own portable rendering batch state and validation.</li>
 <li><code>n:render:execution</code>: Own realization-family semantics for portable Render work.</li>
@@ -1601,7 +1603,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34</code></p>
+<p>Registry SHA-256: <code>a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5</code></p>
 <table>
 <thead>
 <tr>
@@ -2311,6 +2313,11 @@ npm pack --dry-run --json
 <td>-</td>
 </tr>
 <tr>
+<td><code>n:physics:contact</code></td>
+<td><code>n:physics</code>, <code>physics:collision-detection-result</code></td>
+<td>-</td>
+</tr>
+<tr>
 <td><code>n:physics:constraints</code></td>
 <td><code>n:physics</code>, <code>physics:body-registry</code>, <code>physics:command-schema</code>, <code>physics:event-schema</code>, <code>physics:state-schema</code></td>
 <td>-</td>
@@ -2408,6 +2415,11 @@ npm pack --dry-run --json
 <tr>
 <td><code>n:render:shader</code></td>
 <td><code>n:render</code>, <code>n:render:contracts</code>, <code>n:render:device</code>, <code>n:render:resource</code>, <code>render:device-capability</code>, <code>render:device-queue</code>, <code>render:resource-identity</code>, <code>render:resource-lifecycle</code>, <code>render:shader-schema</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:render:geometry</code></td>
+<td><code>n:render</code>, <code>render:buffer-layout</code></td>
 <td>-</td>
 </tr>
 <tr>
@@ -2693,7 +2705,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34</code></p>
+<p>Registry SHA-256: <code>a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -3545,6 +3557,12 @@ npm pack --dry-run --json
 <td>stable-candidate</td>
 </tr>
 <tr>
+<td><code>n:physics:contact</code></td>
+<td><code>n:physics</code></td>
+<td>Contact witnesses, manifold orientation and deterministic contact or sensor transitions.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
 <td><code>n:physics:constraints</code></td>
 <td><code>n:physics</code></td>
 <td>Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics.</td>
@@ -3662,6 +3680,12 @@ npm pack --dry-run --json
 <td><code>n:render:shader</code></td>
 <td><code>n:render</code></td>
 <td>Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:render:geometry</code></td>
+<td><code>n:render</code></td>
+<td>Indexed triangle data, layout validation and deformation inputs.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -5452,6 +5476,78 @@ npm pack --dry-run --json
 <td>Own canonical Detection discovery and deterministic broad-phase strategy selection.</td>
 </tr>
 <tr>
+<td><code>contact-pair-kit</code></td>
+<td><code>n:physics:contact</code></td>
+<td><code>nexusengine/domains/physics/contact/contact-pair</code></td>
+<td>Normalize proxy order and produce an unambiguous contact key.</td>
+</tr>
+<tr>
+<td><code>contact-point-kit</code></td>
+<td><code>n:physics:contact</code></td>
+<td><code>nexusengine/domains/physics/contact/contact-point</code></td>
+<td>Compute midpoint of paired witnesses.</td>
+</tr>
+<tr>
+<td><code>contact-normal-kit</code></td>
+<td><code>n:physics:contact</code></td>
+<td><code>nexusengine/domains/physics/contact/contact-normal</code></td>
+<td>Normalize finite direction vectors.</td>
+</tr>
+<tr>
+<td><code>contact-manifold-kit</code></td>
+<td><code>n:physics:contact</code></td>
+<td><code>nexusengine/domains/physics/contact/contact-manifold</code></td>
+<td>Combine ordered collision witnesses into a penetration manifold.</td>
+</tr>
+<tr>
+<td><code>contact-persistence-kit</code></td>
+<td><code>n:physics:contact</code></td>
+<td><code>nexusengine/domains/physics/contact/contact-persistence</code></td>
+<td>Diff two contact frames without hidden state.</td>
+</tr>
+<tr>
+<td><code>contact-impulse-kit</code></td>
+<td><code>n:physics:contact</code></td>
+<td><code>nexusengine/domains/physics/contact/contact-impulse</code></td>
+<td>Resolve a normal impulse vector from its scalar magnitude.</td>
+</tr>
+<tr>
+<td><code>contact-enter-kit</code></td>
+<td><code>n:physics:contact</code></td>
+<td><code>nexusengine/domains/physics/contact/contact-enter</code></td>
+<td>Select enter transitions for contact pairs.</td>
+</tr>
+<tr>
+<td><code>contact-stay-kit</code></td>
+<td><code>n:physics:contact</code></td>
+<td><code>nexusengine/domains/physics/contact/contact-stay</code></td>
+<td>Select stay transitions for contact pairs.</td>
+</tr>
+<tr>
+<td><code>contact-exit-kit</code></td>
+<td><code>n:physics:contact</code></td>
+<td><code>nexusengine/domains/physics/contact/contact-exit</code></td>
+<td>Select exit transitions for contact pairs.</td>
+</tr>
+<tr>
+<td><code>sensor-enter-kit</code></td>
+<td><code>n:physics:contact</code></td>
+<td><code>nexusengine/domains/physics/contact/sensor-enter</code></td>
+<td>Select enter transitions for sensor pairs.</td>
+</tr>
+<tr>
+<td><code>sensor-stay-kit</code></td>
+<td><code>n:physics:contact</code></td>
+<td><code>nexusengine/domains/physics/contact/sensor-stay</code></td>
+<td>Select stay transitions for sensor pairs.</td>
+</tr>
+<tr>
+<td><code>sensor-exit-kit</code></td>
+<td><code>n:physics:contact</code></td>
+<td><code>nexusengine/domains/physics/contact/sensor-exit</code></td>
+<td>Select exit transitions for sensor pairs.</td>
+</tr>
+<tr>
 <td><code>ball-socket-constraint-kit</code></td>
 <td><code>n:physics:constraints</code></td>
 <td><code>nexusengine/domains/physics/constraints/ball-socket</code></td>
@@ -6064,6 +6160,60 @@ npm pack --dry-run --json
 <td>Link completed Shader compiles to resident shader-program Render Resources and select deterministic eviction candidates.</td>
 </tr>
 <tr>
+<td><code>mesh-resource-kit</code></td>
+<td><code>n:render:geometry</code></td>
+<td><code>nexusengine/domains/render/geometry/mesh-resource</code></td>
+<td>Build an indexed triangle resource with validated ranges.</td>
+</tr>
+<tr>
+<td><code>vertex-layout-kit</code></td>
+<td><code>n:render:geometry</code></td>
+<td><code>nexusengine/domains/render/geometry/vertex-layout</code></td>
+<td>Validate vertex semantics against logical buffer layouts.</td>
+</tr>
+<tr>
+<td><code>index-layout-kit</code></td>
+<td><code>n:render:geometry</code></td>
+<td><code>nexusengine/domains/render/geometry/index-layout</code></td>
+<td>Choose an index format and verify vertex bounds.</td>
+</tr>
+<tr>
+<td><code>submesh-kit</code></td>
+<td><code>n:render:geometry</code></td>
+<td><code>nexusengine/domains/render/geometry/submesh</code></td>
+<td>Validate material partitions on triangle boundaries.</td>
+</tr>
+<tr>
+<td><code>morph-target-kit</code></td>
+<td><code>n:render:geometry</code></td>
+<td><code>nexusengine/domains/render/geometry/morph-target</code></td>
+<td>Apply weighted vertex offsets.</td>
+</tr>
+<tr>
+<td><code>skinning-buffer-kit</code></td>
+<td><code>n:render:geometry</code></td>
+<td><code>nexusengine/domains/render/geometry/skinning-buffer</code></td>
+<td>Validate joint references and normalize skin influences.</td>
+</tr>
+<tr>
+<td><code>instance-geometry-kit</code></td>
+<td><code>n:render:geometry</code></td>
+<td><code>nexusengine/domains/render/geometry/instance-geometry</code></td>
+<td>Prepare finite per-instance transform matrices.</td>
+</tr>
+<tr>
+<td><code>terrain-geometry-kit</code></td>
+<td><code>n:render:geometry</code></td>
+<td><code>nexusengine/domains/render/geometry/terrain-geometry</code></td>
+<td>Triangulate a regular height grid with upward winding.</td>
+</tr>
+<tr>
+<td><code>geometry-validation-kit</code></td>
+<td><code>n:render:geometry</code></td>
+<td><code>nexusengine/domains/render/geometry/geometry-validation</code></td>
+<td>Report portable bounds and triangle counts or diagnostic failure.</td>
+</tr>
+<tr>
 <td><code>render-layer-graph-kit</code></td>
 <td><code>n:render:pipeline</code></td>
 <td><code>nexusengine/domains/render/pipeline</code></td>
@@ -6437,12 +6587,12 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34</code></p>
+<p>Registry SHA-256: <code>a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5</code></p>
 <ul>
-<li>Source modules: 1739</li>
-<li>Manifest-proven public atoms: 404</li>
-<li>Manifest-owned internal modules: 1252</li>
-<li>Root contract modules: 31</li>
+<li>Source modules: 1767</li>
+<li>Manifest-proven public atoms: 425</li>
+<li>Manifest-owned internal modules: 1258</li>
+<li>Root contract modules: 32</li>
 <li>Optional provider modules: 52</li>
 <li>Unreviewed modules: 0</li>
 <li>Violations: 0</li>
@@ -12211,6 +12361,96 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/physics/contact/contact-manifests.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/contact/contacts.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/contact/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/contact/kits/contact-enter-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/contact/kits/contact-exit-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/contact/kits/contact-impulse-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/contact/kits/contact-manifold-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/contact/kits/contact-normal-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/contact/kits/contact-pair-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/contact/kits/contact-persistence-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/contact/kits/contact-point-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/contact/kits/contact-stay-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/contact/kits/sensor-enter-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/contact/kits/sensor-exit-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/contact/kits/sensor-stay-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/physics/contracts/contract-manifests.js</code></td>
 <td><code>n:physics</code></td>
 <td>manifest-owned-internal</td>
@@ -13369,6 +13609,12 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/pure-operation-kit.js</code></td>
+<td><code>n:composition</code></td>
+<td>manifest-infrastructure</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/render/batch/index.js</code></td>
 <td><code>n:render</code></td>
 <td>manifest-proven-public-atom</td>
@@ -13900,6 +14146,78 @@ npm pack --dry-run --json
 <td><code>src/core-domains/render/domain.manifest.js</code></td>
 <td><code>n:render</code></td>
 <td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/geometry/geometry-manifests.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/geometry/geometry.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/geometry/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/geometry/kits/geometry-validation-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/geometry/kits/index-layout-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/geometry/kits/instance-geometry-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/geometry/kits/mesh-resource-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/geometry/kits/morph-target-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/geometry/kits/skinning-buffer-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/geometry/kits/submesh-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/geometry/kits/terrain-geometry-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/geometry/kits/vertex-layout-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
 <td>NexusEngine Core</td>
 </tr>
 <tr>

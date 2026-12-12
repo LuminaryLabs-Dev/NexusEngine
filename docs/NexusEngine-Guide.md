@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.4`<br>
-Core registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34`<br>
-Guide content SHA-256: `935d8994498a2ff8027f6174e17e7fd5990ce5f6aaaafc0cc525de038fad4175`
+Core registry SHA-256: `a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5`<br>
+Guide content SHA-256: `9eb3bf51ec34f17c7915fb0f1b74ea80a6d0b4c1d08c17459e239e016bff6af8`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1400,7 +1400,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34`
+Registry SHA-256: `a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1542,6 +1542,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 - `n:physics:material`: Own portable physical material identity, coefficients, surface classification, and deterministic pair-combine policy.
 - `n:physics:collider`: Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records.
 - `n:physics:detection`: Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior.
+- `n:physics:contact`: Contact witnesses, manifold orientation and deterministic contact or sensor transitions.
 - `n:physics:constraints`: Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics.
 - `n:physics:world`: Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions.
 - `n:policy`: Own product-neutral permission, guard, sandbox, and runtime safety decisions.
@@ -1562,6 +1563,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 - `n:render:buffer`: Own portable logical Buffer descriptors, explicit layouts, semantic typed views, and bounded provider update receipts.
 - `n:render:texture`: Own portable logical Texture descriptors, typed views, formats, mip plans, streaming records, and proven subresource residency.
 - `n:render:shader`: Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links.
+- `n:render:geometry`: Indexed triangle data, layout validation and deformation inputs.
 - `n:render:pipeline`: Own portable rendering pipeline state and validation.
 - `n:render:batch`: Own portable rendering batch state and validation.
 - `n:render:execution`: Own realization-family semantics for portable Render work.
@@ -1624,7 +1626,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 
 # Core Dependency Table
 
-Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34`
+Registry SHA-256: `a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1768,6 +1770,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `n:physics:material` | `n:physics`, `physics:command-schema`, `physics:event-schema`, `physics:state-schema` | - |
 | `n:physics:collider` | `n:physics`, `physics:body-registry`, `physics:command-schema`, `physics:event-schema`, `physics:material-registry`, `physics:shape-registry`, `physics:state-schema` | - |
 | `n:physics:detection` | `n:physics`, `n:physics:collider`, `n:physics:shape` | - |
+| `n:physics:contact` | `n:physics`, `physics:collision-detection-result` | - |
 | `n:physics:constraints` | `n:physics`, `physics:body-registry`, `physics:command-schema`, `physics:event-schema`, `physics:state-schema` | - |
 | `n:physics:world` | `n:physics`, `physics:command-schema`, `physics:event-schema`, `physics:state-schema` | - |
 | `n:policy` | - | - |
@@ -1788,6 +1791,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `n:render:buffer` | `n:render`, `n:render:resource`, `render:device-queue`, `render:resource-identity`, `render:resource-lifecycle` | - |
 | `n:render:texture` | `n:render`, `n:render:buffer`, `n:render:resource`, `render:buffer-resource`, `render:device-queue`, `render:resource-identity`, `render:resource-lifecycle` | - |
 | `n:render:shader` | `n:render`, `n:render:contracts`, `n:render:device`, `n:render:resource`, `render:device-capability`, `render:device-queue`, `render:resource-identity`, `render:resource-lifecycle`, `render:shader-schema` | - |
+| `n:render:geometry` | `n:render`, `render:buffer-layout` | - |
 | `n:render:pipeline` | `n:render` | - |
 | `n:render:batch` | `n:render` | - |
 | `n:render:execution` | `n:render` | - |
@@ -1852,7 +1856,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34`
+Registry SHA-256: `a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5`
 
 ## Domains
 
@@ -1998,6 +2002,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `n:physics:material` | `n:physics` | Own portable physical material identity, coefficients, surface classification, and deterministic pair-combine policy. | stable-candidate |
 | `n:physics:collider` | `n:physics` | Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records. | stable-candidate |
 | `n:physics:detection` | `n:physics` | Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior. | stable-candidate |
+| `n:physics:contact` | `n:physics` | Contact witnesses, manifold orientation and deterministic contact or sensor transitions. | stable-candidate |
 | `n:physics:constraints` | `n:physics` | Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics. | stable-candidate |
 | `n:physics:world` | `n:physics` | Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions. | stable-candidate |
 | `n:policy` | - | Own product-neutral permission, guard, sandbox, and runtime safety decisions. | stable-candidate |
@@ -2018,6 +2023,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `n:render:buffer` | `n:render` | Own portable logical Buffer descriptors, explicit layouts, semantic typed views, and bounded provider update receipts. | stable-candidate |
 | `n:render:texture` | `n:render` | Own portable logical Texture descriptors, typed views, formats, mip plans, streaming records, and proven subresource residency. | stable-candidate |
 | `n:render:shader` | `n:render` | Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links. | stable-candidate |
+| `n:render:geometry` | `n:render` | Indexed triangle data, layout validation and deformation inputs. | stable-candidate |
 | `n:render:pipeline` | `n:render` | Own portable rendering pipeline state and validation. | stable-candidate |
 | `n:render:batch` | `n:render` | Own portable rendering batch state and validation. | stable-candidate |
 | `n:render:execution` | `n:render` | Own realization-family semantics for portable Render work. | stable-candidate |
@@ -2319,6 +2325,18 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `continuous-collision-kit` | `n:physics:detection` | `nexusengine/domains/physics/detection/continuous-collision` | Compute exact linear sphere-sphere time of impact and reject unsupported sweep pairs. |
 | `narrow-phase-kit` | `n:physics:detection` | `nexusengine/domains/physics/detection/narrow-phase` | Dispatch supported analytic and convex algorithms into one portable collision result. |
 | `broad-phase-kit` | `n:physics:detection` | `nexusengine/domains/physics/detection/broad-phase` | Own canonical Detection discovery and deterministic broad-phase strategy selection. |
+| `contact-pair-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-pair` | Normalize proxy order and produce an unambiguous contact key. |
+| `contact-point-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-point` | Compute midpoint of paired witnesses. |
+| `contact-normal-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-normal` | Normalize finite direction vectors. |
+| `contact-manifold-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-manifold` | Combine ordered collision witnesses into a penetration manifold. |
+| `contact-persistence-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-persistence` | Diff two contact frames without hidden state. |
+| `contact-impulse-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-impulse` | Resolve a normal impulse vector from its scalar magnitude. |
+| `contact-enter-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-enter` | Select enter transitions for contact pairs. |
+| `contact-stay-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-stay` | Select stay transitions for contact pairs. |
+| `contact-exit-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-exit` | Select exit transitions for contact pairs. |
+| `sensor-enter-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/sensor-enter` | Select enter transitions for sensor pairs. |
+| `sensor-stay-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/sensor-stay` | Select stay transitions for sensor pairs. |
+| `sensor-exit-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/sensor-exit` | Select exit transitions for sensor pairs. |
 | `ball-socket-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/ball-socket` | Normalize portable ball-socket constraint descriptors without provider or solver execution. |
 | `cone-twist-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/cone-twist` | Normalize portable cone-twist constraint descriptors without provider or solver execution. |
 | `distance-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/distance` | Normalize portable bounded-distance constraint descriptors without provider or solver execution. |
@@ -2421,6 +2439,15 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `shader-compile-kit` | `n:render:shader` | `nexusengine/domains/render/shader/compile` | Own exact-once logical Shader compile requests and provider completion or failure receipts. |
 | `shader-reflection-kit` | `n:render:shader` | `nexusengine/domains/render/shader/reflection` | Validate normalized provider reflection against the completed compile and program interface. |
 | `shader-cache-kit` | `n:render:shader` | `nexusengine/domains/render/shader/cache` | Link completed Shader compiles to resident shader-program Render Resources and select deterministic eviction candidates. |
+| `mesh-resource-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/mesh-resource` | Build an indexed triangle resource with validated ranges. |
+| `vertex-layout-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/vertex-layout` | Validate vertex semantics against logical buffer layouts. |
+| `index-layout-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/index-layout` | Choose an index format and verify vertex bounds. |
+| `submesh-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/submesh` | Validate material partitions on triangle boundaries. |
+| `morph-target-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/morph-target` | Apply weighted vertex offsets. |
+| `skinning-buffer-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/skinning-buffer` | Validate joint references and normalize skin influences. |
+| `instance-geometry-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/instance-geometry` | Prepare finite per-instance transform matrices. |
+| `terrain-geometry-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/terrain-geometry` | Triangulate a regular height grid with upward winding. |
+| `geometry-validation-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/geometry-validation` | Report portable bounds and triangle counts or diagnostic failure. |
 | `render-layer-graph-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline` | Validate renderer-neutral render layers, dependencies, and pass ordering. |
 | `render-batch-kit` | `n:render:batch` | `nexusengine/domains/render/batch` | Own portable instance batch state, capacity, cell updates and flush records. |
 | `runtime-lifecycle-kit` | `n:runtime` | `nexusengine/domains/runtime/lifecycle` | Own deterministic runtime lifecycle and Kit installation receipts. |
@@ -2491,12 +2518,12 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34`
+Registry SHA-256: `a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5`
 
-- Source modules: 1739
-- Manifest-proven public atoms: 404
-- Manifest-owned internal modules: 1252
-- Root contract modules: 31
+- Source modules: 1767
+- Manifest-proven public atoms: 425
+- Manifest-owned internal modules: 1258
+- Root contract modules: 32
 - Optional provider modules: 52
 - Unreviewed modules: 0
 - Violations: 0
@@ -3462,6 +3489,21 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `src/core-domains/physics/constraints/kits/spring-constraint-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/constraints/kits/spring-constraint-kit/kit.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/constraints/subdomain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/contact/contact-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/contact/contacts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/contact/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-enter-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-exit-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-impulse-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-manifold-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-normal-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-pair-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-persistence-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-point-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/contact-stay-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/sensor-enter-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/sensor-exit-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/contact/kits/sensor-stay-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/contracts/contract-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/contracts/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/contracts/kits/physics-command-schema-kit/contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
@@ -3655,6 +3697,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `src/core-domains/presentation/ui/kits/ui-kit/spatial-panel.js` | `n:presentation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/presentation/ui/kits/ui-scale-kit/index.js` | `n:presentation` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/presentation/ui/kits/ui-scale-kit/math.js` | `n:presentation` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/pure-operation-kit.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
 | `src/core-domains/render/batch/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/batch/instance-batches.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/buffer/buffer-contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
@@ -3744,6 +3787,18 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `src/core-domains/render/device/kits/render-device-contract-kit/kit.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/device/subdomain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/domain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/geometry/geometry-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/geometry/geometry.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/geometry/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/geometry-validation-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/index-layout-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/instance-geometry-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/mesh-resource-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/morph-target-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/skinning-buffer-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/submesh-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/terrain-geometry-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/geometry/kits/vertex-layout-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/lifecycle/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/lifecycle/kits/render-installation-kit/contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |

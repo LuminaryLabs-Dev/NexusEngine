@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:physics`
 - Status: `stable-candidate`
-- Registry SHA-256: `6a107d85a5a389dabf666cf1115205cb62af3d5d6830cf4a910fa3079d35fd02`
+- Registry SHA-256: `8fd1786fa6a296a4eda6e142358ea282e62d98c90b5f0482768d5adc04b52e25`
 - Public entry: `nexusengine/domains/physics`
 
 ## Responsibility
@@ -35,6 +35,7 @@ Own the canonical backend-neutral Physics boundary and compose its atomic capabi
 | `n:physics:material` | Own portable physical material identity, coefficients, surface classification, and deterministic pair-combine policy. |
 | `n:physics:collider` | Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records. |
 | `n:physics:detection` | Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior. |
+| `n:physics:contact` | Contact witnesses, manifold orientation and deterministic contact or sensor transitions. |
 | `n:physics:constraints` | Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics. |
 | `n:physics:world` | Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions. |
 
@@ -110,6 +111,18 @@ Own the canonical backend-neutral Physics boundary and compose its atomic capabi
 | `continuous-collision-kit` | `nexusengine/domains/physics/detection/continuous-collision` | Compute exact linear sphere-sphere time of impact and reject unsupported sweep pairs. |
 | `narrow-phase-kit` | `nexusengine/domains/physics/detection/narrow-phase` | Dispatch supported analytic and convex algorithms into one portable collision result. |
 | `broad-phase-kit` | `nexusengine/domains/physics/detection/broad-phase` | Own canonical Detection discovery and deterministic broad-phase strategy selection. |
+| `contact-pair-kit` | `nexusengine/domains/physics/contact/contact-pair` | Normalize proxy order and produce an unambiguous contact key. |
+| `contact-point-kit` | `nexusengine/domains/physics/contact/contact-point` | Compute midpoint of paired witnesses. |
+| `contact-normal-kit` | `nexusengine/domains/physics/contact/contact-normal` | Normalize finite direction vectors. |
+| `contact-manifold-kit` | `nexusengine/domains/physics/contact/contact-manifold` | Combine ordered collision witnesses into a penetration manifold. |
+| `contact-persistence-kit` | `nexusengine/domains/physics/contact/contact-persistence` | Diff two contact frames without hidden state. |
+| `contact-impulse-kit` | `nexusengine/domains/physics/contact/contact-impulse` | Resolve a normal impulse vector from its scalar magnitude. |
+| `contact-enter-kit` | `nexusengine/domains/physics/contact/contact-enter` | Select enter transitions for contact pairs. |
+| `contact-stay-kit` | `nexusengine/domains/physics/contact/contact-stay` | Select stay transitions for contact pairs. |
+| `contact-exit-kit` | `nexusengine/domains/physics/contact/contact-exit` | Select exit transitions for contact pairs. |
+| `sensor-enter-kit` | `nexusengine/domains/physics/contact/sensor-enter` | Select enter transitions for sensor pairs. |
+| `sensor-stay-kit` | `nexusengine/domains/physics/contact/sensor-stay` | Select stay transitions for sensor pairs. |
+| `sensor-exit-kit` | `nexusengine/domains/physics/contact/sensor-exit` | Select exit transitions for sensor pairs. |
 | `ball-socket-constraint-kit` | `nexusengine/domains/physics/constraints/ball-socket` | Normalize portable ball-socket constraint descriptors without provider or solver execution. |
 | `cone-twist-constraint-kit` | `nexusengine/domains/physics/constraints/cone-twist` | Normalize portable cone-twist constraint descriptors without provider or solver execution. |
 | `distance-constraint-kit` | `nexusengine/domains/physics/constraints/distance` | Normalize portable bounded-distance constraint descriptors without provider or solver execution. |

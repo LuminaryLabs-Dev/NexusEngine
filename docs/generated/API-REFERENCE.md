@@ -2,7 +2,7 @@
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34`
+Registry SHA-256: `a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5`
 
 ## Domains
 
@@ -148,6 +148,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `n:physics:material` | `n:physics` | Own portable physical material identity, coefficients, surface classification, and deterministic pair-combine policy. | stable-candidate |
 | `n:physics:collider` | `n:physics` | Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records. | stable-candidate |
 | `n:physics:detection` | `n:physics` | Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior. | stable-candidate |
+| `n:physics:contact` | `n:physics` | Contact witnesses, manifold orientation and deterministic contact or sensor transitions. | stable-candidate |
 | `n:physics:constraints` | `n:physics` | Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics. | stable-candidate |
 | `n:physics:world` | `n:physics` | Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions. | stable-candidate |
 | `n:policy` | - | Own product-neutral permission, guard, sandbox, and runtime safety decisions. | stable-candidate |
@@ -168,6 +169,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `n:render:buffer` | `n:render` | Own portable logical Buffer descriptors, explicit layouts, semantic typed views, and bounded provider update receipts. | stable-candidate |
 | `n:render:texture` | `n:render` | Own portable logical Texture descriptors, typed views, formats, mip plans, streaming records, and proven subresource residency. | stable-candidate |
 | `n:render:shader` | `n:render` | Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links. | stable-candidate |
+| `n:render:geometry` | `n:render` | Indexed triangle data, layout validation and deformation inputs. | stable-candidate |
 | `n:render:pipeline` | `n:render` | Own portable rendering pipeline state and validation. | stable-candidate |
 | `n:render:batch` | `n:render` | Own portable rendering batch state and validation. | stable-candidate |
 | `n:render:execution` | `n:render` | Own realization-family semantics for portable Render work. | stable-candidate |
@@ -469,6 +471,18 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `continuous-collision-kit` | `n:physics:detection` | `nexusengine/domains/physics/detection/continuous-collision` | Compute exact linear sphere-sphere time of impact and reject unsupported sweep pairs. |
 | `narrow-phase-kit` | `n:physics:detection` | `nexusengine/domains/physics/detection/narrow-phase` | Dispatch supported analytic and convex algorithms into one portable collision result. |
 | `broad-phase-kit` | `n:physics:detection` | `nexusengine/domains/physics/detection/broad-phase` | Own canonical Detection discovery and deterministic broad-phase strategy selection. |
+| `contact-pair-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-pair` | Normalize proxy order and produce an unambiguous contact key. |
+| `contact-point-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-point` | Compute midpoint of paired witnesses. |
+| `contact-normal-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-normal` | Normalize finite direction vectors. |
+| `contact-manifold-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-manifold` | Combine ordered collision witnesses into a penetration manifold. |
+| `contact-persistence-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-persistence` | Diff two contact frames without hidden state. |
+| `contact-impulse-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-impulse` | Resolve a normal impulse vector from its scalar magnitude. |
+| `contact-enter-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-enter` | Select enter transitions for contact pairs. |
+| `contact-stay-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-stay` | Select stay transitions for contact pairs. |
+| `contact-exit-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/contact-exit` | Select exit transitions for contact pairs. |
+| `sensor-enter-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/sensor-enter` | Select enter transitions for sensor pairs. |
+| `sensor-stay-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/sensor-stay` | Select stay transitions for sensor pairs. |
+| `sensor-exit-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/sensor-exit` | Select exit transitions for sensor pairs. |
 | `ball-socket-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/ball-socket` | Normalize portable ball-socket constraint descriptors without provider or solver execution. |
 | `cone-twist-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/cone-twist` | Normalize portable cone-twist constraint descriptors without provider or solver execution. |
 | `distance-constraint-kit` | `n:physics:constraints` | `nexusengine/domains/physics/constraints/distance` | Normalize portable bounded-distance constraint descriptors without provider or solver execution. |
@@ -571,6 +585,15 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 | `shader-compile-kit` | `n:render:shader` | `nexusengine/domains/render/shader/compile` | Own exact-once logical Shader compile requests and provider completion or failure receipts. |
 | `shader-reflection-kit` | `n:render:shader` | `nexusengine/domains/render/shader/reflection` | Validate normalized provider reflection against the completed compile and program interface. |
 | `shader-cache-kit` | `n:render:shader` | `nexusengine/domains/render/shader/cache` | Link completed Shader compiles to resident shader-program Render Resources and select deterministic eviction candidates. |
+| `mesh-resource-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/mesh-resource` | Build an indexed triangle resource with validated ranges. |
+| `vertex-layout-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/vertex-layout` | Validate vertex semantics against logical buffer layouts. |
+| `index-layout-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/index-layout` | Choose an index format and verify vertex bounds. |
+| `submesh-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/submesh` | Validate material partitions on triangle boundaries. |
+| `morph-target-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/morph-target` | Apply weighted vertex offsets. |
+| `skinning-buffer-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/skinning-buffer` | Validate joint references and normalize skin influences. |
+| `instance-geometry-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/instance-geometry` | Prepare finite per-instance transform matrices. |
+| `terrain-geometry-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/terrain-geometry` | Triangulate a regular height grid with upward winding. |
+| `geometry-validation-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/geometry-validation` | Report portable bounds and triangle counts or diagnostic failure. |
 | `render-layer-graph-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline` | Validate renderer-neutral render layers, dependencies, and pass ordering. |
 | `render-batch-kit` | `n:render:batch` | `nexusengine/domains/render/batch` | Own portable instance batch state, capacity, cell updates and flush records. |
 | `runtime-lifecycle-kit` | `n:runtime` | `nexusengine/domains/runtime/lifecycle` | Own deterministic runtime lifecycle and Kit installation receipts. |

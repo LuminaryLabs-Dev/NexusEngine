@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:render`
 - Status: `stable-candidate`
-- Registry SHA-256: `79aef150ba9c10c36c9693ba2020b12e5f218f2de60adea6f0b0b7dfed7ed3a5`
+- Registry SHA-256: `8fd1786fa6a296a4eda6e142358ea282e62d98c90b5f0482768d5adc04b52e25`
 - Public entry: `nexusengine/domains/render`
 
 ## Responsibility
@@ -38,6 +38,7 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 | `n:render:buffer` | Own portable logical Buffer descriptors, explicit layouts, semantic typed views, and bounded provider update receipts. |
 | `n:render:texture` | Own portable logical Texture descriptors, typed views, formats, mip plans, streaming records, and proven subresource residency. |
 | `n:render:shader` | Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links. |
+| `n:render:geometry` | Indexed triangle data, layout validation and deformation inputs. |
 | `n:render:pipeline` | Own portable rendering pipeline state and validation. |
 | `n:render:batch` | Own portable rendering batch state and validation. |
 | `n:render:execution` | Own realization-family semantics for portable Render work. |
@@ -119,6 +120,15 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 | `shader-compile-kit` | `nexusengine/domains/render/shader/compile` | Own exact-once logical Shader compile requests and provider completion or failure receipts. |
 | `shader-reflection-kit` | `nexusengine/domains/render/shader/reflection` | Validate normalized provider reflection against the completed compile and program interface. |
 | `shader-cache-kit` | `nexusengine/domains/render/shader/cache` | Link completed Shader compiles to resident shader-program Render Resources and select deterministic eviction candidates. |
+| `mesh-resource-kit` | `nexusengine/domains/render/geometry/mesh-resource` | Build an indexed triangle resource with validated ranges. |
+| `vertex-layout-kit` | `nexusengine/domains/render/geometry/vertex-layout` | Validate vertex semantics against logical buffer layouts. |
+| `index-layout-kit` | `nexusengine/domains/render/geometry/index-layout` | Choose an index format and verify vertex bounds. |
+| `submesh-kit` | `nexusengine/domains/render/geometry/submesh` | Validate material partitions on triangle boundaries. |
+| `morph-target-kit` | `nexusengine/domains/render/geometry/morph-target` | Apply weighted vertex offsets. |
+| `skinning-buffer-kit` | `nexusengine/domains/render/geometry/skinning-buffer` | Validate joint references and normalize skin influences. |
+| `instance-geometry-kit` | `nexusengine/domains/render/geometry/instance-geometry` | Prepare finite per-instance transform matrices. |
+| `terrain-geometry-kit` | `nexusengine/domains/render/geometry/terrain-geometry` | Triangulate a regular height grid with upward winding. |
+| `geometry-validation-kit` | `nexusengine/domains/render/geometry/geometry-validation` | Report portable bounds and triangle counts or diagnostic failure. |
 | `render-layer-graph-kit` | `nexusengine/domains/render/pipeline` | Validate renderer-neutral render layers, dependencies, and pass ordering. |
 | `render-batch-kit` | `nexusengine/domains/render/batch` | Own portable instance batch state, capacity, cell updates and flush records. |
 

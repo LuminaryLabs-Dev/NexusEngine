@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34`
+Registry SHA-256: `a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -142,6 +142,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 - `n:physics:material`: Own portable physical material identity, coefficients, surface classification, and deterministic pair-combine policy.
 - `n:physics:collider`: Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records.
 - `n:physics:detection`: Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior.
+- `n:physics:contact`: Contact witnesses, manifold orientation and deterministic contact or sensor transitions.
 - `n:physics:constraints`: Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics.
 - `n:physics:world`: Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions.
 - `n:policy`: Own product-neutral permission, guard, sandbox, and runtime safety decisions.
@@ -162,6 +163,7 @@ Registry SHA-256: `ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266d
 - `n:render:buffer`: Own portable logical Buffer descriptors, explicit layouts, semantic typed views, and bounded provider update receipts.
 - `n:render:texture`: Own portable logical Texture descriptors, typed views, formats, mip plans, streaming records, and proven subresource residency.
 - `n:render:shader`: Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links.
+- `n:render:geometry`: Indexed triangle data, layout validation and deformation inputs.
 - `n:render:pipeline`: Own portable rendering pipeline state and validation.
 - `n:render:batch`: Own portable rendering batch state and validation.
 - `n:render:execution`: Own realization-family semantics for portable Render work.

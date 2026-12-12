@@ -23,8 +23,8 @@ for (const group of ['helpers', 'core-domains']) {
 }
 const fixture = 'tests/helpers/physics-constraints-fixture.mjs';
 copyFileSync(join(root, fixture), join(consumer, fixture));
-for (const name of ['normalization', ...cases]) {
-  const test = `tests/core-domains/core-physics-constraints-${name}.mjs`;
+for (const name of ['normalization', ...cases, 'contact-geometry']) {
+  const test = name === 'contact-geometry' ? 'tests/core-domains/core-physics-render-contact-geometry.mjs' : `tests/core-domains/core-physics-constraints-${name}.mjs`;
   copyFileSync(join(root, test), join(consumer, test));
   // The descriptor suite imports the normalization regression.
   if (name === 'normalization') continue;
@@ -35,5 +35,5 @@ for (const name of ['normalization', ...cases]) {
   checks.push({ test, result: 'passed', sha256: createHash('sha256').update(readFileSync(join(consumer, test))).digest('hex') });
 }
 const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
-writeFileSync(join(workspace,'package-proof.json'),JSON.stringify({schema:'nexusengine.clean-consumer-proof/1',version:installed.version,packageSha256:hash(tar),lockSha256:hash(join(consumer,'package-lock.json')),checks,scope:'Installed Constraints descriptors, normalization, registry, lifecycle, public factories and integration. External solver proof is separate.'},null,2)+'\n');
+writeFileSync(join(workspace,'package-proof.json'),JSON.stringify({schema:'nexusengine.clean-consumer-proof/1',version:installed.version,packageSha256:hash(tar),lockSha256:hash(join(consumer,'package-lock.json')),checks,scope:'Installed Constraints descriptors, normalization, registry, lifecycle, public factories, integration, contact transitions and indexed geometry. External solver proof is separate.'},null,2)+'\n');
 console.log('Clean independent consumer proof retained in validation evidence.');

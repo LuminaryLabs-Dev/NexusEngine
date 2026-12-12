@@ -5,15 +5,15 @@
   "stability": "stable-candidate",
   "generatedBy": "scripts/generate-dsk-manifest.mjs",
   "registrySchema": "nexusengine.composition-registry/3",
-  "registryHash": "sha256:ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34",
-  "compositionRegistryHash": "sha256:aef6355353914f6b812cba584a866cabda245c2d1b8b0542c0f985b41e0faa46",
+  "registryHash": "sha256:a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5",
+  "compositionRegistryHash": "sha256:bec8c3b3e6ddf91a1a7d3ab4fac3f9c3382e4d23ec5f655ab5443af6d00c05d2",
   "sources": [
     {
       "registryId": "nexusengine-core",
       "package": "nexusengine",
       "version": "0.0.4",
-      "sourceCommit": "builtin:ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34",
-      "integrity": "sha256:ff1e5559d80e8a1889574521fb1432923b3dea83583a481f059db460c266db34",
+      "sourceCommit": "builtin:a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5",
+      "integrity": "sha256:a8205cc217133b4fae262499f73274477c4608d47775117161566e6ad5c49ab5",
       "status": "available",
       "environments": [
         "browser",
@@ -4002,6 +4002,35 @@
       }
     },
     {
+      "id": "physics-contact-domain",
+      "domainPath": "n:physics:contact",
+      "parentDomainPath": "n:physics",
+      "label": "Physics Contact",
+      "status": "stable-candidate",
+      "responsibility": "Contact witnesses, manifold orientation and deterministic contact or sensor transitions.",
+      "ownedMeaning": [
+        "Contact witnesses, manifold orientation and deterministic contact or sensor transitions"
+      ],
+      "forbiddenResponsibilities": [
+        "solver integration and persistent provider state"
+      ],
+      "requires": [
+        "n:physics",
+        "physics:collision-detection-result"
+      ],
+      "provides": [
+        "n:physics:contact"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
       "id": "physics-contracts-domain",
       "domainPath": "n:physics:contracts",
       "parentDomainPath": "n:physics",
@@ -4867,6 +4896,35 @@
       ],
       "provides": [
         "n:render:execution:gpu"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "render-geometry-domain",
+      "domainPath": "n:render:geometry",
+      "parentDomainPath": "n:render",
+      "label": "Render Geometry",
+      "status": "stable-candidate",
+      "responsibility": "Indexed triangle data, layout validation and deformation inputs.",
+      "ownedMeaning": [
+        "Indexed triangle data, layout validation and deformation inputs"
+      ],
+      "forbiddenResponsibilities": [
+        "GPU allocation and draw submission"
+      ],
+      "requires": [
+        "n:render",
+        "render:buffer-layout"
+      ],
+      "provides": [
+        "n:render:geometry"
       ],
       "settingsSchema": {
         "type": "object",
@@ -16950,6 +17008,682 @@
       }
     },
     {
+      "id": "contact-enter-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Select enter transitions for contact pairs.",
+      "domainPath": "n:physics:contact",
+      "parentDomainPath": "n:physics",
+      "apiName": "physicsContactEnter",
+      "apiVisibility": "public",
+      "requires": [
+        "n:physics",
+        "physics:collision-detection-result"
+      ],
+      "provides": [
+        "physics:contact-enter"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/physics/contact/contact-enter",
+        "exportName": "createContactEnterKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "contact-enter-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "contact-enter-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact-exit-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Select exit transitions for contact pairs.",
+      "domainPath": "n:physics:contact",
+      "parentDomainPath": "n:physics",
+      "apiName": "physicsContactExit",
+      "apiVisibility": "public",
+      "requires": [
+        "n:physics",
+        "physics:collision-detection-result"
+      ],
+      "provides": [
+        "physics:contact-exit"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/physics/contact/contact-exit",
+        "exportName": "createContactExitKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "contact-exit-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "contact-exit-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact-impulse-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Resolve a normal impulse vector from its scalar magnitude.",
+      "domainPath": "n:physics:contact",
+      "parentDomainPath": "n:physics",
+      "apiName": "physicsContactImpulse",
+      "apiVisibility": "public",
+      "requires": [
+        "n:physics",
+        "physics:collision-detection-result"
+      ],
+      "provides": [
+        "physics:contact-impulse"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/physics/contact/contact-impulse",
+        "exportName": "createContactImpulseKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "contact-impulse-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "contact-impulse-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact-manifold-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Combine ordered collision witnesses into a penetration manifold.",
+      "domainPath": "n:physics:contact",
+      "parentDomainPath": "n:physics",
+      "apiName": "physicsContactManifold",
+      "apiVisibility": "public",
+      "requires": [
+        "n:physics",
+        "physics:collision-detection-result"
+      ],
+      "provides": [
+        "physics:contact-manifold"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/physics/contact/contact-manifold",
+        "exportName": "createContactManifoldKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "contact-manifold-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "contact-manifold-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact-normal-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Normalize finite direction vectors.",
+      "domainPath": "n:physics:contact",
+      "parentDomainPath": "n:physics",
+      "apiName": "physicsContactNormal",
+      "apiVisibility": "public",
+      "requires": [
+        "n:physics",
+        "physics:collision-detection-result"
+      ],
+      "provides": [
+        "physics:contact-normal"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/physics/contact/contact-normal",
+        "exportName": "createContactNormalKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "contact-normal-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "contact-normal-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact-pair-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Normalize proxy order and produce an unambiguous contact key.",
+      "domainPath": "n:physics:contact",
+      "parentDomainPath": "n:physics",
+      "apiName": "physicsContactPair",
+      "apiVisibility": "public",
+      "requires": [
+        "n:physics",
+        "physics:collision-detection-result"
+      ],
+      "provides": [
+        "n:physics:contact",
+        "physics:contact-pair"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/physics/contact/contact-pair",
+        "exportName": "createContactPairKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "contact-pair-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "contact-pair-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact-persistence-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Diff two contact frames without hidden state.",
+      "domainPath": "n:physics:contact",
+      "parentDomainPath": "n:physics",
+      "apiName": "physicsContactPersistence",
+      "apiVisibility": "public",
+      "requires": [
+        "n:physics",
+        "physics:collision-detection-result"
+      ],
+      "provides": [
+        "physics:contact-persistence"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/physics/contact/contact-persistence",
+        "exportName": "createContactPersistenceKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "contact-persistence-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "contact-persistence-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact-point-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Compute midpoint of paired witnesses.",
+      "domainPath": "n:physics:contact",
+      "parentDomainPath": "n:physics",
+      "apiName": "physicsContactPoint",
+      "apiVisibility": "public",
+      "requires": [
+        "n:physics",
+        "physics:collision-detection-result"
+      ],
+      "provides": [
+        "physics:contact-point"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/physics/contact/contact-point",
+        "exportName": "createContactPointKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "contact-point-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "contact-point-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact-stay-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Select stay transitions for contact pairs.",
+      "domainPath": "n:physics:contact",
+      "parentDomainPath": "n:physics",
+      "apiName": "physicsContactStay",
+      "apiVisibility": "public",
+      "requires": [
+        "n:physics",
+        "physics:collision-detection-result"
+      ],
+      "provides": [
+        "physics:contact-stay"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/physics/contact/contact-stay",
+        "exportName": "createContactStayKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "contact-stay-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "contact-stay-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "continuous-collision-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -19740,6 +20474,81 @@
       }
     },
     {
+      "id": "geometry-validation-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Report portable bounds and triangle counts or diagnostic failure.",
+      "domainPath": "n:render:geometry",
+      "parentDomainPath": "n:render",
+      "apiName": "renderGeometryValidation",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render",
+        "render:buffer-layout"
+      ],
+      "provides": [
+        "render:geometry-validation"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/geometry/geometry-validation",
+        "exportName": "createGeometryValidationKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "geometry-validation-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "geometry-validation-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "gjk-detection-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -20423,6 +21232,81 @@
       }
     },
     {
+      "id": "index-layout-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Choose an index format and verify vertex bounds.",
+      "domainPath": "n:render:geometry",
+      "parentDomainPath": "n:render",
+      "apiName": "renderIndexLayout",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render",
+        "render:buffer-layout"
+      ],
+      "provides": [
+        "render:index-layout"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/geometry/index-layout",
+        "exportName": "createIndexLayoutKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "index-layout-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "index-layout-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "indirect-buffer-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -20787,6 +21671,81 @@
             },
             {
               "id": "instance-buffer-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "instance-geometry-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Prepare finite per-instance transform matrices.",
+      "domainPath": "n:render:geometry",
+      "parentDomainPath": "n:render",
+      "apiName": "renderInstanceGeometry",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render",
+        "render:buffer-layout"
+      ],
+      "provides": [
+        "render:instance-geometry"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/geometry/instance-geometry",
+        "exportName": "createInstanceGeometryKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "instance-geometry-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "instance-geometry-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -22675,6 +23634,82 @@
       }
     },
     {
+      "id": "mesh-resource-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Build an indexed triangle resource with validated ranges.",
+      "domainPath": "n:render:geometry",
+      "parentDomainPath": "n:render",
+      "apiName": "renderMeshResource",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render",
+        "render:buffer-layout"
+      ],
+      "provides": [
+        "n:render:geometry",
+        "render:mesh-resource"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/geometry/mesh-resource",
+        "exportName": "createMeshResourceKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "mesh-resource-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "mesh-resource-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "mipmap-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -22889,6 +23924,81 @@
             },
             {
               "id": "module-graph-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "morph-target-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Apply weighted vertex offsets.",
+      "domainPath": "n:render:geometry",
+      "parentDomainPath": "n:render",
+      "apiName": "renderMorphTarget",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render",
+        "render:buffer-layout"
+      ],
+      "provides": [
+        "render:morph-target"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/geometry/morph-target",
+        "exportName": "createMorphTargetKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "morph-target-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "morph-target-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -31157,6 +32267,231 @@
       }
     },
     {
+      "id": "sensor-enter-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Select enter transitions for sensor pairs.",
+      "domainPath": "n:physics:contact",
+      "parentDomainPath": "n:physics",
+      "apiName": "physicsSensorEnter",
+      "apiVisibility": "public",
+      "requires": [
+        "n:physics",
+        "physics:collision-detection-result"
+      ],
+      "provides": [
+        "physics:sensor-enter"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/physics/contact/sensor-enter",
+        "exportName": "createSensorEnterKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "sensor-enter-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "sensor-enter-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sensor-exit-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Select exit transitions for sensor pairs.",
+      "domainPath": "n:physics:contact",
+      "parentDomainPath": "n:physics",
+      "apiName": "physicsSensorExit",
+      "apiVisibility": "public",
+      "requires": [
+        "n:physics",
+        "physics:collision-detection-result"
+      ],
+      "provides": [
+        "physics:sensor-exit"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/physics/contact/sensor-exit",
+        "exportName": "createSensorExitKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "sensor-exit-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "sensor-exit-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sensor-stay-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Select stay transitions for sensor pairs.",
+      "domainPath": "n:physics:contact",
+      "parentDomainPath": "n:physics",
+      "apiName": "physicsSensorStay",
+      "apiVisibility": "public",
+      "requires": [
+        "n:physics",
+        "physics:collision-detection-result"
+      ],
+      "provides": [
+        "physics:sensor-stay"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/physics/contact/sensor-stay",
+        "exportName": "createSensorStayKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "sensor-stay-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "sensor-stay-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "settlement-feature-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -32835,6 +34170,81 @@
       }
     },
     {
+      "id": "skinning-buffer-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Validate joint references and normalize skin influences.",
+      "domainPath": "n:render:geometry",
+      "parentDomainPath": "n:render",
+      "apiName": "renderSkinningBuffer",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render",
+        "render:buffer-layout"
+      ],
+      "provides": [
+        "render:skinning-buffer"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/geometry/skinning-buffer",
+        "exportName": "createSkinningBufferKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "skinning-buffer-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "skinning-buffer-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "sky-descriptor-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -34255,6 +35665,81 @@
       }
     },
     {
+      "id": "submesh-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Validate material partitions on triangle boundaries.",
+      "domainPath": "n:render:geometry",
+      "parentDomainPath": "n:render",
+      "apiName": "renderSubmesh",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render",
+        "render:buffer-layout"
+      ],
+      "provides": [
+        "render:submesh"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/geometry/submesh",
+        "exportName": "createSubmeshKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "submesh-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "submesh-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "surface-format-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -34770,6 +36255,81 @@
             },
             {
               "id": "target-validation-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "terrain-geometry-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Triangulate a regular height grid with upward winding.",
+      "domainPath": "n:render:geometry",
+      "parentDomainPath": "n:render",
+      "apiName": "renderTerrainGeometry",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render",
+        "render:buffer-layout"
+      ],
+      "provides": [
+        "render:terrain-geometry"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/geometry/terrain-geometry",
+        "exportName": "createTerrainGeometryKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "terrain-geometry-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "terrain-geometry-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -37030,6 +38590,81 @@
             },
             {
               "id": "vertex-buffer-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "vertex-layout-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Validate vertex semantics against logical buffer layouts.",
+      "domainPath": "n:render:geometry",
+      "parentDomainPath": "n:render",
+      "apiName": "renderVertexLayout",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render",
+        "render:buffer-layout"
+      ],
+      "provides": [
+        "render:vertex-layout"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/geometry/vertex-layout",
+        "exportName": "createVertexLayoutKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-physics-render-contact-geometry.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "vertex-layout-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "vertex-layout-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
