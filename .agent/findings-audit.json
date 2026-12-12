@@ -18431,6 +18431,13 @@
       "evidence": ".agent/findings-audit.json",
       "scope": "NexusEngine 0.0.5",
       "observations": 1476
+    },
+    {
+      "id": "cleanup-exports",
+      "summary": "31 private names removed after enumerating installed public namespaces and checking Kits consumers. Kept 65 package exports, one test fixture and generated guide metadata. Installed consumer passed all 510 imports, 46 Authoring factory checks, 12 Constraints factories and scene replay.",
+      "evidence": ".agent/findings-audit.json",
+      "scope": "NexusEngine 0.0.5",
+      "observations": 1476
     }
   ]
 }

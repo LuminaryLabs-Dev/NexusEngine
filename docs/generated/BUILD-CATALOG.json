@@ -5179,7 +5179,7 @@
     "./domains/build/toolchain/toolchain-resolution": "./src/core-domains/build/toolchain/kits/toolchain-resolution-kit/index.js",
     "./domains/build/toolchain/toolchain-source": "./src/core-domains/build/toolchain/kits/toolchain-source-kit/index.js"
   },
-  "registryHash": "7dfc3f6c8ae575bd369c3991c7ce87b2a59cd3e3f8b3160c204c45b1686ff2db",
+  "registryHash": "6622a9d9ae6cb741fc50679e9e076193d9a94d61f6ebd64c7c69a2cf1c7d3746",
   "schema": "nexusengine.build-catalog/1",
   "sourceFiles": [
     {
@@ -6260,7 +6260,7 @@
     },
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-registry-kit/contracts.js",
-      "sha256": "ac36590b04a723956b59aa16100ab0e987d4a09f62af342847ab92fd27332f8d"
+      "sha256": "26bee765476cf5e3ac59cca94b3074d4ac46ad9a8307595592d869c047157fad"
     },
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-registry-kit/index.js",

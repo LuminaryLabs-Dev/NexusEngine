@@ -8,7 +8,6 @@ import {
   vector,
   hash,
 } from "../contracts/value.js";
-export const IMAGE_TILE_SIZE = 64;
 export const srgbToLinear = (x) =>
   x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
 export const linearToSrgb = (x) =>

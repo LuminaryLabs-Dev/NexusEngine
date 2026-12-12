@@ -1,5 +1,4 @@
 import { stableJson } from '../../../contracts.js';
-export const TOOLCHAIN_SCHEMA = 'nexusengine.toolchain/1';
 export function normalizeToolchain(input) {
     const fields = ['id', 'roles', 'languages', 'hosts', 'targets', 'command', 'arguments', 'probeArguments', 'driver', 'runtimeDependencies', 'capabilities', 'sourceId', 'version'];
     if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).some(k => !fields.includes(k)))

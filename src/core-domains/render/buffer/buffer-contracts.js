@@ -490,10 +490,6 @@ export function bufferIndexFormatByteSize(format) {
   return INDEX_FORMAT_BYTES[normalizeBufferEnum(format, Object.keys(INDEX_FORMAT_BYTES), "Render Index Buffer.indexFormat", "uint32")];
 }
 
-export function bufferIndirectCommandByteSize(commandType) {
-  return INDIRECT_COMMAND_BYTES[normalizeBufferEnum(commandType, Object.keys(INDIRECT_COMMAND_BYTES), "Render Indirect Buffer.commandType", "draw")];
-}
-
 export function assertBufferRange(bufferInput, { offsetBytes = 0, sizeBytes = 0, alignmentBytes = 1, label = "Render Buffer range" } = {}) {
   const buffer = normalizeBufferRecord(bufferInput);
   const offset = requireBufferInteger(offsetBytes, `${label}.offsetBytes`);
@@ -550,14 +546,3 @@ export function normalizeBufferRegistrationCommand(input, field, normalizeRecord
   const value = normalizeBufferOperation(input, [field], label);
   return { operationId: value.operationId, [field]: normalizeRecord(value[field]) };
 }
-
-export const renderBufferEnums = Object.freeze({
-  usages: BUFFER_USAGES,
-  access: BUFFER_ACCESS,
-  updateModes: BUFFER_UPDATE_MODES,
-  updateStatuses: UPDATE_STATUSES,
-  layoutRoles: LAYOUT_ROLES,
-  scalarTypes: Object.freeze(Object.keys(SCALAR_BYTES)),
-  indexFormats: Object.freeze(Object.keys(INDEX_FORMAT_BYTES)),
-  indirectCommandTypes: Object.freeze(Object.keys(INDIRECT_COMMAND_BYTES))
-});

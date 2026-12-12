@@ -8,14 +8,6 @@ export function portableClone(value, label = "compute value") {
   }
 }
 
-export function portableRecord(value, label = "compute record") {
-  if (!value || typeof value !== "object" || Array.isArray(value)) {
-    throw new TypeError(`${label} must be an object.`);
-  }
-  const result = portableClone(value, label);
-  return Object.freeze(result);
-}
-
 export function nonEmptyText(value, label) {
   const result = String(value ?? "").trim();
   if (!result) throw new TypeError(`${label} requires a non-empty value.`);

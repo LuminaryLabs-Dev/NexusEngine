@@ -692,13 +692,3 @@ export function normalizeTextureRegistrationCommand(input, field, normalizeRecor
   const value = normalizeTextureOperation(input, [field], label);
   return { operationId: value.operationId, [field]: normalizeRecord(value[field]) };
 }
-
-export const renderTextureEnums = Object.freeze({
-  dimensions: TEXTURE_DIMENSIONS,
-  usages: TEXTURE_USAGES,
-  aspects: TEXTURE_ASPECTS,
-  componentTypes: TEXTURE_COMPONENT_TYPES,
-  viewTypes: TEXTURE_VIEW_TYPES,
-  mipmapModes: MIPMAP_MODES,
-  streamStatuses: STREAM_STATUSES
-});

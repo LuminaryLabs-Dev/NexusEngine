@@ -374,14 +374,6 @@ export function normalizeBodyLifecycleRequest(input = {}) {
   return value;
 }
 
-export function createBodyRecord(body, revision = 1) {
-  return {
-    schema: BODY_RECORD_SCHEMA,
-    body: normalizeBodyState(body),
-    revision: requireBodyNonnegativeInteger(revision, "Physics body record.revision")
-  };
-}
-
 export function normalizeBodyRecord(input = {}, normalize = normalizeBodyState) {
   requireBodyObject(input, "Physics body record");
   rejectBodyFields(input, ["schema", "body", "revision"], "Physics body record");

@@ -5635,7 +5635,6 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "IMAGE_TILE_SIZE",
         "editImagePixels",
         "evaluateAuthoringImage",
         "imageLayerPixel",
@@ -13093,7 +13092,6 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "TOOLCHAIN_SCHEMA",
         "normalizeToolchain"
       ],
       "responsibility": null,
@@ -14702,8 +14700,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "thirdPersonSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -15468,7 +15465,6 @@
         "nonEmptyText",
         "nonNegativeInteger",
         "portableClone",
-        "portableRecord",
         "positiveInteger",
         "stringSet"
       ],
@@ -16451,8 +16447,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "assistanceTargetSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -16609,8 +16604,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "environmentalAffordanceSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -17070,8 +17064,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "requestFulfillmentSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -17208,8 +17201,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "requestSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -17227,8 +17219,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "requestQueueSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -17401,8 +17392,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "transferZoneSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -20846,7 +20836,6 @@
         "BODY_VELOCITY_SCHEMA",
         "BODY_WAKE_REQUEST_SCHEMA",
         "canonicalBodyValue",
-        "createBodyRecord",
         "inspectBodyValue",
         "normalizeAtomicBodySnapshot",
         "normalizeBodyDamping",
@@ -29790,7 +29779,6 @@
         "assertSortedBufferRecords",
         "bufferFormatByteSize",
         "bufferIndexFormatByteSize",
-        "bufferIndirectCommandByteSize",
         "canonicalBufferValue",
         "normalizeBufferContentState",
         "normalizeBufferDescriptor",
@@ -29817,7 +29805,6 @@
         "normalizeVertexBuffer",
         "optionalBufferText",
         "rejectBufferFields",
-        "renderBufferEnums",
         "requireBufferBoolean",
         "requireBufferInteger",
         "requireBufferObject",
@@ -36906,7 +36893,6 @@
         "normalizeTextureTextList",
         "optionalTextureText",
         "rejectTextureFields",
-        "renderTextureEnums",
         "requireTextureBoolean",
         "requireTextureInteger",
         "requireTextureObject",
@@ -37644,8 +37630,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "scheduleSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -38502,8 +38487,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "economyAccountsSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -38638,8 +38622,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "cargoSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -38774,8 +38757,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "economySubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -38809,8 +38791,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "hazardFieldSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -39401,8 +39382,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "locomotionSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -39537,8 +39517,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "vehicleSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -39673,8 +39652,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "facilitySubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -39811,8 +39789,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "operationsSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -39830,8 +39807,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "occupantFlowSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -39984,8 +39960,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "transportRouteSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -40347,8 +40322,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "worldContactSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -40483,8 +40457,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "progressionSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -40502,8 +40475,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "lifecycleSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -40658,8 +40630,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "pursuitPressureSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -40796,8 +40767,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "recoverySubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -40815,8 +40785,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*",
-        "softRespawnSubdomainManifest"
+        "*"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -44874,7 +44843,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "7dfc3f6c8ae575bd369c3991c7ce87b2a59cd3e3f8b3160c204c45b1686ff2db",
+  "registrySha256": "6622a9d9ae6cb741fc50679e9e076193d9a94d61f6ebd64c7c69a2cf1c7d3746",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }
