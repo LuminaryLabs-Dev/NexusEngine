@@ -1762,11 +1762,11 @@
         },
         "id": "OBS-0039",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/agent/production/worker.mjs:184",
-          "region_count": 0
+          "region_count": 2
         }
       },
       {
@@ -1779,11 +1779,11 @@
         },
         "id": "OBS-0040",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/agent/production/worker.mjs:184",
-          "region_count": 0
+          "region_count": 2
         }
       },
       {
@@ -3437,11 +3437,11 @@
         },
         "id": "OBS-0170",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/asset-library.js:51",
-          "region_count": 0
+          "region_count": 1001
         }
       },
       {
@@ -3454,11 +3454,11 @@
         },
         "id": "OBS-0171",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/asset-library.js:58",
-          "region_count": 0
+          "region_count": 1
         }
       },
       {
@@ -3658,11 +3658,11 @@
         },
         "id": "OBS-0183",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/composition.js:125",
-          "region_count": 0
+          "region_count": 4740
         }
       },
       {
@@ -3675,11 +3675,11 @@
         },
         "id": "OBS-0184",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/composition.js:130",
-          "region_count": 0
+          "region_count": 948
         }
       },
       {
@@ -3692,11 +3692,11 @@
         },
         "id": "OBS-0185",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/composition.js:156",
-          "region_count": 0
+          "region_count": 948
         }
       },
       {
@@ -3709,11 +3709,11 @@
         },
         "id": "OBS-0186",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/composition.js:196",
-          "region_count": 0
+          "region_count": 10
         }
       },
       {
@@ -3726,11 +3726,11 @@
         },
         "id": "OBS-0187",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:74",
-          "region_count": 0
+          "region_count": 3494
         }
       },
       {
@@ -3743,11 +3743,11 @@
         },
         "id": "OBS-0188",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:93",
-          "region_count": 0
+          "region_count": 3494
         }
       },
       {
@@ -3760,11 +3760,11 @@
         },
         "id": "OBS-0189",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:132",
-          "region_count": 0
+          "region_count": 3494
         }
       },
       {
@@ -3777,11 +3777,11 @@
         },
         "id": "OBS-0190",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:132",
-          "region_count": 0
+          "region_count": 3494
         }
       },
       {
@@ -3794,11 +3794,11 @@
         },
         "id": "OBS-0191",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:135",
-          "region_count": 0
+          "region_count": 3494
         }
       },
       {
@@ -3811,11 +3811,11 @@
         },
         "id": "OBS-0192",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:135",
-          "region_count": 0
+          "region_count": 3494
         }
       },
       {
@@ -3828,11 +3828,11 @@
         },
         "id": "OBS-0193",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:182",
-          "region_count": 0
+          "region_count": 1892
         }
       },
       {
@@ -3845,11 +3845,11 @@
         },
         "id": "OBS-0194",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:182",
-          "region_count": 0
+          "region_count": 1892
         }
       },
       {
@@ -3862,11 +3862,11 @@
         },
         "id": "OBS-0195",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:182",
-          "region_count": 0
+          "region_count": 1892
         }
       },
       {
@@ -3879,11 +3879,11 @@
         },
         "id": "OBS-0196",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:182",
-          "region_count": 0
+          "region_count": 1892
         }
       },
       {
@@ -3896,11 +3896,11 @@
         },
         "id": "OBS-0197",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:182",
-          "region_count": 0
+          "region_count": 1892
         }
       },
       {
@@ -3913,11 +3913,11 @@
         },
         "id": "OBS-0198",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:183",
-          "region_count": 0
+          "region_count": 1892
         }
       },
       {
@@ -3930,11 +3930,11 @@
         },
         "id": "OBS-0199",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:364",
-          "region_count": 0
+          "region_count": 128
         }
       },
       {
@@ -3947,11 +3947,11 @@
         },
         "id": "OBS-0200",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:364",
-          "region_count": 0
+          "region_count": 128
         }
       },
       {
@@ -3964,11 +3964,11 @@
         },
         "id": "OBS-0201",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:381",
-          "region_count": 0
+          "region_count": 824
         }
       },
       {
@@ -3981,11 +3981,11 @@
         },
         "id": "OBS-0202",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:381",
-          "region_count": 0
+          "region_count": 824
         }
       },
       {
@@ -3998,11 +3998,11 @@
         },
         "id": "OBS-0203",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:596",
-          "region_count": 0
+          "region_count": 40
         }
       },
       {
@@ -4015,11 +4015,11 @@
         },
         "id": "OBS-0204",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:596",
-          "region_count": 0
+          "region_count": 40
         }
       },
       {
@@ -4032,11 +4032,11 @@
         },
         "id": "OBS-0205",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:597",
-          "region_count": 0
+          "region_count": 40
         }
       },
       {
@@ -4049,11 +4049,11 @@
         },
         "id": "OBS-0206",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "kits/simulation/configured-scene-runtime-kit/project.js:620",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -4851,11 +4851,11 @@
         },
         "id": "OBS-0255",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/agent/loop/coordination/index.js:37",
-          "region_count": 0
+          "region_count": 7
         }
       },
       {
@@ -4868,11 +4868,11 @@
         },
         "id": "OBS-0256",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/agent/loop/coordination/index.js:63",
-          "region_count": 0
+          "region_count": 12
         }
       },
       {
@@ -4885,11 +4885,11 @@
         },
         "id": "OBS-0257",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/agent/loop/coordination/index.js:69",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -4902,11 +4902,11 @@
         },
         "id": "OBS-0258",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/agent/loop/coordination/index.js:73",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -4919,11 +4919,11 @@
         },
         "id": "OBS-0259",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/agent/loop/coordination/index.js:75",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -4936,11 +4936,11 @@
         },
         "id": "OBS-0260",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/agent/loop/coordination/index.js:82",
-          "region_count": 0
+          "region_count": 6
         }
       },
       {
@@ -5191,11 +5191,11 @@
         },
         "id": "OBS-0275",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/agent/loop/runner.js:135",
-          "region_count": 0
+          "region_count": 1
         }
       },
       {
@@ -5225,11 +5225,11 @@
         },
         "id": "OBS-0277",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/agent/worker/worker.js:23",
-          "region_count": 0
+          "region_count": 62
         }
       },
       {
@@ -5361,11 +5361,11 @@
         },
         "id": "OBS-0285",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/agent/services.js:12",
-          "region_count": 0
+          "region_count": 2
         }
       },
       {
@@ -5633,11 +5633,11 @@
         },
         "id": "OBS-0301",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/assembly/services.js:141",
-          "region_count": 0
+          "region_count": 78
         }
       },
       {
@@ -5667,11 +5667,11 @@
         },
         "id": "OBS-0303",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/assembly/services.js:190",
-          "region_count": 0
+          "region_count": 226
         }
       },
       {
@@ -5973,11 +5973,11 @@
         },
         "id": "OBS-0321",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/contracts/creative-harness.js:34",
-          "region_count": 0
+          "region_count": 9
         }
       },
       {
@@ -5990,11 +5990,11 @@
         },
         "id": "OBS-0322",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/contracts/harness.js:21",
-          "region_count": 0
+          "region_count": 3060
         }
       },
       {
@@ -6007,11 +6007,11 @@
         },
         "id": "OBS-0323",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/contracts/harness.js:83",
-          "region_count": 0
+          "region_count": 82
         }
       },
       {
@@ -6024,11 +6024,11 @@
         },
         "id": "OBS-0324",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/contracts/harness.js:84",
-          "region_count": 0
+          "region_count": 513
         }
       },
       {
@@ -6041,11 +6041,11 @@
         },
         "id": "OBS-0325",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/contracts/io.js:46",
-          "region_count": 0
+          "region_count": 44
         }
       },
       {
@@ -6058,11 +6058,11 @@
         },
         "id": "OBS-0326",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/contracts/io.js:48",
-          "region_count": 0
+          "region_count": 104
         }
       },
       {
@@ -6347,11 +6347,11 @@
         },
         "id": "OBS-0343",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:22",
-          "region_count": 0
+          "region_count": 65
         }
       },
       {
@@ -6364,11 +6364,11 @@
         },
         "id": "OBS-0344",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:27",
-          "region_count": 0
+          "region_count": 18
         }
       },
       {
@@ -6381,11 +6381,11 @@
         },
         "id": "OBS-0345",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:29",
-          "region_count": 0
+          "region_count": 18
         }
       },
       {
@@ -6415,11 +6415,11 @@
         },
         "id": "OBS-0347",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:47",
-          "region_count": 0
+          "region_count": 65
         }
       },
       {
@@ -6432,11 +6432,11 @@
         },
         "id": "OBS-0348",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:50",
-          "region_count": 0
+          "region_count": 18
         }
       },
       {
@@ -6449,11 +6449,11 @@
         },
         "id": "OBS-0349",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:52",
-          "region_count": 0
+          "region_count": 150
         }
       },
       {
@@ -6466,11 +6466,11 @@
         },
         "id": "OBS-0350",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:55",
-          "region_count": 0
+          "region_count": 450
         }
       },
       {
@@ -6483,11 +6483,11 @@
         },
         "id": "OBS-0351",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:62",
-          "region_count": 0
+          "region_count": 18
         }
       },
       {
@@ -6500,11 +6500,11 @@
         },
         "id": "OBS-0352",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:63",
-          "region_count": 0
+          "region_count": 5
         }
       },
       {
@@ -6517,11 +6517,11 @@
         },
         "id": "OBS-0353",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:63",
-          "region_count": 0
+          "region_count": 5
         }
       },
       {
@@ -6534,11 +6534,11 @@
         },
         "id": "OBS-0354",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:63",
-          "region_count": 0
+          "region_count": 5
         }
       },
       {
@@ -6551,11 +6551,11 @@
         },
         "id": "OBS-0355",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:65",
-          "region_count": 0
+          "region_count": 5
         }
       },
       {
@@ -6568,11 +6568,11 @@
         },
         "id": "OBS-0356",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:65",
-          "region_count": 0
+          "region_count": 5
         }
       },
       {
@@ -6585,11 +6585,11 @@
         },
         "id": "OBS-0357",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:68",
-          "region_count": 0
+          "region_count": 5
         }
       },
       {
@@ -6602,11 +6602,11 @@
         },
         "id": "OBS-0358",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:69",
-          "region_count": 0
+          "region_count": 5
         }
       },
       {
@@ -6619,11 +6619,11 @@
         },
         "id": "OBS-0359",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:69",
-          "region_count": 0
+          "region_count": 5
         }
       },
       {
@@ -6636,11 +6636,11 @@
         },
         "id": "OBS-0360",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:71",
-          "region_count": 0
+          "region_count": 18
         }
       },
       {
@@ -6653,11 +6653,11 @@
         },
         "id": "OBS-0361",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:71",
-          "region_count": 0
+          "region_count": 5
         }
       },
       {
@@ -6670,11 +6670,11 @@
         },
         "id": "OBS-0362",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:72",
-          "region_count": 0
+          "region_count": 5
         }
       },
       {
@@ -6687,11 +6687,11 @@
         },
         "id": "OBS-0363",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:72",
-          "region_count": 0
+          "region_count": 5
         }
       },
       {
@@ -6704,11 +6704,11 @@
         },
         "id": "OBS-0364",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:81",
-          "region_count": 0
+          "region_count": 18
         }
       },
       {
@@ -6721,11 +6721,11 @@
         },
         "id": "OBS-0365",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:83",
-          "region_count": 0
+          "region_count": 5
         }
       },
       {
@@ -6738,11 +6738,11 @@
         },
         "id": "OBS-0366",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:84",
-          "region_count": 0
+          "region_count": 10
         }
       },
       {
@@ -6755,11 +6755,11 @@
         },
         "id": "OBS-0367",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:86",
-          "region_count": 0
+          "region_count": 10
         }
       },
       {
@@ -6772,11 +6772,11 @@
         },
         "id": "OBS-0368",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/fbx/decode.js:89",
-          "region_count": 0
+          "region_count": 10
         }
       },
       {
@@ -6798,11 +6798,11 @@
         },
         "id": "OBS-0370",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/glb/decode.js:11",
-          "region_count": 0
+          "region_count": 12
         }
       },
       {
@@ -6815,11 +6815,11 @@
         },
         "id": "OBS-0371",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/glb/decode.js:12",
-          "region_count": 0
+          "region_count": 12
         }
       },
       {
@@ -6849,11 +6849,11 @@
         },
         "id": "OBS-0373",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/glb/decode.js:61",
-          "region_count": 0
+          "region_count": 22
         }
       },
       {
@@ -6866,11 +6866,11 @@
         },
         "id": "OBS-0374",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/glb/decode.js:80",
-          "region_count": 0
+          "region_count": 22
         }
       },
       {
@@ -6883,11 +6883,11 @@
         },
         "id": "OBS-0375",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/glb/decode.js:82",
-          "region_count": 0
+          "region_count": 22
         }
       },
       {
@@ -6934,11 +6934,11 @@
         },
         "id": "OBS-0378",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/glb/decode.js:90",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -6951,11 +6951,11 @@
         },
         "id": "OBS-0379",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/glb/decode.js:90",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -6968,11 +6968,11 @@
         },
         "id": "OBS-0380",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/glb/decode.js:97",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -6985,11 +6985,11 @@
         },
         "id": "OBS-0381",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/glb/decode.js:104",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7002,11 +7002,11 @@
         },
         "id": "OBS-0382",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/glb/decode.js:105",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7019,11 +7019,11 @@
         },
         "id": "OBS-0383",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/glb/decode.js:105",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7036,11 +7036,11 @@
         },
         "id": "OBS-0384",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/glb/decode.js:105",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7053,11 +7053,11 @@
         },
         "id": "OBS-0385",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/glb/decode.js:109",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7070,11 +7070,11 @@
         },
         "id": "OBS-0386",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/glb/decode.js:110",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7087,11 +7087,11 @@
         },
         "id": "OBS-0387",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/obj/decode.js:12",
-          "region_count": 0
+          "region_count": 6
         }
       },
       {
@@ -7189,11 +7189,11 @@
         },
         "id": "OBS-0393",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/obj/decode.js:28",
-          "region_count": 0
+          "region_count": 5
         }
       },
       {
@@ -7206,11 +7206,11 @@
         },
         "id": "OBS-0394",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/obj/decode.js:29",
-          "region_count": 0
+          "region_count": 5
         }
       },
       {
@@ -7223,11 +7223,11 @@
         },
         "id": "OBS-0395",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:16",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -7257,11 +7257,11 @@
         },
         "id": "OBS-0397",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:26",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -7274,11 +7274,11 @@
         },
         "id": "OBS-0398",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:26",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -7291,11 +7291,11 @@
         },
         "id": "OBS-0399",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:31",
-          "region_count": 0
+          "region_count": 30
         }
       },
       {
@@ -7308,11 +7308,11 @@
         },
         "id": "OBS-0400",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:37",
-          "region_count": 0
+          "region_count": 6
         }
       },
       {
@@ -7325,11 +7325,11 @@
         },
         "id": "OBS-0401",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:44",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -7342,11 +7342,11 @@
         },
         "id": "OBS-0402",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:45",
-          "region_count": 0
+          "region_count": 62
         }
       },
       {
@@ -7359,11 +7359,11 @@
         },
         "id": "OBS-0403",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:54",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -7376,11 +7376,11 @@
         },
         "id": "OBS-0404",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:54",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -7393,11 +7393,11 @@
         },
         "id": "OBS-0405",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:55",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -7410,11 +7410,11 @@
         },
         "id": "OBS-0406",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:64",
-          "region_count": 0
+          "region_count": 14
         }
       },
       {
@@ -7427,11 +7427,11 @@
         },
         "id": "OBS-0407",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:66",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -7444,11 +7444,11 @@
         },
         "id": "OBS-0408",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:69",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7461,11 +7461,11 @@
         },
         "id": "OBS-0409",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:72",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7478,11 +7478,11 @@
         },
         "id": "OBS-0410",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:73",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7495,11 +7495,11 @@
         },
         "id": "OBS-0411",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:76",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7512,11 +7512,11 @@
         },
         "id": "OBS-0412",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:76",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7529,11 +7529,11 @@
         },
         "id": "OBS-0413",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:85",
-          "region_count": 0
+          "region_count": 24
         }
       },
       {
@@ -7546,11 +7546,11 @@
         },
         "id": "OBS-0414",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:85",
-          "region_count": 0
+          "region_count": 24
         }
       },
       {
@@ -7563,11 +7563,11 @@
         },
         "id": "OBS-0415",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:85",
-          "region_count": 0
+          "region_count": 24
         }
       },
       {
@@ -7580,11 +7580,11 @@
         },
         "id": "OBS-0416",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:88",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7597,11 +7597,11 @@
         },
         "id": "OBS-0417",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:88",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7614,11 +7614,11 @@
         },
         "id": "OBS-0418",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:88",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7631,11 +7631,11 @@
         },
         "id": "OBS-0419",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/providers/usdz/decode.js:88",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -7648,11 +7648,11 @@
         },
         "id": "OBS-0420",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/scene-documents.js:12",
-          "region_count": 0
+          "region_count": 32
         }
       },
       {
@@ -7665,11 +7665,11 @@
         },
         "id": "OBS-0421",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/scene-documents.js:12",
-          "region_count": 0
+          "region_count": 32
         }
       },
       {
@@ -7682,11 +7682,11 @@
         },
         "id": "OBS-0422",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/scene-documents.js:12",
-          "region_count": 0
+          "region_count": 32
         }
       },
       {
@@ -7699,11 +7699,11 @@
         },
         "id": "OBS-0423",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/scene-documents.js:16",
-          "region_count": 0
+          "region_count": 166
         }
       },
       {
@@ -7716,11 +7716,11 @@
         },
         "id": "OBS-0424",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/scene-documents.js:17",
-          "region_count": 0
+          "region_count": 166
         }
       },
       {
@@ -7733,11 +7733,11 @@
         },
         "id": "OBS-0425",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/scene-documents.js:17",
-          "region_count": 0
+          "region_count": 166
         }
       },
       {
@@ -7750,11 +7750,11 @@
         },
         "id": "OBS-0426",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/scene-documents.js:28",
-          "region_count": 0
+          "region_count": 6
         }
       },
       {
@@ -7767,11 +7767,11 @@
         },
         "id": "OBS-0427",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/importing/scene-documents.js:30",
-          "region_count": 0
+          "region_count": 6
         }
       },
       {
@@ -9824,11 +9824,11 @@
         },
         "id": "OBS-0548",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/paint/image.js:181",
-          "region_count": 0
+          "region_count": 53
         }
       },
       {
@@ -9841,11 +9841,11 @@
         },
         "id": "OBS-0549",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/paint/image.js:189",
-          "region_count": 0
+          "region_count": 94688
         }
       },
       {
@@ -9994,11 +9994,11 @@
         },
         "id": "OBS-0558",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/json-chunks.js:13",
-          "region_count": 0
+          "region_count": 11875
         }
       },
       {
@@ -10011,11 +10011,11 @@
         },
         "id": "OBS-0559",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/json-chunks.js:13",
-          "region_count": 0
+          "region_count": 11875
         }
       },
       {
@@ -10028,11 +10028,11 @@
         },
         "id": "OBS-0560",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/json-chunks.js:13",
-          "region_count": 0
+          "region_count": 11875
         }
       },
       {
@@ -10045,11 +10045,11 @@
         },
         "id": "OBS-0561",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/json-chunks.js:24",
-          "region_count": 0
+          "region_count": 1704
         }
       },
       {
@@ -10062,11 +10062,11 @@
         },
         "id": "OBS-0562",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/json-chunks.js:24",
-          "region_count": 0
+          "region_count": 1704
         }
       },
       {
@@ -10079,11 +10079,11 @@
         },
         "id": "OBS-0563",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/package-reader.js:48",
-          "region_count": 0
+          "region_count": 18
         }
       },
       {
@@ -10096,11 +10096,11 @@
         },
         "id": "OBS-0564",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/package-reader.js:61",
-          "region_count": 0
+          "region_count": 14
         }
       },
       {
@@ -10113,11 +10113,11 @@
         },
         "id": "OBS-0565",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/package-reader.js:64",
-          "region_count": 0
+          "region_count": 14
         }
       },
       {
@@ -10130,11 +10130,11 @@
         },
         "id": "OBS-0566",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/package-reader.js:95",
-          "region_count": 0
+          "region_count": 36
         }
       },
       {
@@ -10164,11 +10164,11 @@
         },
         "id": "OBS-0568",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/project-package.js:52",
-          "region_count": 0
+          "region_count": 6
         }
       },
       {
@@ -10181,11 +10181,11 @@
         },
         "id": "OBS-0569",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/project-package.js:78",
-          "region_count": 0
+          "region_count": 36
         }
       },
       {
@@ -10198,11 +10198,11 @@
         },
         "id": "OBS-0570",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/project-package.js:79",
-          "region_count": 0
+          "region_count": 9
         }
       },
       {
@@ -10215,11 +10215,11 @@
         },
         "id": "OBS-0571",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/project-package.js:90",
-          "region_count": 0
+          "region_count": 824
         }
       },
       {
@@ -10232,11 +10232,11 @@
         },
         "id": "OBS-0572",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/project-package.js:121",
-          "region_count": 0
+          "region_count": 418
         }
       },
       {
@@ -10249,11 +10249,11 @@
         },
         "id": "OBS-0573",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/project-package.js:132",
-          "region_count": 0
+          "region_count": 80
         }
       },
       {
@@ -10266,11 +10266,11 @@
         },
         "id": "OBS-0574",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/providers/filesystem/index.js:12",
-          "region_count": 0
+          "region_count": 12
         }
       },
       {
@@ -10283,11 +10283,11 @@
         },
         "id": "OBS-0575",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/providers/filesystem/index.js:33",
-          "region_count": 0
+          "region_count": 1
         }
       },
       {
@@ -10317,11 +10317,11 @@
         },
         "id": "OBS-0577",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/persistence/providers/filesystem/index.js:78",
-          "region_count": 0
+          "region_count": 9
         }
       },
       {
@@ -10453,11 +10453,11 @@
         },
         "id": "OBS-0585",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/project/store.js:773",
-          "region_count": 0
+          "region_count": 21
         }
       },
       {
@@ -10470,11 +10470,11 @@
         },
         "id": "OBS-0586",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/project/store.js:773",
-          "region_count": 0
+          "region_count": 21
         }
       },
       {
@@ -10487,11 +10487,11 @@
         },
         "id": "OBS-0587",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/project/store.js:774",
-          "region_count": 0
+          "region_count": 11
         }
       },
       {
@@ -10504,11 +10504,11 @@
         },
         "id": "OBS-0588",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/project/store.js:774",
-          "region_count": 0
+          "region_count": 11
         }
       },
       {
@@ -10589,11 +10589,11 @@
         },
         "id": "OBS-0593",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/codecs/fbx-binary.js:68",
-          "region_count": 0
+          "region_count": 72
         }
       },
       {
@@ -10606,11 +10606,11 @@
         },
         "id": "OBS-0594",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/codecs/png.js:31",
-          "region_count": 0
+          "region_count": 106
         }
       },
       {
@@ -10623,11 +10623,11 @@
         },
         "id": "OBS-0595",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/codecs/usda.js:8",
-          "region_count": 0
+          "region_count": 474
         }
       },
       {
@@ -10640,11 +10640,11 @@
         },
         "id": "OBS-0596",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/codecs/usda.js:8",
-          "region_count": 0
+          "region_count": 474
         }
       },
       {
@@ -10657,11 +10657,11 @@
         },
         "id": "OBS-0597",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/codecs/usda.js:9",
-          "region_count": 0
+          "region_count": 118
         }
       },
       {
@@ -10674,11 +10674,11 @@
         },
         "id": "OBS-0598",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/codecs/usda.js:10",
-          "region_count": 0
+          "region_count": 55670
         }
       },
       {
@@ -10691,11 +10691,11 @@
         },
         "id": "OBS-0599",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/codecs/usda.js:11",
-          "region_count": 0
+          "region_count": 36340
         }
       },
       {
@@ -10708,11 +10708,11 @@
         },
         "id": "OBS-0600",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/codecs/usda.js:12",
-          "region_count": 0
+          "region_count": 34138
         }
       },
       {
@@ -10725,11 +10725,11 @@
         },
         "id": "OBS-0601",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/codecs/usda.js:29",
-          "region_count": 0
+          "region_count": 940
         }
       },
       {
@@ -10742,11 +10742,11 @@
         },
         "id": "OBS-0602",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/codecs/usda.js:32",
-          "region_count": 0
+          "region_count": 804
         }
       },
       {
@@ -10759,11 +10759,11 @@
         },
         "id": "OBS-0603",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/codecs/zip.js:5",
-          "region_count": 0
+          "region_count": 6
         }
       },
       {
@@ -10776,11 +10776,11 @@
         },
         "id": "OBS-0604",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/codecs/zip.js:28",
-          "region_count": 0
+          "region_count": 34
         }
       },
       {
@@ -10793,11 +10793,11 @@
         },
         "id": "OBS-0605",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/contracts/packet.js:6",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -10810,11 +10810,11 @@
         },
         "id": "OBS-0606",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:19",
-          "region_count": 0
+          "region_count": 15
         }
       },
       {
@@ -10827,11 +10827,11 @@
         },
         "id": "OBS-0607",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:20",
-          "region_count": 0
+          "region_count": 15
         }
       },
       {
@@ -10844,11 +10844,11 @@
         },
         "id": "OBS-0608",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:21",
-          "region_count": 0
+          "region_count": 24
         }
       },
       {
@@ -10861,11 +10861,11 @@
         },
         "id": "OBS-0609",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:22",
-          "region_count": 0
+          "region_count": 24
         }
       },
       {
@@ -10878,11 +10878,11 @@
         },
         "id": "OBS-0610",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:22",
-          "region_count": 0
+          "region_count": 24
         }
       },
       {
@@ -10895,11 +10895,11 @@
         },
         "id": "OBS-0611",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:32",
-          "region_count": 0
+          "region_count": 9
         }
       },
       {
@@ -10912,11 +10912,11 @@
         },
         "id": "OBS-0612",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:33",
-          "region_count": 0
+          "region_count": 9
         }
       },
       {
@@ -10929,11 +10929,11 @@
         },
         "id": "OBS-0613",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:33",
-          "region_count": 0
+          "region_count": 9
         }
       },
       {
@@ -10946,11 +10946,11 @@
         },
         "id": "OBS-0614",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:37",
-          "region_count": 0
+          "region_count": 9
         }
       },
       {
@@ -10963,11 +10963,11 @@
         },
         "id": "OBS-0615",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:38",
-          "region_count": 0
+          "region_count": 9
         }
       },
       {
@@ -10980,11 +10980,11 @@
         },
         "id": "OBS-0616",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:39",
-          "region_count": 0
+          "region_count": 3
         }
       },
       {
@@ -10997,11 +10997,11 @@
         },
         "id": "OBS-0617",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:39",
-          "region_count": 0
+          "region_count": 3
         }
       },
       {
@@ -11014,11 +11014,11 @@
         },
         "id": "OBS-0618",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:39",
-          "region_count": 0
+          "region_count": 3
         }
       },
       {
@@ -11031,11 +11031,11 @@
         },
         "id": "OBS-0619",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:39",
-          "region_count": 0
+          "region_count": 3
         }
       },
       {
@@ -11048,11 +11048,11 @@
         },
         "id": "OBS-0620",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:55",
-          "region_count": 0
+          "region_count": 9
         }
       },
       {
@@ -11065,11 +11065,11 @@
         },
         "id": "OBS-0621",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:55",
-          "region_count": 0
+          "region_count": 3
         }
       },
       {
@@ -11099,11 +11099,11 @@
         },
         "id": "OBS-0623",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:62",
-          "region_count": 0
+          "region_count": 3
         }
       },
       {
@@ -11116,11 +11116,11 @@
         },
         "id": "OBS-0624",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:68",
-          "region_count": 0
+          "region_count": 6
         }
       },
       {
@@ -11133,11 +11133,11 @@
         },
         "id": "OBS-0625",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:69",
-          "region_count": 0
+          "region_count": 12
         }
       },
       {
@@ -11150,11 +11150,11 @@
         },
         "id": "OBS-0626",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:69",
-          "region_count": 0
+          "region_count": 12
         }
       },
       {
@@ -11167,11 +11167,11 @@
         },
         "id": "OBS-0627",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:69",
-          "region_count": 0
+          "region_count": 12
         }
       },
       {
@@ -11184,11 +11184,11 @@
         },
         "id": "OBS-0628",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:69",
-          "region_count": 0
+          "region_count": 12
         }
       },
       {
@@ -11201,11 +11201,11 @@
         },
         "id": "OBS-0629",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:91",
-          "region_count": 0
+          "region_count": 1080
         }
       },
       {
@@ -11218,11 +11218,11 @@
         },
         "id": "OBS-0630",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js:92",
-          "region_count": 0
+          "region_count": 1080
         }
       },
       {
@@ -11261,11 +11261,11 @@
         },
         "id": "OBS-0633",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:36",
-          "region_count": 0
+          "region_count": 15
         }
       },
       {
@@ -11278,11 +11278,11 @@
         },
         "id": "OBS-0634",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:52",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -11295,11 +11295,11 @@
         },
         "id": "OBS-0635",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:52",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -11312,11 +11312,11 @@
         },
         "id": "OBS-0636",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:52",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -11329,11 +11329,11 @@
         },
         "id": "OBS-0637",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:52",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -11346,11 +11346,11 @@
         },
         "id": "OBS-0638",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:54",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -11363,11 +11363,11 @@
         },
         "id": "OBS-0639",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:54",
-          "region_count": 0
+          "region_count": 48
         }
       },
       {
@@ -11380,11 +11380,11 @@
         },
         "id": "OBS-0640",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:55",
-          "region_count": 0
+          "region_count": 8
         }
       },
       {
@@ -11397,11 +11397,11 @@
         },
         "id": "OBS-0641",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:56",
-          "region_count": 0
+          "region_count": 2
         }
       },
       {
@@ -11414,11 +11414,11 @@
         },
         "id": "OBS-0642",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:56",
-          "region_count": 0
+          "region_count": 2
         }
       },
       {
@@ -11431,11 +11431,11 @@
         },
         "id": "OBS-0643",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:59",
-          "region_count": 0
+          "region_count": 2
         }
       },
       {
@@ -11448,11 +11448,11 @@
         },
         "id": "OBS-0644",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:59",
-          "region_count": 0
+          "region_count": 2
         }
       },
       {
@@ -11465,11 +11465,11 @@
         },
         "id": "OBS-0645",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:63",
-          "region_count": 0
+          "region_count": 2
         }
       },
       {
@@ -11482,11 +11482,11 @@
         },
         "id": "OBS-0646",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:67",
-          "region_count": 0
+          "region_count": 2
         }
       },
       {
@@ -11499,11 +11499,11 @@
         },
         "id": "OBS-0647",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:69",
-          "region_count": 0
+          "region_count": 2
         }
       },
       {
@@ -11516,11 +11516,11 @@
         },
         "id": "OBS-0648",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:70",
-          "region_count": 0
+          "region_count": 2
         }
       },
       {
@@ -11533,11 +11533,11 @@
         },
         "id": "OBS-0649",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:70",
-          "region_count": 0
+          "region_count": 2
         }
       },
       {
@@ -11550,11 +11550,11 @@
         },
         "id": "OBS-0650",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/glb/encode.js:71",
-          "region_count": 0
+          "region_count": 4
         }
       },
       {
@@ -11576,11 +11576,11 @@
         },
         "id": "OBS-0652",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/usdz/encode.js:19",
-          "region_count": 0
+          "region_count": 7
         }
       },
       {
@@ -11593,11 +11593,11 @@
         },
         "id": "OBS-0653",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/usdz/encode.js:26",
-          "region_count": 0
+          "region_count": 7
         }
       },
       {
@@ -11610,11 +11610,11 @@
         },
         "id": "OBS-0654",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/usdz/encode.js:25",
-          "region_count": 0
+          "region_count": 7
         }
       },
       {
@@ -11644,11 +11644,11 @@
         },
         "id": "OBS-0656",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/usdz/encode.js:26",
-          "region_count": 0
+          "region_count": 12
         }
       },
       {
@@ -11661,11 +11661,11 @@
         },
         "id": "OBS-0657",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/usdz/encode.js:49",
-          "region_count": 0
+          "region_count": 6
         }
       },
       {
@@ -11678,11 +11678,11 @@
         },
         "id": "OBS-0658",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/usdz/encode.js:50",
-          "region_count": 0
+          "region_count": 144
         }
       },
       {
@@ -11695,11 +11695,11 @@
         },
         "id": "OBS-0659",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/usdz/encode.js:66",
-          "region_count": 0
+          "region_count": 13
         }
       },
       {
@@ -11712,11 +11712,11 @@
         },
         "id": "OBS-0660",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/providers/usdz/encode.js:67",
-          "region_count": 0
+          "region_count": 13
         }
       },
       {
@@ -11729,11 +11729,11 @@
         },
         "id": "OBS-0661",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/publishing/artifact-output.js:9",
-          "region_count": 0
+          "region_count": 2
         }
       },
       {
@@ -11746,11 +11746,11 @@
         },
         "id": "OBS-0662",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/publishing/artifact-output.js:15",
-          "region_count": 0
+          "region_count": 1
         }
       },
       {
@@ -11763,11 +11763,11 @@
         },
         "id": "OBS-0663",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/publishing/artifact-output.js:16",
-          "region_count": 0
+          "region_count": 1
         }
       },
       {
@@ -11780,11 +11780,11 @@
         },
         "id": "OBS-0664",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/export/publishing/artifact-output.js:17",
-          "region_count": 0
+          "region_count": 1
         }
       },
       {
@@ -11899,11 +11899,11 @@
         },
         "id": "OBS-0671",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/services.js:196",
-          "region_count": 0
+          "region_count": 13
         }
       },
       {
@@ -11916,11 +11916,11 @@
         },
         "id": "OBS-0672",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/services.js:196",
-          "region_count": 0
+          "region_count": 13
         }
       },
       {
@@ -11933,11 +11933,11 @@
         },
         "id": "OBS-0673",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/services.js:236",
-          "region_count": 0
+          "region_count": 13
         }
       },
       {
@@ -11950,11 +11950,11 @@
         },
         "id": "OBS-0674",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "exercised",
+        "basis": "Positive V8 region count in the 4c05928f follow-up suites. No per-call timing claim.",
         "check": {
           "site": "src/core-domains/authoring/publishing/services.js:237",
-          "region_count": 0
+          "region_count": 13
         }
       },
       {
@@ -26440,8 +26440,8 @@
       "retired": 4,
       "removed": 195,
       "retained": 104,
-      "unmeasured": 435,
-      "exercised": 551,
+      "unmeasured": 221,
+      "exercised": 765,
       "consolidated": 46,
       "generated": 58,
       "optimized": 6,
@@ -26758,7 +26758,64 @@
       },
       "decision": "Kept original. Five of ten batches favored the candidate, while p95 and p99 increased in the longer sample. Timing varies with host contention."
     },
-    "measurement_note": "Installed configured scene, Inspector and alternative copy-loop timing use aed2bc95. The final correction only restricts re-exports and updates generated records."
+    "measurement_note": "Installed configured scene, Inspector and alternative copy-loop timing use aed2bc95. The final correction only restricts re-exports and updates generated records.",
+    "followup": {
+      "engine": "4c05928fb84876e5f423c5cc8d7445098511a388",
+      "startingUnmeasured": 435,
+      "newlyExercised": 214,
+      "remainingUnmeasured": 221,
+      "method": "NODE_V8_COVERAGE with smallest enclosing ranges over unchanged source sites. Used minimum for indistinguishable same-line occurrences. Baseline counts above remain historical. Coverage does not establish hot spots or hardware timing.",
+      "suiteExitCodes": {
+        "tests/core-domains/core-authoring-agent.mjs": 0,
+        "tests/core-domains/core-authoring-consolidation.mjs": 0,
+        "tests/core-domains/core-authoring-creative-harnesses.mjs": 0,
+        "tests/core-domains/core-authoring-creative-install.mjs": 0,
+        "tests/core-domains/core-authoring-foundation.mjs": 0,
+        "tests/core-domains/core-authoring-geometry.mjs": 0,
+        "tests/core-domains/core-authoring-harness-contracts.mjs": 0,
+        "tests/core-domains/core-authoring-harness-safety.mjs": 0,
+        "tests/core-domains/core-authoring-integration.mjs": 0,
+        "tests/core-domains/core-authoring-io-safety.mjs": 0,
+        "tests/core-domains/core-authoring-modeling.mjs": 0,
+        "tests/core-domains/core-authoring-public-imports.mjs": 0,
+        "tests/core-domains/core-authoring-public.mjs": 0,
+        "tests/core-domains/core-authoring-roundtrip.mjs": 0,
+        "tests/core-domains/core-authoring-surfaces-rig.mjs": 0,
+        "tests/core-domains/core-object-fidelity-domain-smoke.mjs": 0,
+        "tests/core-domains/core-object-shape-domain-smoke.mjs": 0,
+        "tests/core-domains/core-object-shape-skinned-qualification-smoke.mjs": 0,
+        "tests/core-domains/core-object-vegetation-domain-smoke.mjs": 0,
+        "tests/core-domains/core-object-vegetation-natural-growth-smoke.mjs": 0,
+        "tests/core-domains/world-feature-catalog-smoke.mjs": 0,
+        "tests/core-domains/world-feature-domain-smoke.mjs": 0,
+        "tests/core-domains/world-feature-foundation-integration.mjs": 0,
+        "tests/core-domains/world-foundation-domain-smoke.mjs": 0,
+        "tests/core-domains/world-terrain-compatibility.mjs": 0,
+        "tests/core-domains/core-render-surface-smoke.mjs": 0,
+        "tests/core-domains/core-graphics-domain-smoke.mjs": 0,
+        "tests/core-kits/core-agent-inference-routing-smoke.mjs": 0,
+        "tests/core-kits/core-agent-kit-smoke.mjs": 0,
+        "tests/core-kits/core-agent-loop-canonical-completion-smoke.mjs": 0,
+        "tests/core-kits/core-agent-loop-composition-smoke.mjs": 0,
+        "tests/core-kits/core-agent-loop-control-budgets-smoke.mjs": 0,
+        "tests/core-kits/core-agent-loop-coordination-smoke.mjs": 0,
+        "tests/core-kits/core-agent-loop-production-bridge-smoke.mjs": 0,
+        "tests/core-kits/core-agent-loop-recovery-smoke.mjs": 0,
+        "tests/core-kits/core-agent-loop-specialized-smoke.mjs": 0,
+        "tests/core-kits/core-agent-worker-context.mjs": 0,
+        "tests/core-kits/core-agent-worker-delegation.mjs": 1,
+        "tests/core-kits/core-agent-worker-goals.mjs": 0,
+        "tests/core-kits/core-agent-worker-recovery.mjs": 0,
+        "tests/core-kits/core-agent-worker-source-scope.mjs": 0,
+        "tests/core-kits/core-scene-kit-smoke.mjs": 0
+      },
+      "retry": {
+        "suite": "tests/core-kits/core-agent-worker-delegation.mjs",
+        "result": "passed",
+        "change": "Await child cancellation, check persisted terminal state and run in standard regressions. Follow-up counts exclude the retry."
+      },
+      "engineSourceScope": "Source files containing the measured loop sites match 4c05928f. Tests ran during development. The provider orchestration and documentation were edited separately."
+    }
   },
   "verification": {
     "post_correction": {
@@ -26872,5 +26929,1061 @@
       "Runtime observations apply to the tested workloads. Unmeasured loop sites and generated Emscripten bindings remain identified for profiling or regeneration.",
       "Package release, signing, publishing and complete multi-platform qualification remain separate."
     ]
+  },
+  "productionFollowup": {
+    "sourceCommit": "646420c47ffe02d90fadfa7a47f1f742a1c89c69",
+    "version": "0.0.5 development",
+    "scope": "Supplement to the original cleanup audit. The initial audit and its static counts refer to source_revision. Matching identifiers and passing portable checks do not confer release qualification.",
+    "coreInventory": {
+      "coreKits": 438,
+      "matrixKits": 461,
+      "counts": {
+        "differentGroup": 21,
+        "sameIdAndGroup": 191,
+        "noIdenticalCoreId": 199,
+        "external": 50
+      },
+      "groups": {
+        "n:physics/contracts": {
+          "differentGroup": [
+            "physics-domain-contract-kit"
+          ],
+          "sameIdAndGroup": [
+            "physics-provider-contract-kit",
+            "physics-state-schema-kit",
+            "physics-command-schema-kit",
+            "physics-event-schema-kit",
+            "physics-query-schema-kit"
+          ]
+        },
+        "n:physics/lifecycle": {
+          "sameIdAndGroup": [
+            "physics-installation-kit",
+            "physics-startup-kit",
+            "physics-step-kit",
+            "physics-shutdown-kit",
+            "physics-reset-kit",
+            "physics-snapshot-kit"
+          ]
+        },
+        "n:physics/world": {
+          "sameIdAndGroup": [
+            "physics-world-kit",
+            "physics-world-settings-kit",
+            "gravity-field-kit",
+            "force-field-kit",
+            "wind-field-kit",
+            "time-scale-kit",
+            "simulation-region-kit"
+          ]
+        },
+        "n:physics/body": {
+          "sameIdAndGroup": [
+            "body-registry-kit",
+            "body-identity-kit",
+            "body-state-kit",
+            "body-type-kit",
+            "body-pose-kit",
+            "body-velocity-kit",
+            "body-force-kit",
+            "body-mass-kit",
+            "body-inertia-kit",
+            "body-damping-kit",
+            "body-sleep-kit",
+            "body-wake-kit",
+            "body-lifecycle-kit"
+          ]
+        },
+        "n:physics/shape": {
+          "sameIdAndGroup": [
+            "shape-registry-kit",
+            "shape-identity-kit",
+            "shape-validation-kit",
+            "sphere-shape-kit",
+            "box-shape-kit",
+            "capsule-shape-kit",
+            "cylinder-shape-kit",
+            "cone-shape-kit",
+            "plane-shape-kit",
+            "convex-shape-kit",
+            "triangle-mesh-shape-kit",
+            "heightfield-shape-kit",
+            "compound-shape-kit",
+            "scaled-shape-kit"
+          ]
+        },
+        "n:physics/collider": {
+          "sameIdAndGroup": [
+            "collider-registry-kit",
+            "collider-identity-kit",
+            "collider-attachment-kit",
+            "collider-pose-kit",
+            "collider-material-kit",
+            "collider-filter-kit",
+            "collision-layer-kit",
+            "collision-mask-kit",
+            "collision-group-kit",
+            "sensor-collider-kit",
+            "trigger-collider-kit",
+            "collider-lifecycle-kit"
+          ]
+        },
+        "n:physics/material": {
+          "sameIdAndGroup": [
+            "physics-material-kit",
+            "friction-material-kit",
+            "restitution-material-kit",
+            "density-material-kit",
+            "surface-material-kit",
+            "material-combine-policy-kit"
+          ]
+        },
+        "n:physics/detection": {
+          "sameIdAndGroup": [
+            "broad-phase-kit",
+            "spatial-partition-kit",
+            "dynamic-tree-kit",
+            "sweep-and-prune-kit",
+            "broad-phase-pair-kit",
+            "narrow-phase-kit",
+            "shape-intersection-kit",
+            "gjk-detection-kit",
+            "epa-penetration-kit",
+            "continuous-collision-kit",
+            "collision-detection-result-kit"
+          ]
+        },
+        "n:physics/contact": {
+          "sameIdAndGroup": [
+            "contact-pair-kit",
+            "contact-point-kit",
+            "contact-normal-kit",
+            "contact-manifold-kit",
+            "contact-persistence-kit",
+            "contact-impulse-kit",
+            "contact-enter-kit",
+            "contact-stay-kit",
+            "contact-exit-kit",
+            "sensor-enter-kit",
+            "sensor-stay-kit",
+            "sensor-exit-kit"
+          ]
+        },
+        "n:physics/solver": {
+          "sameIdAndGroup": [
+            "fixed-step-solver-kit",
+            "accumulator-kit",
+            "solver-iteration-kit",
+            "island-solver-kit",
+            "constraint-solver-kit",
+            "impulse-solver-kit",
+            "sequential-impulse-kit",
+            "contact-resolution-kit",
+            "positional-correction-kit",
+            "friction-solver-kit",
+            "restitution-solver-kit",
+            "stabilization-kit",
+            "solver-convergence-kit"
+          ]
+        },
+        "n:physics/constraints": {
+          "sameIdAndGroup": [
+            "constraint-registry-kit",
+            "distance-constraint-kit",
+            "fixed-constraint-kit",
+            "hinge-constraint-kit",
+            "slider-constraint-kit",
+            "ball-socket-constraint-kit",
+            "cone-twist-constraint-kit",
+            "spring-constraint-kit",
+            "limit-constraint-kit",
+            "motor-constraint-kit",
+            "drive-constraint-kit",
+            "constraint-break-kit"
+          ]
+        },
+        "n:physics/articulation": {
+          "noIdenticalCoreId": [
+            "articulation-registry-kit",
+            "articulation-tree-kit",
+            "joint-state-kit",
+            "joint-limit-kit",
+            "joint-motor-kit",
+            "articulated-body-kit",
+            "inverse-dynamics-kit",
+            "articulated-drive-kit"
+          ]
+        },
+        "n:physics/surfaces": {
+          "noIdenticalCoreId": [
+            "ground-contact-kit",
+            "slope-contact-kit",
+            "terrain-collision-kit",
+            "heightfield-collision-kit",
+            "mesh-surface-contact-kit",
+            "water-contact-kit",
+            "buoyancy-query-kit",
+            "drag-response-kit",
+            "surface-classification-kit"
+          ]
+        },
+        "n:physics/queries": {
+          "noIdenticalCoreId": [
+            "raycast-kit",
+            "multi-raycast-kit",
+            "shapecast-kit",
+            "sweep-query-kit",
+            "overlap-query-kit",
+            "point-query-kit",
+            "closest-point-query-kit",
+            "distance-query-kit",
+            "visibility-query-kit",
+            "ground-query-kit",
+            "query-filter-kit"
+          ]
+        },
+        "n:physics/integration": {
+          "noIdenticalCoreId": [
+            "spatial-transform-sync-kit",
+            "object-shape-sync-kit",
+            "actor-body-sync-kit",
+            "motion-intent-sync-kit",
+            "world-surface-sync-kit",
+            "terrain-collider-sync-kit",
+            "physics-output-state-kit"
+          ]
+        },
+        "n:physics/execution": {
+          "noIdenticalCoreId": [
+            "physics-command-buffer-kit",
+            "physics-event-buffer-kit",
+            "physics-job-kit",
+            "physics-island-kit",
+            "physics-worker-kit",
+            "physics-scheduling-kit",
+            "physics-parallel-dispatch-kit",
+            "physics-barrier-kit"
+          ]
+        },
+        "n:physics/determinism": {
+          "noIdenticalCoreId": [
+            "deterministic-seed-kit",
+            "deterministic-order-kit",
+            "deterministic-math-kit",
+            "physics-replay-kit",
+            "physics-checkpoint-kit",
+            "physics-rollback-kit",
+            "physics-state-hash-kit",
+            "physics-parity-kit"
+          ]
+        },
+        "n:physics/recovery": {
+          "noIdenticalCoreId": [
+            "invalid-state-detection-kit",
+            "kill-boundary-kit",
+            "soft-respawn-contract-kit",
+            "contact-recovery-kit",
+            "physics-failure-receipt-kit"
+          ]
+        },
+        "n:physics/provider": {
+          "differentGroup": [
+            "physics-provider-contract-kit"
+          ],
+          "noIdenticalCoreId": [
+            "physics-provider-registry-kit",
+            "physics-provider-selection-kit",
+            "physics-provider-health-kit",
+            "physics-provider-capability-kit",
+            "physics-provider-fallback-kit"
+          ]
+        },
+        "n:physics/diagnostics": {
+          "noIdenticalCoreId": [
+            "physics-capability-report-kit",
+            "physics-body-report-kit",
+            "physics-contact-report-kit",
+            "physics-query-report-kit",
+            "physics-step-report-kit",
+            "physics-performance-kit",
+            "physics-debug-descriptor-kit",
+            "physics-error-report-kit"
+          ]
+        },
+        "n:render/contracts": {
+          "differentGroup": [
+            "render-domain-contract-kit"
+          ],
+          "sameIdAndGroup": [
+            "render-provider-contract-kit",
+            "render-resource-schema-kit",
+            "render-frame-schema-kit",
+            "render-pass-schema-kit",
+            "shader-schema-kit",
+            "render-event-schema-kit"
+          ]
+        },
+        "n:render/lifecycle": {
+          "sameIdAndGroup": [
+            "render-installation-kit",
+            "render-startup-kit",
+            "render-shutdown-kit",
+            "render-reset-kit",
+            "render-snapshot-kit",
+            "render-recovery-kit"
+          ]
+        },
+        "n:render/device": {
+          "sameIdAndGroup": [
+            "render-device-contract-kit",
+            "device-capability-kit",
+            "device-feature-kit",
+            "device-limit-kit",
+            "device-memory-kit",
+            "device-queue-kit",
+            "device-lifecycle-kit",
+            "device-loss-kit",
+            "device-diagnostics-kit"
+          ]
+        },
+        "n:render/surface": {
+          "sameIdAndGroup": [
+            "render-surface-kit",
+            "window-surface-kit",
+            "offscreen-surface-kit",
+            "swapchain-surface-kit",
+            "viewport-kit",
+            "scissor-kit",
+            "resize-kit",
+            "fullscreen-kit",
+            "surface-format-kit"
+          ]
+        },
+        "n:render/resource": {
+          "sameIdAndGroup": [
+            "render-resource-contract-kit",
+            "resource-identity-kit",
+            "resource-reference-kit",
+            "resource-state-kit",
+            "resource-lifecycle-kit",
+            "resource-cache-kit",
+            "resource-budget-kit",
+            "resource-upload-kit",
+            "resource-release-kit",
+            "resource-integrity-kit"
+          ]
+        },
+        "n:render/buffer": {
+          "sameIdAndGroup": [
+            "buffer-resource-kit",
+            "vertex-buffer-kit",
+            "index-buffer-kit",
+            "uniform-buffer-kit",
+            "storage-buffer-kit",
+            "instance-buffer-kit",
+            "indirect-buffer-kit",
+            "buffer-layout-kit"
+          ]
+        },
+        "n:render/texture": {
+          "sameIdAndGroup": [
+            "texture-resource-kit",
+            "texture-2d-kit",
+            "texture-cube-kit",
+            "texture-array-kit",
+            "render-target-texture-kit",
+            "depth-texture-kit",
+            "shadow-texture-kit",
+            "texture-format-kit",
+            "mipmap-kit",
+            "texture-stream-kit",
+            "texture-residency-kit"
+          ]
+        },
+        "n:render/geometry": {
+          "sameIdAndGroup": [
+            "mesh-resource-kit",
+            "vertex-layout-kit",
+            "index-layout-kit",
+            "submesh-kit",
+            "morph-target-kit",
+            "skinning-buffer-kit",
+            "instance-geometry-kit",
+            "terrain-geometry-kit",
+            "geometry-validation-kit"
+          ]
+        },
+        "n:render/shader": {
+          "sameIdAndGroup": [
+            "shader-contract-kit",
+            "shader-source-kit",
+            "shader-language-kit",
+            "shader-module-kit",
+            "shader-program-kit",
+            "shader-reflection-kit",
+            "shader-variant-kit",
+            "shader-permutation-kit",
+            "shader-include-kit",
+            "shader-cache-kit",
+            "shader-compile-kit",
+            "shader-error-kit"
+          ],
+          "differentGroup": [
+            "shader-schema-kit"
+          ]
+        },
+        "n:render/material": {
+          "differentGroup": [
+            "material-contract-kit",
+            "material-binding-kit",
+            "material-instance-kit",
+            "material-parameter-kit",
+            "texture-binding-kit",
+            "sampler-binding-kit",
+            "material-variant-kit",
+            "material-validation-kit",
+            "material-cache-kit"
+          ]
+        },
+        "n:render/lighting": {
+          "noIdenticalCoreId": [
+            "light-binding-kit",
+            "directional-light-kit",
+            "point-light-kit",
+            "spot-light-kit",
+            "area-light-kit",
+            "ambient-light-kit",
+            "light-cluster-kit",
+            "shadow-caster-kit",
+            "shadow-map-kit",
+            "cascaded-shadow-kit",
+            "contact-shadow-kit",
+            "light-culling-kit"
+          ]
+        },
+        "n:render/pipeline": {
+          "noIdenticalCoreId": [
+            "render-pass-kit",
+            "render-graph-kit",
+            "render-graph-validation-kit",
+            "render-attachment-kit",
+            "color-attachment-kit",
+            "depth-attachment-kit",
+            "stencil-attachment-kit",
+            "resolve-attachment-kit",
+            "pipeline-state-kit",
+            "depth-state-kit",
+            "stencil-state-kit",
+            "blend-state-kit",
+            "raster-state-kit",
+            "culling-state-kit",
+            "polygon-offset-kit",
+            "pipeline-cache-kit"
+          ]
+        },
+        "n:render/frame": {
+          "noIdenticalCoreId": [
+            "frame-lifecycle-kit",
+            "frame-request-kit",
+            "frame-context-kit",
+            "frame-command-kit",
+            "frame-timing-kit",
+            "frame-pacing-kit",
+            "frame-budget-kit",
+            "frame-fence-kit",
+            "frame-submit-kit",
+            "frame-present-kit",
+            "context-loss-kit",
+            "frame-recovery-kit"
+          ]
+        },
+        "n:render/scene": {
+          "noIdenticalCoreId": [
+            "scene-render-state-kit",
+            "scene-instance-kit",
+            "scene-layer-kit",
+            "scene-sort-kit",
+            "scene-batch-kit",
+            "instance-batch-kit",
+            "static-batch-kit",
+            "dynamic-batch-kit",
+            "transparent-sort-kit",
+            "opaque-sort-kit",
+            "render-order-kit"
+          ]
+        },
+        "n:render/visibility": {
+          "noIdenticalCoreId": [
+            "visibility-query-kit",
+            "frustum-culling-kit",
+            "occlusion-culling-kit",
+            "portal-culling-kit",
+            "distance-culling-kit",
+            "layer-culling-kit",
+            "lod-selection-kit",
+            "impostor-selection-kit",
+            "visibility-cache-kit"
+          ]
+        },
+        "n:render/camera": {
+          "differentGroup": [
+            "camera-binding-kit",
+            "camera-projection-kit",
+            "camera-view-kit",
+            "stereo-camera-kit",
+            "multiview-camera-kit",
+            "camera-jitter-kit",
+            "camera-reprojection-kit",
+            "camera-viewport-kit"
+          ]
+        },
+        "n:render/animation": {
+          "noIdenticalCoreId": [
+            "animation-render-state-kit",
+            "pose-upload-kit",
+            "skinning-render-kit",
+            "skeletal-buffer-kit",
+            "morph-render-kit",
+            "blend-render-kit",
+            "gpu-animation-kit",
+            "animation-culling-kit"
+          ]
+        },
+        "n:render/effects": {
+          "noIdenticalCoreId": [
+            "particle-render-kit",
+            "trail-render-kit",
+            "decal-render-kit",
+            "billboard-render-kit",
+            "foliage-render-kit",
+            "volumetric-render-kit",
+            "fog-render-kit",
+            "cloud-render-kit",
+            "water-render-kit",
+            "terrain-render-kit"
+          ]
+        },
+        "n:render/postprocess": {
+          "noIdenticalCoreId": [
+            "postprocess-graph-kit",
+            "tone-map-kit",
+            "color-grade-kit",
+            "bloom-kit",
+            "ambient-occlusion-kit",
+            "screen-space-reflection-kit",
+            "motion-blur-kit",
+            "depth-of-field-kit",
+            "temporal-upscale-kit",
+            "anti-aliasing-kit",
+            "postprocess-debug-kit"
+          ]
+        },
+        "n:render/bridge": {
+          "noIdenticalCoreId": [
+            "presentation-render-bridge-kit",
+            "object-render-bridge-kit",
+            "world-render-bridge-kit",
+            "asset-render-bridge-kit",
+            "camera-render-bridge-kit",
+            "animation-render-bridge-kit",
+            "lighting-render-bridge-kit",
+            "sky-render-bridge-kit",
+            "terrain-render-bridge-kit",
+            "water-render-bridge-kit"
+          ]
+        },
+        "n:render/provider": {
+          "noIdenticalCoreId": [
+            "render-provider-registry-kit",
+            "render-provider-selection-kit",
+            "render-provider-capability-kit",
+            "render-provider-health-kit",
+            "render-provider-fallback-kit",
+            "render-provider-version-kit",
+            "render-provider-integrity-kit"
+          ]
+        },
+        "n:render/capture": {
+          "noIdenticalCoreId": [
+            "render-capture-kit",
+            "screenshot-kit",
+            "video-frame-kit",
+            "multi-view-capture-kit",
+            "render-readback-kit",
+            "capture-integrity-kit"
+          ]
+        },
+        "n:render/xr": {
+          "noIdenticalCoreId": [
+            "xr-render-device-kit",
+            "xr-view-kit",
+            "xr-swapchain-kit",
+            "xr-frame-timing-kit",
+            "xr-compositor-kit",
+            "xr-foveation-kit",
+            "xr-multiview-kit"
+          ]
+        },
+        "n:render/diagnostics": {
+          "noIdenticalCoreId": [
+            "render-capability-report-kit",
+            "render-device-report-kit",
+            "render-resource-report-kit",
+            "render-frame-proof-kit",
+            "render-pass-report-kit",
+            "render-shader-report-kit",
+            "render-memory-report-kit",
+            "render-performance-kit",
+            "render-gpu-timing-kit",
+            "render-error-report-kit",
+            "render-debug-draw-kit"
+          ]
+        },
+        "NexusEngine-Kits/n:physics/reference": {
+          "external": [
+            "reference-physics-provider-kit",
+            "reference-collision-provider-kit",
+            "reference-solver-provider-kit",
+            "reference-query-provider-kit"
+          ]
+        },
+        "NexusEngine-Kits/n:physics/rapier": {
+          "external": [
+            "rapier-physics-provider-kit",
+            "rapier-collision-provider-kit",
+            "rapier-solver-provider-kit",
+            "rapier-query-provider-kit",
+            "rapier-debug-provider-kit"
+          ]
+        },
+        "NexusEngine-Kits/n:physics/physx": {
+          "external": [
+            "physx-physics-provider-kit",
+            "physx-collision-provider-kit",
+            "physx-solver-provider-kit",
+            "physx-query-provider-kit",
+            "physx-debug-provider-kit"
+          ]
+        },
+        "NexusEngine-Kits/n:render/headless": {
+          "external": [
+            "headless-render-provider-kit",
+            "headless-resource-provider-kit",
+            "headless-shader-provider-kit",
+            "headless-frame-provider-kit",
+            "render-golden-output-kit"
+          ]
+        },
+        "NexusEngine-Kits/n:render/webgl2": {
+          "external": [
+            "webgl2-device-provider-kit",
+            "webgl2-resource-provider-kit",
+            "webgl2-shader-provider-kit",
+            "webgl2-material-provider-kit",
+            "webgl2-pipeline-provider-kit",
+            "webgl2-scene-provider-kit",
+            "webgl2-frame-provider-kit"
+          ]
+        },
+        "NexusEngine-Kits/n:render/threejs": {
+          "external": [
+            "threejs-scene-provider-kit",
+            "threejs-resource-provider-kit",
+            "threejs-material-provider-kit",
+            "threejs-camera-provider-kit",
+            "threejs-light-provider-kit",
+            "threejs-effect-provider-kit",
+            "threejs-frame-provider-kit"
+          ]
+        },
+        "NexusEngine-Kits/n:render/openxr": {
+          "external": [
+            "openxr-device-provider-kit",
+            "openxr-resource-provider-kit",
+            "openxr-shader-provider-kit",
+            "openxr-swapchain-provider-kit",
+            "openxr-view-provider-kit",
+            "openxr-compositor-provider-kit",
+            "openxr-frame-provider-kit"
+          ]
+        },
+        "NexusEngine-Kits/n:render/android-xr": {
+          "external": [
+            "android-xr-device-provider-kit",
+            "android-xr-surface-provider-kit",
+            "android-xr-resource-provider-kit",
+            "android-xr-compositor-provider-kit",
+            "android-xr-frame-provider-kit"
+          ]
+        },
+        "NexusEngine-Kits/n:render/pcvr": {
+          "external": [
+            "pcvr-device-provider-kit",
+            "pcvr-surface-provider-kit",
+            "pcvr-resource-provider-kit",
+            "pcvr-compositor-provider-kit",
+            "pcvr-frame-provider-kit"
+          ]
+        }
+      },
+      "interpretation": "Compare exact Kit ID and group. Missing IDs require owner and behavior review. Contract roots live at n:physics and n:render, shader-schema-kit at n:render:contracts. External rows are outside this catalog.",
+      "differentGroupOwners": {
+        "camera-binding-kit": "n:camera",
+        "camera-jitter-kit": "n:camera",
+        "camera-projection-kit": "n:camera",
+        "camera-reprojection-kit": "n:camera",
+        "camera-view-kit": "n:camera",
+        "camera-viewport-kit": "n:camera",
+        "multiview-camera-kit": "n:camera",
+        "stereo-camera-kit": "n:camera",
+        "material-contract-kit": "n:material",
+        "material-binding-kit": "n:material",
+        "material-parameter-kit": "n:material",
+        "texture-binding-kit": "n:material",
+        "sampler-binding-kit": "n:material",
+        "material-instance-kit": "n:material",
+        "material-variant-kit": "n:material",
+        "material-validation-kit": "n:material",
+        "material-cache-kit": "n:material",
+        "physics-domain-contract-kit": "n:physics",
+        "physics-provider-contract-kit": "n:physics:contracts",
+        "render-domain-contract-kit": "n:render",
+        "shader-schema-kit": "n:render:contracts"
+      }
+    },
+    "consumer": {
+      "schema": "nexusengine.clean-consumer-proof/1",
+      "version": "0.0.4",
+      "packageSha256": "ef55a4e68a5c91d144a4914ed4d310faeb4a9e54114257560dd8a80196f277b9",
+      "lockSha256": "e0aaf173c4c6aa3c8f29d8a3dc3681e624d086bb30abb1dd9aa727759363e915",
+      "checks": [
+        {
+          "test": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+          "result": "passed",
+          "sha256": "c592881eb468bf4de645e36f73a9af531437c3fa870659f66845cf5177cb22e3"
+        },
+        {
+          "test": "tests/core-domains/core-physics-constraints-registry.mjs",
+          "result": "passed",
+          "sha256": "e5760f9d3fa7102aa903e10f24e7829b25a757e704991eff1fafa256b426c12b"
+        },
+        {
+          "test": "tests/core-domains/core-physics-constraints-integration.mjs",
+          "result": "passed",
+          "sha256": "2c7cdb9004981534843df4dfc3a3fc8ee2f3c23f3b2bab63fc815b5bc967266f"
+        },
+        {
+          "test": "tests/core-domains/core-physics-constraints-public.mjs",
+          "result": "passed",
+          "sha256": "a34032b0c8eb3dcbf97a67120f85b68fc1039a9261fe92b9c53008dd739868ad"
+        },
+        {
+          "test": "tests/core-domains/core-physics-render-contact-geometry.mjs",
+          "result": "passed",
+          "sha256": "69d9c890b5f63bb499e472725ccd06b8a4b73ab08a7942d448878afd2ba70e06"
+        },
+        {
+          "test": "tests/core-domains/core-physics-linear-solver.mjs",
+          "result": "passed",
+          "sha256": "75ea03edcf475a3634c919327a438f3e81330ba31d08b3e4ed7cbd8bf37b2f48"
+        }
+      ],
+      "scope": "Installed Constraints descriptors, normalization, registry, lifecycle, public factories, integration, contact transitions, indexed geometry and linear solver. External solver proof is separate."
+    },
+    "publicSurface": {
+      "previous": 510,
+      "current": 547,
+      "bindings": 4948,
+      "missing": []
+    },
+    "browserPeer": "three@0.186.1",
+    "constraints": {
+      "scope": "One entry per matrix requirement. Gate notes apply to every named Kit. Independent exact-candidate review pending.",
+      "gateEvidence": {
+        "C": "All 12 IDs matched Core, manifest domain, API and exported module. Public installation and discovery passed.",
+        "I": "Direct registry mutation, break evaluation and ten descriptor types executed through public Engine APIs.",
+        "L": "Reset, load, duplicate installation, rejected mutation and instance isolation passed. Provider replacement and teardown remain partial.",
+        "P": "Installed integration, descriptor and registry assertions passed including rejection paths.",
+        "G": "Blocked for full provider coverage. Rapier demonstrated hinge behavior and rollback, limited to fixed, hinge, ball-socket and distance-rope support.",
+        "D": "Public exports and generated catalog checked. Individual MCP and migration reviews pending.",
+        "R": "Packed install and public imports passed. Immutable distribution and independent review pending."
+      },
+      "kits": {
+        "constraint-registry-kit": {
+          "entry": "./domains/physics/constraints/registry",
+          "api": "physicsConstraintRegistry",
+          "gates": {
+            "C": "goal-kit-n-physics-constraints-constraint-registry-kit-c",
+            "I": "goal-kit-n-physics-constraints-constraint-registry-kit-i",
+            "L": "goal-kit-n-physics-constraints-constraint-registry-kit-l",
+            "P": "goal-kit-n-physics-constraints-constraint-registry-kit-p",
+            "G": "goal-kit-n-physics-constraints-constraint-registry-kit-g",
+            "D": "goal-kit-n-physics-constraints-constraint-registry-kit-d",
+            "R": "goal-kit-n-physics-constraints-constraint-registry-kit-r"
+          }
+        },
+        "distance-constraint-kit": {
+          "entry": "./domains/physics/constraints/distance",
+          "api": "physicsDistanceConstraint",
+          "gates": {
+            "C": "goal-kit-n-physics-constraints-distance-constraint-kit-c",
+            "I": "goal-kit-n-physics-constraints-distance-constraint-kit-i",
+            "L": "goal-kit-n-physics-constraints-distance-constraint-kit-l",
+            "P": "goal-kit-n-physics-constraints-distance-constraint-kit-p",
+            "G": "goal-kit-n-physics-constraints-distance-constraint-kit-g",
+            "D": "goal-kit-n-physics-constraints-distance-constraint-kit-d",
+            "R": "goal-kit-n-physics-constraints-distance-constraint-kit-r"
+          }
+        },
+        "fixed-constraint-kit": {
+          "entry": "./domains/physics/constraints/fixed",
+          "api": "physicsFixedConstraint",
+          "gates": {
+            "C": "goal-kit-n-physics-constraints-fixed-constraint-kit-c",
+            "I": "goal-kit-n-physics-constraints-fixed-constraint-kit-i",
+            "L": "goal-kit-n-physics-constraints-fixed-constraint-kit-l",
+            "P": "goal-kit-n-physics-constraints-fixed-constraint-kit-p",
+            "G": "goal-kit-n-physics-constraints-fixed-constraint-kit-g",
+            "D": "goal-kit-n-physics-constraints-fixed-constraint-kit-d",
+            "R": "goal-kit-n-physics-constraints-fixed-constraint-kit-r"
+          }
+        },
+        "hinge-constraint-kit": {
+          "entry": "./domains/physics/constraints/hinge",
+          "api": "physicsHingeConstraint",
+          "gates": {
+            "C": "goal-kit-n-physics-constraints-hinge-constraint-kit-c",
+            "I": "goal-kit-n-physics-constraints-hinge-constraint-kit-i",
+            "L": "goal-kit-n-physics-constraints-hinge-constraint-kit-l",
+            "P": "goal-kit-n-physics-constraints-hinge-constraint-kit-p",
+            "G": "goal-kit-n-physics-constraints-hinge-constraint-kit-g",
+            "D": "goal-kit-n-physics-constraints-hinge-constraint-kit-d",
+            "R": "goal-kit-n-physics-constraints-hinge-constraint-kit-r"
+          }
+        },
+        "slider-constraint-kit": {
+          "entry": "./domains/physics/constraints/slider",
+          "api": "physicsSliderConstraint",
+          "gates": {
+            "C": "goal-kit-n-physics-constraints-slider-constraint-kit-c",
+            "I": "goal-kit-n-physics-constraints-slider-constraint-kit-i",
+            "L": "goal-kit-n-physics-constraints-slider-constraint-kit-l",
+            "P": "goal-kit-n-physics-constraints-slider-constraint-kit-p",
+            "G": "goal-kit-n-physics-constraints-slider-constraint-kit-g",
+            "D": "goal-kit-n-physics-constraints-slider-constraint-kit-d",
+            "R": "goal-kit-n-physics-constraints-slider-constraint-kit-r"
+          }
+        },
+        "ball-socket-constraint-kit": {
+          "entry": "./domains/physics/constraints/ball-socket",
+          "api": "physicsBallSocketConstraint",
+          "gates": {
+            "C": "goal-kit-n-physics-constraints-ball-socket-constraint-kit-c",
+            "I": "goal-kit-n-physics-constraints-ball-socket-constraint-kit-i",
+            "L": "goal-kit-n-physics-constraints-ball-socket-constraint-kit-l",
+            "P": "goal-kit-n-physics-constraints-ball-socket-constraint-kit-p",
+            "G": "goal-kit-n-physics-constraints-ball-socket-constraint-kit-g",
+            "D": "goal-kit-n-physics-constraints-ball-socket-constraint-kit-d",
+            "R": "goal-kit-n-physics-constraints-ball-socket-constraint-kit-r"
+          }
+        },
+        "cone-twist-constraint-kit": {
+          "entry": "./domains/physics/constraints/cone-twist",
+          "api": "physicsConeTwistConstraint",
+          "gates": {
+            "C": "goal-kit-n-physics-constraints-cone-twist-constraint-kit-c",
+            "I": "goal-kit-n-physics-constraints-cone-twist-constraint-kit-i",
+            "L": "goal-kit-n-physics-constraints-cone-twist-constraint-kit-l",
+            "P": "goal-kit-n-physics-constraints-cone-twist-constraint-kit-p",
+            "G": "goal-kit-n-physics-constraints-cone-twist-constraint-kit-g",
+            "D": "goal-kit-n-physics-constraints-cone-twist-constraint-kit-d",
+            "R": "goal-kit-n-physics-constraints-cone-twist-constraint-kit-r"
+          }
+        },
+        "spring-constraint-kit": {
+          "entry": "./domains/physics/constraints/spring",
+          "api": "physicsSpringConstraint",
+          "gates": {
+            "C": "goal-kit-n-physics-constraints-spring-constraint-kit-c",
+            "I": "goal-kit-n-physics-constraints-spring-constraint-kit-i",
+            "L": "goal-kit-n-physics-constraints-spring-constraint-kit-l",
+            "P": "goal-kit-n-physics-constraints-spring-constraint-kit-p",
+            "G": "goal-kit-n-physics-constraints-spring-constraint-kit-g",
+            "D": "goal-kit-n-physics-constraints-spring-constraint-kit-d",
+            "R": "goal-kit-n-physics-constraints-spring-constraint-kit-r"
+          }
+        },
+        "limit-constraint-kit": {
+          "entry": "./domains/physics/constraints/limit",
+          "api": "physicsLimitConstraint",
+          "gates": {
+            "C": "goal-kit-n-physics-constraints-limit-constraint-kit-c",
+            "I": "goal-kit-n-physics-constraints-limit-constraint-kit-i",
+            "L": "goal-kit-n-physics-constraints-limit-constraint-kit-l",
+            "P": "goal-kit-n-physics-constraints-limit-constraint-kit-p",
+            "G": "goal-kit-n-physics-constraints-limit-constraint-kit-g",
+            "D": "goal-kit-n-physics-constraints-limit-constraint-kit-d",
+            "R": "goal-kit-n-physics-constraints-limit-constraint-kit-r"
+          }
+        },
+        "motor-constraint-kit": {
+          "entry": "./domains/physics/constraints/motor",
+          "api": "physicsMotorConstraint",
+          "gates": {
+            "C": "goal-kit-n-physics-constraints-motor-constraint-kit-c",
+            "I": "goal-kit-n-physics-constraints-motor-constraint-kit-i",
+            "L": "goal-kit-n-physics-constraints-motor-constraint-kit-l",
+            "P": "goal-kit-n-physics-constraints-motor-constraint-kit-p",
+            "G": "goal-kit-n-physics-constraints-motor-constraint-kit-g",
+            "D": "goal-kit-n-physics-constraints-motor-constraint-kit-d",
+            "R": "goal-kit-n-physics-constraints-motor-constraint-kit-r"
+          }
+        },
+        "drive-constraint-kit": {
+          "entry": "./domains/physics/constraints/drive",
+          "api": "physicsDriveConstraint",
+          "gates": {
+            "C": "goal-kit-n-physics-constraints-drive-constraint-kit-c",
+            "I": "goal-kit-n-physics-constraints-drive-constraint-kit-i",
+            "L": "goal-kit-n-physics-constraints-drive-constraint-kit-l",
+            "P": "goal-kit-n-physics-constraints-drive-constraint-kit-p",
+            "G": "goal-kit-n-physics-constraints-drive-constraint-kit-g",
+            "D": "goal-kit-n-physics-constraints-drive-constraint-kit-d",
+            "R": "goal-kit-n-physics-constraints-drive-constraint-kit-r"
+          }
+        },
+        "constraint-break-kit": {
+          "entry": "./domains/physics/constraints/break",
+          "api": "physicsConstraintBreak",
+          "gates": {
+            "C": "goal-kit-n-physics-constraints-constraint-break-kit-c",
+            "I": "goal-kit-n-physics-constraints-constraint-break-kit-i",
+            "L": "goal-kit-n-physics-constraints-constraint-break-kit-l",
+            "P": "goal-kit-n-physics-constraints-constraint-break-kit-p",
+            "G": "goal-kit-n-physics-constraints-constraint-break-kit-g",
+            "D": "goal-kit-n-physics-constraints-constraint-break-kit-d",
+            "R": "goal-kit-n-physics-constraints-constraint-break-kit-r"
+          }
+        }
+      }
+    },
+    "priorRevision": {
+      "commit": "4c05928fb84876e5f423c5cc8d7445098511a388",
+      "tests": 144,
+      "releaseSuite": "CMake unavailable on original PATH. See follow-up results.",
+      "historicalMatrix": {
+        "packages": {
+          "completed": 17,
+          "in_progress": 0,
+          "pending": 50,
+          "blocked": 0
+        },
+        "actions": {
+          "completed": 1099,
+          "in_progress": 0,
+          "pending": 2169,
+          "blocked": 0
+        },
+        "completeKits": 157
+      },
+      "qualification": {
+        "qualified": 0,
+        "pending": 3268,
+        "failed": 0,
+        "blocked": 0
+      }
+    },
+    "openAbove": {
+      "engine": "4c05928fb84876e5f423c5cc8d7445098511a388",
+      "game": "467fcf2046a92aed4134ea98266c10d854e52f01",
+      "scope": "Disposable game with modified timing, linear integration, ground response and mesh creation. Three 0.186.1. Chromium SwiftShader, 1024x640, no physical GPU proof.",
+      "triangles": 70400,
+      "ticks": 123,
+      "groundCorrections": 7,
+      "startZ": 180,
+      "steeredZ": 110.75931734317109,
+      "restartZ": 180,
+      "browserErrors": [],
+      "issues": [
+        "Three peer mismatch on original checkout",
+        "640x360 HUD overlap",
+        "Poor camera framing after forced descent",
+        "Active game still requires source changes and a clean release replay"
+      ]
+    },
+    "performanceTrial": {
+      "workload": "60 scenes and 300 transitions in Node 24.24.0 on shared Linux x64. Interleaved trials, concurrent activity.",
+      "baselineMs": [
+        5035.224,
+        5190.007,
+        7031.955,
+        4673.343
+      ],
+      "removeSecondCopyMs": [
+        5292.092,
+        5835.308,
+        7130.57,
+        4196.308
+      ],
+      "decision": "Rejected. No reliable median improvement."
+    },
+    "providerChecks": [
+      {
+        "schema": "nexusengine.external-kits-gpu-proof/1",
+        "engineSha": "646420c47ffe02d90fadfa7a47f1f742a1c89c69",
+        "kitsSha": "d824620b77da9a30e1b7d8dd49304bc172da1d47",
+        "enginePackageSha256": "ef55a4e68a5c91d144a4914ed4d310faeb4a9e54114257560dd8a80196f277b9",
+        "originalKitsLockSha256": "4e79423a61721f0fcd2b57958d9a87871ad9a0db115298ff2035b7c6dba0f846",
+        "consumerLockSha256": "2a4502363853ea373fa0bd119b341c43140baf5b799279b6e01f1b29ecd7b351",
+        "test": "npm run test:gpu",
+        "result": "passed",
+        "scope": "Existing provider mock-device GPU fixtures only; no physical GPU certification."
+      },
+      {
+        "schema": "nexusengine.external-kits-physics-proof/1",
+        "engineSha": "b3bea10a99de740b111bb6b5557e8a70f02f74a2",
+        "kitsSha": "d824620b77da9a30e1b7d8dd49304bc172da1d47",
+        "enginePackageSha256": "ef55a4e68a5c91d144a4914ed4d310faeb4a9e54114257560dd8a80196f277b9",
+        "originalKitsLockSha256": "4e79423a61721f0fcd2b57958d9a87871ad9a0db115298ff2035b7c6dba0f846",
+        "consumerLockSha256": "2a4502363853ea373fa0bd119b341c43140baf5b799279b6e01f1b29ecd7b351",
+        "test": "npm run test:physics",
+        "result": "passed",
+        "handover": {
+          "verifierSha256": "5addd13f0d07dd358b6a207aa8b005d07976c36f91d1fcccbae34d91f1e260a5",
+          "resets": 100,
+          "replayTicks": 60,
+          "result": "passed"
+        },
+        "scope": "Rapier runtime tests and staged host replacement. No in-place provider swap or other backend qualification."
+      }
+    ],
+    "reproduction": {
+      "regressions": "npm ci --ignore-scripts --no-audit --no-fund followed by tests/run-all.mjs entries independently. Jobs interrupted by temporary disk pressure were resumed on a larger volume. The graphics smoke test passed in isolation after SIGKILL.",
+      "smokePassed": 145,
+      "releaseBaseline": "0.0.4",
+      "releasePassed": 34,
+      "releaseCommand": "npm run test:release with CMake, Rust and Chromium available",
+      "guidePages": 229,
+      "formalSelfTestsPassed": 13,
+      "runnerSelfTestsPassed": 15,
+      "reviewedRequirements": 0,
+      "camel": {
+        "linuxAddonCases": 9,
+        "addonPackaged": false,
+        "nodeBridgeCases": 24,
+        "chromiumCases": 24,
+        "scope": "Chromium through a disposable adaptation of the browser runner. No WebKit or Firefox evidence."
+      },
+      "blocked": [
+        "Shared Node library for host-native embedding unavailable",
+        "Android SDK, NDK and Gradle absent",
+        "Windows x64 PCVR host absent",
+        "No physical GPU or XR device run",
+        "No approved external game integration",
+        "No independent exact-revision review or promotion approval"
+      ],
+      "providerLimits": "Rapier starts at step 0 on bare reattachment, which failed after four ticks. Restore the entire checkpoint on a staged host. The original 100 reset probe reproduced identical body and frame hashes. This is not a native-memory leak clearance.",
+      "qualification": "The 13 policy gates require independent evidence. No matrix records changed. No immutable release or hosted checks requested."
+    }
   }
 }

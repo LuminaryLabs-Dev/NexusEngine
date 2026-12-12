@@ -2,9 +2,9 @@
   "schemaVersion": "nexusengine.version-readiness/1",
   "version": "0.0.5",
   "updatedAt": "2026-12-12",
-  "phase": "milestone-03-recovered-on-0.0.5-current-branch-qualification-pending",
+  "phase": "development-qualification-in-progress",
   "baseSha": "16aee598c06efcb7b511e4827ee3f7e23ce3549b",
-  "lastCommittedDevelopmentSha": "5c3fe066904720412f8b3e1d98c361ff6fbc179a",
+  "lastCommittedDevelopmentSha": "b3bea10a99de740b111bb6b5557e8a70f02f74a2",
   "candidateSha": null,
   "sanitizedSourceSnapshotSha": "d2a32b01e21446a593cf037a68fce3051b7af45c",
   "masterPackages": {
@@ -15,7 +15,7 @@
   "sourceIntegration": {
     "integratedUnproven": 6,
     "currentPackage": "master-package-n-physics-constraints",
-    "currentPackageState": "recovered-candidate-on-0.0.5; portable-tests-recorded-on-e9644a; current-branch-installed-qualification-pending"
+    "currentPackageState": "installed-suite-passed-at-646420c4-provider-and-review-pending"
   },
   "gates": {
     "planningLocalization": "passed",
@@ -43,7 +43,7 @@
   "pushSafe": false,
   "failureRecord": ".agent/versions/0.0.5/failure-point.json",
   "handoff": ".agent/versions/0.0.5/HANDOFF.md",
-  "nextAction": "Qualify the installed Constraints package and run full publish-safety checks; keep provider, consumer and release gates pending.",
+  "nextAction": "Complete missing solver and provider behavior, qualify individual Constraints requirements and repeat the exact-candidate checks.",
   "currentAssessment": {
     "source": "e964a4dc6921053acd465468f47fdce00b6110de",
     "atomicActions": {
@@ -58,6 +58,12 @@
     "hostedCutover": "pending actual replacement validation",
     "scopedConstraintsEvidence": ".agent/evidence/2026-12-05-physics-constraints-normalization/validation.json",
     "branchBaseSha": "ab9870ee5497183e70c8605f3baaa22d9db5b3c9",
-    "branchHeadBeforeOutcome": "fb07e6397490920c6e4548cd06bbc833a9dcf159"
+    "branchHeadBeforeOutcome": "fb07e6397490920c6e4548cd06bbc833a9dcf159",
+    "installedDevelopmentEvidence": {
+      "commit": "646420c47ffe02d90fadfa7a47f1f742a1c89c69",
+      "packageSha256": "ef55a4e68a5c91d144a4914ed4d310faeb4a9e54114257560dd8a80196f277b9",
+      "pathsWithThreePeer": 547,
+      "scope": "See HANDOFF.md. Historical counts are unchanged."
+    }
   }
 }

@@ -32,19 +32,49 @@ candidate preserves values within a documented unit-length tolerance of four
 machine epsilons. Source-bound Node descriptor tests and the new deterministic
 normalization regression passed in the recovered exact module closure. See
 `.agent/evidence/2026-12-05-physics-constraints-normalization/validation.json` for scope and
-blob identities. The installed-registry regression is authored, not executed;
-complete registry, composition, package, consumer and publish-safety gates
-remain pending. No detailed action has been promoted on partial evidence.
+blob identities.
+
+## Installed development evidence
+
+Engine `646420c47ffe02d90fadfa7a47f1f742a1c89c69` produced package SHA-256
+`ef55a4e68a5c91d144a4914ed4d310faeb4a9e54114257560dd8a80196f277b9`.
+Run `node scripts/validate-clean-consumer.mjs` to reproduce the installed suites.
+The following scopes apply to this package only.
+
+- Constraints passed descriptors, normalization, registry, integration and
+  public imports. All 12 Kits installed. Formal review of the 84 requirements
+  and full provider support remain open.
+- Contact and Geometry passed witness, sensor, mesh and deformation tests.
+  Solver passed 12,000 gravity ticks against fixed contact rows. This covers
+  translational response. Angular dynamics, articulation and contact
+  regeneration during a step need additional work.
+- With Three.js 0.186.1, 547 package paths loaded. The 510 original paths
+  retained all 4,948 exported names. Browser imports need the Three peer.
+- Kits `d824620b77da9a30e1b7d8dd49304bc172da1d47` passed 12 Rapier
+  tests including 1,200-tick replay and rollback. The Render suites ran
+  against mock devices. Both installations used the package digest above.
+- Using the earlier Engine build `4c05928f`, a disposable copy of The Open Above `467fcf2046a92aed4134ea98266c10d854e52f01`
+  needed its Three.js dependency raised from 0.165.0 and local game changes.
+  Chromium with SwiftShader exercised public mesh creation for 70,400
+  triangles, Engine stepping and terrain response, pause and restart.
+  The forced drop exposed an obstructed view and HUD overlap at 640 by 360.
+  The shipped game and hardware remain unqualified.
+
+See `.agent/findings-audit.json` under `productionFollowup` for the 461 Kit
+identity comparisons, 84 Constraints requirements, 145 regression entries
+and 34 passing historical release tests. Run the external provider command
+from `b3bea10a` or later. The same package passed 100 Rapier resets and 60
+ticks of staged replay. A fresh adapter attached directly at an advanced
+step rejected the next tick. Restore a full host checkpoint before cutover.
 
 ## Next qualification
 
-Recover an exact complete checkout. Apply and test the publish-safety fix and
-local validation infrastructure. Run the complete source and history scan;
-preserve original historical evidence. Resolve actual findings before pushing.
-Run all Constraints tests, clean installed-package and composition/MCP proof.
-Promote only individually evidenced matrix actions and regenerate projections.
-Continue Contact, Queries, Geometry, Lighting, Pipeline, Camera and shared
-contract/ownership as dependencies allow.
+Reproduce from a clean checkout. Review changed baseline tests. Confirm the
+domain contract owners at the Physics and Render roots and the shader schema
+owner in Render Contracts against the corresponding matrix groups. Complete
+the missing provider support and cross-host runs. Recheck the existing
+release policy with reviewers before promotion, since it includes checks
+that require published artifacts. Keep those checks mandatory.
 
 The hosted-to-local replacement candidate is documented in
 [Local validation](../../../docs/LOCAL-VALIDATION.md). Preserve existing hosted

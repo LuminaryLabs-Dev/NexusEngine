@@ -1,10 +1,9 @@
 # NexusEngine 0.0.5 Physics and Render Completion Checklist
 
-> Current policy (2026-10-09): `.agent/target.md` and `contract.json` override
-> the older numeric-branch and source-first execution instructions below.
-> Develop and push the authorized first slice on `main`; create no `0.0.5`
-> branch. The full feature inventory stays open. Older rollups are not a new
-> completion claim. See `docs/PHYSICS-FIRST-SLICE.md`.
+> Use the existing `0.0.5` development branch under `contract.json`.
+> Keep `main` and hosted workflows unchanged. Historical rollups describe
+> earlier revisions. Use independent evidence against the exact candidate
+> before promoting any requirement or publishing a release.
 
 ## 1. Master Goal Contract
 

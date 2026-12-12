@@ -366,6 +366,11 @@ const eligiblePackages = packageNodes.filter((node) =>
 );
 const summary = `# NexusEngine 0.0.5 Master Goal Matrix
 
+> Use the existing \`0.0.5\` development branch under \`contract.json\`.
+> Keep \`main\` and hosted workflows unchanged. Historical rollups describe
+> earlier revisions. Use independent evidence against the exact candidate
+> before promoting any requirement or publishing a release.
+
 This is a deterministic strong-model execution projection over the detailed matrix. It does not replace detailed node state or evidence.
 
 ## Scale
