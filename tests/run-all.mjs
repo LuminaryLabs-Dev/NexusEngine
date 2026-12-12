@@ -132,6 +132,7 @@ const tests = [
   "tests/core-kits/core-agent-loop-composition-smoke.mjs",
   "tests/core-kits/core-agent-loop-specialized-smoke.mjs",
   "tests/core-kits/core-agent-loop-coordination-smoke.mjs",
+  "tests/core-kits/core-agent-worker-delegation.mjs",
   "tests/core-kits/core-agent-loop-control-budgets-smoke.mjs",
   "tests/core-kits/core-agent-loop-production-bridge-smoke.mjs",
   "tests/core-kits/core-agent-loop-recovery-smoke.mjs",

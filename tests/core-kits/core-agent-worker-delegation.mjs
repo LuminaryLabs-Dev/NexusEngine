@@ -32,7 +32,9 @@ test('single-host Worker sessions delegate bounded goals and restore with shared
  await assert.rejects(restarted.delegate({parentId:'parent',workerId:'duplicate',
   assignment:assignment('river','other-loop',river,'d-river'),context:river,delegationId:'d-river',
   budgetAllocation:{maxSteps:1,maxModelCalls:0}}),/duplicate/);
- assert.deepEqual(restarted.cancelChildren('parent'),['river-loop','road-loop']);
+ assert.deepEqual(await restarted.cancelChildren('parent'),['river-loop','road-loop']);
  const budget=restarted.snapshot().coordination.budgets.find(([id])=>id==='main-loop')[1];
  assert.deepEqual(budget,{steps:12,modelCalls:6});
+ const restored=createGoalProductionWorkers(options);await restored.ready();
+ for(const id of ["river-worker","road-worker"]) assert.equal(restored.status(id).worker.status,"cancelled");
 });
