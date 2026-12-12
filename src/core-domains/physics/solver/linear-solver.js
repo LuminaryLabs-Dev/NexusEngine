@@ -124,15 +124,17 @@ export function sequentialImpulse(inputs,rows,iterations = 8,tolerance = 1e-6) {
   }
   return {bodies, iterations, ...convergence};
 }
-// Rows must be refreshed by detection for moving contacts between batches.
+// Static rows remain valid for fixed contacts. Give detection an isolated snapshot each tick.
 export function fixedStepSolver(inputs,time,rows = [],iterations = 8) {
   const clock = accumulator(time);
   let bodies = Array.from(inputs,body);
   solverIteration(iterations);
-  checkRows(bodies,rows);
+  const refresh = typeof rows === "function";
+  if (!refresh) checkRows(bodies,rows);
   let convergence = null;
   for (let i=0; i<clock.ticks; i++) {
-    const result = sequentialImpulse(bodies,rows,iterations);
+    const contacts = refresh ? rows(bodies.map(body), i, time.step) : rows;
+    const result = sequentialImpulse(bodies,contacts,iterations);
     convergence = {residual:result.residual, converged:result.converged};
     bodies = result.bodies;
     for (const b of bodies) if (b.inverseMass) b.position = add(b.position,b.velocity,time.step);

@@ -65,3 +65,19 @@ the integration owner's responsibility.
 Proof: the `tests/core-domains/core-physics-constraints-*.mjs` suites cover
 descriptors (including standalone normalization regressions), registry mutations,
 all installed kits and public factories.
+
+### Projected response
+
+The installed Solver exposes `physicsConstraintSolver.solveRow(descriptor, state)`
+for motor, drive, spring, limit and distance rows. Supply a positive step, joint
+position, projected velocities A and B (`velocityA`, `velocityB`), effective
+inverse masses (`inverseA`, `inverseB`) and optional tickId. Angular rows use
+radians and inverse inertias. Relative velocity is B minus A. The caller owns
+frame projection, integration and applying the returned break evaluation to the
+registry. A breaking impulse applies on the breaking tick. Coupled joints reject
+this single-row path. Descriptor support alone does not imply provider support.
+
+The fixed-step solver accepts either static contact rows or a synchronous
+`(bodies, tickIndex, step) => rows` callback. Recompute collision witnesses
+from the isolated body snapshot each tick and omit sensors from solid rows.
+Tick indices start at zero per batch.

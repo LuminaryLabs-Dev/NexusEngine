@@ -48,3 +48,54 @@ for (let i=0; i<12000; i++) {
 }
 assert.ok(Math.abs(stack[2].position[1]-2)<0.001);
 console.log("Linear response, bounded stepping, 12000 stack ticks and replay passed.");
+
+const solveRow = n.physicsConstraintSolver.solveRow;
+const joint = (type, parameters = {}) => ({id:"joint",bodyA:"a",bodyB:"b",type,parameters});
+const state = {position:0, velocityA:0, velocityB:0, inverseA:1, inverseB:1, step:0.25, tickId:4};
+for (const mode of ["linear","angular"]) {
+  const angular = mode === "angular";
+  const drive = {...joint("motor",{mode,targetVelocity:7,[angular?"maxTorque":"maxForce"]:2}),
+    breakPolicy:{enabled:true,[angular?"torque":"force"]:2}};
+  const response = solveRow(drive,state);
+  assert.equal(response.impulse,0.5);
+  assert.equal(response.velocityA,-0.5);
+  assert.equal(response.velocityB,0.5);
+  assert.equal(response.evaluation.shouldBreak,true);
+  assert.equal(response.evaluation.measurement.tickId,4);
+  assert.deepEqual(solveRow(...JSON.parse(JSON.stringify([drive,state]))),response);
+  assert.equal(solveRow(joint("limit",{mode,minimum:-1,maximum:1}),{...state,velocityB:8}).impulse,-2);
+  assert.equal(solveRow(joint("drive",{mode,stiffness:100,targetPosition:-5}),state).impulse,-0.25);
+  assert.equal(solveRow(joint("spring",{mode,rest:1,stiffness:8}),state).impulse,1);
+}
+assert.equal(solveRow(joint("distance"),{...state,position:2}).impulse,-2);
+assert.throws(()=>solveRow(joint("motor",{axisA:[0,0,0]}),state));
+assert.throws(()=>solveRow(joint("motor"),{...state,step:0}));
+for (const type of ["hinge","ball-socket","fixed","slider","cone-twist"]) {
+  assert.throws(()=>solveRow(joint(type),state),/coupled solver/);
+}
+const shape = {id:"ball",type:"sphere",radius:0.5};
+function trace() {
+  let previous = [];
+  const events = [];
+  const result = n.physicsFixedStepSolver.solve([floor,{...box,position:[0,2,0],velocity:[0,-1,0]}],
+    {step:1,delta:4}, (snapshot,tick) => {
+      const reverse = tick === 2;
+      const [a,b] = reverse ? snapshot.reverse() : snapshot;
+      const hit = p.detectNarrowPhase({shapeA:shape,shapeB:shape,poseA:{position:a.position},poseB:{position:b.position}});
+      const pair = reverse ? {proxyAId:"b",proxyBId:"a",colliderAId:"b",colliderBId:"a"} :
+        {proxyAId:"a",proxyBId:"b",colliderAId:"a",colliderBId:"b"};
+      const manifold = n.physicsContactManifold.build(pair,[hit],tick===2);
+      const current = manifold ? [manifold] : [];
+      events.push(...n.physicsContactPersistence.diff(previous,current));
+      previous = current;
+      snapshot[0].position[0] = 99;
+      return manifold && !manifold.sensor ? [{a:0,b:1,normal:manifold.points[0].normal}] : [];
+    });
+  assert.deepEqual(result.bodies[1].position,[0,1,0]);
+  assert.deepEqual(result.bodies[0].position,[0,0,0]);
+  return events;
+}
+const transitions = trace();
+assert.deepEqual(trace(),transitions);
+assert.deepEqual(transitions.map(e=>[e.phase,e.sensor]),[["enter",false],["exit",false],["enter",true],["exit",true],["enter",false]]);
+for (const {manifold} of transitions) assert.deepEqual(manifold.points,[{normal,depth:0,point:[0,0.5,0]}]);
