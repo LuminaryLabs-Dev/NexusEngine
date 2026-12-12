@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { startServer } from '../../../../examples/graphics-language/server.mjs';
 const {server,url}=await startServer();
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true, executablePath:process.env.NEXUS_CHROMIUM_EXECUTABLE || undefined});
 const page=await browser.newPage({viewport:{width:1024,height:850}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 try {

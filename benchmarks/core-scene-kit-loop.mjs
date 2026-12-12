@@ -1,7 +1,9 @@
 import { performance } from "node:perf_hooks";
 import assert from "node:assert/strict";
-import { createRealtimeGame } from "../src/index.js";
-import { createSceneKit } from "../src/core-domains/world/scene/kits/scene-kit/index.js";
+import { createEngine } from "nexusengine";
+import { createSpatialKit } from "nexusengine/domains/spatial";
+import { createWorldDomain } from "nexusengine/domains/world";
+import { createSceneKit } from "nexusengine/domains/world/scene";
 
 const sceneCount = 60;
 const transitionCount = 300;
@@ -16,8 +18,8 @@ for (let index = 0; index < sceneCount; index += 1) {
   };
 }
 
-const engine = createRealtimeGame({
-  kits: [createSceneKit({ scenes, initialSceneId: "scene-0", transitionHistoryLimit: 128 })]
+const engine = createEngine({
+  kits: [createSpatialKit(), createWorldDomain({ childDomains: false }), createSceneKit({ scenes, initialSceneId: "scene-0", transitionHistoryLimit: 128 })]
 });
 
 const start = performance.now();
