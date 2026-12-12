@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdtempSync, realpathSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, realpathSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, basename, relative, isAbsolute, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';

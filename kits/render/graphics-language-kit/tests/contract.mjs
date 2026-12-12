@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createEngine } from 'nexusengine';
 import { installGraphicsLanguage, createGraphicsLanguageDomain, createGraphicsLanguageKit, createNexusGLProvider, normalizeDraw, materialResource, graphicsResourceDescriptor, graphicsFrameDescriptor } from 'nexusengine/domains/render/graphics-language';
 import { OPTIONAL_KIT_CATALOG, installOptionalKit } from 'nexusengine/kits';
-import { sceneResources, sceneFrame, identity, transform } from '../../../../examples/graphics-language/scene.js';
+import { sceneResources, sceneFrame } from '../../../../examples/graphics-language/scene.js';
 import { fails, compare, save } from './helpers.mjs';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';

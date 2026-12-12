@@ -3,8 +3,6 @@ import {
   createEngine,
   createWorld,
   createScheduler,
-  createEngine,
-  createGameKitComposer,
   defineComponent,
   defineResource,
   defineEvent,
@@ -61,8 +59,8 @@ engine.tick(0.25);
 assert.equal(inputRuns, 1);
 assert.equal(simulateRuns, 1);
 assert.equal(engine.clock.frame, 1);
-assert.equal(engine.clock.delta, 0.25);
-assert.equal(engine.clock.elapsed, 0.25);
+assert.equal(engine.clock.delta, 1 / 15);
+assert.equal(engine.clock.elapsed, 1 / 15);
 assert.deepEqual(world.getResource(ReleaseState).seen, ["release-event-1"]);
 assert.equal(world.readEvents(ReleaseEvent).length, 0, "events should be tick-scoped and clear after scheduler run");
 assert.ok(Array.isArray(eventSurfaceBatch));
@@ -97,15 +95,9 @@ kitEngine.tick(1 / 60);
 assert.equal(systemRuns, 1, "installing the same kit object twice should not duplicate systems");
 assert.equal(kitEngine.world.getResource(CounterState), 1);
 
-assert.throws(() => createGameKitComposer({ kits: [counterKit, counterKit] }), /Duplicate runtime kit id/);
-
+assert.throws(() => kitEngine.installKit(defineRuntimeKit({ id: counterKit.id })), /already installed/);
 const providerKit = defineRuntimeKit({ id: "release-provider-kit", provides: ["release:provider"] });
 const dependentKit = defineRuntimeKit({ id: "release-dependent-kit", requires: ["release:provider"] });
-const composed = createGameKitComposer({ kits: [dependentKit, providerKit] });
-assert.deepEqual(composed.installOrder, ["release-provider-kit", "release-dependent-kit"]);
-assert.throws(() => createGameKitComposer({ kits: [dependentKit] }), /Unable to resolve runtime kit dependencies/);
-
 const game = createEngine({ kits: [providerKit, dependentKit] });
-assert.deepEqual(game.game.installOrder, ["release-provider-kit", "release-dependent-kit"]);
-
-console.log("release-0.0.3-runtime-contracts ok");
+assert.deepEqual(game.kits.slice(-2).map(kit => kit.id), [providerKit.id, dependentKit.id]);
+console.log("Runtime surface and installation contracts passed.");

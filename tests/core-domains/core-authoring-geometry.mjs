@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import { authoringFixture, near } from "../helpers/authoring-fixture.mjs";
-import { triangulateAuthoringPolygon } from "../../src/core-domains/authoring/mesh/geometry.js";
+import { triangulateAuthoringPolygon, normalizeAuthoringMesh } from "../../src/core-domains/authoring/mesh/geometry.js";
 import { meshEdges, editAuthoringTopology } from "../../src/core-domains/authoring/mesh/topology.js";
 import { evaluateAuthoringMesh } from "../../src/core-domains/authoring/mesh/evaluate.js";
-import { normalizeAuthoringMesh } from "../../src/core-domains/authoring/mesh/geometry.js";
 import { selectGeometry, validateSelection } from "../../src/core-domains/authoring/mesh/inspection.js";
 const { engine: e, project: p, command, edit, unchanged } = authoringFixture(),
   mesh = e.n.authoringMesh;

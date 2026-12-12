@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { runValidation } from '../scripts/validate-local.mjs';
-import { selectSteps,groups,suites } from '../scripts/local-validation-plan.mjs';
+import { selectSteps } from '../scripts/local-validation-plan.mjs';
 import { validateExternalKits } from '../scripts/validate-external-kits.mjs';
 import { prepareOffline } from '../scripts/prepare-offline-validation.mjs';
 import { checkInventory } from '../scripts/check-release-inventory.mjs';

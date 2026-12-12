@@ -52,7 +52,7 @@ export function createCreativeAuthoringRunner({host,authorize,planner,reviewer,r
         if(memory.phase==='model'){
           if(!sameSource(memory.sourceRevision,project.context()))throw new Error('Source changed before modeling');
           const mutation={requestId:request.requestId+':revision:'+memory.iteration,epoch:memory.sourceRevision.epoch,operations:memory.operations};
-          const preview=await call('production.author',{request:mutation,preview:true},signal);
+          await call('production.author',{request:mutation,preview:true},signal);
           if(!sameSource(memory.sourceRevision,project.context()))throw new Error('Source changed after modeling preview');
           const committed=await call('production.author',{request:mutation,preview:false},signal);
           const changed=committed.data?.changed??project.getReceipt(mutation.requestId)?.changed??[];

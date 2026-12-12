@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
-import { cp, readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
+import { cp, readdir } from 'node:fs/promises';
 import path from 'node:path';
 const require = createRequire(import.meta.url);
 const host = process.platform + '-' + process.arch;

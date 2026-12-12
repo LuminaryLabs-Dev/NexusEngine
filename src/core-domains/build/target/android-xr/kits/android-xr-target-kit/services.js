@@ -1,4 +1,4 @@
-import { copyFile, mkdir, mkdtemp, readFile, readdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { normalizeAndroidApplication, escapeAndroidXml, validateAndroidApk } from "../../../android-package.js";
 
@@ -102,15 +102,6 @@ ${fallbackDeclaration}  @Override protected void onCreate(Bundle state) {
   }
 }
 `;
-}
-
-async function ndkIdentity(ndkRoot) {
-  const text = await readFile(path.join(ndkRoot, "source.properties"), "utf8");
-  const metadata = Object.fromEntries(text.split(/\r?\n/).filter((line) => line.includes("=")).map((line) => {
-    const index = line.indexOf("=");
-    return [line.slice(0, index).trim(), line.slice(index + 1).trim()];
-  }));
-  return metadata["Pkg.Revision"];
 }
 
 async function androidLinker(ndkRoot) {

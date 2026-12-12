@@ -1,4 +1,4 @@
-import {newEngine,building,pointsAt,pointCloudError} from '../fixtures/authoring-assets.mjs';
+import { newEngine, building, pointCloudError } from '../fixtures/authoring-assets.mjs';
 import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 window.proof={state:'running',tests:[],errors:[]};
 const check=(name,passed,details={})=>{const result={name,passed,...details};window.proof.tests.push(result);if(!passed)throw Error(name+': '+JSON.stringify(details));};

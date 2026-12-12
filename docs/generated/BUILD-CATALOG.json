@@ -5179,7 +5179,7 @@
     "./domains/build/toolchain/toolchain-resolution": "./src/core-domains/build/toolchain/kits/toolchain-resolution-kit/index.js",
     "./domains/build/toolchain/toolchain-source": "./src/core-domains/build/toolchain/kits/toolchain-source-kit/index.js"
   },
-  "registryHash": "77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8",
+  "registryHash": "0a456bb72387fd75bee27c1bbe25965508537f942fd78e93979b732b25c5e5dc",
   "schema": "nexusengine.build-catalog/1",
   "sourceFiles": [
     {
@@ -6144,7 +6144,7 @@
     },
     {
       "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/services.js",
-      "sha256": "c5daed33ecab27299d95fffc90346b69df3b671d65c767d5bf13390b366e26f2"
+      "sha256": "97a1159dbda9c66c940c51940b6eac73ab9c24a5db18df18708594480521375b"
     },
     {
       "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/sources.json",
@@ -6524,7 +6524,7 @@
     },
     {
       "path": "src/core-domains/build/tests/web-target-browser.mjs",
-      "sha256": "3304a753a0f86e617c2dd876ca6fa5d0256e17bc3c4154d3dfd67d06df3599a3"
+      "sha256": "80eef6dd4315b734abd62cdb359b5ad11581bbfe547ba738a0ee2b4ae28f9b04"
     },
     {
       "path": "src/core-domains/build/toolchain/index.js",

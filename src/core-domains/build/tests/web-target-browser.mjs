@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { readFile, readdir, stat } from "node:fs/promises";
-import { mkdtemp } from "node:fs/promises";
+import { readFile, readdir, stat, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 

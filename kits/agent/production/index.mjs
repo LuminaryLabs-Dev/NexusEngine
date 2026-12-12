@@ -2,12 +2,22 @@ export const PRODUCTION_WORKFLOWS = Object.freeze([
  {id:'asset-production/1',nodes:[{id:'brief'},{id:'model',dependencies:['brief']},{id:'refine',dependencies:['model']},{id:'inspect',dependencies:['refine']},{id:'correct',dependencies:['inspect']},{id:'prepare',dependencies:['correct']},{id:'verify',dependencies:['prepare']}],visualAcceptance:'Explicit image review is required; capture alone is not acceptance.'},
  {id:'game-production/1',nodes:[{id:'assets'},{id:'compose',dependencies:['assets']},{id:'plan-build',dependencies:['compose']},{id:'approve-build',dependencies:['plan-build']},{id:'build',dependencies:['approve-build']},{id:'runtime-proof',dependencies:['build']}],approval:'Exact source-bound Build plan approval remains mandatory.'}
 ]);
-import { inspectGeometry, selectGeometry, validateSelection, bindSelection, MODELING_HELP } from 'nexusengine/domains/authoring';
+import {
+  inspectGeometry,
+  selectGeometry,
+  validateSelection,
+  bindSelection,
+  MODELING_HELP,
+  createAuthoringDomain,
+  createAuthoringDesignKit,
+  createAuthoringArtKit,
+  createAuthoringInteractionKit,
+  createAuthoringCraftKit
+} from 'nexusengine/domains/authoring';
 import { compareInspections } from './inspection-comparison.mjs';
 import { inspectAuthoringAsset } from './visual-inspection.mjs';
 import { AUTHORING_RECIPES } from './authoring-recipes.mjs';
 import { createEngine } from 'nexusengine';
-import {createAuthoringDomain,createAuthoringDesignKit,createAuthoringArtKit,createAuthoringInteractionKit,createAuthoringCraftKit} from 'nexusengine/domains/authoring';
 export {createCreativeAuthoringRunner} from './authoring-harnesses/index.mjs';
 const CREATIVE_KITS=Object.freeze({design:createAuthoringDesignKit,art:createAuthoringArtKit,interaction:createAuthoringInteractionKit,craft:createAuthoringCraftKit});
 import { createAgentKit } from 'nexusengine/domains/agent';
@@ -17,11 +27,10 @@ export {createGoalProductionWorkers} from './worker.mjs';
 import { createAssetRegistryKit } from 'nexusengine/domains/asset/registry';
 import { createBuildDomain } from 'nexusengine/domains/build';
 import { createMcpDomain, defineMcpProvider } from 'nexusengine/domains/mcp';
-import { mkdir, readFile, open, rename, unlink, realpath, lstat } from 'node:fs/promises';
+import { mkdir, readFile, open, unlink, realpath, lstat } from 'node:fs/promises';
 import path from 'node:path';
 import { ENGINE_REVISION, digest, receipt, errorResult } from './receipt-mapping.mjs';
 
-const json = value => JSON.stringify(value, null, 2) + '\n';
 const text = value => { if (typeof value !== 'string' || !value.trim()) throw Error('Nonempty string required.'); return value; };
 const clone = value => structuredClone(value);
 const schema = (properties = {}, required = []) => ({ type: 'object', properties, required, additionalProperties: false });

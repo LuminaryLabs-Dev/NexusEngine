@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync, realpathSync, readdirSync, existsSync, createReadStream } from 'node:fs';
+import { mkdirSync, writeFileSync, realpathSync, readdirSync, existsSync, createReadStream } from 'node:fs';
 import { resolve, join, relative, isAbsolute, sep, dirname, basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 const git=(root,args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024}).trim();

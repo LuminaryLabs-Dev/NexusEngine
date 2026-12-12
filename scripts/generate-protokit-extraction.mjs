@@ -326,7 +326,6 @@ async function buildExtraction(sourceRoot) {
     const folderRoot = path.join(protokitsRoot, folderId);
     const files = (await walk(folderRoot)).sort();
     const relativeFiles = files.map((filePath) => posix(path.relative(canonicalSource, filePath)));
-    const javascriptFiles = files.filter((filePath) => /\.(?:m?js)$/i.test(filePath));
     const readmes = relativeFiles.filter((filePath) => /(?:^|\/)readme\.md$/i.test(filePath));
     const tests = relativeFiles.filter((filePath) => /(?:^|\/)(?:tests?|fixtures)(?:\/|$)|\.(?:test|spec)\.m?js$/i.test(filePath));
     const manifests = relativeFiles.filter((filePath) => /(?:package|kit|domain|manifest)[^/]*\.json$/i.test(filePath));

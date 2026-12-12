@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {newEngine,building} from '../fixtures/authoring-assets.mjs';
+import { newEngine, building, pointsAt, pointCloudError } from '../fixtures/authoring-assets.mjs';
 import {decodeFBXTree} from '../../src/core-domains/authoring/publishing/export/codecs/fbx-binary.js';
 test('FBX re-import retains authored corner normals',async()=>{
  const source=building(newEngine(),{animated:false}),before=source.n.authoringPublishing.prepare({assemblyId:'scene'}).meshes[0];
@@ -39,7 +39,6 @@ for(const animated of [false,true])for(const format of ['glb','fbx','usdz'])test
  if(animated){assert.equal(packet.rigs.length,1);assert.equal(packet.rigs[0].bones.length,2);assert.equal(packet.skins.length,1);assert.equal(packet.shapes[0].keys.length,1);assert.equal(packet.animations.length,1);assert.equal(packet.animations[0].clips[0].duration,1);}
  assert.equal(fresh.n.authoringValidation.project().errors,0);
 });
-import {pointsAt,pointCloudError} from '../fixtures/authoring-assets.mjs';
 for(const format of ['glb','fbx','usdz'])test(`${format} preserves sampled world-space skin + morph deformation`,async()=>{
  const source=building(newEngine(),{animated:true}),artifact=await source.n.authoringExport.export({format,assemblyId:'scene'}),fresh=newEngine();
  const imported=await fresh.n.authoringImport.import({requestId:'deformed',prefix:'poses',format,bytes:artifact.bytes,resources:artifact.resources});

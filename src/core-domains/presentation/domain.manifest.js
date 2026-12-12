@@ -2,8 +2,6 @@ import { defineCoreDomainManifest } from "../domain-manifest.js";
 import { atomicKit, domainNode, manifestShell } from "../manifest-input.js";
 
 const presentationProof = ["tests/core-kits/core-presentation-domain-smoke.mjs"];
-const graphicsProof = ["tests/core-domains/core-graphics-domain-smoke.mjs", "tests/core-kits/core-graphics-kit-smoke.mjs"];
-const graphProof = ["tests/core-kits/core-graphics-render-layer-graph-contract.mjs", "tests/core-kits/core-graphics-render-layer-graph-smoke.mjs"];
 const utilityProof = ["tests/core-kits/core-utility-articulation-smoke.mjs"];
 const speechProof = ["tests/core-domains/core-speech-domain-smoke.mjs"];
 const captureProof = ["tests/core-domains/core-capture-domain-smoke.mjs", "tests/core-domains/core-capture-shape-visual-smoke.mjs"];

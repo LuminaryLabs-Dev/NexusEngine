@@ -10,7 +10,6 @@ import {
 
 export function createCameraKit(kitId, config = {}) {
   const definition = cameraKitDefinition(kitId);
-  const stateKey = `${kitId.replaceAll("-", "_")}Record`;
   const defaults = {
     "camera-binding-kit": { cameraId: "default-camera", targetId: "default-target" },
     "camera-reprojection-kit": { mode: "none" },

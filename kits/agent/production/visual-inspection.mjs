@@ -1,7 +1,6 @@
 // Host adapter: render native Authoring exports without adding renderer state to Core.
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir, mkdtemp } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { digest } from './receipt-mapping.mjs';

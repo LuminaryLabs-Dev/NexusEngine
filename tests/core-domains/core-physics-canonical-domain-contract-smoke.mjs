@@ -24,7 +24,6 @@ import {
   createPhysicsEventSchemaKit,
   createPhysicsInstallationKit,
   createPhysicsLifecycleDomain,
-  createPhysicsBodyDomain,
   createPhysicsMaterialDomain,
   createPhysicsMaterialKit,
   createPhysicsWorldDomain,

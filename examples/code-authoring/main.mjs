@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { createIdeHost, serveIde } from 'nexusengine/kits/development/ide';
 const projectRoot = process.argv[2], stateRoot = process.argv[3];
 if (!projectRoot || !stateRoot)

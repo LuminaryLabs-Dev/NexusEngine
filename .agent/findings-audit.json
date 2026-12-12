@@ -18410,6 +18410,13 @@
       "evidence": ".agent/findings-audit.json",
       "scope": "NexusEngine 0.0.5",
       "observations": 1476
+    },
+    {
+      "id": "cleanup-cutover",
+      "summary": "Eliminated dead imports, NDK lookup and obsolete editor entry. Migrated runtime surface tests and removed incompatible 0.0.3 runners and broken archived examples. All 404 Kit factories passed manifest checks, 57 Rust tests passed and npm audit now reports zero findings.",
+      "evidence": ".agent/findings-audit.json",
+      "scope": "NexusEngine 0.0.5",
+      "observations": 1476
     }
   ]
 }

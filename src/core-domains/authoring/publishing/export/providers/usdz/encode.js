@@ -17,7 +17,7 @@ export async function encodeUSDZAsset(packet,{signal}={}){
  put(1,'def Scope "Materials"');put(1,'{');
  for(const m of packet.materials){const p=m.pbr,mid=materials.get(m.id),mpath=`/Root/Materials/${mid}`;put(2,`def Material "${mid}"`);put(2,'{');attr(3,'token','outputs:surface.connect',`<${mpath}/Surface.outputs:surface>`);
   put(3,'def Shader "Surface"');put(3,'{');attr(4,'uniform token','info:id',q('UsdPreviewSurface'));attr(4,'color3f','inputs:diffuseColor',tuple(p.baseColor.slice(0,3)));attr(4,'float','inputs:metallic',n(p.metallic));attr(4,'float','inputs:roughness',n(p.roughness));attr(4,'float','inputs:opacity',n(p.alphaMode==='OPAQUE'?1:p.baseColor[3]));attr(4,'float','inputs:opacityThreshold',n(p.alphaMode==='MASK'?p.alphaCutoff:0));attr(4,'color3f','inputs:emissiveColor',tuple(p.emissive));
-  for(const [role,b]of Object.entries(p.textures)){
+  for(const role of Object.keys(p.textures)){
     const output=`${mpath}/${role}.outputs:`,connections={baseColor:[['color3f','diffuseColor','rgb'],...(p.alphaMode==='OPAQUE'?[]:[['float','opacity','a']])],normal:[['normal3f','normal','rgb']],metallicRoughness:[['float','roughness','g'],['float','metallic','b']],occlusion:[['float','occlusion','r']],emissive:[['color3f','emissiveColor','rgb']]}[role];
     for(const [type,input,channel]of connections)attr(4,type,`inputs:${input}.connect`,`<${output}${channel}>`);
   }

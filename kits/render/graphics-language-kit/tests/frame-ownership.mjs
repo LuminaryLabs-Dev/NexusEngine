@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict';
 import { createEngine } from 'nexusengine';
 import { installGraphicsLanguage, createFrameHost, createCanvasHost, CAPABILITIES, normalizeFrame } from 'nexusengine/domains/render/graphics-language';
-import { createFrameStore, registerFrameSource, acquireCompletedFrame, releaseFrame, prepareHostFrame, discardHostFrame, captureHostRollback, restoreHostRollback, releaseHostRollback } from '../frame-ownership.js';
+import {
+  createFrameStore,
+  registerFrameSource,
+  acquireCompletedFrame,
+  releaseFrame,
+  prepareHostFrame,
+  captureHostRollback,
+  restoreHostRollback,
+  releaseHostRollback
+} from '../frame-ownership.js';
 
 const metadata = (serial = 1, width = 4, height = 3) => ({ frameId: 'frame-' + serial, serial, width, height });
 const allocationStore = createFrameStore();

@@ -1,5 +1,4 @@
-import {append} from '../../../../contracts/io.js';
-import { concat, utf8, digest, u32, fail, abort } from '../../../../contracts/io.js';
+import { append, concat, utf8, digest, u32, fail, abort } from '../../../../contracts/io.js';
 import { inverseMatrix, multiplyMatrix } from '../../../../contracts/transforms.js';
 import { encodePNG, rasterPixels } from '../../codecs/png.js';
 /** glTF 2.0 binary encoding of the canonical evaluated packet. No renderer or Node runtime required. */

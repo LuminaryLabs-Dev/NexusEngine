@@ -1,8 +1,7 @@
 import { authoringFixture } from "../helpers/authoring-fixture.mjs";
 import assert from "node:assert/strict";
 import { createEngine } from "nexusengine";
-import { createAuthoringDomain } from "../../src/core-domains/authoring/index.js";
-import {authoringDomainManifest} from '../../src/core-domains/authoring/index.js';
+import { createAuthoringDomain, authoringDomainManifest } from "../../src/core-domains/authoring/index.js";
 import {buildAuthoringCapabilityLedger} from '../../src/core-domains/authoring/contracts/capabilities.js';
 const engine = createEngine({ kits: createAuthoringDomain() });
 const p = engine.n.authoringProject;

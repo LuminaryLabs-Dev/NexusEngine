@@ -139,20 +139,18 @@ export function createNexusGLProvider(options = {}) {
     submitFrame(input) {
       ready();if(!active)throw Error("No active frame");const id=typeof input==='string'?input:input?.frameId;if(id!==active.frame.frameId)throw Error("Frame identity mismatch");
       const pending=active;active=null;
+      if(pending.contract?.passIds.length && pending.contract.passIds.length!==pending.passes.size)throw Error('Frame has unfinished declared passes');
+      const {frame,draws}=pending,start=now();
+      const destination=frames.acquireDestination({frameId:id,width:frame.width,height:frame.height,serial:serial+1});
       try {
-        if(pending.contract?.passIds.length && pending.contract.passIds.length!==pending.passes.size)throw Error('Frame has unfinished declared passes');
-        const {frame,draws}=pending,start=now();
-        const destination=frames.acquireDestination({frameId:id,width:frame.width,height:frame.height,serial:serial+1});
-        try {
-          timings.updateMs=0;
-          timings.nativeTiles=renderNativeTiles(frame,destination.pixels,nativeTileSize,(tile,pixels)=>{
-            const updateStart=now();stage(tile,draws);timings.updateMs+=now()-updateStart;
-            runtime.renderInto(device,scene,tile.width,tile.height,CAPABILITIES.qualityModes.indexOf(tile.quality),pixels);
-          });
-          timings.renderMs=now()-start-timings.updateMs;frames.publishOwned(destination);serial++;
-        }catch(error){frames.discardDestination(destination);throw error;}
-        return {frameId:id,status:'completed',serial,providerId:'nexusgl'};
-      }catch(error){throw error;}
+        timings.updateMs=0;
+        timings.nativeTiles=renderNativeTiles(frame,destination.pixels,nativeTileSize,(tile,pixels)=>{
+          const updateStart=now();stage(tile,draws);timings.updateMs+=now()-updateStart;
+          runtime.renderInto(device,scene,tile.width,tile.height,CAPABILITIES.qualityModes.indexOf(tile.quality),pixels);
+        });
+        timings.renderMs=now()-start-timings.updateMs;frames.publishOwned(destination);serial++;
+      }catch(error){frames.discardDestination(destination);throw error;}
+      return {frameId:id,status:'completed',serial,providerId:'nexusgl'};
     },
     getCompletedFrame() {return frames.capture();},
     cancelFrame() {ready();active=null;},

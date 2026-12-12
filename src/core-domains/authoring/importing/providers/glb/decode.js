@@ -1,5 +1,4 @@
-import {append} from '../../../contracts/io.js';
-import { asBytes, text, resource, fail, issue, abort } from '../../../contracts/io.js';
+import { append, asBytes, text, resource, fail, issue, abort } from '../../../contracts/io.js';
 import { identityMatrix, normalizeTransform, multiplyMatrix, inverseMatrix, transformMatrix } from '../../../contracts/transforms.js';
 import { decodePNG } from '../../../publishing/export/codecs/png.js';
 const widths={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT2:4,MAT3:9,MAT4:16};

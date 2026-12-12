@@ -51688,7 +51688,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8",
+  "registryHash": "0a456bb72387fd75bee27c1bbe25965508537f942fd78e93979b732b25c5e5dc",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -52257,7 +52257,7 @@
     },
     {
       "path": "src/core-domains/authoring/importing/providers/glb/decode.js",
-      "sha256": "4e7d97ca2a3a22e7a88097f560c3c06ac9dc2324c2a5ce5baa07d73eae6f379b"
+      "sha256": "404341ccbd1c6abaf99f97b27ed121d32d96bc410d980e88e0b89facdd529e38"
     },
     {
       "path": "src/core-domains/authoring/importing/providers/glb/index.js",
@@ -52629,7 +52629,7 @@
     },
     {
       "path": "src/core-domains/authoring/publishing/export/providers/glb/encode.js",
-      "sha256": "496445c64b3321ade4ac4b27e2ebca4d86e11e1ba09c7933d4dd68297c2edaa0"
+      "sha256": "ab84953c5ccb80500cf1db4bee1a4ee9cc3b55498abbeb0d6108540af641b2b1"
     },
     {
       "path": "src/core-domains/authoring/publishing/export/providers/glb/index.js",
@@ -52637,7 +52637,7 @@
     },
     {
       "path": "src/core-domains/authoring/publishing/export/providers/usdz/encode.js",
-      "sha256": "b2081cff7935195d2797d862b40b7bd4553a2652794fd0944b617579cd0d9067"
+      "sha256": "d828ad1546413005c03de5cbf4a56228d78924e3288d7ee53c93c85cc5ed2a89"
     },
     {
       "path": "src/core-domains/authoring/publishing/export/providers/usdz/index.js",
@@ -53813,7 +53813,7 @@
     },
     {
       "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/services.js",
-      "sha256": "c5daed33ecab27299d95fffc90346b69df3b671d65c767d5bf13390b366e26f2"
+      "sha256": "97a1159dbda9c66c940c51940b6eac73ab9c24a5db18df18708594480521375b"
     },
     {
       "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/sources.json",
@@ -54193,7 +54193,7 @@
     },
     {
       "path": "src/core-domains/build/tests/web-target-browser.mjs",
-      "sha256": "3304a753a0f86e617c2dd876ca6fa5d0256e17bc3c4154d3dfd67d06df3599a3"
+      "sha256": "80eef6dd4315b734abd62cdb359b5ad11581bbfe547ba738a0ee2b4ae28f9b04"
     },
     {
       "path": "src/core-domains/build/toolchain/index.js",
@@ -54665,7 +54665,7 @@
     },
     {
       "path": "src/core-domains/camera/execution/camera-kit.js",
-      "sha256": "f53e5717bbd9ac3743a1d6075ac5a10978e9b47368f5b95971dab2a1110fcf9d"
+      "sha256": "764668c5620579d2a5d4d33605020d9621b075bc7ce1f0a146144b2f616b01c0"
     },
     {
       "path": "src/core-domains/camera/execution/camera-manifests.js",
@@ -55773,7 +55773,7 @@
     },
     {
       "path": "src/core-domains/object/tests/object-domain-smoke.mjs",
-      "sha256": "f855edcbda9505d906268dc7c520b2497177f813355b85bcade678a97ea2614a"
+      "sha256": "95a29cc6fef0f67be4b76ba8f89bea4f943f293894e7f97b57bbeb068594a2f4"
     },
     {
       "path": "src/core-domains/object/vegetation/adapters/vegetation-object-bridge-kit/index.js",
@@ -57077,7 +57077,7 @@
     },
     {
       "path": "src/core-domains/presentation/domain.manifest.js",
-      "sha256": "3ea177a9786df0fcbb07820a8b365bd235056ce95bdeb7e1f33052159452a567"
+      "sha256": "fba88c525606938ef6eda5cb41b5bdb6d39d0e46879ae1488e721e265910da08"
     },
     {
       "path": "src/core-domains/presentation/index.js",
@@ -58585,7 +58585,7 @@
     },
     {
       "path": "src/core-domains/simulation/motion/kits/motion-kit/index.js",
-      "sha256": "851fe3f00d50451f45962caeb9b2b0fe39f9d477f5bee64d9424f58054afe56d"
+      "sha256": "f79cebae000b52ba0e3f15997a717ae562c5a09bf7d41594a304f4a3b739cdd7"
     },
     {
       "path": "src/core-domains/simulation/motion/kits/two-bone-ik-kit/index.js",

@@ -635,14 +635,14 @@
     }
   },
   "devDependencies": {
-    "@modelcontextprotocol/sdk": "1.29.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "marked": "17.0.5",
     "playwright": "1.61.1",
     "pngjs": "7.0.0",
     "three": "0.186.1"
   },
   "overrides": {
-    "@hono/node-server": "2.0.11"
+    "@hono/node-server": "2.1.11"
   },
   "dependencies": {
     "@typescript/typescript6": "6.0.2"

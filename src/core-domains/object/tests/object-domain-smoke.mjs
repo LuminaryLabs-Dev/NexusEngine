@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { CORE_DOMAIN_CATALOG } from "../../catalog.js";
-import { createEngineRegistrySnapshot } from "../../composition/index.js";
 import {
+  createEngineRegistrySnapshot,
   createCapabilityGraphService,
   createCompositionPlanningService,
   createKitRegistryService

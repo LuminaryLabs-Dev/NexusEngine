@@ -1,9 +1,5 @@
 import assert from "node:assert/strict";
-import {
-  authoringFixture,
-  near,
-  rigFixture,
-} from "../helpers/authoring-fixture.mjs";
+import { authoringFixture, near } from "../helpers/authoring-fixture.mjs";
 import {
   transformAuthoringMesh,
   createAuthoringCube,

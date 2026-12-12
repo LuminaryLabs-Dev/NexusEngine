@@ -83,7 +83,7 @@ export function createMotionKit(config = {}) {
       physicsIndependent: true
     },
     createApi(context) {
-      const { baseApi, engine } = context;
+      const { baseApi } = context;
       const state = () => baseApi.getState();
       const commit = (patch, eventName) => baseApi.update(patch, eventName);
       const motionApi = {
@@ -155,7 +155,6 @@ export function createMotionKit(config = {}) {
         validateFrame: validateMotionFrameDescriptor
       };
       const userApi = typeof userCreateApi === "function" ? userCreateApi(context) ?? {} : {};
-      const resolvedApi = { ...baseApi, ...motionApi, ...userApi };
       return { ...motionApi, ...userApi };
     }
   });

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
-import { join, resolve, basename } from 'node:path';
+import { join, basename } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 const root=process.cwd(),out=process.env.NEXUSENGINE_VALIDATION_EVIDENCE??mkdtempSync(join(tmpdir(),'nexus-package-consumer-'));
