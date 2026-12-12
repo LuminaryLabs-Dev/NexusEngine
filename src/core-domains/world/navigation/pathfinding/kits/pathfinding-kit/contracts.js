@@ -1,11 +1,5 @@
+import { finite } from "../../../../../../foundation/contract-fields.js";
 import { cloneSerializableState } from "../../../../../../foundation/serializable-state.js";
-
-function finite(value, label, fallback) {
-  if (value === undefined && fallback !== undefined) return fallback;
-  const next = Number(value);
-  if (!Number.isFinite(next)) throw new TypeError(`${label} must be finite.`);
-  return next;
-}
 
 function distance2(left = {}, right = {}) {
   return Math.hypot(finite(left.x, "point.x", 0) - finite(right.x, "point.x", 0), finite(left.y ?? left.z, "point.y", 0) - finite(right.y ?? right.z, "point.y", 0));

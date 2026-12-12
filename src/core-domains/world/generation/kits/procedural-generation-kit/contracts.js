@@ -1,13 +1,7 @@
+import { finite } from "../../../../../foundation/contract-fields.js";
 import { chooseSeeded, createSeededRandom } from "../../../../../foundation/seeded-random.js";
 import { cloneSerializableState } from "../../../../../foundation/serializable-state.js";
 import { sha256Integrity } from "../../../../../foundation/sha256.js";
-
-function finite(value, label, fallback) {
-  if (value === undefined && fallback !== undefined) return fallback;
-  const next = Number(value);
-  if (!Number.isFinite(next)) throw new TypeError(`${label} must be finite.`);
-  return next;
-}
 
 function integer(value, label, fallback, minimum) {
   const next = Math.floor(finite(value, label, fallback));

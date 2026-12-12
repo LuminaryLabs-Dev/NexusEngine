@@ -1,3 +1,8 @@
+import {
+  rejectFields as rejectTextureFields,
+  requireNonemptyText as requireTextureText
+} from "../../../foundation/contract-fields.js";
+export { rejectTextureFields, requireTextureText };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
 export const RENDER_TEXTURE_FORMAT_SCHEMA = "nexusengine.render-texture-format/1";
@@ -68,19 +73,6 @@ export function requireTextureObject(value, label) {
     throw new TypeError(`${label} must be an object.`);
   }
   return value;
-}
-
-export function rejectTextureFields(value, allowedFields, label) {
-  const allowed = new Set(allowedFields);
-  const unknown = Object.keys(value).filter((key) => !allowed.has(key)).sort();
-  if (unknown.length) throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
-}
-
-export function requireTextureText(value, label) {
-  if (typeof value !== "string" || value.trim().length === 0) {
-    throw new TypeError(`${label} must be a non-empty string.`);
-  }
-  return value.trim();
 }
 
 export function optionalTextureText(value, label, fallback = null) {

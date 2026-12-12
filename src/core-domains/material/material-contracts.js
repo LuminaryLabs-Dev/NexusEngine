@@ -1,3 +1,5 @@
+import { requireInteger as requireMaterialInteger } from "../../foundation/contract-fields.js";
+export { requireMaterialInteger };
 import { sha256Integrity } from "../../foundation/sha256.js";
 import { canonicalizePortableValue } from "nexusengine/domains/render/contracts";
 
@@ -67,13 +69,6 @@ function requireMaterialIntegrity(value, label) {
 
 export function optionalMaterialText(value, label, fallback = null) {
   return value === undefined || value === null ? fallback : requireMaterialText(value, label);
-}
-
-export function requireMaterialInteger(value, label, { minimum = 0, maximum = Number.MAX_SAFE_INTEGER } = {}) {
-  if (!Number.isSafeInteger(value) || value < minimum || value > maximum) {
-    throw new TypeError(`${label} must be a safe integer from ${minimum} through ${maximum}.`);
-  }
-  return value;
 }
 
 function requireFinite(value, label, { minimum = -Number.MAX_VALUE, maximum = Number.MAX_VALUE } = {}) {

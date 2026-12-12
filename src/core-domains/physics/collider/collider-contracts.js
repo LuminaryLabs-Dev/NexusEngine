@@ -1,3 +1,5 @@
+import { normalizeSignedZero, rejectFields as rejectColliderFields } from "../../../foundation/contract-fields.js";
+export { rejectColliderFields };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
 export const COLLIDER_SCHEMAS = Object.freeze({
@@ -39,14 +41,6 @@ const COMMON_STATE_KEYS = Object.freeze([
   "operationReceipts"
 ]);
 
-function normalizeSignedZero(value) {
-  if (Array.isArray(value)) return value.map(normalizeSignedZero);
-  if (value && typeof value === "object") {
-    return Object.fromEntries(Object.keys(value).sort().map((key) => [key, normalizeSignedZero(value[key])]));
-  }
-  return Object.is(value, -0) ? 0 : value;
-}
-
 export function canonicalColliderValue(value, label = "value") {
   try {
     return normalizeSignedZero(canonicalizePortableValue(value, label));
@@ -58,12 +52,6 @@ export function canonicalColliderValue(value, label = "value") {
 export function requireColliderObject(value, label) {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(`${label} must be an object.`);
   return value;
-}
-
-export function rejectColliderFields(value, allowedFields, label) {
-  const allowed = new Set(allowedFields);
-  const unknown = Object.keys(value).filter((key) => !allowed.has(key)).sort();
-  if (unknown.length) throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
 }
 
 export function requireColliderText(value, label) {

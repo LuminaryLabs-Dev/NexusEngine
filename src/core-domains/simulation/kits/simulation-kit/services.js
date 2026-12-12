@@ -47,7 +47,7 @@ export function createResourceService(config = {}) {
   const initialResources = asList(config.resources ?? config.meters);
   let meters = new Map(); let elapsedSeconds = 0; let recentChanges = []; let lastChange = null;
   function emit(type, payload) { config.onEvent?.(type, clone(payload)); }
-  function record(change) { lastChange = clone(change); recentChanges = [...recentChanges, lastChange].slice(-recentChangeLimit); emit(change.type ?? "changed", change); return change; }
+  function record(change) { lastChange = clone(change); recentChanges.push(lastChange); if (recentChanges.length > recentChangeLimit) recentChanges.shift(); emit(change.type ?? "changed", change); return change; }
   function setMeter(next, reason = "set") {
     const previous = meters.get(next.id); const before = previous?.value ?? next.value; const after = next.value; const thresholdEvents = [];
     for (const threshold of next.thresholds) {
@@ -60,7 +60,6 @@ export function createResourceService(config = {}) {
     record(change); for (const event of thresholdEvents) record(event);
     if (previous && previous.value > previous.min && next.value <= next.min) record({ ...change, type: "emptied" });
     if (previous && previous.value < previous.max && next.value >= next.max) record({ ...change, type: "filled" });
-    return clone(next);
   }
   function register(input, options = {}) {
     const existing = meters.get(String(input?.id ?? input?.name ?? ""));
@@ -72,11 +71,12 @@ export function createResourceService(config = {}) {
     if (!meter) record({ type: "rejected", accepted: false, reason: "unknown-resource", id: String(id) });
     return meter ?? null;
   }
-  function change(id, amount, reason, options = {}) {
+  function change(id, amount, reason, options = {}, returnCopy = true) {
     const meter = requireMeter(id); if (!meter) return null;
     if (meter.locked && options.allowLockedOverride !== true && config.allowLockedOverride !== true) { record({ type: "rejected", accepted: false, reason: "resource-locked", id: meter.id }); return clone(meter); }
     const next = { ...meter, value: config.clamp === false ? meter.value + number(amount, 0) : clamp(meter.value + number(amount, 0), meter.min, meter.max), thresholdStates: { ...meter.thresholdStates }, thresholdCrossCounts: { ...meter.thresholdCrossCounts }, lastChangeReason: reason };
-    return setMeter(next, reason);
+    setMeter(next, reason);
+    if (returnCopy) return clone(next);
   }
   function snapshot() { return { schema: "nexusengine.core-simulation.resources/1", elapsedSeconds, resources: [...meters.values()].sort((a, b) => a.id.localeCompare(b.id)).map(clone), recentChanges: clone(recentChanges), lastChange: clone(lastChange) }; }
   function loadSnapshot(value = {}) {
@@ -106,7 +106,7 @@ export function createResourceService(config = {}) {
     set(id, value, reason = "set", options) { const meter = requireMeter(id); return meter ? change(id, number(value, meter.value) - meter.value, reason, options) : null; },
     setRate(id, ratePerSecond, reason = "set-rate") { const meter = requireMeter(id); if (!meter) return null; meter.ratePerSecond = number(ratePerSecond, 0); meter.lastChangeReason = reason; record({ type: "rate-changed", id: meter.id, ratePerSecond: meter.ratePerSecond, reason }); return clone(meter); },
     setLocked(id, locked, reason = "set-locked") { const meter = requireMeter(id); if (!meter) return null; meter.locked = Boolean(locked); meter.lastChangeReason = reason; record({ type: "lock-changed", id: meter.id, locked: meter.locked, reason }); return clone(meter); },
-    tick(deltaSeconds = 0) { const dt = Math.max(0, Math.min(number(deltaSeconds, 0), number(config.maxDelta, Number.POSITIVE_INFINITY))); elapsedSeconds += dt; if (dt === 0) return snapshot(); for (const meter of [...meters.values()]) if (!meter.locked && meter.ratePerSecond !== 0) change(meter.id, meter.ratePerSecond * dt, "tick"); return snapshot(); },
+    tick(deltaSeconds = 0) { const dt = Math.max(0, Math.min(number(deltaSeconds, 0), number(config.maxDelta, Number.POSITIVE_INFINITY))); elapsedSeconds += dt; if (dt === 0) return snapshot(); for (const meter of [...meters.values()]) if (!meter.locked && meter.ratePerSecond !== 0) change(meter.id, meter.ratePerSecond * dt, "tick", undefined, false); return snapshot(); },
     getDescriptors() { return [...meters.values()].sort((a, b) => a.id.localeCompare(b.id)).map(meterDescriptor); },
     getRecentChanges() { return clone(recentChanges); },
     getState: snapshot,
@@ -127,16 +127,16 @@ export function createPressureService(config = {}) {
   const initialChannels = asList(config.channels ?? config.pressureChannels);
   let channels = new Map(); let elapsedSeconds = 0; let recentEvents = [];
   const eventLimit = Math.max(1, Math.floor(number(config.eventLimit, 64)));
-  function emit(type, payload) { const event = { type, ...clone(payload) }; recentEvents = [...recentEvents, event].slice(-eventLimit); config.onEvent?.(type, clone(event)); return event; }
+  function emit(type, payload) { const event = { type, ...clone(payload) }; recentEvents.push(event); if (recentEvents.length > eventLimit) recentEvents.shift(); config.onEvent?.(type, clone(event)); return event; }
   function register(input, options = {}) { const existing = channels.get(String(input?.id ?? input?.name ?? "")); if (existing && options.replace !== true) return clone(existing); const channel = normalizePressure(input, existing?.index ?? channels.size); channels.set(channel.id, channel); emit("registered", { id: channel.id, replaced: Boolean(existing) }); return clone(channel); }
   function requireChannel(id) { const channel = channels.get(String(id)); if (!channel) emit("rejected", { accepted: false, reason: "unknown-pressure", id: String(id) }); return channel ?? null; }
-  function adjust(id, amount, reason = "adjust", options = {}) {
+  function adjust(id, amount, reason = "adjust", options = {}, returnCopy = true) {
     const channel = requireChannel(id); if (!channel) return null;
     if (channel.locked && options.allowLockedOverride !== true) { emit("rejected", { accepted: false, reason: "pressure-locked", id: channel.id }); return clone(channel); }
     const before = channel.value; const beforeStatus = channel.status; channel.value = clamp(channel.value + number(amount, 0), channel.min, channel.max); channel.status = pressureStatus(channel);
     emit("changed", { accepted: true, id: channel.id, before, after: channel.value, amount: channel.value - before, reason, status: channel.status });
     if (beforeStatus !== channel.status) emit("status-changed", { id: channel.id, before: beforeStatus, after: channel.status, value: channel.value, reason });
-    return clone(channel);
+    if (returnCopy) return clone(channel);
   }
   function snapshot() { return { schema: "nexusengine.core-simulation.pressure/1", elapsedSeconds, channels: [...channels.values()].sort((a, b) => a.id.localeCompare(b.id)).map(clone), recentEvents: clone(recentEvents) }; }
   function loadSnapshot(value = {}) {
@@ -152,11 +152,11 @@ export function createPressureService(config = {}) {
     remove(id) { return channels.delete(String(id)); },
     get(id) { return clone(channels.get(String(id)) ?? null); },
     list() { return [...channels.values()].sort((a, b) => a.id.localeCompare(b.id)).map(clone); },
-    adjust,
+    adjust: (id, amount, reason, options) => adjust(id, amount, reason, options),
     recover: (id, amount, reason = "recover", options) => adjust(id, -Math.abs(number(amount, 0)), reason, options),
     setRate(id, ratePerSecond) { const channel = requireChannel(id); if (!channel) return null; channel.ratePerSecond = number(ratePerSecond, 0); emit("rate-changed", { id: channel.id, ratePerSecond: channel.ratePerSecond }); return clone(channel); },
     setLocked(id, locked) { const channel = requireChannel(id); if (!channel) return null; channel.locked = Boolean(locked); emit("lock-changed", { id: channel.id, locked: channel.locked }); return clone(channel); },
-    tick(deltaSeconds = 0) { const dt = Math.max(0, Math.min(number(deltaSeconds, 0), number(config.maxDelta, Number.POSITIVE_INFINITY))); elapsedSeconds += dt; if (dt === 0) return snapshot(); for (const channel of [...channels.values()]) if (!channel.locked && channel.ratePerSecond !== 0) adjust(channel.id, channel.ratePerSecond * dt, "tick"); return snapshot(); },
+    tick(deltaSeconds = 0) { const dt = Math.max(0, Math.min(number(deltaSeconds, 0), number(config.maxDelta, Number.POSITIVE_INFINITY))); elapsedSeconds += dt; if (dt === 0) return snapshot(); for (const channel of [...channels.values()]) if (!channel.locked && channel.ratePerSecond !== 0) adjust(channel.id, channel.ratePerSecond * dt, "tick", undefined, false); return snapshot(); },
     getDescriptors() { return [...channels.values()].sort((a, b) => a.id.localeCompare(b.id)).map((channel) => ({ id: channel.id, kind: "pressure-channel", label: channel.label, value: channel.value, min: channel.min, max: channel.max, warningAt: channel.warningAt, failAt: channel.failAt, status: channel.status, locked: channel.locked, metadata: clone(channel.metadata) })); },
     getState: snapshot,
     getSnapshot: snapshot,

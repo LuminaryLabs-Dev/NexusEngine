@@ -213,6 +213,16 @@ function ensureRuntime(world) {
   return runtimes.get(world);
 }
 
+function invokeSync(provider, method, ...args) {
+  const hook = provider[method];
+  if (hook.constructor?.name === "AsyncFunction") throw new TypeError(`Physics ${method} must be synchronous.`);
+  const result = hook.apply(provider, args);
+  if (typeof result?.then === "function") {
+    Promise.resolve(result).catch(() => {});
+    throw new TypeError(`Physics ${method} must be synchronous.`);
+  }
+}
+
 export function createPhysicsProviderExtension() {
   return {
     resources: {
@@ -246,31 +256,38 @@ export function createPhysicsProviderExtension() {
           const { id } = validatePhysicsProvider(provider);
           const previous = runtime.provider;
           if (provider === previous) return id;
-          try {
-            provider.initialize({ engine, world });
-            provider.syncBodies(clone(world.getResource(PhysicsBodyDescriptorState)?.descriptors ?? []));
-            provider.syncColliders(clone(world.getResource(PhysicsColliderDescriptorState)?.descriptors ?? []));
-            provider.submitMotionRequests(clone(world.getResource(PhysicsMotionRequestState)?.requests ?? []));
-            provider.syncConstraints?.(clone(world.getResource(PhysicsConstraintDescriptorState)?.descriptors ?? []));
-            provider.syncArticulations?.(clone(world.getResource(PhysicsArticulationDescriptorState)?.descriptors ?? []));
-            provider.submitJointMotorRequests?.(clone(world.getResource(PhysicsJointMotorRequestState)?.requests ?? []));
-          } catch (error) {
-            try { provider.dispose(); }
-            catch (cleanupError) {
-              throw new AggregateError([error, cleanupError], "Physics provider setup and cleanup failed.");
+          // Roll back setter-based world changes as well as provider state.
+          world.atomic(() => {
+            try {
+              invokeSync(provider, "initialize", { engine, world });
+              for (const [method, resource, field] of [
+                ["syncBodies", PhysicsBodyDescriptorState, "descriptors"],
+                ["syncColliders", PhysicsColliderDescriptorState, "descriptors"],
+                ["submitMotionRequests", PhysicsMotionRequestState, "requests"],
+                ["syncConstraints", PhysicsConstraintDescriptorState, "descriptors"],
+                ["syncArticulations", PhysicsArticulationDescriptorState, "descriptors"],
+                ["submitJointMotorRequests", PhysicsJointMotorRequestState, "requests"]
+              ]) {
+                if (provider[method]) invokeSync(provider, method, clone(world.getResource(resource)?.[field] ?? []));
+              }
+              world.setResource(PhysicsFrameState, { current: null });
+              world.setResource(PhysicsProviderState, { ...createProviderState(), providerId: id, initialized: true });
+            } catch (error) {
+              try { invokeSync(provider, "dispose"); }
+              catch (cleanupError) {
+                throw new AggregateError([error, cleanupError], "Physics provider setup and cleanup failed.");
+              }
+              throw error;
             }
-            throw error;
-          }
+          });
           runtime.provider = provider;
           runtime.lastFrame = null;
-          world.setResource(PhysicsFrameState, { current: null });
-          world.setResource(PhysicsProviderState, {
-            providerId: id,
-            initialized: true,
-            disposed: false,
-            lastStepId: null
-          });
-          previous?.dispose();
+          if (previous) {
+            try { invokeSync(previous, "dispose"); }
+            catch (cause) {
+              throw new Error(`Physics provider ${id} is active but previous provider disposal failed.`, { cause });
+            }
+          }
           return id;
         },
         getProvider() {
@@ -367,7 +384,7 @@ export function createPhysicsProviderExtension() {
             disposed: true,
             lastStepId: null
           });
-          previous?.dispose();
+          if (previous) invokeSync(previous, "dispose");
           return true;
         }
       };

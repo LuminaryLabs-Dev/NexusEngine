@@ -1,3 +1,5 @@
+import { requireInteger as requireShaderInteger } from "../../../foundation/contract-fields.js";
+export { requireShaderInteger };
 import { sha256Integrity } from "../../../foundation/sha256.js";
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
@@ -81,13 +83,6 @@ export function requireShaderText(value, label) {
 
 export function optionalShaderText(value, label, fallback = null) {
   return value === undefined || value === null ? fallback : requireShaderText(value, label);
-}
-
-export function requireShaderInteger(value, label, { minimum = 0, maximum = Number.MAX_SAFE_INTEGER } = {}) {
-  if (!Number.isSafeInteger(value) || value < minimum || value > maximum) {
-    throw new TypeError(`${label} must be a safe integer from ${minimum} through ${maximum}.`);
-  }
-  return value;
 }
 
 function normalizeSchema(value, expected, label) {

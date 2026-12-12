@@ -1,3 +1,5 @@
+import { requireNonemptyText as requireMaterialText } from "../../../foundation/contract-fields.js";
+export { requireMaterialText };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
 export const PHYSICS_MATERIAL_SCHEMA = "nexusengine.physics-material/1";
@@ -59,13 +61,6 @@ export function rejectMaterialFields(value, allowedFields, label) {
   if (unknown.length) {
     throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
   }
-}
-
-export function requireMaterialText(value, label) {
-  if (typeof value !== "string" || value.trim().length === 0) {
-    throw new TypeError(`${label} must be a non-empty string.`);
-  }
-  return value.trim();
 }
 
 export function requireMaterialNumber(value, label, { minimum = -Infinity, maximum = Infinity, exclusiveMinimum = false } = {}) {

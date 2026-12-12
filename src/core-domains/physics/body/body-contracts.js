@@ -1,3 +1,10 @@
+import {
+  normalizeSignedZero,
+  rejectFields as rejectBodyFields,
+  requireNonemptyText as requireBodyText,
+  requireNumber as requireBodyNumber
+} from "../../../foundation/contract-fields.js";
+export { rejectBodyFields, requireBodyText, requireBodyNumber };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
 export const BODY_IDENTITY_SCHEMA = "nexusengine.physics-body-identity/1";
@@ -36,14 +43,6 @@ const COMMON_STATE_KEYS = Object.freeze([
   "operationReceipts"
 ]);
 
-function normalizeSignedZero(value) {
-  if (Array.isArray(value)) return value.map(normalizeSignedZero);
-  if (value && typeof value === "object") {
-    return Object.fromEntries(Object.keys(value).sort().map((key) => [key, normalizeSignedZero(value[key])]));
-  }
-  return Object.is(value, -0) ? 0 : value;
-}
-
 export function canonicalBodyValue(value, label = "value") {
   try {
     return normalizeSignedZero(canonicalizePortableValue(value, label));
@@ -57,28 +56,6 @@ export function requireBodyObject(value, label) {
     throw new TypeError(`${label} must be an object.`);
   }
   return value;
-}
-
-export function rejectBodyFields(value, allowedFields, label) {
-  const allowed = new Set(allowedFields);
-  const unknown = Object.keys(value).filter((key) => !allowed.has(key)).sort();
-  if (unknown.length) throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
-}
-
-export function requireBodyText(value, label) {
-  if (typeof value !== "string" || value.trim().length === 0) {
-    throw new TypeError(`${label} must be a non-empty string.`);
-  }
-  return value.trim();
-}
-
-export function requireBodyNumber(value, label, { minimum = -Infinity, maximum = Infinity, exclusiveMinimum = false } = {}) {
-  if (!Number.isFinite(value)) throw new TypeError(`${label} must be finite.`);
-  if (exclusiveMinimum ? value <= minimum : value < minimum) {
-    throw new TypeError(`${label} must be ${exclusiveMinimum ? "greater than" : "at least"} ${minimum}.`);
-  }
-  if (value > maximum) throw new TypeError(`${label} must be at most ${maximum}.`);
-  return Object.is(value, -0) ? 0 : value;
 }
 
 export function requireBodyNonnegativeInteger(value, label) {

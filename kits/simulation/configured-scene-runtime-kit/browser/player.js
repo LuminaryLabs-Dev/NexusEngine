@@ -159,8 +159,9 @@ export function mountGame(container, data, onChange = () => {}) {
     );
     jumpQueued = false;
     previous = now;
+    const collected = state.collected.length > 8 ? new Set(state.collected) : null;
     for (const o of view.objects) {
-      if (state.collected.includes(o.userData.id)) o.visible = false;
+      if (collected ? collected.has(o.userData.id) : state.collected.includes(o.userData.id)) o.visible = false;
       if (o.userData.id === game.playerId && state.position) {
         const next = new THREE.Vector3(...state.position);
         if (data.settings.rolling && lastPosition) {

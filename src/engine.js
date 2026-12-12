@@ -136,6 +136,7 @@ export function createEngine(options = {}) {
   };
 
   const tickCheckpoints = new Map();
+  let checkpointOrder = [];
   let operationRunning = false;
   let operationRevision = 0;
   async function commitOperation({ persist, maxRecords = 100000 } = {}) {
@@ -233,7 +234,9 @@ export function createEngine(options = {}) {
     world.__nexusRenderer = renderer;
 
     try {
-      for (const checkpoint of [...tickCheckpoints.values()].sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)) {
+      checkpointOrder ??= [...tickCheckpoints.values()].sort((a, b) =>
+        a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+      for (const checkpoint of checkpointOrder) {
         const value = checkpoint.capture();
         if (value && typeof value.then === "function") throw new TypeError("Tick checkpoints must capture synchronously.");
         checkpointValues.push({checkpoint, value});
@@ -442,12 +445,17 @@ export function createEngine(options = {}) {
       }
       const old = tickCheckpoints.get(checkpoint.id);
       if (old && (old.capture !== checkpoint.capture || old.restore !== checkpoint.restore)) throw new TypeError("Conflicting tick checkpoint.");
-      if (!old) tickCheckpoints.set(checkpoint.id, {id:checkpoint.id,capture:checkpoint.capture,restore:checkpoint.restore});
+      if (!old) {
+        tickCheckpoints.set(checkpoint.id, { id: checkpoint.id, capture: checkpoint.capture, restore: checkpoint.restore });
+        checkpointOrder = null;
+      }
       return checkpoint.id;
     },
     unregisterTickCheckpoint(id) {
       if (tickState.running) throw new Error("Cannot change checkpoints during a tick.");
-      return tickCheckpoints.delete(id);
+      if (!tickCheckpoints.delete(id)) return false;
+      checkpointOrder = null;
+      return true;
     },
     getTickSnapshot() {
       if (tickState.running) throw new Error("Cannot capture clock state during a tick.");

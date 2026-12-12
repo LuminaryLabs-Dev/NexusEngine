@@ -4,8 +4,8 @@
     "manifestOwnedInternalModules": 1382,
     "manifestProvenPublicAtoms": 404,
     "optionalProviderModules": 52,
-    "rootContractModules": 27,
-    "sourceModules": 1865,
+    "rootContractModules": 28,
+    "sourceModules": 1866,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -47076,6 +47076,30 @@
       "owner": "engine-foundation",
       "ownershipBasis": "minimal-root-contract",
       "packageEntrypoints": [],
+      "path": "src/foundation/contract-fields.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "booleanValue",
+        "finite",
+        "normalizeSignedZero",
+        "rejectFields",
+        "requireInteger",
+        "requireNonemptyText",
+        "requireNumber"
+      ],
+      "responsibility": null,
+      "reviewStatus": "root-contract"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine foundation",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "engine-foundation",
+      "ownershipBasis": "minimal-root-contract",
+      "packageEntrypoints": [],
       "path": "src/foundation/deterministic-replay.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -47141,7 +47165,13 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "assertSchema",
+        "exactSchema",
         "inspectPortableValue",
+        "nonnegativeInteger",
+        "rejectUnknownKeys",
+        "requireText",
+        "schemaResult",
         "validationIssue"
       ],
       "responsibility": null,
@@ -47347,7 +47377,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "0a456bb72387fd75bee27c1bbe25965508537f942fd78e93979b732b25c5e5dc",
+  "registrySha256": "2ecd5dea4b01b9379d61a61c185afe3646ed5b05517facb4f352d8df2a3960f5",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

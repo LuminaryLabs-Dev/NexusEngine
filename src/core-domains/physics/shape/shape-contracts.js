@@ -1,3 +1,10 @@
+import {
+  normalizeSignedZero,
+  rejectFields as rejectShapeFields,
+  requireNonemptyText as requireShapeText,
+  requireNumber as requireShapeNumber
+} from "../../../foundation/contract-fields.js";
+export { rejectShapeFields, requireShapeText, requireShapeNumber };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
 export const SHAPE_SCHEMA = "nexusengine.physics-shape/1";
@@ -47,14 +54,6 @@ const COMMON_STATE_KEYS = Object.freeze([
   "operationReceipts"
 ]);
 
-function normalizeSignedZero(value) {
-  if (Array.isArray(value)) return value.map(normalizeSignedZero);
-  if (value && typeof value === "object") {
-    return Object.fromEntries(Object.keys(value).sort().map((key) => [key, normalizeSignedZero(value[key])]));
-  }
-  return Object.is(value, -0) ? 0 : value;
-}
-
 export function canonicalShapeValue(value, label = "value") {
   try {
     return normalizeSignedZero(canonicalizePortableValue(value, label));
@@ -68,28 +67,6 @@ export function requireShapeObject(value, label) {
     throw new TypeError(`${label} must be an object.`);
   }
   return value;
-}
-
-export function rejectShapeFields(value, allowedFields, label) {
-  const allowed = new Set(allowedFields);
-  const unknown = Object.keys(value).filter((key) => !allowed.has(key)).sort();
-  if (unknown.length) throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
-}
-
-export function requireShapeText(value, label) {
-  if (typeof value !== "string" || value.trim().length === 0) {
-    throw new TypeError(`${label} must be a non-empty string.`);
-  }
-  return value.trim();
-}
-
-export function requireShapeNumber(value, label, { minimum = -Infinity, maximum = Infinity, exclusiveMinimum = false } = {}) {
-  if (!Number.isFinite(value)) throw new TypeError(`${label} must be finite.`);
-  if (exclusiveMinimum ? value <= minimum : value < minimum) {
-    throw new TypeError(`${label} must be ${exclusiveMinimum ? "greater than" : "at least"} ${minimum}.`);
-  }
-  if (value > maximum) throw new TypeError(`${label} must be at most ${maximum}.`);
-  return Object.is(value, -0) ? 0 : value;
 }
 
 function requireShapeInteger(value, label, minimum = 0) {

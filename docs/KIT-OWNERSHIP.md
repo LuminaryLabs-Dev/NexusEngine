@@ -2,12 +2,12 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `0a456bb72387fd75bee27c1bbe25965508537f942fd78e93979b732b25c5e5dc`
+Registry SHA-256: `2ecd5dea4b01b9379d61a61c185afe3646ed5b05517facb4f352d8df2a3960f5`
 
-- Source modules: 1865
+- Source modules: 1866
 - Manifest-proven public atoms: 404
 - Manifest-owned internal modules: 1382
-- Root contract modules: 27
+- Root contract modules: 28
 - Optional provider modules: 52
 - Unreviewed modules: 0
 - Violations: 0
@@ -1866,6 +1866,7 @@ Registry SHA-256: `0a456bb72387fd75bee27c1bbe25965508537f942fd78e93979b732b25c5e
 | `src/ecs.js` | `engine-root` | root-contract | NexusEngine minimal root |
 | `src/engine.js` | `engine-root` | root-contract | NexusEngine minimal root |
 | `src/foundation/completion-ledger.js` | `engine-foundation` | root-contract | NexusEngine foundation |
+| `src/foundation/contract-fields.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/deterministic-replay.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/idempotency-ledger.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/index.js` | `engine-foundation` | root-contract | NexusEngine foundation |

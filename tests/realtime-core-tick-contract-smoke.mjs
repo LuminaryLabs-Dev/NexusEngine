@@ -59,3 +59,14 @@ assert.equal(engine.getLastTickCommit().revision, 2, "tick revision advances onc
 assert.equal(renderCalls, 0, "renderer remains outside the tick");
 
 console.log("realtime core tick contract smoke ok");
+
+const order = [];
+const tracked = createEngine();
+for (const id of ["z", "a"]) tracked.registerTickCheckpoint({ id, capture() { order.push(id); }, restore() {} });
+tracked.tick();
+tracked.tick();
+assert.equal(tracked.unregisterTickCheckpoint("a"), true);
+tracked.tick();
+tracked.registerTickCheckpoint({ id: "b", capture() { order.push("b"); }, restore() {} });
+tracked.tick();
+assert.deepEqual(order, ["a", "z", "a", "z", "z", "b", "z"]);

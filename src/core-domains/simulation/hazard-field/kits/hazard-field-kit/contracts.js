@@ -1,12 +1,6 @@
+import { finite } from "../../../../../foundation/contract-fields.js";
 import { cloneSerializableState } from "../../../../../foundation/serializable-state.js";
 import { sha256Hex } from "../../../../../foundation/sha256.js";
-
-function finite(value, label, fallback) {
-  if (value === undefined && fallback !== undefined) return fallback;
-  const next = Number(value);
-  if (!Number.isFinite(next)) throw new TypeError(`${label} must be finite.`);
-  return next;
-}
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 

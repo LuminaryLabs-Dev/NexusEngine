@@ -1,3 +1,8 @@
+import {
+  rejectFields as rejectResourceFields,
+  requireNonemptyText as requireResourceText
+} from "../../../foundation/contract-fields.js";
+export { rejectResourceFields, requireResourceText };
 import { sha256Integrity } from "../../../foundation/sha256.js";
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 import { normalizeRenderResource } from "../contracts/kits/render-resource-schema-kit/contracts.js";
@@ -55,19 +60,6 @@ export function requireResourceObject(value, label) {
     throw new TypeError(`${label} must be an object.`);
   }
   return value;
-}
-
-export function rejectResourceFields(value, allowedFields, label) {
-  const allowed = new Set(allowedFields);
-  const unknown = Object.keys(value).filter((key) => !allowed.has(key)).sort();
-  if (unknown.length) throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
-}
-
-export function requireResourceText(value, label) {
-  if (typeof value !== "string" || value.trim().length === 0) {
-    throw new TypeError(`${label} must be a non-empty string.`);
-  }
-  return value.trim();
 }
 
 export function optionalResourceText(value, label, fallback = null) {

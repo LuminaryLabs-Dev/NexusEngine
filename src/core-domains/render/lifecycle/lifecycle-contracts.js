@@ -1,3 +1,5 @@
+import { requireNonemptyText as requireText } from "../../../foundation/contract-fields.js";
+export { requireText };
 import { cloneSerializableState } from "../../../foundation/serializable-state.js";
 
 const COMMON_STATE_KEYS = Object.freeze([
@@ -43,13 +45,6 @@ export function rejectUnknownFields(value, allowedFields, label) {
   if (unknown.length) {
     throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
   }
-}
-
-export function requireText(value, label) {
-  if (typeof value !== "string" || value.trim().length === 0) {
-    throw new TypeError(`${label} must be a non-empty string.`);
-  }
-  return value.trim();
 }
 
 export function optionalText(value, label, fallback = null) {

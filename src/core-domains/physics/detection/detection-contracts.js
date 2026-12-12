@@ -1,3 +1,5 @@
+import { normalizeSignedZero, requireNonemptyText as requireDetectionText } from "../../../foundation/contract-fields.js";
+export { requireDetectionText };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
 export const DETECTION_SCHEMAS = Object.freeze({
@@ -46,14 +48,6 @@ const STANDARD_SNAPSHOT_FIELDS = Object.freeze([
   "operationReceipts"
 ]);
 
-function normalizeSignedZero(value) {
-  if (Array.isArray(value)) return value.map(normalizeSignedZero);
-  if (value && typeof value === "object") {
-    return Object.fromEntries(Object.keys(value).sort().map((key) => [key, normalizeSignedZero(value[key])]));
-  }
-  return Object.is(value, -0) ? 0 : value;
-}
-
 export function canonicalDetectionValue(value, label = "Detection value") {
   try {
     return normalizeSignedZero(canonicalizePortableValue(value, label));
@@ -73,13 +67,6 @@ export function rejectDetectionFields(value, allowedFields, label) {
   const allowed = new Set(allowedFields);
   const unknown = Object.keys(value).filter((key) => !allowed.has(key)).sort();
   if (unknown.length > 0) throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
-}
-
-export function requireDetectionText(value, label) {
-  if (typeof value !== "string" || value.trim().length === 0) {
-    throw new TypeError(`${label} must be a non-empty string.`);
-  }
-  return value.trim();
 }
 
 export function requireDetectionNumber(value, label, { minimum = -Infinity, maximum = Infinity } = {}) {

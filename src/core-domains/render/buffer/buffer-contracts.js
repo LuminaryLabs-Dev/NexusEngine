@@ -1,3 +1,8 @@
+import {
+  rejectFields as rejectBufferFields,
+  requireNonemptyText as requireBufferText
+} from "../../../foundation/contract-fields.js";
+export { rejectBufferFields, requireBufferText };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
 export const RENDER_BUFFER_DESCRIPTOR_SCHEMA = "nexusengine.render-buffer-descriptor/1";
@@ -72,19 +77,6 @@ export function requireBufferObject(value, label) {
     throw new TypeError(`${label} must be an object.`);
   }
   return value;
-}
-
-export function rejectBufferFields(value, allowedFields, label) {
-  const allowed = new Set(allowedFields);
-  const unknown = Object.keys(value).filter((key) => !allowed.has(key)).sort();
-  if (unknown.length) throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
-}
-
-export function requireBufferText(value, label) {
-  if (typeof value !== "string" || value.trim().length === 0) {
-    throw new TypeError(`${label} must be a non-empty string.`);
-  }
-  return value.trim();
 }
 
 export function optionalBufferText(value, label, fallback = null) {

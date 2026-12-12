@@ -1,3 +1,9 @@
+import {
+  rejectFields as rejectWorldFields,
+  requireNonemptyText as requireWorldText,
+  requireNumber as requireWorldNumber
+} from "../../../foundation/contract-fields.js";
+export { rejectWorldFields, requireWorldText, requireWorldNumber };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
 export const PHYSICS_WORLD_SCHEMA = "nexusengine.physics-world/1";
@@ -49,28 +55,6 @@ export function requireWorldObject(value, label) {
     throw new TypeError(`${label} must be an object.`);
   }
   return value;
-}
-
-export function rejectWorldFields(value, allowedFields, label) {
-  const allowed = new Set(allowedFields);
-  const unknown = Object.keys(value).filter((key) => !allowed.has(key)).sort();
-  if (unknown.length) throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
-}
-
-export function requireWorldText(value, label) {
-  if (typeof value !== "string" || value.trim().length === 0) {
-    throw new TypeError(`${label} must be a non-empty string.`);
-  }
-  return value.trim();
-}
-
-export function requireWorldNumber(value, label, { minimum = -Infinity, maximum = Infinity, exclusiveMinimum = false } = {}) {
-  if (!Number.isFinite(value)) throw new TypeError(`${label} must be finite.`);
-  if (exclusiveMinimum ? value <= minimum : value < minimum) {
-    throw new TypeError(`${label} must be ${exclusiveMinimum ? "greater than" : "at least"} ${minimum}.`);
-  }
-  if (value > maximum) throw new TypeError(`${label} must be at most ${maximum}.`);
-  return Object.is(value, -0) ? 0 : value;
 }
 
 function requireNonnegativeInteger(value, label) {

@@ -18417,6 +18417,13 @@
       "evidence": ".agent/findings-audit.json",
       "scope": "NexusEngine 0.0.5",
       "observations": 1476
+    },
+    {
+      "id": "cleanup-runtime",
+      "summary": "Consolidated identical validators, cached checkpoint order, bounded event history, removed discarded copies and guarded synchronous provider rollback. Median 128-meter tick 1255 to 835 microseconds and pressure tick 374 to 296 in local samples. Camel native addon passed nine checks.",
+      "evidence": ".agent/findings-audit.json",
+      "scope": "NexusEngine 0.0.5",
+      "observations": 1476
     }
   ]
 }

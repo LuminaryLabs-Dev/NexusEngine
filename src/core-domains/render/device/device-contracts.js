@@ -1,3 +1,8 @@
+import {
+  rejectFields as rejectDeviceFields,
+  requireNonemptyText as requireDeviceText
+} from "../../../foundation/contract-fields.js";
+export { rejectDeviceFields, requireDeviceText };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
 export const RENDER_DEVICE_SCHEMA = "nexusengine.render-device/1";
@@ -46,19 +51,6 @@ export function requireDeviceObject(value, label) {
     throw new TypeError(`${label} must be an object.`);
   }
   return value;
-}
-
-export function rejectDeviceFields(value, allowedFields, label) {
-  const allowed = new Set(allowedFields);
-  const unknown = Object.keys(value).filter((key) => !allowed.has(key)).sort();
-  if (unknown.length) throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
-}
-
-export function requireDeviceText(value, label) {
-  if (typeof value !== "string" || value.trim().length === 0) {
-    throw new TypeError(`${label} must be a non-empty string.`);
-  }
-  return value.trim();
 }
 
 export function optionalDeviceText(value, label, fallback = null) {

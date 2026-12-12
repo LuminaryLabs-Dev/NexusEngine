@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { defineResource } from "../../src/ecs.js";
 import { createEngine } from "../../src/engine.js";
 import { createPhysicsKit } from "../../src/core-domains/simulation/physics/kits/physics-kit/index.js";
 import { createSimulationKit } from "../../src/core-domains/simulation/kits/simulation-kit/index.js";
@@ -117,4 +118,21 @@ assert.equal(api.getProvider(), null);
 api.dispose();
 assert.equal(disposed, 1, "provider dispose is delegated");
 
+
+const sentinel = defineResource("provider.setup");
+engine.world.setResource(sentinel, "before");
+const stable = { ...provider, id: "stable", dispose() { throw Error("cleanup failure"); } };
+api.setProvider(stable);
+for (const initialize of [
+  async () => {},
+  () => Promise.reject(Error("async setup")),
+  ({ world }) => { world.setResource(sentinel, "after"); throw Error("setup failed"); }
+]) {
+  assert.throws(() => api.setProvider({ ...provider, initialize }), /synchronous|setup failed/);
+  assert.equal(api.getProvider(), stable);
+  assert.equal(engine.world.getResource(sentinel), "before");
+}
+assert.throws(() => api.setProvider(provider), /is active but previous provider disposal failed/);
+assert.equal(api.getProvider(), provider);
+api.dispose();
 console.log("core physics provider smoke ok");

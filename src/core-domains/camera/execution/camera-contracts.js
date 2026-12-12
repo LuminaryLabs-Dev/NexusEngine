@@ -1,3 +1,4 @@
+import { normalizeSignedZero, rejectFields, booleanValue as boolean } from "../../../foundation/contract-fields.js";
 import { canonicalizePortableValue } from "nexusengine/domains/render/contracts";
 
 export const CAMERA_CONTRACT_SCHEMA = "nexusengine.render-camera-contract/1";
@@ -31,14 +32,6 @@ const KITS = Object.freeze({
   "stereo-camera-kit": { api: "renderStereoCamera", token: "render:stereo-camera", fields: ["ipd", "convergence", "leftOffset", "rightOffset", "enabled"] }
 });
 
-function normalizeSignedZero(value) {
-  if (Array.isArray(value)) return value.map(normalizeSignedZero);
-  if (value && typeof value === "object") {
-    return Object.fromEntries(Object.keys(value).sort().map((key) => [key, normalizeSignedZero(value[key])]));
-  }
-  return Object.is(value, -0) ? 0 : value;
-}
-
 function canonicalCameraValue(value, label) {
   try {
     return normalizeSignedZero(canonicalizePortableValue(value, label));
@@ -50,12 +43,6 @@ function canonicalCameraValue(value, label) {
 function requireObject(value, label) {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(`${label} must be an object.`);
   return value;
-}
-
-function rejectFields(value, allowedFields, label) {
-  const allowed = new Set(allowedFields);
-  const unknown = Object.keys(value).filter((key) => !allowed.has(key)).sort();
-  if (unknown.length) throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
 }
 
 function requireText(value, label) {
@@ -72,12 +59,6 @@ function number(value, label, fallback = 0) {
 function integer(value, label, fallback = 0, minimum = Number.MIN_SAFE_INTEGER) {
   const next = value === undefined ? fallback : value;
   if (!Number.isSafeInteger(next) || next < minimum) throw new TypeError(`${label} must be a safe integer at least ${minimum}.`);
-  return next;
-}
-
-function boolean(value, label, fallback) {
-  const next = value === undefined ? fallback : value;
-  if (typeof next !== "boolean") throw new TypeError(`${label} must be boolean.`);
   return next;
 }
 

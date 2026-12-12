@@ -1,3 +1,4 @@
+import { normalizeSignedZero, rejectFields, booleanValue as boolean } from "../../../foundation/contract-fields.js";
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
 
 export const SURFACE_CONTRACT_SCHEMA = "nexusengine.render-surface-contract/1";
@@ -122,14 +123,6 @@ const KITS = Object.freeze({
   })
 });
 
-function normalizeSignedZero(value) {
-  if (Array.isArray(value)) return value.map(normalizeSignedZero);
-  if (value && typeof value === "object") {
-    return Object.fromEntries(Object.keys(value).sort().map((key) => [key, normalizeSignedZero(value[key])]));
-  }
-  return Object.is(value, -0) ? 0 : value;
-}
-
 function canonicalSurfaceValue(value, label) {
   try {
     return normalizeSignedZero(canonicalizePortableValue(value, label));
@@ -141,12 +134,6 @@ function canonicalSurfaceValue(value, label) {
 function requireObject(value, label) {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(`${label} must be an object.`);
   return value;
-}
-
-function rejectFields(value, allowedFields, label) {
-  const allowed = new Set(allowedFields);
-  const unknown = Object.keys(value).filter((key) => !allowed.has(key)).sort();
-  if (unknown.length) throw new TypeError(`${label} contains unknown fields: ${unknown.join(", ")}.`);
 }
 
 function requireText(value, label) {
@@ -188,12 +175,6 @@ function nonnegativeInteger(value, label) {
 function positiveNumber(value, label, fallback) {
   const next = finite(value, label, fallback);
   if (next <= 0) throw new TypeError(`${label} must be greater than zero.`);
-  return next;
-}
-
-function boolean(value, label, fallback) {
-  const next = value === undefined ? fallback : value;
-  if (typeof next !== "boolean") throw new TypeError(`${label} must be boolean.`);
   return next;
 }
 

@@ -1,11 +1,5 @@
+import { finite } from "../../../../../../foundation/contract-fields.js";
 import { cloneSerializableState } from "../../../../../../foundation/serializable-state.js";
-
-function finite(value, label, fallback) {
-  if (value === undefined && fallback !== undefined) return fallback;
-  const next = Number(value);
-  if (!Number.isFinite(next)) throw new TypeError(`${label} must be finite.`);
-  return next;
-}
 
 function point(value = {}, label = "point") {
   return { x: finite(value.x, `${label}.x`, 0), y: finite(value.y, `${label}.y`, 0), z: finite(value.z, `${label}.z`, 0) };
