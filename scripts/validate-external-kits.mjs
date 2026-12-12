@@ -24,8 +24,32 @@ export function validateExternalKits({suite="gpu",engineRoot=process.cwd(),kitsR
   npm(app,['install','--package-lock-only','--ignore-scripts','--no-audit','--no-fund']);npm(app,['ci','--ignore-scripts','--no-audit','--no-fund']);
   const lock=JSON.parse(readFileSync(lockPath,'utf8')),installed=JSON.parse(readFileSync(join(app,'node_modules/nexusengine/package.json'),'utf8'));
   assert.equal(installed.name,'nexusengine');assert.equal(installed.version,pack.version);assert.equal(lock.packages['node_modules/nexusengine'].integrity,pack.integrity,'Installed package integrity must match candidate tarball');
-  npm(app,['run',command]);exact(engineRoot,engineSha);exact(kitsRoot,kitsSha);
-  const report={schema:`nexusengine.external-kits-${suite}-proof/1`,engineSha,kitsSha,enginePackageSha256:hash(tarball),originalKitsLockSha256:originalLockSha256,consumerLockSha256:hash(lockPath),test:'npm run ' + command,result:'passed',scope:suite === 'physics' ? 'Pinned Kits physics runtime tests only. Other backends and device targets require separate execution.' : 'Existing provider mock-device GPU fixtures only; no physical GPU certification.'};
+  npm(app,['run',command]);
+  let handover;
+  if (suite === 'physics') {
+    // Resolve both Rapier and the scene fixture in the extracted installation.
+    const verifier = join(engineRoot,'tests/providers/rapier-handover.mjs');
+    const run = spawnSync(process.execPath, ['--input-type=module', '-e', `
+      import Rapier from '@dimforge/rapier3d-compat';
+      import * as scene from './tests/physics/fixture.mjs';
+      const {verifyRapierHandover} = await import(process.argv[1]);
+      await verifyRapierHandover(Rapier, scene);
+    `, pathToFileURL(verifier).href], { cwd: app, encoding: 'utf8' });
+    process.stdout.write(run.stdout ?? '');
+    process.stderr.write(run.stderr ?? '');
+    assert.equal(run.status, 0, 'Rapier handover failed');
+    handover = { verifierSha256: hash(verifier), resets: 100, replayTicks: 60, result: 'passed' };
+  }
+  exact(engineRoot,engineSha);
+  exact(kitsRoot,kitsSha);
+  const report = {
+    schema: `nexusengine.external-kits-${suite}-proof/1`, engineSha, kitsSha,
+    enginePackageSha256:hash(tarball), originalKitsLockSha256:originalLockSha256, consumerLockSha256:hash(lockPath),
+    test:'npm run ' + command, result:'passed', handover,
+    scope: suite === 'physics'
+      ? 'Rapier runtime tests and staged host replacement. No in-place provider swap or other backend qualification.'
+      : 'Existing provider mock-device GPU fixtures only; no physical GPU certification.'
+  };
   writeFileSync(join(workspace,'external-kits-proof.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));return report;
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){try{validateExternalKits({kitsRoot:process.argv[2],kitsSha:process.argv[3],suite:process.argv[4]});}catch(error){console.error(error.message);process.exitCode=1;}}

@@ -83,7 +83,11 @@ lock and clean install, verifies installed integrity, and invokes the existing
 Render fixtures use mock devices. The providers group runs the pinned Kits
 `test:physics` command in its own clean installation. To isolate that check,
 run `node scripts/validate-external-kits.mjs <kits-root> <kits-sha> physics`.
-A passing runtime test only covers the actual backend and cases exercised.
+The Rapier check restores a checkpoint on an isolated host, rejects a
+damaged checkpoint and compares 60 further ticks after 100 reset cycles.
+Keep the live host until the replacement has restored its full clock, Core
+and provider state. Attaching a fresh step-zero provider to an advanced
+Engine without restoring its state fails on the next tick.
 Keep the concrete provider qualification gate open until actual provider proof.
 
 To recreate the former offline workspace, supply three exact complete local
