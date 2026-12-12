@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 
 const tests = [
-  "tests/runtime-surface-contracts.mjs",
+  "tests/release-0.0.3-run-all.mjs",
   "tests/core-domains/core-physics-canonical-domain-contract-smoke.mjs",
   "tests/core-domains/core-physics-constraints-normalization.mjs",
   "tests/toolchain-code.mjs",
