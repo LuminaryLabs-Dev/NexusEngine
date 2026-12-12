@@ -82,6 +82,10 @@ export function createSceneRuntime(
       killY: settings.rolling ? (settings.killY ?? -8) : -40,
     },
   };
+  if (settings.compactFrameReceipts === true) {
+    config["action-locomotion-kit"].frameReceiptPrefix = "move-";
+    config["world-contact-kit"].frameReceiptPrefix = "contact-";
+  }
   const kits = composition.plan.order
     .filter((k) => factories[k.registryId])
     .map((k) => factories[k.registryId](config[k.registryId] ?? {}));

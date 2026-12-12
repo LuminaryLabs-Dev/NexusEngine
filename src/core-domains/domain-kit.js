@@ -227,6 +227,15 @@ export function createDomainKit(config = {}) {
           if (!event) throw new TypeError(`${domain} command referenced unknown event ${eventRecord?.name}.`);
           return { event, payload: cloneSerializableState(eventRecord.payload ?? {}) };
         });
+        // A monotonic stream may explicitly retire its preceding frame.
+        // Only the cloned map is changed. Other command IDs stay replayable.
+        const prefix = config.frameReceiptPrefix;
+        if (prefix && operationId.startsWith(prefix)) {
+          const frame = Number(operationId.slice(prefix.length));
+          if (Number.isSafeInteger(frame) && frame > 1 && operationId === prefix + frame) {
+            delete receipts[prefix + (frame - 1)];
+          }
+        }
         const next = mergeState(current, {
           ...patch,
           operationReceipts: { ...receipts, [operationId]: receipt }

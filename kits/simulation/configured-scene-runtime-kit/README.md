@@ -27,3 +27,5 @@ The project API uses Engine Project transactions and validation for meshes, mate
 Content, balance and scene references belong in game repositories. Studio is an authoring/export consumer of these public APIs. Native Studio can host the browser adapter; this does not provide a native game executable, general rigid-body solver, signing or physical mobile acceptance. Platforms are root leaf meshes; checkpoint/finish markers remain static.
 
 Validation and provenance: `.agent/runs/2026-10-24-drift-runtime/`. Source was extracted from Studio 0.6.0 commit `1a3bf8a77afa312537c5ff1b5c48ff2ecf22db1f` with owner authorization, then migrated to public Engine APIs, independent browser hosting and serializable runtime coordination. Scene rendering excludes editor Orbit/Transform controls.
+
+For continuous play, settings.compactFrameReceipts = true reserves the consecutive move-N and contact-N command IDs for scene ticks. Only the latest consecutive receipt is retained for each stream. Use scene snapshots for rewind. Leave this off for full command history. Other IDs retain normal idempotency.
