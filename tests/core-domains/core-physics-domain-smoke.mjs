@@ -13,6 +13,7 @@ let frame = null;
 
 const provider = {
   id: "fake-articulated-physics",
+  initialize() {},
   syncBodies() {},
   syncColliders() {},
   submitMotionRequests() {},

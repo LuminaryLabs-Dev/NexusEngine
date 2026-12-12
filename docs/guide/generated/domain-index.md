@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `2a5bfcaad27820b9b520e1d048b4c45a99840e1be03e10b1efeee4992874d95b`
+Registry SHA-256: `77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -176,7 +176,7 @@ Registry SHA-256: `2a5bfcaad27820b9b520e1d048b4c45a99840e1be03e10b1efeee4992874d
 - `n:runtime:sequence:schedule`: Own deterministic elapsed-time schedules and occurrence records.
 - `n:runtime:data:observation`: Own bounded portable committed observation history and provenance.
 - `n:simulation`: Own deterministic simulation objectives, resources, hazards, pressure, checkpoints, timers, and resolution contracts.
-- `n:simulation:physics`: Own backend-neutral physical bodies, colliders, contacts, constraints, queries, and provider contracts.
+- `n:simulation:physics`: Adapt legacy simulation descriptors and queries to validated Physics providers.
 - `n:simulation:physics:articulated`: Own articulated body topology, joint dynamics inputs, and backend-neutral articulation state.
 - `n:simulation:motion`: Own intent-to-motion descriptors, movement modes, trajectories, velocity state, movement policies, and deterministic pose solving.
 - `n:simulation:motion:articulated`: Own target poses, joint limits, articulation motion plans, and drive requests.

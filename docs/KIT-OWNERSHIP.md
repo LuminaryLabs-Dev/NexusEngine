@@ -2,13 +2,13 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `2a5bfcaad27820b9b520e1d048b4c45a99840e1be03e10b1efeee4992874d95b`
+Registry SHA-256: `77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8`
 
-- Source modules: 1862
+- Source modules: 1865
 - Manifest-proven public atoms: 404
-- Manifest-owned internal modules: 1381
-- Root contract modules: 26
-- Optional provider modules: 51
+- Manifest-owned internal modules: 1382
+- Root contract modules: 27
+- Optional provider modules: 52
 - Unreviewed modules: 0
 - Violations: 0
 
@@ -49,6 +49,7 @@ Registry SHA-256: `2a5bfcaad27820b9b520e1d048b4c45a99840e1be03e10b1efeee4992874d
 | `kits/render/graphics-language-kit/index.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/manifest.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/material.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/native-tiles.mjs` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/provider.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/runtime/artifacts/nexusgl.mjs` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/runtime/loader.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
@@ -241,6 +242,7 @@ Registry SHA-256: `2a5bfcaad27820b9b520e1d048b4c45a99840e1be03e10b1efeee4992874d
 | `src/core-domains/authoring/mesh/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/surface-query.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/topology.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/mesh/vectors.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/modifier/boolean.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/modifier/decimation.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/modifier/evaluate.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -1867,6 +1869,7 @@ Registry SHA-256: `2a5bfcaad27820b9b520e1d048b4c45a99840e1be03e10b1efeee4992874d
 | `src/foundation/deterministic-replay.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/idempotency-ledger.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/index.js` | `engine-foundation` | root-contract | NexusEngine foundation |
+| `src/foundation/portable-value.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/progress-timer.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/promotion-guard.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/seeded-random.js` | `engine-foundation` | root-contract | NexusEngine foundation |

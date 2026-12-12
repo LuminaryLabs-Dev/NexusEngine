@@ -1,5 +1,4 @@
 import { createDomainKit } from "../../../domain-kit.js";
-import { createLocomotionContactResponse } from "./contracts.js";
 import { createLocomotionContactResponseServices } from "./services.js";
 import { createLocomotionContactResponseState } from "./state.js";
 

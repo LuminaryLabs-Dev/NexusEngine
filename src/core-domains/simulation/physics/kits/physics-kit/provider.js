@@ -1,3 +1,4 @@
+import { validatePhysicsProvider } from "nexusengine/domains/physics/provider-contract";
 import { defineResource } from "../../../../../ecs.js";
 
 export const PhysicsProviderState = defineResource("core.physics.provider.state");
@@ -212,16 +213,6 @@ function ensureRuntime(world) {
   return runtimes.get(world);
 }
 
-function validateProvider(provider) {
-  if (!provider || typeof provider !== "object") throw new TypeError("Core Physics provider must be an object.");
-  for (const method of ["step", "getFrame"]) {
-    if (typeof provider[method] !== "function") {
-      throw new TypeError(`Core Physics provider requires ${method}().`);
-    }
-  }
-  return provider;
-}
-
 export function createPhysicsProviderExtension() {
   return {
     resources: {
@@ -251,23 +242,36 @@ export function createPhysicsProviderExtension() {
 
       const api = {
         setProvider(nextProvider) {
-          const provider = validateProvider(nextProvider);
-          if (runtime.provider && runtime.provider !== provider) runtime.provider.dispose?.();
+          const provider = nextProvider;
+          const { id } = validatePhysicsProvider(provider);
+          const previous = runtime.provider;
+          if (provider === previous) return id;
+          try {
+            provider.initialize({ engine, world });
+            provider.syncBodies(clone(world.getResource(PhysicsBodyDescriptorState)?.descriptors ?? []));
+            provider.syncColliders(clone(world.getResource(PhysicsColliderDescriptorState)?.descriptors ?? []));
+            provider.submitMotionRequests(clone(world.getResource(PhysicsMotionRequestState)?.requests ?? []));
+            provider.syncConstraints?.(clone(world.getResource(PhysicsConstraintDescriptorState)?.descriptors ?? []));
+            provider.syncArticulations?.(clone(world.getResource(PhysicsArticulationDescriptorState)?.descriptors ?? []));
+            provider.submitJointMotorRequests?.(clone(world.getResource(PhysicsJointMotorRequestState)?.requests ?? []));
+          } catch (error) {
+            try { provider.dispose(); }
+            catch (cleanupError) {
+              throw new AggregateError([error, cleanupError], "Physics provider setup and cleanup failed.");
+            }
+            throw error;
+          }
           runtime.provider = provider;
-          provider.initialize?.({ engine, world });
-          provider.syncBodies?.(clone(world.getResource(PhysicsBodyDescriptorState)?.descriptors ?? []));
-          provider.syncColliders?.(clone(world.getResource(PhysicsColliderDescriptorState)?.descriptors ?? []));
-          provider.submitMotionRequests?.(clone(world.getResource(PhysicsMotionRequestState)?.requests ?? []));
-          provider.syncConstraints?.(clone(world.getResource(PhysicsConstraintDescriptorState)?.descriptors ?? []));
-          provider.syncArticulations?.(clone(world.getResource(PhysicsArticulationDescriptorState)?.descriptors ?? []));
-          provider.submitJointMotorRequests?.(clone(world.getResource(PhysicsJointMotorRequestState)?.requests ?? []));
+          runtime.lastFrame = null;
+          world.setResource(PhysicsFrameState, { current: null });
           world.setResource(PhysicsProviderState, {
-            providerId: text(provider.id, "physics-provider", "Physics provider id"),
+            providerId: id,
             initialized: true,
             disposed: false,
             lastStepId: null
           });
-          return provider.id;
+          previous?.dispose();
+          return id;
         },
         getProvider() {
           return runtime.provider;
@@ -353,8 +357,9 @@ export function createPhysicsProviderExtension() {
           return true;
         },
         dispose() {
-          runtime.provider?.dispose?.();
+          const previous = runtime.provider;
           runtime.provider = null;
+          world.setResource(PhysicsFrameState, { current: null });
           runtime.lastFrame = null;
           world.setResource(PhysicsProviderState, {
             providerId: null,
@@ -362,6 +367,7 @@ export function createPhysicsProviderExtension() {
             disposed: true,
             lastStepId: null
           });
+          previous?.dispose();
           return true;
         }
       };

@@ -128,7 +128,7 @@ for (const expected of CONTRACT_KITS) {
   assert.ok(record, `${expected.id} is cataloged`);
   assert.equal(record.domainPath, expected.domainPath);
   assert.equal(record.source.publicSubpath, expected.subpath);
-  assert.match(record.source.module, /src\/core-domains\/physics\/subdomains\/contracts\/kits\//);
+  assert.match(record.source.module, /src\/core-domains\/physics\/contracts\/kits\//);
 }
 
 for (const expected of LIFECYCLE_KITS) {
@@ -136,7 +136,7 @@ for (const expected of LIFECYCLE_KITS) {
   assert.ok(record, `${expected.id} is cataloged`);
   assert.equal(record.domainPath, "n:physics:lifecycle");
   assert.equal(record.source.publicSubpath, expected.subpath);
-  assert.match(record.source.module, /src\/core-domains\/physics\/subdomains\/lifecycle\/kits\//);
+  assert.match(record.source.module, /src\/core-domains\/physics\/lifecycle\/kits\//);
 }
 
 for (const expected of BODY_KITS) {
@@ -144,7 +144,7 @@ for (const expected of BODY_KITS) {
   assert.ok(record, `${expected.id} is cataloged`);
   assert.equal(record.domainPath, "n:physics:body");
   assert.equal(record.source.publicSubpath, expected.subpath);
-  assert.match(record.source.module, /src\/core-domains\/physics\/subdomains\/body\/kits\//);
+  assert.match(record.source.module, /src\/core-domains\/physics\/body\/kits\//);
 }
 
 for (const expected of MATERIAL_KITS) {
@@ -152,7 +152,7 @@ for (const expected of MATERIAL_KITS) {
   assert.ok(record, `${expected.id} is cataloged`);
   assert.equal(record.domainPath, "n:physics:material");
   assert.equal(record.source.publicSubpath, expected.subpath);
-  assert.match(record.source.module, /src\/core-domains\/physics\/subdomains\/material\/kits\//);
+  assert.match(record.source.module, /src\/core-domains\/physics\/material\/kits\//);
 }
 
 for (const expected of WORLD_KITS) {
@@ -160,7 +160,7 @@ for (const expected of WORLD_KITS) {
   assert.ok(record, `${expected.id} is cataloged`);
   assert.equal(record.domainPath, "n:physics:world");
   assert.equal(record.source.publicSubpath, expected.subpath);
-  assert.match(record.source.module, /src\/core-domains\/physics\/subdomains\/world\/kits\//);
+  assert.match(record.source.module, /src\/core-domains\/physics\/world\/kits\//);
 }
 assert.equal(
   CORE_DOMAIN_CATALOG.kits.some((entry) => entry.source.module.includes("physics/kits/physics-installation-kit")),

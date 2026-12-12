@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:simulation`
 - Status: `stable-candidate`
-- Registry SHA-256: `6a107d85a5a389dabf666cf1115205cb62af3d5d6830cf4a910fa3079d35fd02`
+- Registry SHA-256: `f57e2752af5f30369364947fb0473c6ec5afdbdff13a9d62ae47934c51eb768b`
 - Public entry: `nexusengine/domains/simulation`
 
 ## Responsibility
@@ -31,7 +31,7 @@ Own deterministic simulation objectives, resources, hazards, pressure, checkpoin
 
 | Path | Responsibility |
 | --- | --- |
-| `n:simulation:physics` | Own backend-neutral physical bodies, colliders, contacts, constraints, queries, and provider contracts. |
+| `n:simulation:physics` | Adapt legacy simulation descriptors and queries to validated Physics providers. |
 | `n:simulation:physics:articulated` | Own articulated body topology, joint dynamics inputs, and backend-neutral articulation state. |
 | `n:simulation:motion` | Own intent-to-motion descriptors, movement modes, trajectories, velocity state, movement policies, and deterministic pose solving. |
 | `n:simulation:motion:articulated` | Own target poses, joint limits, articulation motion plans, and drive requests. |
@@ -57,7 +57,7 @@ Own deterministic simulation objectives, resources, hazards, pressure, checkpoin
 | Kit | Import | Responsibility |
 | --- | --- | --- |
 | `simulation-state-kit` | `nexusengine/domains/simulation/runtime` | Manage deterministic simulation objectives, resources, hazards, timers, and resolution receipts. |
-| `simulation-physics-contract-kit` | `nexusengine/domains/simulation/physics` | Describe physical bodies, colliders, contacts, constraints, queries, and provider boundaries. |
+| `simulation-physics-contract-kit` | `nexusengine/domains/simulation/physics` | Adapt simulation descriptors and queries to the canonical Physics provider contract. |
 | `articulated-physics-kit` | `nexusengine/domains/simulation/physics/articulated` | Manage backend-neutral articulated body topology and joint dynamics state. |
 | `motion-contract-kit` | `nexusengine/domains/simulation/motion` | Manage intent-to-motion descriptors, trajectories, velocity state, and movement policies. |
 | `two-bone-ik-kit` | `nexusengine/domains/simulation/motion/two-bone-ik` | Solve deterministic two-bone inverse-kinematics poses. |

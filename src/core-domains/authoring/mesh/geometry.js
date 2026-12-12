@@ -8,7 +8,6 @@ import {
 import * as math from "nexusengine/domains/spatial/transform-math";
 import {
   authoringError as error,
-  canonical,
   sharedCanonical,
   freeze,
   requireFields,

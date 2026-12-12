@@ -1,4 +1,5 @@
 #include "nexusgl/c_api.h"
+#include <algorithm>
 #include <atomic>
 #include <cassert>
 #include <cmath>

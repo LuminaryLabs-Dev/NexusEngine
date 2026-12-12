@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.4</strong><br>
-      Core registry SHA-256: fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb<br>
-      Guide content SHA-256: 30c3924f30eecad7c2ff1e47bb8c500642e2a7419dda2f02a70c2c7cf47f6ce6<br><br>
+      Core registry SHA-256: 77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8<br>
+      Guide content SHA-256: 7f98792dcf09af489c88c8fe19a0e981848f1f3fb465ed29aa92f79555f94fa2<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -680,8 +680,24 @@ validates with Khronos before atomically publishing a content-addressed director
 An independent Three GLTFLoader renders the resulting bytes and samples animation.
 A validator warning remains visible in the receipt; it is not discarded.</p>
 <p>The packet/source revision check runs again at publication. Stale output is not
-committed as current output. Cancellation cleans staging directories. FBX and
-arbitrary Blender node compatibility are not implemented format profiles.</p>
+committed as current output. Cancellation cleans staging directories. Native FBX export writes binary 7400,
+including typed properties, authored corner normals and a complete footer.
+FBX import reads bounded binary and ASCII 7.x containers through the same
+semantic profile, preserving authored normals when supplied. Supported axes are
+Y-up with X coordinate and Z front axes; the +X/+Z source profile composes one
+180-degree Y rotation into the Engine frame. Both horizontal axis signs differ
+from the Engine export profile; treating this as a single-axis reflection is incorrect. Unsupported axis
+signs, pivots and invalid faces fail explicitly. Consumer coordinate conversion
+must be included when comparing world positions and normals. Match consumer
+welding settings before judging attribute fidelity.</p>
+<p>Project requests, snapshots and history can reuse validated immutable mesh data;
+mutable inputs remain copied. Filesystem history weakly references live immutable
+content while still verifying stored hashes before every read. This does not
+remove the import-byte, Core mesh, selection or decimation limits. Filesystem
+packages enforce the same 512 MiB total read/write budget and a 256 MiB
+per-object budget before publishing their manifest. Large imports
+and saved-project readback require independent resource measurements.
+Arbitrary Blender node compatibility is not an implemented format profile.</p>
 <h2>Sequences and durable hosts</h2>
 <p><code>engine.n.authoringSequence.start(id, { runId })</code> creates a finite execution owned
 by existing <code>n:runtime:sequence</code>. <code>request(stepId)</code> prepares the active Project
@@ -710,6 +726,14 @@ checks source revisions before committing a derived mesh or image. Large derived
 image edits checkpoint directly when they exceed the journal frame profile.
 Closing a host cancels its workers. These are resource budgets, not an operating
 system security sandbox.</p>
+<h2>Composable creative Authoring harnesses</h2>
+<p>The optional <code>n:authoring:design</code>, <code>n:authoring:art</code>, <code>n:authoring:interaction</code>,
+and <code>n:authoring:craft</code> Kits expose source-bound creative planning, inspection
+criteria and review contracts without installing agents by default. Optional
+Agent Loop adapters execute them through authorized production-host operations;
+reviews are not automatically approved by tool receipts. See
+<a href="../../authoring-harnesses.md">Four composable Authoring harnesses</a> for exact
+installation, composition and evidence boundaries.</p>
 <h2>Proofs and reproducible examples</h2>
 <p>Core tests run normally through <code>npm test</code>:</p>
 <ul>
@@ -1353,7 +1377,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb</code></p>
+<p>Registry SHA-256: <code>77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1372,6 +1396,11 @@ npm pack --dry-run --json
 <li><code>n:authoring</code>: Own canonical headless creation, import, editing, validation, persistence and publishing with default format implementations.</li>
 <li><code>n:authoring:code</code>: Own editable code documents and revision-bound language intelligence contracts.</li>
 <li><code>n:authoring:code:intelligence</code>: Own revision-bound language service requests.</li>
+<li><code>n:authoring:design</code>: Define layout, intent and reusable scene structures using existing native Authoring operations.</li>
+<li><code>n:authoring:art</code>: Select modeling approaches and review editable visual assets using existing native Authoring operations.</li>
+<li><code>n:authoring:interaction</code>: Define interaction behavior and scenario acceptance using existing native Authoring operations.</li>
+<li><code>n:authoring:craft</code>: Coordinate discipline quality and targeted revision directions using existing native Authoring operations.</li>
+<li><code>n:authoring:agent</code>: Provide evidence-driven Authoring guidance to goal-bound Workers.</li>
 <li><code>n:authoring:create</code>: Own canonical create operations, default providers, diagnostics and source-safe lifecycle.</li>
 <li><code>n:authoring:importing</code>: Own canonical importing operations, default providers, diagnostics and source-safe lifecycle.</li>
 <li><code>n:authoring:persistence</code>: Own canonical persistence operations, default providers, diagnostics and source-safe lifecycle.</li>
@@ -1524,7 +1553,7 @@ npm pack --dry-run --json
 <li><code>n:runtime:sequence:schedule</code>: Own deterministic elapsed-time schedules and occurrence records.</li>
 <li><code>n:runtime:data:observation</code>: Own bounded portable committed observation history and provenance.</li>
 <li><code>n:simulation</code>: Own deterministic simulation objectives, resources, hazards, pressure, checkpoints, timers, and resolution contracts.</li>
-<li><code>n:simulation:physics</code>: Own backend-neutral physical bodies, colliders, contacts, constraints, queries, and provider contracts.</li>
+<li><code>n:simulation:physics</code>: Adapt legacy simulation descriptors and queries to validated Physics providers.</li>
 <li><code>n:simulation:physics:articulated</code>: Own articulated body topology, joint dynamics inputs, and backend-neutral articulation state.</li>
 <li><code>n:simulation:motion</code>: Own intent-to-motion descriptors, movement modes, trajectories, velocity state, movement policies, and deterministic pose solving.</li>
 <li><code>n:simulation:motion:articulated</code>: Own target poses, joint limits, articulation motion plans, and drive requests.</li>
@@ -1572,7 +1601,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb</code></p>
+<p>Registry SHA-256: <code>77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8</code></p>
 <table>
 <thead>
 <tr>
@@ -1664,6 +1693,31 @@ npm pack --dry-run --json
 <tr>
 <td><code>n:authoring:code:intelligence</code></td>
 <td><code>authoring:code-document</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:authoring:design</code></td>
+<td><code>n:authoring:project</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:authoring:art</code></td>
+<td><code>n:authoring:project</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:authoring:interaction</code></td>
+<td><code>n:authoring:project</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:authoring:craft</code></td>
+<td><code>n:authoring:project</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:authoring:agent</code></td>
+<td><code>n:authoring:project</code></td>
 <td>-</td>
 </tr>
 <tr>
@@ -2639,7 +2693,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb</code></p>
+<p>Registry SHA-256: <code>77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -2750,6 +2804,36 @@ npm pack --dry-run --json
 <td><code>n:authoring:code:intelligence</code></td>
 <td><code>n:authoring:code</code></td>
 <td>Own revision-bound language service requests.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:authoring:design</code></td>
+<td><code>n:authoring</code></td>
+<td>Define layout, intent and reusable scene structures using existing native Authoring operations.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:authoring:art</code></td>
+<td><code>n:authoring</code></td>
+<td>Select modeling approaches and review editable visual assets using existing native Authoring operations.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:authoring:interaction</code></td>
+<td><code>n:authoring</code></td>
+<td>Define interaction behavior and scenario acceptance using existing native Authoring operations.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:authoring:craft</code></td>
+<td><code>n:authoring</code></td>
+<td>Coordinate discipline quality and targeted revision directions using existing native Authoring operations.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:authoring:agent</code></td>
+<td><code>n:authoring</code></td>
+<td>Provide evidence-driven Authoring guidance to goal-bound Workers.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -3667,7 +3751,7 @@ npm pack --dry-run --json
 <tr>
 <td><code>n:simulation:physics</code></td>
 <td><code>n:simulation</code></td>
-<td>Own backend-neutral physical bodies, colliders, contacts, constraints, queries, and provider contracts.</td>
+<td>Adapt legacy simulation descriptors and queries to validated Physics providers.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -3998,6 +4082,36 @@ npm pack --dry-run --json
 <td><code>n:authoring:code:intelligence</code></td>
 <td><code>nexusengine/domains/authoring/code/code-intelligence</code></td>
 <td>Own revision-bound language intelligence requests and proposed edits.</td>
+</tr>
+<tr>
+<td><code>authoring-design-kit</code></td>
+<td><code>n:authoring:design</code></td>
+<td><code>nexusengine/domains/authoring/design</code></td>
+<td>Define layout, intent and reusable scene structures.</td>
+</tr>
+<tr>
+<td><code>authoring-art-kit</code></td>
+<td><code>n:authoring:art</code></td>
+<td><code>nexusengine/domains/authoring/art</code></td>
+<td>Select modeling approaches and review editable visual assets.</td>
+</tr>
+<tr>
+<td><code>authoring-interaction-kit</code></td>
+<td><code>n:authoring:interaction</code></td>
+<td><code>nexusengine/domains/authoring/interaction</code></td>
+<td>Define interaction behavior and scenario acceptance.</td>
+</tr>
+<tr>
+<td><code>authoring-craft-kit</code></td>
+<td><code>n:authoring:craft</code></td>
+<td><code>nexusengine/domains/authoring/craft</code></td>
+<td>Coordinate discipline quality and targeted revision directions.</td>
+</tr>
+<tr>
+<td><code>authoring-agent-kit</code></td>
+<td><code>n:authoring:agent</code></td>
+<td><code>nexusengine/domains/authoring/agent</code></td>
+<td>Provide evidence-driven methods and review contracts to Authoring Workers.</td>
 </tr>
 <tr>
 <td><code>authoring-create-service-kit</code></td>
@@ -6025,7 +6139,7 @@ npm pack --dry-run --json
 <td><code>simulation-physics-contract-kit</code></td>
 <td><code>n:simulation:physics</code></td>
 <td><code>nexusengine/domains/simulation/physics</code></td>
-<td>Describe physical bodies, colliders, contacts, constraints, queries, and provider boundaries.</td>
+<td>Adapt simulation descriptors and queries to the canonical Physics provider contract.</td>
 </tr>
 <tr>
 <td><code>articulated-physics-kit</code></td>
@@ -6323,13 +6437,13 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb</code></p>
+<p>Registry SHA-256: <code>77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8</code></p>
 <ul>
-<li>Source modules: 1829</li>
-<li>Manifest-proven public atoms: 399</li>
-<li>Manifest-owned internal modules: 1356</li>
-<li>Root contract modules: 26</li>
-<li>Optional provider modules: 48</li>
+<li>Source modules: 1865</li>
+<li>Manifest-proven public atoms: 404</li>
+<li>Manifest-owned internal modules: 1382</li>
+<li>Root contract modules: 27</li>
+<li>Optional provider modules: 52</li>
 <li>Unreviewed modules: 0</li>
 <li>Violations: 0</li>
 </ul>
@@ -6343,6 +6457,12 @@ npm pack --dry-run --json
 </tr>
 </thead>
 <tbody><tr>
+<td><code>kits/agent/loop-host/authoring-steps.mjs</code></td>
+<td><code>n:agent:loop</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Agent loop host</td>
+</tr>
+<tr>
 <td><code>kits/agent/loop-host/index.mjs</code></td>
 <td><code>n:agent:loop</code></td>
 <td>optional-provider-kit</td>
@@ -6377,6 +6497,12 @@ npm pack --dry-run --json
 <td><code>n:agent:loop</code></td>
 <td>optional-provider-kit</td>
 <td>NexusEngine optional Agent loop host</td>
+</tr>
+<tr>
+<td><code>kits/agent/production/authoring-harnesses/index.mjs</code></td>
+<td><code>n:agent</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Agent production host</td>
 </tr>
 <tr>
 <td><code>kits/agent/production/authoring-recipes.mjs</code></td>
@@ -6440,6 +6566,12 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>kits/agent/production/visual-inspection.mjs</code></td>
+<td><code>n:agent</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Agent production host</td>
+</tr>
+<tr>
+<td><code>kits/agent/production/worker.mjs</code></td>
 <td><code>n:agent</code></td>
 <td>optional-provider-kit</td>
 <td>NexusEngine optional Agent production host</td>
@@ -6530,6 +6662,12 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>kits/render/graphics-language-kit/material.js</code></td>
+<td><code>n:render</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Graphics Language Kit</td>
+</tr>
+<tr>
+<td><code>kits/render/graphics-language-kit/native-tiles.mjs</code></td>
 <td><code>n:render</code></td>
 <td>optional-provider-kit</td>
 <td>NexusEngine optional Graphics Language Kit</td>
@@ -6883,7 +7021,19 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/agent/loop/runner.js</code></td>
+<td><code>n:agent</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/agent/loop/step/index.js</code></td>
+<td><code>n:agent</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/agent/worker/context.js</code></td>
 <td><code>n:agent</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -6937,6 +7087,36 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/authoring/agent/index.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/agent/kits/authoring-agent-kit/index.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/agent/kits/authoring-agent-kit/kit.manifest.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/agent/services.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/agent/subdomain.manifest.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/authoring/animation/index.js</code></td>
 <td><code>n:authoring</code></td>
 <td>manifest-owned-internal</td>
@@ -6962,6 +7142,30 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/authoring/animation/subdomain.manifest.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/art/index.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/art/kits/authoring-art-kit/index.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/art/kits/authoring-art-kit/kit.manifest.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/art/subdomain.manifest.js</code></td>
 <td><code>n:authoring</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -7093,6 +7297,18 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/authoring/contracts/creative-harness.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/contracts/harness.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/authoring/contracts/io-kit.js</code></td>
 <td><code>n:authoring</code></td>
 <td>manifest-owned-internal</td>
@@ -7142,6 +7358,30 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/authoring/contracts/value.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/craft/index.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/craft/kits/authoring-craft-kit/index.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/craft/kits/authoring-craft-kit/kit.manifest.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/craft/subdomain.manifest.js</code></td>
 <td><code>n:authoring</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -7202,6 +7442,30 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/authoring/curve/subdomain.manifest.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/design/index.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/design/kits/authoring-design-kit/index.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/design/kits/authoring-design-kit/kit.manifest.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/design/subdomain.manifest.js</code></td>
 <td><code>n:authoring</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -7411,6 +7675,30 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/authoring/interaction/index.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/interaction/kits/authoring-interaction-kit/index.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/interaction/kits/authoring-interaction-kit/kit.manifest.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/interaction/subdomain.manifest.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/authoring/io-kits.js</code></td>
 <td><code>n:authoring</code></td>
 <td>manifest-owned-internal</td>
@@ -7537,6 +7825,12 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/authoring/mesh/vectors.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/authoring/modifier/boolean.js</code></td>
 <td><code>n:authoring</code></td>
 <td>manifest-owned-internal</td>
@@ -7633,6 +7927,12 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/authoring/persistence/json-chunks.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/authoring/persistence/kits/authoring-load-kit/index.js</code></td>
 <td><code>n:authoring</code></td>
 <td>manifest-proven-public-atom</td>
@@ -7688,6 +7988,12 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/authoring/persistence/kits/authoring-storage-provider-registry-kit/kit.manifest.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/persistence/package-reader.js</code></td>
 <td><code>n:authoring</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -9403,6 +9709,12 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/build/target/android-package.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/build/target/android-xr/index.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-owned-internal</td>
@@ -9829,6 +10141,12 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/build/toolchain/kits/toolchain-discovery-kit/android-profile.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/build/toolchain/kits/toolchain-discovery-kit/contracts.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-owned-internal</td>
@@ -9854,6 +10172,12 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/build/toolchain/kits/toolchain-discovery-kit/state.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/build/toolchain/kits/toolchain-provision-kit/android-sdk.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -17258,6 +17582,12 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/foundation/index.js</code></td>
+<td><code>engine-foundation</code></td>
+<td>root-contract</td>
+<td>NexusEngine foundation</td>
+</tr>
+<tr>
+<td><code>src/foundation/portable-value.js</code></td>
 <td><code>engine-foundation</code></td>
 <td>root-contract</td>
 <td>NexusEngine foundation</td>

@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1381,
+    "manifestOwnedInternalModules": 1382,
     "manifestProvenPublicAtoms": 404,
-    "optionalProviderModules": 51,
-    "rootContractModules": 26,
-    "sourceModules": 1862,
+    "optionalProviderModules": 52,
+    "rootContractModules": 27,
+    "sourceModules": 1865,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -770,6 +770,24 @@
       "proof": null,
       "publicExports": [
         "materialResource"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Graphics Language Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "kits/render/graphics-language-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/render/graphics-language-kit/native-tiles.mjs",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "renderNativeTiles"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -5383,6 +5401,29 @@
         "meshEdgeId",
         "meshEdges",
         "remapAuthoringMesh"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/mesh/vectors.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "vadd",
+        "vcross",
+        "vdot",
+        "vmul",
+        "vsub",
+        "vunit"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -42632,7 +42673,7 @@
       "publicExports": [
         "createSimulationPhysicsContractKit"
       ],
-      "responsibility": "Describe physical bodies, colliders, contacts, constraints, queries, and provider boundaries.",
+      "responsibility": "Adapt simulation descriptors and queries to the canonical Physics provider contract.",
       "reviewStatus": "manifest-proven-public-atom"
     },
     {
@@ -44303,13 +44344,17 @@
     },
     {
       "atomic": null,
-      "currentConsumers": [],
+      "currentConsumers": [
+        "./domains/world/navigation"
+      ],
       "destination": "NexusEngine Core",
       "fullyReusable": null,
       "idempotency": null,
       "owner": "n:world",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
-      "packageEntrypoints": [],
+      "packageEntrypoints": [
+        "./domains/world/navigation"
+      ],
       "path": "src/core-domains/world/navigation/index.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -47092,6 +47137,25 @@
       "owner": "engine-foundation",
       "ownershipBasis": "minimal-root-contract",
       "packageEntrypoints": [],
+      "path": "src/foundation/portable-value.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "inspectPortableValue",
+        "validationIssue"
+      ],
+      "responsibility": null,
+      "reviewStatus": "root-contract"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine foundation",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "engine-foundation",
+      "ownershipBasis": "minimal-root-contract",
+      "packageEntrypoints": [],
       "path": "src/foundation/progress-timer.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -47283,7 +47347,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "2a5bfcaad27820b9b520e1d048b4c45a99840e1be03e10b1efeee4992874d95b",
+  "registrySha256": "77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

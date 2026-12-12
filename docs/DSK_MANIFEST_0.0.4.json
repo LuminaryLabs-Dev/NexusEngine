@@ -5,15 +5,15 @@
   "stability": "stable-candidate",
   "generatedBy": "scripts/generate-dsk-manifest.mjs",
   "registrySchema": "nexusengine.composition-registry/3",
-  "registryHash": "sha256:fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb",
-  "compositionRegistryHash": "sha256:e817ee525d231bd408748c271b5b1df72e5616252ac3254f2391dce1dd01f1aa",
+  "registryHash": "sha256:77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8",
+  "compositionRegistryHash": "sha256:2358e190edca8e524bc748d0e3b652c835bb2f9c595336f298b36d47ba4a3f3f",
   "sources": [
     {
       "registryId": "nexusengine-core",
       "package": "nexusengine",
       "version": "0.0.4",
-      "sourceCommit": "builtin:fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb",
-      "integrity": "sha256:fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb",
+      "sourceCommit": "builtin:77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8",
+      "integrity": "sha256:77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8",
       "status": "available",
       "environments": [
         "browser",
@@ -533,6 +533,39 @@
       }
     },
     {
+      "id": "authoring-agent-domain",
+      "domainPath": "n:authoring:agent",
+      "parentDomainPath": "n:authoring",
+      "label": "Authoring Agent",
+      "status": "stable-candidate",
+      "responsibility": "Provide evidence-driven Authoring guidance to goal-bound Workers.",
+      "ownedMeaning": [
+        "source-bound authoring methodology and review guidance contracts"
+      ],
+      "forbiddenResponsibilities": [
+        "agent execution loop",
+        "direct source mutation",
+        "host tools",
+        "inference transport",
+        "renderer implementation",
+        "worker assignment ownership"
+      ],
+      "requires": [
+        "n:authoring:project"
+      ],
+      "provides": [
+        "n:authoring:agent"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
       "id": "authoring-animation-domain",
       "domainPath": "n:authoring:animation",
       "parentDomainPath": "n:authoring",
@@ -554,6 +587,38 @@
       ],
       "provides": [
         "n:authoring:animation"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "authoring-art-domain",
+      "domainPath": "n:authoring:art",
+      "parentDomainPath": "n:authoring",
+      "label": "Authoring Art",
+      "status": "stable-candidate",
+      "responsibility": "Select modeling approaches and review editable visual assets using existing native Authoring operations.",
+      "ownedMeaning": [
+        "art briefs, approaches and source-bound review contracts"
+      ],
+      "forbiddenResponsibilities": [
+        "agent lifecycle",
+        "direct source mutation",
+        "host tool execution",
+        "inference transport",
+        "renderer implementation"
+      ],
+      "requires": [
+        "n:authoring:project"
+      ],
+      "provides": [
+        "n:authoring:art"
       ],
       "settingsSchema": {
         "type": "object",
@@ -659,6 +724,38 @@
       }
     },
     {
+      "id": "authoring-craft-domain",
+      "domainPath": "n:authoring:craft",
+      "parentDomainPath": "n:authoring",
+      "label": "Authoring Craft",
+      "status": "stable-candidate",
+      "responsibility": "Coordinate discipline quality and targeted revision directions using existing native Authoring operations.",
+      "ownedMeaning": [
+        "craft briefs, approaches and source-bound review contracts"
+      ],
+      "forbiddenResponsibilities": [
+        "agent lifecycle",
+        "direct source mutation",
+        "host tool execution",
+        "inference transport",
+        "renderer implementation"
+      ],
+      "requires": [
+        "n:authoring:project"
+      ],
+      "provides": [
+        "n:authoring:craft"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
       "id": "authoring-create-domain",
       "domainPath": "n:authoring:create",
       "parentDomainPath": "n:authoring",
@@ -708,6 +805,38 @@
       ],
       "provides": [
         "n:authoring:curve"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "authoring-design-domain",
+      "domainPath": "n:authoring:design",
+      "parentDomainPath": "n:authoring",
+      "label": "Authoring Design",
+      "status": "stable-candidate",
+      "responsibility": "Define layout, intent and reusable scene structures using existing native Authoring operations.",
+      "ownedMeaning": [
+        "design briefs, approaches and source-bound review contracts"
+      ],
+      "forbiddenResponsibilities": [
+        "agent lifecycle",
+        "direct source mutation",
+        "host tool execution",
+        "inference transport",
+        "renderer implementation"
+      ],
+      "requires": [
+        "n:authoring:project"
+      ],
+      "provides": [
+        "n:authoring:design"
       ],
       "settingsSchema": {
         "type": "object",
@@ -829,6 +958,38 @@
       ],
       "provides": [
         "n:authoring:importing"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "authoring-interaction-domain",
+      "domainPath": "n:authoring:interaction",
+      "parentDomainPath": "n:authoring",
+      "label": "Authoring Interaction",
+      "status": "stable-candidate",
+      "responsibility": "Define interaction behavior and scenario acceptance using existing native Authoring operations.",
+      "ownedMeaning": [
+        "interaction briefs, approaches and source-bound review contracts"
+      ],
+      "forbiddenResponsibilities": [
+        "agent lifecycle",
+        "direct source mutation",
+        "host tool execution",
+        "inference transport",
+        "renderer implementation"
+      ],
+      "requires": [
+        "n:authoring:project"
+      ],
+      "provides": [
+        "n:authoring:interaction"
       ],
       "settingsSchema": {
         "type": "object",
@@ -5724,14 +5885,11 @@
       "parentDomainPath": "n:simulation",
       "label": "Simulation Physics",
       "status": "stable-candidate",
-      "responsibility": "Own backend-neutral physical bodies, colliders, contacts, constraints, queries, and provider contracts.",
+      "responsibility": "Adapt legacy simulation descriptors and queries to validated Physics providers.",
       "ownedMeaning": [
-        "colliders",
-        "collision queries",
-        "constraints",
-        "contacts",
-        "physics descriptors",
-        "provider contracts"
+        "legacy descriptor conversion",
+        "provider dispatch",
+        "simulation query adapters"
       ],
       "forbiddenResponsibilities": [
         "game damage",
@@ -8516,6 +8674,80 @@
       }
     },
     {
+      "id": "authoring-agent-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Provide evidence-driven methods and review contracts to Authoring Workers.",
+      "domainPath": "n:authoring:agent",
+      "parentDomainPath": "n:authoring",
+      "apiName": "authoringAgent",
+      "apiVisibility": "public",
+      "requires": [
+        "n:authoring:project"
+      ],
+      "provides": [
+        "n:authoring:agent"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/authoring/agent",
+        "exportName": "createAuthoringAgentKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-authoring-agent.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "authoring-agent-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "authoring-agent-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "authoring-animation-service-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -8597,6 +8829,80 @@
             },
             {
               "id": "authoring-animation-service-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "authoring-art-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Select modeling approaches and review editable visual assets.",
+      "domainPath": "n:authoring:art",
+      "parentDomainPath": "n:authoring",
+      "apiName": "authoringArt",
+      "apiVisibility": "public",
+      "requires": [
+        "n:authoring:project"
+      ],
+      "provides": [
+        "n:authoring:art"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/authoring/art",
+        "exportName": "createAuthoringArtKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-authoring-creative-harnesses.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "authoring-art-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "authoring-art-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -8777,6 +9083,80 @@
             },
             {
               "id": "authoring-brush-service-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "authoring-craft-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Coordinate discipline quality and targeted revision directions.",
+      "domainPath": "n:authoring:craft",
+      "parentDomainPath": "n:authoring",
+      "apiName": "authoringCraft",
+      "apiVisibility": "public",
+      "requires": [
+        "n:authoring:project"
+      ],
+      "provides": [
+        "n:authoring:craft"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/authoring/craft",
+        "exportName": "createAuthoringCraftKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-authoring-creative-harnesses.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "authoring-craft-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "authoring-craft-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -9018,6 +9398,80 @@
             },
             {
               "id": "authoring-delivery-validation-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "authoring-design-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Define layout, intent and reusable scene structures.",
+      "domainPath": "n:authoring:design",
+      "parentDomainPath": "n:authoring",
+      "apiName": "authoringDesign",
+      "apiVisibility": "public",
+      "requires": [
+        "n:authoring:project"
+      ],
+      "provides": [
+        "n:authoring:design"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/authoring/design",
+        "exportName": "createAuthoringDesignKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-authoring-creative-harnesses.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "authoring-design-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "authoring-design-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -10128,6 +10582,80 @@
             },
             {
               "id": "authoring-import-validation-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "authoring-interaction-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Define interaction behavior and scenario acceptance.",
+      "domainPath": "n:authoring:interaction",
+      "parentDomainPath": "n:authoring",
+      "apiName": "authoringInteraction",
+      "apiVisibility": "public",
+      "requires": [
+        "n:authoring:project"
+      ],
+      "provides": [
+        "n:authoring:interaction"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/authoring/interaction",
+        "exportName": "createAuthoringInteractionKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-authoring-creative-harnesses.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "authoring-interaction-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "authoring-interaction-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -32079,7 +32607,7 @@
       "version": "0.0.4",
       "status": "stable-candidate",
       "kind": "domain-service-kit",
-      "responsibility": "Describe physical bodies, colliders, contacts, constraints, queries, and provider boundaries.",
+      "responsibility": "Adapt simulation descriptors and queries to the canonical Physics provider contract.",
       "domainPath": "n:simulation:physics",
       "parentDomainPath": "n:simulation",
       "apiName": "physicsContract",
@@ -32090,7 +32618,6 @@
       "provides": [
         "n:simulation:physics",
         "physics:descriptor",
-        "physics:provider-contract",
         "physics:query"
       ],
       "composes": [],

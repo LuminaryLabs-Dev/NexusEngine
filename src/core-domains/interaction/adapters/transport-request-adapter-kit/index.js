@@ -1,5 +1,4 @@
 import { createDomainKit } from "../../../domain-kit.js";
-import { collectTransportArrivals } from "./contracts.js";
 import { createTransportRequestAdapterServices } from "./services.js";
 import { createTransportRequestAdapterState } from "./state.js";
 

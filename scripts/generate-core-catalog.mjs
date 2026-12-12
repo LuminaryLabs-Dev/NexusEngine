@@ -295,6 +295,9 @@ function renderSourceDomainReadme(manifest, registryHash) {
     lines.push(`| \`${kit.id}\` | \`nexusengine${kit.source.publicSubpath.slice(1)}\` | ${kit.responsibility} |`);
   }
   lines.push("", "## Lifecycle", "", `- Duplicate install: ${manifest.lifecycle.duplicateInstall}`, `- Snapshot: ${manifest.lifecycle.snapshot}`, `- Reset: ${manifest.lifecycle.reset}`, "");
+  if (manifest.domainPath === "n:authoring") {
+    lines.push("## Indexed package access", "", "See [indexed and chunked packages](../../../docs/AUTHORING-PACKAGES.md) for the existing Persistence Kits’ v1/v2 readers, explicit chunked saves, host compatibility and remaining lazy-store limitations.", "");
+  }
   return lines.join("\n");
 }
 

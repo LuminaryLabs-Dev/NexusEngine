@@ -1,7 +1,7 @@
 import { decodeUSDZ } from '../../../publishing/export/codecs/zip.js';
 import { parseUSDA, get, pathValue } from '../../../publishing/export/codecs/usda.js';
 import { decodePNG } from '../../../publishing/export/codecs/png.js';
-import { normalizeTransform, transformMatrix, multiplyMatrix, inverseMatrix, identityMatrix } from '../../../contracts/transforms.js';
+import { transformMatrix, multiplyMatrix, inverseMatrix, identityMatrix } from '../../../contracts/transforms.js';
 import { decompose } from '../glb/decode.js';
 import { triangulateAuthoringPolygon } from '../../../mesh/geometry.js';
 import { asBytes, text, resource, fail, issue, abort } from '../../../contracts/io.js';

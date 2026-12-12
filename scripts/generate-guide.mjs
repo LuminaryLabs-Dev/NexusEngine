@@ -89,7 +89,7 @@ function renderCombinedMarkdown() {
     ""
   ];
   for (const chapter of chapters) {
-    lines.push("---", "", `<a id="${chapter.id}"></a>`, "", chapter.markdown.trimEnd(), "");
+    lines.push("---", "", `<a id="${chapter.id}"></a>`, "", chapter.markdown.replaceAll("](docs/authoring-harnesses.md)", "](authoring-harnesses.md)").trimEnd(), "");
   }
   return `${lines.join("\n")}\n`;
 }
@@ -98,7 +98,7 @@ function renderHtml() {
   const contents = chapters.map((chapter) => `
     <article class="chapter" id="${escapeHtml(chapter.id)}">
       <div class="chapter-kicker">${escapeHtml(chapter.generated ? "Generated reference" : "Guide chapter")}</div>
-      ${marked.parse(chapter.markdown)}
+      ${marked.parse(chapter.markdown.replaceAll("](docs/authoring-harnesses.md)", "](../../authoring-harnesses.md)"))}
     </article>`).join("\n");
   const toc = chapters.map((chapter, index) => `
       <li><a href="#${escapeHtml(chapter.id)}"><span>${String(index + 1).padStart(2, "0")}</span>${escapeHtml(chapter.title)}</a></li>`).join("");

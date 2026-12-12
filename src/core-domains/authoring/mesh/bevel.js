@@ -2,7 +2,7 @@ import {
   normalizeAuthoringMesh,
   triangulateAuthoringPolygon,
 } from "./geometry.js";
-import { vadd, vsub, vmul, vdot, vcross, vunit } from "./evaluate.js";
+import { vadd, vsub, vmul, vdot, vcross, vunit } from "./vectors.js";
 import {
   authoringError as error,
   requireNumber,

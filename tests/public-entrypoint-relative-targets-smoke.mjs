@@ -9,6 +9,8 @@ const packageJson = JSON.parse(await readFile(packagePath, "utf8"));
 const packageExports = packageJson.exports ?? {};
 
 for (const entrypoint of [
+  "./domains/world/navigation",
+  "./domains/world/terrain/lod",
   "./domains/composition",
   "./domains/mcp",
   "./domains/object",

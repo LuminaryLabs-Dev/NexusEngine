@@ -91,9 +91,30 @@ assert.equal(engine.n.simulation.getCommittedFrame().outcome, "contact");
 
 engine.n.physics.step({ tickId: "tick:1", frame: 1, delta: 1 / 60, elapsed: 1 / 60 });
 assert.equal(stepped, 1, "same physics step identity is idempotent");
+const api = engine.n.physics;
+assert.throws(() => api.setProvider({ id: "partial", step() {}, getFrame() {} }), TypeError);
+api.setProvider(provider);
+assert.equal(initialized, 1);
+for (const method of ["initialize", "syncBodies", "syncColliders", "syncConstraints", "submitJointMotorRequests"]) {
+  let cleaned = 0;
+  const candidate = { ...provider, id: "candidate", initialize() {}, [method]() { throw Error("setup failed"); }, dispose() { cleaned++; } };
+  assert.throws(() => api.setProvider(candidate), /setup failed/);
+  assert.equal(cleaned, 1);
+  assert.equal(disposed, 0);
+  assert.equal(api.getProvider(), provider);
+  assert.deepEqual(api.getFrame(), physicsFrame);
+}
 engine.n.physics.reset();
 assert.equal(reset, 1, "provider reset is delegated");
+api.step({ tickId: "tick:2" });
+assert.ok(api.getFrame());
+api.setProvider({ ...provider, id: "replacement", getFrame() { return {}; }, dispose() {} });
+assert.equal(api.getFrame(), null);
+assert.equal(api.step({ tickId: "tick:2" }).providerId, "replacement");
 engine.n.physics.dispose();
+assert.equal(api.getFrame(), null);
+assert.equal(api.getProvider(), null);
+api.dispose();
 assert.equal(disposed, 1, "provider dispose is delegated");
 
 console.log("core physics provider smoke ok");

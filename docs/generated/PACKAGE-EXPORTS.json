@@ -474,6 +474,7 @@
     "./domains/world/feature/settlement": "./src/core-domains/world/world-feature-domain/settlement-feature-domain/index.js",
     "./domains/world/foundation": "./src/core-domains/world/world-foundation-domain/world-foundation-domain.js",
     "./domains/world/generation": "./src/core-domains/world/generation/kits/procedural-generation-kit/index.js",
+    "./domains/world/navigation": "./src/core-domains/world/navigation/index.js",
     "./domains/world/navigation/landmark-guidance": "./src/core-domains/world/navigation/landmark-guidance/kits/landmark-guidance-kit/index.js",
     "./domains/world/navigation/navmesh": "./src/core-domains/world/navigation/navmesh/kits/navmesh-kit/index.js",
     "./domains/world/navigation/pathfinding": "./src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/index.js",
@@ -510,6 +511,6 @@
     "./release": "./src/release.js",
     "./runtime-kit": "./src/runtime-kit.js"
   },
-  "registryHash": "2a5bfcaad27820b9b520e1d048b4c45a99840e1be03e10b1efeee4992874d95b",
+  "registryHash": "77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8",
   "schema": "nexusengine.package-exports/1"
 }

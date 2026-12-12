@@ -1,5 +1,4 @@
 import { createDomainKit } from "../../../domain-kit.js";
-import { collectFacilityEconomyTransfers } from "./contracts.js";
 import { createFacilityEconomyAdapterServices } from "./services.js";
 import { createFacilityEconomyAdapterState } from "./state.js";
 

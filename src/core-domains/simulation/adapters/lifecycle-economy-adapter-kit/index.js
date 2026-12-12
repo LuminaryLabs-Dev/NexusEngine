@@ -1,5 +1,4 @@
 import { createDomainKit } from "../../../domain-kit.js";
-import { collectLifecycleEconomyTransfers } from "./contracts.js";
 import { createLifecycleEconomyAdapterServices } from "./services.js";
 import { createLifecycleEconomyAdapterState } from "./state.js";
 

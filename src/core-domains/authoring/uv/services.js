@@ -2,7 +2,6 @@ import { inspectUVTriangleOverlap, triangleUVStretch } from "./diagnostics.js";
 import { serviceRegistrar, typedDocument } from "../contracts/services.js";
 import {
   authoringError as error,
-  requireFields,
   requireInteger,
   requireNumber,
 } from "../contracts/value.js";

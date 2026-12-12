@@ -19,16 +19,23 @@ for (const manifest of authoringDomainManifest.publicKits) {
     factory = module[manifest.source.exportName];
   assert.equal(typeof factory, "function", manifest.id);
   const kit = factory();
+  // Creative harnesses and the agent are opt-in. Exercise their public factories too.
+  const optional = [
+    "authoring-design-kit", "authoring-art-kit", "authoring-interaction-kit",
+    "authoring-craft-kit", "authoring-agent-kit"
+  ].includes(manifest.id);
+  if (optional) engine.installKit(kit);
   assert.equal(kit.id, manifest.id);
   assert.ok(engine.n.ownersOf(manifest.domainPath).includes(manifest.id));
   assert.equal(engine.n.api(manifest.apiName).ownerKitId, manifest.id);
   const api = engine.n[manifest.apiName];
   if (manifest.id !== "authoring-project-document-kit") {
     const snapshot = api.getSnapshot();
-    assert.equal(snapshot.kitId, manifest.id);
+    const identity = optional ? "id" : "kitId";
+    assert.equal(snapshot[identity], manifest.id);
     assert.deepEqual(api.reset(), snapshot);
     assert.deepEqual(api.loadSnapshot(snapshot), snapshot);
-    assert.throws(() => api.loadSnapshot({ ...snapshot, kitId: "wrong" }));
+    assert.throws(() => api.loadSnapshot({ ...snapshot, [identity]: "wrong" }));
   }
   engine.installKit(kit);
   assert.deepEqual(project.getSnapshot(), before);
@@ -48,9 +55,9 @@ assert.notEqual(
   project.getDocument("cube").content.vertices[0].position[0],
   42,
 );
-assert.equal(authoringDomainManifest.publicKits.length, 41);
+assert.equal(authoringDomainManifest.publicKits.length, 46);
 assert.throws(() => createAuthoringDomain({ unknown: true }));
 engine.n.authoringSequence.dispose();
 console.log(
-  "Authoring public surface: all 41 factory imports, domain/API ownership, repeated installation and immutable/mutable snapshot isolation passed.",
+  "Authoring public surface: all 46 factory imports, domain/API ownership, repeated installation and immutable/mutable snapshot isolation passed.",
 );

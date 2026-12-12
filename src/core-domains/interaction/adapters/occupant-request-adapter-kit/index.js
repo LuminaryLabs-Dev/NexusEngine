@@ -1,5 +1,4 @@
 import { createDomainKit } from "../../../domain-kit.js";
-import { createOccupantRequests } from "./contracts.js";
 import { createOccupantRequestAdapterServices } from "./services.js";
 import { createOccupantRequestAdapterState } from "./state.js";
 

@@ -15,7 +15,7 @@ import {
   requireText,
 } from "../contracts/value.js";
 import { assemblyReferences, evaluateAuthoringAssembly } from "../assembly/services.js";
-import { evaluateAuthoringMesh, vunit } from "../mesh/evaluate.js";
+import { evaluateAuthoringMesh } from "../mesh/evaluate.js";
 import { inspectAuthoringMesh } from "../mesh/geometry.js";
 export function normalizeAuthoringPublishing(c) {
   c = canonical(c);

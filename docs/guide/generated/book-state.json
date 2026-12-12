@@ -1,8 +1,8 @@
 {
   "schema": "nexusengine.guide-book-state/1",
   "version": "0.0.4",
-  "registryHash": "fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb",
-  "contentHash": "sha256:30c3924f30eecad7c2ff1e47bb8c500642e2a7419dda2f02a70c2c7cf47f6ce6",
+  "registryHash": "77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8",
+  "contentHash": "sha256:7f98792dcf09af489c88c8fe19a0e981848f1f3fb465ed29aa92f79555f94fa2",
   "chapters": [
     {
       "id": "start-here",
@@ -42,7 +42,7 @@
       "source": "AUTHORING.md",
       "googleDocTab": "04 Authoring",
       "generated": false,
-      "contentHash": "sha256:1ccf7b5d5d8f2cad07f18a659bb9483d35ae0cf49915da415cc8981ba0068cc1"
+      "contentHash": "sha256:8015caad1f609ab84d5782db7b530142c8814ef6f4c683f5d8a61733e641c3de"
     },
     {
       "id": "lifecycle",
@@ -130,7 +130,7 @@
       "source": "docs/guide/generated/domain-index.md",
       "googleDocTab": "A Domain Index",
       "generated": true,
-      "contentHash": "sha256:6b8a22e341e97911c47789c0881bbb9e76df823cccb356da0cb7222d99a097c9"
+      "contentHash": "sha256:e456fc8cb3d60b8a8874d4e2bfd819bd683ca4aa62c672275a2ec3a065697e68"
     },
     {
       "id": "dependency-table",
@@ -138,7 +138,7 @@
       "source": "docs/guide/generated/dependency-table.md",
       "googleDocTab": "B Dependencies",
       "generated": true,
-      "contentHash": "sha256:5dffd192d0dff034fa298d7581f6bc9212f7fa953cb459dec8e9806d8835b88f"
+      "contentHash": "sha256:5e88f6ccd8f99009642548ca9128b8c37fd025f713bfa1ab1136ad368cac6235"
     },
     {
       "id": "api-reference",
@@ -146,7 +146,7 @@
       "source": "docs/generated/API-REFERENCE.md",
       "googleDocTab": "C API Reference",
       "generated": true,
-      "contentHash": "sha256:56fe1bb3f265934b9a1d8ef148e1a3d6f8dc08d4a23e5f0ffaa8b5ed7b3c5aa8"
+      "contentHash": "sha256:bbdfee571a84f1a65e002541b981196a13799da13f747e887017156b3808ed72"
     },
     {
       "id": "ownership-ledger",
@@ -154,7 +154,7 @@
       "source": "docs/KIT-OWNERSHIP.md",
       "googleDocTab": "D Ownership",
       "generated": true,
-      "contentHash": "sha256:56969c8c7304d6d313e840caefe17d1cadc265681ca4f70d4eebc5d4176edef6"
+      "contentHash": "sha256:2dfab0fc9b38998bf27c44f4f70208f4ac1994be5ae77326ba9d5d22bbabc38e"
     },
     {
       "id": "restored-behavior-migration",

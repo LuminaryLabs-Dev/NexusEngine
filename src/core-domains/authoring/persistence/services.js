@@ -6,7 +6,7 @@ import { createFilesystemAuthoringStorageProvider } from './providers/filesystem
 import { createIndexedDBAuthoringStorageProvider } from './providers/indexeddb/index.js';
 import { encodeProjectPackage, decodeProjectPackage, streamProjectPackage } from './project-package.js';
 import { requireFields, requireText, requireInteger } from '../contracts/value.js';
-import { abort, record, digest, jsonBytes, fail } from '../contracts/io.js';
+import { abort, record, fail } from '../contracts/io.js';
 export const installPackage=()=>({encode:encodeProjectPackage,decode:decodeProjectPackage,stream:streamProjectPackage,open:openProjectPackage,serialize:(value,{chunkBytes=1024*1024}={})=>jsonChunks(value,chunkBytes)});
 export const installStorageRegistry=ctx=>createProviderRegistry(ctx.kitId,[createMemoryAuthoringStorageProvider(),createFilesystemAuthoringStorageProvider(),createIndexedDBAuthoringStorageProvider()],['read','write'],ctx);
 function target(value){requireFields(value,['storage','path','providerId'],'storage target');requireText(value.storage,'storage');requireText(value.path,'path');return record(value);}

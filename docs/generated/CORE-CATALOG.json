@@ -17925,21 +17925,12 @@
           "deterministic": true,
           "id": "physics:query",
           "schema": null
-        },
-        {
-          "description": "Simulation Physics provided capability.",
-          "deterministic": true,
-          "id": "physics:provider-contract",
-          "schema": null
         }
       ],
       "ownedMeaning": [
-        "colliders",
-        "collision queries",
-        "constraints",
-        "contacts",
-        "physics descriptors",
-        "provider contracts"
+        "legacy descriptor conversion",
+        "provider dispatch",
+        "simulation query adapters"
       ],
       "ownedState": [
         {
@@ -17978,7 +17969,7 @@
       "requires": [
         "n:simulation"
       ],
-      "responsibility": "Own backend-neutral physical bodies, colliders, contacts, constraints, queries, and provider contracts.",
+      "responsibility": "Adapt legacy simulation descriptors and queries to validated Physics providers.",
       "settingsSchema": {
         "additionalProperties": true,
         "type": "object"
@@ -47765,7 +47756,6 @@
       "provides": [
         "n:simulation:physics",
         "physics:descriptor",
-        "physics:provider-contract",
         "physics:query"
       ],
       "requires": [
@@ -47775,7 +47765,7 @@
         "semantics": "Restore the configured baseline without duplicate state or systems.",
         "supported": true
       },
-      "responsibility": "Describe physical bodies, colliders, contacts, constraints, queries, and provider boundaries.",
+      "responsibility": "Adapt simulation descriptors and queries to the canonical Physics provider contract.",
       "schema": "nexusengine.atomic-kit-manifest/2",
       "settingsSchema": {
         "additionalProperties": true,
@@ -51685,6 +51675,7 @@
     "./domains/world/feature/settlement": "./src/core-domains/world/world-feature-domain/settlement-feature-domain/index.js",
     "./domains/world/foundation": "./src/core-domains/world/world-foundation-domain/world-foundation-domain.js",
     "./domains/world/generation": "./src/core-domains/world/generation/kits/procedural-generation-kit/index.js",
+    "./domains/world/navigation": "./src/core-domains/world/navigation/index.js",
     "./domains/world/navigation/landmark-guidance": "./src/core-domains/world/navigation/landmark-guidance/kits/landmark-guidance-kit/index.js",
     "./domains/world/navigation/navmesh": "./src/core-domains/world/navigation/navmesh/kits/navmesh-kit/index.js",
     "./domains/world/navigation/pathfinding": "./src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/index.js",
@@ -51697,7 +51688,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "2a5bfcaad27820b9b520e1d048b4c45a99840e1be03e10b1efeee4992874d95b",
+  "registryHash": "77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -52026,7 +52017,7 @@
     },
     {
       "path": "src/core-domains/authoring/code/kits/code-document-kit/index.js",
-      "sha256": "a8fd2cacdb033f653d00d455fbc4f6c3d7ed5b9d61a06f98a902a98255076cf1"
+      "sha256": "d8696ea936f62ecd35e4a18a2222abd0bb5e9be377c359652b091e9f91d9b15d"
     },
     {
       "path": "src/core-domains/authoring/code/kits/code-document-kit/kit.manifest.js",
@@ -52034,7 +52025,7 @@
     },
     {
       "path": "src/core-domains/authoring/code/kits/code-intelligence-kit/index.js",
-      "sha256": "4f680b32d2c1b08e3492bb4c17f09c06e12b7d560d4cb31aece225c5f4af9d47"
+      "sha256": "7e9553d06a0f10e057abdedda4ad5f5fb96650f0823146bfd9b25a19b6b9ba74"
     },
     {
       "path": "src/core-domains/authoring/code/kits/code-intelligence-kit/kit.manifest.js",
@@ -52254,7 +52245,7 @@
     },
     {
       "path": "src/core-domains/authoring/importing/providers/fbx/decode.js",
-      "sha256": "0b7b77f652a9a5b38fdec57336bddd321d65dd948d9a92c81ef296fa08831e86"
+      "sha256": "2e767cc301a4a00e93226c1c9d9e7365fdbb5b5bb9a712a6f30ddacb5335157a"
     },
     {
       "path": "src/core-domains/authoring/importing/providers/fbx/index.js",
@@ -52282,7 +52273,7 @@
     },
     {
       "path": "src/core-domains/authoring/importing/providers/usdz/decode.js",
-      "sha256": "2c2d2e384324f4aeabcb28d25e61ebd7209560a9af54b33e6d132b7d1296cc6a"
+      "sha256": "d43b689ed51cba7f191fb18556535fda8ad65a98f0a68079938a68e507480a00"
     },
     {
       "path": "src/core-domains/authoring/importing/providers/usdz/index.js",
@@ -52294,7 +52285,7 @@
     },
     {
       "path": "src/core-domains/authoring/importing/services.js",
-      "sha256": "ccc82c9526b5e7819def1a9d401399f0a87ee0947ddfa850a16793b41e8325b7"
+      "sha256": "9f4ec2951eb07e04af3ce8957c20121658a016936330125508e7078c3c0910f4"
     },
     {
       "path": "src/core-domains/authoring/importing/subdomain.manifest.js",
@@ -52358,15 +52349,15 @@
     },
     {
       "path": "src/core-domains/authoring/mesh/bevel.js",
-      "sha256": "7f3dec4ad1fdf89cbba7dfbfee67bee8430af08346733fe4aff07f8a4664ed33"
+      "sha256": "c441252a5b5dd509de70865806e8c98953bb3cefea39e8576d089345d32806c1"
     },
     {
       "path": "src/core-domains/authoring/mesh/evaluate.js",
-      "sha256": "fba5c9c1bc2a5f3715a319d012c2d295ef4d340dc9eae160bcfdd2d11f79e35e"
+      "sha256": "a680ca8635fef32d5bfb6068d4e4bf849231bcc11fe320c430495514f8af7ac1"
     },
     {
       "path": "src/core-domains/authoring/mesh/geometry.js",
-      "sha256": "807851cecdacffb79c31cec921081b397492b907d30b6b394c722316b5b4a162"
+      "sha256": "324ffaa76e63ce4cd2ed53dc43e557be990b22ac1a1cc4a5995d0dd12bed5c6d"
     },
     {
       "path": "src/core-domains/authoring/mesh/index.js",
@@ -52405,6 +52396,10 @@
       "sha256": "ef3ddeb46660085513788fe3459b6e3256f9a42061dd02a7f4129fee71e00da2"
     },
     {
+      "path": "src/core-domains/authoring/mesh/vectors.js",
+      "sha256": "d88dae7ac37c098f673cd60015d2be62344644576979f6db4121c5d6b07c38fb"
+    },
+    {
       "path": "src/core-domains/authoring/modifier/boolean.js",
       "sha256": "5296be9e88688bd18faa206dfd163d7eff388d6fed243ec9a7c1e11cc50a193c"
     },
@@ -52414,7 +52409,7 @@
     },
     {
       "path": "src/core-domains/authoring/modifier/evaluate.js",
-      "sha256": "c4ce83cb25e7a3053b1ec5a1d8c8c8ffb31d17c743316257db13008e5fb7cc98"
+      "sha256": "ba38dcefc376a5042cd4b78de761d2bc8ca39627c19ee321b2c62d8b3ae3bef9"
     },
     {
       "path": "src/core-domains/authoring/modifier/index.js",
@@ -52522,7 +52517,7 @@
     },
     {
       "path": "src/core-domains/authoring/persistence/providers/filesystem/index.js",
-      "sha256": "2a3ec8685efaba88f31f59c3ccc7663f27f38e92ea2742c53b8a2b4ef191353f"
+      "sha256": "c4f3486a6372d90c9e7a221a65b9e75a5603abd3ad3250927b6bfca4eb5fdc59"
     },
     {
       "path": "src/core-domains/authoring/persistence/providers/indexeddb/index.js",
@@ -52534,7 +52529,7 @@
     },
     {
       "path": "src/core-domains/authoring/persistence/services.js",
-      "sha256": "cd70a63a4a20e884a0432c99970d139a2a43bb31953740dd00b9e3c4ba98b320"
+      "sha256": "3bb196179b3761179af2be6174c42e7b72e2256ace9ade59e23b79b067eda47b"
     },
     {
       "path": "src/core-domains/authoring/persistence/subdomain.manifest.js",
@@ -52574,7 +52569,7 @@
     },
     {
       "path": "src/core-domains/authoring/publishing/export/codecs/zip.js",
-      "sha256": "5b03ae9ed598c48903c3967378affa7b51d3f98284ad1cf1b9536a0d12e07757"
+      "sha256": "9ff170707ff3a61970c27a5fed61edee1b4dd86fef25ed76f737dbfacaa795d3"
     },
     {
       "path": "src/core-domains/authoring/publishing/export/contracts/packet.js",
@@ -52674,7 +52669,7 @@
     },
     {
       "path": "src/core-domains/authoring/publishing/services.js",
-      "sha256": "23d6c078f43d26c04f797d82057322fe8adda94beb6247660e1e16ca03395ddf"
+      "sha256": "c7c2ddedf14759811e7f8a1677c3bc5a82d5eec097f35da419354773774eaf64"
     },
     {
       "path": "src/core-domains/authoring/publishing/subdomain.manifest.js",
@@ -52734,7 +52729,7 @@
     },
     {
       "path": "src/core-domains/authoring/sequence/services.js",
-      "sha256": "bde4ac01aeffa4aa3784f015361d5403ab0eebe6ffe6e2fb094bfc83559d2ba1"
+      "sha256": "998a4cc4856a162e0095a918718ff968770c3f9854e67c5c694da8b834146445"
     },
     {
       "path": "src/core-domains/authoring/sequence/subdomain.manifest.js",
@@ -52778,7 +52773,7 @@
     },
     {
       "path": "src/core-domains/authoring/uv/services.js",
-      "sha256": "19046eeb8243a1b881fed46caf56bc5da77667d811c761a91c88c3ebcd4cd9e6"
+      "sha256": "aa84851a181ba62adadae2eec17ea6f2792663e60387d51cd394294ce73242ac"
     },
     {
       "path": "src/core-domains/authoring/uv/subdomain.manifest.js",
@@ -54642,7 +54637,7 @@
     },
     {
       "path": "src/core-domains/camera/adapters/camera-world-occlusion-adapter-kit/index.js",
-      "sha256": "bd4607a26713e012873eec6bdc4a50f717d4be6ee53a7c7b65ac1296f54e2f05"
+      "sha256": "c442ddb0eec8070dcbaec083dcd0f7e8351e4e4bbde3fe53503769ca397f5238"
     },
     {
       "path": "src/core-domains/camera/adapters/camera-world-occlusion-adapter-kit/kit.manifest.js",
@@ -54886,7 +54881,7 @@
     },
     {
       "path": "src/core-domains/compute/host/execution/cpu/javascript/index.js",
-      "sha256": "1d94aea3a0f773cee9e79eafa63af37be0a088425f6d059ebfbf30bb0e8f96d1"
+      "sha256": "77e82ea5a98998a72b51aa40a3cf82225a223331f78860b5026f610e8e53adcc"
     },
     {
       "path": "src/core-domains/compute/host/execution/cpu/native/index.js",
@@ -54966,7 +54961,7 @@
     },
     {
       "path": "src/core-domains/domain-kit.js",
-      "sha256": "573482f783713f16e078ba2c02a1181720e5c30622f2957a438e1713891d97bb"
+      "sha256": "679b00c4ffa648666f6aa0b3d74e714f8a91d81b59ecb9380578757cf6f75012"
     },
     {
       "path": "src/core-domains/domain-manifest.js",
@@ -55030,7 +55025,7 @@
     },
     {
       "path": "src/core-domains/interaction/adapters/occupant-request-adapter-kit/index.js",
-      "sha256": "1a579b10b4dbb5b81739b925f6dc9ca44393e4b0e460ca1eca6c1c8cd82ee920"
+      "sha256": "346131c5902b185b8b8cfe4311a1382925e5967ac0e614bb8beb2f29f5ce2cfe"
     },
     {
       "path": "src/core-domains/interaction/adapters/occupant-request-adapter-kit/kit.manifest.js",
@@ -55050,7 +55045,7 @@
     },
     {
       "path": "src/core-domains/interaction/adapters/request-economy-adapter-kit/index.js",
-      "sha256": "f80b9dbad8ddf5eb82197ef1eb1deda5e8eba3924bd07807eda950145175d274"
+      "sha256": "baadb1eb1271472b0dc494ce4298b48374674ca39790776993c0ed0313e86fc7"
     },
     {
       "path": "src/core-domains/interaction/adapters/request-economy-adapter-kit/kit.manifest.js",
@@ -55070,7 +55065,7 @@
     },
     {
       "path": "src/core-domains/interaction/adapters/transport-request-adapter-kit/index.js",
-      "sha256": "518ab9206b115286cfef6f7a0c565f6dae6f1929cdf75d9803c1c16f1842542c"
+      "sha256": "87c77df07f641a0d7b02186bf8674d8c47476efe18d865e1c89ba529ba2bd3a9"
     },
     {
       "path": "src/core-domains/interaction/adapters/transport-request-adapter-kit/kit.manifest.js",
@@ -56158,7 +56153,7 @@
     },
     {
       "path": "src/core-domains/physics/constraints/constraints-contracts.js",
-      "sha256": "e4dbc1ca5c977bd32a3e28ba8eafb2b863d4017eab8e518757aefbcf52f022c6"
+      "sha256": "74e2bb8ea7cd8bf23e4c9e82c9a7ed0733bc9d11c49356ae1a786e00b8b17fe2"
     },
     {
       "path": "src/core-domains/physics/constraints/constraints-manifests.js",
@@ -56398,7 +56393,7 @@
     },
     {
       "path": "src/core-domains/physics/contracts/portable-value.js",
-      "sha256": "08095d3a6567ff72760935e295a2154084a7a9086d9fcbb3f36201aef3f3a569"
+      "sha256": "3fabfc736baaab37af491b372987589eb4aa4033b4d26f8ced53547751016e73"
     },
     {
       "path": "src/core-domains/physics/contracts/subdomain.manifest.js",
@@ -56406,7 +56401,7 @@
     },
     {
       "path": "src/core-domains/physics/detection/detection-algorithms.js",
-      "sha256": "f21691069c9b7492809cf0e0e70b6f64419cd01c9081633c13482651a6cd458b"
+      "sha256": "8116cef0005c667259a73ec55351077dae644c7854372afa61868faa00c011fa"
     },
     {
       "path": "src/core-domains/physics/detection/detection-contracts.js",
@@ -57354,7 +57349,7 @@
     },
     {
       "path": "src/core-domains/render/contracts/portable-value.js",
-      "sha256": "0d016ddbe89579c720562b1b12c0f5280c5785cfe5c9c7cc0a1ac9613049cc5b"
+      "sha256": "b6d5bb93286ed35299f84610192f77b745a978a136d157d5123c5a236ff85295"
     },
     {
       "path": "src/core-domains/render/contracts/subdomain.manifest.js",
@@ -58342,7 +58337,7 @@
     },
     {
       "path": "src/core-domains/simulation/adapters/facility-economy-adapter-kit/index.js",
-      "sha256": "170fa301bd77519b5e55494de139a37323f22be1b24e7a6d944914aede47acb4"
+      "sha256": "d1cd6eb48f40aff2b5c7dc031a93b8da2200ad94655768480b6a0fba2eb0374b"
     },
     {
       "path": "src/core-domains/simulation/adapters/facility-economy-adapter-kit/kit.manifest.js",
@@ -58362,7 +58357,7 @@
     },
     {
       "path": "src/core-domains/simulation/adapters/lifecycle-economy-adapter-kit/index.js",
-      "sha256": "a23d3936856a0a271878d5cb0b8a77b677fab7cbb18817bf5fde8db7d4116a83"
+      "sha256": "ea32c5cfc1a2f6125b262b08c525a67be40f3cc3e58bd346c9ff76489c2b723c"
     },
     {
       "path": "src/core-domains/simulation/adapters/lifecycle-economy-adapter-kit/kit.manifest.js",
@@ -58382,7 +58377,7 @@
     },
     {
       "path": "src/core-domains/simulation/adapters/lifecycle-facility-adapter-kit/index.js",
-      "sha256": "274a6a92d393f4131c40bd143daedad5f370901ff3b128e3ef067c4c49e022ca"
+      "sha256": "90adf75ca2485da962fb75c0f346d36f38e4d0a1b3fa6effcbf325aef2162489"
     },
     {
       "path": "src/core-domains/simulation/adapters/lifecycle-facility-adapter-kit/kit.manifest.js",
@@ -58402,7 +58397,7 @@
     },
     {
       "path": "src/core-domains/simulation/adapters/locomotion-contact-response-adapter-kit/index.js",
-      "sha256": "5030aa40aafcc13718c157f565ed150d0bb851ce5027ea4d57a217dcc1fcca47"
+      "sha256": "0030511a6d68f2aa322b7cd5f90445b485fc23f73b9777562c0f8de7ecbcb95c"
     },
     {
       "path": "src/core-domains/simulation/adapters/locomotion-contact-response-adapter-kit/kit.manifest.js",
@@ -58422,7 +58417,7 @@
     },
     {
       "path": "src/core-domains/simulation/adapters/vehicle-water-response-adapter-kit/index.js",
-      "sha256": "3fbaee646b33d13c72088043a92ae7d541536f188f7011e7454e4a217c22ce5a"
+      "sha256": "12461eee4fd35ecea0ad4617c40e026be96c9f14aed7426f95484156e46fb867"
     },
     {
       "path": "src/core-domains/simulation/adapters/vehicle-water-response-adapter-kit/kit.manifest.js",
@@ -58438,7 +58433,7 @@
     },
     {
       "path": "src/core-domains/simulation/domain.manifest.js",
-      "sha256": "bdad3ff5cba550aa541d20c2a9fc13822a6a14b116a484ee87b3b782636c3e91"
+      "sha256": "d7ca3fe8021546b2bbacd586f56f1415cd6a3313e0df18dfb30672d97da953e3"
     },
     {
       "path": "src/core-domains/simulation/economy/accounts/index.js",
@@ -58766,11 +58761,11 @@
     },
     {
       "path": "src/core-domains/simulation/physics/kits/physics-kit/index.js",
-      "sha256": "3aea91c78d7298b6014ad78cd92fa7a72b14cc93ef67d4abb5d65c4a4eb44a50"
+      "sha256": "6dc4582ec082c58ed4a779a933f37e0a360f2e1e6077078711f4a124600fab8c"
     },
     {
       "path": "src/core-domains/simulation/physics/kits/physics-kit/provider.js",
-      "sha256": "15d83edd92afd75e2317bee8fc0e0662bbbd802b9aef191444eac3dba5d7304a"
+      "sha256": "037d20f47244f20e1544d6bdd98fd61b0dc33e3b71a8a81bbc4d61d16d5f5823"
     },
     {
       "path": "src/core-domains/simulation/physics/world-contact/index.js",
@@ -59014,7 +59009,7 @@
     },
     {
       "path": "src/core-domains/world/domain.manifest.js",
-      "sha256": "a770fb4a8736f6691851a012c6c25745815fcad63728f60730b4fb452d0b5ea9"
+      "sha256": "c35154bb2a4e63ab84390ad3828377f176959fac85db55880c5571c8c71bab53"
     },
     {
       "path": "src/core-domains/world/generation/index.js",
@@ -59531,6 +59526,10 @@
     {
       "path": "src/foundation/index.js",
       "sha256": "2ac5b7255c7c716b5e244437f942c958cfeead76ff42d3eff6f824b1960ca9b3"
+    },
+    {
+      "path": "src/foundation/portable-value.js",
+      "sha256": "6ca17e9cd9cd403c0da2bbb68229b4cb92012f2c1636d8c30ccdcb183aef9a95"
     },
     {
       "path": "src/foundation/progress-timer.js",

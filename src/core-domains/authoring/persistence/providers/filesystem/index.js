@@ -1,5 +1,4 @@
-import { asBytes, digest, safePath, fail, jsonBytes, text, abort } from '../../../contracts/io.js';
-import { packageManifest } from '../../project-package.js';
+import { asBytes, digest, safePath, fail, jsonBytes, abort } from '../../../contracts/io.js';
 const PACKAGE_BYTES=512*1024*1024,OBJECT_BYTES=256*1024*1024;
 /** Node-only implementation, loaded on demand; importing Authoring never imports Node modules. */
 export function createFilesystemAuthoringStorageProvider(){return {

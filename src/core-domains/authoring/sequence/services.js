@@ -5,7 +5,6 @@ import {
 } from "nexusengine/domains/runtime/sequence";
 import {
   registerDocumentService,
-  typedDocument,
 } from "../contracts/services.js";
 import {
   authoringError as error,

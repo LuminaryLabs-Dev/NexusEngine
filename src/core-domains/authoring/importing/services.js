@@ -4,7 +4,7 @@ import { createFBXAuthoringImportProvider } from './providers/fbx/index.js';
 import { createUSDZAuthoringImportProvider } from './providers/usdz/index.js';
 import { createOBJAuthoringImportProvider } from './providers/obj/index.js';
 import { sceneToDocuments } from './scene-documents.js';
-import { requireFields, requireText, canonical, hash } from '../contracts/value.js';
+import { requireFields, requireText, hash } from '../contracts/value.js';
 import { asBytes, resourcesOf, digest, abort, fail, record, issue, report, jsonBytes } from '../contracts/io.js';
 export const installImportRegistry=ctx=>createProviderRegistry(ctx.kitId,[createGLBAuthoringImportProvider(),createFBXAuthoringImportProvider(),createUSDZAuthoringImportProvider(),createOBJAuthoringImportProvider()],['decode'],ctx);
 export function installImportValidation({project}){return {validate(plan){

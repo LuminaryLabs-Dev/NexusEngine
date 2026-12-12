@@ -90,3 +90,27 @@ assert.equal(createOpenGLComputeContract().backend, "opengl");
 assert.equal(createNativeComputeContract().backend, "native");
 
 console.log("core compute provider-neutral domain smoke ok");
+
+{
+  const { createWorkerComputeProvider } = await import("../../src/core-domains/compute/host/execution/cpu/javascript/index.js");
+  const listeners = new Map();
+  const sent = [];
+  const worker = {
+    addEventListener(name, callback) { listeners.set(name, callback); },
+    removeEventListener(name, callback) { assert.equal(listeners.get(name), callback); listeners.delete(name); },
+    postMessage(message) { sent.push(message); }
+  };
+  const cpu = createWorkerComputeProvider({ worker, timeoutMs: 500 });
+  const first = cpu.executeGraph({});
+  cpu.reset();
+  await assert.rejects(first, /reset/);
+  const second = cpu.executeGraph({});
+  assert.notEqual(sent[0].requestId, sent[1].requestId);
+  for (const [i, message] of sent.entries()) listeners.get("message")({ data: { requestId: message.requestId, result: i } });
+  assert.equal(await second, 1);
+  await assert.rejects(cpu.executeGraph({ invalid() {} }), /portable/);
+  const third = cpu.executeGraph({});
+  cpu.dispose();
+  await assert.rejects(third, /disposed/);
+  assert.equal(listeners.size, 0);
+}

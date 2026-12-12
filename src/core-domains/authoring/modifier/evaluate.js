@@ -1,7 +1,6 @@
 import { createAuthoringSurfaceQuery } from "../mesh/surface-query.js";
 import {
   normalizeAuthoringMesh,
-  triangulateAuthoringPolygon,
 } from "../mesh/geometry.js";
 import { meshEdges, meshEdgeId, remapAuthoringMesh } from "../mesh/topology.js";
 import { subdivideAuthoringMesh } from "./subdivision.js";
@@ -9,8 +8,6 @@ import {
   vadd,
   vsub,
   vmul,
-  vdot,
-  vcross,
   vunit,
   evaluateAuthoringMesh,
 } from "../mesh/evaluate.js";

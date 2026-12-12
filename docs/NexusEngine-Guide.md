@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.4`<br>
-Core registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb`<br>
-Guide content SHA-256: `30c3924f30eecad7c2ff1e47bb8c500642e2a7419dda2f02a70c2c7cf47f6ce6`
+Core registry SHA-256: `77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8`<br>
+Guide content SHA-256: `7f98792dcf09af489c88c8fe19a0e981848f1f3fb465ed29aa92f79555f94fa2`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -570,8 +570,25 @@ An independent Three GLTFLoader renders the resulting bytes and samples animatio
 A validator warning remains visible in the receipt; it is not discarded.
 
 The packet/source revision check runs again at publication. Stale output is not
-committed as current output. Cancellation cleans staging directories. FBX and
-arbitrary Blender node compatibility are not implemented format profiles.
+committed as current output. Cancellation cleans staging directories. Native FBX export writes binary 7400,
+including typed properties, authored corner normals and a complete footer.
+FBX import reads bounded binary and ASCII 7.x containers through the same
+semantic profile, preserving authored normals when supplied. Supported axes are
+Y-up with X coordinate and Z front axes; the +X/+Z source profile composes one
+180-degree Y rotation into the Engine frame. Both horizontal axis signs differ
+from the Engine export profile; treating this as a single-axis reflection is incorrect. Unsupported axis
+signs, pivots and invalid faces fail explicitly. Consumer coordinate conversion
+must be included when comparing world positions and normals. Match consumer
+welding settings before judging attribute fidelity.
+
+Project requests, snapshots and history can reuse validated immutable mesh data;
+mutable inputs remain copied. Filesystem history weakly references live immutable
+content while still verifying stored hashes before every read. This does not
+remove the import-byte, Core mesh, selection or decimation limits. Filesystem
+packages enforce the same 512 MiB total read/write budget and a 256 MiB
+per-object budget before publishing their manifest. Large imports
+and saved-project readback require independent resource measurements.
+Arbitrary Blender node compatibility is not an implemented format profile.
 
 ## Sequences and durable hosts
 
@@ -608,6 +625,16 @@ checks source revisions before committing a derived mesh or image. Large derived
 image edits checkpoint directly when they exceed the journal frame profile.
 Closing a host cancels its workers. These are resource budgets, not an operating
 system security sandbox.
+
+## Composable creative Authoring harnesses
+
+The optional `n:authoring:design`, `n:authoring:art`, `n:authoring:interaction`,
+and `n:authoring:craft` Kits expose source-bound creative planning, inspection
+criteria and review contracts without installing agents by default. Optional
+Agent Loop adapters execute them through authorized production-host operations;
+reviews are not automatically approved by tool receipts. See
+[Four composable Authoring harnesses](authoring-harnesses.md) for exact
+installation, composition and evidence boundaries.
 
 ## Proofs and reproducible examples
 
@@ -1373,7 +1400,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb`
+Registry SHA-256: `77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1392,6 +1419,11 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 - `n:authoring`: Own canonical headless creation, import, editing, validation, persistence and publishing with default format implementations.
 - `n:authoring:code`: Own editable code documents and revision-bound language intelligence contracts.
 - `n:authoring:code:intelligence`: Own revision-bound language service requests.
+- `n:authoring:design`: Define layout, intent and reusable scene structures using existing native Authoring operations.
+- `n:authoring:art`: Select modeling approaches and review editable visual assets using existing native Authoring operations.
+- `n:authoring:interaction`: Define interaction behavior and scenario acceptance using existing native Authoring operations.
+- `n:authoring:craft`: Coordinate discipline quality and targeted revision directions using existing native Authoring operations.
+- `n:authoring:agent`: Provide evidence-driven Authoring guidance to goal-bound Workers.
 - `n:authoring:create`: Own canonical create operations, default providers, diagnostics and source-safe lifecycle.
 - `n:authoring:importing`: Own canonical importing operations, default providers, diagnostics and source-safe lifecycle.
 - `n:authoring:persistence`: Own canonical persistence operations, default providers, diagnostics and source-safe lifecycle.
@@ -1544,7 +1576,7 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 - `n:runtime:sequence:schedule`: Own deterministic elapsed-time schedules and occurrence records.
 - `n:runtime:data:observation`: Own bounded portable committed observation history and provenance.
 - `n:simulation`: Own deterministic simulation objectives, resources, hazards, pressure, checkpoints, timers, and resolution contracts.
-- `n:simulation:physics`: Own backend-neutral physical bodies, colliders, contacts, constraints, queries, and provider contracts.
+- `n:simulation:physics`: Adapt legacy simulation descriptors and queries to validated Physics providers.
 - `n:simulation:physics:articulated`: Own articulated body topology, joint dynamics inputs, and backend-neutral articulation state.
 - `n:simulation:motion`: Own intent-to-motion descriptors, movement modes, trajectories, velocity state, movement policies, and deterministic pose solving.
 - `n:simulation:motion:articulated`: Own target poses, joint limits, articulation motion plans, and drive requests.
@@ -1592,7 +1624,7 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 
 # Core Dependency Table
 
-Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb`
+Registry SHA-256: `77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1613,6 +1645,11 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `n:authoring` | `n:runtime` | - |
 | `n:authoring:code` | `n:authoring:project` | - |
 | `n:authoring:code:intelligence` | `authoring:code-document` | - |
+| `n:authoring:design` | `n:authoring:project` | - |
+| `n:authoring:art` | `n:authoring:project` | - |
+| `n:authoring:interaction` | `n:authoring:project` | - |
+| `n:authoring:craft` | `n:authoring:project` | - |
+| `n:authoring:agent` | `n:authoring:project` | - |
 | `n:authoring:create` | `n:authoring:project` | - |
 | `n:authoring:importing` | `n:authoring:project` | - |
 | `n:authoring:persistence` | `n:authoring:project` | - |
@@ -1815,7 +1852,7 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb`
+Registry SHA-256: `77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8`
 
 ## Domains
 
@@ -1838,6 +1875,11 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `n:authoring` | - | Own canonical headless creation, import, editing, validation, persistence and publishing with default format implementations. | stable-candidate |
 | `n:authoring:code` | `n:authoring` | Own editable code documents and revision-bound language intelligence contracts. | stable-candidate |
 | `n:authoring:code:intelligence` | `n:authoring:code` | Own revision-bound language service requests. | stable-candidate |
+| `n:authoring:design` | `n:authoring` | Define layout, intent and reusable scene structures using existing native Authoring operations. | stable-candidate |
+| `n:authoring:art` | `n:authoring` | Select modeling approaches and review editable visual assets using existing native Authoring operations. | stable-candidate |
+| `n:authoring:interaction` | `n:authoring` | Define interaction behavior and scenario acceptance using existing native Authoring operations. | stable-candidate |
+| `n:authoring:craft` | `n:authoring` | Coordinate discipline quality and targeted revision directions using existing native Authoring operations. | stable-candidate |
+| `n:authoring:agent` | `n:authoring` | Provide evidence-driven Authoring guidance to goal-bound Workers. | stable-candidate |
 | `n:authoring:create` | `n:authoring` | Own canonical create operations, default providers, diagnostics and source-safe lifecycle. | stable-candidate |
 | `n:authoring:importing` | `n:authoring` | Own canonical importing operations, default providers, diagnostics and source-safe lifecycle. | stable-candidate |
 | `n:authoring:persistence` | `n:authoring` | Own canonical persistence operations, default providers, diagnostics and source-safe lifecycle. | stable-candidate |
@@ -1990,7 +2032,7 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `n:runtime:sequence:schedule` | `n:runtime:sequence` | Own deterministic elapsed-time schedules and occurrence records. | stable-candidate |
 | `n:runtime:data:observation` | `n:runtime:data` | Own bounded portable committed observation history and provenance. | stable-candidate |
 | `n:simulation` | - | Own deterministic simulation objectives, resources, hazards, pressure, checkpoints, timers, and resolution contracts. | stable-candidate |
-| `n:simulation:physics` | `n:simulation` | Own backend-neutral physical bodies, colliders, contacts, constraints, queries, and provider contracts. | stable-candidate |
+| `n:simulation:physics` | `n:simulation` | Adapt legacy simulation descriptors and queries to validated Physics providers. | stable-candidate |
 | `n:simulation:physics:articulated` | `n:simulation:physics` | Own articulated body topology, joint dynamics inputs, and backend-neutral articulation state. | stable-candidate |
 | `n:simulation:motion` | `n:simulation` | Own intent-to-motion descriptors, movement modes, trajectories, velocity state, movement policies, and deterministic pose solving. | stable-candidate |
 | `n:simulation:motion:articulated` | `n:simulation:motion` | Own target poses, joint limits, articulation motion plans, and drive requests. | stable-candidate |
@@ -2049,6 +2091,11 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `asset-registry-kit` | `n:asset` | `nexusengine/domains/asset/registry` | Resolve asset manifests and bundles through content-addressed provider jobs. |
 | `code-document-kit` | `n:authoring:code` | `nexusengine/domains/authoring/code/code-document` | Own revisioned source-code document operations. |
 | `code-intelligence-kit` | `n:authoring:code:intelligence` | `nexusengine/domains/authoring/code/code-intelligence` | Own revision-bound language intelligence requests and proposed edits. |
+| `authoring-design-kit` | `n:authoring:design` | `nexusengine/domains/authoring/design` | Define layout, intent and reusable scene structures. |
+| `authoring-art-kit` | `n:authoring:art` | `nexusengine/domains/authoring/art` | Select modeling approaches and review editable visual assets. |
+| `authoring-interaction-kit` | `n:authoring:interaction` | `nexusengine/domains/authoring/interaction` | Define interaction behavior and scenario acceptance. |
+| `authoring-craft-kit` | `n:authoring:craft` | `nexusengine/domains/authoring/craft` | Coordinate discipline quality and targeted revision directions. |
+| `authoring-agent-kit` | `n:authoring:agent` | `nexusengine/domains/authoring/agent` | Provide evidence-driven methods and review contracts to Authoring Workers. |
 | `authoring-create-service-kit` | `n:authoring:create` | `nexusengine/domains/authoring/create/create-service` | Route creation requests to existing typed Project operations without owning duplicate content. |
 | `authoring-import-registry-kit` | `n:authoring:importing` | `nexusengine/domains/authoring/importing/import-registry` | Own trusted canonical importer discovery and provider selection. |
 | `authoring-import-validation-kit` | `n:authoring:importing` | `nexusengine/domains/authoring/importing/import-validation` | Validate a complete staged canonical import against the existing Project writer. |
@@ -2386,7 +2433,7 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `schedule-kit` | `n:runtime:sequence:schedule` | `nexusengine/domains/runtime/sequence/schedule` | Advance deterministic repeatable and one-shot elapsed-time schedules without losing residual time. |
 | `observation-history-kit` | `n:runtime:data:observation` | `nexusengine/domains/runtime/data/observation` | Retain bounded committed portable observations with deterministic identity and replay checks. |
 | `simulation-state-kit` | `n:simulation` | `nexusengine/domains/simulation/runtime` | Manage deterministic simulation objectives, resources, hazards, timers, and resolution receipts. |
-| `simulation-physics-contract-kit` | `n:simulation:physics` | `nexusengine/domains/simulation/physics` | Describe physical bodies, colliders, contacts, constraints, queries, and provider boundaries. |
+| `simulation-physics-contract-kit` | `n:simulation:physics` | `nexusengine/domains/simulation/physics` | Adapt simulation descriptors and queries to the canonical Physics provider contract. |
 | `articulated-physics-kit` | `n:simulation:physics:articulated` | `nexusengine/domains/simulation/physics/articulated` | Manage backend-neutral articulated body topology and joint dynamics state. |
 | `motion-contract-kit` | `n:simulation:motion` | `nexusengine/domains/simulation/motion` | Manage intent-to-motion descriptors, trajectories, velocity state, and movement policies. |
 | `two-bone-ik-kit` | `n:simulation:motion` | `nexusengine/domains/simulation/motion/two-bone-ik` | Solve deterministic two-bone inverse-kinematics poses. |
@@ -2444,24 +2491,26 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07ebb`
+Registry SHA-256: `77ce990dbdcbb17e79d1148d13e6986bb1cdae52902ffeaf881f22df6742a6d8`
 
-- Source modules: 1829
-- Manifest-proven public atoms: 399
-- Manifest-owned internal modules: 1356
-- Root contract modules: 26
-- Optional provider modules: 48
+- Source modules: 1865
+- Manifest-proven public atoms: 404
+- Manifest-owned internal modules: 1382
+- Root contract modules: 27
+- Optional provider modules: 52
 - Unreviewed modules: 0
 - Violations: 0
 
 | Path | Owner | Review | Destination |
 | --- | --- | --- | --- |
+| `kits/agent/loop-host/authoring-steps.mjs` | `n:agent:loop` | optional-provider-kit | NexusEngine optional Agent loop host |
 | `kits/agent/loop-host/index.mjs` | `n:agent:loop` | optional-provider-kit | NexusEngine optional Agent loop host |
 | `kits/agent/loop-host/production-bridge.mjs` | `n:agent:loop` | optional-provider-kit | NexusEngine optional Agent loop host |
 | `kits/agent/loop-host/providers/openai-compatible.mjs` | `n:agent:loop` | optional-provider-kit | NexusEngine optional Agent loop host |
 | `kits/agent/loop-host/providers/typesafe.mjs` | `n:agent:loop` | optional-provider-kit | NexusEngine optional Agent loop host |
 | `kits/agent/loop-host/storage.mjs` | `n:agent:loop` | optional-provider-kit | NexusEngine optional Agent loop host |
 | `kits/agent/loop-host/worker.mjs` | `n:agent:loop` | optional-provider-kit | NexusEngine optional Agent loop host |
+| `kits/agent/production/authoring-harnesses/index.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/authoring-recipes.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/blockout-recipes.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/cli.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
@@ -2473,6 +2522,7 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `kits/agent/production/server.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/storage.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/visual-inspection.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
+| `kits/agent/production/worker.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/authoring/storage/indexeddb/index.js` | `n:authoring:persistence` | optional-provider-kit | NexusEngine optional IndexedDB storage host |
 | `kits/build/language-toolchains-kit/index.js` | `n:build` | optional-provider-kit | NexusEngine optional Language toolchain providers |
 | `kits/catalog.js` | `n:composition` | root-contract | NexusEngine optional Kit catalog |
@@ -2488,6 +2538,7 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `kits/render/graphics-language-kit/index.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/manifest.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/material.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/native-tiles.mjs` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/provider.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/runtime/artifacts/nexusgl.mjs` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/runtime/loader.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
@@ -2546,7 +2597,9 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `src/core-domains/agent/loop/kits/planning-loop-kit/index.js` | `n:agent` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/agent/loop/kits/self-propagation-loop-kit/index.js` | `n:agent` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/agent/loop/kits/validation-loop-kit/index.js` | `n:agent` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/agent/loop/runner.js` | `n:agent` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/agent/loop/step/index.js` | `n:agent` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/agent/worker/context.js` | `n:agent` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/agent/worker/index.js` | `n:agent` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/agent/worker/worker.js` | `n:agent` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/asset/domain.manifest.js` | `n:asset` | manifest-owned-internal | NexusEngine Core |
@@ -2555,11 +2608,20 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `src/core-domains/asset/kits/asset-kit/descriptors.js` | `n:asset` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/asset/kits/asset-kit/index.js` | `n:asset` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/asset/kits/asset-kit/provider.js` | `n:asset` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/agent/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/authoring/agent/kits/authoring-agent-kit/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/agent/kits/authoring-agent-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/agent/services.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/agent/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/animation/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/animation/kits/authoring-animation-service-kit/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/authoring/animation/kits/authoring-animation-service-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/animation/services.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/animation/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/art/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/authoring/art/kits/authoring-art-kit/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/art/kits/authoring-art-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/art/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/assembly/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -2581,6 +2643,8 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `src/core-domains/authoring/code/services.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/code/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/contracts/capabilities.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/contracts/creative-harness.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/contracts/harness.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/contracts/io-kit.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/contracts/io.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/contracts/ledger.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -2590,6 +2654,10 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `src/core-domains/authoring/contracts/tool-schema.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/contracts/transforms.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/contracts/value.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/craft/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/authoring/craft/kits/authoring-craft-kit/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/craft/kits/authoring-craft-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/craft/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/create/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/create/kits/authoring-create-service-kit/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/authoring/create/kits/authoring-create-service-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -2600,6 +2668,10 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `src/core-domains/authoring/curve/kits/authoring-curve-service-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/curve/services.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/curve/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/design/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/authoring/design/kits/authoring-design-kit/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/design/kits/authoring-design-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/design/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/domain-composition/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/domain-composition/kits/authoring-domain-composition-service-kit/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/authoring/domain-composition/kits/authoring-domain-composition-service-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -2634,6 +2706,10 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `src/core-domains/authoring/importing/services.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/importing/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/interaction/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/authoring/interaction/kits/authoring-interaction-kit/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/interaction/kits/authoring-interaction-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/interaction/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/io-kits.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/io.manifests.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/kits/authoring-domain-contract-kit/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
@@ -2655,6 +2731,7 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `src/core-domains/authoring/mesh/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/surface-query.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/topology.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/mesh/vectors.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/modifier/boolean.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/modifier/decimation.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/modifier/evaluate.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -2671,6 +2748,7 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `src/core-domains/authoring/paint/services.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/paint/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/persistence/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/persistence/json-chunks.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/persistence/kits/authoring-load-kit/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/authoring/persistence/kits/authoring-load-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/persistence/kits/authoring-persistence-service-kit/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
@@ -2681,6 +2759,7 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `src/core-domains/authoring/persistence/kits/authoring-save-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/persistence/kits/authoring-storage-provider-registry-kit/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/authoring/persistence/kits/authoring-storage-provider-registry-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/persistence/package-reader.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/persistence/project-package.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/persistence/providers/filesystem/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/persistence/providers/indexeddb/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -2966,6 +3045,7 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `src/core-domains/build/source/kits/source-fingerprint-kit/state.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/source/subdomain.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/subdomain-manifests.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/android-package.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/android-xr/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/android-xr/kits/android-xr-target-kit/contracts.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/android-xr/kits/android-xr-target-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
@@ -3037,11 +3117,13 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `src/core-domains/build/toolchain/kits/process-execution-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/process-execution-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/process-execution-kit/state.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/toolchain/kits/toolchain-discovery-kit/android-profile.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-discovery-kit/contracts.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-discovery-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-discovery-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-discovery-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-discovery-kit/state.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/toolchain/kits/toolchain-provision-kit/android-sdk.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-provision-kit/contracts.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-provision-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-provision-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -4276,6 +4358,7 @@ Registry SHA-256: `fd877aba917a79166b17b0a18d9edbcdc65f8c67ab941aada12f1724abd07
 | `src/foundation/deterministic-replay.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/idempotency-ledger.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/index.js` | `engine-foundation` | root-contract | NexusEngine foundation |
+| `src/foundation/portable-value.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/progress-timer.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/promotion-guard.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/seeded-random.js` | `engine-foundation` | root-contract | NexusEngine foundation |

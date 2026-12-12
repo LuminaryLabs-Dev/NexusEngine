@@ -11,7 +11,6 @@ import {
   normalizeDetectionBounds,
   normalizeDetectionInput,
   normalizeDetectionProxy,
-  normalizeDetectionShape,
   normalizeDetectionVector,
   requireDetectionInteger,
   requireDetectionNumber

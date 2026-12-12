@@ -80,32 +80,41 @@ export function createJavaScriptComputeProvider(config = {}) {
 }
 
 export function createWorkerComputeProvider(config = {}) {
-  let worker = config.worker ?? null;
+  let worker = null;
+  let suppliedWorker = config.worker;
   let requestSequence = 0;
   const pending = new Map();
   const timeoutMs = Number(config.timeoutMs ?? 30000);
 
+  function onMessage(event) {
+    const message = event.data ?? {};
+    const entry = pending.get(message.requestId);
+    if (!entry) return;
+    clearTimeout(entry.timeout);
+    pending.delete(message.requestId);
+    if (message.error) entry.reject(new Error(String(message.error)));
+    else entry.resolve(message.result ?? message);
+  }
+
+  function rejectPending(error) {
+    const reason = error instanceof Error ? error : new Error(String(error?.message ?? error));
+    for (const entry of pending.values()) {
+      clearTimeout(entry.timeout);
+      entry.reject(reason);
+    }
+    pending.clear();
+  }
+
   function ensureWorker() {
     if (worker) return worker;
-    if (typeof config.workerFactory === "function") worker = config.workerFactory();
+    if (suppliedWorker) {
+      worker = suppliedWorker;
+      suppliedWorker = null;
+    } else if (typeof config.workerFactory === "function") worker = config.workerFactory();
     else if (config.workerUrl && typeof Worker !== "undefined") worker = new Worker(config.workerUrl, { type: "module" });
     if (!worker) throw new Error("Worker compute provider requires worker, workerFactory, or workerUrl.");
-    worker.addEventListener?.("message", (event) => {
-      const message = event.data ?? {};
-      const entry = pending.get(message.requestId);
-      if (!entry) return;
-      clearTimeout(entry.timeout);
-      pending.delete(message.requestId);
-      if (message.error) entry.reject(new Error(String(message.error)));
-      else entry.resolve(message.result ?? message);
-    });
-    worker.addEventListener?.("error", (error) => {
-      for (const entry of pending.values()) {
-        clearTimeout(entry.timeout);
-        entry.reject(error instanceof Error ? error : new Error(String(error?.message ?? error)));
-      }
-      pending.clear();
-    });
+    worker.addEventListener?.("message", onMessage);
+    worker.addEventListener?.("error", rejectPending);
     return worker;
   }
 
@@ -129,15 +138,24 @@ export function createWorkerComputeProvider(config = {}) {
           reject(new Error(`Worker compute request ${requestId} timed out.`));
         }, timeoutMs);
         pending.set(requestId, { resolve, reject, timeout });
-        target.postMessage({ type: "nexus-compute-execute", requestId, request: portableClone(request) });
+        try {
+          target.postMessage({ type: "nexus-compute-execute", requestId, request: portableClone(request) });
+        } catch (error) {
+          clearTimeout(timeout);
+          pending.delete(requestId);
+          reject(error);
+        }
       });
     },
-    reset() { requestSequence = 0; },
+    // Never reuse request IDs. Delayed replies can arrive after reset.
+    reset() { rejectPending(new Error("Worker compute provider reset.")); },
     dispose() {
-      for (const entry of pending.values()) clearTimeout(entry.timeout);
-      pending.clear();
-      worker?.terminate?.();
-      worker = null;
+      rejectPending(new Error("Worker compute provider disposed."));
+      const target = worker ?? suppliedWorker;
+      worker = suppliedWorker = null;
+      target?.removeEventListener?.("message", onMessage);
+      target?.removeEventListener?.("error", rejectPending);
+      target?.terminate?.();
     }
   };
 }

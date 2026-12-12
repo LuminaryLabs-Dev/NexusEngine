@@ -1,5 +1,5 @@
-import { decodeFBXTree, child, children, value, properties } from '../../../publishing/export/codecs/fbx-binary.js';
-import { decodePNG, srgbToLinear } from './texture-helpers.js';
+import { decodeFBXTree, children, value, properties } from '../../../publishing/export/codecs/fbx-binary.js';
+import { decodePNG } from './texture-helpers.js';
 import { eulerToQuat } from '../../../publishing/export/providers/fbx/encode.js';
 import { decompose } from '../glb/decode.js';
 import { normalizeTransform, transformMatrix, multiplyMatrix, inverseMatrix, identityMatrix } from '../../../contracts/transforms.js';

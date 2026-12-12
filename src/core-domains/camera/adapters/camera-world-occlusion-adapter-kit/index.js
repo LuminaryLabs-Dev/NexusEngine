@@ -1,5 +1,4 @@
 import { createDomainKit } from "../../../domain-kit.js";
-import { constrainCameraDescriptor } from "./contracts.js";
 import { createCameraWorldOcclusionServices } from "./services.js";
 import { createCameraWorldOcclusionState } from "./state.js";
 

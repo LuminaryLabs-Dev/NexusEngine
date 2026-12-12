@@ -246,11 +246,18 @@ export function createDomainKit(config = {}) {
         getState,
         applyCommand,
         getSnapshot() {
-          return clone(getState());
+          return getState();
         },
         loadSnapshot(snapshot = {}) {
           if (!isObject(snapshot)) throw new TypeError(`${domain} snapshot must be an object.`);
-          const next = { ...createState(stateConfig), ...cloneSerializableState(snapshot) };
+          const baseline = createState(stateConfig);
+          const incoming = cloneSerializableState(snapshot);
+          for (const field of ["id", "domain"]) {
+            if (Object.hasOwn(incoming, field) && incoming[field] !== baseline[field]) {
+              throw new TypeError(`${domain} snapshot ${field} mismatch.`);
+            }
+          }
+          const next = { ...baseline, ...incoming };
           return setState(next, "snapshotLoaded");
         },
         reset(payload = {}) {

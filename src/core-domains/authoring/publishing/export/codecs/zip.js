@@ -1,5 +1,5 @@
 import { asBytes, concat, safePath, fail, text, utf8 } from '../../../contracts/io.js';
-import { crc32, inflateBounded } from './png.js';
+import { crc32 } from './png.js';
 export function encodeUSDZ(entries){
  const local=[],central=[];let offset=0;
  for(const [name,value] of Object.entries(entries)){

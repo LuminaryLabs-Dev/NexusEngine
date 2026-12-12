@@ -4,21 +4,8 @@ import {
 } from "./geometry.js";
 import { meshEdges } from "./topology.js";
 import { authoringError as error, requireNumber } from "../contracts/value.js";
-export const vadd = (a, b) => a.map((n, i) => n + b[i]);
-export const vsub = (a, b) => a.map((n, i) => n - b[i]);
-export const vmul = (a, s) => a.map((n) => n * s);
-export const vdot = (a, b) => a.reduce((n, v, i) => n + v * b[i], 0);
-export const vcross = (a, b) => [
-  a[1] * b[2] - a[2] * b[1],
-  a[2] * b[0] - a[0] * b[2],
-  a[0] * b[1] - a[1] * b[0],
-];
-export function vunit(a) {
-  const n = Math.hypot(...a);
-  if (n < 1e-12)
-    throw error("AUTHORING_DEGENERATE_VECTOR", "Cannot normalize zero vector.");
-  return vmul(a, 1 / n);
-}
+import { vadd, vsub, vmul, vdot, vcross, vunit } from "./vectors.js";
+export { vadd, vsub, vmul, vdot, vcross, vunit };
 export function evaluateAuthoringMesh(
   input,
   { smooth = true, sharpAngle = Math.PI / 3 } = {},
@@ -46,12 +33,13 @@ export function evaluateAuthoringMesh(
   const adjacent = new Map(mesh.vertices.map((v) => [v.id, new Map()]));
   for (const f of mesh.faces)
     for (const id of f.vertices) adjacent.get(id).set(f.id, new Set());
+  const threshold = Math.cos(sharpAngle) - 1e-10;
   for (const e of meshEdges(mesh).values())
     if (e.uses.length === 2 && !(sharp?.values[e.id]?.[0] > 0)) {
       const [a, b] = e.uses.map((u) => u.face);
       if (
         vdot(info.get(a).normal, info.get(b).normal) >=
-        Math.cos(sharpAngle) - 1e-10
+        threshold
       )
         for (const id of [e.a, e.b]) {
           adjacent.get(id).get(a).add(b);

@@ -1,5 +1,4 @@
 import { createDomainKit } from "../../../domain-kit.js";
-import { collectLifecycleFacilityActions } from "./contracts.js";
 import { createLifecycleFacilityAdapterServices } from "./services.js";
 import { createLifecycleFacilityAdapterState } from "./state.js";
 

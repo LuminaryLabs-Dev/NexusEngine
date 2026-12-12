@@ -1,0 +1,41 @@
+export function validationIssue(path, code, message) {
+  return Object.freeze({ path, code, message });
+}
+
+function visit(value, path, active, errors) {
+  if (value === null || typeof value === "boolean" || typeof value === "string") return;
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) errors.push(validationIssue(path, "non-finite-number", "Value must be finite."));
+    return;
+  }
+  if (typeof value === "undefined") {
+    errors.push(validationIssue(path, "undefined", "Value must be JSON-portable."));
+    return;
+  }
+  if (["bigint", "function", "symbol"].includes(typeof value)) {
+    errors.push(validationIssue(path, typeof value, `Value cannot contain ${typeof value}.`));
+    return;
+  }
+  if (active.has(value)) {
+    errors.push(validationIssue(path, "cycle", "Value cannot contain cycles."));
+    return;
+  }
+  const prototype = Object.getPrototypeOf(value);
+  if (!Array.isArray(value) && prototype !== Object.prototype && prototype !== null) {
+    errors.push(validationIssue(path, "non-plain-object", "Value must contain only arrays and plain objects."));
+    return;
+  }
+  active.add(value);
+  if (Array.isArray(value)) {
+    value.forEach((entry, index) => visit(entry, `${path}[${index}]`, active, errors));
+  } else {
+    for (const key of Object.keys(value).sort()) visit(value[key], `${path}.${key}`, active, errors);
+  }
+  active.delete(value);
+}
+
+export function inspectPortableValue(value, path = "$") {
+  const errors = [];
+  visit(value, path, new WeakSet(), errors);
+  return errors;
+}
