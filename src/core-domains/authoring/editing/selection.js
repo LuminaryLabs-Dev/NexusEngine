@@ -16,27 +16,37 @@ export function modifyAuthoringSelection(
       "AUTHORING_INVALID_SELECTION",
       "Object selection has no editable element set.",
     );
-  const edges = meshEdges(mesh),
-    selected = new Set(selection.ids),
-    adj = new Map();
+  const selected = new Set(selection.ids);
+  if (["add", "remove", "toggle"].includes(action)) {
+    resolveAuthoringSelection(mesh, { mode: selection.mode, ids });
+    for (const id of ids) {
+      if (action === "remove" || (action === "toggle" && selected.has(id)))
+        selected.delete(id);
+      else selected.add(id);
+    }
+    return { ...selection, ids: [...selected].sort() };
+  }
+  const edges = meshEdges(mesh);
+  const adj = new Map();
+  const needsNeighbors = ["expand", "contract", "connected"].includes(action);
   const link = (a, b) => {
     if (!adj.has(a)) adj.set(a, new Set());
     adj.get(a).add(b);
   };
-  if (selection.mode === "vertex") {
+  if (needsNeighbors && selection.mode === "vertex") {
     mesh.vertices.forEach((v) => adj.set(v.id, new Set()));
     for (const e of edges.values()) {
       link(e.a, e.b);
       link(e.b, e.a);
     }
   }
-  if (selection.mode === "face") {
+  if (needsNeighbors && selection.mode === "face") {
     mesh.faces.forEach((f) => adj.set(f.id, new Set()));
     for (const e of edges.values())
       for (const a of e.uses)
         for (const b of e.uses) if (a.face !== b.face) link(a.face, b.face);
   }
-  if (selection.mode === "edge") {
+  if (needsNeighbors && selection.mode === "edge") {
     const incident = new Map();
     for (const e of edges.values()) {
       adj.set(e.id, new Set());
@@ -48,14 +58,7 @@ export function modifyAuthoringSelection(
     for (const ids of incident.values())
       for (const a of ids) for (const b of ids) if (a !== b) link(a, b);
   }
-  if (["add", "remove", "toggle"].includes(action)) {
-    resolveAuthoringSelection(mesh, { mode: selection.mode, ids });
-    for (const id of ids) {
-      if (action === "remove" || (action === "toggle" && selected.has(id)))
-        selected.delete(id);
-      else selected.add(id);
-    }
-  } else if (action === "expand") {
+  if (action === "expand") {
     for (const id of selection.ids)
       for (const neighbor of adj.get(id)) selected.add(neighbor);
   } else if (action === "contract") {

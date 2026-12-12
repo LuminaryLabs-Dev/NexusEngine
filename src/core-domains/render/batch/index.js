@@ -32,14 +32,27 @@ export function createRenderBatchKit(config = {}) {
           return { ...base, services: { ...(base.services ?? {}), instanceBatches: instanceBatches.getSnapshot() } };
         },
         loadSnapshot(snapshot = {}) {
-          const base = context.baseApi.loadSnapshot(snapshot);
-          if (snapshot.services?.instanceBatches) instanceBatches.loadSnapshot(snapshot.services.instanceBatches);
-          return { ...base, services: { ...(base.services ?? {}), instanceBatches: instanceBatches.getSnapshot() } };
+          const before = instanceBatches.getSnapshot();
+          const restored = snapshot.services?.instanceBatches
+            ? instanceBatches.loadSnapshot(snapshot.services.instanceBatches) : before;
+          try {
+            const base = context.baseApi.loadSnapshot(snapshot);
+            return { ...base, services: { ...(base.services ?? {}), instanceBatches: restored } };
+          } catch (error) {
+            instanceBatches.loadSnapshot(before);
+            throw error;
+          }
         },
         reset(payload = {}) {
-          const base = context.baseApi.reset(payload);
-          instanceBatches.reset(payload.instanceBatches ?? {});
-          return { ...base, services: { ...(base.services ?? {}), instanceBatches: instanceBatches.getSnapshot() } };
+          const before = instanceBatches.getSnapshot();
+          const reset = instanceBatches.reset(payload.instanceBatches ?? {});
+          try {
+            const base = context.baseApi.reset(payload);
+            return { ...base, services: { ...(base.services ?? {}), instanceBatches: reset } };
+          } catch (error) {
+            instanceBatches.loadSnapshot(before);
+            throw error;
+          }
         }
       };
     },

@@ -1,3 +1,4 @@
+import { modifyAuthoringSelection } from "../../src/core-domains/authoring/editing/selection.js";
 import assert from "node:assert/strict";
 import { authoringFixture, near } from "../helpers/authoring-fixture.mjs";
 import { triangulateAuthoringPolygon, normalizeAuthoringMesh } from "../../src/core-domains/authoring/mesh/geometry.js";
@@ -221,4 +222,18 @@ console.log(
  near(result.attributes[0].values.w0[0],3);near(result.attributes[0].values.w2[0],3);
  assert.deepEqual(result.attributes[1],input.attributes[1]);assert.equal(JSON.stringify(input),before);
  assert.throws(()=>editAuthoringTopology(input,{operation:'weld',pairs:[['w0','w3'],['w3','w0']],tolerance:0}),/Cyclic weld mapping/);
+}
+
+{
+  const grid = p.getDocument("grid").content;
+  const ids = [...meshEdges(grid).keys()];
+  const selection = {mode:"edge",ids:ids.slice(0,1)};
+  const edit = (action,ids)=>modifyAuthoringSelection(grid,selection,{action,ids}).ids;
+  assert.deepEqual(edit("toggle",ids.slice(0,2)),[ids[1]]);
+  assert.deepEqual(edit("remove",[ids[0]]),[]);
+  assert.deepEqual(edit("add",[ids[1]]),ids.slice(0,2).sort());
+  assert.throws(()=>edit("toggle",["missing"]));
+  assert.ok(edit("ring").length>1);
+  assert.ok(edit("loop").includes(ids[0]));
+  assert.deepEqual(selection.ids,[ids[0]]);
 }

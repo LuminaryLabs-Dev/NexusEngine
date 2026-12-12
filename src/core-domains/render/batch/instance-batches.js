@@ -194,6 +194,8 @@ export function createInstanceBatchService(config = {}) {
         updateMode: record.updateMode,
         metadata: clone(record.metadata),
         revision: record.revision,
+        dirty: record.dirty,
+        releasedInstanceIds: [...record.releasedInstanceIds].sort(),
         cells: [...record.cells.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([cellId, instances]) => ({ cellId, instances: clone(instances) })),
         previousInstances: clone(record.previousInstances),
         lastFlush: clone(record.lastFlush)
@@ -203,22 +205,45 @@ export function createInstanceBatchService(config = {}) {
 
   function loadSnapshot(snapshot = {}) {
     if (snapshot.schema !== "nexusengine.core-graphics.instance-batches/1") throw new TypeError("Unsupported Core Graphics instance-batch snapshot.");
-    batches = new Map();
-    for (const batch of snapshot.batches ?? []) {
+    const next = new Map();
+    if (!Array.isArray(snapshot.batches)) throw new TypeError("Expected batch records");
+    for (const batch of snapshot.batches) {
       const record = createBatchRecord(batch);
-      record.revision = Math.max(0, Math.floor(Number(batch.revision) || 0));
-      for (const cell of batch.cells ?? []) record.cells.set(String(cell.cellId), (cell.instances ?? []).map((entry, index) => normalizeInstance(entry, String(cell.cellId), index)));
+      if (next.has(record.id)) throw new TypeError("Duplicate batch id");
+      record.revision = batch.revision ?? 0;
+      if (!Number.isSafeInteger(record.revision) || record.revision<0) throw new TypeError("Invalid batch revision");
+      for (const cell of batch.cells ?? []) {
+        const id = stableId(cell.cellId,null,"Instance cell");
+        if (record.cells.has(id)) throw new TypeError("Duplicate cell id");
+        record.cells.set(id,(cell.instances ?? []).map((entry,index)=>normalizeInstance(entry,id,index)));
+      }
       record.previousInstances = clone(batch.previousInstances ?? []);
       record.lastFlush = clone(batch.lastFlush ?? null);
-      record.dirty = false;
-      batches.set(record.id, record);
+      if (!Array.isArray(record.previousInstances)) throw new TypeError("Invalid previous instances");
+      // Older snapshots omitted pending flags. A changed revision needs another flush.
+      record.dirty = batch.dirty ?? (record.revision !== record.lastFlush?.revision);
+      if (typeof record.dirty !== "boolean") throw new TypeError("Invalid dirty flag");
+      const releases = batch.releasedInstanceIds;
+      if (releases !== undefined) {
+        if (!Array.isArray(releases)) throw new TypeError("Invalid released instance ids");
+        for (const id of releases) record.releasedInstanceIds.add(stableId(id,null,"Released instance"));
+      } else if (record.dirty) {
+        const active = new Set(flattenCells(record).map(item=>item.id));
+        for (const {id} of record.previousInstances) if (!active.has(id)) record.releasedInstanceIds.add(id);
+      }
+      next.set(record.id,record);
     }
+    batches = next;
     return getSnapshot();
   }
 
   function reset(payload = {}) {
-    batches = new Map();
-    for (const batch of payload.batches ?? initialBatches) createBatch(batch);
+    const next = new Map();
+    for (const batch of payload.batches ?? initialBatches) {
+      const record = createBatchRecord(batch);
+      if (!next.has(record.id)) next.set(record.id,record);
+    }
+    batches = next;
     return getSnapshot();
   }
 

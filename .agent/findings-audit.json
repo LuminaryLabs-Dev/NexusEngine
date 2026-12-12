@@ -6194,11 +6194,11 @@
         },
         "id": "OBS-0334",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "profiled",
+        "basis": "Warmed workload timings in performance.directAction. Region activity does not isolate operation cost.",
         "check": {
-          "site": "src/core-domains/authoring/editing/selection.js:28",
-          "region_count": 0
+          "site": "src/core-domains/authoring/editing/selection.js:38",
+          "region_count": 35
         }
       },
       {
@@ -6211,11 +6211,11 @@
         },
         "id": "OBS-0335",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "profiled",
+        "basis": "Warmed workload timings in performance.directAction. Region activity does not isolate operation cost.",
         "check": {
-          "site": "src/core-domains/authoring/editing/selection.js:35",
-          "region_count": 0
+          "site": "src/core-domains/authoring/editing/selection.js:45",
+          "region_count": 35
         }
       },
       {
@@ -6228,11 +6228,11 @@
         },
         "id": "OBS-0336",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "profiled",
+        "basis": "Warmed workload timings in performance.directAction. Region activity does not isolate operation cost.",
         "check": {
-          "site": "src/core-domains/authoring/editing/selection.js:41",
-          "region_count": 0
+          "site": "src/core-domains/authoring/editing/selection.js:51",
+          "region_count": 35
         }
       },
       {
@@ -6245,11 +6245,11 @@
         },
         "id": "OBS-0337",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "profiled",
+        "basis": "Warmed workload timings in performance.directAction. Region activity does not isolate operation cost.",
         "check": {
-          "site": "src/core-domains/authoring/editing/selection.js:42",
-          "region_count": 0
+          "site": "src/core-domains/authoring/editing/selection.js:52",
+          "region_count": 29400
         }
       },
       {
@@ -6262,11 +6262,11 @@
         },
         "id": "OBS-0338",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "profiled",
+        "basis": "Warmed workload timings in performance.directAction. Region activity does not isolate operation cost.",
         "check": {
-          "site": "src/core-domains/authoring/editing/selection.js:48",
-          "region_count": 0
+          "site": "src/core-domains/authoring/editing/selection.js:58",
+          "region_count": 35
         }
       },
       {
@@ -6279,11 +6279,11 @@
         },
         "id": "OBS-0339",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "profiled",
+        "basis": "Warmed workload timings in performance.directAction. Region activity does not isolate operation cost.",
         "check": {
-          "site": "src/core-domains/authoring/editing/selection.js:83",
-          "region_count": 0
+          "site": "src/core-domains/authoring/editing/selection.js:86",
+          "region_count": 70
         }
       },
       {
@@ -6296,11 +6296,11 @@
         },
         "id": "OBS-0340",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "profiled",
+        "basis": "Warmed workload timings in performance.directAction. Region activity does not isolate operation cost.",
         "check": {
-          "site": "src/core-domains/authoring/editing/selection.js:105",
-          "region_count": 0
+          "site": "src/core-domains/authoring/editing/selection.js:108",
+          "region_count": 1330
         }
       },
       {
@@ -6313,11 +6313,11 @@
         },
         "id": "OBS-0341",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "profiled",
+        "basis": "Warmed workload timings in performance.directAction. Region activity does not isolate operation cost.",
         "check": {
-          "site": "src/core-domains/authoring/editing/selection.js:105",
-          "region_count": 0
+          "site": "src/core-domains/authoring/editing/selection.js:108",
+          "region_count": 1330
         }
       },
       {
@@ -6330,11 +6330,11 @@
         },
         "id": "OBS-0342",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "profiled",
+        "basis": "Warmed workload timings in performance.directAction. Region activity does not isolate operation cost.",
         "check": {
-          "site": "src/core-domains/authoring/editing/selection.js:106",
-          "region_count": 0
+          "site": "src/core-domains/authoring/editing/selection.js:109",
+          "region_count": 1330
         }
       },
       {
@@ -16392,11 +16392,11 @@
         },
         "id": "OBS-0942",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "profiled",
+        "basis": "Warmed workload timings in performance.directAction. Region activity does not isolate operation cost.",
         "check": {
-          "site": "src/core-domains/render/batch/instance-batches.js:154",
-          "region_count": 0
+          "site": "src/core-domains/render/batch/instance-batches.js:100",
+          "region_count": 51
         }
       },
       {
@@ -16409,11 +16409,11 @@
         },
         "id": "OBS-0943",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "profiled",
+        "basis": "Warmed workload timings in performance.directAction. Region activity does not isolate operation cost.",
         "check": {
-          "site": "src/core-domains/render/batch/instance-batches.js:210",
-          "region_count": 0
+          "site": "src/core-domains/render/batch/instance-batches.js:218",
+          "region_count": 560
         }
       },
       {
@@ -16426,11 +16426,11 @@
         },
         "id": "OBS-0944",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "profiled",
+        "basis": "Warmed workload timings in performance.directAction. Region activity does not isolate operation cost.",
         "check": {
-          "site": "src/core-domains/render/batch/instance-batches.js:211",
-          "region_count": 0
+          "site": "src/core-domains/render/batch/instance-batches.js:220",
+          "region_count": 35
         }
       },
       {
@@ -16443,11 +16443,11 @@
         },
         "id": "OBS-0945",
         "classification": "review candidate",
-        "disposition": "unmeasured",
-        "basis": "Static candidate. No positive V8 region sample in this run.",
+        "disposition": "profiled",
+        "basis": "Warmed workload timings in performance.directAction. Region activity does not isolate operation cost.",
         "check": {
-          "site": "src/core-domains/render/batch/instance-batches.js:212",
-          "region_count": 0
+          "site": "src/core-domains/render/batch/instance-batches.js:221",
+          "region_count": 35
         }
       },
       {
@@ -26440,12 +26440,12 @@
       "retired": 4,
       "removed": 195,
       "retained": 104,
-      "unmeasured": 221,
+      "unmeasured": 208,
       "exercised": 765,
       "consolidated": 46,
       "generated": 58,
       "optimized": 6,
-      "profiled": 7,
+      "profiled": 20,
       "fixture": 5,
       "public": 65
     },
@@ -26815,6 +26815,287 @@
         "change": "Await child cancellation, check persisted terminal state and run in standard regressions. Follow-up counts exclude the retry."
       },
       "engineSourceScope": "Source files containing the measured loop sites match 4c05928f. Tests ran during development. The provider orchestration and documentation were edited separately."
+    },
+    "directAction": {
+      "baseline": "70f480c0",
+      "workload": "20x20 quad grid, vertex and face edits at (3,3) and (1,1), adjacent edges for loop/ring/expand/toggle. Render batch 16 cells x 16 instances, restored from flushed state. 5 warmups and 30 calls per trial. Milliseconds p50/p95/max. One separate Node V8 coverage run at mapped sites. Host contention varies.",
+      "before": {
+        "vertex connected": [
+          [
+            7.386,
+            13.7204,
+            14.6165
+          ],
+          [
+            7.778,
+            10.8876,
+            11.7123
+          ],
+          [
+            8.3159,
+            13.302,
+            14.7306
+          ]
+        ],
+        "face expand": [
+          [
+            6.9716,
+            11.6685,
+            11.979
+          ],
+          [
+            8.282,
+            11.3849,
+            12.6183
+          ],
+          [
+            8.0341,
+            37.6095,
+            41.5948
+          ]
+        ],
+        "edge expand": [
+          [
+            8.3812,
+            9.5615,
+            9.6304
+          ],
+          [
+            8.4122,
+            10.2666,
+            10.995
+          ],
+          [
+            8.6749,
+            11.0244,
+            11.586
+          ]
+        ],
+        "edge loop": [
+          [
+            8.6207,
+            10.1451,
+            10.402
+          ],
+          [
+            9.065,
+            40.5578,
+            78.3355
+          ],
+          [
+            8.5461,
+            10.2198,
+            10.8795
+          ]
+        ],
+        "edge ring": [
+          [
+            8.9241,
+            14.5467,
+            14.9342
+          ],
+          [
+            8.6413,
+            10.368,
+            11.4948
+          ],
+          [
+            8.8227,
+            11.0176,
+            11.3978
+          ]
+        ],
+        "edge toggle": [
+          [
+            9.7591,
+            11.4136,
+            13.6754
+          ],
+          [
+            9.6836,
+            11.2883,
+            12.0467
+          ],
+          [
+            9.5094,
+            12.3868,
+            12.4595
+          ]
+        ],
+        "restore": [
+          [
+            6.8763,
+            16.592,
+            27.0418
+          ],
+          [
+            6.0788,
+            7.1065,
+            7.8509
+          ],
+          [
+            6.0955,
+            7.2906,
+            7.9407
+          ]
+        ],
+        "retain": [
+          [
+            0.0842,
+            0.3199,
+            0.3911
+          ],
+          [
+            0.0559,
+            0.1757,
+            0.1949
+          ],
+          [
+            0.0545,
+            0.2144,
+            0.3228
+          ]
+        ]
+      },
+      "after": {
+        "vertex connected": [
+          [
+            8.8119,
+            14.108,
+            15.3206
+          ],
+          [
+            7.9002,
+            12.4301,
+            12.7309
+          ],
+          [
+            7.2664,
+            8.4898,
+            10.0947
+          ]
+        ],
+        "face expand": [
+          [
+            7.8471,
+            9.8223,
+            11.0063
+          ],
+          [
+            6.5866,
+            7.8591,
+            9.687
+          ],
+          [
+            6.8209,
+            7.9819,
+            8.3624
+          ]
+        ],
+        "edge expand": [
+          [
+            8.7972,
+            12.5212,
+            13.0875
+          ],
+          [
+            7.6809,
+            8.6959,
+            8.7732
+          ],
+          [
+            7.7304,
+            8.8622,
+            8.8872
+          ]
+        ],
+        "edge loop": [
+          [
+            7.9404,
+            10.1564,
+            13.6363
+          ],
+          [
+            7.3224,
+            9.2246,
+            9.4145
+          ],
+          [
+            8.337,
+            62.0047,
+            152.2629
+          ]
+        ],
+        "edge ring": [
+          [
+            7.7086,
+            11.0702,
+            11.518
+          ],
+          [
+            7.675,
+            58.7848,
+            142.0548
+          ],
+          [
+            7.7222,
+            8.5384,
+            9.1418
+          ]
+        ],
+        "edge toggle": [
+          [
+            7.1117,
+            8.3077,
+            8.995
+          ],
+          [
+            7.1801,
+            8.7018,
+            8.8969
+          ],
+          [
+            6.9111,
+            8.2513,
+            8.5717
+          ]
+        ],
+        "restore": [
+          [
+            8.3119,
+            25.8173,
+            41.5319
+          ],
+          [
+            5.7566,
+            6.8073,
+            8.1304
+          ],
+          [
+            5.7072,
+            6.4645,
+            6.9513
+          ]
+        ],
+        "retain": [
+          [
+            0.0687,
+            0.1578,
+            0.1687
+          ],
+          [
+            0.0442,
+            0.1461,
+            0.1565
+          ],
+          [
+            0.0428,
+            0.1305,
+            0.2493
+          ]
+        ]
+      },
+      "remainingUnmeasured": 208
     }
   },
   "verification": {
