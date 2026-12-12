@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "nexusengine.constraints-normalization-evidence/1",
+  "runId": "2026-12-05-constraints-normalization",
+  "repository": "LuminaryLabs-Dev/NexusEngine",
+  "baseMain": "e964a4dc6921053acd465468f47fdce00b6110de",
+  "candidateRemoteCommit": null,
+  "environment": {
+    "node": "v22.16.0",
+    "git": "git version 2.47.3",
+    "scope": "exact recovered portable module dependency closure; not a complete repository checkout"
+  },
+  "sourceIdentities": {
+    "src/core-domains/physics/constraints/constraints-contracts.js": {
+      "baseBlob": "8f4b03712d7e9171f625ad5c8f1c434eea1b8674",
+      "candidateBlob": "58feacb26df7c56c0ce2868b3a27626f33fcbedd",
+      "sha256": "74e2bb8ea7cd8bf23e4c9e82c9a7ed0733bc9d11c49356ae1a786e00b8b17fe2"
+    },
+    "src/core-domains/physics/contracts/portable-value.js": {
+      "baseBlob": "74e615ff386bd4c33b8db3da1a404b93ce06af91",
+      "candidateBlob": "74e615ff386bd4c33b8db3da1a404b93ce06af91",
+      "sha256": "08095d3a6567ff72760935e295a2154084a7a9086d9fcbb3f36201aef3f3a569"
+    },
+    "src/core-domains/physics/constraints/CONTRACT.md": {
+      "baseBlob": "364178cf16b619f47d1e65c9276963ca78b96ad4",
+      "candidateBlob": "5b200b5c58690dd320643ecf8ffeb2e62da2c8ae",
+      "sha256": "c9653bdeccdd0625399c45fbb1cda114744c3f043e32effd4b55cb6eeeeab588"
+    },
+    "tests/core-domains/core-physics-constraints-descriptors.mjs": {
+      "baseBlob": "9b56a591e1672a787d7ca06b4913023011d1beb0",
+      "candidateBlob": "5ae3a277bb186343e50d2321cae4a7f2b806102b",
+      "sha256": "c4c0326bb42a67e744f7ccb7deb3360e542cee6ef0c0c8d9ff66aa731c00b41e"
+    },
+    "tests/core-domains/core-physics-constraints-registry.mjs": {
+      "baseBlob": "d7be247e7cd1f2d59ad8ebb4dca3ee01ca8993ad",
+      "candidateBlob": "9c2dc539f9d1fc0ef072beb7b5adf22e4909c92c",
+      "sha256": "e5760f9d3fa7102aa903e10f24e7829b25a757e704991eff1fafa256b426c12b"
+    },
+    "tests/core-domains/core-physics-constraints-normalization.mjs": {
+      "baseBlob": null,
+      "candidateBlob": "8de8f80052b6a22bb8190f4ca50da590250a0779",
+      "sha256": "ebdcde003e7388ab24b5bde6ab420b3971634f965a27d54692aa9269173ba09f"
+    }
+  },
+  "baselineRegression": {
+    "exitCode": 1,
+    "failure": "repeat axis normalization changed one component at floating-point precision"
+  },
+  "discoveryProbe": {
+    "environment": "connector-isolated ECMAScript; unmodified source logic, module imports/exports adapted",
+    "samples": 10000,
+    "axisFailures": 2510,
+    "quaternionFailures": 3322,
+    "descriptorFailures": 4961
+  },
+  "nodeRegression": {
+    "command": "node --experimental-default-type=module tests/core-domains/core-physics-constraints-normalization.mjs",
+    "exitCode": 0,
+    "result": "passed",
+    "counts": {
+      "axes": 2003,
+      "quaternions": 2003,
+      "descriptors": 20000,
+      "definitions": 1000,
+      "replacements": 1000,
+      "records": 1000,
+      "snapshots": 1000,
+      "invalid": 8
+    },
+    "maxNormError": 2.220446049250313e-16,
+    "tolerance": 8.881784197001252e-16
+  },
+  "existingDescriptorSuite": {
+    "command": "node --experimental-default-type=module tests/core-domains/core-physics-constraints-descriptors.mjs",
+    "exitCode": 0,
+    "cleanPatchApplication": true,
+    "allOriginalAssertionsRetained": true
+  },
+  "installedRegistrySuite": {
+    "status": "syntax-checked-only",
+    "reason": "full Engine/catalogue dependency closure not materialized"
+  },
+  "priorInfrastructureRevalidated": {
+    "runnerTestsPassed": 14,
+    "sanitizerRegressionGroupsPassed": 4
+  },
+  "decisions": [
+    "Retain already-unit finite directions within four machine epsilons instead of rounding arbitrary directions. Preserve original near-zero rejection, sign and signed-zero canonicalization.",
+    "Keep Drive stiffness default at its actual value of zero; correct documentation, not runtime semantics.",
+    "Retain historical receipts; migration/replay of pre-correction near-unit raw requests is not established."
+  ],
+  "qualification": {
+    "packagesCompleted": 17,
+    "packagesPending": 50,
+    "constraintsActionsPending": 84,
+    "atomicCompleted": 1099,
+    "atomicPending": 2169,
+    "releaseReady": false,
+    "pushSafe": false
+  },
+  "blockers": [
+    "Complete Engine checkout and exact candidate full test execution",
+    "Installed registry, package, composition and consumer checks",
+    "Full current-tree and introduced-history publication safety",
+    "Workflow replacement validation and branch protection review"
+  ]
+}

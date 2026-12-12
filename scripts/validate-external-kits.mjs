@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict';
+import { spawnSync, execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, mkdtempSync, realpathSync, existsSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve, basename, relative, isAbsolute, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const git=(root,...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024}).trim();
+function exact(root,sha){root=realpathSync(root);assert.equal(realpathSync(git(root,'rev-parse','--show-toplevel')),root);assert.match(sha,/^[0-9a-f]{40}$/);assert.equal(git(root,'rev-parse','HEAD'),sha);assert.equal(git(root,'rev-parse','--is-shallow-repository'),'false');assert.equal(git(root,'status','--porcelain=v1','--untracked-files=all'),'');assert.ok(!git(root,'ls-files','-v').split('\n').some(x=>/^[a-zS] /.test(x)));return root;}
+function npm(root,args,json=false){const cli=process.env.npm_execpath;assert.ok(cli||process.platform!=='win32','Launch via npm on Windows');const r=spawnSync(cli?process.execPath:'npm',cli?[cli,...args]:args,{cwd:root,encoding:'utf8',maxBuffer:64*1024*1024});if(r.stderr)process.stderr.write(r.stderr);assert.equal(r.status,0,`npm ${args.join(' ')} failed: ${r.error?.message??r.stdout}`);if(json)return JSON.parse(r.stdout);process.stdout.write(r.stdout);}
+export function validateExternalKits({engineRoot=process.cwd(),kitsRoot,kitsSha,output=process.env.NEXUSENGINE_VALIDATION_EVIDENCE??tmpdir()}={}){
+  const engineSha=git(engineRoot,'rev-parse','HEAD');engineRoot=exact(engineRoot,engineSha);kitsRoot=exact(kitsRoot,kitsSha);
+  const parent=realpathSync(output);for(const root of [engineRoot,kitsRoot]){const r=relative(root,parent);assert.ok(r==='..'||r.startsWith('..'+sep)||isAbsolute(r),'Evidence directory must be outside both source checkouts');}
+  const workspace=mkdtempSync(join(parent,'nexus-external-kits-'));const [pack]=npm(engineRoot,['pack','--ignore-scripts','--json','--pack-destination',workspace],true);assert.equal(basename(pack.filename),pack.filename);
+  const tarball=join(workspace,pack.filename);const app=join(workspace,'kits');mkdirSync(app);const archive=join(workspace,'kits-source.tar');
+  git(kitsRoot,'archive','--format=tar',`--output=${archive}`,kitsSha);execFileSync('tar',['-xf',archive,'-C',app]);
+  const pkgPath=join(app,'package.json'),lockPath=join(app,'package-lock.json');const originalLockSha256=hash(lockPath);const pkg=JSON.parse(readFileSync(pkgPath,'utf8'));
+  assert.ok(pkg.devDependencies?.nexusengine,'Kits must declare the Engine dependency');assert.ok(pkg.scripts?.['test:gpu'],'Kits must provide canonical GPU tests');
+  pkg.devDependencies.nexusengine=`file:../${pack.filename}`;writeFileSync(pkgPath,JSON.stringify(pkg,null,2)+'\n');
+  // Re-resolve the candidate package in a disposable workspace; preserve the original checkout and lock.
+  npm(app,['install','--package-lock-only','--ignore-scripts','--no-audit','--no-fund']);npm(app,['ci','--ignore-scripts','--no-audit','--no-fund']);
+  const lock=JSON.parse(readFileSync(lockPath,'utf8')),installed=JSON.parse(readFileSync(join(app,'node_modules/nexusengine/package.json'),'utf8'));
+  assert.equal(installed.name,'nexusengine');assert.equal(installed.version,pack.version);assert.equal(lock.packages['node_modules/nexusengine'].integrity,pack.integrity,'Installed package integrity must match candidate tarball');
+  npm(app,['run','test:gpu']);exact(engineRoot,engineSha);exact(kitsRoot,kitsSha);
+  const report={schema:'nexusengine.external-kits-gpu-proof/1',engineSha,kitsSha,enginePackageSha256:hash(tarball),originalKitsLockSha256:originalLockSha256,consumerLockSha256:hash(lockPath),test:'npm run test:gpu',result:'passed',scope:'Existing provider mock-device GPU fixtures only; no physical GPU certification.'};
+  writeFileSync(join(workspace,'external-kits-proof.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));return report;
+}
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){try{validateExternalKits({kitsRoot:process.argv[2],kitsSha:process.argv[3]});}catch(error){console.error(error.message);process.exitCode=1;}}

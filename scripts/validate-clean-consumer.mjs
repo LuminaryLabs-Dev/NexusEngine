@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
+import { join, resolve, basename } from 'node:path';
+import { tmpdir } from 'node:os';
+import { createHash } from 'node:crypto';
+const root=process.cwd(),out=process.env.NEXUSENGINE_VALIDATION_EVIDENCE??mkdtempSync(join(tmpdir(),'nexus-package-consumer-'));
+const workspace=mkdtempSync(join(out,'clean-consumer-'));
+const cli=process.env.npm_execpath;
+function npm(args,cwd,allowJson=false){const command=cli?process.execPath:'npm';const a=cli?[cli,...args]:args;const r=spawnSync(command,a,{cwd,encoding:'utf8',maxBuffer:64*1024*1024});if(r.stderr)process.stderr.write(r.stderr);assert.equal(r.status,0,`npm ${args.join(' ')} failed: ${r.error?.message??r.stdout}`);if(allowJson)return JSON.parse(r.stdout);process.stdout.write(r.stdout);}
+const [packed]=npm(['pack','--json','--ignore-scripts','--pack-destination',workspace],root,true);assert.ok(packed.filename&&basename(packed.filename)===packed.filename);
+const tar=join(workspace,packed.filename);assert.ok(existsSync(tar));
+const consumer=join(workspace,'app');mkdirSync(consumer);writeFileSync(join(consumer,'package.json'),JSON.stringify({name:'nexus-clean-consumer',private:true,type:'module',dependencies:{nexusengine:`file:../${packed.filename}`}},null,2)+'\n');
+npm(['install','--package-lock-only','--ignore-scripts','--no-audit','--no-fund'],consumer);npm(['ci','--ignore-scripts','--no-audit','--no-fund'],consumer);
+const installed=JSON.parse(readFileSync(join(consumer,'node_modules/nexusengine/package.json'),'utf8'));assert.equal(installed.name,'nexusengine');assert.equal(installed.version,packed.version);
+const lock=JSON.parse(readFileSync(join(consumer,'package-lock.json'),'utf8'));assert.equal(lock.packages['node_modules/nexusengine'].integrity,packed.integrity,'Installed package integrity must match packed artifact');
+const source=`import assert from 'node:assert/strict';
+import {createEngine} from 'nexusengine';
+import {createPhysicsContractsDomain} from 'nexusengine/domains/physics/contracts';
+import {createPhysicsBodyDomain} from 'nexusengine/domains/physics/body';
+import {PHYSICS_CONSTRAINT_KIT_MANIFESTS} from 'nexusengine/domains/physics/constraints';
+const kits=[];for(const m of PHYSICS_CONSTRAINT_KIT_MANIFESTS){const x=await import('nexusengine'+m.source.publicSubpath.slice(1));assert.equal(typeof x[m.source.exportName],'function');kits.push(x[m.source.exportName]());}assert.equal(kits.length,12);
+const e=createEngine({kits:[...createPhysicsContractsDomain(),...createPhysicsBodyDomain(),...kits]});for(const id of ['a','b'])e.n.physicsBodyRegistry.defineBody({operationId:'body-'+id,body:{identity:{id}}});e.n.physicsConstraintRegistry.defineConstraint({operationId:'joint-create',constraint:{type:'distance',id:'joint',bodyA:'a',bodyB:'b'}});assert.equal(e.n.physicsConstraintRegistry.getConstraint('joint').parameters.maximumDistance,1);console.log('Twelve independently installed public Constraints factories and registry behavior passed');\n`;
+writeFileSync(join(consumer,'proof.mjs'),source);const r=spawnSync(process.execPath,['proof.mjs'],{cwd:consumer,stdio:'inherit'});assert.equal(r.status,0);
+const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+writeFileSync(join(workspace,'package-proof.json'),JSON.stringify({schema:'nexusengine.clean-consumer-proof/1',version:installed.version,packageSha256:hash(tar),lockSha256:hash(join(consumer,'package-lock.json')),scope:'Constraints public factories and installed registry; not a complete consumer release proof'},null,2)+'\n');
+console.log('Clean independent consumer proof retained in validation evidence.');
