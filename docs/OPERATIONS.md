@@ -34,26 +34,15 @@ pages preserve context but do not override current contracts.
 
 ## Guided Development
 
-Read `AGENTS.md`, `.agent/target.md`, and `.agent/tracker.md`, then use the
-separately installed NexusEngine-Editor controller from the repository root:
-
-```bash
-nexus-editor target
-nexus-editor start
-nexus-editor resume
-nexus-editor status
-nexus-editor next
-nexus-editor continue
-nexus-editor report
-```
-
-The active run owns plans, risks, validation, verification, observed
-differences, and completion evidence. Do not manually replace generated
-tracker state.
+Read `AGENTS.md` and `.agent/development.md`. Use the applicable run goal and
+existing Engine Agent task/session interfaces. Preserve unrelated targets and
+historical run evidence. NexusEngine-Editor is an optional consumer, not a
+mandatory development controller. Record actual commands, source identities,
+observations, blockers, and the next action in the active run folder.
 
 ## Install and Validate
 
-Use the lockfile and avoid lifecycle scripts during documentation validation:
+The proposed hosted-to-local cutover commands are documented in [Local validation](LOCAL-VALIDATION.md). Until their exact-source replacement proofs pass, keep the existing hosted gates. Use the lockfile and avoid lifecycle scripts during documentation validation:
 
 ```bash
 npm ci --ignore-scripts --no-audit --no-fund
@@ -72,7 +61,7 @@ npm run boundaries:check
 | Command | Evidence |
 | --- | --- |
 | `npm test` | Complete Core smoke suite |
-| `npm run test:release` | Current release-candidate contract suite |
+| `npm run test:release` | Historical 0.0.4 release regression suite |
 | `npm run ownership:generate` | Source-derived Kit ownership ledger |
 | `npm run release:manifest` | Current DSK release manifest |
 | `npm run docs:check` | Active versus historical documentation classification |
@@ -109,7 +98,7 @@ suite is necessary evidence but is not proof that a release exists.
 - No npm publication, Git tag, or GitHub release for `0.0.4` was verified
   during the 2026-08-01 documentation review.
 - Android XR and PCVR are package-proven for this release only after their
-  hosted target jobs pass; runtime and headset proof remain separate.
+  applicable exact-candidate package proof passes; hosted checks remain required until the validated cutover. Runtime and headset proof remain separate.
 - No incident-response procedure, support channel, or release timetable is
   documented.
 - The MCP SDK is optional and only required when a Node host connects the

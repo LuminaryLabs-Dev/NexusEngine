@@ -1,60 +1,54 @@
 # NexusEngine 0.0.5 Development Handoff
 
-> Current policy (2026-10-09): `.agent/target.md` and `contract.json` override
-> the older numeric-branch and source-first execution instructions below.
-> Develop and push the authorized first slice on `main`; create no `0.0.5`
-> branch. The full feature inventory stays open. Older rollups are not a new
-> completion claim. See `docs/PHYSICS-FIRST-SLICE.md`.
+## Current authority and branch policy
 
-## Branch policy
+The user-authorized development line is `0.0.5`, created from `main` at
+`ab9870ee5497183e70c8605f3baaa22d9db5b3c9`. Keep `main` unchanged while work proceeds. Commit recovered
+and subsequently validated milestones to `0.0.5`; prepare a pull request
+targeting `main` only after stable qualification. This is a mutable
+pre-release development candidate, not an immutable release or publication
+approval. Preserve the unrelated `.agent/target.md`.
 
-`main` is the active development line. It may contain incomplete `0.0.5` work when the tree and introduced history are sanitized and the incomplete proof state is recorded here.
+## Source and release status
 
-Numeric branches are different: `0.0.4` remains immutable, and `0.0.5` must not be created until every configured release, provider, consumer, documentation, and hosted gate passes for one exact commit.
+- Inspected main: `e964a4dc6921053acd465468f47fdce00b6110de`.
+- Package metadata and historical release test remain at `0.0.4`.
+- Recorded master completion: 17 of 67; 50 pending.
+- Recorded atomic completion: 1,099 of 3,268; 2,169 pending.
+- Qualified Kit rows: 157 of 461. Constraints: 84 actions pending.
+- The historical 2026-10-27 hosted run 40434054848 passed its 137-smoke-test
+  suite, including the existing Constraints suites. This is not current-SHA
+  proof. Earlier Collider/Constraints strict-catalog failure records are
+  historical, not current executable results.
+- The old sanitized snapshot does not clear the current tree or candidate.
 
-## Current state
+## Latest scoped Constraints repair
 
-- Physics and Render source integration is in progress.
-- 12 of 67 master packages are proven; 55 remain pending.
-- The current bounded package is `master-package-n-physics-detection`.
-- The sanitized source snapshot is `d2a32b01e21446a593cf037a68fce3051b7af45c`.
-- The publish scan reports zero machine-path and credential findings in the tree and introduced history.
-- No tracked source file was deleted relative to the previous remote `main`.
+A regression in the portable axis/quaternion normalization was reproduced on
+the pinned base: normalizing a normalized value could change its components,
+which threatened exact-value comparison and serialized receipt replay. The
+candidate preserves values within a documented unit-length tolerance of four
+machine epsilons. Source-bound Node descriptor tests and the new deterministic
+normalization regression passed in the recovered exact module closure. See
+`.agent/evidence/2026-12-05-physics-constraints-normalization/validation.json` for scope and
+blob identities. The installed-registry regression is authored, not executed;
+complete registry, composition, package, consumer and publish-safety gates
+remain pending. No detailed action has been promoted on partial evidence.
 
-## Exact failure point
+## Next qualification
 
-The first release-blocking contract failure is:
+Recover an exact complete checkout. Apply and test the publish-safety fix and
+local validation infrastructure. Run the complete source and history scan;
+preserve original historical evidence. Resolve actual findings before pushing.
+Run all Constraints tests, clean installed-package and composition/MCP proof.
+Promote only individually evidenced matrix actions and regenerate projections.
+Continue Contact, Queries, Geometry, Lighting, Pipeline, Camera and shared
+contract/ownership as dependencies allow.
 
-```text
-n:physics:collider is not proven
-```
+The hosted-to-local replacement candidate is documented in
+[Local validation](../../../docs/LOCAL-VALIDATION.md). Preserve existing hosted
+requirements and definitions until the replacement command groups have passed
+against the exact candidate and the authorized cutover is validated. Concrete
+provider, native-device, benchmark, and The Open Above proofs remain required.
 
-This stops `npm run core:check`, `npm test`, and `npm run test:release` during Core catalog generation. `npm run docs:check` also reports generated drift in `docs/NexusEngine-Guide.md`. Release generation reports tracked drift in the DSK manifest and ownership documents.
-
-The complete structured result is in `failure-point.json`.
-
-## What is already proven
-
-- Locked dependency installation
-- Manifest execution contracts
-- Core ownership generation
-- Frozen ProtoKit reconciliation
-- Migration reconciliation
-- Core boundaries
-- Package assembly
-- Sanitized current tree and introduced commit history
-
-These results allow a development push to `main`; they do not qualify an immutable `0.0.5` release branch.
-
-## Continuation order
-
-1. Finish and prove Physics Collider.
-2. Finish and prove Physics Detection.
-3. Regenerate the Core catalog and require zero drift.
-4. Continue the remaining Physics and Render master packages in dependency order.
-5. Prove concrete providers, Composition/MCP, consumers, and The Open Above.
-6. Regenerate documentation and all release-owned artifacts.
-7. Run every release-policy command from the exact committed candidate.
-8. Create immutable `0.0.5` only after exact-SHA approval and hosted checks.
-
-Do not reinterpret this handoff as release approval, npm publication approval, or permission to move a numeric version branch.
+No immutable release or publication is approved by this record.

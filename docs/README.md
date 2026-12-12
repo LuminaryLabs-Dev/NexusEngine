@@ -17,6 +17,8 @@ This page is the active documentation router.
 The modular source for the guide is `guide/book.json` plus
 `guide/chapters/*.md`. Generated guide files are not edited directly.
 
+- [Local validation](LOCAL-VALIDATION.md): candidate local command hierarchy and hosted-validation migration.
+
 ## Contracts
 
 - [Domain Addressability](DOMAIN-ADDRESSABILITY.md)
@@ -43,6 +45,7 @@ The modular source for the guide is `guide/book.json` plus
 - [0.0.5 Physics Lifecycle Cutover](migrations/0.0.5-physics-lifecycle.md)
 - [0.0.5 Physics Material Domain](migrations/0.0.5-physics-material.md)
 - [0.0.5 Physics World Domain](migrations/0.0.5-physics-world.md)
+- [0.0.5 Physics Constraints (development candidate)](migrations/0.0.5-physics-constraints.md)
 - [0.0.4 Semantic Domain Cutover](migrations/0.0.4-domain-cutover.md)
 - [0.0.4 Restored Behaviors](migrations/0.0.4-restored-behaviors.md)
 - [0.0.4 Build Domain Cutover](migrations/0.0.4-build-domain.md)

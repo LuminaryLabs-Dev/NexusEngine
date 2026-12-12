@@ -13,5 +13,19 @@
   "releaseReady": false,
   "npmPublicationReady": false,
   "numericBranchReady": false,
-  "note": "Five-goal milestone complete. Strict release/catalog checks intentionally continue to fail at the next unproven package until the remaining 50 packages are completed."
+  "note": "Five-goal milestone complete. Strict release/catalog checks intentionally continue to fail at the next unproven package until the remaining 50 packages are completed.",
+  "currentAssessment": {
+    "source": "e964a4dc6921053acd465468f47fdce00b6110de",
+    "strictBlockerAboveIsHistorical": true,
+    "historicalCiRun": "40434054848",
+    "historicalCiTestedSha": "71d48721f71da501dda30533364640bb61e4bc32",
+    "exactCurrentCandidateTests": "portable Constraints descriptor and normalization suites passed on exact recovered module closure; full installed Engine not executed",
+    "currentBlockers": [
+      "complete exact-source execution workspace",
+      "full tree and introduced-history publish safety",
+      "all 84 Constraints qualification actions",
+      "local replacement validation, provider and consumer proofs"
+    ],
+    "scopedConstraintsEvidence": ".agent/evidence/2026-12-05-physics-constraints-normalization/validation.json"
+  }
 }
