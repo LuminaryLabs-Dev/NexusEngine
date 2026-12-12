@@ -7,7 +7,7 @@ import {
   normalizeConstraintReplacementCommand as replacement,
   normalizeConstraintRecord as record, normalizeConstraintRegistrySnapshot as snapshot,
   sameConstraintValue, canonicalConstraintValue
-} from "../../src/core-domains/physics/constraints/constraints-contracts.js";
+} from "nexusengine/domains/physics/constraints";
 
 // Exact JSON round trips, including non-cardinal axes and extreme finite magnitudes.
 const copy = value => JSON.parse(JSON.stringify(value));

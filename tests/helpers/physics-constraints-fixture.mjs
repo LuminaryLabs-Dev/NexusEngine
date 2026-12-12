@@ -1,7 +1,7 @@
 import { createEngine } from "nexusengine";
-import { createPhysicsContractsDomain } from "../../src/core-domains/physics/contracts/index.js";
-import { createPhysicsBodyDomain } from "../../src/core-domains/physics/body/index.js";
-import { createPhysicsConstraintsDomain } from "../../src/core-domains/physics/constraints/index.js";
+import { createPhysicsContractsDomain } from "nexusengine/domains/physics/contracts";
+import { createPhysicsBodyDomain } from "nexusengine/domains/physics/body";
+import { createPhysicsConstraintsDomain } from "nexusengine/domains/physics/constraints";
 
 export function createConstraintsFixture() {
   const engine = createEngine({ kits: [...createPhysicsContractsDomain(), ...createPhysicsBodyDomain(), ...createPhysicsConstraintsDomain()] });

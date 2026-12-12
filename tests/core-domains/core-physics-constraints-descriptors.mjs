@@ -3,7 +3,7 @@ import {
   CONSTRAINT_TYPES, normalizeConstraintDescriptor as normalize, normalizeConstraintAxis,
   normalizeConstraintQuaternion, normalizeConstraintVector, normalizeConstraintBreakMeasurement,
   normalizeConstraintRecord, evaluateConstraintBreak
-} from "../../src/core-domains/physics/constraints/constraints-contracts.js";
+} from "nexusengine/domains/physics/constraints";
 import "./core-physics-constraints-normalization.mjs";
 
 // Direct contract tests must not require the installed Engine or a provider.
