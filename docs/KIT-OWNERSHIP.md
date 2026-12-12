@@ -2,7 +2,7 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `220276664123a1d5adec6e565a3252f38786d69eb6d8e293d4cbc63426bdb9c6`
+Registry SHA-256: `2321af6e772c4360efacf1e82f18c2dc1c5e5df5c2b3d5d300428fe5fe05d984`
 
 - Source modules: 1911
 - Manifest-proven public atoms: 536
