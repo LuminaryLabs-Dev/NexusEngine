@@ -293,5 +293,19 @@
       "drawCountMedian": 30,
       "heapMedian": 45350912
     }
+  },
+  "adoption": {
+    "engine": "2f262169adb5c061041c829d9134a2802a7c33d9",
+    "scope": "The three main branches pin the tested Engine source. Later Engine records only update evidence. Release and physical acceptance remain open.",
+    "main": {
+      "LuminaryLabs-Publish/AcrossTheCanopy": "a1e35eefc77464ebad522309389c9e75aa9ac01c",
+      "LuminaryLabs-Dev/NexusEngine-BubblyPlatformer": "f2434caef1200be71fd297456fc308063547218e",
+      "LuminaryLabs-Publish/TheOpenAbove": "1e4c0606106cd109928bf888ec8e50f978f5b486"
+    },
+    "theOpenAboveValidateMain": "https://github.com/LuminaryLabs-Publish/TheOpenAbove/actions/runs/49095200558",
+    "validateMain": "success",
+    "theOpenAbovePages": "https://github.com/LuminaryLabs-Publish/TheOpenAbove/actions/runs/49095200507",
+    "deployPages": "success",
+    "skyLagoonFiles": "70 paths retained, 6 changed including the M10 previews. Three M02 archives unchanged."
   }
 }

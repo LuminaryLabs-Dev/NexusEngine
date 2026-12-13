@@ -4,7 +4,7 @@
 
 [2f262169 evidence](../../evidence/2026-12-13-consolidation/candidate.json) supplements the original audit below. The Constraint Solver now accepts fixed, hinge, slider, ball-socket and cone-twist pairs with scalar inertia. Render Visibility supports prepared box tests. All 653 previous entry paths loaded and all 5,608 previous path/name pairs resolved. The 153 smoke checks passed across the original run and the Chromium-configured continuation.
 
-Across The Canopy adopted the candidate. The two other games were tested in isolated working copies. Sky Lagoon passed ten route replays on the APK JavaScript payload and a simulated WebXR flow. The Open Above passed its build controls and browser flight smoke. The active parasail scene still needs direct Physics and Render qualification.
+Across The Canopy, Sky Lagoon and The Open Above all pin this candidate on main. The latter two were tested in isolated working copies before adoption. Sky Lagoon passed ten route replays on the APK JavaScript payload and a simulated WebXR flow. The Open Above passed its build controls and browser flight smoke. The active parasail scene still needs direct Physics and Render qualification.
 
 Keep the seven linked direct-proof actions pending until their dependencies and full acceptance evidence are satisfied. The next rendering experiment should isolate WASM raster work using identical camera inputs and a fixed resolution. Smaller visible sets did not demonstrate a speedup. Separately test coupled constraints against the provider and an independent numerical reference. No release promotion, feature removal, hardware certification or main-branch Engine change.
 
