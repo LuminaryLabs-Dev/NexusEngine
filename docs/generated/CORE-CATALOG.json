@@ -42552,7 +42552,7 @@
         "semantics": "Restore the configured baseline without duplicate state or systems.",
         "supported": true
       },
-      "responsibility": "Project a bilateral distance constraint.",
+      "responsibility": "Project distance, scalar and coupled pair constraints with break measurements.",
       "schema": "nexusengine.atomic-kit-manifest/2",
       "settingsSchema": {
         "additionalProperties": true,
@@ -56611,7 +56611,7 @@
         "semantics": "Restore the configured baseline without duplicate state or systems.",
         "supported": true
       },
-      "responsibility": "Test sphere against clip planes.",
+      "responsibility": "Test spheres and batches of axis-aligned boxes against clip planes.",
       "schema": "nexusengine.atomic-kit-manifest/2",
       "settingsSchema": {
         "additionalProperties": true,
@@ -63257,7 +63257,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67bd6",
+  "registryHash": "b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -68157,6 +68157,10 @@
       "sha256": "db924147b8036942a9cc38877e3af3cd436db81fdb729664fecc65795e69e9ee"
     },
     {
+      "path": "src/core-domains/physics/solver/coupled-joint.js",
+      "sha256": "773d379abcf3f15cffea907cd6b7e23364af7947b51726a714d7742c23069ffa"
+    },
+    {
       "path": "src/core-domains/physics/solver/index.js",
       "sha256": "8608a960fc3f642284f5627edf146d15d77fde4a6a17ba4843885ae3813d2086"
     },
@@ -68170,7 +68174,7 @@
     },
     {
       "path": "src/core-domains/physics/solver/kits/constraint-solver-kit/index.js",
-      "sha256": "b5902b94739fb42bd1a1cafd870a2d1146c057f959a226ea5ded478a37b0891c"
+      "sha256": "7276abfb8b6e73f7dcdde27c3d93c2a4326d1f83fab8c76ea5efcbeb0427d63f"
     },
     {
       "path": "src/core-domains/physics/solver/kits/contact-resolution-kit/index.js",
@@ -68218,11 +68222,11 @@
     },
     {
       "path": "src/core-domains/physics/solver/linear-solver.js",
-      "sha256": "39fbd9c87b62db682da5f6dbedd03176ba785a6fb25fec395131c88c37ca1c26"
+      "sha256": "54dc87202be29756095ba87fb41675562fe5e82511a9ff7da58a26bf568e2e1a"
     },
     {
       "path": "src/core-domains/physics/solver/solver-manifests.js",
-      "sha256": "b0e946ab5deb2c9c3546900a85e855e42605ebbd87a6ef8726d3f38fc76eaf06"
+      "sha256": "0cf9cf459bc36f248adac33919f190779dde5d08b6715e9ff1af298c57cf5c25"
     },
     {
       "path": "src/core-domains/physics/surfaces/index.js",
@@ -69934,7 +69938,7 @@
     },
     {
       "path": "src/core-domains/render/visibility/index.js",
-      "sha256": "13ad9ce45b28e1f8b1d669f8c1313a7fd0773dfa83905eb8a24d0274049c88c2"
+      "sha256": "ef98fa448f762421b0bdac4f46f82c93eec521f5b2b2172ec7211556978eedee"
     },
     {
       "path": "src/core-domains/render/visibility/kits/distance-culling-kit/index.js",
@@ -69942,7 +69946,7 @@
     },
     {
       "path": "src/core-domains/render/visibility/kits/frustum-culling-kit/index.js",
-      "sha256": "53056fb5c6c87f921d0a427f01368c2d1c2c902c19c9c9f67346c4c3fbe19453"
+      "sha256": "b7c77d2bc416a73a9f20d5ee4157b21b5ea34fd7c79d106b37d5f6dee5500a4e"
     },
     {
       "path": "src/core-domains/render/visibility/kits/impostor-selection-kit/index.js",
@@ -69974,11 +69978,11 @@
     },
     {
       "path": "src/core-domains/render/visibility/visibility-manifests.js",
-      "sha256": "7d1bcd83fb696642d05e75d36e2e61112a94512b8faf314bdb107e7f9ca8c872"
+      "sha256": "3008576f6f7777890e37707208ceaa3abd1dfc28fb77e2574f3ba71007c849fb"
     },
     {
       "path": "src/core-domains/render/visibility/visibility.js",
-      "sha256": "88fa56799df839c54d80a395dba5d85fa832890e80683f673d43b70a109f8dd3"
+      "sha256": "cc53a514955990bdb77f8b6fe86c5fb49dc8d09f366e25d4f713562e1e4f623a"
     },
     {
       "path": "src/core-domains/runtime/data/kits/data-kit/index.js",

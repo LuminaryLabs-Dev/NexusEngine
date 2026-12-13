@@ -2,11 +2,11 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67bd6`
+Registry SHA-256: `b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce`
 
-- Source modules: 1911
+- Source modules: 1912
 - Manifest-proven public atoms: 536
-- Manifest-owned internal modules: 1291
+- Manifest-owned internal modules: 1292
 - Root contract modules: 32
 - Optional provider modules: 52
 - Unreviewed modules: 0
@@ -1146,6 +1146,7 @@ Registry SHA-256: `a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67
 | `src/core-domains/physics/shape/shape-contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/shape/shape-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/shape/subdomain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/solver/coupled-joint.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/solver/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/solver/joint-row.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/solver/kits/accumulator-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |

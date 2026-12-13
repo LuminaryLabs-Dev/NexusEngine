@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1291,
+    "manifestOwnedInternalModules": 1292,
     "manifestProvenPublicAtoms": 536,
     "optionalProviderModules": 52,
     "rootContractModules": 32,
-    "sourceModules": 1911,
+    "sourceModules": 1912,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -29422,6 +29422,24 @@
     },
     {
       "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:physics",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/physics/solver/coupled-joint.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "solveJoint"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
       "currentConsumers": [
         "./domains/physics/solver"
       ],
@@ -29560,7 +29578,7 @@
       "publicExports": [
         "createConstraintSolverKit"
       ],
-      "responsibility": "Project a bilateral distance constraint.",
+      "responsibility": "Project distance, scalar and coupled pair constraints with break measurements.",
       "reviewStatus": "manifest-proven-public-atom"
     },
     {
@@ -30068,6 +30086,7 @@
         "frictionSolver",
         "impulseSolver",
         "islandSolver",
+        "normalizeSolverBody",
         "positionalCorrection",
         "restitutionSolver",
         "sequentialImpulse",
@@ -43388,6 +43407,7 @@
         "createRenderVisibilityDomain",
         "createRenderVisibilityQueryKit",
         "createVisibilityCacheKit",
+        "prepareBoxFrustum",
         "renderVisibilitySubdomainManifest"
       ],
       "responsibility": null,
@@ -43478,7 +43498,7 @@
       "publicExports": [
         "createFrustumCullingKit"
       ],
-      "responsibility": "Test sphere against clip planes.",
+      "responsibility": "Test spheres and batches of axis-aligned boxes against clip planes.",
       "reviewStatus": "manifest-proven-public-atom"
     },
     {
@@ -43828,6 +43848,7 @@
         "lodSelection",
         "occlusionCulling",
         "portalCulling",
+        "prepareBoxFrustum",
         "renderVisibilityQuery",
         "visibilityCache"
       ],
@@ -51837,7 +51858,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67bd6",
+  "registrySha256": "b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

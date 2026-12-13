@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.4`<br>
-Core registry SHA-256: `a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67bd6`<br>
-Guide content SHA-256: `6ceb5dc04af448f3eeb16b1664d4a189150aea4ee37270ad77229d82a909545e`
+Core registry SHA-256: `b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce`<br>
+Guide content SHA-256: `161ee34bc153139550dbefed302fe4863f9df378d313dd27a9e4471b81dd5300`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1433,7 +1433,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67bd6`
+Registry SHA-256: `b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1668,7 +1668,7 @@ Registry SHA-256: `a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67
 
 # Core Dependency Table
 
-Registry SHA-256: `a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67bd6`
+Registry SHA-256: `b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1907,7 +1907,7 @@ Registry SHA-256: `a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67bd6`
+Registry SHA-256: `b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce`
 
 ## Domains
 
@@ -2401,7 +2401,7 @@ Registry SHA-256: `a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67
 | `accumulator-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/accumulator` | Partition elapsed time into ticks, remainder and dropped time. |
 | `solver-iteration-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/solver-iteration` | Check iteration budgets. |
 | `island-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/island-solver` | Partition connected dynamic bodies without joining through static anchors. |
-| `constraint-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/constraint-solver` | Project a bilateral distance constraint. |
+| `constraint-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/constraint-solver` | Project distance, scalar and coupled pair constraints with break measurements. |
 | `impulse-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/impulse-solver` | Apply equal and opposite linear impulses. |
 | `sequential-impulse-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/sequential-impulse` | Sweep ordered contact rows over shared body state. |
 | `contact-resolution-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/contact-resolution` | Resolve normal and friction impulses between two bodies. |
@@ -2595,7 +2595,7 @@ Registry SHA-256: `a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67
 | `water-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/water-render` | Shade a water surface with Fresnel reflection. |
 | `terrain-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/terrain-render` | Build terrain geometry with vertex slope attributes. |
 | `render-visibility-query-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/render-visibility-query` | Union visible views for a bounded scene instance. |
-| `frustum-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/frustum-culling` | Test sphere against clip planes. |
+| `frustum-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/frustum-culling` | Test spheres and batches of axis-aligned boxes against clip planes. |
 | `occlusion-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/occlusion-culling` | Apply per-view occlusion evidence. |
 | `portal-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/portal-culling` | Traverse open directed portals. |
 | `distance-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/distance-culling` | Test distance to the nearest extent. |
@@ -2689,11 +2689,11 @@ Registry SHA-256: `a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67bd6`
+Registry SHA-256: `b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce`
 
-- Source modules: 1911
+- Source modules: 1912
 - Manifest-proven public atoms: 536
-- Manifest-owned internal modules: 1291
+- Manifest-owned internal modules: 1292
 - Root contract modules: 32
 - Optional provider modules: 52
 - Unreviewed modules: 0
@@ -3833,6 +3833,7 @@ Registry SHA-256: `a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67
 | `src/core-domains/physics/shape/shape-contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/shape/shape-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/shape/subdomain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/solver/coupled-joint.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/solver/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/solver/joint-row.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/solver/kits/accumulator-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |

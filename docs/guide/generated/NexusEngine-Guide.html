@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.4</strong><br>
-      Core registry SHA-256: a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67bd6<br>
-      Guide content SHA-256: 6ceb5dc04af448f3eeb16b1664d4a189150aea4ee37270ad77229d82a909545e<br><br>
+      Core registry SHA-256: b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce<br>
+      Guide content SHA-256: 161ee34bc153139550dbefed302fe4863f9df378d313dd27a9e4471b81dd5300<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1469,7 +1469,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67bd6</code></p>
+<p>Registry SHA-256: <code>b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1704,7 +1704,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67bd6</code></p>
+<p>Registry SHA-256: <code>b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce</code></p>
 <table>
 <thead>
 <tr>
@@ -2851,7 +2851,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67bd6</code></p>
+<p>Registry SHA-256: <code>b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -5775,7 +5775,7 @@ npm pack --dry-run --json
 <td><code>constraint-solver-kit</code></td>
 <td><code>n:physics:solver</code></td>
 <td><code>nexusengine/domains/physics/solver/constraint-solver</code></td>
-<td>Project a bilateral distance constraint.</td>
+<td>Project distance, scalar and coupled pair constraints with break measurements.</td>
 </tr>
 <tr>
 <td><code>impulse-solver-kit</code></td>
@@ -6939,7 +6939,7 @@ npm pack --dry-run --json
 <td><code>frustum-culling-kit</code></td>
 <td><code>n:render:visibility</code></td>
 <td><code>nexusengine/domains/render/visibility/frustum-culling</code></td>
-<td>Test sphere against clip planes.</td>
+<td>Test spheres and batches of axis-aligned boxes against clip planes.</td>
 </tr>
 <tr>
 <td><code>occlusion-culling-kit</code></td>
@@ -7453,11 +7453,11 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67bd6</code></p>
+<p>Registry SHA-256: <code>b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce</code></p>
 <ul>
-<li>Source modules: 1911</li>
+<li>Source modules: 1912</li>
 <li>Manifest-proven public atoms: 536</li>
-<li>Manifest-owned internal modules: 1291</li>
+<li>Manifest-owned internal modules: 1292</li>
 <li>Root contract modules: 32</li>
 <li>Optional provider modules: 52</li>
 <li>Unreviewed modules: 0</li>
@@ -14260,6 +14260,12 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/physics/shape/subdomain.manifest.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/coupled-joint.js</code></td>
 <td><code>n:physics</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>

@@ -35,7 +35,7 @@ export const PHYSICS_SOLVER_KIT_MANIFESTS = Object.freeze([
   }),
   atomicKit({
     id: "constraint-solver-kit", domainPath, apiName: "physicsConstraintSolver", requires,
-    responsibility: "Project a bilateral distance constraint.",
+    responsibility: "Project distance, scalar and coupled pair constraints with break measurements.",
     provides: ["physics:constraint-solver"], proofReferences,
     module: "./src/core-domains/physics/solver/kits/constraint-solver-kit/index.js",
     exportName: "createConstraintSolverKit", publicSubpath: "./domains/physics/solver/constraint-solver"

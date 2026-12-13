@@ -189,7 +189,7 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 | `water-render-kit` | `nexusengine/domains/render/effects/water-render` | Shade a water surface with Fresnel reflection. |
 | `terrain-render-kit` | `nexusengine/domains/render/effects/terrain-render` | Build terrain geometry with vertex slope attributes. |
 | `render-visibility-query-kit` | `nexusengine/domains/render/visibility/render-visibility-query` | Union visible views for a bounded scene instance. |
-| `frustum-culling-kit` | `nexusengine/domains/render/visibility/frustum-culling` | Test sphere against clip planes. |
+| `frustum-culling-kit` | `nexusengine/domains/render/visibility/frustum-culling` | Test spheres and batches of axis-aligned boxes against clip planes. |
 | `occlusion-culling-kit` | `nexusengine/domains/render/visibility/occlusion-culling` | Apply per-view occlusion evidence. |
 | `portal-culling-kit` | `nexusengine/domains/render/visibility/portal-culling` | Traverse open directed portals. |
 | `distance-culling-kit` | `nexusengine/domains/render/visibility/distance-culling` | Test distance to the nearest extent. |

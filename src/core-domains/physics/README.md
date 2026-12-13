@@ -130,7 +130,7 @@ Own the canonical backend-neutral Physics boundary and compose its atomic capabi
 | `accumulator-kit` | `nexusengine/domains/physics/solver/accumulator` | Partition elapsed time into ticks, remainder and dropped time. |
 | `solver-iteration-kit` | `nexusengine/domains/physics/solver/solver-iteration` | Check iteration budgets. |
 | `island-solver-kit` | `nexusengine/domains/physics/solver/island-solver` | Partition connected dynamic bodies without joining through static anchors. |
-| `constraint-solver-kit` | `nexusengine/domains/physics/solver/constraint-solver` | Project a bilateral distance constraint. |
+| `constraint-solver-kit` | `nexusengine/domains/physics/solver/constraint-solver` | Project distance, scalar and coupled pair constraints with break measurements. |
 | `impulse-solver-kit` | `nexusengine/domains/physics/solver/impulse-solver` | Apply equal and opposite linear impulses. |
 | `sequential-impulse-kit` | `nexusengine/domains/physics/solver/sequential-impulse` | Sweep ordered contact rows over shared body state. |
 | `contact-resolution-kit` | `nexusengine/domains/physics/solver/contact-resolution` | Resolve normal and friction impulses between two bodies. |

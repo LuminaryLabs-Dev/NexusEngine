@@ -14,7 +14,7 @@ export const RENDER_VISIBILITY_KIT_MANIFESTS = Object.freeze([
   }),
   atomicKit({
     id: "frustum-culling-kit", domainPath, apiName: "renderFrustumCulling", requires,
-    responsibility: "Test sphere against clip planes.",
+    responsibility: "Test spheres and batches of axis-aligned boxes against clip planes.",
     provides: ["render:frustum-culling"], proofReferences,
     module: "./src/core-domains/render/visibility/kits/frustum-culling-kit/index.js",
     exportName: "createFrustumCullingKit", publicSubpath: "./domains/render/visibility/frustum-culling"
