@@ -291,17 +291,17 @@ Each row has seven required checklist items: C contract; I implementation; L lif
 | n:physics/surfaces | buoyancy-query-kit | body+shape+world | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/surfaces | drag-response-kit | body+shape+world | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/surfaces | surface-classification-kit | body+shape+world | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/queries | raycast-kit | detection+spatial | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/queries | multi-raycast-kit | detection+spatial | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/queries | shapecast-kit | detection+spatial | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/queries | sweep-query-kit | detection+spatial | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/queries | overlap-query-kit | detection+spatial | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/queries | point-query-kit | detection+spatial | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/queries | closest-point-query-kit | detection+spatial | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/queries | distance-query-kit | detection+spatial | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/queries | visibility-query-kit | detection+spatial | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/queries | ground-query-kit | detection+spatial | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/queries | query-filter-kit | detection+spatial | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| n:physics/queries | raycast-kit | detection+spatial | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/queries | multi-raycast-kit | detection+spatial | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/queries | shapecast-kit | detection+spatial | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/queries | sweep-query-kit | detection+spatial | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/queries | overlap-query-kit | detection+spatial | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/queries | point-query-kit | detection+spatial | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/queries | closest-point-query-kit | detection+spatial | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/queries | distance-query-kit | detection+spatial | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/queries | visibility-query-kit | detection+spatial | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/queries | ground-query-kit | detection+spatial | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/queries | query-filter-kit | detection+spatial | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | n:physics/integration | spatial-transform-sync-kit | body+shape+existing domains | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/integration | object-shape-sync-kit | body+shape+existing domains | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/integration | actor-body-sync-kit | body+shape+existing domains | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |

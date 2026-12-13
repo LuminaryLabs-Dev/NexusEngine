@@ -1,0 +1,626 @@
+{
+  "sourceCommit": "61b2435a0d49c177120f64e81f9d02e5052995c1",
+  "scope": "Physics Queries development verification only. Independent final candidate review and external native provider qualification remain separate.",
+  "validator": "tests/core-domains/core-physics-queries.mjs",
+  "validatorSha256": "ee9bb689e9ed1d685031ef631f053534c1f77e10a04295cae7ff2a62f7f94a21",
+  "registry": "d86ebb59114b090bc2c64a51e8c55dcf403fece5d1e2a2343edbb14d0b39d0d3",
+  "checks": [
+    "core:check pass",
+    "core:contracts pass",
+    "boundaries:check pass",
+    "ownership:check pass",
+    "migrations:check pass",
+    "docs:check pass",
+    "test:surface:check pass",
+    "guide:check pass",
+    "authoring:check pass",
+    "release:manifest:check pass"
+  ],
+  "guidePages": 243,
+  "composition": "Query composition sha256:f7bdd54244b021b05281beed2ff1562ee8cddc632677c74d9d6dfe3088b0d374 55 ordered Kits, one apply, replay, cycles and collisions passed",
+  "capsules": {
+    "seed": 714,
+    "casts": 10000,
+    "contacts": 847,
+    "errors": 0,
+    "tolerance": 1e-08
+  },
+  "package": {
+    "version": "0.0.4",
+    "sha256": "402b128e6d31c7b3f6424596eea7573cfcc41484f5edc86a641e0f64f4fa2e64",
+    "lockSha256": "526905211eb60bee7e0206f0247c025d8c1f62b92f8d55ff9fe5c10dc0b3d20e",
+    "identicalPacks": 2,
+    "filesComparedPerInstall": 2656,
+    "symlinks": 0,
+    "cleanChecks": 11
+  },
+  "game": {
+    "repo": "LuminaryLabs-Publish/TheOpenAbove",
+    "commit": "467fcf2046a92aed4134ea98266c10d854e52f01",
+    "scope": "Disposable Vite build with local npm tarball and Three 0.186.1 replacing 0.165.0. SwiftShader only. Terrain sample represented by a local box. Injected sphere obstruction. No published game changes.",
+    "runs": [
+      {
+        "width": 640,
+        "height": 360,
+        "initial": {
+          "z": 180,
+          "y": 500,
+          "x": 0,
+          "ticks": 0,
+          "frames": 4,
+          "occlusions": 0,
+          "restores": 0
+        },
+        "paused": {
+          "z": 165.4987870340258,
+          "y": 499.67221553491464,
+          "x": 0.7740520956981578,
+          "ticks": 26,
+          "frames": 27,
+          "occlusions": 2,
+          "restores": 0,
+          "clearance": 395.8746063255378
+        },
+        "resumed": {
+          "z": 161.5596833581334,
+          "y": 499.52452941758764,
+          "x": 1.2619674616835728,
+          "ticks": 33,
+          "frames": 30,
+          "occlusions": 2,
+          "restores": 1,
+          "clearance": 395.30228516009953
+        },
+        "restart": 180,
+        "errors": []
+      },
+      {
+        "width": 1024,
+        "height": 640,
+        "initial": {
+          "z": 180,
+          "y": 500,
+          "x": 0,
+          "ticks": 0,
+          "frames": 3,
+          "occlusions": 0,
+          "restores": 0
+        },
+        "paused": {
+          "z": 168.31481383508694,
+          "y": 499.7650399256398,
+          "x": 0.47298439914817736,
+          "ticks": 21,
+          "frames": 29,
+          "occlusions": 2,
+          "restores": 0,
+          "clearance": 396.2623082662499
+        },
+        "resumed": {
+          "z": 164.37805072688803,
+          "y": 499.6319974251388,
+          "x": 0.852342914594039,
+          "ticks": 28,
+          "frames": 32,
+          "occlusions": 2,
+          "restores": 1,
+          "clearance": 395.72397448147433
+        },
+        "restart": 180,
+        "errors": []
+      }
+    ]
+  },
+  "gateChecks": {
+    "C": "Manifest ID, public API, parent, tokens and ownership verified against the registry and ledger.",
+    "I": "Public factory in an engine with prerequisites only, then the full domain. Inputs unchanged and no private consumer imports.",
+    "L": "Duplicate install, changed-content rejection, two reset and JSON reload cycles, repeat and reverse-order queries.",
+    "P": "Expected results, empty scene, invalid provider input, duplicate IDs, failed mutation and corrupt load with unchanged snapshots.",
+    "G": "Missing tokens rejected. MCP capability lookup, ordered installation with Spatial and Detection, one apply on replay, placement collision and cycle rejection.",
+    "D": "Matched packed README, migration table, API reference, MCP resources, catalog and semantic export to the manifest.",
+    "R": "Two identical packs. Clean npm install with lock integrity, import by semantic path, byte comparison of installed files and staged game execution."
+  },
+  "kits": {
+    "raycast-kit": {
+      "api": "physicsRaycast",
+      "factory": "createRaycastKit",
+      "entry": "./domains/physics/queries/raycast",
+      "provides": [
+        "n:physics:queries",
+        "physics:raycast"
+      ],
+      "gates": {
+        "C": {
+          "id": "goal-kit-n-physics-queries-raycast-kit-c",
+          "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "I": {
+          "id": "goal-kit-n-physics-queries-raycast-kit-i",
+          "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "L": {
+          "id": "goal-kit-n-physics-queries-raycast-kit-l",
+          "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "P": {
+          "id": "goal-kit-n-physics-queries-raycast-kit-p",
+          "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "G": {
+          "id": "goal-kit-n-physics-queries-raycast-kit-g",
+          "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "D": {
+          "id": "goal-kit-n-physics-queries-raycast-kit-d",
+          "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "R": {
+          "id": "goal-kit-n-physics-queries-raycast-kit-r",
+          "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        }
+      }
+    },
+    "multi-raycast-kit": {
+      "api": "physicsMultiRaycast",
+      "factory": "createMultiRaycastKit",
+      "entry": "./domains/physics/queries/multi-raycast",
+      "provides": [
+        "physics:multi-raycast"
+      ],
+      "gates": {
+        "C": {
+          "id": "goal-kit-n-physics-queries-multi-raycast-kit-c",
+          "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "I": {
+          "id": "goal-kit-n-physics-queries-multi-raycast-kit-i",
+          "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "L": {
+          "id": "goal-kit-n-physics-queries-multi-raycast-kit-l",
+          "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "P": {
+          "id": "goal-kit-n-physics-queries-multi-raycast-kit-p",
+          "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "G": {
+          "id": "goal-kit-n-physics-queries-multi-raycast-kit-g",
+          "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "D": {
+          "id": "goal-kit-n-physics-queries-multi-raycast-kit-d",
+          "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "R": {
+          "id": "goal-kit-n-physics-queries-multi-raycast-kit-r",
+          "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        }
+      }
+    },
+    "shapecast-kit": {
+      "api": "physicsShapecast",
+      "factory": "createShapecastKit",
+      "entry": "./domains/physics/queries/shapecast",
+      "provides": [
+        "physics:shapecast"
+      ],
+      "gates": {
+        "C": {
+          "id": "goal-kit-n-physics-queries-shapecast-kit-c",
+          "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "I": {
+          "id": "goal-kit-n-physics-queries-shapecast-kit-i",
+          "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "L": {
+          "id": "goal-kit-n-physics-queries-shapecast-kit-l",
+          "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "P": {
+          "id": "goal-kit-n-physics-queries-shapecast-kit-p",
+          "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "G": {
+          "id": "goal-kit-n-physics-queries-shapecast-kit-g",
+          "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "D": {
+          "id": "goal-kit-n-physics-queries-shapecast-kit-d",
+          "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "R": {
+          "id": "goal-kit-n-physics-queries-shapecast-kit-r",
+          "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        }
+      }
+    },
+    "sweep-query-kit": {
+      "api": "physicsSweepQuery",
+      "factory": "createSweepQueryKit",
+      "entry": "./domains/physics/queries/sweep-query",
+      "provides": [
+        "physics:sweep-query"
+      ],
+      "gates": {
+        "C": {
+          "id": "goal-kit-n-physics-queries-sweep-query-kit-c",
+          "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "I": {
+          "id": "goal-kit-n-physics-queries-sweep-query-kit-i",
+          "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "L": {
+          "id": "goal-kit-n-physics-queries-sweep-query-kit-l",
+          "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "P": {
+          "id": "goal-kit-n-physics-queries-sweep-query-kit-p",
+          "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "G": {
+          "id": "goal-kit-n-physics-queries-sweep-query-kit-g",
+          "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "D": {
+          "id": "goal-kit-n-physics-queries-sweep-query-kit-d",
+          "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "R": {
+          "id": "goal-kit-n-physics-queries-sweep-query-kit-r",
+          "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        }
+      }
+    },
+    "overlap-query-kit": {
+      "api": "physicsOverlapQuery",
+      "factory": "createOverlapQueryKit",
+      "entry": "./domains/physics/queries/overlap-query",
+      "provides": [
+        "physics:overlap-query"
+      ],
+      "gates": {
+        "C": {
+          "id": "goal-kit-n-physics-queries-overlap-query-kit-c",
+          "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "I": {
+          "id": "goal-kit-n-physics-queries-overlap-query-kit-i",
+          "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "L": {
+          "id": "goal-kit-n-physics-queries-overlap-query-kit-l",
+          "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "P": {
+          "id": "goal-kit-n-physics-queries-overlap-query-kit-p",
+          "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "G": {
+          "id": "goal-kit-n-physics-queries-overlap-query-kit-g",
+          "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "D": {
+          "id": "goal-kit-n-physics-queries-overlap-query-kit-d",
+          "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "R": {
+          "id": "goal-kit-n-physics-queries-overlap-query-kit-r",
+          "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        }
+      }
+    },
+    "point-query-kit": {
+      "api": "physicsPointQuery",
+      "factory": "createPointQueryKit",
+      "entry": "./domains/physics/queries/point-query",
+      "provides": [
+        "physics:point-query"
+      ],
+      "gates": {
+        "C": {
+          "id": "goal-kit-n-physics-queries-point-query-kit-c",
+          "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "I": {
+          "id": "goal-kit-n-physics-queries-point-query-kit-i",
+          "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "L": {
+          "id": "goal-kit-n-physics-queries-point-query-kit-l",
+          "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "P": {
+          "id": "goal-kit-n-physics-queries-point-query-kit-p",
+          "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "G": {
+          "id": "goal-kit-n-physics-queries-point-query-kit-g",
+          "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "D": {
+          "id": "goal-kit-n-physics-queries-point-query-kit-d",
+          "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "R": {
+          "id": "goal-kit-n-physics-queries-point-query-kit-r",
+          "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        }
+      }
+    },
+    "closest-point-query-kit": {
+      "api": "physicsClosestPointQuery",
+      "factory": "createClosestPointQueryKit",
+      "entry": "./domains/physics/queries/closest-point-query",
+      "provides": [
+        "physics:closest-point-query"
+      ],
+      "gates": {
+        "C": {
+          "id": "goal-kit-n-physics-queries-closest-point-query-kit-c",
+          "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "I": {
+          "id": "goal-kit-n-physics-queries-closest-point-query-kit-i",
+          "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "L": {
+          "id": "goal-kit-n-physics-queries-closest-point-query-kit-l",
+          "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "P": {
+          "id": "goal-kit-n-physics-queries-closest-point-query-kit-p",
+          "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "G": {
+          "id": "goal-kit-n-physics-queries-closest-point-query-kit-g",
+          "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "D": {
+          "id": "goal-kit-n-physics-queries-closest-point-query-kit-d",
+          "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "R": {
+          "id": "goal-kit-n-physics-queries-closest-point-query-kit-r",
+          "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        }
+      }
+    },
+    "distance-query-kit": {
+      "api": "physicsDistanceQuery",
+      "factory": "createDistanceQueryKit",
+      "entry": "./domains/physics/queries/distance-query",
+      "provides": [
+        "physics:distance-query"
+      ],
+      "gates": {
+        "C": {
+          "id": "goal-kit-n-physics-queries-distance-query-kit-c",
+          "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "I": {
+          "id": "goal-kit-n-physics-queries-distance-query-kit-i",
+          "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "L": {
+          "id": "goal-kit-n-physics-queries-distance-query-kit-l",
+          "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "P": {
+          "id": "goal-kit-n-physics-queries-distance-query-kit-p",
+          "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "G": {
+          "id": "goal-kit-n-physics-queries-distance-query-kit-g",
+          "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "D": {
+          "id": "goal-kit-n-physics-queries-distance-query-kit-d",
+          "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "R": {
+          "id": "goal-kit-n-physics-queries-distance-query-kit-r",
+          "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        }
+      }
+    },
+    "visibility-query-kit": {
+      "api": "physicsVisibilityQuery",
+      "factory": "createVisibilityQueryKit",
+      "entry": "./domains/physics/queries/visibility-query",
+      "provides": [
+        "physics:visibility-query"
+      ],
+      "gates": {
+        "C": {
+          "id": "goal-kit-n-physics-queries-visibility-query-kit-c",
+          "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "I": {
+          "id": "goal-kit-n-physics-queries-visibility-query-kit-i",
+          "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "L": {
+          "id": "goal-kit-n-physics-queries-visibility-query-kit-l",
+          "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "P": {
+          "id": "goal-kit-n-physics-queries-visibility-query-kit-p",
+          "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "G": {
+          "id": "goal-kit-n-physics-queries-visibility-query-kit-g",
+          "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "D": {
+          "id": "goal-kit-n-physics-queries-visibility-query-kit-d",
+          "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "R": {
+          "id": "goal-kit-n-physics-queries-visibility-query-kit-r",
+          "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        }
+      }
+    },
+    "ground-query-kit": {
+      "api": "physicsGroundQuery",
+      "factory": "createGroundQueryKit",
+      "entry": "./domains/physics/queries/ground-query",
+      "provides": [
+        "physics:ground-query"
+      ],
+      "gates": {
+        "C": {
+          "id": "goal-kit-n-physics-queries-ground-query-kit-c",
+          "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "I": {
+          "id": "goal-kit-n-physics-queries-ground-query-kit-i",
+          "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "L": {
+          "id": "goal-kit-n-physics-queries-ground-query-kit-l",
+          "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "P": {
+          "id": "goal-kit-n-physics-queries-ground-query-kit-p",
+          "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "G": {
+          "id": "goal-kit-n-physics-queries-ground-query-kit-g",
+          "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "D": {
+          "id": "goal-kit-n-physics-queries-ground-query-kit-d",
+          "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "R": {
+          "id": "goal-kit-n-physics-queries-ground-query-kit-r",
+          "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        }
+      }
+    },
+    "query-filter-kit": {
+      "api": "physicsQueryFilter",
+      "factory": "createQueryFilterKit",
+      "entry": "./domains/physics/queries/query-filter",
+      "provides": [
+        "physics:query-filter"
+      ],
+      "gates": {
+        "C": {
+          "id": "goal-kit-n-physics-queries-query-filter-kit-c",
+          "acceptance": "Define the Kit manifest, ownership, API, and capability tokens. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "I": {
+          "id": "goal-kit-n-physics-queries-query-filter-kit-i",
+          "acceptance": "Implement the Kit responsibility without hidden coupling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "L": {
+          "id": "goal-kit-n-physics-queries-query-filter-kit-l",
+          "acceptance": "Implement repeat-stable state and lifecycle behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "P": {
+          "id": "goal-kit-n-physics-queries-query-filter-kit-p",
+          "acceptance": "Prove direct behavior and failure handling. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "G": {
+          "id": "goal-kit-n-physics-queries-query-filter-kit-g",
+          "acceptance": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "D": {
+          "id": "goal-kit-n-physics-queries-query-filter-kit-d",
+          "acceptance": "Generate docs, exports, MCP, and migration surfaces. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        },
+        "R": {
+          "id": "goal-kit-n-physics-queries-query-filter-kit-r",
+          "acceptance": "Prove package integrity and clean consumer availability. The result is independently inspectable and linked to evidence.",
+          "result": "passed"
+        }
+      }
+    }
+  },
+  "regressions": {
+    "smoke": 151,
+    "legacyRelease": 34,
+    "scope": "Runs started at 4884adba. Public query tests expanded during smoke run and independently repeated on packed source 61b2435a. No runtime changes between checkpoints."
+  }
+}
