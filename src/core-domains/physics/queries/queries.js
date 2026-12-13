@@ -187,7 +187,31 @@ function sphereContact(delta,unit,max,radius) {
   return t<=max ? Math.max(0,t) : null;
 }
 
-function cast(scene,{origin,direction,maxDistance,filter},radius,all=false) {
+// The closest feature is evaluated in target space. At a box edge
+// the lowest axis wins ties for a ray, while a swept ball has a radial normal.
+function surfaceAt(point, shape, pose) {
+  const p = inverseRotateVector(subtractVector(point, pose.position), pose.rotation);
+  const box = shape.type === "box";
+  const ext = box ? shape.halfExtents : [0, shape.halfHeight ?? 0, 0];
+  const q = p.map((v,i) => Math.min(ext[i], Math.max(-ext[i], v)));
+  const delta = subtractVector(p, q);
+  const length = Math.hypot(...delta);
+  let local;
+  if (length > 1e-10) local = scaleVector(delta, 1 / length);
+  else {
+    const gaps = ext.map((v,i) => v - Math.abs(p[i]));
+    const axis = box ? gaps.indexOf(Math.min(...gaps)) : 0;
+    local = [0,0,0];
+    local[axis] = p[axis] < 0 ? -1 : 1;
+    q[axis] = ext[axis] * local[axis];
+  }
+  const normal = rotateVector(local, pose.rotation);
+  const feature = addVector(pose.position, rotateVector(q, pose.rotation));
+  return { normal, surfacePoint: box ? feature : addVector(feature, scaleVector(normal, shape.radius)) };
+}
+
+function cast(scene,{origin,direction,maxDistance,filter,surface=false},radius,all=false) {
+  requireDetectionBoolean(surface,"Include surface");
   const start = vector(origin,"Ray origin"), raw = vector(direction,"Ray direction");
   const max = nonnegative(maxDistance);
   const length = nonnegative(Math.hypot(...raw));
@@ -206,6 +230,7 @@ function cast(scene,{origin,direction,maxDistance,filter},radius,all=false) {
     if (distance === null) continue;
     if (best && (distance > best.distance || (distance === best.distance && id >= best.id))) continue;
     const hit = {id,distance,point:addVector(start,scaleVector(unit,distance))};
+    if (surface) Object.assign(hit, surfaceAt(hit.point, shape, pose), {initialContact: distance === 0});
     if (all) hits.push(hit);
     else best = hit;
   }
@@ -218,9 +243,9 @@ export function shapecast(scene,request) {
   if (shape.type !== "sphere") throw new RangeError("Only sphere casts are supported");
   return cast(scene,request,shape.radius);
 }
-function segment({origin,end,filter}) {
+function segment({origin,end,filter,surface}) {
   const direction = subtractVector(vector(end,"End"),vector(origin,"Origin"));
-  return {origin,direction,maxDistance:Math.hypot(...direction),filter};
+  return {origin,direction,maxDistance:Math.hypot(...direction),filter,surface};
 }
 export function sweepQuery(scene,request) { return shapecast(scene,{...segment(request),shape:request.shape}); }
 export function visibilityQuery(scene,request) { return !raycast(scene,segment(request)); }

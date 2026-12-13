@@ -260,3 +260,24 @@ for (let i=0;i<10000;i++) {
 }
 assert.equal(contacts,847);
 console.log("10000 rotated capsule casts matched the independent oracle, including",contacts,"contacts");
+
+{
+  const {groundQuery, sweepQuery, multiRaycast} = await import("nexusengine/domains/physics/queries");
+  const ramp = {...box, pose:{position:[0,0,0],rotation:[0,0,Math.sin(.2),Math.cos(.2)]}};
+  const probe = {origin:[0,6,0],maxDistance:12,surface:true};
+  const floor = groundQuery([ramp],probe);
+  assert.ok(Math.abs(floor.normal[1]-Math.cos(.4)) < 1e-9);
+  assert.ok(Math.abs(floor.normal[0]+Math.sin(.4)) < 1e-9);
+  const deck = {...box,id:"deck",pose:{position:[0,3,0]}};
+  const hits = multiRaycast([ramp,deck],{...probe,direction:[0,-1,0]});
+  assert.deepEqual(hits.map(h=>h.id),["deck","a"]);
+  for (const target of [box,ball,{...ball,shape:{...shape,type:"capsule",halfHeight:2}}]) {
+    const contact = sweepQuery([target],{origin,end,shape,surface:true});
+    assert.deepEqual(contact.point,[3,0,0]);
+    assert.deepEqual(contact.surfacePoint,[4,0,0]);
+    assert.equal(contact.normal[0],-1);
+    assert.equal(contact.initialContact,false);
+    assert.equal(sweepQuery([target],{origin:[5,0,0],end,shape,surface:true}).initialContact,true);
+  }
+  assert.throws(()=>groundQuery([box],{...probe,surface:"yes"}));
+}

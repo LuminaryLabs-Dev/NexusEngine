@@ -30,3 +30,10 @@ are supported as moving volumes in shapecast and sweep.
 For migration and the public operation list see the Physics queries
 section of the migration chapter. No world, renderer or native provider
 is required to read these snapshots.
+
+Use optional `surface: true` on casts to include a world-space outward unit
+`normal`, target `surfacePoint` and `initialContact` (zero travel). The original
+`point` remains the probe center. Inside a box the nearest face wins, with
+XYZ tie order. On a capsule axis or sphere center local +X breaks ties.
+The public queries entry also exposes groundQuery, multiRaycast, sweepQuery
+and visibilityQuery for stateless callers with the same scene and request.

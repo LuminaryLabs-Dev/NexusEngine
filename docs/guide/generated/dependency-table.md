@@ -1,6 +1,6 @@
 # Core Dependency Table
 
-Registry SHA-256: `d86ebb59114b090bc2c64a51e8c55dcf403fece5d1e2a2343edbb14d0b39d0d3`
+Registry SHA-256: `a1bf27fc13570a4ec1ab70685f91a015e4018cc61f1158776ccc079a84b67bd6`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
