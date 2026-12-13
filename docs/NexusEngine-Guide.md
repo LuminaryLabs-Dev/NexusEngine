@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.4`<br>
-Core registry SHA-256: `b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce`<br>
-Guide content SHA-256: `161ee34bc153139550dbefed302fe4863f9df378d313dd27a9e4471b81dd5300`
+Core registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63`<br>
+Guide content SHA-256: `ad4c21afd6dd8419922569bfd0d02cac2d0e8464042927d183a3f8b2199bbd65`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1433,7 +1433,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce`
+Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1668,7 +1668,7 @@ Registry SHA-256: `b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e0840
 
 # Core Dependency Table
 
-Registry SHA-256: `b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce`
+Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1907,7 +1907,7 @@ Registry SHA-256: `b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e0840
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce`
+Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63`
 
 ## Domains
 
@@ -2689,7 +2689,7 @@ Registry SHA-256: `b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e0840
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce`
+Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63`
 
 - Source modules: 1912
 - Manifest-proven public atoms: 536

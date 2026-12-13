@@ -29,7 +29,16 @@ function triangle(a,b,c,x,z,maxSlope) {
   return {height,...slopeContact(cross[1]<0 ? cross.map(x=>-x) : cross,maxSlope)};
 }
 export function heightfieldCollision(input,x,z,maxSlope) {
-  const {columns,rows,cellSize:[dx,dz],samples} = normalizeShape(input,"heightfield");
+  return sampleHeightfield(normalizeShape(input,"heightfield"),x,z,maxSlope);
+}
+
+// Capture validated, detached samples once per terrain revision.
+export function prepareHeightfield(input) {
+  const field = normalizeShape(input,"heightfield");
+  return (x,z,maxSlope) => sampleHeightfield(field,x,z,maxSlope);
+}
+
+function sampleHeightfield({columns,rows,cellSize:[dx,dz],samples},x,z,maxSlope) {
   const fx = number(x,"x")/dx, fz = number(z,"z")/dz;
   if (fx<0 || fz<0 || fx>columns-1 || fz>rows-1) return null;
   const i = Math.min(columns-2,Math.floor(fx)), j = Math.min(rows-2,Math.floor(fz));

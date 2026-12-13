@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:physics`
 - Status: `stable-candidate`
-- Registry SHA-256: `f13f2256ff1ace75c1bae5d7e17fabf31b930772fa0767f1d3605e6bfb2231fc`
+- Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63`
 - Public entry: `nexusengine/domains/physics`
 
 ## Responsibility

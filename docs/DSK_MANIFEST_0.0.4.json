@@ -5,15 +5,15 @@
   "stability": "stable-candidate",
   "generatedBy": "scripts/generate-dsk-manifest.mjs",
   "registrySchema": "nexusengine.composition-registry/3",
-  "registryHash": "sha256:b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce",
-  "compositionRegistryHash": "sha256:40555336570a4843fbda47a3febafa62ecc0dc0ca2d60d71728150ec3d5f277c",
+  "registryHash": "sha256:0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63",
+  "compositionRegistryHash": "sha256:35e4066199a855ef9c5f37802978eb3aaba9b6152ac5d3bb74d6d39e614775d7",
   "sources": [
     {
       "registryId": "nexusengine-core",
       "package": "nexusengine",
       "version": "0.0.4",
-      "sourceCommit": "builtin:b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce",
-      "integrity": "sha256:b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce",
+      "sourceCommit": "builtin:0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63",
+      "integrity": "sha256:0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63",
       "status": "available",
       "environments": [
         "browser",

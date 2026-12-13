@@ -1,3 +1,4 @@
+export { prepareHeightfield } from "./surfaces.js";
 import { createGroundContactKit } from "./kits/ground-contact-kit/index.js";
 import { createSlopeContactKit } from "./kits/slope-contact-kit/index.js";
 import { createTerrainCollisionKit } from "./kits/terrain-collision-kit/index.js";

@@ -142,3 +142,21 @@ assert.throws(()=>batches.loadSnapshot(malformed));
 assert.deepEqual(batches.getSnapshot(),clean);
 assert.throws(()=>batches.reset({batches:[{id:"ok"},{id:""}]}));
 assert.deepEqual(batches.getSnapshot(),clean);
+
+// Repeated samples on either triangle and tile boundaries must match one-shot evaluation.
+{
+  const {prepareHeightfield}=await import("nexusengine/domains/physics/surfaces");
+  const grid={type:"heightfield",id:"ridge",columns:3,rows:2,cellSize:[2,4],samples:[1,4,2,5,2,6]};
+  const kit=engine.n.physicsHeightfieldCollision;
+  const sample=kit.prepare(grid),direct=prepareHeightfield(grid);
+  for(let i=0;i<=32;i++)for(let j=0;j<=32;j++){
+    const args=[i/8,j/8,.7],expected=kit.evaluate(grid,...args);
+    assert.deepEqual(sample(...args),expected);
+    assert.deepEqual(direct(...args),expected);
+  }
+  grid.samples.fill(0);
+  assert.equal(sample(4,4).height,6);
+  assert.equal(sample(4.01,4),null);
+  assert.throws(()=>sample(NaN,0));
+  assert.throws(()=>kit.prepare({...grid,samples:[]}));
+}

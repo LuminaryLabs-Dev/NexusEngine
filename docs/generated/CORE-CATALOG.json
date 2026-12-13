@@ -63257,7 +63257,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce",
+  "registryHash": "0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -65194,7 +65194,7 @@
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-render-kit/native/nexus_openxr_render.c",
-      "sha256": "e9578e18615b3b3f3861bcb6b5f287c76180077a1203b82cb9d6ff947a1b7991"
+      "sha256": "0dca42c19e6205ad97de327a0e09b071d6b981dd4b438693c0d6e98847918101"
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-render-kit/services.js",
@@ -68222,7 +68222,7 @@
     },
     {
       "path": "src/core-domains/physics/solver/linear-solver.js",
-      "sha256": "54dc87202be29756095ba87fb41675562fe5e82511a9ff7da58a26bf568e2e1a"
+      "sha256": "b690fd5218683ff838d02f14cb0c929b9f13942174107dd55a2b70d85dc43643"
     },
     {
       "path": "src/core-domains/physics/solver/solver-manifests.js",
@@ -68230,7 +68230,7 @@
     },
     {
       "path": "src/core-domains/physics/surfaces/index.js",
-      "sha256": "73e298f06d6f8df65eafa679de1a5d70b6baa8ffb95acb6f5841355461abfce4"
+      "sha256": "b14ed6d6bf078e74b685abd108f329a1ffbb81fc5f4412983d3fe3ba117be98c"
     },
     {
       "path": "src/core-domains/physics/surfaces/kits/buoyancy-query-kit/index.js",
@@ -68246,7 +68246,7 @@
     },
     {
       "path": "src/core-domains/physics/surfaces/kits/heightfield-collision-kit/index.js",
-      "sha256": "76535d20da468458b8554064859dda13fd34e549b5348e8a30d3567da83301f7"
+      "sha256": "42ec21097810b7e310bff84dede8f75cd7f23adb97b48a6571dc22d36cde0cbc"
     },
     {
       "path": "src/core-domains/physics/surfaces/kits/mesh-surface-contact-kit/index.js",
@@ -68274,7 +68274,7 @@
     },
     {
       "path": "src/core-domains/physics/surfaces/surfaces.js",
-      "sha256": "6a1c18fb52760cdae95886a3d9b16de41b3e92ff940ffb43bb51209a72b1d934"
+      "sha256": "435e6196d808543d12cd0ff23cef539b1e5b0e102f05360cdd7af69e5a1ed92d"
     },
     {
       "path": "src/core-domains/physics/world/index.js",

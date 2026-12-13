@@ -1,7 +1,7 @@
 import { continuousSphereCollision } from "../detection/detection-algorithms.js";
 import { normalizeShape } from "../shape/shape-contracts.js";
 import { contactNormal } from "../contact/contacts.js";
-import { crossVector } from "../detection/detection-math.js";
+import { crossVector, dotVector as dot } from "../detection/detection-math.js";
 import { normalizeDetectionVector, normalizeDetectionQuaternion } from "../detection/detection-contracts.js";
 
 function scalar(x, max = Infinity) {
@@ -9,8 +9,14 @@ function scalar(x, max = Infinity) {
   return x;
 }
 function vector(v) { return normalizeDetectionVector(v, "Solver vector"); }
-function add(a,b,k = 1) { return vector(a.map((x,i) => x + k*b[i])); }
-function dot(a,b) { return a.reduce((s,x,i) => s+x*b[i],0); }
+// Internal operands are normalized triples. Preserve overflow rejection and +0
+// without repeating Array.from, per-index labels and callbacks for every impulse.
+function add(a,b,k = 1) {
+  const x=a[0]+k*b[0], y=a[1]+k*b[1], z=a[2]+k*b[2];
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z))
+    return vector([x,y,z]);
+  return [x||0,y||0,z||0];
+}
 function body({position,velocity,inverseMass,rotation,angularVelocity,inverseInertia}) {
   const result = {position: vector(position), velocity: vector(velocity), inverseMass: scalar(inverseMass)};
   if (rotation !== undefined || angularVelocity !== undefined || inverseInertia !== undefined) {
@@ -166,11 +172,13 @@ export function sequentialImpulse(inputs,rows,iterations = 8,tolerance = 1e-6) {
   let convergence;
   for (let i=1; i<=iterations; i++) {
     for (const row of prepared) resolveRow(bodies[row.a],bodies[row.b],row,i===1);
-    convergence = solverConvergence(prepared.map(({a,b,n,witness:point}) => {
+    let residual = 0;
+    for (const {a,b,n,witness:point} of prepared) {
       const va = speedAt(bodies[a],offset(bodies[a],point));
       const vb = speedAt(bodies[b],offset(bodies[b],point));
-      return Math.max(0,dot(n,add(va,vb,-1)));
-    }), tolerance);
+      residual = Math.max(residual,scalar(Math.max(0,dot(n,add(va,vb,-1)))));
+    }
+    convergence = {residual,converged:residual <= scalar(tolerance)};
     if (convergence.converged) return {bodies, iterations:i, ...convergence};
   }
   return {bodies, iterations, ...convergence};

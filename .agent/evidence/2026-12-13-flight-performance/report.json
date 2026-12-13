@@ -1,0 +1,138 @@
+{
+  "run": "flight-005",
+  "source": "ead09ebb840a808ebe27fac11040b634899eb9b8",
+  "sha256": {
+    "src/core-domains/build/target/openxr/kits/openxr-render-kit/native/nexus_openxr_render.c": "0dca42c19e6205ad97de327a0e09b071d6b981dd4b438693c0d6e98847918101",
+    "src/core-domains/catalog.js": "150d71a4a616c1ce7913c633ff9e75aec429cf2b8ce2156ca418df28798ae5f5",
+    "src/core-domains/composition/adapters/mcp/generated-guide-resources.js": "112006e3683382aaa1fb49df9d3c75931bcf605c432982570e6cb9669640f229",
+    "src/core-domains/physics/README.md": "041a470510858d4a6bd92373964674525e059f25155ab74cb16a6fc62c820a21",
+    "src/core-domains/physics/solver/linear-solver.js": "b690fd5218683ff838d02f14cb0c929b9f13942174107dd55a2b70d85dc43643",
+    "src/core-domains/physics/surfaces/index.js": "b14ed6d6bf078e74b685abd108f329a1ffbb81fc5f4412983d3fe3ba117be98c",
+    "src/core-domains/physics/surfaces/kits/heightfield-collision-kit/index.js": "42ec21097810b7e310bff84dede8f75cd7f23adb97b48a6571dc22d36cde0cbc",
+    "src/core-domains/physics/surfaces/surfaces.js": "435e6196d808543d12cd0ff23cef539b1e5b0e102f05360cdd7af69e5a1ed92d",
+    "tests/core-domains/core-surface-frame-scene.mjs": "85d9bf1e8685021ed04d836c5c2afacab581e204958b10bfd964ec98c7f0e28f",
+    "tests/openxr-images.c": "9cdcabc8786f219e5f5e4f8c2664f13a070529135e6188a7724c06a2a6bd1c31",
+    "tests/solver-scaling.mjs": "fc7801848ee1ce3eb8ed09a47c4ef93aa1c1be7bd65c72db3372c6d18f75c3db"
+  },
+  "checks": {
+    "node tests/run-all.mjs": "Passed 153 smoke tests.",
+    "physicsHeightfieldCollision.prepare": "1,089 grid positions, public and installed APIs vs evaluate, source isolation and invalid input. Rebuild the sampler after editing terrain.",
+    "OpenXR": "OpenXR 1.1.58 headers. tests/openxr-images.c linked with nexus_openxr_render.c against mocked dispatch. Stereo pass, right acquire failure, right wait failure and timeout, first release failure. A failed wait or release still needs host teardown. No physical runtime qualification."
+  },
+  "scaling": {
+    "command": "node tests/solver-scaling.mjs",
+    "method": "Node 24.24.0, 1,000 dynamic bodies, 200 independent stacks, 120 ticks at 120 Hz. Same benchmark file on baseline and candidate. One sample per worker count on shared CPU, startup excluded. Zero workers means serial. Timing is descriptive only. Worker harness does not qualify an engine scheduling provider.",
+    "baseline": {
+      "report": [
+        {
+          "workers": 0,
+          "ms": 3976.8503429999996,
+          "hash": "92af5ca0ddb54bf143c79cecc49c080c89f89c33b9c9c853b2e3c49760ea3cdb"
+        },
+        {
+          "workers": 1,
+          "ms": 4341.415187,
+          "hash": "92af5ca0ddb54bf143c79cecc49c080c89f89c33b9c9c853b2e3c49760ea3cdb",
+          "cpu": {
+            "user": 4511107,
+            "system": 36898
+          },
+          "rss": 290476032
+        },
+        {
+          "workers": 2,
+          "ms": 2108.5955030000005,
+          "hash": "92af5ca0ddb54bf143c79cecc49c080c89f89c33b9c9c853b2e3c49760ea3cdb",
+          "cpu": {
+            "user": 4320735,
+            "system": 51484
+          },
+          "rss": 341942272
+        },
+        {
+          "workers": 4,
+          "ms": 1267.1795920000004,
+          "hash": "92af5ca0ddb54bf143c79cecc49c080c89f89c33b9c9c853b2e3c49760ea3cdb",
+          "cpu": {
+            "user": 5214556,
+            "system": 83032
+          },
+          "rss": 440516608
+        },
+        {
+          "workers": 8,
+          "ms": 974.8084870000002,
+          "hash": "92af5ca0ddb54bf143c79cecc49c080c89f89c33b9c9c853b2e3c49760ea3cdb",
+          "cpu": {
+            "user": 6106778,
+            "system": 100601
+          },
+          "rss": 583630848
+        }
+      ],
+      "minHeight": 0.9810733773347755,
+      "ticks": 120,
+      "islands": 200,
+      "dynamic": 1000,
+      "contacts": 94438,
+      "cancel": true,
+      "lossRetry": true
+    },
+    "candidate": {
+      "report": [
+        {
+          "workers": 0,
+          "ms": 783.2467569999999,
+          "hash": "92af5ca0ddb54bf143c79cecc49c080c89f89c33b9c9c853b2e3c49760ea3cdb"
+        },
+        {
+          "workers": 1,
+          "ms": 951.7118250000001,
+          "hash": "92af5ca0ddb54bf143c79cecc49c080c89f89c33b9c9c853b2e3c49760ea3cdb",
+          "cpu": {
+            "user": 1309212,
+            "system": 20363
+          },
+          "rss": 292196352
+        },
+        {
+          "workers": 2,
+          "ms": 509.9086470000002,
+          "hash": "92af5ca0ddb54bf143c79cecc49c080c89f89c33b9c9c853b2e3c49760ea3cdb",
+          "cpu": {
+            "user": 1106704,
+            "system": 35548
+          },
+          "rss": 317083648
+        },
+        {
+          "workers": 4,
+          "ms": 364.8849909999999,
+          "hash": "92af5ca0ddb54bf143c79cecc49c080c89f89c33b9c9c853b2e3c49760ea3cdb",
+          "cpu": {
+            "user": 1597967,
+            "system": 40472
+          },
+          "rss": 444002304
+        },
+        {
+          "workers": 8,
+          "ms": 249.0250299999998,
+          "hash": "92af5ca0ddb54bf143c79cecc49c080c89f89c33b9c9c853b2e3c49760ea3cdb",
+          "cpu": {
+            "user": 1479637,
+            "system": 25042
+          },
+          "rss": 587968512
+        }
+      ],
+      "minHeight": 0.9810733773347755,
+      "ticks": 120,
+      "islands": 200,
+      "dynamic": 1000,
+      "contacts": 94438,
+      "cancel": true,
+      "lossRetry": true
+    }
+  }
+}

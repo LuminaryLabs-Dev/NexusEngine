@@ -59,6 +59,18 @@ XrResult nexus_openxr_locate_views(NexusOpenXrCore *core, NexusOpenXrFrame *fram
     return frame->view_count == 2 ? XR_SUCCESS : XR_ERROR_RUNTIME_FAILURE;
 }
 
+// Only images with a completed wait may be released. Attempt every ready eye
+// even if the runtime rejects one release. A failed wait requires host recovery.
+static XrResult release_ready(NexusOpenXrFrame *frame, PFN_xrReleaseSwapchainImage release, uint32_t count) {
+    XrSwapchainImageReleaseInfo info = { XR_TYPE_SWAPCHAIN_IMAGE_RELEASE_INFO };
+    XrResult first_error = XR_SUCCESS;
+    for (uint32_t eye = 0; eye < count; eye++) {
+        XrResult result = release(frame->swapchains[eye], &info);
+        if (XR_FAILED(result) && XR_SUCCEEDED(first_error)) first_error = result;
+    }
+    return first_error;
+}
+
 XrResult nexus_openxr_acquire_images(NexusOpenXrCore *core, NexusOpenXrFrame *frame) {
     PFN_xrAcquireSwapchainImage acquire = NULL;
     PFN_xrWaitSwapchainImage wait = NULL;
@@ -66,14 +78,20 @@ XrResult nexus_openxr_acquire_images(NexusOpenXrCore *core, NexusOpenXrFrame *fr
     if (XR_FAILED(result)) return result;
     result = nexus_openxr_proc(core->instance, "xrWaitSwapchainImage", (PFN_xrVoidFunction *)&wait);
     if (XR_FAILED(result)) return result;
+    PFN_xrReleaseSwapchainImage rollback = NULL;
+    result = nexus_openxr_proc(core->instance, "xrReleaseSwapchainImage", (PFN_xrVoidFunction *)&rollback);
+    if (XR_FAILED(result)) return result;
     XrSwapchainImageAcquireInfo acquire_info = { XR_TYPE_SWAPCHAIN_IMAGE_ACQUIRE_INFO };
     XrSwapchainImageWaitInfo wait_info = { XR_TYPE_SWAPCHAIN_IMAGE_WAIT_INFO };
     wait_info.timeout = XR_INFINITE_DURATION;
     for (uint32_t eye = 0; eye < 2; eye++) {
         result = acquire(frame->swapchains[eye], &acquire_info, &frame->image_indices[eye]);
-        if (XR_FAILED(result)) return result;
-        result = wait(frame->swapchains[eye], &wait_info);
-        if (XR_FAILED(result)) return result;
+        if (XR_SUCCEEDED(result)) result = wait(frame->swapchains[eye], &wait_info);
+        if (XR_FAILED(result) || result == XR_TIMEOUT_EXPIRED) {
+            XrResult cleanup = release_ready(frame, rollback, eye);
+            if (XR_FAILED(cleanup)) return cleanup;
+            return result == XR_TIMEOUT_EXPIRED ? XR_ERROR_RUNTIME_FAILURE : result;
+        }
     }
     return XR_SUCCESS;
 }
@@ -82,12 +100,7 @@ XrResult nexus_openxr_release_images(NexusOpenXrCore *core, NexusOpenXrFrame *fr
     PFN_xrReleaseSwapchainImage release = NULL;
     XrResult result = nexus_openxr_proc(core->instance, "xrReleaseSwapchainImage", (PFN_xrVoidFunction *)&release);
     if (XR_FAILED(result)) return result;
-    XrSwapchainImageReleaseInfo info = { XR_TYPE_SWAPCHAIN_IMAGE_RELEASE_INFO };
-    for (uint32_t eye = 0; eye < 2; eye++) {
-        result = release(frame->swapchains[eye], &info);
-        if (XR_FAILED(result)) return result;
-    }
-    return XR_SUCCESS;
+    return release_ready(frame, release, 2);
 }
 
 XrResult nexus_openxr_end_frame(NexusOpenXrCore *core, NexusOpenXrFrame *frame, const XrCompositionLayerBaseHeader *const *layers, uint32_t layer_count) {
