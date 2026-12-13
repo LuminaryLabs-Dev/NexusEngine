@@ -51,3 +51,36 @@ replacement is missing; it means the consumer has not yet been changed.
 ## Changelog Contract
 
 The changelog and migration map explain replacements. They are not compatibility code. A removed symbol stays removed.
+
+## Physics queries on the 0.0.5 development branch
+
+Replace scene-specific hit tests with the public Physics APIs below.
+Install Contracts, Body, Shape, Material, Collider and Detection first.
+Append the Kits from `createPhysicsQueriesDomain()` or import one factory
+from its path under `nexusengine/domains/physics/queries/`. Resolve provider
+colliders to an array of unique string IDs, shapes and world poses before
+calling `engine.n[apiName].query(scene, request)`. Queries are stateless.
+Discard old hit caches when restoring a scene and query the new poses.
+
+| Import suffix | API | Request | Result |
+|---|---|---|---|
+| raycast | physicsRaycast | origin, direction, maxDistance | First hit or null |
+| multi-raycast | physicsMultiRaycast | Same as raycast | All hits |
+| shapecast | physicsShapecast | Ray and sphere shape | First center hit or null |
+| sweep-query | physicsSweepQuery | origin, end, sphere shape | First center hit or null |
+| overlap-query | physicsOverlapQuery | shape, pose | IDs with Detection witnesses |
+| point-query | physicsPointQuery | point | Containing solids |
+| closest-point-query | physicsClosestPointQuery | point | Closest hit or null |
+| distance-query | physicsDistanceQuery | point | Minimum distance or null |
+| visibility-query | physicsVisibilityQuery | origin, end | True for clear segment |
+| ground-query | physicsGroundQuery | origin, maxDistance | First hit down Y or null |
+| query-filter | physicsQueryFilter | mask, exclude, includeSensors | Eligible colliders |
+
+Pass filter fields under `request.filter` except for the filter itself.
+Disabled colliders and sensors are excluded by default. Hits sort by
+distance then ID. Overlaps and filtered colliders sort by ID. Distances
+inside solids are zero. Give spheres a positive radius, boxes positive
+halfExtents and capsules a positive radius and halfHeight along local Y
+excluding caps. Capsule contact depth describes a witness, not a solver
+correction. Invalid shapes throw. For MCP discovery use `kits_list` with
+domainId `physics-queries-domain`, then `kit_explain` with the Kit ID.

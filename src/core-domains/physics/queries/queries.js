@@ -2,13 +2,16 @@ import { normalizeColliderFilter, normalizeCollisionMask, normalizeSensorCollide
 import { normalizeDetectionShape, normalizeDetectionPose, normalizeDetectionVector as vector,
   requireDetectionBoolean, requireDetectionNumber } from "../detection/detection-contracts.js";
 import { addVector, subtractVector, scaleVector, dotVector, inverseRotateVector,
-  closestPointOnOrientedBox } from "../detection/detection-math.js";
+  rotateVector, closestPointOnOrientedBox } from "../detection/detection-math.js";
 import { detectNarrowPhase } from "../detection/detection-algorithms.js";
 
 function nonnegative(x) { return requireDetectionNumber(x, "Query size", {minimum:0}); }
 function shapeOf(input) {
   const shape = normalizeDetectionShape(input);
-  if (shape.type === "sphere") nonnegative(shape.radius);
+  if (shape.type === "sphere" || shape.type === "capsule") {
+    if (!nonnegative(shape.radius)) throw new RangeError("Expected positive radius");
+    if (shape.type === "capsule" && !nonnegative(shape.halfHeight)) throw new RangeError("Expected positive halfHeight");
+  }
   else if (shape.type === "box") vector(shape.halfExtents,"Box half extents").forEach(x => {
     if (x <= 0) throw new RangeError("Invalid box size");
   });
@@ -18,7 +21,7 @@ function shapeOf(input) {
 function compare(a,b) {
   return a.distance - b.distance || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 }
-export function queryFilter(scene, {mask, exclude = [], includeSensors = false} = {}) {
+function select(scene, {mask, exclude = [], includeSensors = false} = {}) {
   if (!Array.isArray(scene) || !Array.isArray(exclude)) throw new TypeError("Expected colliders and exclusions");
   requireDetectionBoolean(includeSensors,"includeSensors");
   const layers = mask === undefined ? null : normalizeCollisionMask(mask).layers;
@@ -41,7 +44,11 @@ export function queryFilter(scene, {mask, exclude = [], includeSensors = false} 
     if (!includeSensors && sensor.enabled) continue;
     selected.push({id, filter, sensor, shape:shapeOf(entry.shape), pose:normalizeDetectionPose(entry.pose)});
   }
-  return selected.sort((a,b) => a.id < b.id ? -1 : 1);
+  return selected;
+}
+function byId(a,b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; }
+export function queryFilter(scene, filter) {
+  return select(scene,filter).sort(byId);
 }
 
 function nearest({id,shape,pose}, origin) {
@@ -53,26 +60,74 @@ function nearest({id,shape,pose}, origin) {
     return {id,distance,point};
   }
   const local = inverseRotateVector(delta,pose.rotation);
+  if (shape.type === "capsule") {
+    // Project onto the local Y spine, then onto the sphere around that point.
+    const y = Math.max(-shape.halfHeight,Math.min(local[1],shape.halfHeight));
+    const center = addVector(pose.position,rotateVector([0,y,0],pose.rotation));
+    return nearest({id,pose:{position:center},shape:{type:"sphere",radius:shape.radius}},origin);
+  }
   const distance = nonnegative(Math.hypot(...local.map((x,i) => Math.max(0,Math.abs(x)-shape.halfExtents[i]))));
   return {id,distance,point:distance ? closestPointOnOrientedBox(origin,shape,pose) : origin.slice()};
 }
-function distances(scene, {point,filter}) {
+export function closestPointQuery(scene, {point,filter}) {
   const origin = vector(point,"Query point");
-  return queryFilter(scene,filter).map(entry => nearest(entry,origin)).sort(compare);
+  let best = null;
+  for (const entry of select(scene,filter)) {
+    const hit = nearest(entry,origin);
+    if (!best || compare(hit,best)<0) best = hit;
+  }
+  return best;
 }
-export function closestPointQuery(scene, request) { return distances(scene,request)[0] ?? null; }
 export function distanceQuery(scene, request) { return closestPointQuery(scene,request)?.distance ?? null; }
-export function pointQuery(scene, request) { return distances(scene,request).filter(hit => hit.distance === 0); }
+export function pointQuery(scene, {point,filter}) {
+  const origin = vector(point,"Query point");
+  return select(scene,filter).map(entry => nearest(entry,origin)).filter(hit => hit.distance === 0).sort(byId);
+}
 
 export function overlapQuery(scene, {shape,pose,filter}) {
   const shapeA = shapeOf(shape), poseA = normalizeDetectionPose(pose);
   const matches = [];
   for (const entry of queryFilter(scene,filter)) {
-    const result = detectNarrowPhase({shapeA,poseA,shapeB:entry.shape,poseB:entry.pose});
+    const result = shapeA.type === "capsule" || entry.shape.type === "capsule"
+      ? capsuleOverlap(shapeA,poseA,entry.shape,entry.pose)
+      : detectNarrowPhase({shapeA,poseA,shapeB:entry.shape,poseB:entry.pose});
+    if (!result) continue;
     if (result.intersects) matches.push({id:entry.id,result});
     else if (result.status !== "separated") throw new Error("Unresolved overlap: " + result.status);
   }
   return matches;
+}
+
+// A capsule is the union of spheres along its axis. The midpoint of
+// the forward/backward contact interval supplies an intersecting witness.
+// Preserve Detection's A/B order. This is a query, not a solver manifold.
+function capsuleOverlap(shapeA,poseA,shapeB,poseB) {
+  const reverse = shapeA.type !== "capsule";
+  const [cap,pose,target,other] = reverse ? [shapeB,poseB,shapeA,poseA] : [shapeA,poseA,shapeB,poseB];
+  const axis = rotateVector([0,1,0],pose.rotation);
+  const local = inverseRotateVector(subtractVector(pose.position,other.position),other.rotation);
+  const dir = inverseRotateVector(axis,other.rotation);
+  const extents = target.type === "box" ? target.halfExtents
+    : [0,target.type === "capsule" ? target.halfHeight : 0,0];
+  const radius = cap.radius + (target.type === "box" ? 0 : target.radius);
+  const contact = sign => firstContact(addVector(local,scaleVector(dir,-sign*cap.halfHeight)),
+    scaleVector(dir,sign),2*cap.halfHeight,extents,radius);
+  const enter = contact(1);
+  if (enter === null) return null;
+  const back = contact(-1);
+  const center = addVector(pose.position,scaleVector(axis,back === null ? enter-cap.halfHeight : (enter-back)/2));
+  const witness = {type:"sphere",id:cap.id,radius:cap.radius};
+  let second = target, secondPose = other;
+  if (target.type === "capsule") {
+    const targetAxis = rotateVector([0,1,0],other.rotation);
+    const t = dotVector(subtractVector(center,other.position),targetAxis);
+    const y = Math.max(-target.halfHeight,Math.min(t,target.halfHeight));
+    second = {type:"sphere",id:target.id,radius:target.radius};
+    secondPose = {position:addVector(other.position,scaleVector(targetAxis,y))};
+  }
+  return detectNarrowPhase(reverse
+    ? {shapeA:second,poseA:secondPose,shapeB:witness,poseB:{position:center}}
+    : {shapeA:witness,poseA:{position:center},shapeB:second,poseB:secondPose});
 }
 
 // Between box face crossings the squared distance to the solid is quadratic.
@@ -120,29 +175,48 @@ function firstContact(origin,direction,max,extents,radius) {
   }
   return null;
 }
-function cast(scene,{origin,direction,maxDistance,filter},radius) {
+// Solve the sphere directly without allocating slab intervals. The projection
+// residual keeps grazing contacts accurate even for long camera rays.
+function sphereContact(delta,unit,max,radius) {
+  if (Math.hypot(...delta)<=radius) return 0;
+  const center = -dotVector(delta,unit);
+  if (center<=0 || center>max+radius) return null;
+  const miss = Math.hypot(...addVector(delta,scaleVector(unit,center)));
+  if (miss>radius) return null;
+  const t = center - radius*Math.sqrt((1-miss/radius)*(1+miss/radius));
+  return t<=max ? Math.max(0,t) : null;
+}
+
+function cast(scene,{origin,direction,maxDistance,filter},radius,all=false) {
   const start = vector(origin,"Ray origin"), raw = vector(direction,"Ray direction");
   const max = nonnegative(maxDistance);
   const length = nonnegative(Math.hypot(...raw));
   if (!length && max) throw new RangeError("Expected nonzero direction");
   const unit = raw.map(x=>length ? x/length : 0);
-  const hits = [];
-  for (const {id,shape,pose} of queryFilter(scene,filter)) {
-    const sphere = shape.type === "sphere";
+  const hits = all ? [] : null;
+  let best = null;
+  for (const {id,shape,pose} of select(scene,filter)) {
     const delta = subtractVector(start,pose.position);
-    const distance = firstContact(sphere ? delta : inverseRotateVector(delta,pose.rotation),
-      sphere ? unit : inverseRotateVector(unit,pose.rotation),max,
-      sphere ? [0,0,0] : shape.halfExtents,sphere ? nonnegative(radius+shape.radius) : radius);
-    if (distance !== null) hits.push({id,distance,point:addVector(start,scaleVector(unit,distance))});
+    const limit = max;
+    const distance = shape.type === "sphere"
+      ? sphereContact(delta,unit,limit,nonnegative(radius+shape.radius))
+      : firstContact(inverseRotateVector(delta,pose.rotation),inverseRotateVector(unit,pose.rotation),limit,
+          shape.type === "box" ? shape.halfExtents : [0,shape.halfHeight,0],
+          shape.type === "box" ? radius : nonnegative(radius+shape.radius));
+    if (distance === null) continue;
+    if (best && (distance > best.distance || (distance === best.distance && id >= best.id))) continue;
+    const hit = {id,distance,point:addVector(start,scaleVector(unit,distance))};
+    if (all) hits.push(hit);
+    else best = hit;
   }
-  return hits.sort(compare);
+  return all ? hits.sort(compare) : best;
 }
-export function multiRaycast(scene,request) { return cast(scene,request,0); }
-export function raycast(scene,request) { return multiRaycast(scene,request)[0] ?? null; }
+export function multiRaycast(scene,request) { return cast(scene,request,0,true); }
+export function raycast(scene,request) { return cast(scene,request,0); }
 export function shapecast(scene,request) {
   const shape = shapeOf(request.shape);
   if (shape.type !== "sphere") throw new RangeError("Only sphere casts are supported");
-  return cast(scene,request,shape.radius)[0] ?? null;
+  return cast(scene,request,shape.radius);
 }
 function segment({origin,end,filter}) {
   const direction = subtractVector(vector(end,"End"),vector(origin,"Origin"));

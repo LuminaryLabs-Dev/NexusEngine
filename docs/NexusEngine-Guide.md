@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.4`<br>
-Core registry SHA-256: `2321af6e772c4360efacf1e82f18c2dc1c5e5df5c2b3d5d300428fe5fe05d984`<br>
-Guide content SHA-256: `4f95fc2f98359c9aa7cebd0c68d02a4d5388325b165f6d92a32a87cf5dd28051`
+Core registry SHA-256: `d86ebb59114b090bc2c64a51e8c55dcf403fece5d1e2a2343edbb14d0b39d0d3`<br>
+Guide content SHA-256: `9c61d6bfb828d32e42d7fbb9bb0f770afddeacc041dabb7d1a3adb0ca52d501d`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1312,6 +1312,39 @@ replacement is missing; it means the consumer has not yet been changed.
 
 The changelog and migration map explain replacements. They are not compatibility code. A removed symbol stays removed.
 
+## Physics queries on the 0.0.5 development branch
+
+Replace scene-specific hit tests with the public Physics APIs below.
+Install Contracts, Body, Shape, Material, Collider and Detection first.
+Append the Kits from `createPhysicsQueriesDomain()` or import one factory
+from its path under `nexusengine/domains/physics/queries/`. Resolve provider
+colliders to an array of unique string IDs, shapes and world poses before
+calling `engine.n[apiName].query(scene, request)`. Queries are stateless.
+Discard old hit caches when restoring a scene and query the new poses.
+
+| Import suffix | API | Request | Result |
+|---|---|---|---|
+| raycast | physicsRaycast | origin, direction, maxDistance | First hit or null |
+| multi-raycast | physicsMultiRaycast | Same as raycast | All hits |
+| shapecast | physicsShapecast | Ray and sphere shape | First center hit or null |
+| sweep-query | physicsSweepQuery | origin, end, sphere shape | First center hit or null |
+| overlap-query | physicsOverlapQuery | shape, pose | IDs with Detection witnesses |
+| point-query | physicsPointQuery | point | Containing solids |
+| closest-point-query | physicsClosestPointQuery | point | Closest hit or null |
+| distance-query | physicsDistanceQuery | point | Minimum distance or null |
+| visibility-query | physicsVisibilityQuery | origin, end | True for clear segment |
+| ground-query | physicsGroundQuery | origin, maxDistance | First hit down Y or null |
+| query-filter | physicsQueryFilter | mask, exclude, includeSensors | Eligible colliders |
+
+Pass filter fields under `request.filter` except for the filter itself.
+Disabled colliders and sensors are excluded by default. Hits sort by
+distance then ID. Overlaps and filtered colliders sort by ID. Distances
+inside solids are zero. Give spheres a positive radius, boxes positive
+halfExtents and capsules a positive radius and halfHeight along local Y
+excluding caps. Capsule contact depth describes a witness, not a solver
+correction. Invalid shapes throw. For MCP discovery use `kits_list` with
+domainId `physics-queries-domain`, then `kit_explain` with the Kit ID.
+
 ---
 
 <a id="protokit-extraction"></a>
@@ -1400,7 +1433,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `2321af6e772c4360efacf1e82f18c2dc1c5e5df5c2b3d5d300428fe5fe05d984`
+Registry SHA-256: `d86ebb59114b090bc2c64a51e8c55dcf403fece5d1e2a2343edbb14d0b39d0d3`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1635,7 +1668,7 @@ Registry SHA-256: `2321af6e772c4360efacf1e82f18c2dc1c5e5df5c2b3d5d300428fe5fe05d
 
 # Core Dependency Table
 
-Registry SHA-256: `2321af6e772c4360efacf1e82f18c2dc1c5e5df5c2b3d5d300428fe5fe05d984`
+Registry SHA-256: `d86ebb59114b090bc2c64a51e8c55dcf403fece5d1e2a2343edbb14d0b39d0d3`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1874,7 +1907,7 @@ Registry SHA-256: `2321af6e772c4360efacf1e82f18c2dc1c5e5df5c2b3d5d300428fe5fe05d
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `2321af6e772c4360efacf1e82f18c2dc1c5e5df5c2b3d5d300428fe5fe05d984`
+Registry SHA-256: `d86ebb59114b090bc2c64a51e8c55dcf403fece5d1e2a2343edbb14d0b39d0d3`
 
 ## Domains
 
@@ -2656,7 +2689,7 @@ Registry SHA-256: `2321af6e772c4360efacf1e82f18c2dc1c5e5df5c2b3d5d300428fe5fe05d
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `2321af6e772c4360efacf1e82f18c2dc1c5e5df5c2b3d5d300428fe5fe05d984`
+Registry SHA-256: `d86ebb59114b090bc2c64a51e8c55dcf403fece5d1e2a2343edbb14d0b39d0d3`
 
 - Source modules: 1911
 - Manifest-proven public atoms: 536

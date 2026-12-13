@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.4</strong><br>
-      Core registry SHA-256: 2321af6e772c4360efacf1e82f18c2dc1c5e5df5c2b3d5d300428fe5fe05d984<br>
-      Guide content SHA-256: 4f95fc2f98359c9aa7cebd0c68d02a4d5388325b165f6d92a32a87cf5dd28051<br><br>
+      Core registry SHA-256: d86ebb59114b090bc2c64a51e8c55dcf403fece5d1e2a2343edbb14d0b39d0d3<br>
+      Guide content SHA-256: 9c61d6bfb828d32e42d7fbb9bb0f770afddeacc041dabb7d1a3adb0ca52d501d<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1284,6 +1284,98 @@ wave. A migration row marked <code>outside-restoration-wave</code> does not mean
 replacement is missing; it means the consumer has not yet been changed.</p>
 <h2>Changelog Contract</h2>
 <p>The changelog and migration map explain replacements. They are not compatibility code. A removed symbol stays removed.</p>
+<h2>Physics queries on the 0.0.5 development branch</h2>
+<p>Replace scene-specific hit tests with the public Physics APIs below.
+Install Contracts, Body, Shape, Material, Collider and Detection first.
+Append the Kits from <code>createPhysicsQueriesDomain()</code> or import one factory
+from its path under <code>nexusengine/domains/physics/queries/</code>. Resolve provider
+colliders to an array of unique string IDs, shapes and world poses before
+calling <code>engine.n[apiName].query(scene, request)</code>. Queries are stateless.
+Discard old hit caches when restoring a scene and query the new poses.</p>
+<table>
+<thead>
+<tr>
+<th>Import suffix</th>
+<th>API</th>
+<th>Request</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>raycast</td>
+<td>physicsRaycast</td>
+<td>origin, direction, maxDistance</td>
+<td>First hit or null</td>
+</tr>
+<tr>
+<td>multi-raycast</td>
+<td>physicsMultiRaycast</td>
+<td>Same as raycast</td>
+<td>All hits</td>
+</tr>
+<tr>
+<td>shapecast</td>
+<td>physicsShapecast</td>
+<td>Ray and sphere shape</td>
+<td>First center hit or null</td>
+</tr>
+<tr>
+<td>sweep-query</td>
+<td>physicsSweepQuery</td>
+<td>origin, end, sphere shape</td>
+<td>First center hit or null</td>
+</tr>
+<tr>
+<td>overlap-query</td>
+<td>physicsOverlapQuery</td>
+<td>shape, pose</td>
+<td>IDs with Detection witnesses</td>
+</tr>
+<tr>
+<td>point-query</td>
+<td>physicsPointQuery</td>
+<td>point</td>
+<td>Containing solids</td>
+</tr>
+<tr>
+<td>closest-point-query</td>
+<td>physicsClosestPointQuery</td>
+<td>point</td>
+<td>Closest hit or null</td>
+</tr>
+<tr>
+<td>distance-query</td>
+<td>physicsDistanceQuery</td>
+<td>point</td>
+<td>Minimum distance or null</td>
+</tr>
+<tr>
+<td>visibility-query</td>
+<td>physicsVisibilityQuery</td>
+<td>origin, end</td>
+<td>True for clear segment</td>
+</tr>
+<tr>
+<td>ground-query</td>
+<td>physicsGroundQuery</td>
+<td>origin, maxDistance</td>
+<td>First hit down Y or null</td>
+</tr>
+<tr>
+<td>query-filter</td>
+<td>physicsQueryFilter</td>
+<td>mask, exclude, includeSensors</td>
+<td>Eligible colliders</td>
+</tr>
+</tbody></table>
+<p>Pass filter fields under <code>request.filter</code> except for the filter itself.
+Disabled colliders and sensors are excluded by default. Hits sort by
+distance then ID. Overlaps and filtered colliders sort by ID. Distances
+inside solids are zero. Give spheres a positive radius, boxes positive
+halfExtents and capsules a positive radius and halfHeight along local Y
+excluding caps. Capsule contact depth describes a witness, not a solver
+correction. Invalid shapes throw. For MCP discovery use <code>kits_list</code> with
+domainId <code>physics-queries-domain</code>, then <code>kit_explain</code> with the Kit ID.</p>
 
     </article>
 
@@ -1377,7 +1469,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>2321af6e772c4360efacf1e82f18c2dc1c5e5df5c2b3d5d300428fe5fe05d984</code></p>
+<p>Registry SHA-256: <code>d86ebb59114b090bc2c64a51e8c55dcf403fece5d1e2a2343edbb14d0b39d0d3</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1612,7 +1704,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>2321af6e772c4360efacf1e82f18c2dc1c5e5df5c2b3d5d300428fe5fe05d984</code></p>
+<p>Registry SHA-256: <code>d86ebb59114b090bc2c64a51e8c55dcf403fece5d1e2a2343edbb14d0b39d0d3</code></p>
 <table>
 <thead>
 <tr>
@@ -2759,7 +2851,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>2321af6e772c4360efacf1e82f18c2dc1c5e5df5c2b3d5d300428fe5fe05d984</code></p>
+<p>Registry SHA-256: <code>d86ebb59114b090bc2c64a51e8c55dcf403fece5d1e2a2343edbb14d0b39d0d3</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -7361,7 +7453,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>2321af6e772c4360efacf1e82f18c2dc1c5e5df5c2b3d5d300428fe5fe05d984</code></p>
+<p>Registry SHA-256: <code>d86ebb59114b090bc2c64a51e8c55dcf403fece5d1e2a2343edbb14d0b39d0d3</code></p>
 <ul>
 <li>Source modules: 1911</li>
 <li>Manifest-proven public atoms: 536</li>

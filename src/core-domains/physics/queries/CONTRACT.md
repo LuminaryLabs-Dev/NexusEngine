@@ -17,4 +17,16 @@ end. Hits include the traveling center at impact, with zero distance for
 initial contact. Zero-length segments test containment. Single hits and
 nearest distances return null on a miss. Multi-raycast and point queries
 return arrays. Overlap returns IDs with Detection results in ID order.
-Targets support spheres and oriented boxes. Unsupported shapes throw.
+Targets support spheres, oriented boxes and oriented capsules. Unsupported shapes throw.
+
+Use positive radii and box half extents. A capsule has a positive radius
+and halfHeight measured from its center to either end of the local Y
+segment, before adding the rounded caps. Rotation uses XYZW quaternions.
+Capsule overlaps report the Detection contact of an intersecting pair of
+witness shapes. Use the solver for physical separation, since witness
+depth is not the minimum translation of the whole capsule. Only spheres
+are supported as moving volumes in shapecast and sweep.
+
+For migration and the public operation list see the Physics queries
+section of the migration chapter. No world, renderer or native provider
+is required to read these snapshots.
