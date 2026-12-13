@@ -11,18 +11,15 @@ Master goal: Add canonical Core domains n:physics and n:render, implement and pr
 
 ID: goal-nexusengine-0.0.5-physics-render  
 Required: yes  
-Owner: unassigned  
+Owner recorded per package in the master matrix.
 Stakeholders: NexusEngine, NexusEngine-Kits, The Open Above, release reviewers  
 Source/context: supplied two-domain tree at ${CODEX_HOME}/attachments/75fadd03-de67-4485-aa68-1845b40814f7/pasted-text.txt  
-Status: proposed  
-Approval: needed before implementation, consumer mutation, main push, or release-branch creation  
+Development qualification in progress.
+Consumer changes, main integration and publication require separate authorization.
 Delivery: unscheduled  
 Scope: only n:physics, n:render, their Kits/providers, existing-domain integration, candidate proof in The Open Above, immutable 0.0.5 branch publication, and The Open Above main-tracking validation  
 Non-goals: no unrelated domain redesign, no game-logic extraction, no 0.0.4 change, no npm publication, no deployment, no Google Drive mutation, no unapproved hardware work  
-Current status: proposed; no implementation is claimed complete by this checklist  
-Next action: approve or revise the two canonical domains and the supplied Kit inventory  
-Blocker: public paths, exact provider scope, and final Kit dispositions are not frozen  
-Risk: the supplied names are a planning inventory, not proof that every Kit needs independent implementation
+The [49-package reconciliation](reconciliation.md) separates implementation from proof. Section 5 mirrors the detailed development statuses at 85bac075. No release approval is implied.
 
 Master Definition of Done: Every retained Kit has a validated manifest, one semantic responsibility, implementation, lifecycle proof, direct proof, composition/provider proof, generated public surface, and consumer evidence; both domains work in The Open Above; all final checks pass; approved release commit A reaches main and immutable origin/0.0.5; main remains the mutable next-development line; and The Open Above tracks main through exact lock-resolved validation receipts.
 
@@ -53,7 +50,7 @@ goal-nexusengine-0.0.5-physics-render
 
 Every Kit row in Section 5 is a required Kit goal and inherits the metadata below. The seven checkbox columns are separate actions for every Kit.
 
-Shared metadata: Required yes; Owner unassigned; Status proposed; Approval needed; Delivery unscheduled; no Kit is currently marked done.
+All seven actions are required per row. Read ownership from the master package and development status from the detailed matrix. Cross-cutting acceptance remains separate.
 
 ### KIT-C: Contract and ownership
 
@@ -162,81 +159,81 @@ Done when: The Open Above can repeatedly rebuild against the current Engine main
 Each row has seven required checklist items: C contract; I implementation; L lifecycle; P direct proof; G composition/provider proof; D docs/exports; R release integrity.
 | Parent | Kit | Dependency | C | I | L | P | G | D | R |
 |---|---|---|---|---|---|---|---|---|---|
-| n:physics/contracts | physics-domain-contract-kit | none | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contracts | physics-provider-contract-kit | none | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contracts | physics-state-schema-kit | none | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contracts | physics-command-schema-kit | none | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contracts | physics-event-schema-kit | none | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contracts | physics-query-schema-kit | none | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/lifecycle | physics-installation-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/lifecycle | physics-startup-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/lifecycle | physics-step-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/lifecycle | physics-shutdown-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/lifecycle | physics-reset-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/lifecycle | physics-snapshot-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/world | physics-world-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/world | physics-world-settings-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/world | gravity-field-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/world | force-field-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/world | wind-field-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/world | time-scale-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/world | simulation-region-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/body | body-registry-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/body | body-identity-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/body | body-state-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/body | body-type-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/body | body-pose-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/body | body-velocity-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/body | body-force-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/body | body-mass-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/body | body-inertia-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/body | body-damping-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/body | body-sleep-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/body | body-wake-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/body | body-lifecycle-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/shape | shape-registry-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/shape | shape-identity-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/shape | shape-validation-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/shape | sphere-shape-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/shape | box-shape-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/shape | capsule-shape-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/shape | cylinder-shape-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/shape | cone-shape-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/shape | plane-shape-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/shape | convex-shape-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/shape | triangle-mesh-shape-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/shape | heightfield-shape-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/shape | compound-shape-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/shape | scaled-shape-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/collider | collider-registry-kit | body+shape | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/collider | collider-identity-kit | body+shape | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/collider | collider-attachment-kit | body+shape | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/collider | collider-pose-kit | body+shape | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/collider | collider-material-kit | body+shape | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/collider | collider-filter-kit | body+shape | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/collider | collision-layer-kit | body+shape | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/collider | collision-mask-kit | body+shape | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/collider | collision-group-kit | body+shape | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/collider | sensor-collider-kit | body+shape | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/collider | trigger-collider-kit | body+shape | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/collider | collider-lifecycle-kit | body+shape | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/material | physics-material-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/material | friction-material-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/material | restitution-material-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/material | density-material-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/material | surface-material-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/material | material-combine-policy-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/detection | broad-phase-kit | shape+collider | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/detection | spatial-partition-kit | shape+collider | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/detection | dynamic-tree-kit | shape+collider | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/detection | sweep-and-prune-kit | shape+collider | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/detection | broad-phase-pair-kit | shape+collider | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/detection | narrow-phase-kit | shape+collider | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/detection | shape-intersection-kit | shape+collider | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/detection | gjk-detection-kit | shape+collider | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/detection | epa-penetration-kit | shape+collider | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/detection | continuous-collision-kit | shape+collider | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/detection | collision-detection-result-kit | shape+collider | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| n:physics/contracts | physics-domain-contract-kit | none | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contracts | physics-provider-contract-kit | none | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contracts | physics-state-schema-kit | none | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contracts | physics-command-schema-kit | none | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contracts | physics-event-schema-kit | none | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contracts | physics-query-schema-kit | none | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/lifecycle | physics-installation-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/lifecycle | physics-startup-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/lifecycle | physics-step-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/lifecycle | physics-shutdown-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/lifecycle | physics-reset-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/lifecycle | physics-snapshot-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/world | physics-world-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/world | physics-world-settings-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/world | gravity-field-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/world | force-field-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/world | wind-field-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/world | time-scale-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/world | simulation-region-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/body | body-registry-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/body | body-identity-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/body | body-state-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/body | body-type-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/body | body-pose-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/body | body-velocity-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/body | body-force-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/body | body-mass-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/body | body-inertia-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/body | body-damping-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/body | body-sleep-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/body | body-wake-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/body | body-lifecycle-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/shape | shape-registry-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/shape | shape-identity-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/shape | shape-validation-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/shape | sphere-shape-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/shape | box-shape-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/shape | capsule-shape-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/shape | cylinder-shape-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/shape | cone-shape-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/shape | plane-shape-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/shape | convex-shape-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/shape | triangle-mesh-shape-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/shape | heightfield-shape-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/shape | compound-shape-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/shape | scaled-shape-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/collider | collider-registry-kit | body+shape | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/collider | collider-identity-kit | body+shape | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/collider | collider-attachment-kit | body+shape | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/collider | collider-pose-kit | body+shape | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/collider | collider-material-kit | body+shape | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/collider | collider-filter-kit | body+shape | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/collider | collision-layer-kit | body+shape | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/collider | collision-mask-kit | body+shape | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/collider | collision-group-kit | body+shape | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/collider | sensor-collider-kit | body+shape | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/collider | trigger-collider-kit | body+shape | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/collider | collider-lifecycle-kit | body+shape | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/material | physics-material-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/material | friction-material-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/material | restitution-material-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/material | density-material-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/material | surface-material-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/material | material-combine-policy-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/detection | broad-phase-kit | shape+collider | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/detection | spatial-partition-kit | shape+collider | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/detection | dynamic-tree-kit | shape+collider | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/detection | sweep-and-prune-kit | shape+collider | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/detection | broad-phase-pair-kit | shape+collider | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/detection | narrow-phase-kit | shape+collider | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/detection | shape-intersection-kit | shape+collider | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/detection | gjk-detection-kit | shape+collider | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/detection | epa-penetration-kit | shape+collider | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/detection | continuous-collision-kit | shape+collider | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/detection | collision-detection-result-kit | shape+collider | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | n:physics/contact | contact-pair-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/contact | contact-point-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/contact | contact-normal-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -344,55 +341,55 @@ Each row has seven required checklist items: C contract; I implementation; L lif
 | n:physics/diagnostics | physics-performance-kit | execution+provider | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/diagnostics | physics-debug-descriptor-kit | execution+provider | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/diagnostics | physics-error-report-kit | execution+provider | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/contracts | render-domain-contract-kit | none | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/contracts | render-provider-contract-kit | none | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/contracts | render-resource-schema-kit | none | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/contracts | render-frame-schema-kit | none | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/contracts | render-pass-schema-kit | none | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/contracts | shader-schema-kit | none | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/contracts | render-event-schema-kit | none | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/lifecycle | render-installation-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/lifecycle | render-startup-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/lifecycle | render-shutdown-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/lifecycle | render-reset-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/lifecycle | render-snapshot-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/lifecycle | render-recovery-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/device | render-device-contract-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/device | device-capability-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/device | device-feature-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/device | device-limit-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/device | device-memory-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/device | device-queue-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/device | device-lifecycle-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/device | device-loss-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/device | device-diagnostics-kit | contracts | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/surface | render-surface-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/surface | window-surface-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/surface | offscreen-surface-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/surface | swapchain-surface-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/surface | viewport-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/surface | scissor-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/surface | resize-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/surface | fullscreen-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/surface | surface-format-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/resource | render-resource-contract-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/resource | resource-identity-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/resource | resource-reference-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/resource | resource-state-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/resource | resource-lifecycle-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/resource | resource-cache-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/resource | resource-budget-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/resource | resource-upload-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/resource | resource-release-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/resource | resource-integrity-kit | device | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/buffer | buffer-resource-kit | resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/buffer | vertex-buffer-kit | resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/buffer | index-buffer-kit | resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/buffer | uniform-buffer-kit | resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/buffer | storage-buffer-kit | resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/buffer | instance-buffer-kit | resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/buffer | indirect-buffer-kit | resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/buffer | buffer-layout-kit | resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| n:render/contracts | render-domain-contract-kit | none | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/contracts | render-provider-contract-kit | none | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/contracts | render-resource-schema-kit | none | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/contracts | render-frame-schema-kit | none | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/contracts | render-pass-schema-kit | none | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/contracts | shader-schema-kit | none | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/contracts | render-event-schema-kit | none | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/lifecycle | render-installation-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/lifecycle | render-startup-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/lifecycle | render-shutdown-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/lifecycle | render-reset-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/lifecycle | render-snapshot-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/lifecycle | render-recovery-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/device | render-device-contract-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/device | device-capability-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/device | device-feature-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/device | device-limit-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/device | device-memory-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/device | device-queue-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/device | device-lifecycle-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/device | device-loss-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/device | device-diagnostics-kit | contracts | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/surface | render-surface-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/surface | window-surface-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/surface | offscreen-surface-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/surface | swapchain-surface-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/surface | viewport-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/surface | scissor-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/surface | resize-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/surface | fullscreen-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/surface | surface-format-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/resource | render-resource-contract-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/resource | resource-identity-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/resource | resource-reference-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/resource | resource-state-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/resource | resource-lifecycle-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/resource | resource-cache-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/resource | resource-budget-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/resource | resource-upload-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/resource | resource-release-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/resource | resource-integrity-kit | device | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/buffer | buffer-resource-kit | resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/buffer | vertex-buffer-kit | resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/buffer | index-buffer-kit | resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/buffer | uniform-buffer-kit | resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/buffer | storage-buffer-kit | resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/buffer | instance-buffer-kit | resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/buffer | indirect-buffer-kit | resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/buffer | buffer-layout-kit | resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | n:render/texture | texture-resource-kit | resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | n:render/texture | texture-2d-kit | resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | n:render/texture | texture-cube-kit | resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
@@ -426,15 +423,15 @@ Each row has seven required checklist items: C contract; I implementation; L lif
 | n:render/shader | shader-cache-kit | device+resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | n:render/shader | shader-compile-kit | device+resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | n:render/shader | shader-error-kit | device+resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
-| n:render/material | material-contract-kit | shader+resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/material | material-binding-kit | shader+resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/material | material-instance-kit | shader+resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/material | material-parameter-kit | shader+resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/material | texture-binding-kit | shader+resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/material | sampler-binding-kit | shader+resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/material | material-variant-kit | shader+resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/material | material-validation-kit | shader+resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:render/material | material-cache-kit | shader+resource | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| n:render/material | material-contract-kit | shader+resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/material | material-binding-kit | shader+resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/material | material-instance-kit | shader+resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/material | material-parameter-kit | shader+resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/material | texture-binding-kit | shader+resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/material | sampler-binding-kit | shader+resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/material | material-variant-kit | shader+resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/material | material-validation-kit | shader+resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:render/material | material-cache-kit | shader+resource | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | n:render/lighting | light-binding-kit | material+pipeline | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:render/lighting | directional-light-kit | material+pipeline | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:render/lighting | point-light-kit | material+pipeline | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -639,17 +636,16 @@ Each row has seven required checklist items: C contract; I implementation; L lif
 
 ## 7. Current-State Reconciliation
 
-- Supplied Kit entries: 461.
-- n:physics entries: 182.
-- n:render entries: 229.
-- NexusEngine-Kits provider entries: 50.
-- Completed by this checklist: none.
-- Repository implementation changes made: none.
-- Main pushed by this checklist: no.
-- 0.0.5 branch created: no.
-- Current blocker: scope, public paths, and provider selection require approval before implementation.
-- Environmental blockers: native provider proof requires the relevant SDKs, runners, and hardware where applicable.
-- Next smallest action: approve or revise the canonical n:physics/n:render paths and the 461-entry inventory.
+| Inventory | Recorded complete | Pending | Total |
+|---|---:|---:|---:|
+| Physics Kit rows | 86 | 96 | 182 |
+| Render Kit rows | 82 | 147 | 229 |
+| External Kit rows | 0 | 50 | 50 |
+| All Kit rows | 168 | 293 | 461 |
+| Actions including 41 cross-cutting requirements | 1,176 | 2,092 | 3,268 |
+| Work packages | 18 | 49 | 67 |
+
+See the [release audit matrix](reconciliation.md) for the next action on each pending package and the [evidence index](../../evidence/2026-12-13-package-reconciliation/validation.json) for exact IDs. Section 8 remains subject to its individual proof and approval requirements.
 
 ## 8. Final Completion Gate
 
@@ -668,6 +664,4 @@ Each row has seven required checklist items: C contract; I implementation; L lif
 - [ ] Main remains the default mutable development line, ready for work toward 0.0.6, while origin/0.0.5 remains frozen.
 - [ ] 0.0.4 remains unchanged.
 
-Master status: proposed, not complete.
-
-Next required action: approve or revise the 461-entry scope before implementation.
+Development continues on the existing 0.0.5 branch. Start with Contact evidence and Constraints integration. Keep main unchanged until authorized.

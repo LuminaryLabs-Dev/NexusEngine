@@ -4,7 +4,7 @@
   "updatedAt": "2026-12-13",
   "phase": "development-qualification-in-progress",
   "baseSha": "16aee598c06efcb7b511e4827ee3f7e23ce3549b",
-  "lastCommittedDevelopmentSha": "61b2435a0d49c177120f64e81f9d02e5052995c1",
+  "lastCommittedDevelopmentSha": "85bac0757c56c75cb940e504739d5dce29e1dc9e",
   "candidateSha": null,
   "sanitizedSourceSnapshotSha": "d2a32b01e21446a593cf037a68fce3051b7af45c",
   "masterPackages": {
@@ -13,9 +13,10 @@
     "pending": 49
   },
   "sourceIntegration": {
-    "integratedUnproven": 6,
-    "currentPackage": "master-package-n-physics-constraints",
-    "currentPackageState": "installed-suite-passed-at-646420c4-provider-and-review-pending"
+    "integratedUnproven": 2,
+    "currentPackage": "master-package-n-physics-contact",
+    "currentPackageState": "next-review-installed-contact-tests-passed",
+    "countScope": "Outstanding among the six historical integration ledger entries only. Constraints and Camera remain pending."
   },
   "gates": {
     "planningLocalization": "passed",
@@ -43,9 +44,9 @@
   "pushSafe": false,
   "failureRecord": ".agent/versions/0.0.5/failure-point.json",
   "handoff": ".agent/versions/0.0.5/HANDOFF.md",
-  "nextAction": "Complete missing solver and provider behavior, qualify individual Constraints requirements and repeat the exact-candidate checks.",
+  "nextAction": "Review Contact evidence and Constraints provider synchronization, then address coupled joint resolution. Preserve existing development credit and rerun exact-candidate checks before promotion.",
   "currentAssessment": {
-    "source": "61b2435a0d49c177120f64e81f9d02e5052995c1",
+    "source": "85bac0757c56c75cb940e504739d5dce29e1dc9e",
     "atomicActions": {
       "total": 3268,
       "completed": 1176,
@@ -66,6 +67,8 @@
       "scope": "See HANDOFF.md. Historical counts are unchanged."
     },
     "scopedQueriesEvidence": ".agent/evidence/2026-12-13-physics-queries/validation.json",
-    "countScope": "Recorded development coverage only. Exact release qualification requires independent review."
+    "countScope": "Recorded development coverage only. Exact release qualification requires independent review.",
+    "reconciliation": ".agent/versions/0.0.5/reconciliation.md",
+    "auditEvidence": ".agent/evidence/2026-12-13-package-reconciliation/validation.json"
   }
 }

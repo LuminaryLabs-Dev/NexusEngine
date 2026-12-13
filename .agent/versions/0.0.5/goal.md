@@ -38,7 +38,11 @@ review phase after its required checks pass. Bulk generation never authorizes
 repository mutation outside the active branch, matrix completion, push,
 publication, or protected-ref changes.
 
-## Current Iteration State
+## Current iteration
+
+The [December 13 audit](reconciliation.md) reconciles 49 pending packages against Engine 85bac075. The delivery snapshot below predates current validation. Of its six integrated groups, Body, Shape, Collider and Render Surface now have recorded completion. Constraints and Camera remain pending. Use the current detailed matrix for decisions.
+
+## Historical bulk pass
 
 - Bulk source campaign: 40 package candidates, 36 boundary-clean, four held for
   boundary review, zero generation failures, zero target-repository mutations.

@@ -1,0 +1,1016 @@
+{
+  "schema": "nexusengine.pending-package-audit/1",
+  "source": "85bac0757c56c75cb940e504739d5dce29e1dc9e",
+  "kitsSource": "d824620b77da9a30e1b7d8dd49304bc172da1d47",
+  "sourceDate": "2026-12-13",
+  "scope": "Development audit only. No requirements promoted. See .agent/versions/0.0.5/reconciliation.md for ownership, limitations and required work.",
+  "matrixSHA256": {
+    "feature-matrix.jsonl": "7172e9a80250d8aa877e284dbc896dc4da1d480d87967ceb3e2a61ef8c8701ca",
+    "master-matrix.jsonl": "cf8727ed880313b48eb0428ef3981bbe88e7b16bfe59a92a48060f1f4c44170f"
+  },
+  "covered": {
+    "pendingPackages": 49,
+    "pendingActions": 2092,
+    "kitRows": 293,
+    "nonKitActions": 41
+  },
+  "runtime": "Node 24.24.0 Linux x64",
+  "cleanConsumer": {
+    "schema": "nexusengine.clean-consumer-proof/1",
+    "version": "0.0.4",
+    "packageSha256": "402b128e6d31c7b3f6424596eea7573cfcc41484f5edc86a641e0f64f4fa2e64",
+    "lockSha256": "526905211eb60bee7e0206f0247c025d8c1f62b92f8d55ff9fe5c10dc0b3d20e",
+    "checks": [
+      {
+        "test": "tests/core-domains/core-physics-constraints-descriptors.mjs",
+        "result": "passed",
+        "sha256": "c592881eb468bf4de645e36f73a9af531437c3fa870659f66845cf5177cb22e3"
+      },
+      {
+        "test": "tests/core-domains/core-physics-constraints-registry.mjs",
+        "result": "passed",
+        "sha256": "e5760f9d3fa7102aa903e10f24e7829b25a757e704991eff1fafa256b426c12b"
+      },
+      {
+        "test": "tests/core-domains/core-physics-constraints-integration.mjs",
+        "result": "passed",
+        "sha256": "2c7cdb9004981534843df4dfc3a3fc8ee2f3c23f3b2bab63fc815b5bc967266f"
+      },
+      {
+        "test": "tests/core-domains/core-physics-constraints-public.mjs",
+        "result": "passed",
+        "sha256": "a34032b0c8eb3dcbf97a67120f85b68fc1039a9261fe92b9c53008dd739868ad"
+      },
+      {
+        "test": "tests/core-domains/core-physics-render-contact-geometry.mjs",
+        "result": "passed",
+        "sha256": "efcedc62ca62a35d004fe5559aa1c94798398a7c804fe46abb2153e5f7be0113"
+      },
+      {
+        "test": "tests/core-domains/core-physics-linear-solver.mjs",
+        "result": "passed",
+        "sha256": "ea1fc74284c671fde4eb04c4749a06e3a71e2eb9fda32976a811a6c374873a9c"
+      },
+      {
+        "test": "tests/core-domains/core-physics-queries.mjs",
+        "result": "passed",
+        "sha256": "ee9bb689e9ed1d685031ef631f053534c1f77e10a04295cae7ff2a62f7f94a21"
+      },
+      {
+        "test": "tests/core-domains/core-camera-frame.mjs",
+        "result": "passed",
+        "sha256": "75097830cd9e67826d71709f109f3b63be05ceda40f974f4273576bc8fa48beb"
+      },
+      {
+        "test": "tests/core-domains/core-render-execution.mjs",
+        "result": "passed",
+        "sha256": "4d6f8e49fe226ab04c7ac86fb96df34927dab0309b2aafb2749a348e34bea8f6"
+      },
+      {
+        "test": "tests/core-domains/core-surface-frame-scene.mjs",
+        "result": "passed",
+        "sha256": "7e5448be229c82e19fc1e71316fe5926eef1cf56ce97219108a5cc7fb7863150"
+      },
+      {
+        "test": "tests/core-domains/core-render-motion.mjs",
+        "result": "passed",
+        "sha256": "64196f37db38900ca227b3c336da229ab050804536ecd40cc7aa01cedd205205"
+      }
+    ],
+    "scope": "Installed Constraints descriptors, normalization, registry, lifecycle, public factories, integration, contact transitions, indexed geometry, joint rows, spatial queries, camera frames, lighting and render graph execution. External solver proof is separate."
+  },
+  "external": [
+    {
+      "schema": "nexusengine.external-kits-physics-proof/1",
+      "engineSha": "85bac0757c56c75cb940e504739d5dce29e1dc9e",
+      "kitsSha": "d824620b77da9a30e1b7d8dd49304bc172da1d47",
+      "enginePackageSha256": "402b128e6d31c7b3f6424596eea7573cfcc41484f5edc86a641e0f64f4fa2e64",
+      "originalKitsLockSha256": "4e79423a61721f0fcd2b57958d9a87871ad9a0db115298ff2035b7c6dba0f846",
+      "consumerLockSha256": "d229b7e7366ede7d1a0b0e976e7b8cbd20f548d5cc063fbb978f8d7c0c2980c4",
+      "test": "npm run test:physics",
+      "result": "passed",
+      "handover": {
+        "verifierSha256": "5addd13f0d07dd358b6a207aa8b005d07976c36f91d1fcccbae34d91f1e260a5",
+        "resets": 100,
+        "replayTicks": 60,
+        "result": "passed"
+      },
+      "scope": "Rapier runtime tests and staged host replacement. No in-place provider swap or other backend qualification."
+    },
+    {
+      "schema": "nexusengine.external-kits-gpu-proof/1",
+      "engineSha": "85bac0757c56c75cb940e504739d5dce29e1dc9e",
+      "kitsSha": "d824620b77da9a30e1b7d8dd49304bc172da1d47",
+      "enginePackageSha256": "402b128e6d31c7b3f6424596eea7573cfcc41484f5edc86a641e0f64f4fa2e64",
+      "originalKitsLockSha256": "4e79423a61721f0fcd2b57958d9a87871ad9a0db115298ff2035b7c6dba0f846",
+      "consumerLockSha256": "d229b7e7366ede7d1a0b0e976e7b8cbd20f548d5cc063fbb978f8d7c0c2980c4",
+      "test": "npm run test:gpu",
+      "result": "passed",
+      "scope": "Existing provider mock-device GPU fixtures only; no physical GPU certification."
+    }
+  ],
+  "passedNodeEntries": [
+    "tests/core-domains/core-physics-body-smoke.mjs",
+    "tests/core-domains/core-physics-canonical-domain-contract-smoke.mjs",
+    "tests/core-domains/core-physics-collider-smoke.mjs",
+    "tests/core-domains/core-physics-constraints-descriptors.mjs",
+    "tests/core-domains/core-physics-constraints-integration.mjs",
+    "tests/core-domains/core-physics-constraints-normalization.mjs",
+    "tests/core-domains/core-physics-constraints-public.mjs",
+    "tests/core-domains/core-physics-constraints-registry.mjs",
+    "tests/core-domains/core-physics-detection-smoke.mjs",
+    "tests/core-domains/core-physics-domain-smoke.mjs",
+    "tests/core-domains/core-physics-linear-solver.mjs",
+    "tests/core-domains/core-physics-queries.mjs",
+    "tests/core-domains/core-physics-render-contact-geometry.mjs",
+    "tests/core-domains/core-physics-shape-smoke.mjs",
+    "tests/core-domains/core-physics-streaming-smoke.mjs",
+    "tests/core-domains/core-render-execution.mjs",
+    "tests/core-domains/core-render-motion.mjs",
+    "tests/core-domains/core-render-surface-smoke.mjs",
+    "tests/core-domains/core-render-webgl2.mjs",
+    "tests/core-domains/core-camera-frame.mjs",
+    "tests/core-kits/core-physics-provider-smoke.mjs",
+    "tests/core-kits/core-utility-articulation-smoke.mjs",
+    "tests/qualification-inventory.mjs",
+    "tests/bubbly-scene-replay.mjs",
+    "scripts/check-release-inventory.mjs",
+    "scripts/check-core-boundaries.mjs",
+    "scripts/check-manifest-execution-parity.mjs",
+    "tests/core-domains/core-surface-frame-scene.mjs",
+    "tests/core-domains/core-owner-routes.mjs",
+    "tests/core-domains/core-capture-domain-smoke.mjs",
+    "tests/core-domains/core-0.0.5-five-goal-public-surface-smoke.mjs",
+    "tests/core-domains/core-gpu-host-smoke.mjs",
+    "tests/core-domains/core-gpu-shared-resource-smoke.mjs"
+  ],
+  "webgl2": {
+    "backend": "Chromium ANGLE SwiftShader",
+    "pixel": [
+      255,
+      128,
+      0,
+      255
+    ],
+    "initialAttempt": "Default Playwright binary unavailable. Passed with NEXUS_CHROMIUM_EXECUTABLE and NEXUS_TEST_SWIFTSHADER=1."
+  },
+  "factoryProbe": {
+    "publicFactories": 142,
+    "compositionSize": 310,
+    "initialSnapshotRoundTrips": 142,
+    "source": "docs/generated/CORE-CATALOG.json",
+    "scope": "Each ID checked against the installed public export. Includes shared Physics Contracts and Camera ownership and the Render visibility alias. No individual gate promotion."
+  },
+  "packages": [
+    {
+      "row": 1,
+      "package": "master-package-n-physics-contact",
+      "actions": 84,
+      "dependencyReady": true,
+      "work": "Review",
+      "historicalCandidate": "ast-repair-required",
+      "matched": [
+        "contact-pair-kit",
+        "contact-point-kit",
+        "contact-normal-kit",
+        "contact-manifold-kit",
+        "contact-persistence-kit",
+        "contact-impulse-kit",
+        "contact-enter-kit",
+        "contact-stay-kit",
+        "contact-exit-kit",
+        "sensor-enter-kit",
+        "sensor-stay-kit",
+        "sensor-exit-kit"
+      ],
+      "unmatched": []
+    },
+    {
+      "row": 2,
+      "package": "master-package-n-physics-solver",
+      "actions": 91,
+      "dependencyReady": false,
+      "work": "Repair",
+      "historicalCandidate": "dependency-review-required",
+      "matched": [
+        "fixed-step-solver-kit",
+        "accumulator-kit",
+        "solver-iteration-kit",
+        "island-solver-kit",
+        "constraint-solver-kit",
+        "impulse-solver-kit",
+        "sequential-impulse-kit",
+        "contact-resolution-kit",
+        "positional-correction-kit",
+        "friction-solver-kit",
+        "restitution-solver-kit",
+        "stabilization-kit",
+        "solver-convergence-kit"
+      ],
+      "unmatched": []
+    },
+    {
+      "row": 3,
+      "package": "master-package-n-physics-constraints",
+      "actions": 84,
+      "dependencyReady": true,
+      "work": "Repair",
+      "historicalCandidate": "integrated-unproven",
+      "matched": [
+        "constraint-registry-kit",
+        "distance-constraint-kit",
+        "fixed-constraint-kit",
+        "hinge-constraint-kit",
+        "slider-constraint-kit",
+        "ball-socket-constraint-kit",
+        "cone-twist-constraint-kit",
+        "spring-constraint-kit",
+        "limit-constraint-kit",
+        "motor-constraint-kit",
+        "drive-constraint-kit",
+        "constraint-break-kit"
+      ],
+      "unmatched": []
+    },
+    {
+      "row": 4,
+      "package": "master-package-n-physics-articulation",
+      "actions": 56,
+      "dependencyReady": false,
+      "work": "Integrate",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [],
+      "unmatched": [
+        "articulation-registry-kit",
+        "articulation-tree-kit",
+        "joint-state-kit",
+        "joint-limit-kit",
+        "joint-motor-kit",
+        "articulated-body-kit",
+        "inverse-dynamics-kit",
+        "articulated-drive-kit"
+      ]
+    },
+    {
+      "row": 5,
+      "package": "master-package-n-physics-surfaces",
+      "actions": 63,
+      "dependencyReady": true,
+      "work": "Review",
+      "historicalCandidate": "boundary-review-required",
+      "matched": [
+        "ground-contact-kit",
+        "slope-contact-kit",
+        "terrain-collision-kit",
+        "heightfield-collision-kit",
+        "mesh-surface-contact-kit",
+        "water-contact-kit",
+        "buoyancy-query-kit",
+        "drag-response-kit",
+        "surface-classification-kit"
+      ],
+      "unmatched": []
+    },
+    {
+      "row": 6,
+      "package": "master-package-n-physics-integration",
+      "actions": 49,
+      "dependencyReady": false,
+      "work": "Integrate",
+      "historicalCandidate": "boundary-review-required",
+      "matched": [],
+      "unmatched": [
+        "spatial-transform-sync-kit",
+        "object-shape-sync-kit",
+        "actor-body-sync-kit",
+        "motion-intent-sync-kit",
+        "world-surface-sync-kit",
+        "terrain-collider-sync-kit",
+        "physics-output-state-kit"
+      ]
+    },
+    {
+      "row": 7,
+      "package": "master-package-n-physics-execution",
+      "actions": 56,
+      "dependencyReady": false,
+      "work": "Integrate",
+      "historicalCandidate": "dependency-review-required",
+      "matched": [],
+      "unmatched": [
+        "physics-command-buffer-kit",
+        "physics-event-buffer-kit",
+        "physics-job-kit",
+        "physics-island-kit",
+        "physics-worker-kit",
+        "physics-scheduling-kit",
+        "physics-parallel-dispatch-kit",
+        "physics-barrier-kit"
+      ]
+    },
+    {
+      "row": 8,
+      "package": "master-package-n-physics-determinism",
+      "actions": 56,
+      "dependencyReady": false,
+      "work": "Integrate",
+      "historicalCandidate": "dependency-review-required",
+      "matched": [],
+      "unmatched": [
+        "deterministic-seed-kit",
+        "deterministic-order-kit",
+        "deterministic-math-kit",
+        "physics-replay-kit",
+        "physics-checkpoint-kit",
+        "physics-rollback-kit",
+        "physics-state-hash-kit",
+        "physics-parity-kit"
+      ]
+    },
+    {
+      "row": 9,
+      "package": "master-package-n-physics-recovery",
+      "actions": 35,
+      "dependencyReady": false,
+      "work": "Integrate",
+      "historicalCandidate": "dependency-review-required",
+      "matched": [],
+      "unmatched": [
+        "invalid-state-detection-kit",
+        "kill-boundary-kit",
+        "soft-respawn-contract-kit",
+        "contact-recovery-kit",
+        "physics-failure-receipt-kit"
+      ]
+    },
+    {
+      "row": 10,
+      "package": "master-package-n-physics-provider",
+      "actions": 42,
+      "dependencyReady": false,
+      "work": "Integrate",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [
+        "physics-provider-contract-kit"
+      ],
+      "unmatched": [
+        "physics-provider-registry-kit",
+        "physics-provider-selection-kit",
+        "physics-provider-health-kit",
+        "physics-provider-capability-kit",
+        "physics-provider-fallback-kit"
+      ]
+    },
+    {
+      "row": 11,
+      "package": "master-package-n-physics-diagnostics",
+      "actions": 56,
+      "dependencyReady": false,
+      "work": "Integrate",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [],
+      "unmatched": [
+        "physics-capability-report-kit",
+        "physics-body-report-kit",
+        "physics-contact-report-kit",
+        "physics-query-report-kit",
+        "physics-step-report-kit",
+        "physics-performance-kit",
+        "physics-debug-descriptor-kit",
+        "physics-error-report-kit"
+      ]
+    },
+    {
+      "row": 12,
+      "package": "master-package-n-render-geometry",
+      "actions": 63,
+      "dependencyReady": true,
+      "work": "Review",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [
+        "mesh-resource-kit",
+        "vertex-layout-kit",
+        "index-layout-kit",
+        "submesh-kit",
+        "morph-target-kit",
+        "skinning-buffer-kit",
+        "instance-geometry-kit",
+        "terrain-geometry-kit",
+        "geometry-validation-kit"
+      ],
+      "unmatched": []
+    },
+    {
+      "row": 13,
+      "package": "master-package-n-render-lighting",
+      "actions": 84,
+      "dependencyReady": true,
+      "work": "Review",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [
+        "light-binding-kit",
+        "directional-light-kit",
+        "point-light-kit",
+        "spot-light-kit",
+        "area-light-kit",
+        "ambient-light-kit",
+        "light-cluster-kit",
+        "shadow-caster-kit",
+        "shadow-map-kit",
+        "cascaded-shadow-kit",
+        "contact-shadow-kit",
+        "light-culling-kit"
+      ],
+      "unmatched": []
+    },
+    {
+      "row": 14,
+      "package": "master-package-n-render-pipeline",
+      "actions": 112,
+      "dependencyReady": true,
+      "work": "Review",
+      "historicalCandidate": "ast-repair-required",
+      "matched": [
+        "render-pass-kit",
+        "render-graph-kit",
+        "render-graph-validation-kit",
+        "render-attachment-kit",
+        "color-attachment-kit",
+        "depth-attachment-kit",
+        "stencil-attachment-kit",
+        "resolve-attachment-kit",
+        "pipeline-state-kit",
+        "depth-state-kit",
+        "stencil-state-kit",
+        "blend-state-kit",
+        "raster-state-kit",
+        "culling-state-kit",
+        "polygon-offset-kit",
+        "pipeline-cache-kit"
+      ],
+      "unmatched": []
+    },
+    {
+      "row": 15,
+      "package": "master-package-n-render-frame",
+      "actions": 84,
+      "dependencyReady": false,
+      "work": "Review",
+      "historicalCandidate": "ast-repair-required",
+      "matched": [
+        "frame-lifecycle-kit",
+        "frame-request-kit",
+        "frame-context-kit",
+        "frame-command-kit",
+        "frame-timing-kit",
+        "frame-pacing-kit",
+        "frame-budget-kit",
+        "frame-fence-kit",
+        "frame-submit-kit",
+        "frame-present-kit",
+        "context-loss-kit",
+        "frame-recovery-kit"
+      ],
+      "unmatched": []
+    },
+    {
+      "row": 16,
+      "package": "master-package-n-render-scene",
+      "actions": 77,
+      "dependencyReady": false,
+      "work": "Review",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [
+        "scene-render-state-kit",
+        "scene-instance-kit",
+        "scene-layer-kit",
+        "scene-sort-kit",
+        "scene-batch-kit",
+        "instance-batch-kit",
+        "static-batch-kit",
+        "dynamic-batch-kit",
+        "transparent-sort-kit",
+        "opaque-sort-kit",
+        "render-order-kit"
+      ],
+      "unmatched": []
+    },
+    {
+      "row": 17,
+      "package": "master-package-n-render-visibility",
+      "actions": 63,
+      "dependencyReady": false,
+      "work": "Review",
+      "historicalCandidate": "ast-repair-required",
+      "matched": [
+        "visibility-query-kit",
+        "frustum-culling-kit",
+        "occlusion-culling-kit",
+        "portal-culling-kit",
+        "distance-culling-kit",
+        "layer-culling-kit",
+        "lod-selection-kit",
+        "impostor-selection-kit",
+        "visibility-cache-kit"
+      ],
+      "unmatched": [],
+      "mapping": {
+        "visibility-query-kit": "render-visibility-query-kit"
+      }
+    },
+    {
+      "row": 18,
+      "package": "master-package-n-render-camera",
+      "actions": 56,
+      "dependencyReady": true,
+      "work": "Review",
+      "historicalCandidate": "integrated-unproven",
+      "matched": [
+        "camera-binding-kit",
+        "camera-projection-kit",
+        "camera-view-kit",
+        "stereo-camera-kit",
+        "multiview-camera-kit",
+        "camera-jitter-kit",
+        "camera-reprojection-kit",
+        "camera-viewport-kit"
+      ],
+      "unmatched": []
+    },
+    {
+      "row": 19,
+      "package": "master-package-n-render-animation",
+      "actions": 56,
+      "dependencyReady": false,
+      "work": "Review",
+      "historicalCandidate": "dependency-review-required",
+      "matched": [
+        "animation-render-state-kit",
+        "pose-upload-kit",
+        "skinning-render-kit",
+        "skeletal-buffer-kit",
+        "morph-render-kit",
+        "blend-render-kit",
+        "gpu-animation-kit",
+        "animation-culling-kit"
+      ],
+      "unmatched": []
+    },
+    {
+      "row": 20,
+      "package": "master-package-n-render-effects",
+      "actions": 70,
+      "dependencyReady": false,
+      "work": "Review",
+      "historicalCandidate": "boundary-review-required",
+      "matched": [
+        "particle-render-kit",
+        "trail-render-kit",
+        "decal-render-kit",
+        "billboard-render-kit",
+        "foliage-render-kit",
+        "volumetric-render-kit",
+        "fog-render-kit",
+        "cloud-render-kit",
+        "water-render-kit",
+        "terrain-render-kit"
+      ],
+      "unmatched": []
+    },
+    {
+      "row": 21,
+      "package": "master-package-n-render-postprocess",
+      "actions": 77,
+      "dependencyReady": false,
+      "work": "Integrate",
+      "historicalCandidate": "dependency-review-required",
+      "matched": [],
+      "unmatched": [
+        "postprocess-graph-kit",
+        "tone-map-kit",
+        "color-grade-kit",
+        "bloom-kit",
+        "ambient-occlusion-kit",
+        "screen-space-reflection-kit",
+        "motion-blur-kit",
+        "depth-of-field-kit",
+        "temporal-upscale-kit",
+        "anti-aliasing-kit",
+        "postprocess-debug-kit"
+      ]
+    },
+    {
+      "row": 22,
+      "package": "master-package-n-render-bridge",
+      "actions": 70,
+      "dependencyReady": false,
+      "work": "Integrate",
+      "historicalCandidate": "dependency-review-required",
+      "matched": [],
+      "unmatched": [
+        "presentation-render-bridge-kit",
+        "object-render-bridge-kit",
+        "world-render-bridge-kit",
+        "asset-render-bridge-kit",
+        "camera-render-bridge-kit",
+        "animation-render-bridge-kit",
+        "lighting-render-bridge-kit",
+        "sky-render-bridge-kit",
+        "terrain-render-bridge-kit",
+        "water-render-bridge-kit"
+      ]
+    },
+    {
+      "row": 23,
+      "package": "master-package-n-render-provider",
+      "actions": 49,
+      "dependencyReady": false,
+      "work": "Integrate",
+      "historicalCandidate": "dependency-review-required",
+      "matched": [],
+      "unmatched": [
+        "render-provider-registry-kit",
+        "render-provider-selection-kit",
+        "render-provider-capability-kit",
+        "render-provider-health-kit",
+        "render-provider-fallback-kit",
+        "render-provider-version-kit",
+        "render-provider-integrity-kit"
+      ]
+    },
+    {
+      "row": 24,
+      "package": "master-package-n-render-capture",
+      "actions": 42,
+      "dependencyReady": false,
+      "work": "Integrate",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [],
+      "unmatched": [
+        "render-capture-kit",
+        "screenshot-kit",
+        "video-frame-kit",
+        "multi-view-capture-kit",
+        "render-readback-kit",
+        "capture-integrity-kit"
+      ]
+    },
+    {
+      "row": 25,
+      "package": "master-package-n-render-xr",
+      "actions": 49,
+      "dependencyReady": false,
+      "work": "Integrate",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [],
+      "unmatched": [
+        "xr-render-device-kit",
+        "xr-view-kit",
+        "xr-swapchain-kit",
+        "xr-frame-timing-kit",
+        "xr-compositor-kit",
+        "xr-foveation-kit",
+        "xr-multiview-kit"
+      ]
+    },
+    {
+      "row": 26,
+      "package": "master-package-n-render-diagnostics",
+      "actions": 77,
+      "dependencyReady": false,
+      "work": "Integrate",
+      "historicalCandidate": "dependency-review-required",
+      "matched": [],
+      "unmatched": [
+        "render-capability-report-kit",
+        "render-device-report-kit",
+        "render-resource-report-kit",
+        "render-frame-proof-kit",
+        "render-pass-report-kit",
+        "render-shader-report-kit",
+        "render-memory-report-kit",
+        "render-performance-kit",
+        "render-gpu-timing-kit",
+        "render-error-report-kit",
+        "render-debug-draw-kit"
+      ]
+    },
+    {
+      "row": 27,
+      "package": "master-package-nexusengine-kits-n-physics-reference",
+      "actions": 28,
+      "dependencyReady": false,
+      "work": "Provider",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [],
+      "unmatched": [
+        "reference-physics-provider-kit",
+        "reference-collision-provider-kit",
+        "reference-solver-provider-kit",
+        "reference-query-provider-kit"
+      ]
+    },
+    {
+      "row": 28,
+      "package": "master-package-nexusengine-kits-n-physics-rapier",
+      "actions": 35,
+      "dependencyReady": false,
+      "work": "Provider",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [
+        "rapier-physics-provider-kit"
+      ],
+      "unmatched": [
+        "rapier-collision-provider-kit",
+        "rapier-solver-provider-kit",
+        "rapier-query-provider-kit",
+        "rapier-debug-provider-kit"
+      ]
+    },
+    {
+      "row": 29,
+      "package": "master-package-nexusengine-kits-n-physics-physx",
+      "actions": 35,
+      "dependencyReady": false,
+      "work": "Provider",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [],
+      "unmatched": [
+        "physx-physics-provider-kit",
+        "physx-collision-provider-kit",
+        "physx-solver-provider-kit",
+        "physx-query-provider-kit",
+        "physx-debug-provider-kit"
+      ]
+    },
+    {
+      "row": 30,
+      "package": "master-package-nexusengine-kits-n-render-headless",
+      "actions": 35,
+      "dependencyReady": false,
+      "work": "Provider",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [],
+      "unmatched": [
+        "headless-render-provider-kit",
+        "headless-resource-provider-kit",
+        "headless-shader-provider-kit",
+        "headless-frame-provider-kit",
+        "render-golden-output-kit"
+      ]
+    },
+    {
+      "row": 31,
+      "package": "master-package-nexusengine-kits-n-render-webgl2",
+      "actions": 49,
+      "dependencyReady": false,
+      "work": "Provider",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [],
+      "unmatched": [
+        "webgl2-device-provider-kit",
+        "webgl2-resource-provider-kit",
+        "webgl2-shader-provider-kit",
+        "webgl2-material-provider-kit",
+        "webgl2-pipeline-provider-kit",
+        "webgl2-scene-provider-kit",
+        "webgl2-frame-provider-kit"
+      ]
+    },
+    {
+      "row": 32,
+      "package": "master-package-nexusengine-kits-n-render-threejs",
+      "actions": 49,
+      "dependencyReady": false,
+      "work": "Provider",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [],
+      "unmatched": [
+        "threejs-scene-provider-kit",
+        "threejs-resource-provider-kit",
+        "threejs-material-provider-kit",
+        "threejs-camera-provider-kit",
+        "threejs-light-provider-kit",
+        "threejs-effect-provider-kit",
+        "threejs-frame-provider-kit"
+      ]
+    },
+    {
+      "row": 33,
+      "package": "master-package-nexusengine-kits-n-render-openxr",
+      "actions": 49,
+      "dependencyReady": false,
+      "work": "Provider",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [],
+      "unmatched": [
+        "openxr-device-provider-kit",
+        "openxr-resource-provider-kit",
+        "openxr-shader-provider-kit",
+        "openxr-swapchain-provider-kit",
+        "openxr-view-provider-kit",
+        "openxr-compositor-provider-kit",
+        "openxr-frame-provider-kit"
+      ]
+    },
+    {
+      "row": 34,
+      "package": "master-package-nexusengine-kits-n-render-android-xr",
+      "actions": 35,
+      "dependencyReady": false,
+      "work": "Provider",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [],
+      "unmatched": [
+        "android-xr-device-provider-kit",
+        "android-xr-surface-provider-kit",
+        "android-xr-resource-provider-kit",
+        "android-xr-compositor-provider-kit",
+        "android-xr-frame-provider-kit"
+      ]
+    },
+    {
+      "row": 35,
+      "package": "master-package-nexusengine-kits-n-render-pcvr",
+      "actions": 35,
+      "dependencyReady": false,
+      "work": "Provider",
+      "historicalCandidate": "agent-semantic-review-ready",
+      "matched": [],
+      "unmatched": [
+        "pcvr-device-provider-kit",
+        "pcvr-surface-provider-kit",
+        "pcvr-resource-provider-kit",
+        "pcvr-compositor-provider-kit",
+        "pcvr-frame-provider-kit"
+      ]
+    },
+    {
+      "row": 36,
+      "package": "master-package-goal-checklist-kit-c-contract-and-ownership",
+      "actions": 1,
+      "dependencyReady": true,
+      "work": "Gate",
+      "requirements": [
+        "goal-checklist-kit-c-contract-and-ownership-01"
+      ]
+    },
+    {
+      "row": 37,
+      "package": "master-package-goal-checklist-kit-i-implementation",
+      "actions": 1,
+      "dependencyReady": false,
+      "work": "Gate",
+      "requirements": [
+        "goal-checklist-kit-i-implementation-01"
+      ]
+    },
+    {
+      "row": 38,
+      "package": "master-package-goal-checklist-kit-l-lifecycle",
+      "actions": 1,
+      "dependencyReady": false,
+      "work": "Gate",
+      "requirements": [
+        "goal-checklist-kit-l-lifecycle-01"
+      ]
+    },
+    {
+      "row": 39,
+      "package": "master-package-goal-checklist-kit-p-direct-proof",
+      "actions": 1,
+      "dependencyReady": false,
+      "work": "Gate",
+      "requirements": [
+        "goal-checklist-kit-p-direct-proof-01"
+      ]
+    },
+    {
+      "row": 40,
+      "package": "master-package-goal-checklist-kit-g-composition-provider-proof",
+      "actions": 1,
+      "dependencyReady": false,
+      "work": "Gate",
+      "requirements": [
+        "goal-checklist-kit-g-composition-provider-proof-01"
+      ]
+    },
+    {
+      "row": 41,
+      "package": "master-package-goal-checklist-kit-d-documentation-and-exports",
+      "actions": 1,
+      "dependencyReady": false,
+      "work": "Gate",
+      "requirements": [
+        "goal-checklist-kit-d-documentation-and-exports-01"
+      ]
+    },
+    {
+      "row": 42,
+      "package": "master-package-goal-checklist-kit-r-release-integrity",
+      "actions": 1,
+      "dependencyReady": false,
+      "work": "Gate",
+      "requirements": [
+        "goal-checklist-kit-r-release-integrity-01"
+      ]
+    },
+    {
+      "row": 43,
+      "package": "master-package-goal-checklist-physics-domain",
+      "actions": 4,
+      "dependencyReady": false,
+      "work": "Gate",
+      "requirements": [
+        "goal-checklist-physics-domain-01",
+        "goal-checklist-physics-domain-02",
+        "goal-checklist-physics-domain-03",
+        "goal-checklist-physics-domain-04"
+      ]
+    },
+    {
+      "row": 44,
+      "package": "master-package-goal-checklist-render-domain",
+      "actions": 4,
+      "dependencyReady": false,
+      "work": "Gate",
+      "requirements": [
+        "goal-checklist-render-domain-01",
+        "goal-checklist-render-domain-02",
+        "goal-checklist-render-domain-03",
+        "goal-checklist-render-domain-04"
+      ]
+    },
+    {
+      "row": 45,
+      "package": "master-package-goal-checklist-existing-domain-integration",
+      "actions": 3,
+      "dependencyReady": false,
+      "work": "Gate",
+      "requirements": [
+        "goal-checklist-existing-domain-integration-01",
+        "goal-checklist-existing-domain-integration-02",
+        "goal-checklist-existing-domain-integration-03"
+      ]
+    },
+    {
+      "row": 46,
+      "package": "master-package-goal-checklist-the-open-above",
+      "actions": 3,
+      "dependencyReady": false,
+      "work": "Gate",
+      "requirements": [
+        "goal-checklist-the-open-above-01",
+        "goal-checklist-the-open-above-02",
+        "goal-checklist-the-open-above-03"
+      ]
+    },
+    {
+      "row": 47,
+      "package": "master-package-goal-checklist-version-freeze-and-main-continuation",
+      "actions": 4,
+      "dependencyReady": false,
+      "work": "Gate",
+      "requirements": [
+        "goal-checklist-version-freeze-and-main-continuation-01",
+        "goal-checklist-version-freeze-and-main-continuation-02",
+        "goal-checklist-version-freeze-and-main-continuation-03",
+        "goal-checklist-version-freeze-and-main-continuation-04"
+      ]
+    },
+    {
+      "row": 48,
+      "package": "master-package-goal-final-completion-gate",
+      "actions": 13,
+      "dependencyReady": false,
+      "work": "Gate",
+      "requirements": [
+        "goal-final-completion-gate-01",
+        "goal-final-completion-gate-02",
+        "goal-final-completion-gate-03",
+        "goal-final-completion-gate-04",
+        "goal-final-completion-gate-05",
+        "goal-final-completion-gate-06",
+        "goal-final-completion-gate-07",
+        "goal-final-completion-gate-08",
+        "goal-final-completion-gate-09",
+        "goal-final-completion-gate-10",
+        "goal-final-completion-gate-11",
+        "goal-final-completion-gate-12",
+        "goal-final-completion-gate-13"
+      ]
+    },
+    {
+      "row": 49,
+      "package": "master-package-goal-checklist-open-above-main-validation-loop",
+      "actions": 3,
+      "dependencyReady": false,
+      "work": "Gate",
+      "requirements": [
+        "goal-checklist-open-above-main-validation-loop-01",
+        "goal-checklist-open-above-main-validation-loop-02",
+        "goal-checklist-open-above-main-validation-loop-03"
+      ]
+    }
+  ]
+}

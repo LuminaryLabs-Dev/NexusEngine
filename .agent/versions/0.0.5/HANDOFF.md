@@ -14,16 +14,20 @@ approval. Preserve the unrelated `.agent/target.md`.
 - Milestone 03 source/evidence base: `e964a4dc6921053acd465468f47fdce00b6110de` (historical).
 - Development branch `0.0.5` was created from `main` at `ab9870ee5497183e70c8605f3baaa22d9db5b3c9`.
 - Package metadata and historical release test remain at `0.0.4`.
-- Recorded master completion: 17 of 67; 50 pending.
-- Recorded atomic completion: 1,099 of 3,268; 2,169 pending.
-- Qualified Kit rows: 157 of 461. Constraints: 84 actions pending.
+- Recorded master completion: 18 of 67; 49 pending.
+- Recorded atomic completion: 1,176 of 3,268; 2,092 pending.
+- Qualified Kit rows: 168 of 461. Constraints: 84 actions pending.
 - The historical 2026-10-27 hosted run 40434054848 passed its 137-smoke-test
   suite, including the existing Constraints suites. This is not current-SHA
   proof. Earlier Collider/Constraints strict-catalog failure records are
   historical, not current executable results.
 - The old sanitized snapshot does not clear the current tree or candidate.
 
-## Latest scoped Constraints repair
+## December 13 audit at 85bac075
+
+Follow the [reconciliation](reconciliation.md) for current scope. All 49 pending packages are classified. The next evidence review covers Contacts and Constraints. The coupled joint solver depends on those groups. Preserve the working angular response, per-step detection and the staged Rapier handover. Do not use earlier gaps below as a current implementation backlog.
+
+## Historical scoped Constraints repair
 
 A regression in the portable axis/quaternion normalization was reproduced on
 the pinned base: normalizing a normalized value could change its components,
@@ -34,7 +38,7 @@ normalization regression passed in the recovered exact module closure. See
 `.agent/evidence/2026-12-05-physics-constraints-normalization/validation.json` for scope and
 blob identities.
 
-## Installed development evidence
+## Earlier installed development evidence
 
 Engine `646420c47ffe02d90fadfa7a47f1f742a1c89c69` produced package SHA-256
 `ef55a4e68a5c91d144a4914ed4d310faeb4a9e54114257560dd8a80196f277b9`.
