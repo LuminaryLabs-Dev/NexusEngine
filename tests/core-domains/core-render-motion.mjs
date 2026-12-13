@@ -61,6 +61,9 @@ assert.equal(n.renderImpostorSelection.evaluate(3,3),true);
 assert.throws(()=>n.renderLodSelection.evaluate(1,[2,2]));
 assert.equal(n.renderFrustumCulling.evaluate({center:[2,0,0],radius:1},{view:identity,projection:identity}),true);
 assert.equal(n.renderFrustumCulling.evaluate({center:[2.01,0,0],radius:1},{view:identity,projection:identity}),false);
+assert.deepEqual(n.renderFrustumCulling.evaluateBoxes([
+  {min:[1,-230,0],max:[2,80,1]}, {min:[2,-230,0],max:[3,80,1]}
+], identity), [true,false]);
 const black=[0,0,0], white=[1,1,1];
 const particles = [{id:"p",position:black,velocity:[1,2,0],birth:0,lifetime:2}];
 const samples = {

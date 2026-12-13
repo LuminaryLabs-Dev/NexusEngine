@@ -78,3 +78,40 @@ export function visibilityCache(item,views,previous) {
   const key = stableStringify({item,views});
   return {key,result:previous?.key===key ? structuredClone(previous.result) : renderVisibilityQuery(item,views)};
 }
+
+// Prepare once per view. The input is a column-major world-to-clip matrix.
+// Positive support outside any plane rejects the entire box. A pass only
+// means potentially visible, including boxes containing the camera.
+export function prepareBoxFrustum(matrix, { zeroToOne = false } = {}) {
+  if (components(matrix,16).length !== 16 || typeof zeroToOne !== "boolean")
+    throw new TypeError("Expected one clip matrix and a depth convention");
+  const planes = [];
+  for (let row=0; row<3; row++) for (const sign of [-1,1]) {
+    const depthOnly = zeroToOne && row===2 && sign===1;
+    const plane = [0,4,8,12].map(i => (depthOnly ? 0 : matrix[i+3]) + sign*matrix[i+row]);
+    if (!plane.every(Number.isFinite)) throw new RangeError("Frustum plane overflow");
+    // An infinite far plane can reduce to a nonnegative constant.
+    if (!plane[0] && !plane[1] && !plane[2]) {
+      if (plane[3] < 0) throw new RangeError("Empty frustum");
+      continue;
+    }
+    planes.push(plane);
+  }
+  if (!planes.length) throw new RangeError("Degenerate frustum");
+  return ({min,max}) => {
+    xyz(min);
+    xyz(max);
+    for (let i=0;i<3;i++) if (min[i]>max[i]) throw new RangeError("Inverted box");
+    for (const plane of planes) {
+      let support = plane[3], scale = Math.abs(support);
+      for (let i=0;i<3;i++) {
+        const term = plane[i]*(plane[i]<0 ? min[i] : max[i]);
+        support += term;
+        scale += Math.abs(term);
+      }
+      // Allow for float32 conversion by the graphics backend at the boundary.
+      if (support < -1e-6*Math.max(1,scale)) return false;
+    }
+    return true;
+  };
+}

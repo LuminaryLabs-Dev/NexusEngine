@@ -34,3 +34,4 @@ export function createRenderVisibilityDomain(config = {}) {
     createVisibilityCacheKit(config.visibilityCache)
   ];
 }
+export { prepareBoxFrustum } from "./visibility.js";
