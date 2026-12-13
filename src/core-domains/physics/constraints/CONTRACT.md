@@ -93,3 +93,28 @@ with two bodies and an options object containing shapeA, shapeB and step.
 The method advances to impact, resolves restitution and friction, corrects
 initial penetration and integrates the remainder. A miss returns null time
 of impact. General multi-body continuous response remains outside this API.
+
+### Coupled velocity solve
+
+Use `engine.n.physicsConstraintSolver.solveJoint(descriptorOrRecord, state)`
+for fixed, ball-socket, hinge, slider and cone-twist joints. Pass an enabled
+registry record when available. Supply positive `step`, nonnegative integer
+`tickId`, optional `iterations` (1–1024, default 16), and `bodyA` and `bodyB`.
+Each body supplies a matching id, world position, linear velocity as `velocity`,
+inverse mass, XYZW rotation, world angular velocity and scalar inverse inertia.
+Rotation defaults to identity. Angular velocity and inverse inertia default to
+zero. A fixed endpoint uses zero inverse mass and inverse inertia.
+
+Frames compose in body-local space. Axes are expressed in attachment frames.
+The shortest rotation aligning the axes defines zero twist. The solver projects
+relative anchor and angular velocities iteratively, including offset moment
+arms. It returns detached body kinematics, accumulated world impulses and a
+break evaluation. Copy the two velocities into the simulation, preserve all
+other body data and integrate only once. For a threshold crossing, commit the
+measurement through the registry with the expected revision before the next
+solve. Re-fetch records after detach or rollback.
+
+This pairwise approximation assumes small fixed steps and isotropic inertia.
+Extreme mass ratios and long moment arms can need more iterations. No global
+island convergence, continuous collision or external provider parity is implied.
+See `tests/core-domains/core-physics-coupled-joint.mjs` for executable examples.

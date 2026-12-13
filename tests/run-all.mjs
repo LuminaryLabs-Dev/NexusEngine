@@ -6,6 +6,8 @@ const tests = [
   "tests/core-domains/core-render-execution.mjs",
   "tests/core-domains/core-surface-frame-scene.mjs",
   "tests/core-domains/core-render-motion.mjs",
+  "tests/core-domains/core-render-box-frustum.mjs",
+  "tests/core-domains/core-physics-coupled-joint.mjs",
   "tests/release-0.0.3-run-all.mjs",
   "tests/core-domains/core-physics-canonical-domain-contract-smoke.mjs",
   "tests/core-domains/core-physics-constraints-normalization.mjs",
