@@ -7,6 +7,13 @@ for games and simulations. Runtime Core contains only atomic, idempotent,
 product-neutral behavior; `n:build` owns build-time compilers, toolchains,
 targets, artifacts, and proof without entering the application runtime graph.
 
+## Physics queries
+
+The [query migration table](docs/guide/chapters/11-migration-0.0.4.md#physics-queries-on-the-005-development-branch)
+lists the eleven public imports, request fields, filtering rules and MCP
+discovery route. Run `node tests/core-domains/core-physics-queries.mjs`
+to verify the local or installed public APIs.
+
 ## Optional NexusGL rendering
 
 Use the bundled [Graphics Language Kit](docs/GRAPHICS-LANGUAGE.md) for CPU rendering through native or WASM execution and controlled renderer handover. The optional bundle provides resident meshes, atomic updates, bounded frame ownership and opt-in host pacing; [measurement commands](docs/GRAPHICS-LANGUAGE.md#measurements-and-artifact-checks) document its performance policy. It installs through one optional entry; ordinary Core imports stay renderer-neutral.

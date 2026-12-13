@@ -147,8 +147,12 @@ for (const m of manifests) {
   assert.throws(()=>api.loadSnapshot({...before,version:"corrupt"}));
   assert.throws(()=>api.applyCommand({}));
   assert.deepEqual(api.getSnapshot(),before);
-  api.reset();
-  api.loadSnapshot(structuredClone(before));
+  assert.throws(()=>fresh.installKit(factory({probe:"changed"})),/different content/);
+  for (let pass=0;pass<2;pass++) {
+    api.reset();
+    api.loadSnapshot(JSON.parse(JSON.stringify(before)));
+    assert.deepEqual(api.getSnapshot(),before);
+  }
   fresh.installKit(factory());
   assert.equal(fresh.n[name],api);
   assert.deepEqual(api.query([...scene].reverse(),request),n[name].query(scene,request));
@@ -156,3 +160,103 @@ for (const m of manifests) {
   assert.deepEqual(scene,pristine);
   console.log(id,"passed public factory, ownership, behavior, replay, failures, isolation and MCP discovery");
 }
+
+// Resolve a real installation exclusively through the public package.
+// Record a repeatable apply receipt, including the spatial input service.
+const {createCompositionApplyController,validateCompositionTree} = await import("nexusengine/domains/composition");
+const composition=control.n.composition;
+let installed, applies=0;
+const controller=createCompositionApplyController({composition,host:{
+  captureSnapshot:()=>installed,
+  restoreSnapshot:s=>{installed=s;},
+  async preflight({kits}) {
+    const staged = new Map();
+    for (const {kitId,source} of kits) {
+      assert.ok(source.subpath.startsWith("./domains/"));
+      const entry = await import("nexusengine"+source.subpath.slice(1));
+      const make = entry[source.exportName];
+      assert.equal(typeof make,"function",kitId);
+      staged.set(kitId,make);
+    }
+    return {ok:true,staged,resolvedKits:kits.map(({kitId,source})=>({
+      kitId,executableFingerprint:source.subpath+"#"+source.exportName
+    }))};
+  },
+  apply({prepared,staged}) {
+    installed=createEngine({kits:prepared.kits.map(k=>staged.get(k.kitId)(k.config))});
+    applies++;
+    return {ok:true,result:{kits:prepared.kits.map(k=>k.kitId)}};
+  }
+}});
+const selection={kits:[...manifests.map(m=>m.id),"spatial-transform-math-kit"]};
+const plan=await controller.prepare(selection);
+const approval={expectedPlanId:plan.planId};
+const receipt=await controller.apply(selection,approval);
+assert.equal(receipt.status,"applied");
+assert.deepEqual(await controller.apply(selection,approval),receipt);
+assert.equal(applies,1);
+const spatial=installed.n.transformMath;
+const mid=spatial.midpoint(spatial.vec3(0,0,0),spatial.vec3(10,0,0));
+const positioned=scene.map(o=>({...o,pose:{position:[mid.x,mid.y,mid.z]}}));
+for (const {id,apiName,provides} of manifests) {
+  const [request,expected,,project=x=>x]=cases[apiName];
+  assert.deepEqual(project(installed.n[apiName].query(positioned,request)),expected);
+  for(const dep of ["narrow-phase-kit","collider-registry-kit"]) {
+    assert.ok(receipt.installOrder.indexOf(dep)>=0&&receipt.installOrder.indexOf(dep)<receipt.installOrder.indexOf(id));
+  }
+  for(const token of provides) assert.ok(composition.registry.findProviders(token).some(k=>k.id===id));
+  const node={kind:"kit",registryId:id,id:"query",parentNodeId:"root"};
+  const root={kind:"domain",registryId:"physics-queries-domain",id:"root"};
+  for (const [code,nodes] of [
+    ["duplicate-kit-placement",[root,node,{...node,id:"other"}]],
+    ["node-cycle",[root,{...node,parentNodeId:"other"},{...node,id:"other",parentNodeId:"query"}]]
+  ]) {
+    const report=validateCompositionTree({nodes},composition.registry);
+    assert.ok(!report.ok&&report.errors.some(e=>e.code===code),JSON.stringify(report.errors));
+  }
+}
+console.log("Query composition",receipt.planId,receipt.installOrder.length,"ordered Kits, one apply, replay, cycles and collisions passed");
+
+// Independent oracle for rotated capsules. Minimize distance to a finite
+// line segment, then bisect the entering half of the convex distance curve.
+let seed = 714;
+const random = () => (seed = (Math.imul(seed,1664525)+1013904223)>>>0)/2**32;
+const sampleVector = () => Array.from({length:3},()=>10*random()-5);
+let contacts = 0;
+for (let i=0;i<10000;i++) {
+  const from = sampleVector(), to = sampleVector();
+  const direction = to.map((x,k)=>x-from[k]), length = Math.hypot(...direction);
+  const angle = random()*6.28, x = -Math.sin(angle), y = Math.cos(angle);
+  const halfHeight = random()*2+.05, radius = .01+random(), padding = i%2 ? 0 : .3;
+  const target = {id:"target",shape:{...capsule,halfHeight,radius},
+    pose:{rotation:[0,0,Math.sin(angle/2),Math.cos(angle/2)]}};
+  const hit = padding
+    ? n.physicsSweepQuery.query([target],{origin:from,end:to,shape:{...shape,radius:padding}})
+    : n.physicsRaycast.query([target],{origin:from,direction,maxDistance:length});
+  function distance(t) {
+    const [u,v,w] = from.map((p,j)=>p+t*direction[j]);
+    const s = Math.min(halfHeight,Math.max(-halfHeight,u*x+v*y));
+    return Math.hypot(u-s*x,v-s*y,w)-radius-padding;
+  }
+  let lo = 0, hi = 1;
+  for (let j=0;j<65;j++) {
+    const a = (2*lo+hi)/3, b = (lo+2*hi)/3;
+    if (distance(a)<distance(b)) hi=b;
+    else lo=a;
+  }
+  if (distance(lo)>0) {
+    assert.equal(hit,null,"false positive at "+i);
+    continue;
+  }
+  contacts++;
+  hi=lo;
+  lo=0;
+  for (let j=0;j<52;j++) {
+    const mid = (hi+lo)/2;
+    if (distance(mid)>0) lo=mid;
+    else hi=mid;
+  }
+  assert.ok(hit && Math.abs(hit.distance-length*hi)<1e-8,"wrong entry at "+i);
+}
+assert.equal(contacts,847);
+console.log("10000 rotated capsule casts matched the independent oracle, including",contacts,"contacts");
