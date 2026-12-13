@@ -1,0 +1,297 @@
+{
+  "candidate": "2f262169adb5c061041c829d9134a2802a7c33d9",
+  "registry": "b0a7c4dd0db8e7e1ca5a9ababf1eaa27fa3e7d5bdfa787397a5c8cd6e08408ce",
+  "npmTarballSHA256": "808eac88430052cd6a9fb9ff1dd35d0cc98db98d8eeed0f6efa753042a805cf9",
+  "node": "24.24.0",
+  "baseline": "5103f1314a713a5baf6443a3fb5f0d638ce4e3f0",
+  "publicSurface": {
+    "paths": 653,
+    "retainedPairs": 5608,
+    "removed": 0,
+    "added": "prepareBoxFrustum in domains, domains/render and domains/render/visibility"
+  },
+  "smoke": "129 checks passed before browser discovery failed. Set NEXUS_CHROMIUM_EXECUTABLE and reran that check and the remaining 23 from tests/run-all.mjs. All passed. Rust 1.85 and Clang 18 on PATH.",
+  "solver": {
+    "tests": "tests/core-domains/core-physics-coupled-joint.mjs",
+    "scope": "Five two-body constraints with scalar inertia. Includes rotated axes, offset, break, detach, restore. Provider handover, inertia tensors and multi-body continuous collisions remain open."
+  },
+  "visibility": {
+    "tests": "tests/core-domains/core-render-box-frustum.mjs",
+    "comparisons": 10000,
+    "game": "a1e35eefc77464ebad522309389c9e75aa9ac01c",
+    "previous": "deba9d99739dc9f8b29788393deee178448aa0cc",
+    "checks": 42,
+    "frames": 300,
+    "frameLogSHA256": "2b833e4ef97cb7af0a989d0566222e05cfa9606f83090fbb8eb656d0870a56b3",
+    "protocol": "In two isolated sources, use scripts/gameplay-video-adapter.mjs setup at 640x360. Fix only the live FPS string to -- in both copies. Repeat step(1) 300 times, SHA256 of frame().pixels at each step. Identical lines of second digest story.locationId separated by spaces, LF ended. Both story choices tested in Node. WASM answer_signal replay."
+  },
+  "skyLagoon": {
+    "base": "77aa387fdc9a75773667c63e080fd9ebedb87fe6",
+    "type": "Staged Engine revision in the existing source.engine field. 11 tests, simulated WebXR and map passed. Android payloads identical for game.js. 10 courses, 30 stars, Linux QuickJS worker probe with concurrent load. No device qualification.",
+    "probe": [
+      "startup 0.848",
+      "tick 290 stars 3 jumps 5 falls 0 won 1 simulation ms p50 7.97 p95 17.95 p99 104.37",
+      "winning stars in 6.137132 s",
+      "startup 0.916",
+      "tick 290 stars 3 jumps 5 falls 0 won 1 simulation ms p50 7.69 p95 15.42 p99 101.58",
+      "winning stars in 6.069988 s",
+      "startup 0.622",
+      "tick 290 stars 3 jumps 5 falls 0 won 1 simulation ms p50 8.68 p95 22.13 p99 67.99",
+      "winning stars in 6.154082 s"
+    ],
+    "packaging": {
+      "Quest": {
+        "status": "package-proven",
+        "apkIntegrity": "258e45ad6bcfae7b4cf61af82526abe143186de18dda5dc673d7f479b7f51bbd",
+        "certificate": "Signer #1 certificate SHA-256 digest: d16c881f7ae76c6b233424eb1e132b1d2d15d1d4f05f2fe37e5c83f3aaf659b6",
+        "id": "dev.luminarylabs.bubbly.campaign.quest",
+        "hardware": false
+      },
+      "PICO": {
+        "status": "package-proven",
+        "apkIntegrity": "1aae23d97b39d6f9443d29a781f78b3ac682d32e0b47e6c4b02abb93f178edc6",
+        "certificate": "Signer #1 certificate SHA-256 digest: d16c881f7ae76c6b233424eb1e132b1d2d15d1d4f05f2fe37e5c83f3aaf659b6",
+        "id": "dev.luminarylabs.bubbly.campaign.pico",
+        "hardware": false
+      }
+    },
+    "standaloneWorker": [
+      "startup 0.861",
+      "tick 290 stars 3 jumps 5 falls 0 won 1 simulation ms p50 5.13 p95 19.22 p99 84.65",
+      "winning stars in 5.961767 s",
+      "startup 0.524",
+      "tick 290 stars 3 jumps 5 falls 0 won 1 simulation ms p50 5.12 p95 19.94 p99 109.32",
+      "winning stars in 5.752860 s",
+      "startup 0.971",
+      "tick 290 stars 3 jumps 5 falls 0 won 1 simulation ms p50 5.10 p95 21.52 p99 114.33",
+      "winning stars in 6.210020 s"
+    ]
+  },
+  "theOpenAbove": {
+    "base": "467fcf2046a92aed4134ea98266c10d854e52f01",
+    "type": "Staged dependency and lock, release identity, diagnostic pin and exact-match test. 20 checks, Vite production build and two Chromium software WebGL flight starts with steering and displacement passed. Current parasail page uses Three. Build proof covers a separate legacy kernel. Full Physics and Render adoption remains open.",
+    "mcp": {
+      "status": "passed",
+      "engineCommit": "2f262169adb5c061041c829d9134a2802a7c33d9",
+      "repeatedNoOp": true,
+      "runtimeAfterMcpDisconnect": true
+    }
+  },
+  "downloads": {
+    "Sky-Lagoon-Quest-M10.apk": "258e45ad6bcfae7b4cf61af82526abe143186de18dda5dc673d7f479b7f51bbd",
+    "Sky-Lagoon-PICO-M10.apk": "1aae23d97b39d6f9443d29a781f78b3ac682d32e0b47e6c4b02abb93f178edc6",
+    "AcrossTheCanopy-Web.zip": "a1fd2c58079841c7f4854d4d8d64a2b6085893d97473eca01ad3c4a3d56d7d68",
+    "Sky-Lagoon-Web-M10.zip": "245fbf2919b629102e8b0fae41d7900065b1c8b0fccb37abd65376a6a83de8e5",
+    "TheOpenAbove-Web.zip": "34fd51cb3bba1b24adbc8b7d70df58d1697d5456abc2cc4ad09e63b064ebf295"
+  },
+  "browser": {
+    "note": "Separate Canopy checkpoint 25ceaacd vs deba9d99. Headless Chromium WASM 1024x576 world and 2560x1440 output. Load a fresh save with descent lock open at [46,36,-96]. Three 60s trials per mode polling unique completed frames at 60ms, excluding first sample. Orbit drags sinusoidally and alternates A/D each second. Shared CPU with concurrent jobs, different startup times and input cadence. Descriptive only. 30 FPS gate missed. renderMs is the worker raster timer. Visible trees counts placements in accepted cells.",
+    "oldstill": [
+      {
+        "samples": 221,
+        "fps": 3.676,
+        "p95Ms": 369.9,
+        "p99Ms": 431,
+        "renderDurationMsMedian": 254.7,
+        "visibleCellsMedian": 28,
+        "visibleTreesMedian": 1829
+      },
+      {
+        "samples": 213,
+        "fps": 3.544,
+        "p95Ms": 428.7,
+        "p99Ms": 528.2,
+        "renderDurationMsMedian": 256.7,
+        "visibleCellsMedian": 28,
+        "visibleTreesMedian": 1829
+      },
+      {
+        "samples": 197,
+        "fps": 3.271,
+        "p95Ms": 486.6,
+        "p99Ms": 662,
+        "renderDurationMsMedian": 268.9,
+        "visibleCellsMedian": 28,
+        "visibleTreesMedian": 1829
+      }
+    ],
+    "oldorbit": [
+      {
+        "samples": 192,
+        "fps": 3.215,
+        "p95Ms": 488.7,
+        "p99Ms": 665.5,
+        "renderDurationMsMedian": 281,
+        "visibleCellsMedian": 29,
+        "visibleTreesMedian": 1930
+      },
+      {
+        "samples": 191,
+        "fps": 3.202,
+        "p95Ms": 465.7,
+        "p99Ms": 592.3,
+        "renderDurationMsMedian": 286,
+        "visibleCellsMedian": 29,
+        "visibleTreesMedian": 1930
+      },
+      {
+        "samples": 185,
+        "fps": 3.076,
+        "p95Ms": 443.4,
+        "p99Ms": 533.6,
+        "renderDurationMsMedian": 308.4,
+        "visibleCellsMedian": 29,
+        "visibleTreesMedian": 1930
+      }
+    ],
+    "newstill": [
+      {
+        "samples": 201,
+        "fps": 3.334,
+        "p95Ms": 485.2,
+        "p99Ms": 626.6,
+        "renderDurationMsMedian": 266.4,
+        "visibleCellsMedian": 10,
+        "visibleTreesMedian": 671,
+        "sceneMsMedian": 0.3,
+        "renderMsMedian": 234.3,
+        "compositeMsMedian": 10.3,
+        "forestVerticesMedian": 5340,
+        "drawCountMedian": 22,
+        "heapMedian": 45350912
+      },
+      {
+        "samples": 193,
+        "fps": 3.215,
+        "p95Ms": 459.8,
+        "p99Ms": 641.4,
+        "renderDurationMsMedian": 291.3,
+        "visibleCellsMedian": 10,
+        "visibleTreesMedian": 671,
+        "sceneMsMedian": 0.4,
+        "renderMsMedian": 250.4,
+        "compositeMsMedian": 11.2,
+        "forestVerticesMedian": 5340,
+        "drawCountMedian": 22,
+        "heapMedian": 45350912
+      },
+      {
+        "samples": 204,
+        "fps": 3.409,
+        "p95Ms": 411.5,
+        "p99Ms": 720.2,
+        "renderDurationMsMedian": 262.3,
+        "visibleCellsMedian": 10,
+        "visibleTreesMedian": 671,
+        "sceneMsMedian": 0.4,
+        "renderMsMedian": 227.8,
+        "compositeMsMedian": 10.7,
+        "forestVerticesMedian": 5340,
+        "drawCountMedian": 22,
+        "heapMedian": 45350912
+      }
+    ],
+    "neworbit": [
+      {
+        "samples": 190,
+        "fps": 3.174,
+        "p95Ms": 450.3,
+        "p99Ms": 623.4,
+        "renderDurationMsMedian": 296.5,
+        "visibleCellsMedian": 11,
+        "visibleTreesMedian": 748,
+        "sceneMsMedian": 0.4,
+        "renderMsMedian": 259.6,
+        "compositeMsMedian": 13.2,
+        "forestVerticesMedian": 5412,
+        "drawCountMedian": 30,
+        "heapMedian": 45350912
+      },
+      {
+        "samples": 184,
+        "fps": 3.064,
+        "p95Ms": 527.9,
+        "p99Ms": 881.2,
+        "renderDurationMsMedian": 284,
+        "visibleCellsMedian": 11,
+        "visibleTreesMedian": 748,
+        "sceneMsMedian": 0.4,
+        "renderMsMedian": 249,
+        "compositeMsMedian": 12.8,
+        "forestVerticesMedian": 5412,
+        "drawCountMedian": 30,
+        "heapMedian": 45350912
+      },
+      {
+        "samples": 201,
+        "fps": 3.371,
+        "p95Ms": 504.2,
+        "p99Ms": 599.1,
+        "renderDurationMsMedian": 267.6,
+        "visibleCellsMedian": 11,
+        "visibleTreesMedian": 748,
+        "sceneMsMedian": 0.4,
+        "renderMsMedian": 232.8,
+        "compositeMsMedian": 13,
+        "forestVerticesMedian": 5412,
+        "drawCountMedian": 30,
+        "heapMedian": 45350912
+      }
+    ]
+  },
+  "shortComparison": {
+    "note": "One additional 10-second sample per mode against the final snapshot a1e35eef and baseline deba9d99. Wait for displayed station camera and an additional 2.2 seconds before timing. No other validation jobs started during these samples. No target GPU device.",
+    "oldstill": {
+      "samples": 36,
+      "fps": 3.635,
+      "p95Ms": 427.1,
+      "p99Ms": 463.8,
+      "renderDurationMsMedian": 248.8,
+      "visibleCellsMedian": 28,
+      "visibleTreesMedian": 1829,
+      "renderMsMedian": 221,
+      "heapMedian": 41943040
+    },
+    "oldorbit": {
+      "samples": 36,
+      "fps": 3.559,
+      "p95Ms": 371.5,
+      "p99Ms": 384.2,
+      "renderDurationMsMedian": 263.9,
+      "visibleCellsMedian": 29,
+      "visibleTreesMedian": 1980,
+      "renderMsMedian": 231.8,
+      "heapMedian": 41943040
+    },
+    "finalstill": {
+      "samples": 36,
+      "fps": 3.642,
+      "p95Ms": 411.3,
+      "p99Ms": 433.9,
+      "renderDurationMsMedian": 249.2,
+      "visibleCellsMedian": 10,
+      "visibleTreesMedian": 671,
+      "sceneMsMedian": 0.4,
+      "renderMsMedian": 217.8,
+      "compositeMsMedian": 9.4,
+      "forestVerticesMedian": 5340,
+      "drawCountMedian": 22,
+      "heapMedian": 45350912
+    },
+    "finalorbit": {
+      "samples": 36,
+      "fps": 3.669,
+      "p95Ms": 388.6,
+      "p99Ms": 420.6,
+      "renderDurationMsMedian": 262.8,
+      "visibleCellsMedian": 11,
+      "visibleTreesMedian": 732,
+      "sceneMsMedian": 0.4,
+      "renderMsMedian": 230.1,
+      "compositeMsMedian": 11.6,
+      "forestVerticesMedian": 5400,
+      "drawCountMedian": 30,
+      "heapMedian": 45350912
+    }
+  }
+}

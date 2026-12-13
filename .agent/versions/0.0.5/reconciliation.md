@@ -1,5 +1,15 @@
 # 0.0.5 release matrix reconciliation
 
+## Candidate follow-up, December 13
+
+[2f262169 evidence](../../evidence/2026-12-13-consolidation/candidate.json) supplements the original audit below. The Constraint Solver now accepts fixed, hinge, slider, ball-socket and cone-twist pairs with scalar inertia. Render Visibility supports prepared box tests. All 653 previous entry paths loaded and all 5,608 previous path/name pairs resolved. The 153 smoke checks passed across the original run and the Chromium-configured continuation.
+
+Across The Canopy adopted the candidate. The two other games were tested in isolated working copies. Sky Lagoon passed ten route replays on the APK JavaScript payload and a simulated WebXR flow. The Open Above passed its build controls and browser flight smoke. The active parasail scene still needs direct Physics and Render qualification.
+
+Keep the seven linked direct-proof actions pending until their dependencies and full acceptance evidence are satisfied. The next rendering experiment should isolate WASM raster work using identical camera inputs and a fixed resolution. Smaller visible sets did not demonstrate a speedup. Separately test coupled constraints against the provider and an independent numerical reference. No release promotion, feature removal, hardware certification or main-branch Engine change.
+
+## Original reconciliation
+
 **13 of the 49 pending packages already have public Engine factories for every planned row.** Start with Contacts evidence and Constraints integration. The clearest missing behavior is coupled joint resolution. Avoid regenerating working groups from the old delivery queue.
 
 Audited December 13, 2026 at [Engine 85bac075](https://github.com/LuminaryLabs-Dev/NexusEngine/commit/85bac0757c56c75cb940e504739d5dce29e1dc9e) and [Kits d824620b](https://github.com/LuminaryLabs-Dev/NexusEngine-Kits/commit/d824620b77da9a30e1b7d8dd49304bc172da1d47). The [evidence file](../../evidence/2026-12-13-package-reconciliation/validation.json) lists every matched and unmatched Kit ID, package dependency readiness, gate ID and executed test. Join each package ID to [master rows](master-matrix.jsonl) and follow detailedNodeIds into the [feature matrix](feature-matrix.jsonl). The [checklist](checklist.md) mirrors recorded development completion.
