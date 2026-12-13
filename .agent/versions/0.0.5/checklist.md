@@ -5,6 +5,8 @@
 > earlier revisions. Use independent evidence against the exact candidate
 > before promoting any requirement or publishing a release.
 
+[AcrossTheCanopy supplemental query evidence](../../evidence/2026-12-13-canopy/queries.json) covers three direct proof rows at cb61b578. Package totals and release gates remain unchanged.
+
 ## 1. Master Goal Contract
 
 Master goal: Add canonical Core domains n:physics and n:render, implement and prove the supplied Kit inventory, validate the complete path in The Open Above, publish an immutable 0.0.5 branch from the approved release commit, and leave main as the active line for progress toward 0.0.6.

@@ -1,0 +1,22 @@
+{
+  "source": "cb61b578b7ae8aa5fa7d698aca635011a8b69165",
+  "consumer": "LuminaryLabs-Publish/AcrossTheCanopy",
+  "scope": "Supplemental development proof. No release promotion.",
+  "test": "tests/core-domains/core-physics-queries.mjs",
+  "checks": {
+    "npm test": 151,
+    "npm run test:release (0.0.4 suite)": 34,
+    "node scripts/validate-clean-consumer.mjs": "passed on candidate code",
+    "independentCapsuleCasts": 10000
+  },
+  "cases": {
+    "sweep-query-kit": "Sphere against box, capsule and sphere. Distinct center and target points, normals and zero-distance initial contact.",
+    "ground-query-kit": "Rotated ramp with known normal, invalid option rejection.",
+    "multi-raycast-kit": "Stacked ramp and deck, ordered by travel distance."
+  },
+  "limits": [
+    "Game browser performance below target.",
+    "Only moving spheres supported. No coupled constraint or general CCD qualification.",
+    "Release acceptance and designated The Open Above validation unchanged."
+  ]
+}
