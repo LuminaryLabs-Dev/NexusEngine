@@ -63424,7 +63424,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "36a6501adfb5b4c9639f3066254fe91e2769d3be62dab33f0af5a7c686a57028",
+  "registryHash": "a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c390df",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -66321,7 +66321,7 @@
     },
     {
       "path": "src/core-domains/factory/services.js",
-      "sha256": "fe444b727c671941ef696385f4231b1cbc1214d65d08f11faed19b92e6dc8f37"
+      "sha256": "d8a7f1b962233d9adbcd854f03293da2148ca637dbc0aa9fe6228691dd1877e3"
     },
     {
       "path": "src/core-domains/harness/domain.manifest.js",

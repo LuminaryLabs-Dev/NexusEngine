@@ -28,7 +28,7 @@ import manifest26 from "./spatial/domain.manifest.js";
 import manifest27 from "./world/domain.manifest.js";
 import { flattenCoreDomainManifests } from "./domain-manifest.js";
 
-export const CORE_REGISTRY_SHA256 = "36a6501adfb5b4c9639f3066254fe91e2769d3be62dab33f0af5a7c686a57028";
+export const CORE_REGISTRY_SHA256 = "a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c390df";
 
 export const CORE_DOMAIN_MANIFESTS = Object.freeze([
   manifest0,

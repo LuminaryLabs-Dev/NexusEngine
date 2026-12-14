@@ -29,8 +29,36 @@ export function createFactoryService(resolve) {
         trace: session.inspect().trace,
       };
     }
+    // Feed a declared output back into the next input. Commit only complete runs.
+    function evolving(initial, port = "state") {
+      if (
+        !Object.hasOwn(def.inputs, port) ||
+        !Object.hasOwn(def.outputs, port) ||
+        def.inputs[port] !== def.outputs[port]
+      )
+        throw TypeError("Incompatible state ports");
+      let value = structuredClone(initial),
+        busy = false;
+      const read = () => structuredClone(value);
+      return Object.freeze({
+        read,
+        async step(inputs = {}) {
+          if (busy || Object.hasOwn(inputs, port))
+            throw Error("Busy or overridden state");
+          busy = true;
+          try {
+            const result = await produce({ ...inputs, [port]: read() });
+            value = structuredClone(result.outputs[port]);
+            return result;
+          } finally {
+            busy = false;
+          }
+        },
+      });
+    }
     return Object.freeze({
       ...session,
+      evolving,
       produce,
       async reproduce(record) {
         const { digest: expected, ...body } = record;
