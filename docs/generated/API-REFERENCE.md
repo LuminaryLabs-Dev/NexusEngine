@@ -2,7 +2,7 @@
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63`
+Registry SHA-256: `36a6501adfb5b4c9639f3066254fe91e2769d3be62dab33f0af5a7c686a57028`
 
 ## Domains
 
@@ -99,6 +99,7 @@ Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aa
 | `n:compute:host:execution:cpu:native` | `n:compute:host:execution:cpu` | Own native CPU extension contracts for threads, vector execution, and synchronization. | stable-candidate |
 | `n:compute:model` | `n:compute` | Own model descriptors, registry and capabilities. | stable-candidate |
 | `n:diagnostics` | - | Own renderer-neutral telemetry, health, determinism, performance, replay, and debug evidence descriptors. | stable-candidate |
+| `n:factory` | - | Resolve production sequences, collect typed outputs and verify replay receipts. | stable-candidate |
 | `n:harness` | - | Own reusable harness capability composition contracts. | stable-candidate |
 | `n:harness:routing` | `n:harness` | Resolve model decisions to registered capabilities without executing them. | stable-candidate |
 | `n:host` | - | Own host capability descriptors, fallback contracts, and shared physical execution-environment ownership while keeping backend handles provider-private. | stable-candidate |
@@ -367,6 +368,7 @@ Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aa
 | `diagnostics-kit` | `n:diagnostics` | `nexusengine/domains/diagnostics/runtime` | Collect serializable telemetry, runtime health, determinism, and performance evidence. |
 | `debug-descriptor-kit` | `n:diagnostics` | `nexusengine/domains/diagnostics/debug` | Record renderer-neutral rays, markers, scalars, and capture packets for diagnostics. |
 | `debug-draw-descriptor-kit` | `n:diagnostics` | `nexusengine/domains/diagnostics/debug-draw` | Create stateless renderer-neutral debug draw descriptors. |
+| `factory-kit` | `n:factory` | `nexusengine/domains/factory/producer` | Resolve production sequences, collect typed outputs and verify replay receipts. |
 | `decision-routing-kit` | `n:harness:routing` | `nexusengine/domains/harness/routing` | Validate and resolve capability route requests. |
 | `host-capability-kit` | `n:host` | `nexusengine/domains/host/capabilities` | Describe available host capabilities and select declarative fallback modes. |
 | `inference-contract-kit` | `n:inference` | `nexusengine/domains/inference/contract` | Validate neutral inference request and result envelopes. |

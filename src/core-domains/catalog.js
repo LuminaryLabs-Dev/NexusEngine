@@ -8,26 +8,27 @@ import manifest6 from "./camera/domain.manifest.js";
 import manifest7 from "./composition/domain.manifest.js";
 import manifest8 from "./compute/domain.manifest.js";
 import manifest9 from "./diagnostics/domain.manifest.js";
-import manifest10 from "./harness/domain.manifest.js";
-import manifest11 from "./host/domain.manifest.js";
-import manifest12 from "./inference/domain.manifest.js";
-import manifest13 from "./interaction/domain.manifest.js";
-import manifest14 from "./lighting/domain.manifest.js";
-import manifest15 from "./material/domain.manifest.js";
-import manifest16 from "./mcp/domain.manifest.js";
-import manifest17 from "./network/domain.manifest.js";
-import manifest18 from "./object/domain.manifest.js";
-import manifest19 from "./physics/domain.manifest.js";
-import manifest20 from "./policy/domain.manifest.js";
-import manifest21 from "./presentation/domain.manifest.js";
-import manifest22 from "./render/domain.manifest.js";
-import manifest23 from "./runtime/domain.manifest.js";
-import manifest24 from "./simulation/domain.manifest.js";
-import manifest25 from "./spatial/domain.manifest.js";
-import manifest26 from "./world/domain.manifest.js";
+import manifest10 from "./factory/domain.manifest.js";
+import manifest11 from "./harness/domain.manifest.js";
+import manifest12 from "./host/domain.manifest.js";
+import manifest13 from "./inference/domain.manifest.js";
+import manifest14 from "./interaction/domain.manifest.js";
+import manifest15 from "./lighting/domain.manifest.js";
+import manifest16 from "./material/domain.manifest.js";
+import manifest17 from "./mcp/domain.manifest.js";
+import manifest18 from "./network/domain.manifest.js";
+import manifest19 from "./object/domain.manifest.js";
+import manifest20 from "./physics/domain.manifest.js";
+import manifest21 from "./policy/domain.manifest.js";
+import manifest22 from "./presentation/domain.manifest.js";
+import manifest23 from "./render/domain.manifest.js";
+import manifest24 from "./runtime/domain.manifest.js";
+import manifest25 from "./simulation/domain.manifest.js";
+import manifest26 from "./spatial/domain.manifest.js";
+import manifest27 from "./world/domain.manifest.js";
 import { flattenCoreDomainManifests } from "./domain-manifest.js";
 
-export const CORE_REGISTRY_SHA256 = "0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63";
+export const CORE_REGISTRY_SHA256 = "36a6501adfb5b4c9639f3066254fe91e2769d3be62dab33f0af5a7c686a57028";
 
 export const CORE_DOMAIN_MANIFESTS = Object.freeze([
   manifest0,
@@ -56,7 +57,8 @@ export const CORE_DOMAIN_MANIFESTS = Object.freeze([
   manifest23,
   manifest24,
   manifest25,
-  manifest26
+  manifest26,
+  manifest27
 ]);
 
 export const CORE_DOMAIN_CATALOG = flattenCoreDomainManifests(CORE_DOMAIN_MANIFESTS);

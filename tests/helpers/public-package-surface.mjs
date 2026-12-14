@@ -182,6 +182,8 @@ export * from "../../src/core-domains/diagnostics/kits/debug-descriptor-kit/inde
 export * from "../../src/core-domains/diagnostics/kits/debug-draw-kit.js";
 export * from "../../src/core-domains/diagnostics/kits/diagnostics-kit/index.js";
 export * from "../../src/core-domains/domain-manifest.js";
+export * from "../../src/core-domains/factory/index.js";
+export * from "../../src/core-domains/factory/kits/factory-kit/index.js";
 export * from "../../src/core-domains/harness/index.js";
 export * from "../../src/core-domains/harness/routing/index.js";
 export * from "../../src/core-domains/host/index.js";

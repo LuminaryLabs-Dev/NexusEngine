@@ -2,11 +2,11 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63`
+Registry SHA-256: `36a6501adfb5b4c9639f3066254fe91e2769d3be62dab33f0af5a7c686a57028`
 
-- Source modules: 1912
-- Manifest-proven public atoms: 536
-- Manifest-owned internal modules: 1292
+- Source modules: 1918
+- Manifest-proven public atoms: 537
+- Manifest-owned internal modules: 1297
 - Root contract modules: 32
 - Optional provider modules: 52
 - Unreviewed modules: 0
@@ -652,6 +652,10 @@ Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aa
 | `src/core-domains/diagnostics/kits/diagnostics-kit/index.js` | `n:diagnostics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/domain-kit.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
 | `src/core-domains/domain-manifest.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
+| `src/core-domains/factory/domain.manifest.js` | `n:factory` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/factory/index.js` | `n:factory` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/factory/kits/factory-kit/index.js` | `n:factory` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/factory/services.js` | `n:factory` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/harness/domain.manifest.js` | `n:harness` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/harness/index.js` | `n:harness` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/harness/routing/index.js` | `n:harness` | manifest-proven-public-atom | NexusEngine Core |
@@ -1600,6 +1604,7 @@ Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aa
 | `src/core-domains/render/visibility/kits/visibility-cache-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/visibility/visibility-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/visibility/visibility.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/data/index.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/data/kits/data-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/runtime/data/kits/data-kit/ledger.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/data/kits/data-kit/migration.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
@@ -1621,6 +1626,7 @@ Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aa
 | `src/core-domains/runtime/realtime/contracts/tick-context-scheduler.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/realtime/kits/realtime-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/runtime/sequence/kits/sequence-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/runtime/sequence/runtime/composition.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/sequence/runtime/sequence-node-kit.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/sequence/runtime/sequence-node-library.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/sequence/runtime/sequence-node-runtime.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |

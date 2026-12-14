@@ -176,6 +176,8 @@
     "./domains/diagnostics/debug": "./src/core-domains/diagnostics/kits/debug-descriptor-kit/index.js",
     "./domains/diagnostics/debug-draw": "./src/core-domains/diagnostics/kits/debug-draw-kit.js",
     "./domains/diagnostics/runtime": "./src/core-domains/diagnostics/kits/diagnostics-kit/index.js",
+    "./domains/factory": "./src/core-domains/factory/index.js",
+    "./domains/factory/producer": "./src/core-domains/factory/kits/factory-kit/index.js",
     "./domains/harness": "./src/core-domains/harness/index.js",
     "./domains/harness/routing": "./src/core-domains/harness/routing/index.js",
     "./domains/host": "./src/core-domains/host/index.js",

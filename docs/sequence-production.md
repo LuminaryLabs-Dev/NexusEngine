@@ -1,0 +1,20 @@
+# Typed Sequence and Factory
+
+Install createDataKit(), createSequenceKit() and createFactoryKit({resolve}) using the runtime Kit installer. Import from nexusengine/domains/runtime/sequence and nexusengine/domains/factory. The resolver maps a capability ID to an installed operation or a trusted data definition. Declare immutable versions and supply fingerprints for implementation changes. Only trusted host code supplies execute functions.
+
+Call engine.n.factory.open(id) then await session.produce(inputs). Reopen using factory.reproduce(receipt). The lock binds the definition, capability identities and versions. The Engine state digest detects drift, never authenticates a source. Keep source commits alongside the receipt.
+
+A definition declares id, version, inputs, outputs, steps and publish. Each step supplies id, use, version and bind. Bind each port to input.name or earlierStep.output. Dependencies and explicit after arrays determine sequential waves. Independent siblings run together. Each operation receives cloned inputs, scoped random, signal, tick and instance path. Return a record of declared outputs. Use deterministic JSON values and declare pure only for operations whose results depend on their inputs and stable path. Never use tick or external effects in pure providers. Repeated calls reuse unchanged pure steps. Use force for full regeneration.
+
+Use a boolean when binding and otherwise output mappings for branching. Repeat 1–256 times with the last output published. Limits are 32 nesting levels, 1024 compiled capabilities and 4096 invocations. Independent branches stage results until completion. Unexpected edges, cycles and duplicate writers are excluded by preflight and single-source port bindings. Cancellation prevents publication. External effects require cooperative abort or a host transaction.
+
+Use run(values,{step:true}) and resume() for wave stepping. Use pause, cancel and inspect for supervision. Trigger declared events through react or bindEvents with a subscribable surface. Advance an interval in seconds through advance(delta, valuesOrOccurrenceMapper). The host owns the clock. Use independent sessions for independent clocks. Serialize overlapping events at the host.
+
+## Compatibility inventory
+
+- Retain flow, group, waitForEvent, frameCondition and timingWindow as control or reaction nodes.
+- Express phase and objective as configured groups for new definitions.
+- Delegate waitForResourceCondition, waitForQueryEnter, subscribeSurface, emitEvent, setState, installKit and telemetryMark through supplied service operations in new compositions.
+- Supply playerVerb, collect, reachZone, surviveDuration, routeFollow, cargoPickup, vehicleControl, waterHazardResponse and cameraBeat through domain capabilities in new compositions.
+
+Old graph and node APIs remain callable for consumers including Authoring. Production compiles into nested node groups, without changing legacy node meanings. See tests/sequence-production.mjs for runnable definitions.

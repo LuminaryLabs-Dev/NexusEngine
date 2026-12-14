@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63`
+Registry SHA-256: `36a6501adfb5b4c9639f3066254fe91e2769d3be62dab33f0af5a7c686a57028`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -93,6 +93,7 @@ Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aa
 - `n:compute:host:execution:cpu:native`: Own native CPU extension contracts for threads, vector execution, and synchronization.
 - `n:compute:model`: Own model descriptors, registry and capabilities.
 - `n:diagnostics`: Own renderer-neutral telemetry, health, determinism, performance, replay, and debug evidence descriptors.
+- `n:factory`: Resolve production sequences, collect typed outputs and verify replay receipts.
 - `n:harness`: Own reusable harness capability composition contracts.
 - `n:harness:routing`: Resolve model decisions to registered capabilities without executing them.
 - `n:host`: Own host capability descriptors, fallback contracts, and shared physical execution-environment ownership while keeping backend handles provider-private.

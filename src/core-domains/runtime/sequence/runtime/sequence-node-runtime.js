@@ -722,7 +722,10 @@ export function createSequenceNodeRuntime(options = {}) {
       startNode(children[0]);
       return;
     }
-    for (const child of children) startNode(child);
+    for (const child of children) {
+      if (node.state !== SequenceNodeState.Running) break;
+      startNode(child);
+    }
   }
 
   function completeIfEmptyGroup(node) {
@@ -788,6 +791,7 @@ export function createSequenceNodeRuntime(options = {}) {
     const node = typeof nodeOrId === "string" ? nodeMap.get(nodeOrId) : nodeOrId;
     if (!node || TERMINAL.has(node.state)) return false;
     setState(node, SequenceNodeState.Failed, SequenceNodeEventType.NodeFailed, { error });
+    for (const child of activeChildren(node)) cancelOrSkip(child, SequenceNodeState.Cancelled, SequenceNodeEventType.NodeCancelled, { failed: node.id });
     notifyParent(node, true);
     return true;
   }
@@ -795,8 +799,8 @@ export function createSequenceNodeRuntime(options = {}) {
   function cancelOrSkip(nodeOrId, state, eventType, reason = {}) {
     const node = typeof nodeOrId === "string" ? nodeMap.get(nodeOrId) : nodeOrId;
     if (!node || TERMINAL.has(node.state)) return false;
-    for (const child of node.children ?? []) cancelOrSkip(child, state, eventType, reason);
     setState(node, state, eventType, { reason });
+    for (const child of node.children ?? []) cancelOrSkip(child, state, eventType, reason);
     notifyParent(node, state === SequenceNodeState.Failed);
     return true;
   }
@@ -908,6 +912,13 @@ export function createSequenceNodeRuntime(options = {}) {
 
   function mount(nodeOrNodes, mountOptions = {}) {
     const nodes = normalizeMountInput(nodeOrNodes);
+    const occupied = new Set(mountOptions.replace ? [] : nodeMap.keys());
+    for (const root of nodes) {
+      for (const node of flattenSequenceNode(root).nodes) {
+        if (occupied.has(node.id)) throw new Error("Duplicate mounted Sequence ID " + node.id);
+        occupied.add(node.id);
+      }
+    }
     roots = mountOptions.replace ? nodes : [...roots, ...nodes];
     rebuild();
     for (const node of nodes) emitBus(SequenceNodeEventType.NodeMounted, { nodeId: node.id });

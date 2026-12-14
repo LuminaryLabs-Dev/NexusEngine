@@ -1,5 +1,7 @@
 import { defineDomainServiceKit } from "../../../../manifest-domain-service-kit.js";
 
+import { createComposition } from "../../runtime/composition.js";
+export { createComposition };
 export * from "../../runtime/sequence-node-kit.js";
 export * from "../../runtime/sequence-node-library.js";
 export * from "../../runtime/sequence-node-runtime.js";
@@ -56,6 +58,7 @@ export function createSequenceKit(config = {}) {
       const sequenceNodeRuntime = engine.sequenceNodeRuntime;
 
       return Object.freeze({
+        createComposition,
         getRuntime() {
           return sequenceRuntime;
         },

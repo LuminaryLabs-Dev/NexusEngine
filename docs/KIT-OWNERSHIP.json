@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1292,
-    "manifestProvenPublicAtoms": 536,
+    "manifestOwnedInternalModules": 1297,
+    "manifestProvenPublicAtoms": 537,
     "optionalProviderModules": 52,
     "rootContractModules": 32,
-    "sourceModules": 1912,
+    "sourceModules": 1918,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -15735,6 +15735,110 @@
       ],
       "responsibility": null,
       "reviewStatus": "manifest-infrastructure"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:factory",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/factory/domain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "factoryDomainManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [
+        "./domains/factory"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:factory",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [
+        "./domains/factory"
+      ],
+      "path": "src/core-domains/factory/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "*"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/factory/producer"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:factory",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/factory/producer"
+      ],
+      "path": "src/core-domains/factory/kits/factory-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "factory-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "factory-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/sequence-production.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "*",
+        "createFactoryKit"
+      ],
+      "responsibility": "Resolve production sequences, collect typed outputs and verify replay receipts.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:factory",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/factory/services.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createFactoryService",
+        "defineProducer"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
     },
     {
       "atomic": null,
@@ -43858,6 +43962,24 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:runtime",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/runtime/data/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createStateDigestService"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
       "atomic": true,
       "currentConsumers": [
         "./domains/runtime/data"
@@ -44427,10 +44549,29 @@
       "publicExports": [
         "*",
         "SEQUENCE_CORE_KIT_VERSION",
+        "createComposition",
         "createSequenceKit"
       ],
       "responsibility": "Install deterministic sequence node definitions and execution state.",
       "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:runtime",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/runtime/sequence/runtime/composition.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createComposition"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
     },
     {
       "atomic": null,
@@ -51860,7 +52001,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63",
+  "registrySha256": "36a6501adfb5b4c9639f3066254fe91e2769d3be62dab33f0af5a7c686a57028",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

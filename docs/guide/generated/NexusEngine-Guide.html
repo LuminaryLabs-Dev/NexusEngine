@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.4</strong><br>
-      Core registry SHA-256: 0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63<br>
-      Guide content SHA-256: ad4c21afd6dd8419922569bfd0d02cac2d0e8464042927d183a3f8b2199bbd65<br><br>
+      Core registry SHA-256: 36a6501adfb5b4c9639f3066254fe91e2769d3be62dab33f0af5a7c686a57028<br>
+      Guide content SHA-256: 7517b28ea0a9bff376a113e7d717e9eabd3c9fd5c0595cfa51c79a5c5293ae46<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1469,7 +1469,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63</code></p>
+<p>Registry SHA-256: <code>36a6501adfb5b4c9639f3066254fe91e2769d3be62dab33f0af5a7c686a57028</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1562,6 +1562,7 @@ npm pack --dry-run --json
 <li><code>n:compute:host:execution:cpu:native</code>: Own native CPU extension contracts for threads, vector execution, and synchronization.</li>
 <li><code>n:compute:model</code>: Own model descriptors, registry and capabilities.</li>
 <li><code>n:diagnostics</code>: Own renderer-neutral telemetry, health, determinism, performance, replay, and debug evidence descriptors.</li>
+<li><code>n:factory</code>: Resolve production sequences, collect typed outputs and verify replay receipts.</li>
 <li><code>n:harness</code>: Own reusable harness capability composition contracts.</li>
 <li><code>n:harness:routing</code>: Resolve model decisions to registered capabilities without executing them.</li>
 <li><code>n:host</code>: Own host capability descriptors, fallback contracts, and shared physical execution-environment ownership while keeping backend handles provider-private.</li>
@@ -1704,7 +1705,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63</code></p>
+<p>Registry SHA-256: <code>36a6501adfb5b4c9639f3066254fe91e2769d3be62dab33f0af5a7c686a57028</code></p>
 <table>
 <thead>
 <tr>
@@ -2166,6 +2167,11 @@ npm pack --dry-run --json
 <tr>
 <td><code>n:diagnostics</code></td>
 <td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:factory</code></td>
+<td><code>n:runtime:data</code>, <code>n:runtime:sequence</code></td>
 <td>-</td>
 </tr>
 <tr>
@@ -2851,7 +2857,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63</code></p>
+<p>Registry SHA-256: <code>36a6501adfb5b4c9639f3066254fe91e2769d3be62dab33f0af5a7c686a57028</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -3406,6 +3412,12 @@ npm pack --dry-run --json
 <td><code>n:diagnostics</code></td>
 <td>-</td>
 <td>Own renderer-neutral telemetry, health, determinism, performance, replay, and debug evidence descriptors.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:factory</code></td>
+<td>-</td>
+<td>Resolve production sequences, collect typed outputs and verify replay receipts.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -4996,6 +5008,12 @@ npm pack --dry-run --json
 <td><code>n:diagnostics</code></td>
 <td><code>nexusengine/domains/diagnostics/debug-draw</code></td>
 <td>Create stateless renderer-neutral debug draw descriptors.</td>
+</tr>
+<tr>
+<td><code>factory-kit</code></td>
+<td><code>n:factory</code></td>
+<td><code>nexusengine/domains/factory/producer</code></td>
+<td>Resolve production sequences, collect typed outputs and verify replay receipts.</td>
 </tr>
 <tr>
 <td><code>decision-routing-kit</code></td>
@@ -7453,11 +7471,11 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63</code></p>
+<p>Registry SHA-256: <code>36a6501adfb5b4c9639f3066254fe91e2769d3be62dab33f0af5a7c686a57028</code></p>
 <ul>
-<li>Source modules: 1912</li>
-<li>Manifest-proven public atoms: 536</li>
-<li>Manifest-owned internal modules: 1292</li>
+<li>Source modules: 1918</li>
+<li>Manifest-proven public atoms: 537</li>
+<li>Manifest-owned internal modules: 1297</li>
 <li>Root contract modules: 32</li>
 <li>Optional provider modules: 52</li>
 <li>Unreviewed modules: 0</li>
@@ -11298,6 +11316,30 @@ npm pack --dry-run --json
 <td><code>src/core-domains/domain-manifest.js</code></td>
 <td><code>n:composition</code></td>
 <td>manifest-infrastructure</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/factory/domain.manifest.js</code></td>
+<td><code>n:factory</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/factory/index.js</code></td>
+<td><code>n:factory</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/factory/kits/factory-kit/index.js</code></td>
+<td><code>n:factory</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/factory/services.js</code></td>
+<td><code>n:factory</code></td>
+<td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
@@ -16989,6 +17031,12 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/runtime/data/index.js</code></td>
+<td><code>n:runtime</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/runtime/data/kits/data-kit/index.js</code></td>
 <td><code>n:runtime</code></td>
 <td>manifest-proven-public-atom</td>
@@ -17112,6 +17160,12 @@ npm pack --dry-run --json
 <td><code>src/core-domains/runtime/sequence/kits/sequence-kit/index.js</code></td>
 <td><code>n:runtime</code></td>
 <td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/runtime/sequence/runtime/composition.js</code></td>
+<td><code>n:runtime</code></td>
+<td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
 </tr>
 <tr>

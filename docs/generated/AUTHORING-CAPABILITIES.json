@@ -7992,7 +7992,7 @@
   ],
   "ledger": {
     "schema": "nexusengine.authoring-capability-ledger/1",
-    "implementationIdentity": "sha256:6ac0a4620a5fa64adc7806bd742b68a3b0558ac629e957213ae49b16d5b4f3b8",
+    "implementationIdentity": "sha256:02e1815999813f205832422024d3c9a74dd3b02ab3024192816b38ea9ec6d0b1",
     "executionAuthority": false,
     "capabilities": [
       {

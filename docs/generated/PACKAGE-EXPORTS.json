@@ -167,6 +167,8 @@
     "./domains/diagnostics/debug": "./src/core-domains/diagnostics/kits/debug-descriptor-kit/index.js",
     "./domains/diagnostics/debug-draw": "./src/core-domains/diagnostics/kits/debug-draw-kit.js",
     "./domains/diagnostics/runtime": "./src/core-domains/diagnostics/kits/diagnostics-kit/index.js",
+    "./domains/factory": "./src/core-domains/factory/index.js",
+    "./domains/factory/producer": "./src/core-domains/factory/kits/factory-kit/index.js",
     "./domains/harness": "./src/core-domains/harness/index.js",
     "./domains/harness/routing": "./src/core-domains/harness/routing/index.js",
     "./domains/host": "./src/core-domains/host/index.js",
@@ -654,6 +656,6 @@
     "./release": "./src/release.js",
     "./runtime-kit": "./src/runtime-kit.js"
   },
-  "registryHash": "0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63",
+  "registryHash": "36a6501adfb5b4c9639f3066254fe91e2769d3be62dab33f0af5a7c686a57028",
   "schema": "nexusengine.package-exports/1"
 }
