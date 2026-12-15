@@ -236,18 +236,18 @@ Each row has seven required checklist items: C contract; I implementation; L lif
 | n:physics/detection | epa-penetration-kit | shape+collider | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | n:physics/detection | continuous-collision-kit | shape+collider | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | n:physics/detection | collision-detection-result-kit | shape+collider | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
-| n:physics/contact | contact-pair-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contact | contact-point-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contact | contact-normal-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contact | contact-manifold-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contact | contact-persistence-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contact | contact-impulse-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contact | contact-enter-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contact | contact-stay-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contact | contact-exit-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contact | sensor-enter-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contact | sensor-stay-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/contact | sensor-exit-kit | detection | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| n:physics/contact | contact-pair-kit | detection | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contact | contact-point-kit | detection | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contact | contact-normal-kit | detection | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contact | contact-manifold-kit | detection | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contact | contact-persistence-kit | detection | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contact | contact-impulse-kit | detection | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contact | contact-enter-kit | detection | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contact | contact-stay-kit | detection | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contact | contact-exit-kit | detection | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contact | sensor-enter-kit | detection | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contact | sensor-stay-kit | detection | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/contact | sensor-exit-kit | detection | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | n:physics/solver | fixed-step-solver-kit | body+contact+constraints | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/solver | accumulator-kit | body+contact+constraints | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/solver | solver-iteration-kit | body+contact+constraints | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -261,18 +261,18 @@ Each row has seven required checklist items: C contract; I implementation; L lif
 | n:physics/solver | restitution-solver-kit | body+contact+constraints | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/solver | stabilization-kit | body+contact+constraints | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/solver | solver-convergence-kit | body+contact+constraints | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/constraints | constraint-registry-kit | body | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/constraints | distance-constraint-kit | body | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/constraints | fixed-constraint-kit | body | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/constraints | hinge-constraint-kit | body | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/constraints | slider-constraint-kit | body | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/constraints | ball-socket-constraint-kit | body | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/constraints | cone-twist-constraint-kit | body | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/constraints | spring-constraint-kit | body | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/constraints | limit-constraint-kit | body | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/constraints | motor-constraint-kit | body | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/constraints | drive-constraint-kit | body | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/constraints | constraint-break-kit | body | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| n:physics/constraints | constraint-registry-kit | body | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/constraints | distance-constraint-kit | body | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/constraints | fixed-constraint-kit | body | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/constraints | hinge-constraint-kit | body | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/constraints | slider-constraint-kit | body | [x] | [x] | [x] | [x] | [ ] | [ ] | [ ] |
+| n:physics/constraints | ball-socket-constraint-kit | body | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/constraints | cone-twist-constraint-kit | body | [x] | [x] | [x] | [x] | [ ] | [ ] | [ ] |
+| n:physics/constraints | spring-constraint-kit | body | [x] | [x] | [x] | [x] | [ ] | [ ] | [ ] |
+| n:physics/constraints | limit-constraint-kit | body | [x] | [x] | [x] | [x] | [ ] | [ ] | [ ] |
+| n:physics/constraints | motor-constraint-kit | body | [x] | [x] | [x] | [x] | [ ] | [ ] | [ ] |
+| n:physics/constraints | drive-constraint-kit | body | [x] | [x] | [x] | [x] | [ ] | [ ] | [ ] |
+| n:physics/constraints | constraint-break-kit | body | [x] | [x] | [x] | [x] | [ ] | [ ] | [ ] |
 | n:physics/articulation | articulation-registry-kit | body+constraints | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/articulation | articulation-tree-kit | body+constraints | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/articulation | joint-state-kit | body+constraints | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -281,15 +281,15 @@ Each row has seven required checklist items: C contract; I implementation; L lif
 | n:physics/articulation | articulated-body-kit | body+constraints | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/articulation | inverse-dynamics-kit | body+constraints | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | n:physics/articulation | articulated-drive-kit | body+constraints | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/surfaces | ground-contact-kit | body+shape+world | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/surfaces | slope-contact-kit | body+shape+world | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/surfaces | terrain-collision-kit | body+shape+world | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/surfaces | heightfield-collision-kit | body+shape+world | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/surfaces | mesh-surface-contact-kit | body+shape+world | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/surfaces | water-contact-kit | body+shape+world | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/surfaces | buoyancy-query-kit | body+shape+world | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/surfaces | drag-response-kit | body+shape+world | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| n:physics/surfaces | surface-classification-kit | body+shape+world | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| n:physics/surfaces | ground-contact-kit | body+shape+world | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/surfaces | slope-contact-kit | body+shape+world | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/surfaces | terrain-collision-kit | body+shape+world | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/surfaces | heightfield-collision-kit | body+shape+world | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/surfaces | mesh-surface-contact-kit | body+shape+world | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/surfaces | water-contact-kit | body+shape+world | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/surfaces | buoyancy-query-kit | body+shape+world | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/surfaces | drag-response-kit | body+shape+world | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| n:physics/surfaces | surface-classification-kit | body+shape+world | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | n:physics/queries | raycast-kit | detection+spatial | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | n:physics/queries | multi-raycast-kit | detection+spatial | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | n:physics/queries | shapecast-kit | detection+spatial | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
@@ -638,14 +638,14 @@ Each row has seven required checklist items: C contract; I implementation; L lif
 
 ## 7. Current-State Reconciliation
 
-| Inventory | Recorded complete | Pending | Total |
+| Inventory | Recorded complete | Remaining | Total |
 |---|---:|---:|---:|
-| Physics Kit rows | 86 | 96 | 182 |
+| Physics Kit rows | 112 | 70 | 182 |
 | Render Kit rows | 82 | 147 | 229 |
 | External Kit rows | 0 | 50 | 50 |
-| All Kit rows | 168 | 293 | 461 |
-| Actions including 41 cross-cutting requirements | 1,176 | 2,092 | 3,268 |
-| Work packages | 18 | 49 | 67 |
+| All Kit rows | 194 | 267 | 461 |
+| Actions including 41 cross-cutting requirements | 1,386 | 1,882 | 3,268 |
+| Work packages | 20 | 47 | 67 |
 
 See the [release audit matrix](reconciliation.md) for the next action on each pending package and the [evidence index](../../evidence/2026-12-13-package-reconciliation/validation.json) for exact IDs. Section 8 remains subject to its individual proof and approval requirements.
 

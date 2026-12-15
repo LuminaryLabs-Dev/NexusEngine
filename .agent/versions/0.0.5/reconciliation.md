@@ -1,5 +1,11 @@
 # 0.0.5 release matrix reconciliation
 
+## December 15 development review
+
+The [M01 review](../../evidence/2026-12-15-m01-review/review.json) covers 231 actions. Contact and Surfaces are complete in the development matrix. Constraints has 63 completed, seven blocked provider actions and 14 pending dependent actions. Verify native slider, cone-twist, spring, drive, limit, motor and break policies, then recheck their dependent documentation and package gates. Exact-commit receipts remain separate from recorded progress.
+
+The December 13 inventory below is historical.
+
 ## Candidate follow-up, December 13
 
 [2f262169 evidence](../../evidence/2026-12-13-consolidation/candidate.json) supplements the original audit below. The Constraint Solver now accepts fixed, hinge, slider, ball-socket and cone-twist pairs with scalar inertia. Render Visibility supports prepared box tests. All 653 previous entry paths loaded and all 5,608 previous path/name pairs resolved. The 153 smoke checks passed across the original run and the Chromium-configured continuation.

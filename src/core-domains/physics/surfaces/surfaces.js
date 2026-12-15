@@ -10,7 +10,8 @@ export function groundContact(scene,origin,reach,filter) {
 }
 export function slopeContact(normal,maxSlope=Math.PI/4) {
   const n = contactNormal(normal);
-  const slope = Math.acos(Math.max(-1,Math.min(1,n[1])));
+  // Preserve small horizontal components when the normalized Y rounds to one.
+  const slope = Math.atan2(Math.hypot(n[0],n[2]),n[1]);
   return {normal:n,slope,walkable:slope<=number(maxSlope,"Slope",{minimum:0,maximum:Math.PI/2})+1e-12};
 }
 export function terrainCollision({height,normal},footHeight,maxSlope) {

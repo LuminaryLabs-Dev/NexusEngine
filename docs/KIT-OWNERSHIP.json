@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1297,
+    "manifestOwnedInternalModules": 1298,
     "manifestProvenPublicAtoms": 537,
     "optionalProviderModules": 52,
     "rootContractModules": 32,
-    "sourceModules": 1918,
+    "sourceModules": 1919,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -24526,6 +24526,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -24570,6 +24571,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -24614,6 +24616,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -24658,6 +24661,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -24702,6 +24706,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -24746,6 +24751,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -24790,6 +24796,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -24834,6 +24841,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -24878,6 +24886,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -24922,6 +24931,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -24966,6 +24976,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -25010,6 +25021,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -26687,6 +26699,26 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:physics",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/physics/detection/pair-order.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "compareId",
+        "comparePairs",
+        "pairKey"
+      ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
     },
@@ -30288,6 +30320,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -30332,6 +30365,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -30376,6 +30410,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -30420,6 +30455,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -30464,6 +30500,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -30508,6 +30545,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -30552,6 +30590,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -30596,6 +30635,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -30640,6 +30680,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -52001,7 +52042,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c390df",
+  "registrySha256": "616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a246",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

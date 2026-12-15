@@ -13950,6 +13950,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -14464,6 +14465,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -32961,7 +32963,7 @@
         "publicSubpath": "./domains/composition/registry"
       },
       "status": "stable-candidate",
-      "version": "0.0.4"
+      "version": "0.0.5"
     },
     {
       "apiName": "compute",
@@ -35305,7 +35307,7 @@
         "publicSubpath": "./domains/mcp/registry"
       },
       "status": "stable-candidate",
-      "version": "0.0.4"
+      "version": "0.0.5"
     },
     {
       "apiName": "network",
@@ -35889,7 +35891,7 @@
         "publicSubpath": "./domains/object/registry"
       },
       "status": "stable-candidate",
-      "version": "0.0.4"
+      "version": "0.0.5"
     },
     {
       "apiName": "objectShape",
@@ -35963,7 +35965,7 @@
         "publicSubpath": "./domains/object/shape"
       },
       "status": "stable-candidate",
-      "version": "0.0.4"
+      "version": "0.0.5"
     },
     {
       "apiName": "objectFidelity",
@@ -36035,7 +36037,7 @@
         "publicSubpath": "./domains/object/fidelity"
       },
       "status": "stable-candidate",
-      "version": "0.0.4"
+      "version": "0.0.5"
     },
     {
       "apiName": "vegetation",
@@ -36109,7 +36111,7 @@
         "publicSubpath": "./domains/object/vegetation"
       },
       "status": "stable-candidate",
-      "version": "0.0.4"
+      "version": "0.0.5"
     },
     {
       "apiName": "vegetationTree",
@@ -36181,7 +36183,7 @@
         "publicSubpath": "./domains/object/vegetation/tree"
       },
       "status": "stable-candidate",
-      "version": "0.0.4"
+      "version": "0.0.5"
     },
     {
       "apiName": "vegetationFoliage",
@@ -36252,7 +36254,7 @@
         "publicSubpath": "./domains/object/vegetation/foliage"
       },
       "status": "stable-candidate",
-      "version": "0.0.4"
+      "version": "0.0.5"
     },
     {
       "apiName": "vegetationEcology",
@@ -36323,7 +36325,7 @@
         "publicSubpath": "./domains/object/vegetation/ecology"
       },
       "status": "stable-candidate",
-      "version": "0.0.4"
+      "version": "0.0.5"
     },
     {
       "apiName": "objectPlacement",
@@ -36396,7 +36398,7 @@
         "publicSubpath": "./domains/object/placement"
       },
       "status": "stable-candidate",
-      "version": "0.0.4"
+      "version": "0.0.5"
     },
     {
       "apiName": "meshoptimizerShapeProvider",
@@ -36466,7 +36468,7 @@
         "publicSubpath": "./domains/object/shape/meshoptimizer-provider"
       },
       "status": "stable-candidate",
-      "version": "0.0.4"
+      "version": "0.0.5"
     },
     {
       "apiName": "objectShapeFidelityAdapter",
@@ -36537,7 +36539,7 @@
         "publicSubpath": "./domains/object/adapters/shape-fidelity"
       },
       "status": "stable-candidate",
-      "version": "0.0.4"
+      "version": "0.0.5"
     },
     {
       "apiName": "vegetationObjectBridge",
@@ -36608,7 +36610,7 @@
         "publicSubpath": "./domains/object/adapters/vegetation-object"
       },
       "status": "stable-candidate",
-      "version": "0.0.4"
+      "version": "0.0.5"
     },
     {
       "apiName": "physics",
@@ -41549,6 +41551,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -41621,6 +41624,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -41692,6 +41696,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -41763,6 +41768,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -41834,6 +41840,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -41905,6 +41912,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -41976,6 +41984,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -42047,6 +42056,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -42118,6 +42128,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -42189,6 +42200,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -42260,6 +42272,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -42331,6 +42344,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-physics-render-contact-geometry.mjs"
         ],
         "status": "proven"
@@ -44158,6 +44172,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -44232,6 +44247,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -44305,6 +44321,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -44378,6 +44395,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -44451,6 +44469,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -44524,6 +44543,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -44597,6 +44617,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -44670,6 +44691,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -44743,6 +44765,7 @@
           }
         ],
         "references": [
+          "tests/core-domains/core-physics-foundations-integration.mjs",
           "tests/core-domains/core-surface-frame-scene.mjs"
         ],
         "status": "proven"
@@ -63424,7 +63447,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c390df",
+  "registryHash": "616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a246",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -66321,7 +66344,7 @@
     },
     {
       "path": "src/core-domains/factory/services.js",
-      "sha256": "d8a7f1b962233d9adbcd854f03293da2148ca637dbc0aa9fe6228691dd1877e3"
+      "sha256": "6196ec355c4878f3a0e4b31fa4a3a2907392902c4d64f3e28ffc1c4af00c3862"
     },
     {
       "path": "src/core-domains/harness/domain.manifest.js",
@@ -67653,11 +67676,11 @@
     },
     {
       "path": "src/core-domains/physics/contact/contact-manifests.js",
-      "sha256": "a2664a74c00dd142027fc31bb3b025b87b49f50e15e249e791aaf66a894fa171"
+      "sha256": "92936784f495365380fd908215fd8feff03f8e0a50b4713f6fde91802bed7b52"
     },
     {
       "path": "src/core-domains/physics/contact/contacts.js",
-      "sha256": "edb6db1d01c1b616db17d54ae007959751d3f8139819bb4065f240a94f7f2a00"
+      "sha256": "f433a5664c0164450a1f57da00f0488d28cfc858d8c175dbe4cfcd80f5bc58c3"
     },
     {
       "path": "src/core-domains/physics/contact/index.js",
@@ -67801,11 +67824,11 @@
     },
     {
       "path": "src/core-domains/physics/detection/detection-algorithms.js",
-      "sha256": "8116cef0005c667259a73ec55351077dae644c7854372afa61868faa00c011fa"
+      "sha256": "d117f7615606ba3204af592ed36097709a5290f169d6910e06b8b752b9ae8087"
     },
     {
       "path": "src/core-domains/physics/detection/detection-contracts.js",
-      "sha256": "d7e88869b2f79c9275a39dcaba3f5834ffd7629e4cf4d01662e0d9a40ad5d49d"
+      "sha256": "45ca30276cf861db5455ebf9865e7558e41280e9aab6df2679bd6733e57e35b0"
     },
     {
       "path": "src/core-domains/physics/detection/detection-kit.js",
@@ -67954,6 +67977,10 @@
     {
       "path": "src/core-domains/physics/detection/kits/sweep-and-prune-kit/kit.manifest.js",
       "sha256": "d8d807a7eb5c6b9316db33101e38138acba737b30eb30223dac8923392164d6e"
+    },
+    {
+      "path": "src/core-domains/physics/detection/pair-order.js",
+      "sha256": "510e17d877a6517d1a90b995b5975856b62c7f1b461184633e069faa67df7fd0"
     },
     {
       "path": "src/core-domains/physics/detection/subdomain.manifest.js",
@@ -68453,11 +68480,11 @@
     },
     {
       "path": "src/core-domains/physics/surfaces/surfaces-manifests.js",
-      "sha256": "582ad7c6c7181d7f5a445ce143fea6f22d09ddd14dead4bd829c45dedd111704"
+      "sha256": "08509709aef6873fd788257b98f08f47ad01dfe526e4726ef087dffae6e5abfe"
     },
     {
       "path": "src/core-domains/physics/surfaces/surfaces.js",
-      "sha256": "435e6196d808543d12cd0ff23cef539b1e5b0e102f05360cdd7af69e5a1ed92d"
+      "sha256": "427cca65e8fe94fa9c019c9b94fc72b3563dce58de9892f0a3ee8e18d6d9e23e"
     },
     {
       "path": "src/core-domains/physics/world/index.js",
@@ -71509,7 +71536,7 @@
     },
     {
       "path": "src/release.js",
-      "sha256": "c8dc30c9a084b92a7f9340f3f44ad3c518782b8c0f771192c7fdefbc98644f9e"
+      "sha256": "a2e495c3f364040adfa0e8b60f49a1767142d7afaa0f3bb5c483567c19fb5e5f"
     },
     {
       "path": "src/runtime-kit.js",

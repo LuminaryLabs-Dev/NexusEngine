@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.5`<br>
-Core registry SHA-256: `a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c390df`<br>
-Guide content SHA-256: `2dd93454e4b69e4d163972c45adc25cfd293e516c010c7f7d94b1e07fb2bb965`
+Core registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a246`<br>
+Guide content SHA-256: `6f058c187cb1c3a5038bf6f1c7e14f5ca107663b88bd39d243f9f131a434d3ab`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1433,7 +1433,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c390df`
+Registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a246`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1669,7 +1669,7 @@ Registry SHA-256: `a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c39
 
 # Core Dependency Table
 
-Registry SHA-256: `a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c390df`
+Registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a246`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1909,7 +1909,7 @@ Registry SHA-256: `a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c39
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c390df`
+Registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a246`
 
 ## Domains
 
@@ -2693,11 +2693,11 @@ Registry SHA-256: `a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c39
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c390df`
+Registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a246`
 
-- Source modules: 1918
+- Source modules: 1919
 - Manifest-proven public atoms: 537
-- Manifest-owned internal modules: 1297
+- Manifest-owned internal modules: 1298
 - Root contract modules: 32
 - Optional provider modules: 52
 - Unreviewed modules: 0
@@ -3745,6 +3745,7 @@ Registry SHA-256: `a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c39
 | `src/core-domains/physics/detection/kits/sweep-and-prune-kit/contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/detection/kits/sweep-and-prune-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/detection/kits/sweep-and-prune-kit/kit.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/detection/pair-order.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/detection/subdomain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/domain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |

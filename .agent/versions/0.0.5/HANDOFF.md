@@ -14,9 +14,9 @@ approval. Preserve the unrelated `.agent/target.md`.
 - Milestone 03 source/evidence base: `e964a4dc6921053acd465468f47fdce00b6110de` (historical).
 - Development branch `0.0.5` was created from `main` at `ab9870ee5497183e70c8605f3baaa22d9db5b3c9`.
 - Package and runtime metadata identify the `0.0.5` development candidate. The regression runner retains its historical filename.
-- Recorded master completion: 18 of 67; 49 pending.
-- Recorded atomic completion: 1,176 of 3,268; 2,092 pending.
-- Qualified Kit rows: 168 of 461. Constraints: 84 actions pending.
+- Recorded master completion: 20 of 67, 47 remaining.
+- Recorded atomic completion: 1,386 of 3,268, 1,882 remaining.
+- Qualified Kit rows: 194 of 461. Constraints has 21 actions open.
 - The historical 2026-10-27 hosted run 40434054848 passed its 137-smoke-test
   suite, including the existing Constraints suites. This is not current-SHA
   proof. Earlier Collider/Constraints strict-catalog failure records are
@@ -25,7 +25,7 @@ approval. Preserve the unrelated `.agent/target.md`.
 
 ## December 13 audit at 85bac075
 
-Follow the [reconciliation](reconciliation.md) for current scope. All 49 pending packages are classified. The next evidence review covers [M01 Contact, Constraints and Surfaces](../../evidence/2026-12-15-physics-foundations/validation.md). The coupled joint solver depends on those groups. Preserve the working angular response, per-step detection and the staged Rapier handover. Do not use earlier gaps below as a current implementation backlog.
+The [M01 review](../../evidence/2026-12-15-m01-review/review.json) covers 231 actions. Contact and Surfaces are complete in the development matrix. Constraints has 63 completed, seven blocked provider actions and 14 pending dependent actions. Verify native slider, cone-twist, spring, drive, limit, motor and break policies, then recheck their dependent documentation and package gates. Exact-commit receipts remain separate from recorded progress.
 
 ## Historical scoped Constraints repair
 

@@ -13,11 +13,11 @@ This is a deterministic strong-model execution projection over the detailed matr
 - Executable work packages: 67
 - Detailed nodes represented exactly once: 3343
 - Detailed atomic nodes covered exactly once: 3268
-- Completed packages: 18
-- Active packages: 0
-- Pending packages: 49
-- Dependency-ready packages: 8
-- Detailed matrix SHA-256: `ce85a7766269b3f552cf00af786c6f6d8bd655c34427afb77565a2100329f57a`
+- Completed packages: 20
+- Active packages: 1
+- Pending packages: 46
+- Dependency-ready packages: 6
+- Detailed matrix SHA-256: `86132266ea444419867ddab8da4e454aba0c57728ffb6947d8e8c5823da3d59a`
 
 ## Execution Contract
 
@@ -30,9 +30,7 @@ This is a deterministic strong-model execution projection over the detailed matr
 
 ## Current Eligible Packages
 
-- `n:physics/contact`: pending, 84 detailed actions
-- `n:physics/constraints`: pending, 84 detailed actions
-- `n:physics/surfaces`: pending, 63 detailed actions
+- `n:physics/constraints`: in_progress, 84 detailed actions
 - `n:render/geometry`: pending, 63 detailed actions
 - `n:render/lighting`: pending, 84 detailed actions
 - `n:render/pipeline`: pending, 112 detailed actions
@@ -62,11 +60,11 @@ This is a deterministic strong-model execution projection over the detailed matr
 | `n:physics/collider` | 84 | completed | 3 |
 | `n:physics/material` | 42 | completed | 1 |
 | `n:physics/detection` | 77 | completed | 2 |
-| `n:physics/contact` | 84 | pending | 1 |
+| `n:physics/contact` | 84 | completed | 1 |
 | `n:physics/solver` | 91 | pending | 4 |
-| `n:physics/constraints` | 84 | pending | 1 |
+| `n:physics/constraints` | 84 | in_progress | 1 |
 | `n:physics/articulation` | 56 | pending | 3 |
-| `n:physics/surfaces` | 63 | pending | 3 |
+| `n:physics/surfaces` | 63 | completed | 3 |
 | `n:physics/queries` | 77 | completed | 2 |
 | `n:physics/integration` | 49 | pending | 5 |
 | `n:physics/execution` | 56 | pending | 2 |

@@ -33,6 +33,8 @@ const ground = [{id:"floor",shape:{type:"box",id:"box",halfExtents:[3,1,3]}}];
 assert.equal(n.physicsGroundContact.evaluate(ground,[0,2,0],1).distance,1);
 assert.equal(n.physicsSlopeContact.evaluate([1,1,0]).walkable,true);
 assert.equal(n.physicsSlopeContact.evaluate([1,0,0]).walkable,false);
+assert.equal(n.physicsSlopeContact.evaluate([1e-9,1,0],0).walkable,false);
+assert.equal(n.physicsSlopeContact.evaluate([5e-13,1,0],0).walkable,true);
 const terrain = sampleTerrain({},{x:0,z:0});
 const support = n.physicsTerrainCollision.evaluate(terrain,terrain.height-0.25);
 assert.equal(support.penetration,0.25);

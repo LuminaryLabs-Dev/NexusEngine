@@ -9,13 +9,14 @@
   "sanitizedSourceSnapshotSha": "d2a32b01e21446a593cf037a68fce3051b7af45c",
   "masterPackages": {
     "total": 67,
-    "proven": 18,
-    "pending": 49
+    "proven": 20,
+    "pending": 46,
+    "inProgress": 1
   },
   "sourceIntegration": {
     "integratedUnproven": 2,
-    "currentPackage": "master-package-n-physics-contact",
-    "currentPackageState": "foundations-tested-independent-review-pending",
+    "currentPackage": "master-package-n-physics-constraints",
+    "currentPackageState": "provider-blocked-partial",
     "countScope": "Outstanding among the six historical integration ledger entries only. Constraints and Camera remain pending."
   },
   "gates": {
@@ -44,15 +45,16 @@
   "pushSafe": false,
   "failureRecord": ".agent/versions/0.0.5/failure-point.json",
   "handoff": ".agent/versions/0.0.5/HANDOFF.md",
-  "nextAction": "Review M01 Contact, Surfaces and Constraints evidence against the candidate, including outstanding provider limits. Keep all 231 actions pending until reviewed receipts and matrix transitions agree.",
+  "nextAction": "Verify native slider, cone-twist, spring, drive, limit, motor and break policies, then recheck their dependent documentation and package gates.",
   "currentAssessment": {
     "source": "85bac0757c56c75cb940e504739d5dce29e1dc9e",
     "atomicActions": {
       "total": 3268,
-      "completed": 1176,
-      "pending": 2092
+      "completed": 1386,
+      "pending": 1875,
+      "blocked": 7
     },
-    "qualifiedKits": 168,
+    "qualifiedKits": 194,
     "totalKits": 461,
     "historicalSanitizedSnapshotIsNotCurrentProof": true,
     "integratedUnprovenCountIsHistorical": true,
@@ -69,6 +71,7 @@
     "scopedQueriesEvidence": ".agent/evidence/2026-12-13-physics-queries/validation.json",
     "countScope": "Recorded development coverage only. Exact release qualification requires independent review.",
     "reconciliation": ".agent/versions/0.0.5/reconciliation.md",
+    "m01Review": ".agent/evidence/2026-12-15-m01-review/review.json",
     "auditEvidence": ".agent/evidence/2026-12-13-package-reconciliation/validation.json"
   }
 }
