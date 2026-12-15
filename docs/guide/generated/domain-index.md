@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839`
+Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -210,6 +210,12 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 - `n:simulation:progression:lifecycle`: Own prerequisite-gated lifecycle timing, completion, and portable effect descriptors.
 - `n:spatial`: Own renderer-neutral transforms, coordinate spaces, bounds, zones, distance queries, and deterministic spatial math.
 - `n:spatial:scale`: Own subject scale, scale anchors, proximity bands, and deterministic scale queries.
+- `n:spatial:noise`: Seeded lattice, simplex and cellular noise.
+- `n:spatial:fractal`: Weighted multiscale scalar compositions.
+- `n:spatial:distance`: Classified distance primitives and constructive operations.
+- `n:spatial:distortion`: Coordinate mappings and domain deformation.
+- `n:spatial:field`: Scalar and vector fields and differential operators.
+- `n:spatial:sampling`: Bounded point, grid, volume and stream sampling.
 - `n:spatial:layout`: Own optional layout descriptions and deterministic placement of existing items in screen or world coordinate spaces.
 - `n:world`: Own world identity, cells, partitions, surfaces, deterministic assembly, and world state receipts.
 - `n:world:scene`: Own host-neutral scene identity, lifecycle, transition, binding descriptors, and scene snapshots.

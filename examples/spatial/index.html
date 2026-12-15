@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Nexus · Spatial references</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1200px;padding:3vw;background:#0b1017;color:#edf2fa;font:15px Arial,sans-serif}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font-size:26px;letter-spacing:-1px}small,output{color:#9ae3d1}button{color:inherit;border:0;border-radius:8px;background:#202a36;padding:11px;cursor:pointer}
+button[aria-pressed=true]{background:#b0f4dd;color:#092522}canvas{display:block;max-width:100%;max-height:72vh;margin:15px auto}section{background:#080d14;border-radius:16px;overflow:hidden;margin:20px auto}
+</style></head><body>
+<header><div><small>NEXUSENGINE &nbsp; / &nbsp; SPATIAL &nbsp; · &nbsp; 0.0.5</small><h1>Procedural references</h1></div>
+<nav><button id="island">Volcanic island</button><button id="crystal">Molten crystal</button><button id="noise">Noise library</button></nav></header>
+<section><canvas id="view" width="960" height="640"></canvas></section>
+<output aria-live="polite">Preparing reference…</output>
+<script type="importmap">{"imports":{"nexusengine/domains/render/contracts":"../../src/core-domains/render/contracts/index.js"}}</script>
+<script type="module" src="./references.js"></script></body></html>

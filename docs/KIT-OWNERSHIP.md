@@ -2,13 +2,13 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839`
+Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`
 
-- Source modules: 1922
-- Manifest-proven public atoms: 537
-- Manifest-owned internal modules: 1301
+- Source modules: 1958
+- Manifest-proven public atoms: 543
+- Manifest-owned internal modules: 1322
 - Root contract modules: 32
-- Optional provider modules: 52
+- Optional provider modules: 61
 - Unreviewed modules: 0
 - Violations: 0
 
@@ -54,6 +54,10 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `kits/render/graphics-language-kit/runtime/artifacts/nexusgl.mjs` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/runtime/loader.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/session.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/spatial/index.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/spatial/languages.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/spatial/material.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/spatial/webgl.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/simulation/configured-scene-runtime-kit/asset-library.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/feedback.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/player.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
@@ -66,6 +70,11 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `kits/simulation/configured-scene-runtime-kit/platform-motion.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/project.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/runtime.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
+| `kits/simulation/spatial/compute.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Spatial simulation adapters |
+| `kits/simulation/spatial/environment.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Spatial simulation adapters |
+| `kits/simulation/spatial/factory.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Spatial simulation adapters |
+| `kits/simulation/spatial/index.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Spatial simulation adapters |
+| `kits/simulation/spatial/manifest.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Spatial simulation adapters |
 | `src/adapters/node/agent-cli.js` | `n:agent` | optional-provider-kit | NexusEngine optional Node Agent CLI adapter |
 | `src/core-domains/actor/character/index.js` | `n:actor` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/actor/character/kits/character-kit/contracts.js` | `n:actor` | manifest-owned-internal | NexusEngine Core |
@@ -1776,7 +1785,24 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `src/core-domains/simulation/recovery/soft-respawn/subdomain.manifest.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/recovery/subdomain.manifest.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/restored-behavior-manifests.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/distance/kits/distance-kit/index.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/spatial/distance/kits/distance-kit/kit.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/distance/operations.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/distance/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/distortion/kits/distortion-kit/index.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/spatial/distortion/kits/distortion-kit/kit.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/distortion/operations.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/distortion/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/domain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/expression.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/field/kits/field-kit/index.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/spatial/field/kits/field-kit/kit.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/field/operations.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/field/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/fractal/kits/fractal-kit/index.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/spatial/fractal/kits/fractal-kit/kit.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/fractal/operations.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/fractal/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/index.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/kits/angle-math-kit.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/spatial/kits/quaternion-math-kit.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
@@ -1788,6 +1814,15 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `src/core-domains/spatial/layout/kits/layout-kit/kit.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/layout/kits/layout-kit/resolve.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/layout/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/noise/kits/noise-kit/index.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/spatial/noise/kits/noise-kit/kit.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/noise/operations.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/noise/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/procedural.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/sampling/kits/sampling-kit/index.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/spatial/sampling/kits/sampling-kit/kit.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/sampling/operations.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/sampling/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/scale/index.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/scale/kits/spatial-scale-kit/contracts.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/scale/kits/spatial-scale-kit/index.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
@@ -1795,6 +1830,7 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `src/core-domains/spatial/scale/kits/spatial-scale-kit/services.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/scale/kits/spatial-scale-kit/state.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/scale/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/validation.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/adapters/terrain-provider-adapter/index.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/domain.manifest.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/generation/index.js` | `n:world` | manifest-owned-internal | NexusEngine Core |

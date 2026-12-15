@@ -1,7 +1,12 @@
+import {spatialSimulationManifest} from "./simulation/spatial/manifest.js";
 import { sceneRuntimeManifest } from './simulation/configured-scene-runtime-kit/manifest.js';
 import { graphicsLanguageManifest } from './render/graphics-language-kit/manifest.js';
-export const OPTIONAL_KIT_CATALOG = Object.freeze([graphicsLanguageManifest, sceneRuntimeManifest]);
+export const OPTIONAL_KIT_CATALOG = Object.freeze([graphicsLanguageManifest, sceneRuntimeManifest, spatialSimulationManifest]);
 export async function installOptionalKit(engine, id, options = {}) {
+  if (id === spatialSimulationManifest.id) {
+    const {installSpatialSimulation} = await import("./simulation/spatial/index.js");
+    return installSpatialSimulation(engine,options);
+  }
   if (id === sceneRuntimeManifest.id) {
     const {installConfiguredSceneRuntime} = await import('./simulation/configured-scene-runtime-kit/index.js');
     return installConfiguredSceneRuntime(engine, options);

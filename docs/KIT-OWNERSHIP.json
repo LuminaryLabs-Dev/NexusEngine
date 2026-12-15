@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1301,
-    "manifestProvenPublicAtoms": 537,
-    "optionalProviderModules": 52,
+    "manifestOwnedInternalModules": 1322,
+    "manifestProvenPublicAtoms": 543,
+    "optionalProviderModules": 61,
     "rootContractModules": 32,
-    "sourceModules": 1922,
+    "sourceModules": 1958,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -717,6 +717,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "*",
         "CAPABILITIES",
         "GRAPHICS_LANGUAGE_SCHEMA",
         "createCanvasHost",
@@ -726,6 +727,7 @@
         "createGraphicsLanguageKit",
         "createNativeWindowHost",
         "createNexusGLProvider",
+        "crystalSurface",
         "graphicsFrameDescriptor",
         "graphicsLanguageManifest",
         "graphicsResourceDescriptor",
@@ -733,7 +735,8 @@
         "materialResource",
         "normalizeDraw",
         "normalizeFrame",
-        "normalizeResource"
+        "normalizeResource",
+        "spatialWebGLProvider"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -859,6 +862,81 @@
       "proof": null,
       "publicExports": [
         "createGraphicsSession"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Graphics Language Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "kits/render/graphics-language-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/render/graphics-language-kit/spatial/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "generateSpatialShader",
+        "lowerSpatial",
+        "registerSpatialShader",
+        "spatialShaderProviders"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Graphics Language Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "kits/render/graphics-language-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/render/graphics-language-kit/spatial/languages.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "emitSpatial"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Graphics Language Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "kits/render/graphics-language-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/render/graphics-language-kit/spatial/material.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "crystalSurface"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Graphics Language Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "kits/render/graphics-language-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/render/graphics-language-kit/spatial/webgl.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "spatialWebGLProvider"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -1126,6 +1204,106 @@
         "connectScene",
         "createSceneRuntime",
         "installConfiguredSceneRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Spatial simulation adapters",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/spatial/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/simulation/spatial/compute.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "spatialCompute",
+        "spatialCpuProvider"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Spatial simulation adapters",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/spatial/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/simulation/spatial/environment.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "fieldSimulation",
+        "moltenCrystal",
+        "mountainTerrain",
+        "spatialTerrain",
+        "volcanicIsland"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Spatial simulation adapters",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/spatial/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/simulation/spatial/factory.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "spatialFactory"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [
+        "./kits/simulation/spatial"
+      ],
+      "destination": "NexusEngine optional Spatial simulation adapters",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/spatial/manifest.js",
+      "packageEntrypoints": [
+        "./kits/simulation/spatial"
+      ],
+      "path": "kits/simulation/spatial/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "*",
+        "installSpatialSimulation"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Spatial simulation adapters",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/spatial/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/simulation/spatial/manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "spatialSimulationManifest"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -48149,6 +48327,196 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/spatial/distance"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:spatial",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/spatial/distance"
+      ],
+      "path": "src/core-domains/spatial/distance/kits/distance-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "spatial-distance-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "spatial-distance-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "src/core-domains/spatial/tests/procedural.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createSpatialDistanceKit",
+        "distance"
+      ],
+      "responsibility": "Classified distance primitives and constructive operations.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/distance/kits/distance-kit/kit.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/distance/operations.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "distanceOperations"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/distance/subdomain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/spatial/distortion"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:spatial",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/spatial/distortion"
+      ],
+      "path": "src/core-domains/spatial/distortion/kits/distortion-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "spatial-distortion-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "spatial-distortion-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "src/core-domains/spatial/tests/procedural.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createSpatialDistortionKit",
+        "distortion"
+      ],
+      "responsibility": "Coordinate mappings and domain deformation.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/distortion/kits/distortion-kit/kit.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/distortion/operations.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "distortionOperations"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/distortion/subdomain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
       "atomic": null,
       "currentConsumers": [],
       "destination": "NexusEngine Core",
@@ -48163,6 +48531,217 @@
       "publicExports": [
         "spatialDomainManifest"
       ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/expression.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "restore",
+        "spatial",
+        "spatialDigest",
+        "spatialSchema"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/spatial/field"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:spatial",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/spatial/field"
+      ],
+      "path": "src/core-domains/spatial/field/kits/field-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "spatial-field-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "spatial-field-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "src/core-domains/spatial/tests/procedural.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createSpatialFieldKit",
+        "field"
+      ],
+      "responsibility": "Scalar and vector fields and differential operators.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/field/kits/field-kit/kit.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/field/operations.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "fieldOperations"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/field/subdomain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/spatial/fractal"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:spatial",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/spatial/fractal"
+      ],
+      "path": "src/core-domains/spatial/fractal/kits/fractal-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "spatial-fractal-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "spatial-fractal-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "src/core-domains/spatial/tests/procedural.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createSpatialFractalKit",
+        "fractal"
+      ],
+      "responsibility": "Weighted multiscale scalar compositions.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/fractal/kits/fractal-kit/kit.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/fractal/operations.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "fractalOperations"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/fractal/subdomain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
     },
@@ -48185,11 +48764,16 @@
       "publicExports": [
         "*",
         "createAngleMathKit",
+        "createProceduralSpatialDomain",
         "createQuaternionMathKit",
         "createSpatialKit",
         "createTransformMathKit",
         "createVectorMathKit",
-        "spatialDomainManifest"
+        "restore",
+        "spatial",
+        "spatialDigest",
+        "spatialDomainManifest",
+        "spatialSchema"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -48582,6 +49166,215 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/spatial/noise"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:spatial",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/spatial/noise"
+      ],
+      "path": "src/core-domains/spatial/noise/kits/noise-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "spatial-noise-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "spatial-noise-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "src/core-domains/spatial/tests/procedural.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createSpatialNoiseKit",
+        "noise"
+      ],
+      "responsibility": "Seeded lattice, simplex and cellular noise.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/noise/kits/noise-kit/kit.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/noise/operations.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "latticeHash",
+        "noiseOperations"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/noise/subdomain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/procedural.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createProceduralSpatialDomain"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/spatial/sampling"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:spatial",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/spatial/sampling"
+      ],
+      "path": "src/core-domains/spatial/sampling/kits/sampling-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "spatial-sampling-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "spatial-sampling-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "src/core-domains/spatial/tests/procedural.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createSpatialSamplingKit",
+        "sampling"
+      ],
+      "responsibility": "Bounded point, grid, volume and stream sampling.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/sampling/kits/sampling-kit/kit.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/sampling/operations.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "sampling"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/sampling/subdomain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
       "atomic": null,
       "currentConsumers": [],
       "destination": "NexusEngine Core",
@@ -48734,6 +49527,35 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:spatial",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/spatial/validation.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "add",
+        "check",
+        "coordinate",
+        "dot",
+        "fill",
+        "integer",
+        "number",
+        "only",
+        "positive",
+        "record",
+        "unit",
+        "vector"
+      ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
     },
@@ -52132,7 +52954,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839",
+  "registrySha256": "62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

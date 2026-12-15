@@ -1,0 +1,330 @@
+{
+  "schema": "nexusengine.spatial.validation/1",
+  "id": "spatial-005-f721766",
+  "base": "c8d984659c43238d39350fb04b68a48131600b9b",
+  "profile": "spatial-1.0.0:b7abe4b965ad7eb834e81ee9e74fbdeb186974f86dce6c2f049a98cfeebf483f",
+  "source": {
+    "algorithm": "sha256 of sorted sha256sum lines with LF endings",
+    "files": [
+      "examples/spatial/index.html",
+      "examples/spatial/references.js",
+      "examples/spatial/verify.mjs",
+      "kits/catalog.js",
+      "kits/render/graphics-language-kit/index.js",
+      "kits/render/graphics-language-kit/spatial/index.js",
+      "kits/render/graphics-language-kit/spatial/languages.js",
+      "kits/render/graphics-language-kit/spatial/material.js",
+      "kits/render/graphics-language-kit/spatial/webgl.js",
+      "kits/render/graphics-language-kit/tests/spatial-material.mjs",
+      "kits/render/graphics-language-kit/tests/spatial-parity.py",
+      "kits/render/graphics-language-kit/tests/spatial-vectors.mjs",
+      "kits/simulation/spatial/compute.js",
+      "kits/simulation/spatial/environment.js",
+      "kits/simulation/spatial/factory.js",
+      "kits/simulation/spatial/index.js",
+      "kits/simulation/spatial/manifest.js",
+      "src/core-domains/render/shader/kits/shader-contract-kit/index.js",
+      "src/core-domains/spatial/distance/kits/distance-kit/index.js",
+      "src/core-domains/spatial/distance/kits/distance-kit/kit.manifest.js",
+      "src/core-domains/spatial/distance/operations.js",
+      "src/core-domains/spatial/distance/subdomain.manifest.js",
+      "src/core-domains/spatial/distortion/kits/distortion-kit/index.js",
+      "src/core-domains/spatial/distortion/kits/distortion-kit/kit.manifest.js",
+      "src/core-domains/spatial/distortion/operations.js",
+      "src/core-domains/spatial/distortion/subdomain.manifest.js",
+      "src/core-domains/spatial/domain.manifest.js",
+      "src/core-domains/spatial/expression.js",
+      "src/core-domains/spatial/field/kits/field-kit/index.js",
+      "src/core-domains/spatial/field/kits/field-kit/kit.manifest.js",
+      "src/core-domains/spatial/field/operations.js",
+      "src/core-domains/spatial/field/subdomain.manifest.js",
+      "src/core-domains/spatial/fractal/kits/fractal-kit/index.js",
+      "src/core-domains/spatial/fractal/kits/fractal-kit/kit.manifest.js",
+      "src/core-domains/spatial/fractal/operations.js",
+      "src/core-domains/spatial/fractal/subdomain.manifest.js",
+      "src/core-domains/spatial/index.js",
+      "src/core-domains/spatial/kits/angle-math-kit.js",
+      "src/core-domains/spatial/kits/quaternion-math-kit.js",
+      "src/core-domains/spatial/kits/spatial-kit/index.js",
+      "src/core-domains/spatial/kits/transform-math-kit.js",
+      "src/core-domains/spatial/kits/vector-math-kit.js",
+      "src/core-domains/spatial/layout/kits/layout-kit/contracts.js",
+      "src/core-domains/spatial/layout/kits/layout-kit/index.js",
+      "src/core-domains/spatial/layout/kits/layout-kit/kit.manifest.js",
+      "src/core-domains/spatial/layout/kits/layout-kit/resolve.js",
+      "src/core-domains/spatial/layout/subdomain.manifest.js",
+      "src/core-domains/spatial/noise/kits/noise-kit/index.js",
+      "src/core-domains/spatial/noise/kits/noise-kit/kit.manifest.js",
+      "src/core-domains/spatial/noise/operations.js",
+      "src/core-domains/spatial/noise/subdomain.manifest.js",
+      "src/core-domains/spatial/procedural.js",
+      "src/core-domains/spatial/sampling/kits/sampling-kit/index.js",
+      "src/core-domains/spatial/sampling/kits/sampling-kit/kit.manifest.js",
+      "src/core-domains/spatial/sampling/operations.js",
+      "src/core-domains/spatial/sampling/subdomain.manifest.js",
+      "src/core-domains/spatial/scale/index.js",
+      "src/core-domains/spatial/scale/kits/spatial-scale-kit/contracts.js",
+      "src/core-domains/spatial/scale/kits/spatial-scale-kit/index.js",
+      "src/core-domains/spatial/scale/kits/spatial-scale-kit/kit.manifest.js",
+      "src/core-domains/spatial/scale/kits/spatial-scale-kit/services.js",
+      "src/core-domains/spatial/scale/kits/spatial-scale-kit/state.js",
+      "src/core-domains/spatial/scale/subdomain.manifest.js",
+      "src/core-domains/spatial/tests/procedural.mjs",
+      "src/core-domains/spatial/tests/spatial-layout.mjs",
+      "src/core-domains/spatial/tests/spatial-scale-restoration.mjs",
+      "src/core-domains/spatial/validation.js",
+      "src/core-domains/world/generation/kits/procedural-generation-kit/index.js",
+      "tests/spatial-consumers.mjs",
+      "tests/spatial-providers.mjs",
+      "tests/spatial-qualification.mjs"
+    ],
+    "digest": "e7b0f4f8072117f781fdce353a0961badf9ba0e2733a3fd9010b4be345b7e4dd"
+  },
+  "engine": {
+    "testRunner": "node tests/run-all.mjs",
+    "smokeTestsPassed": 156,
+    "manifestKits": 543,
+    "generatedChecksPassed": [
+      "core:check",
+      "core:contracts",
+      "test:surface:check",
+      "authoring:check",
+      "ownership:check",
+      "protokits:check",
+      "migrations:check",
+      "release:manifest:check",
+      "boundaries:check",
+      "guide:check"
+    ],
+    "guidePdfPagesChecked": 247
+  },
+  "checks": [
+    "src/core-domains/spatial/tests/procedural.mjs",
+    "tests/spatial-consumers.mjs",
+    "tests/spatial-providers.mjs",
+    "tests/spatial-qualification.mjs",
+    "examples/spatial/verify.mjs",
+    "kits/render/graphics-language-kit/tests/spatial-parity.py"
+  ],
+  "graphics": {
+    "scope": "Software rendering on Chromium WebGL2 SwiftShader and Vulkan llvmpipe. HLSL compiled by glslang 12 to SPIR-V and executed through wgpu. No physical GPU or engine import certification.",
+    "absoluteTolerance": 0.0001,
+    "languageProbes": {
+      "cases": 25,
+      "samples": 1600,
+      "maxAbsoluteError": {
+        "glsl": 9.550474587172175e-06,
+        "hlsl": 9.550474587172175e-06,
+        "wgsl": 9.550474587172175e-06
+      },
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)"
+    },
+    "compute": {
+      "delta": 4.011170896961458e-07,
+      "count": 1053,
+      "cpu": "javascript-compute",
+      "gpu": "spatial-webgl2"
+    },
+    "fragmentStagesCompiled": [
+      "Molten Crystal GLSL ES 3.00",
+      "Molten Crystal HLSL"
+    ],
+    "inspected": [
+      "Volcanic island",
+      "Molten Crystal",
+      "21 noise and dimension slices"
+    ]
+  },
+  "qualification": {
+    "scope": "Cumulative candidate checkpoints, independent receipt reconstruction and SHA-256 of quantized 8x8 probe tiles. No asset approvals.",
+    "referenceExpressions": 10,
+    "curated": 30,
+    "curatedDigest": "1101c723b958244634d61d56a92e5dfc642ae64056db7cbc58105b4dae509601",
+    "island": {
+      "ocean": 2034,
+      "cloud": 1501,
+      "coast": 488,
+      "basalt": 2883,
+      "crystal": 1050,
+      "lava": 412,
+      "smoke": 412,
+      "cave": 103,
+      "ash": 113
+    },
+    "recordsSha256": "98ef4a0d3a6e75733f9aa002b0261a90bce27938bec8ced9869ea643e3f84f97",
+    "identicalReceiptBytes": true,
+    "measurements": "Node 24.24, median of three fills per shape. Counted allocation refers to the reused Float64 result buffer. Per-point temporary object allocations are excluded. Peak RSS covers the entire process. The adaptive cache is local to one traversal.",
+    "passes": [
+      {
+        "reference": 10,
+        "bench": [
+          {
+            "shape": [
+              256,
+              256
+            ],
+            "samplesPerSecond": 1708356,
+            "nsPerPoint": 585,
+            "bytes": 524288,
+            "resultAllocations": 1,
+            "trials": 3,
+            "depth": 1,
+            "cost": 4
+          },
+          {
+            "shape": [
+              512,
+              512
+            ],
+            "samplesPerSecond": 1630941,
+            "nsPerPoint": 613,
+            "bytes": 2097152,
+            "resultAllocations": 1,
+            "trials": 3,
+            "depth": 1,
+            "cost": 4
+          },
+          {
+            "shape": [
+              1024,
+              1024
+            ],
+            "samplesPerSecond": 1319633,
+            "nsPerPoint": 758,
+            "bytes": 8388608,
+            "resultAllocations": 1,
+            "trials": 3,
+            "depth": 1,
+            "cost": 4
+          },
+          {
+            "shape": [
+              64,
+              64,
+              32
+            ],
+            "samplesPerSecond": 927571,
+            "nsPerPoint": 1078,
+            "bytes": 1048576,
+            "resultAllocations": 1,
+            "trials": 3,
+            "depth": 1,
+            "cost": 8
+          }
+        ],
+        "cacheHitRate": 0.6940913327120224,
+        "checkpoints": [
+          {
+            "count": 100,
+            "distinct": 100,
+            "distinctQuantizedTiles": 100,
+            "seconds": 0.24,
+            "heap": 16423624,
+            "peakRssKiB": 296112
+          },
+          {
+            "count": 1000,
+            "distinct": 1000,
+            "distinctQuantizedTiles": 1000,
+            "seconds": 2.4,
+            "heap": 16925000,
+            "peakRssKiB": 296112
+          },
+          {
+            "count": 10000,
+            "distinct": 10000,
+            "distinctQuantizedTiles": 10000,
+            "seconds": 18.69,
+            "heap": 19013864,
+            "peakRssKiB": 296112
+          }
+        ]
+      },
+      {
+        "reference": 10,
+        "bench": [
+          {
+            "shape": [
+              256,
+              256
+            ],
+            "samplesPerSecond": 1282871,
+            "nsPerPoint": 780,
+            "bytes": 524288,
+            "resultAllocations": 1,
+            "trials": 3,
+            "depth": 1,
+            "cost": 4
+          },
+          {
+            "shape": [
+              512,
+              512
+            ],
+            "samplesPerSecond": 1453639,
+            "nsPerPoint": 688,
+            "bytes": 2097152,
+            "resultAllocations": 1,
+            "trials": 3,
+            "depth": 1,
+            "cost": 4
+          },
+          {
+            "shape": [
+              1024,
+              1024
+            ],
+            "samplesPerSecond": 1362380,
+            "nsPerPoint": 734,
+            "bytes": 8388608,
+            "resultAllocations": 1,
+            "trials": 3,
+            "depth": 1,
+            "cost": 4
+          },
+          {
+            "shape": [
+              64,
+              64,
+              32
+            ],
+            "samplesPerSecond": 1274073,
+            "nsPerPoint": 785,
+            "bytes": 1048576,
+            "resultAllocations": 1,
+            "trials": 3,
+            "depth": 1,
+            "cost": 8
+          }
+        ],
+        "cacheHitRate": 0.6940913327120224,
+        "checkpoints": [
+          {
+            "count": 100,
+            "distinct": 100,
+            "distinctQuantizedTiles": 100,
+            "seconds": 0.18,
+            "heap": 16419584,
+            "peakRssKiB": 295928
+          },
+          {
+            "count": 1000,
+            "distinct": 1000,
+            "distinctQuantizedTiles": 1000,
+            "seconds": 1.93,
+            "heap": 16923272,
+            "peakRssKiB": 295928
+          },
+          {
+            "count": 10000,
+            "distinct": 10000,
+            "distinctQuantizedTiles": 10000,
+            "seconds": 19.46,
+            "heap": 19010136,
+            "peakRssKiB": 295928
+          }
+        ]
+      }
+    ]
+  }
+}

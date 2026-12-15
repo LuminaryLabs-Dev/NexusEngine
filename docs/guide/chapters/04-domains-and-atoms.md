@@ -122,3 +122,27 @@ Use capability tokens for behavior dependencies and Domain paths for semantic pr
 ## Public Imports
 
 Only generated package exports are public. Production code does not import private files from sibling Domains. Cross-Domain collaboration goes through a public subpath or an explicit adapter.
+
+## Procedural Spatial expressions
+
+Use `createProceduralSpatialDomain()` from `nexusengine/domains/spatial` in place of the single Spatial contract when installing the six procedural kits together. The plain contract remains available for transform-only clients. The same package exports the stateless `spatial` API for tools.
+
+| Capability | Public calls | Result |
+| --- | --- | --- |
+| Noise | `noise.perlin`, `noise.worley` | Seeded point functions |
+| Fractal | `fractal.fbm`, `fractal.ridged` | Multiscale scalar functions |
+| Distance | `distance.sphere`, `distance.union` | Classified surface queries |
+| Distortion | `distortion.warp`, `distortion.repeat` | Remapped coordinates |
+| Field | `field.vector`, `field.gradient` | Composable vector functions |
+| Sampling | `sampling.grid`, `sampling.stream` | Bounded arrays and chunks |
+
+```js
+import { spatial } from "nexusengine/domains/spatial";
+const source = spatial.noise.perlin({ seed: 48271, dimensions: 3 });
+const ridge = spatial.fractal.fbm({ source, frequency: 0.004, octaves: 6 });
+const saved = ridge.serialize();
+const terrain = spatial.restore(saved);
+const elevation = terrain.sample(-4, 2, 9);
+```
+
+Use a new ID with `fork` to retain the original hash and version as parent provenance. Rebuild with `restore` to validate a serialized graph. Select the optional Graphics Language adapters for source generation and the Spatial simulation adapters for dispatch, replay and terrain. See the repository document `docs/PROCEDURAL-SPATIAL.md` for supported operations, precision limits and provider examples.

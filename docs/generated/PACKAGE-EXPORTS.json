@@ -604,8 +604,14 @@
     "./domains/spatial": "./src/core-domains/spatial/index.js",
     "./domains/spatial/angle-math": "./src/core-domains/spatial/kits/angle-math-kit.js",
     "./domains/spatial/contracts": "./src/core-domains/spatial/kits/spatial-kit/index.js",
+    "./domains/spatial/distance": "./src/core-domains/spatial/distance/kits/distance-kit/index.js",
+    "./domains/spatial/distortion": "./src/core-domains/spatial/distortion/kits/distortion-kit/index.js",
+    "./domains/spatial/field": "./src/core-domains/spatial/field/kits/field-kit/index.js",
+    "./domains/spatial/fractal": "./src/core-domains/spatial/fractal/kits/fractal-kit/index.js",
     "./domains/spatial/layout": "./src/core-domains/spatial/layout/kits/layout-kit/index.js",
+    "./domains/spatial/noise": "./src/core-domains/spatial/noise/kits/noise-kit/index.js",
     "./domains/spatial/quaternion-math": "./src/core-domains/spatial/kits/quaternion-math-kit.js",
+    "./domains/spatial/sampling": "./src/core-domains/spatial/sampling/kits/sampling-kit/index.js",
     "./domains/spatial/scale": "./src/core-domains/spatial/scale/kits/spatial-scale-kit/index.js",
     "./domains/spatial/transform-math": "./src/core-domains/spatial/kits/transform-math-kit.js",
     "./domains/spatial/vector-math": "./src/core-domains/spatial/kits/vector-math-kit.js",
@@ -653,9 +659,10 @@
     "./kits/simulation/configured-scene-runtime/composition": "./kits/simulation/configured-scene-runtime-kit/composition.js",
     "./kits/simulation/configured-scene-runtime/export": "./kits/simulation/configured-scene-runtime-kit/export.js",
     "./kits/simulation/configured-scene-runtime/project": "./kits/simulation/configured-scene-runtime-kit/project.js",
+    "./kits/simulation/spatial": "./kits/simulation/spatial/index.js",
     "./release": "./src/release.js",
     "./runtime-kit": "./src/runtime-kit.js"
   },
-  "registryHash": "709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839",
+  "registryHash": "62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147",
   "schema": "nexusengine.package-exports/1"
 }

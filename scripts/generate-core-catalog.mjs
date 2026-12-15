@@ -32,6 +32,7 @@ const fixedPackageExports = Object.freeze({
   "./domains/manifest": "./src/core-domains/domain-manifest.js",
   "./domains/render/graphics-language": "./kits/render/graphics-language-kit/index.js",
   "./kits": "./kits/catalog.js",
+  "./kits/simulation/spatial": "./kits/simulation/spatial/index.js",
   "./kits/simulation/configured-scene-runtime": "./kits/simulation/configured-scene-runtime-kit/index.js",
   "./kits/simulation/configured-scene-runtime/project": "./kits/simulation/configured-scene-runtime-kit/project.js",
   "./kits/simulation/configured-scene-runtime/composition": "./kits/simulation/configured-scene-runtime-kit/composition.js",

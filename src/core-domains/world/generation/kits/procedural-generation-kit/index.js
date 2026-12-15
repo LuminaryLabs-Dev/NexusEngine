@@ -22,8 +22,19 @@ export function createProceduralGenerationKit(config = {}) {
     initialState: createProceduralGenerationState(config),
     eventNames: ["configured", "updated", "reset", "snapshotLoaded", "proceduralGenerated"],
     events: { ProceduralGenerated },
-    createApi({ baseApi }) {
-      return createProceduralGenerationServices(baseApi);
+    createApi({ baseApi, engine }) {
+      return {
+        ...createProceduralGenerationServices(baseApi),
+        sampleHeightfield(definition, { shape, ...options }) {
+          const spatial = engine.n.spatial;
+          if (!spatial?.restore || !spatial.sampling) throw new Error("Install procedural Spatial for heightfields");
+          const expression = spatial.restore(definition);
+          if (expression.descriptor.dimensions !== 2 || expression.descriptor.output !== "scalar") {
+            throw new TypeError("Heightfields require scalar two-dimensional expressions");
+          }
+          return spatial.sampling.grid(expression, shape, options);
+        }
+      };
     },
     metadata: { rendererAgnostic: true, deterministic: true, historicalSource: "src/procedural-kit.js@a9adca5" }
   });

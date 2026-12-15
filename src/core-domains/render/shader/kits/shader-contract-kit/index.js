@@ -4,8 +4,17 @@ import { RENDER_SHADER_STAGES, normalizeShaderContractSnapshot, shaderContract }
 export { RENDER_SHADER_CONTRACT_SCHEMA, RENDER_SHADER_STAGES, shaderContract } from "./contracts.js";
 
 export function createShaderContractKit(config = {}) {
+  const adapters = new Map(Object.entries(config.providers ?? {}));
+  const slots = [];
+  for (const [name, provider] of adapters) {
+    if (name !== provider?.id || !provider.version || typeof provider.generate !== "function") {
+      throw new TypeError("Invalid shader language provider " + name);
+    }
+    slots.push({id: name, version: provider.version});
+  }
   return createDomainKit({
     ...config,
+    ...(slots.length ? { config: { ...config.config, shaderProviders: slots } } : {}),
     manifestId: "shader-contract-kit",
     id: config.id ?? "shader-contract-kit",
     domain: "render-shader-contract",
@@ -22,6 +31,12 @@ export function createShaderContractKit(config = {}) {
       return {
         ...baseApi,
         getContract: shaderContract,
+        listProviders: () => slots.map(slot => ({ ...slot })),
+        generate(request) {
+          const adapter = adapters.get(request?.provider);
+          if (!adapter) throw new TypeError("Missing shader provider " + request?.provider);
+          return adapter.generate(request);
+        },
         listStages() {
           return [...RENDER_SHADER_STAGES];
         },

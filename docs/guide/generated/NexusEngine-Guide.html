@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.5</strong><br>
-      Core registry SHA-256: 709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839<br>
-      Guide content SHA-256: eacae992c63a9566157875fc2e2b31c0438a68c8a5c536e0d38461d75552c2d6<br><br>
+      Core registry SHA-256: 62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147<br>
+      Guide content SHA-256: f1ca10f0f8e5770c489676d681e08bda2cff173e48548a641f82f2e8a0b72b26<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -366,6 +366,55 @@ cross-Domain effects.</p>
 <p>Use capability tokens for behavior dependencies and Domain paths for semantic presence. Requirements must describe what the atom consumes; providers list what they supply. Composition rejects missing providers, cycles, identity collisions, and changed content.</p>
 <h2>Public Imports</h2>
 <p>Only generated package exports are public. Production code does not import private files from sibling Domains. Cross-Domain collaboration goes through a public subpath or an explicit adapter.</p>
+<h2>Procedural Spatial expressions</h2>
+<p>Use <code>createProceduralSpatialDomain()</code> from <code>nexusengine/domains/spatial</code> in place of the single Spatial contract when installing the six procedural kits together. The plain contract remains available for transform-only clients. The same package exports the stateless <code>spatial</code> API for tools.</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Public calls</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Noise</td>
+<td><code>noise.perlin</code>, <code>noise.worley</code></td>
+<td>Seeded point functions</td>
+</tr>
+<tr>
+<td>Fractal</td>
+<td><code>fractal.fbm</code>, <code>fractal.ridged</code></td>
+<td>Multiscale scalar functions</td>
+</tr>
+<tr>
+<td>Distance</td>
+<td><code>distance.sphere</code>, <code>distance.union</code></td>
+<td>Classified surface queries</td>
+</tr>
+<tr>
+<td>Distortion</td>
+<td><code>distortion.warp</code>, <code>distortion.repeat</code></td>
+<td>Remapped coordinates</td>
+</tr>
+<tr>
+<td>Field</td>
+<td><code>field.vector</code>, <code>field.gradient</code></td>
+<td>Composable vector functions</td>
+</tr>
+<tr>
+<td>Sampling</td>
+<td><code>sampling.grid</code>, <code>sampling.stream</code></td>
+<td>Bounded arrays and chunks</td>
+</tr>
+</tbody></table>
+<pre><code class="language-js">import { spatial } from &quot;nexusengine/domains/spatial&quot;;
+const source = spatial.noise.perlin({ seed: 48271, dimensions: 3 });
+const ridge = spatial.fractal.fbm({ source, frequency: 0.004, octaves: 6 });
+const saved = ridge.serialize();
+const terrain = spatial.restore(saved);
+const elevation = terrain.sample(-4, 2, 9);
+</code></pre>
+<p>Use a new ID with <code>fork</code> to retain the original hash and version as parent provenance. Rebuild with <code>restore</code> to validate a serialized graph. Select the optional Graphics Language adapters for source generation and the Spatial simulation adapters for dispatch, replay and terrain. See the repository document <code>docs/PROCEDURAL-SPATIAL.md</code> for supported operations, precision limits and provider examples.</p>
 
     </article>
 
@@ -1469,7 +1518,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839</code></p>
+<p>Registry SHA-256: <code>62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1679,6 +1728,12 @@ npm pack --dry-run --json
 <li><code>n:simulation:progression:lifecycle</code>: Own prerequisite-gated lifecycle timing, completion, and portable effect descriptors.</li>
 <li><code>n:spatial</code>: Own renderer-neutral transforms, coordinate spaces, bounds, zones, distance queries, and deterministic spatial math.</li>
 <li><code>n:spatial:scale</code>: Own subject scale, scale anchors, proximity bands, and deterministic scale queries.</li>
+<li><code>n:spatial:noise</code>: Seeded lattice, simplex and cellular noise.</li>
+<li><code>n:spatial:fractal</code>: Weighted multiscale scalar compositions.</li>
+<li><code>n:spatial:distance</code>: Classified distance primitives and constructive operations.</li>
+<li><code>n:spatial:distortion</code>: Coordinate mappings and domain deformation.</li>
+<li><code>n:spatial:field</code>: Scalar and vector fields and differential operators.</li>
+<li><code>n:spatial:sampling</code>: Bounded point, grid, volume and stream sampling.</li>
 <li><code>n:spatial:layout</code>: Own optional layout descriptions and deterministic placement of existing items in screen or world coordinate spaces.</li>
 <li><code>n:world</code>: Own world identity, cells, partitions, surfaces, deterministic assembly, and world state receipts.</li>
 <li><code>n:world:scene</code>: Own host-neutral scene identity, lifecycle, transition, binding descriptors, and scene snapshots.</li>
@@ -1705,7 +1760,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839</code></p>
+<p>Registry SHA-256: <code>62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147</code></p>
 <table>
 <thead>
 <tr>
@@ -2755,6 +2810,36 @@ npm pack --dry-run --json
 <td>-</td>
 </tr>
 <tr>
+<td><code>n:spatial:noise</code></td>
+<td><code>n:spatial</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:spatial:fractal</code></td>
+<td><code>n:spatial</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:spatial:distance</code></td>
+<td><code>n:spatial</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:spatial:distortion</code></td>
+<td><code>n:spatial</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:spatial:field</code></td>
+<td><code>n:spatial</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:spatial:sampling</code></td>
+<td><code>n:spatial</code></td>
+<td>-</td>
+</tr>
+<tr>
 <td><code>n:spatial:layout</code></td>
 <td><code>n:spatial</code></td>
 <td>-</td>
@@ -2857,7 +2942,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839</code></p>
+<p>Registry SHA-256: <code>62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -4114,6 +4199,42 @@ npm pack --dry-run --json
 <td><code>n:spatial:scale</code></td>
 <td><code>n:spatial</code></td>
 <td>Own subject scale, scale anchors, proximity bands, and deterministic scale queries.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:spatial:noise</code></td>
+<td><code>n:spatial</code></td>
+<td>Seeded lattice, simplex and cellular noise.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:spatial:fractal</code></td>
+<td><code>n:spatial</code></td>
+<td>Weighted multiscale scalar compositions.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:spatial:distance</code></td>
+<td><code>n:spatial</code></td>
+<td>Classified distance primitives and constructive operations.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:spatial:distortion</code></td>
+<td><code>n:spatial</code></td>
+<td>Coordinate mappings and domain deformation.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:spatial:field</code></td>
+<td><code>n:spatial</code></td>
+<td>Scalar and vector fields and differential operators.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:spatial:sampling</code></td>
+<td><code>n:spatial</code></td>
+<td>Bounded point, grid, volume and stream sampling.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -7344,6 +7465,42 @@ npm pack --dry-run --json
 <td>Manage deterministic subject scale, scale anchors, proximity bands, and scale transitions.</td>
 </tr>
 <tr>
+<td><code>spatial-noise-kit</code></td>
+<td><code>n:spatial:noise</code></td>
+<td><code>nexusengine/domains/spatial/noise</code></td>
+<td>Seeded lattice, simplex and cellular noise.</td>
+</tr>
+<tr>
+<td><code>spatial-fractal-kit</code></td>
+<td><code>n:spatial:fractal</code></td>
+<td><code>nexusengine/domains/spatial/fractal</code></td>
+<td>Weighted multiscale scalar compositions.</td>
+</tr>
+<tr>
+<td><code>spatial-distance-kit</code></td>
+<td><code>n:spatial:distance</code></td>
+<td><code>nexusengine/domains/spatial/distance</code></td>
+<td>Classified distance primitives and constructive operations.</td>
+</tr>
+<tr>
+<td><code>spatial-distortion-kit</code></td>
+<td><code>n:spatial:distortion</code></td>
+<td><code>nexusengine/domains/spatial/distortion</code></td>
+<td>Coordinate mappings and domain deformation.</td>
+</tr>
+<tr>
+<td><code>spatial-field-kit</code></td>
+<td><code>n:spatial:field</code></td>
+<td><code>nexusengine/domains/spatial/field</code></td>
+<td>Scalar and vector fields and differential operators.</td>
+</tr>
+<tr>
+<td><code>spatial-sampling-kit</code></td>
+<td><code>n:spatial:sampling</code></td>
+<td><code>nexusengine/domains/spatial/sampling</code></td>
+<td>Bounded point, grid, volume and stream sampling.</td>
+</tr>
+<tr>
 <td><code>spatial-layout-kit</code></td>
 <td><code>n:spatial:layout</code></td>
 <td><code>nexusengine/domains/spatial/layout</code></td>
@@ -7471,13 +7628,13 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839</code></p>
+<p>Registry SHA-256: <code>62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147</code></p>
 <ul>
-<li>Source modules: 1922</li>
-<li>Manifest-proven public atoms: 537</li>
-<li>Manifest-owned internal modules: 1301</li>
+<li>Source modules: 1958</li>
+<li>Manifest-proven public atoms: 543</li>
+<li>Manifest-owned internal modules: 1322</li>
 <li>Root contract modules: 32</li>
-<li>Optional provider modules: 52</li>
+<li>Optional provider modules: 61</li>
 <li>Unreviewed modules: 0</li>
 <li>Violations: 0</li>
 </ul>
@@ -7731,6 +7888,30 @@ npm pack --dry-run --json
 <td>NexusEngine optional Graphics Language Kit</td>
 </tr>
 <tr>
+<td><code>kits/render/graphics-language-kit/spatial/index.js</code></td>
+<td><code>n:render</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Graphics Language Kit</td>
+</tr>
+<tr>
+<td><code>kits/render/graphics-language-kit/spatial/languages.js</code></td>
+<td><code>n:render</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Graphics Language Kit</td>
+</tr>
+<tr>
+<td><code>kits/render/graphics-language-kit/spatial/material.js</code></td>
+<td><code>n:render</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Graphics Language Kit</td>
+</tr>
+<tr>
+<td><code>kits/render/graphics-language-kit/spatial/webgl.js</code></td>
+<td><code>n:render</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Graphics Language Kit</td>
+</tr>
+<tr>
 <td><code>kits/simulation/configured-scene-runtime-kit/asset-library.js</code></td>
 <td><code>n:simulation</code></td>
 <td>optional-provider-kit</td>
@@ -7801,6 +7982,36 @@ npm pack --dry-run --json
 <td><code>n:simulation</code></td>
 <td>optional-provider-kit</td>
 <td>NexusEngine optional Configured scene runtime Kit</td>
+</tr>
+<tr>
+<td><code>kits/simulation/spatial/compute.js</code></td>
+<td><code>n:simulation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Spatial simulation adapters</td>
+</tr>
+<tr>
+<td><code>kits/simulation/spatial/environment.js</code></td>
+<td><code>n:simulation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Spatial simulation adapters</td>
+</tr>
+<tr>
+<td><code>kits/simulation/spatial/factory.js</code></td>
+<td><code>n:simulation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Spatial simulation adapters</td>
+</tr>
+<tr>
+<td><code>kits/simulation/spatial/index.js</code></td>
+<td><code>n:simulation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Spatial simulation adapters</td>
+</tr>
+<tr>
+<td><code>kits/simulation/spatial/manifest.js</code></td>
+<td><code>n:simulation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Spatial simulation adapters</td>
 </tr>
 <tr>
 <td><code>src/adapters/node/agent-cli.js</code></td>
@@ -18063,7 +18274,109 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/spatial/distance/kits/distance-kit/index.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/distance/kits/distance-kit/kit.manifest.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/distance/operations.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/distance/subdomain.manifest.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/distortion/kits/distortion-kit/index.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/distortion/kits/distortion-kit/kit.manifest.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/distortion/operations.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/distortion/subdomain.manifest.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/spatial/domain.manifest.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/expression.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/field/kits/field-kit/index.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/field/kits/field-kit/kit.manifest.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/field/operations.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/field/subdomain.manifest.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/fractal/kits/fractal-kit/index.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/fractal/kits/fractal-kit/kit.manifest.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/fractal/operations.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/fractal/subdomain.manifest.js</code></td>
 <td><code>n:spatial</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -18135,6 +18448,60 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/spatial/noise/kits/noise-kit/index.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/noise/kits/noise-kit/kit.manifest.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/noise/operations.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/noise/subdomain.manifest.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/procedural.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/sampling/kits/sampling-kit/index.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/sampling/kits/sampling-kit/kit.manifest.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/sampling/operations.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/sampling/subdomain.manifest.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/spatial/scale/index.js</code></td>
 <td><code>n:spatial</code></td>
 <td>manifest-owned-internal</td>
@@ -18172,6 +18539,12 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/spatial/scale/subdomain.manifest.js</code></td>
+<td><code>n:spatial</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/spatial/validation.js</code></td>
 <td><code>n:spatial</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>

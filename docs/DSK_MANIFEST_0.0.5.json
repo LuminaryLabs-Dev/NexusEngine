@@ -5,15 +5,15 @@
   "stability": "stable-candidate",
   "generatedBy": "scripts/generate-dsk-manifest.mjs",
   "registrySchema": "nexusengine.composition-registry/3",
-  "registryHash": "sha256:709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839",
-  "compositionRegistryHash": "sha256:5bd5e246a24f241a3e1a782d4b9e2446609bac265a8e708daec0146ab296ef61",
+  "registryHash": "sha256:62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147",
+  "compositionRegistryHash": "sha256:11e604da69cba9a673691c121282692af9565224ca6d96f679ff0a0d153b02eb",
   "sources": [
     {
       "registryId": "nexusengine-core",
       "package": "nexusengine",
       "version": "0.0.5",
-      "sourceCommit": "builtin:709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839",
-      "integrity": "sha256:709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839",
+      "sourceCommit": "builtin:62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147",
+      "integrity": "sha256:62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147",
       "status": "available",
       "environments": [
         "browser",
@@ -6501,6 +6501,64 @@
       }
     },
     {
+      "id": "spatial-distance-domain",
+      "domainPath": "n:spatial:distance",
+      "parentDomainPath": "n:spatial",
+      "label": "Spatial Distance",
+      "status": "stable-candidate",
+      "responsibility": "Classified distance primitives and constructive operations.",
+      "ownedMeaning": [
+        "classified distance primitives and constructive operations"
+      ],
+      "forbiddenResponsibilities": [
+        "asset production",
+        "renderer execution"
+      ],
+      "requires": [
+        "n:spatial"
+      ],
+      "provides": [
+        "n:spatial:distance"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "spatial-distortion-domain",
+      "domainPath": "n:spatial:distortion",
+      "parentDomainPath": "n:spatial",
+      "label": "Spatial Distortion",
+      "status": "stable-candidate",
+      "responsibility": "Coordinate mappings and domain deformation.",
+      "ownedMeaning": [
+        "coordinate mappings and domain deformation"
+      ],
+      "forbiddenResponsibilities": [
+        "asset production",
+        "renderer execution"
+      ],
+      "requires": [
+        "n:spatial"
+      ],
+      "provides": [
+        "n:spatial:distortion"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
       "id": "spatial-domain",
       "domainPath": "n:spatial",
       "parentDomainPath": null,
@@ -6535,6 +6593,64 @@
       }
     },
     {
+      "id": "spatial-field-domain",
+      "domainPath": "n:spatial:field",
+      "parentDomainPath": "n:spatial",
+      "label": "Spatial Field",
+      "status": "stable-candidate",
+      "responsibility": "Scalar and vector fields and differential operators.",
+      "ownedMeaning": [
+        "scalar and vector fields and differential operators"
+      ],
+      "forbiddenResponsibilities": [
+        "asset production",
+        "renderer execution"
+      ],
+      "requires": [
+        "n:spatial"
+      ],
+      "provides": [
+        "n:spatial:field"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "spatial-fractal-domain",
+      "domainPath": "n:spatial:fractal",
+      "parentDomainPath": "n:spatial",
+      "label": "Spatial Fractal",
+      "status": "stable-candidate",
+      "responsibility": "Weighted multiscale scalar compositions.",
+      "ownedMeaning": [
+        "weighted multiscale scalar compositions"
+      ],
+      "forbiddenResponsibilities": [
+        "asset production",
+        "renderer execution"
+      ],
+      "requires": [
+        "n:spatial"
+      ],
+      "provides": [
+        "n:spatial:fractal"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
       "id": "spatial-layout-domain",
       "domainPath": "n:spatial:layout",
       "parentDomainPath": "n:spatial",
@@ -6558,6 +6674,64 @@
       ],
       "provides": [
         "n:spatial:layout"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "spatial-noise-domain",
+      "domainPath": "n:spatial:noise",
+      "parentDomainPath": "n:spatial",
+      "label": "Spatial Noise",
+      "status": "stable-candidate",
+      "responsibility": "Seeded lattice, simplex and cellular noise.",
+      "ownedMeaning": [
+        "seeded lattice, simplex and cellular noise"
+      ],
+      "forbiddenResponsibilities": [
+        "asset production",
+        "renderer execution"
+      ],
+      "requires": [
+        "n:spatial"
+      ],
+      "provides": [
+        "n:spatial:noise"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "spatial-sampling-domain",
+      "domainPath": "n:spatial:sampling",
+      "parentDomainPath": "n:spatial",
+      "label": "Spatial Sampling",
+      "status": "stable-candidate",
+      "responsibility": "Bounded point, grid, volume and stream sampling.",
+      "ownedMeaning": [
+        "bounded point, grid, volume and stream sampling"
+      ],
+      "forbiddenResponsibilities": [
+        "asset production",
+        "renderer execution"
+      ],
+      "requires": [
+        "n:spatial"
+      ],
+      "provides": [
+        "n:spatial:sampling"
       ],
       "settingsSchema": {
         "type": "object",
@@ -42521,6 +42695,302 @@
       }
     },
     {
+      "id": "spatial-distance-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Classified distance primitives and constructive operations.",
+      "domainPath": "n:spatial:distance",
+      "parentDomainPath": "n:spatial",
+      "apiName": "spatialDistance",
+      "apiVisibility": "public",
+      "requires": [
+        "n:spatial"
+      ],
+      "provides": [
+        "n:spatial:distance"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/spatial/distance",
+        "exportName": "createSpatialDistanceKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "src/core-domains/spatial/tests/procedural.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "spatial-distance-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "spatial-distance-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "spatial-distortion-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Coordinate mappings and domain deformation.",
+      "domainPath": "n:spatial:distortion",
+      "parentDomainPath": "n:spatial",
+      "apiName": "spatialDistortion",
+      "apiVisibility": "public",
+      "requires": [
+        "n:spatial"
+      ],
+      "provides": [
+        "n:spatial:distortion"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/spatial/distortion",
+        "exportName": "createSpatialDistortionKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "src/core-domains/spatial/tests/procedural.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "spatial-distortion-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "spatial-distortion-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "spatial-field-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Scalar and vector fields and differential operators.",
+      "domainPath": "n:spatial:field",
+      "parentDomainPath": "n:spatial",
+      "apiName": "spatialField",
+      "apiVisibility": "public",
+      "requires": [
+        "n:spatial"
+      ],
+      "provides": [
+        "n:spatial:field"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/spatial/field",
+        "exportName": "createSpatialFieldKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "src/core-domains/spatial/tests/procedural.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "spatial-field-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "spatial-field-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "spatial-fractal-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Weighted multiscale scalar compositions.",
+      "domainPath": "n:spatial:fractal",
+      "parentDomainPath": "n:spatial",
+      "apiName": "spatialFractal",
+      "apiVisibility": "public",
+      "requires": [
+        "n:spatial"
+      ],
+      "provides": [
+        "n:spatial:fractal"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/spatial/fractal",
+        "exportName": "createSpatialFractalKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "src/core-domains/spatial/tests/procedural.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "spatial-fractal-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "spatial-fractal-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "spatial-layout-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -42587,6 +43057,80 @@
             },
             {
               "id": "spatial-layout-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "spatial-noise-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Seeded lattice, simplex and cellular noise.",
+      "domainPath": "n:spatial:noise",
+      "parentDomainPath": "n:spatial",
+      "apiName": "spatialNoise",
+      "apiVisibility": "public",
+      "requires": [
+        "n:spatial"
+      ],
+      "provides": [
+        "n:spatial:noise"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/spatial/noise",
+        "exportName": "createSpatialNoiseKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "src/core-domains/spatial/tests/procedural.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "spatial-noise-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "spatial-noise-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -42735,6 +43279,80 @@
             },
             {
               "id": "spatial-quaternion-math-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "spatial-sampling-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Bounded point, grid, volume and stream sampling.",
+      "domainPath": "n:spatial:sampling",
+      "parentDomainPath": "n:spatial",
+      "apiName": "spatialSampling",
+      "apiVisibility": "public",
+      "requires": [
+        "n:spatial"
+      ],
+      "provides": [
+        "n:spatial:sampling"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/spatial/sampling",
+        "exportName": "createSpatialSamplingKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "src/core-domains/spatial/tests/procedural.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "spatial-sampling-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "spatial-sampling-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true

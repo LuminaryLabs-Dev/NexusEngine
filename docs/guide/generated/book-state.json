@@ -1,8 +1,8 @@
 {
   "schema": "nexusengine.guide-book-state/1",
   "version": "0.0.5",
-  "registryHash": "709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839",
-  "contentHash": "sha256:eacae992c63a9566157875fc2e2b31c0438a68c8a5c536e0d38461d75552c2d6",
+  "registryHash": "62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147",
+  "contentHash": "sha256:f1ca10f0f8e5770c489676d681e08bda2cff173e48548a641f82f2e8a0b72b26",
   "chapters": [
     {
       "id": "start-here",
@@ -34,7 +34,7 @@
       "source": "docs/guide/chapters/04-domains-and-atoms.md",
       "googleDocTab": "04 Domains And Atoms",
       "generated": false,
-      "contentHash": "sha256:27c18f6a18db96a8670f412ec83f09eccd99008a0153d8f7f687172ab8d2b41c"
+      "contentHash": "sha256:37648fe3252c637803e34756584feeb1ee61c55feeb3d2b42e3babb116f7c35c"
     },
     {
       "id": "authoring",
@@ -130,7 +130,7 @@
       "source": "docs/guide/generated/domain-index.md",
       "googleDocTab": "A Domain Index",
       "generated": true,
-      "contentHash": "sha256:085e682b1cb1041c0242562aa95891d9294d2f385b2997561ed8592c00c08929"
+      "contentHash": "sha256:79f8ad35c0877507f6fb00889eeaebd88142fcede4fcaad3462f95a5f66f8379"
     },
     {
       "id": "dependency-table",
@@ -138,7 +138,7 @@
       "source": "docs/guide/generated/dependency-table.md",
       "googleDocTab": "B Dependencies",
       "generated": true,
-      "contentHash": "sha256:92ce0ac9cbb121de053b64c3d820d9b3ba2d915c5e9736823a67d26bdf3c3512"
+      "contentHash": "sha256:a369728366f0bae5f8b354162ef69f19e76bef840d2e1e5230368c67f2e48b7f"
     },
     {
       "id": "api-reference",
@@ -146,7 +146,7 @@
       "source": "docs/generated/API-REFERENCE.md",
       "googleDocTab": "C API Reference",
       "generated": true,
-      "contentHash": "sha256:85f8abe1a22720432c22045e605fba6e0fc3cdde7666594e312ad9221e736fb8"
+      "contentHash": "sha256:347e2d3f325f92add3e3b8282ea13d7afd35ad5dd769df5aeaea27ace886f018"
     },
     {
       "id": "ownership-ledger",
@@ -154,7 +154,7 @@
       "source": "docs/KIT-OWNERSHIP.md",
       "googleDocTab": "D Ownership",
       "generated": true,
-      "contentHash": "sha256:b0ee8ebc57b03173fe11cb48a89ac0565e41967043e28af5b9c11f1f218be864"
+      "contentHash": "sha256:dfcbfa5d12708f22dd5f267ab4abbb930f569a20296870bdc195c0220da9aaeb"
     },
     {
       "id": "restored-behavior-migration",

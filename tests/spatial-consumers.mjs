@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import {createEngine} from "nexusengine";
+import {createProceduralSpatialDomain,spatial as s} from "nexusengine/domains/spatial";
+import {createWorldDomain,createProceduralGenerationKit} from "../src/core-domains/world/index.js";
+import {createPhysicsDomain,createBodyForceKit} from "../src/core-domains/physics/index.js";
+import {spatialCompute,spatialCpuProvider} from "../kits/simulation/spatial/compute.js";
+import {spatialFactory} from "../kits/simulation/spatial/factory.js";
+import {fieldSimulation,moltenCrystal,mountainTerrain,spatialTerrain,volcanicIsland} from "../kits/simulation/spatial/environment.js";
+const engine = createEngine({kits:[...createProceduralSpatialDomain(),createWorldDomain(),createProceduralGenerationKit(),
+  ...createPhysicsDomain(),createBodyForceKit()]});
+const points = [[-2,1],[0.25,1],[2.5,3]], mountain = mountainTerrain();
+const compute = spatialCompute([]);
+await assert.rejects(compute.sample(mountain,points),/compatible/);
+compute.install(spatialCpuProvider());
+assert.equal(compute.list()[0].backend,"javascript");
+const result = await compute.sample(mountain,points,{backend:"webgpu",fallback:true,chunkSize:1});
+assert.equal(result.fallback,true);
+assert.deepEqual(result.values,s.sampling.batch(mountain,points));
+await assert.rejects(compute.sample(mountain,points,{backend:"missing"}),/compatible/);
+const abort = new AbortController();
+const pending = compute.sample(mountain,points,{signal:abort.signal,chunkSize:1});
+abort.abort();
+await assert.rejects(pending,/cancelled/);
+compute.dispose();
+await assert.rejects(compute.sample(mountain,points),/disposed/);
+const g = engine.n.proceduralGeneration;
+const island = volcanicIsland();
+for (const source of [mountain,island.fields.elevation]) {
+  const a = spatialTerrain(g,source,{resolution:8,spacing:0.1}), b = spatialTerrain(g,s.restore(source.serialize()),{resolution:8,spacing:0.1});
+  const left = a.chunk(-2,-1), right = b.chunk(-1,-1);
+  for (let j=0;j<9;j++) assert.equal(left[j*9+8],right[j*9]);
+  assert.deepEqual(left,b.chunk(-2,-1));
+  const effect = a.provider.prepareCell({world:{id:"world"},cell:{id:"cell",coordinates:[-2,-1],seed:1}});
+  assert.deepEqual(effect.descriptor.heights,Array.from(left));
+}
+assert.throws(()=>g.sampleHeightfield(island.fields.wind.descriptor,{shape:[2,2]}));
+const material = moltenCrystal();
+assert.notDeepEqual(material.sample([1,0.5,1],0),material.sample([1,0.5,1],1));
+assert.equal(island.hash,volcanicIsland().hash);
+assert.equal(island.sample(10,5).height,spatialTerrain(g,island.fields.elevation,{resolution:10}).chunk(0,0)[65]);
+const physics = fieldSimulation(island.fields.wind,{position:[0.1,0.2,0.3]});
+for(let i=0;i<60;i++) physics.advance();
+const resume = fieldSimulation(island.descriptor.wind,physics.snapshot());
+for(let i=0;i<120;i++){
+  const step = physics.advance();
+  assert.deepEqual(step,engine.n.physicsBodyForce.normalize(resume.advance()));
+}
+assert.deepEqual(physics.snapshot(),resume.snapshot());
+assert.throws(()=>fieldSimulation(volcanicIsland(1).fields.wind,physics.snapshot()),/Invalid/);
+const factory = spatialFactory("unit-revision");
+const original = await factory.manufacture(48271,{definition:island.descriptor.elevation});
+assert.deepEqual((await spatialFactory("unit-revision").replay(original)).definition,island.descriptor.elevation);
+const changed = await factory.manufacture(4,{definition:original.definition,mutate:{id:"new-island",parameters:{bias:-10}}});
+assert.equal(changed.definition.parent.hash,original.definition.hash);
+assert.notEqual(changed.definition.hash,original.definition.hash);
+await assert.rejects(spatialFactory("new-revision").replay(original),/drift/);
+await assert.rejects(factory.replay({...original,definition:changed.definition}),/drift/);
+const corrupted = structuredClone(original);
+corrupted.receipt.inputs.seed=2;
+await assert.rejects(factory.replay(corrupted),/receipt/);
+console.log("Compute, terrain, material, field replay and independent Factory reconstruction passed");
+const {installOptionalKit} = await import("nexusengine/kits");
+const adapter = await installOptionalKit(engine,"spatial-simulation",{revision:"test"});
+assert.equal(adapter.terrain(mountain).chunk(0,0)[0],mountain.sample(0,0));
+adapter.dispose();

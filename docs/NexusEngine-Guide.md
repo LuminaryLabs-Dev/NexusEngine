@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.5`<br>
-Core registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839`<br>
-Guide content SHA-256: `eacae992c63a9566157875fc2e2b31c0438a68c8a5c536e0d38461d75552c2d6`
+Core registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`<br>
+Guide content SHA-256: `f1ca10f0f8e5770c489676d681e08bda2cff173e48548a641f82f2e8a0b72b26`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -308,6 +308,30 @@ Use capability tokens for behavior dependencies and Domain paths for semantic pr
 ## Public Imports
 
 Only generated package exports are public. Production code does not import private files from sibling Domains. Cross-Domain collaboration goes through a public subpath or an explicit adapter.
+
+## Procedural Spatial expressions
+
+Use `createProceduralSpatialDomain()` from `nexusengine/domains/spatial` in place of the single Spatial contract when installing the six procedural kits together. The plain contract remains available for transform-only clients. The same package exports the stateless `spatial` API for tools.
+
+| Capability | Public calls | Result |
+| --- | --- | --- |
+| Noise | `noise.perlin`, `noise.worley` | Seeded point functions |
+| Fractal | `fractal.fbm`, `fractal.ridged` | Multiscale scalar functions |
+| Distance | `distance.sphere`, `distance.union` | Classified surface queries |
+| Distortion | `distortion.warp`, `distortion.repeat` | Remapped coordinates |
+| Field | `field.vector`, `field.gradient` | Composable vector functions |
+| Sampling | `sampling.grid`, `sampling.stream` | Bounded arrays and chunks |
+
+```js
+import { spatial } from "nexusengine/domains/spatial";
+const source = spatial.noise.perlin({ seed: 48271, dimensions: 3 });
+const ridge = spatial.fractal.fbm({ source, frequency: 0.004, octaves: 6 });
+const saved = ridge.serialize();
+const terrain = spatial.restore(saved);
+const elevation = terrain.sample(-4, 2, 9);
+```
+
+Use a new ID with `fork` to retain the original hash and version as parent provenance. Rebuild with `restore` to validate a serialized graph. Select the optional Graphics Language adapters for source generation and the Spatial simulation adapters for dispatch, replay and terrain. See the repository document `docs/PROCEDURAL-SPATIAL.md` for supported operations, precision limits and provider examples.
 
 ---
 
@@ -1433,7 +1457,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839`
+Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1643,6 +1667,12 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 - `n:simulation:progression:lifecycle`: Own prerequisite-gated lifecycle timing, completion, and portable effect descriptors.
 - `n:spatial`: Own renderer-neutral transforms, coordinate spaces, bounds, zones, distance queries, and deterministic spatial math.
 - `n:spatial:scale`: Own subject scale, scale anchors, proximity bands, and deterministic scale queries.
+- `n:spatial:noise`: Seeded lattice, simplex and cellular noise.
+- `n:spatial:fractal`: Weighted multiscale scalar compositions.
+- `n:spatial:distance`: Classified distance primitives and constructive operations.
+- `n:spatial:distortion`: Coordinate mappings and domain deformation.
+- `n:spatial:field`: Scalar and vector fields and differential operators.
+- `n:spatial:sampling`: Bounded point, grid, volume and stream sampling.
 - `n:spatial:layout`: Own optional layout descriptions and deterministic placement of existing items in screen or world coordinate spaces.
 - `n:world`: Own world identity, cells, partitions, surfaces, deterministic assembly, and world state receipts.
 - `n:world:scene`: Own host-neutral scene identity, lifecycle, transition, binding descriptors, and scene snapshots.
@@ -1669,7 +1699,7 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 
 # Core Dependency Table
 
-Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839`
+Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1881,6 +1911,12 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `n:simulation:progression:lifecycle` | `n:simulation` | - |
 | `n:spatial` | - | - |
 | `n:spatial:scale` | `n:spatial` | - |
+| `n:spatial:noise` | `n:spatial` | - |
+| `n:spatial:fractal` | `n:spatial` | - |
+| `n:spatial:distance` | `n:spatial` | - |
+| `n:spatial:distortion` | `n:spatial` | - |
+| `n:spatial:field` | `n:spatial` | - |
+| `n:spatial:sampling` | `n:spatial` | - |
 | `n:spatial:layout` | `n:spatial` | - |
 | `n:world` | `n:spatial` | - |
 | `n:world:scene` | `n:world` | - |
@@ -1909,7 +1945,7 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839`
+Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`
 
 ## Domains
 
@@ -2123,6 +2159,12 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `n:simulation:progression:lifecycle` | `n:simulation:progression` | Own prerequisite-gated lifecycle timing, completion, and portable effect descriptors. | stable-candidate |
 | `n:spatial` | - | Own renderer-neutral transforms, coordinate spaces, bounds, zones, distance queries, and deterministic spatial math. | stable-candidate |
 | `n:spatial:scale` | `n:spatial` | Own subject scale, scale anchors, proximity bands, and deterministic scale queries. | stable-candidate |
+| `n:spatial:noise` | `n:spatial` | Seeded lattice, simplex and cellular noise. | stable-candidate |
+| `n:spatial:fractal` | `n:spatial` | Weighted multiscale scalar compositions. | stable-candidate |
+| `n:spatial:distance` | `n:spatial` | Classified distance primitives and constructive operations. | stable-candidate |
+| `n:spatial:distortion` | `n:spatial` | Coordinate mappings and domain deformation. | stable-candidate |
+| `n:spatial:field` | `n:spatial` | Scalar and vector fields and differential operators. | stable-candidate |
+| `n:spatial:sampling` | `n:spatial` | Bounded point, grid, volume and stream sampling. | stable-candidate |
 | `n:spatial:layout` | `n:spatial` | Own optional layout descriptions and deterministic placement of existing items in screen or world coordinate spaces. | stable-candidate |
 | `n:world` | - | Own world identity, cells, partitions, surfaces, deterministic assembly, and world state receipts. | stable-candidate |
 | `n:world:scene` | `n:world` | Own host-neutral scene identity, lifecycle, transition, binding descriptors, and scene snapshots. | stable-candidate |
@@ -2664,6 +2706,12 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `spatial-transform-math-kit` | `n:spatial` | `nexusengine/domains/spatial/transform-math` | Calculate deterministic transforms, bases, interpolation, and planar projections. |
 | `spatial-quaternion-math-kit` | `n:spatial` | `nexusengine/domains/spatial/quaternion-math` | Create, compose, normalize, rotate, and interpolate quaternions. |
 | `spatial-scale-kit` | `n:spatial:scale` | `nexusengine/domains/spatial/scale` | Manage deterministic subject scale, scale anchors, proximity bands, and scale transitions. |
+| `spatial-noise-kit` | `n:spatial:noise` | `nexusengine/domains/spatial/noise` | Seeded lattice, simplex and cellular noise. |
+| `spatial-fractal-kit` | `n:spatial:fractal` | `nexusengine/domains/spatial/fractal` | Weighted multiscale scalar compositions. |
+| `spatial-distance-kit` | `n:spatial:distance` | `nexusengine/domains/spatial/distance` | Classified distance primitives and constructive operations. |
+| `spatial-distortion-kit` | `n:spatial:distortion` | `nexusengine/domains/spatial/distortion` | Coordinate mappings and domain deformation. |
+| `spatial-field-kit` | `n:spatial:field` | `nexusengine/domains/spatial/field` | Scalar and vector fields and differential operators. |
+| `spatial-sampling-kit` | `n:spatial:sampling` | `nexusengine/domains/spatial/sampling` | Bounded point, grid, volume and stream sampling. |
 | `spatial-layout-kit` | `n:spatial:layout` | `nexusengine/domains/spatial/layout` | Store validated arrangement descriptions and resolve explicit, row, column and grid placements without moving scene objects. |
 | `world-state-kit` | `n:world` | `nexusengine/domains/world/runtime` | Manage world identity, cells, partitions, surfaces, and deterministic assembly state. |
 | `scene-lifecycle-kit` | `n:world:scene` | `nexusengine/domains/world/scene` | Manage host-neutral scene identity, lifecycle, transitions, bindings, and snapshots. |
@@ -2693,13 +2741,13 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839`
+Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`
 
-- Source modules: 1922
-- Manifest-proven public atoms: 537
-- Manifest-owned internal modules: 1301
+- Source modules: 1958
+- Manifest-proven public atoms: 543
+- Manifest-owned internal modules: 1322
 - Root contract modules: 32
-- Optional provider modules: 52
+- Optional provider modules: 61
 - Unreviewed modules: 0
 - Violations: 0
 
@@ -2745,6 +2793,10 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `kits/render/graphics-language-kit/runtime/artifacts/nexusgl.mjs` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/runtime/loader.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/session.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/spatial/index.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/spatial/languages.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/spatial/material.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/spatial/webgl.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/simulation/configured-scene-runtime-kit/asset-library.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/feedback.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/player.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
@@ -2757,6 +2809,11 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `kits/simulation/configured-scene-runtime-kit/platform-motion.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/project.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/runtime.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
+| `kits/simulation/spatial/compute.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Spatial simulation adapters |
+| `kits/simulation/spatial/environment.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Spatial simulation adapters |
+| `kits/simulation/spatial/factory.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Spatial simulation adapters |
+| `kits/simulation/spatial/index.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Spatial simulation adapters |
+| `kits/simulation/spatial/manifest.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Spatial simulation adapters |
 | `src/adapters/node/agent-cli.js` | `n:agent` | optional-provider-kit | NexusEngine optional Node Agent CLI adapter |
 | `src/core-domains/actor/character/index.js` | `n:actor` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/actor/character/kits/character-kit/contracts.js` | `n:actor` | manifest-owned-internal | NexusEngine Core |
@@ -4467,7 +4524,24 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `src/core-domains/simulation/recovery/soft-respawn/subdomain.manifest.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/recovery/subdomain.manifest.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/restored-behavior-manifests.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/distance/kits/distance-kit/index.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/spatial/distance/kits/distance-kit/kit.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/distance/operations.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/distance/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/distortion/kits/distortion-kit/index.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/spatial/distortion/kits/distortion-kit/kit.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/distortion/operations.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/distortion/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/domain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/expression.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/field/kits/field-kit/index.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/spatial/field/kits/field-kit/kit.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/field/operations.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/field/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/fractal/kits/fractal-kit/index.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/spatial/fractal/kits/fractal-kit/kit.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/fractal/operations.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/fractal/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/index.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/kits/angle-math-kit.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/spatial/kits/quaternion-math-kit.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
@@ -4479,6 +4553,15 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `src/core-domains/spatial/layout/kits/layout-kit/kit.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/layout/kits/layout-kit/resolve.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/layout/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/noise/kits/noise-kit/index.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/spatial/noise/kits/noise-kit/kit.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/noise/operations.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/noise/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/procedural.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/sampling/kits/sampling-kit/index.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/spatial/sampling/kits/sampling-kit/kit.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/sampling/operations.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/sampling/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/scale/index.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/scale/kits/spatial-scale-kit/contracts.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/scale/kits/spatial-scale-kit/index.js` | `n:spatial` | manifest-proven-public-atom | NexusEngine Core |
@@ -4486,6 +4569,7 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `src/core-domains/spatial/scale/kits/spatial-scale-kit/services.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/scale/kits/spatial-scale-kit/state.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/spatial/scale/subdomain.manifest.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/spatial/validation.js` | `n:spatial` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/adapters/terrain-provider-adapter/index.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/domain.manifest.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/generation/index.js` | `n:world` | manifest-owned-internal | NexusEngine Core |

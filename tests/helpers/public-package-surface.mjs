@@ -19,6 +19,7 @@ export * from "../../kits/simulation/configured-scene-runtime-kit/composition.js
 export * from "../../kits/simulation/configured-scene-runtime-kit/export.js";
 export * from "../../kits/simulation/configured-scene-runtime-kit/index.js";
 export * from "../../kits/simulation/configured-scene-runtime-kit/project.js";
+export * from "../../kits/simulation/spatial/index.js";
 export * from "../../src/core-domains/actor/character/kits/character-kit/index.js";
 export * from "../../src/core-domains/actor/creature/kits/creature-kit/index.js";
 export * from "../../src/core-domains/actor/index.js";
@@ -615,6 +616,10 @@ export * from "../../src/core-domains/simulation/physics/world-contact/kits/worl
 export * from "../../src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/index.js";
 export * from "../../src/core-domains/simulation/pursuit-pressure/kits/pursuit-pressure-kit/index.js";
 export * from "../../src/core-domains/simulation/recovery/soft-respawn/kits/soft-respawn-kit/index.js";
+export * from "../../src/core-domains/spatial/distance/kits/distance-kit/index.js";
+export * from "../../src/core-domains/spatial/distortion/kits/distortion-kit/index.js";
+export * from "../../src/core-domains/spatial/field/kits/field-kit/index.js";
+export * from "../../src/core-domains/spatial/fractal/kits/fractal-kit/index.js";
 export * from "../../src/core-domains/spatial/index.js";
 export * from "../../src/core-domains/spatial/kits/angle-math-kit.js";
 export * from "../../src/core-domains/spatial/kits/quaternion-math-kit.js";
@@ -622,6 +627,8 @@ export * from "../../src/core-domains/spatial/kits/spatial-kit/index.js";
 export * from "../../src/core-domains/spatial/kits/transform-math-kit.js";
 export * from "../../src/core-domains/spatial/kits/vector-math-kit.js";
 export * from "../../src/core-domains/spatial/layout/kits/layout-kit/index.js";
+export * from "../../src/core-domains/spatial/noise/kits/noise-kit/index.js";
+export * from "../../src/core-domains/spatial/sampling/kits/sampling-kit/index.js";
 export * from "../../src/core-domains/spatial/scale/kits/spatial-scale-kit/index.js";
 export * from "../../src/core-domains/world/generation/kits/procedural-generation-kit/index.js";
 export * from "../../src/core-domains/world/index.js";

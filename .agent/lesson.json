@@ -95,6 +95,12 @@
       "topic": "physics-contact",
       "lesson": "Emit contact exits only from explicitly complete ordered provider observations; canonicalize both pair orientation and associated geometry/impulses, and reject changed-content replays before mutating contact state.",
       "source": "2026-12-10-physics-contact-portable-candidate"
+    },
+    {
+      "id": "L-spatial-numeric-parity",
+      "topic": "spatial-numeric-parity",
+      "lesson": "Qualify generated spatial functions with the same signed coordinates and unsigned seeds on each provider, retain float readbacks and distinguish sampled numerical agreement from visual approval or device certification.",
+      "source": "spatial-005-f721766"
     }
   ]
 }

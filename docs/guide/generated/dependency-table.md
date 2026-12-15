@@ -1,6 +1,6 @@
 # Core Dependency Table
 
-Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839`
+Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -212,6 +212,12 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `n:simulation:progression:lifecycle` | `n:simulation` | - |
 | `n:spatial` | - | - |
 | `n:spatial:scale` | `n:spatial` | - |
+| `n:spatial:noise` | `n:spatial` | - |
+| `n:spatial:fractal` | `n:spatial` | - |
+| `n:spatial:distance` | `n:spatial` | - |
+| `n:spatial:distortion` | `n:spatial` | - |
+| `n:spatial:field` | `n:spatial` | - |
+| `n:spatial:sampling` | `n:spatial` | - |
 | `n:spatial:layout` | `n:spatial` | - |
 | `n:world` | `n:spatial` | - |
 | `n:world:scene` | `n:world` | - |

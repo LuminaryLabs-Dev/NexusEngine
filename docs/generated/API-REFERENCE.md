@@ -2,7 +2,7 @@
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839`
+Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`
 
 ## Domains
 
@@ -216,6 +216,12 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `n:simulation:progression:lifecycle` | `n:simulation:progression` | Own prerequisite-gated lifecycle timing, completion, and portable effect descriptors. | stable-candidate |
 | `n:spatial` | - | Own renderer-neutral transforms, coordinate spaces, bounds, zones, distance queries, and deterministic spatial math. | stable-candidate |
 | `n:spatial:scale` | `n:spatial` | Own subject scale, scale anchors, proximity bands, and deterministic scale queries. | stable-candidate |
+| `n:spatial:noise` | `n:spatial` | Seeded lattice, simplex and cellular noise. | stable-candidate |
+| `n:spatial:fractal` | `n:spatial` | Weighted multiscale scalar compositions. | stable-candidate |
+| `n:spatial:distance` | `n:spatial` | Classified distance primitives and constructive operations. | stable-candidate |
+| `n:spatial:distortion` | `n:spatial` | Coordinate mappings and domain deformation. | stable-candidate |
+| `n:spatial:field` | `n:spatial` | Scalar and vector fields and differential operators. | stable-candidate |
+| `n:spatial:sampling` | `n:spatial` | Bounded point, grid, volume and stream sampling. | stable-candidate |
 | `n:spatial:layout` | `n:spatial` | Own optional layout descriptions and deterministic placement of existing items in screen or world coordinate spaces. | stable-candidate |
 | `n:world` | - | Own world identity, cells, partitions, surfaces, deterministic assembly, and world state receipts. | stable-candidate |
 | `n:world:scene` | `n:world` | Own host-neutral scene identity, lifecycle, transition, binding descriptors, and scene snapshots. | stable-candidate |
@@ -757,6 +763,12 @@ Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7
 | `spatial-transform-math-kit` | `n:spatial` | `nexusengine/domains/spatial/transform-math` | Calculate deterministic transforms, bases, interpolation, and planar projections. |
 | `spatial-quaternion-math-kit` | `n:spatial` | `nexusengine/domains/spatial/quaternion-math` | Create, compose, normalize, rotate, and interpolate quaternions. |
 | `spatial-scale-kit` | `n:spatial:scale` | `nexusengine/domains/spatial/scale` | Manage deterministic subject scale, scale anchors, proximity bands, and scale transitions. |
+| `spatial-noise-kit` | `n:spatial:noise` | `nexusengine/domains/spatial/noise` | Seeded lattice, simplex and cellular noise. |
+| `spatial-fractal-kit` | `n:spatial:fractal` | `nexusengine/domains/spatial/fractal` | Weighted multiscale scalar compositions. |
+| `spatial-distance-kit` | `n:spatial:distance` | `nexusengine/domains/spatial/distance` | Classified distance primitives and constructive operations. |
+| `spatial-distortion-kit` | `n:spatial:distortion` | `nexusengine/domains/spatial/distortion` | Coordinate mappings and domain deformation. |
+| `spatial-field-kit` | `n:spatial:field` | `nexusengine/domains/spatial/field` | Scalar and vector fields and differential operators. |
+| `spatial-sampling-kit` | `n:spatial:sampling` | `nexusengine/domains/spatial/sampling` | Bounded point, grid, volume and stream sampling. |
 | `spatial-layout-kit` | `n:spatial:layout` | `nexusengine/domains/spatial/layout` | Store validated arrangement descriptions and resolve explicit, row, column and grid placements without moving scene objects. |
 | `world-state-kit` | `n:world` | `nexusengine/domains/world/runtime` | Manage world identity, cells, partitions, surfaces, and deterministic assembly state. |
 | `scene-lifecycle-kit` | `n:world:scene` | `nexusengine/domains/world/scene` | Manage host-neutral scene identity, lifecycle, transitions, bindings, and snapshots. |

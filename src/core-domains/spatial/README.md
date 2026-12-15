@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:spatial`
 - Status: `stable-candidate`
-- Registry SHA-256: `71e5401b81bedad6f64ee642a57efd77d1bba47da3b917163af36d1813954e3f`
+- Registry SHA-256: `3f7856055584eb200e04ffb0783372387d41c835e79c9b7c033ead1bbf48f698`
 - Public entry: `nexusengine/domains/spatial`
 
 ## Responsibility
@@ -32,6 +32,12 @@ Own renderer-neutral transforms, coordinate spaces, bounds, zones, distance quer
 | Path | Responsibility |
 | --- | --- |
 | `n:spatial:scale` | Own subject scale, scale anchors, proximity bands, and deterministic scale queries. |
+| `n:spatial:noise` | Seeded lattice, simplex and cellular noise. |
+| `n:spatial:fractal` | Weighted multiscale scalar compositions. |
+| `n:spatial:distance` | Classified distance primitives and constructive operations. |
+| `n:spatial:distortion` | Coordinate mappings and domain deformation. |
+| `n:spatial:field` | Scalar and vector fields and differential operators. |
+| `n:spatial:sampling` | Bounded point, grid, volume and stream sampling. |
 | `n:spatial:layout` | Own optional layout descriptions and deterministic placement of existing items in screen or world coordinate spaces. |
 
 ## Atomic Kits
@@ -44,6 +50,12 @@ Own renderer-neutral transforms, coordinate spaces, bounds, zones, distance quer
 | `spatial-transform-math-kit` | `nexusengine/domains/spatial/transform-math` | Calculate deterministic transforms, bases, interpolation, and planar projections. |
 | `spatial-quaternion-math-kit` | `nexusengine/domains/spatial/quaternion-math` | Create, compose, normalize, rotate, and interpolate quaternions. |
 | `spatial-scale-kit` | `nexusengine/domains/spatial/scale` | Manage deterministic subject scale, scale anchors, proximity bands, and scale transitions. |
+| `spatial-noise-kit` | `nexusengine/domains/spatial/noise` | Seeded lattice, simplex and cellular noise. |
+| `spatial-fractal-kit` | `nexusengine/domains/spatial/fractal` | Weighted multiscale scalar compositions. |
+| `spatial-distance-kit` | `nexusengine/domains/spatial/distance` | Classified distance primitives and constructive operations. |
+| `spatial-distortion-kit` | `nexusengine/domains/spatial/distortion` | Coordinate mappings and domain deformation. |
+| `spatial-field-kit` | `nexusengine/domains/spatial/field` | Scalar and vector fields and differential operators. |
+| `spatial-sampling-kit` | `nexusengine/domains/spatial/sampling` | Bounded point, grid, volume and stream sampling. |
 | `spatial-layout-kit` | `nexusengine/domains/spatial/layout` | Store validated arrangement descriptions and resolve explicit, row, column and grid placements without moving scene objects. |
 
 ## Lifecycle

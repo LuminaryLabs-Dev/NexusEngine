@@ -70,3 +70,7 @@ export function installGraphicsLanguage(engine, config = {}) {
 }
 
 export { createFramePacer } from './frame-pacing.js';
+
+export * from "./spatial/index.js";
+export { spatialWebGLProvider } from "./spatial/webgl.js";
+export { crystalSurface } from "./spatial/material.js";
