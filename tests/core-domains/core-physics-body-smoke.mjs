@@ -140,3 +140,14 @@ assert.equal(removed.result.removed, true);
 assert.equal(registry.hasBody("body:alpha"), false);
 
 console.log("core physics body smoke ok");
+
+// The same pose crosses the provider, registry and host checkpoint boundary.
+const normalizePose = engine.n.physicsBodyPose.normalize;
+for (const rotation of [[.32,.3,-.15,5], [1,2,3,-4],
+    [Number.MAX_VALUE,Number.MAX_VALUE,0,1]]) {
+  const pose = normalizePose({rotation});
+  assert.ok(Math.abs(Math.hypot(...pose.rotation)-1)<=4*Number.EPSILON);
+  assert.deepEqual(normalizePose(JSON.parse(JSON.stringify(pose))),pose);
+  assert.deepEqual(normalizePose({rotation:rotation.map(x=>-x)}),pose);
+}
+assert.throws(()=>normalizePose({rotation:[1,,0,0]}));

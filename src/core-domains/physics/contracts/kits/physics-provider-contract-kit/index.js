@@ -1,3 +1,4 @@
+import { createRuntimeProvider, negotiateRuntime } from "./runtime.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import { getPhysicsProviderContract, inspectPhysicsProvider, validatePhysicsProvider } from "./contracts.js";
 
@@ -32,6 +33,8 @@ export function createPhysicsProviderContractKit(config = {}) {
         ...baseApi,
         getContract: getPhysicsProviderContract,
         inspectProvider: inspectPhysicsProvider,
+        negotiateRuntime,
+        createRuntimeProvider,
         validateProvider: validatePhysicsProvider
       };
     },

@@ -81,3 +81,23 @@ was used to refresh affected manifests; strict release checks still fail.
 Advanced Physics, full canonical provider migration, GPU/XR, The Open Above,
 MCP release proof, full generated documentation reconciliation and remaining
 0.0.5 packages are not completed by this milestone.
+
+## Checked provider path
+
+The [runtime provider contract](migrations/0.0.5-physics-contracts.md#checked-runtime-provider)
+adds an opt-in boundary around a host-supplied backend. Core checks ownership,
+sequencing, reaction measurements and contact transitions. The external adapter
+still schedules the transaction and the backend still owns native resources.
+
+Run `npm run validate:physics` on a clean commit. To exercise an installed
+backend use `node scripts/validate-external-kits.mjs <kits-checkout> <kits-sha> physics`.
+This runs the provider tests, the handover test and the reusable
+`tests/providers/physics-runtime.mjs` fixtures against a packed Engine. Supply
+a memory sampler for backend storage checks where available. Whole-host tick
+timing includes synchronization and rollback checkpoints. It is a separate
+measurement from an isolated solver call.
+
+The stock integration at `22b25bdd` has no native joint reaction reader.
+Its deferred mass update can drop a newly created body's first impulse or
+use the old inertia immediately after replacement. Verify these cases on
+the exact provider build before relying on same-tick impulse submission.

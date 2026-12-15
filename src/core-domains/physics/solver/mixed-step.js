@@ -1,7 +1,8 @@
 import { accumulator, integrateSolverBody, normalizeSolverBody, prepareContact, restitutionSolver, solverIteration } from "./linear-solver.js";
 import { alignment, angularError, inverse, product } from "./coupled-joint.js";
 import { projectJointImpulse } from "./joint-row.js";
-import { evaluateConstraintBreak, normalizeConstraintDescriptor, normalizeConstraintRecord } from "../constraints/constraints-contracts.js";
+import { evaluateNormalizedBreak } from "../constraints/break-evaluation.js";
+import { CONSTRAINT_BREAK_MEASUREMENT_SCHEMA, normalizeConstraintDescriptor, normalizeConstraintRecord } from "../constraints/constraints-contracts.js";
 import {
   addVector as add, subtractVector as sub, scaleVector as mul, dotVector as dot,
   crossVector as cross, rotateVector as rotate, perpendicularVector, normalizeVector
@@ -11,8 +12,11 @@ const zero = [0,0,0];
 const basis = [[1,0,0],[0,1,0],[0,0,1]];
 const compare = (a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 const moving = b => b.inverseMass || b.inverseInertia;
-const speed = r => dot(sub(r.b.velocity,r.a.velocity),r.n)
-  + dot(r.b.angularVelocity,r.jb) - dot(r.a.angularVelocity,r.ja);
+function speed(r) {
+  const a = r.a.velocity, b = r.b.velocity, n = r.n;
+  return (b[0]-a[0])*n[0]+(b[1]-a[1])*n[1]+(b[2]-a[2])*n[2]
+    + dot(r.b.angularVelocity,r.jb) - dot(r.a.angularVelocity,r.ja);
+}
 
 function row(pair,n,ja,jb,bias=0) {
   const {a,b,id} = pair;
@@ -42,25 +46,34 @@ function contact(pair,c) {
   const normal = make(n);
   normal.normal = true;
   normal.bias = -restitutionSolver(Math.max(0,-speed(normal)),restitution,threshold);
-  const u = perpendicularVector(n);
+  const u = friction && perpendicularVector(n);
   const tangents = friction ? [make(u),make(cross(n,u))] : [];
   return {...pair,normal,tangents,friction,hard:[normal]};
 }
+
+function orientation(body,local) {
+  // Identity frames are overwhelmingly common. Skip quaternion work only
+  // when both inputs are exactly identity (no tolerance-dependent paths).
+  return body[3]===1 && local[3]===1 && body[0]===0 && body[1]===0 && body[2]===0 &&
+    local[0]===0 && local[1]===0 && local[2]===0 ? identity : product(body,local);
+}
+const identity = [0,0,0,1];
 
 function joint(pair,c,step) {
   const {a,b} = pair;
   const {type,parameters:p,frames} = c;
   const ra = rotate(frames.bodyA.position,a.rotation), rb = rotate(frames.bodyB.position,b.rotation);
-  const qa = product(a.rotation,frames.bodyA.rotation), qb = product(b.rotation,frames.bodyB.rotation);
+  const qa = orientation(a.rotation,frames.bodyA.rotation), qb = orientation(b.rotation,frames.bodyB.rotation);
   const delta = sub(add(b.position,rb),add(a.position,ra));
-  const axis = rotate(p.axisA ?? basis[0],qa);
-  const u = perpendicularVector(axis), transverse = [u,cross(axis,u)];
+  const axis = p.axisA && rotate(p.axisA,qa);
+  const u = (type==="hinge" || type==="slider") && perpendicularVector(axis);
+  const transverse = u && [u,cross(axis,u)];
   const linear = (n,lever=ra) => row(pair,n,cross(lever,n),cross(rb,n),dot(delta,n)/step);
   const angular = n => row(pair,zero,n,n);
   const result = {...pair,c,hard:[],soft:[]};
   if (["distance","motor","drive","spring","limit"].includes(type)) {
     const radial = type==="distance", spin = p.mode==="angular";
-    const n = radial ? normalizeVector(delta,axis) : axis;
+    const n = radial ? normalizeVector(delta,rotate(basis[0],qa)) : axis;
     const r = spin ? angular(n) : linear(n,radial ? ra : add(ra,delta));
     let position = radial ? Math.hypot(...delta) : dot(delta,n);
     if (spin) {
@@ -87,7 +100,7 @@ function joint(pair,c,step) {
     result.soft = rows;
   } else {
     const rotationB = slider ? product(qb,alignment(p.axisA,p.axisB)) : qb;
-    const error = angularError(type,p,qa,rotationB,zero,step);
+    const error = type==="fixed" && qa===identity && rotationB===identity ? zero : angularError(type,p,qa,rotationB,zero,step);
     for (const n of type==="hinge" ? transverse : basis)
       result.hard.push({...angular(n),bias:dot(error,n)/step});
   }
@@ -126,13 +139,21 @@ function coupling(r,s) {
 // Solve J M^-1 J^T for a small active set. Redundant rows fall back to
 // projection. Bound dense work independently of the size of a scene.
 function block(rows) {
-  const a = rows.map(r=>[...rows.map(s=>coupling(r,s)),-speed(r)-r.bias]);
-  const n = a.length;
+  const n = rows.length, a = [];
+  for (let i=0;i<n;i++) {
+    const r=rows[i], values=[];
+    for (let j=0;j<i;j++) values.push(a[j][i]);
+    values.push(coupling(r,r));
+    for (let j=i+1;j<n;j++) values.push(coupling(r,rows[j]));
+    values.push(-speed(r)-r.bias);
+    a.push(values);
+  }
   for (let i=0;i<n;i++) {
     const pivot = a[i][i];
     if (!(pivot > Number.EPSILON*rows[i].mass*n)) return null;
     for (let k=i+1;k<n;k++) {
       const factor = a[k][i]/pivot;
+      if (factor===0) continue;
       for (let j=i+1;j<=n;j++) a[k][j] -= factor*a[i][j];
     }
   }
@@ -145,11 +166,72 @@ function block(rows) {
   return result;
 }
 
+// The same Schur complement as block(), stored by its upper triangle.
+// Build only edges sharing a movable endpoint. Cap degree and fill so a
+// dense hub falls back to projection rather than allocating a scene matrix.
+function sparseBlock(rows) {
+  const n = rows.length;
+  const matrix = Array.from({length:n},()=>new Map());
+  const diagonal = new Float64Array(n);
+  const rhs = new Float64Array(n);
+  const incident = new Map();
+  for (let i=0;i<n;i++) {
+    const r = rows[i];
+    diagonal[i] = coupling(r,r);
+    rhs[i] = -speed(r)-r.bias;
+    for (const body of [r.a,r.b]) {
+      if (!moving(body)) continue;
+      if (!incident.has(body)) incident.set(body,[]);
+      const neighbors = incident.get(body);
+      if (neighbors.length >= 512) return null;
+      for (const j of neighbors) {
+        // A pair of rows may share both endpoints. coupling includes both.
+        const value = coupling(rows[j],r);
+        if (value) matrix[j].set(i,value);
+      }
+      neighbors.push(i);
+    }
+  }
+  let budget = Math.min(n*1536,4_000_000);
+  for (let i=0;i<n;i++) {
+    const pivot = diagonal[i], row = matrix[i];
+    budget -= row.size*row.size;
+    if (budget<0) return null;
+    // An identical equality may reduce to 0 = 0. Leave its impulse
+    // unchanged, then check *every* original row in the residual pass.
+    if (!row.size && !rows[i].normal && Math.abs(pivot)<=Number.EPSILON*rows[i].mass*n &&
+        Math.abs(rhs[i])<=Number.EPSILON*n) {
+      rhs[i] = 0;
+      diagonal[i] = 1;
+      continue;
+    }
+    if (!(pivot>Number.EPSILON*rows[i].mass*n)) return null;
+    for (const [j,value] of row) {
+      const factor = value/pivot;
+      diagonal[j] -= factor*value;
+      rhs[j] -= factor*rhs[i];
+      for (const [k,other] of row) if (k>j) {
+        const next = (matrix[j].get(k) ?? 0)-factor*other;
+        if (next) matrix[j].set(k,next);
+        else matrix[j].delete(k);
+      }
+    }
+  }
+  for (let i=n-1;i>=0;i--) {
+    for (const [k,value] of matrix[i]) rhs[i] -= value*rhs[k];
+    rhs[i] /= diagonal[i];
+  }
+  return rhs;
+}
+
 function sweep(rows) {
-  if (rows.length<=32) {
+  if (rows.length) {
     const active = rows.filter(r=>r.mass && (!r.normal || r.lambda || speed(r)+r.bias<=0));
-    while (active.length) {
-      const changes = block(active);
+    // Bound large active-set retries per sweep. The next sweep revisits
+    // any remaining changes in contact membership.
+    let attempts = rows.length<=32 ? rows.length : 4;
+    while (active.length && attempts-- > 0) {
+      const changes = active.length<=32 ? block(active) : sparseBlock(active);
       if (!changes) break;
       const drop = active.findIndex((r,i)=>r.normal && r.lambda+changes[i]<0);
       if (drop<0) {
@@ -260,8 +342,21 @@ export function solveCoupled({bodies,contacts=[],joints=[],step,tickId=0,iterati
     for (const [index,link] of links.entries()) {
       const all = [...link.hard,...link.soft];
       const impulse = sum(all,"n"), angularImpulse = sum(all.filter(r=>r.n===zero),"jb");
-      const evaluation = evaluateConstraintBreak(link.c.breakPolicy,{
-        force:Math.hypot(...impulse)/step,torque:Math.hypot(...angularImpulse)/step,tickId:tick
+      let force = Math.hypot(...impulse)/step, torque = Math.hypot(...angularImpulse)/step;
+      // A rotated unit axis need not round to exactly unit length. Use
+      // the actual scalar row for a single bounded coordinate, preserving
+      // equality at the impulse cap without relaxing the break threshold.
+      if (link.c.type==="motor" || link.c.type==="drive") {
+        const p = link.c.parameters, angular = p.mode==="angular";
+        const cap = angular ? p.maxTorque : p.maxForce;
+        const applied = Math.abs(link.soft[0].lambda);
+        const effort = applied>0 && applied===cap*step ? cap : applied/step;
+        if (angular) torque = effort;
+        else force = effort;
+      }
+      if (!Number.isFinite(force) || !Number.isFinite(torque)) throw new RangeError("Joint reaction overflow");
+      const evaluation = evaluateNormalizedBreak(link.c.breakPolicy,{
+        schema:CONSTRAINT_BREAK_MEASUREMENT_SCHEMA,force,torque,tickId:tick
       });
       if (evaluation.shouldBreak) active[index].enabled = false;
       report.joints.push({id:link.id,impulse,angularImpulse,evaluation});

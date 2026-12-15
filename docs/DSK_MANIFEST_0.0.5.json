@@ -5,15 +5,15 @@
   "stability": "stable-candidate",
   "generatedBy": "scripts/generate-dsk-manifest.mjs",
   "registrySchema": "nexusengine.composition-registry/3",
-  "registryHash": "sha256:96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973eb1",
-  "compositionRegistryHash": "sha256:e4b4711f59eb7f6fa4daafc314bb8cfe114ac2f0f94b927d7526a240333fbebd",
+  "registryHash": "sha256:709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839",
+  "compositionRegistryHash": "sha256:5bd5e246a24f241a3e1a782d4b9e2446609bac265a8e708daec0146ab296ef61",
   "sources": [
     {
       "registryId": "nexusengine-core",
       "package": "nexusengine",
       "version": "0.0.5",
-      "sourceCommit": "builtin:96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973eb1",
-      "integrity": "sha256:96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973eb1",
+      "sourceCommit": "builtin:709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839",
+      "integrity": "sha256:709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839",
       "status": "available",
       "environments": [
         "browser",
@@ -32181,7 +32181,8 @@
         "proof": {
           "status": "proven",
           "references": [
-            "tests/core-domains/core-physics-canonical-domain-contract-smoke.mjs"
+            "tests/core-domains/core-physics-canonical-domain-contract-smoke.mjs",
+            "tests/core-domains/core-physics-provider-runtime.mjs"
           ],
           "consumers": [
             {

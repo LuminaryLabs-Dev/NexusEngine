@@ -89,10 +89,18 @@ export function normalizeBodyVector(value, label, fallback = [0, 0, 0]) {
 export function normalizeBodyQuaternion(value, label, fallback = [0, 0, 0, 1]) {
   const source = value ?? fallback;
   if (!Array.isArray(source) || source.length !== 4) throw new TypeError(`${label} must be a four-number array.`);
-  const quaternion = source.map((entry, index) => requireBodyNumber(entry, `${label}[${index}]`));
-  const magnitude = Math.hypot(...quaternion);
+  const quaternion = Array.from(source, (entry, index) => requireBodyNumber(entry, `${label}[${index}]`));
+  let magnitude = Math.hypot(...quaternion);
+  if (!Number.isFinite(magnitude)) {
+    const scale = Math.max(...quaternion.map(Math.abs));
+    for (let i=0;i<4;i++) quaternion[i] /= scale;
+    magnitude = Math.hypot(...quaternion);
+  }
   if (magnitude <= 1e-12) throw new TypeError(`${label} must have nonzero length.`);
-  const normalized = quaternion.map((entry) => entry / magnitude);
+  // Match the constraint frame policy. Re-dividing a canonical pose can
+  // change a low bit and make the registry reject its provider checkpoint.
+  const normalized = Math.abs(magnitude - 1) <= 4 * Number.EPSILON
+    ? quaternion : quaternion.map((entry) => entry / magnitude);
   const decisive = [normalized[3], normalized[0], normalized[1], normalized[2]].find((entry) => Math.abs(entry) > 1e-12) ?? 1;
   const sign = decisive < 0 ? -1 : 1;
   return normalized.map((entry) => {

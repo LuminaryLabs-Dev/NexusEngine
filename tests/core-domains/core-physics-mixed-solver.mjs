@@ -361,3 +361,65 @@ for (const threshold of [11,12,13]) {
   close(byId(r,"b").velocity[0],broken ? .1 : .2);
 }
 console.log("Static validation, prescribed orientation and per-tick break thresholds passed");
+
+// Cross the 32-row dense boundary with an analytical momentum reference.
+// Each supported chain transfers its entire downward momentum to the floor.
+for (const count of [7,12,32,128]) for (const ratio of [1,10,100]) for (const grounded of [false,true]) {
+  const bodies = [], joints = [];
+  let total = 0, vertical = 0, horizontal = 0;
+  for (let i=0;i<count;i++) {
+    const mass = i%2 ? 1 : ratio;
+    const v = [(i%7)-3,-1-(i%3),0];
+    total += mass;
+    vertical += mass*v[1];
+    horizontal += mass*v[0];
+    bodies.push(body("b"+i,v,1/mass));
+    if (i) joints.push(joint("fixed",{}, {id:"f"+i,bodyA:"b"+(i-1),bodyB:"b"+i}));
+  }
+  const contacts = grounded ? [{...impact,b:"b0"}] : [];
+  if (grounded) bodies.push(floor);
+  const result = solve({bodies,joints,contacts});
+  assert.deepEqual(solve({bodies:[...bodies].reverse(),joints:[...joints].reverse(),contacts}),result);
+  for (const b of result.bodies) if (b.inverseMass)
+    vector(b.velocity,[horizontal/total,grounded ? 0 : vertical/total,0],1e-8);
+  if (grounded) close(result.steps[0].contacts[0].normalImpulse,-vertical,1e-7);
+}
+assert.throws(()=>solveCoupled({step,bodies:[{...a,rotation:[0,,0,1]}]}),/finite/);
+const huge = solve({bodies:[{...a,rotation:[1.6e308,1.6e308,0,1]}]});
+close(Math.hypot(...huge.bodies[0].rotation),1);
+console.log("24 large fixed chains, 100:1 mass ratios, replay and quaternion extremes passed");
+
+// Exercise fill-in at a shared hub and a redundant equality in a chain.
+for (const star of [false,true]) {
+  const bodies = Array.from({length:32},(_,i)=>body("k"+i,[i,1,-i]));
+  const joints = bodies.slice(1).map(({id},i)=>joint("fixed",{},
+    {id:"e"+i,bodyA:star?"k0":"k"+i,bodyB:id}));
+  if (!star) joints.push({...joints[0],id:"duplicate"});
+  const result = solve({bodies,joints});
+  for (const b of result.bodies) vector(b.velocity,[15.5,1,-15.5],1e-8);
+}
+
+// Opposite endpoint order can leave a tiny nonzero pivot for a redundant row.
+{
+  const bodies = Array.from({length:12},(_,i)=>({...body("k"+i,
+    [Math.sin(3*i),i%3,-.4*i],i%2 ? .1 : 1),angularVelocity:[.01*i,.001*i*i,Math.cos(i)]}));
+  const joints = bodies.slice(1).map(({id},i)=>joint("fixed",{},
+    {id:"j"+(101+i),bodyA:"k"+i,bodyB:id}));
+  for (const [bodyA,bodyB] of [["k6","k7"],["k7","k6"]]) {
+    const copy = joint("fixed",{},{id:"zcopy",bodyA,bodyB});
+    solve({bodies,joints:[...joints,copy]});
+    copy.frames={bodyA:{position:[.1,0,0]}};
+    assert.equal(solveCoupled({bodies,joints:[...joints,copy],step}).ticks,0);
+  }
+}
+for (const type of ["motor","drive"]) for (const mode of ["linear","angular"]) {
+  const axis = [Math.sin(3),Math.cos(3),0], angular = mode==="angular";
+  for (const cap of [4.99,5,5.01]) {
+    const parameters = {mode,axisA:axis,axisB:axis,targetVelocity:100,[angular?"maxTorque":"maxForce"]:cap};
+    if (type==="drive") Object.assign(parameters,{targetPosition:0,stiffness:1,damping:100});
+    const command = joint(type,parameters,{breakPolicy:{enabled:true,force:5,torque:5}});
+    const {evaluation} = solve({bodies:[a,b],joints:[command]}).steps[0].joints[0];
+    assert.equal(evaluation.measurement[angular?"torque":"force"],cap);
+    assert.equal(evaluation.shouldBreak,cap>=5);
+  }
+}

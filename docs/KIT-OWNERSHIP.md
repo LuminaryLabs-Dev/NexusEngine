@@ -2,11 +2,11 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973eb1`
+Registry SHA-256: `709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839`
 
-- Source modules: 1920
+- Source modules: 1922
 - Manifest-proven public atoms: 537
-- Manifest-owned internal modules: 1299
+- Manifest-owned internal modules: 1301
 - Root contract modules: 32
 - Optional provider modules: 52
 - Unreviewed modules: 0
@@ -938,6 +938,7 @@ Registry SHA-256: `96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973
 | `src/core-domains/physics/collider/kits/trigger-collider-kit/kit.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/collider/subdomain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/constraints/atomic-constraint-kit.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/constraints/break-evaluation.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/constraints/constraints-contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/constraints/constraints-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/constraints/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
@@ -1007,6 +1008,7 @@ Registry SHA-256: `96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973
 | `src/core-domains/physics/contracts/kits/physics-provider-contract-kit/contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/contracts/kits/physics-provider-contract-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/contracts/kits/physics-provider-contract-kit/kit.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/contracts/kits/physics-provider-contract-kit/runtime.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/contracts/kits/physics-query-schema-kit/contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/contracts/kits/physics-query-schema-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/contracts/kits/physics-query-schema-kit/kit.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |

@@ -1,13 +1,12 @@
 import {
   normalizeSchema,
   enumOrDefault as normalizeEnum,
-  normalizeSignedZero,
   rejectFields as rejectConstraintFields,
   requireNonemptyText as requireConstraintText,
   requireNumber as requireConstraintNumber
 } from "../../../foundation/contract-fields.js";
 export { rejectConstraintFields, requireConstraintText, requireConstraintNumber };
-import { canonicalizePortableValue } from "../contracts/portable-value.js";
+import { evaluateNormalizedBreak } from "./break-evaluation.js";
 
 export const CONSTRAINT_SCHEMA = "nexusengine.physics-constraint/1";
 export const CONSTRAINT_FRAME_SCHEMA = "nexusengine.physics-constraint-frame/1";
@@ -64,15 +63,33 @@ const COMMON_STATE_KEYS = Object.freeze([
   "operationReceipts"
 ]);
 
-function assertDenseConstraintArrays(value, label, visited = new WeakSet()) {
-  if (!value || typeof value !== "object" || visited.has(value)) return;
-  visited.add(value);
+// Check portability, clone, sort and canonicalize signed zero in one walk.
+// Keep an ancestor stack so shared subobjects are valid, cycles are not.
+function copyValue(value, parents) {
+  if (value === null || typeof value === "boolean" || typeof value === "string") return value;
+  if (Number.isFinite(value)) return value || 0;
+  if (typeof value !== "object") throw new TypeError("Expected a finite JSON value.");
+  if (parents.includes(value)) throw new TypeError("Cyclic value.");
+  parents.push(value);
+  let out;
   if (Array.isArray(value)) {
-    for (let i = 0; i < value.length; i += 1) {
-      if (!Object.hasOwn(value, i)) throw new TypeError(`${label} cannot contain sparse arrays.`);
+    out = [];
+    for (let i=0; i<value.length; i++) {
+      if (!Object.hasOwn(value,i)) throw new TypeError("Cannot contain sparse arrays.");
+      out.push(copyValue(value[i],parents));
+    }
+  } else {
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== null && prototype !== Object.prototype) throw new TypeError("Expected a plain object.");
+    out = {};
+    for (const key of Object.keys(value).sort()) {
+      const entry = copyValue(value[key],parents);
+      if (key === "__proto__") Object.defineProperty(out,key,{value:entry,enumerable:true,writable:true,configurable:true});
+      else out[key] = entry;
     }
   }
-  for (const key of Object.keys(value)) assertDenseConstraintArrays(value[key], label, visited);
+  parents.pop();
+  return out;
 }
 
 export function rejectRawConstraintMutation() {
@@ -81,8 +98,7 @@ export function rejectRawConstraintMutation() {
 
 export function canonicalConstraintValue(value, label = "constraint value") {
   try {
-    assertDenseConstraintArrays(value, label);
-    return normalizeSignedZero(canonicalizePortableValue(value, label));
+    return copyValue(value, []);
   } catch (error) {
     throw new TypeError(`${label} must be JSON-portable: ${error.message}`);
   }
@@ -113,7 +129,9 @@ export function requireConstraintBoolean(value, label) {
 export function normalizeConstraintVector(value, label, fallback = [0, 0, 0]) {
   const source = value ?? fallback;
   if (!Array.isArray(source) || source.length !== 3) throw new TypeError(`${label} must be a three-number array.`);
-  return Array.from(source, (entry, index) => requireConstraintNumber(entry, `${label}[${index}]`));
+  const x=source[0], y=source[1], z=source[2];
+  if (Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(z)) return [x||0,y||0,z||0];
+  throw new TypeError(label+" must contain three finite numbers.");
 }
 
 // Preserve already-normalized values exactly across command and snapshot replay.
@@ -150,9 +168,12 @@ export function normalizeConstraintQuaternion(value, label, fallback = [0, 0, 0,
 }
 
 export function normalizeConstraintFrame(input = {}) {
-  requireConstraintObject(input, "Physics constraint frame");
-  rejectConstraintFields(input, ["schema", "position", "rotation"], "Physics constraint frame");
-  const value = canonicalConstraintValue(input, "Physics constraint frame");
+  return readFrame(canonicalConstraintValue(input, "Physics constraint frame"));
+}
+
+function readFrame(value) {
+  requireConstraintObject(value, "Physics constraint frame");
+  rejectConstraintFields(value, ["schema", "position", "rotation"], "Physics constraint frame");
   return {
     schema: normalizeSchema(value.schema, CONSTRAINT_FRAME_SCHEMA, "Physics constraint frame"),
     position: normalizeConstraintVector(value.position, "Physics constraint frame.position"),
@@ -161,9 +182,12 @@ export function normalizeConstraintFrame(input = {}) {
 }
 
 export function normalizeConstraintBreakPolicy(input = {}) {
-  requireConstraintObject(input, "Physics constraint break policy");
-  rejectConstraintFields(input, ["schema", "enabled", "force", "torque"], "Physics constraint break policy");
-  const value = canonicalConstraintValue(input, "Physics constraint break policy");
+  return readBreakPolicy(canonicalConstraintValue(input, "Physics constraint break policy"));
+}
+
+function readBreakPolicy(value) {
+  requireConstraintObject(value, "Physics constraint break policy");
+  rejectConstraintFields(value, ["schema", "enabled", "force", "torque"], "Physics constraint break policy");
   const enabled = requireConstraintBoolean(value.enabled ?? false, "Physics constraint break policy.enabled");
   const force = value.force == null
     ? null
@@ -200,15 +224,7 @@ export function normalizeConstraintBreakMeasurement(input = {}) {
 export function evaluateConstraintBreak(policyInput = {}, measurementInput = {}) {
   const policy = normalizeConstraintBreakPolicy(policyInput);
   const measurement = normalizeConstraintBreakMeasurement(measurementInput);
-  const forceExceeded = policy.enabled && policy.force !== null && measurement.force >= policy.force;
-  const torqueExceeded = policy.enabled && policy.torque !== null && measurement.torque >= policy.torque;
-  return canonicalConstraintValue({
-    shouldBreak: forceExceeded || torqueExceeded,
-    forceExceeded,
-    torqueExceeded,
-    policy,
-    measurement
-  }, "Physics constraint break evaluation");
+  return evaluateNormalizedBreak(policy,measurement);
 }
 
 function normalizeParameterObject(input, schema, allowedFields, label) {
@@ -377,13 +393,13 @@ export function normalizeConstraintDescriptor(input = {}, expectedType, normaliz
     bodyA,
     bodyB,
     frames: {
-      bodyA: normalizeConstraintFrame(frames.bodyA ?? {}),
-      bodyB: normalizeConstraintFrame(frames.bodyB ?? {})
+      bodyA: readFrame(frames.bodyA ?? {}),
+      bodyB: readFrame(frames.bodyB ?? {})
     },
     parameters: parameterNormalizer(value.parameters ?? {}),
-    breakPolicy: normalizeConstraintBreakPolicy(value.breakPolicy ?? {}),
+    breakPolicy: readBreakPolicy(value.breakPolicy ?? {}),
     collideConnected: requireConstraintBoolean(value.collideConnected ?? false, "Physics constraint.collideConnected"),
-    metadata: canonicalConstraintValue(metadata, "Physics constraint.metadata")
+    metadata
   };
 }
 

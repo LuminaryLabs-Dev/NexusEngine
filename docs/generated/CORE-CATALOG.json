@@ -36721,7 +36721,8 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-physics-canonical-domain-contract-smoke.mjs"
+          "tests/core-domains/core-physics-canonical-domain-contract-smoke.mjs",
+          "tests/core-domains/core-physics-provider-runtime.mjs"
         ],
         "status": "proven"
       },
@@ -63475,7 +63476,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973eb1",
+  "registryHash": "709edbafb8ad036f36c019d8ac88a96371fe32b35a3778c03c4b9d80ec9c7839",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -67200,7 +67201,7 @@
     },
     {
       "path": "src/core-domains/physics/body/body-contracts.js",
-      "sha256": "6808486eb9ce9dfcd645fb86c60c5e83a0877d0671cce9b660c2d19b7a3482c3"
+      "sha256": "a253d61aef12f44a5140a8da269686c35266702ae19204310b32e04c51526ea6"
     },
     {
       "path": "src/core-domains/physics/body/body-manifests.js",
@@ -67543,8 +67544,12 @@
       "sha256": "792f30647e6453391535becb66e67bbcede9e532313cba8e82cf4f0934430de0"
     },
     {
+      "path": "src/core-domains/physics/constraints/break-evaluation.js",
+      "sha256": "b65b4b4c21dc9a273e3bea1202bdf6be2092c5cd36dcf32e48fdb66b228b2f06"
+    },
+    {
       "path": "src/core-domains/physics/constraints/constraints-contracts.js",
-      "sha256": "d5a8d44512796f09c89b924cb233d77ae2a8e55160fedfb033f8b0dd896d465b"
+      "sha256": "0dfb20532900cc77086d82a0100f00d7fed5c56d9c6ca7484e7852daa25ca962"
     },
     {
       "path": "src/core-domains/physics/constraints/constraints-manifests.js",
@@ -67812,11 +67817,15 @@
     },
     {
       "path": "src/core-domains/physics/contracts/kits/physics-provider-contract-kit/index.js",
-      "sha256": "382b0bb0ef1a8515323f527e5a209efb8ba8184d72a9cb7a316a8bebd07142fd"
+      "sha256": "d21337c7b27c10fe17b38eed4071bdffb7104cf9d8bf5e2a39f59443d9056bf4"
     },
     {
       "path": "src/core-domains/physics/contracts/kits/physics-provider-contract-kit/kit.manifest.js",
-      "sha256": "5e7cc1b0c0fe1975d545414e01b07ee87b6f97339cc7411253ed660794e16dd8"
+      "sha256": "8add058b29ce2a6eb02c707ee44b0d2a18e49678475595a364c79c764e401aaf"
+    },
+    {
+      "path": "src/core-domains/physics/contracts/kits/physics-provider-contract-kit/runtime.js",
+      "sha256": "0e3bddaa8641d4d445200776615ef61aa3b74e0c91e42a8a45022b8a7f22e222"
     },
     {
       "path": "src/core-domains/physics/contracts/kits/physics-query-schema-kit/contracts.js",
@@ -67856,7 +67865,7 @@
     },
     {
       "path": "src/core-domains/physics/detection/detection-contracts.js",
-      "sha256": "45ca30276cf861db5455ebf9865e7558e41280e9aab6df2679bd6733e57e35b0"
+      "sha256": "630e313977cd8c16e861d9de452c79670887a3fac420891c9c94b7e046b31fe5"
     },
     {
       "path": "src/core-domains/physics/detection/detection-kit.js",
@@ -68464,7 +68473,7 @@
     },
     {
       "path": "src/core-domains/physics/solver/mixed-step.js",
-      "sha256": "304823be2905c1ca1ca333c2c9b0a80c25b0f40eb709341dc1360ed16e33020d"
+      "sha256": "aea70dfecd1dbe100f5b9927471c11cd22f1c174bb358b35b1064188af3a22d1"
     },
     {
       "path": "src/core-domains/physics/solver/solver-manifests.js",

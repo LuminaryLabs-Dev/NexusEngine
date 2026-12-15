@@ -100,16 +100,24 @@ function normalizeSchema(value, expected, label) {
 export function normalizeDetectionVector(value, label, fallback) {
   const source = value ?? fallback;
   if (!Array.isArray(source) || source.length !== 3) throw new TypeError(`${label} must contain three numbers.`);
-  return Array.from(source, (entry, index) => requireDetectionNumber(entry, `${label}[${index}]`));
+  const x = source[0], y = source[1], z = source[2];
+  if (Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(z)) return [x || 0, y || 0, z || 0];
+  throw new TypeError(label + " must contain three finite numbers.");
 }
 
 export function normalizeDetectionQuaternion(value, label = "Detection quaternion") {
-  const quaternion = value ?? [0, 0, 0, 1];
+  if (value == null) return [0, 0, 0, 1];
+  const quaternion = value;
   if (!Array.isArray(quaternion) || quaternion.length !== 4) {
     throw new TypeError(`${label} must contain four numbers.`);
   }
-  const finite = quaternion.map((entry, index) => requireDetectionNumber(entry, `${label}[${index}]`));
-  const magnitude = Math.hypot(...finite);
+  const finite = Array.from({length:4}, (_,i) => requireDetectionNumber(quaternion[i], `${label}[${i}]`));
+  let magnitude = Math.hypot(...finite);
+  if (!Number.isFinite(magnitude)) {
+    const scale = Math.max(...finite.map(Math.abs));
+    for (let i=0;i<4;i++) finite[i] /= scale;
+    magnitude = Math.hypot(...finite);
+  }
   if (magnitude <= 1e-12) throw new TypeError(`${label} must have nonzero length.`);
   const normalized = finite.map((entry) => entry / magnitude);
   const decisive = [normalized[3], normalized[0], normalized[1], normalized[2]].find((entry) => Math.abs(entry) > 1e-12) ?? 1;

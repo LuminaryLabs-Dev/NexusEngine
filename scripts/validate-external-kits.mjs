@@ -29,16 +29,26 @@ export function validateExternalKits({suite="gpu",engineRoot=process.cwd(),kitsR
   if (suite === 'physics') {
     // Resolve both Rapier and the scene fixture in the extracted installation.
     const verifier = join(engineRoot,'tests/providers/rapier-handover.mjs');
+    const runtimeSuite = join(engineRoot,'tests/providers/physics-runtime.mjs');
+    const results = join(workspace,'runtime-profile.json');
     const run = spawnSync(process.execPath, ['--input-type=module', '-e', `
       import Rapier from '@dimforge/rapier3d-compat';
       import * as scene from './tests/physics/fixture.mjs';
       const {verifyRapierHandover} = await import(process.argv[1]);
       await verifyRapierHandover(Rapier, scene);
-    `, pathToFileURL(verifier).href], { cwd: app, encoding: 'utf8' });
+      import { createPhysicsRuntimeAdapter } from '@luminarylabs/nexusengine-kits/physics-runtime-adapter-kit';
+      import { createRapierPhysicsProvider } from '@luminarylabs/nexusengine-kits/rapier-physics-provider-kit';
+      import { writeFileSync } from 'node:fs';
+      const {verifyPhysicsRuntime} = await import(process.argv[2]);
+      const result = await verifyPhysicsRuntime({...scene,createAdapter:createPhysicsRuntimeAdapter,
+        createProvider:engine=>createRapierPhysicsProvider({RAPIER:Rapier,normalizeBodyState:engine.n.physicsBodyState.normalize})});
+      writeFileSync(process.argv[3],JSON.stringify(result));
+    `, pathToFileURL(verifier).href, pathToFileURL(runtimeSuite).href, results], { cwd: app, encoding: 'utf8' });
     process.stdout.write(run.stdout ?? '');
     process.stderr.write(run.stderr ?? '');
     assert.equal(run.status, 0, 'Rapier handover failed');
-    handover = { verifierSha256: hash(verifier), resets: 100, replayTicks: 60, result: 'passed' };
+    handover = { verifierSha256: hash(verifier), runtimeSuiteSha256:hash(runtimeSuite),
+      checkedRuntime: JSON.parse(readFileSync(results,'utf8')), resets: 100, replayTicks: 60, result: 'passed' };
   }
   exact(engineRoot,engineSha);
   exact(kitsRoot,kitsSha);
