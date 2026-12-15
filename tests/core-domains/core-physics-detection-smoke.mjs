@@ -190,3 +190,23 @@ assert.doesNotThrow(() => structuredClone({
 }));
 
 console.log("core physics detection smoke ok");
+
+// Compare both strategies with exhaustive enumeration of fully overlapping boxes.
+{
+  function* permutations(ids) {
+    if (!ids.length) yield [];
+    for (const id of ids) for (const tail of permutations(ids.filter(x => x !== id))) yield [id,...tail];
+  }
+  function check(ids) {
+    const inputs = ids.map(id => ({...proxyA,id,bodyId:"body:"+id,colliderId:"c:"+id}));
+    const expected = ids.flatMap(a => ids.filter(b => a < b).map(b => JSON.stringify([a,b]))).sort();
+    const sweep = sweepAndPrunePairs(inputs);
+    assert.deepEqual(sweep.map(p => JSON.stringify([p.proxyAId,p.proxyBId])).sort(), expected);
+    assert.deepEqual(dynamicTreePairs(inputs), sweep);
+    assert.deepEqual(detectBroadPhase(inputs).pairs, sweep);
+    assert.deepEqual(sortBroadPhasePairs([...sweep,...sweep].reverse()), sweep);
+  }
+  for (const ids of permutations(["a","b|c","a|b","c"])) check(ids);
+  for (const ids of permutations(["é","e\u0301","A","a"])) check(ids);
+  for (const count of [63,64]) check(Array.from({length:count},(_,i)=>String(i)));
+}

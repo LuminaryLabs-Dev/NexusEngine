@@ -2,7 +2,7 @@ import { domainNode, atomicKit } from "../../manifest-input.js";
 
 const domainPath = "n:physics:surfaces";
 const requires = ["n:physics", "physics:ground-query","physics:world","physics:collider-registry"];
-const proofReferences = ["tests/core-domains/core-surface-frame-scene.mjs"];
+const proofReferences = ["tests/core-domains/core-surface-frame-scene.mjs", "tests/core-domains/core-physics-foundations-integration.mjs"];
 
 export const PHYSICS_SURFACES_KIT_MANIFESTS = Object.freeze([
   atomicKit({

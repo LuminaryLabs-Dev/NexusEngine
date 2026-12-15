@@ -35,3 +35,24 @@ assert.equal(engine.kits.length, kitCount);
 for (const [apiName, snapshot] of snapshots) assert.deepEqual(engine.n[apiName].getSnapshot(), snapshot);
 assert.equal(createConstraintsFixture().registry.listConstraints().length, 0);
 console.log("Constraints integration: twelve installed kits, public discovery, direct behavior, duplicate installation, snapshot identity, reset/load and isolated instances passed");
+
+// The guard is explicit, including while the joint is disabled.
+{
+  const {registry,engine:host} = createConstraintsFixture();
+  const bodies=host.n.physicsBodyRegistry;
+  registry.defineConstraint({operationId:"create",constraint:descriptor()});
+  assert.throws(()=>registry.assertBodyDetachable("b"));
+  registry.transitionConstraint({operationId:"pause",constraintId:"joint",status:"disabled"});
+  assert.throws(()=>registry.assertBodyDetachable("b"));
+  const bs=bodies.getSnapshot(), cs=registry.getSnapshot();
+  registry.removeConstraint({operationId:"detach",constraintId:"joint",expectedRevision:2});
+  registry.assertBodyDetachable("b");
+  bodies.removeBody({operationId:"drop",bodyId:"b"});
+  const detached=registry.getSnapshot();
+  assert.throws(()=>registry.loadSnapshot(cs));
+  assert.deepEqual(registry.getSnapshot(),detached);
+  bodies.loadSnapshot(bs);
+  registry.loadSnapshot(cs);
+  assert.deepEqual(registry.getSnapshot(),cs);
+  assert.equal(registry.validateReferences().valid,true);
+}

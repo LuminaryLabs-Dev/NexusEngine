@@ -79,3 +79,24 @@ for (const last of [65535,65536]) {
   assert.equal(upload.indices.byteLength,last===65535?6:12);
 }
 assert.throws(()=>n.renderMeshResource.prepareUpload({...mesh,positions:mesh.positions.map(()=>1e55)}));
+
+{
+  const reverse = {proxyAId:"b", proxyBId:"a", colliderAId:"cb", colliderBId:"ca"};
+  assert.throws(()=>diff([], [{...m,pair:{...reverse,key:m.pair.key}}]));
+  const raw = {...m,points:[{...m.points[0],normal:[2,0,0]}]};
+  const event = diff([], [raw])[0];
+  assert.deepEqual(event.manifold.points[0].normal,[1,0,0]);
+  event.manifold.points[0].normal[0] = 17;
+  assert.deepEqual(raw.points[0].normal,[2,0,0]);
+  assert.throws(()=>diff([], [{...m,points:Array(1)}]));
+  const points = [m.points[0],{...m.points[0],point:[9,0,0]}];
+  assert.deepEqual(diff([], [{...m,points}]),diff([], [{...m,points:[...points].reverse()}]));
+  const other = {...sensor,pair:n.physicsContactPair.normalize({...pair,proxyBId:"z",colliderBId:"cz"})};
+  assert.deepEqual(diff([other,m],[sensor,other]),diff([m,other],[other,sensor]));
+  for (const [a,b] of [[m,sensor],[sensor,m]]) {
+    const frames = [[],[a],[a],[b],[b],[]];
+    const events = frames.slice(1).flatMap((frame,i)=>diff(frames[i],frame));
+    assert.deepEqual(events.map(e=>[e.phase,e.sensor]),
+      [a,b].flatMap(x=>["enter","stay","exit"].map(phase=>[phase,x.sensor])));
+  }
+}

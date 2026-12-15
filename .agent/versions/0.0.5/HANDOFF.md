@@ -25,7 +25,7 @@ approval. Preserve the unrelated `.agent/target.md`.
 
 ## December 13 audit at 85bac075
 
-Follow the [reconciliation](reconciliation.md) for current scope. All 49 pending packages are classified. The next evidence review covers Contacts and Constraints. The coupled joint solver depends on those groups. Preserve the working angular response, per-step detection and the staged Rapier handover. Do not use earlier gaps below as a current implementation backlog.
+Follow the [reconciliation](reconciliation.md) for current scope. All 49 pending packages are classified. The next evidence review covers [M01 Contact, Constraints and Surfaces](../../evidence/2026-12-15-physics-foundations/validation.md). The coupled joint solver depends on those groups. Preserve the working angular response, per-step detection and the staged Rapier handover. Do not use earlier gaps below as a current implementation backlog.
 
 ## Historical scoped Constraints repair
 

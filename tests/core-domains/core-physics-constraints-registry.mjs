@@ -82,3 +82,25 @@ assert.deepEqual(stable.getSnapshot(), stableSnapshot);
 assert.deepEqual(stable.defineConstraint({ ...raw, constraint: canonical }), first);
 assert.deepEqual(stable.defineConstraint(raw), first);
 console.log("Constraints registry: atomic failures, prototype-safe IDs, retries, revisions, terminal breaks, guards, snapshot recovery and deterministic replay passed");
+
+for (const force of [4.999,5,5.001]) {
+  const {registry} = createConstraintsFixture();
+  registry.defineConstraint(create);
+  const command = {operationId:"impact",constraintId:"joint",expectedRevision:1,measurement:{force,tickId:6}};
+  const prior = registry.getSnapshot();
+  if (force < 5) {
+    assert.throws(()=>registry.breakConstraint(command));
+    assert.deepEqual(registry.getSnapshot(),prior);
+    continue;
+  }
+  const result = registry.breakConstraint(command);
+  const after = registry.getSnapshot();
+  assert.equal(result.result.record.status,"broken");
+  assert.throws(()=>registry.assertBodyDetachable("a"));
+  assert.deepEqual(registry.breakConstraint(command),result);
+  assert.throws(()=>registry.breakConstraint({...command,operationId:"stale"}));
+  assert.deepEqual(registry.getSnapshot(),after);
+  registry.loadSnapshot(prior);
+  assert.deepEqual(registry.breakConstraint(command),result);
+  assert.deepEqual(registry.getSnapshot(),after);
+}

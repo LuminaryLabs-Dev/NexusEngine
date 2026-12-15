@@ -39,8 +39,11 @@ export function prepareHeightfield(input) {
 }
 
 function sampleHeightfield({columns,rows,cellSize:[dx,dz],samples},x,z,maxSlope) {
-  const fx = number(x,"x")/dx, fz = number(z,"z")/dz;
-  if (fx<0 || fz<0 || fx>columns-1 || fz>rows-1) return null;
+  number(x,"x");
+  number(z,"z");
+  // Test physical bounds before division can round the last vertex out of range.
+  if (x<0 || z<0 || x>(columns-1)*dx || z>(rows-1)*dz) return null;
+  const fx = Math.min(columns-1,x/dx), fz = Math.min(rows-1,z/dz);
   const i = Math.min(columns-2,Math.floor(fx)), j = Math.min(rows-2,Math.floor(fz));
   const at = (a,b)=>[a*dx,samples[b*columns+a],b*dz];
   // Use the same diagonal as Render terrain geometry.
@@ -70,8 +73,12 @@ export function buoyancyQuery(volume,fraction,density=1000,gravity=9.81) {
 }
 export function dragResponse(velocity,{current,drag},fraction,step) {
   const flow = vec([current.x,0,current.y],"Water current");
-  const decay = Math.exp(-size(drag)*number(fraction,"Fraction",{minimum:0,maximum:1})*size(step));
-  return vec(velocity,"Velocity").map((v,i)=>flow[i]+(v-flow[i])*decay);
+  const initial = vec(velocity,"Velocity");
+  const rate = size(drag)*number(fraction,"Fraction",{minimum:0,maximum:1})*size(step);
+  if (!rate) return initial.slice();
+  const blend = -Math.expm1(-rate);
+  const decay = Math.exp(-rate);
+  return initial.map((v,i)=>v===flow[i] ? v : v*decay + flow[i]*blend);
 }
 export function surfaceClassification(support,water,tolerance=0) {
   const immersed = number(water?.fraction ?? 0,"Fraction",{minimum:0,maximum:1});

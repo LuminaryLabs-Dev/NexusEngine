@@ -1,3 +1,4 @@
+import { compareId, comparePairs, pairKey } from "./pair-order.js";
 import {
   DETECTION_SCHEMAS,
   compareCollisionDetectionResults,
@@ -47,7 +48,7 @@ function normalizeProxies(inputs, label = "Detection proxies") {
     if (ids.has(proxy.id)) throw new TypeError(`${label} contains duplicate proxy ${proxy.id}.`);
     ids.add(proxy.id);
   }
-  return proxies.sort((left, right) => left.id.localeCompare(right.id));
+  return proxies.sort((left, right) => compareId(left.id, right.id));
 }
 
 function pairCandidates(proxies, pairs) {
@@ -59,9 +60,9 @@ function pairCandidates(proxies, pairs) {
     if (!left || !right || !detectionProxyPairAllowed(left, right)) continue;
     if (!detectionBoundsOverlap(left.bounds, right.bounds)) continue;
     const pair = createBroadPhasePair(left, right);
-    selected.set(pair.id, pair);
+    selected.set(pairKey(pair), pair);
   }
-  return [...selected.values()].sort((left, right) => left.id.localeCompare(right.id));
+  return [...selected.values()].sort(comparePairs);
 }
 
 export function sweepAndPrunePairs(inputs, options = {}) {
@@ -70,7 +71,7 @@ export function sweepAndPrunePairs(inputs, options = {}) {
   const ordered = [...proxies].sort((left, right) => {
     const leftMinimum = left.bounds.kind === "unbounded" ? Number.NEGATIVE_INFINITY : left.bounds.min[axis];
     const rightMinimum = right.bounds.kind === "unbounded" ? Number.NEGATIVE_INFINITY : right.bounds.min[axis];
-    return leftMinimum - rightMinimum || left.id.localeCompare(right.id);
+    return leftMinimum - rightMinimum || compareId(left.id, right.id);
   });
   const active = [];
   const candidates = [];
@@ -82,7 +83,7 @@ export function sweepAndPrunePairs(inputs, options = {}) {
     }
     for (const candidate of active) candidates.push([candidate.id, proxy.id]);
     active.push(proxy);
-    active.sort((left, right) => left.id.localeCompare(right.id));
+    active.sort((left, right) => compareId(left.id, right.id));
   }
   return pairCandidates(proxies, candidates);
 }
@@ -121,7 +122,7 @@ export function buildDynamicTree(inputs) {
     const axis = largestBoundsAxis(bounds);
     const ordered = [...entries].sort((left, right) => (
       boundsCenter(left.bounds)[axis] - boundsCenter(right.bounds)[axis]
-      || left.id.localeCompare(right.id)
+      || compareId(left.id, right.id)
     ));
     const middle = Math.ceil(ordered.length / 2);
     const leftId = build(ordered.slice(0, middle));
@@ -193,7 +194,7 @@ export function dynamicTreePairs(inputs) {
   const candidates = [];
   for (const proxy of proxies) {
     for (const candidateId of queryDynamicTree(tree, proxy.bounds)) {
-      if (proxy.id.localeCompare(candidateId) < 0) candidates.push([proxy.id, candidateId]);
+      if (compareId(proxy.id, candidateId) < 0) candidates.push([proxy.id, candidateId]);
     }
   }
   return pairCandidates(proxies, candidates);
@@ -658,8 +659,8 @@ export function computeDetectionBounds(shape, pose) {
 export function sortBroadPhasePairs(inputs) {
   if (!Array.isArray(inputs)) throw new TypeError("Broad-phase pairs must be an array.");
   const pairs = inputs.map((entry, index) => normalizeBroadPhasePair(entry, `Broad-phase pairs[${index}]`));
-  const unique = new Map(pairs.map((pair) => [pair.id, pair]));
-  return [...unique.values()].sort((left, right) => left.id.localeCompare(right.id));
+  const unique = new Map(pairs.map((pair) => [pairKey(pair), pair]));
+  return [...unique.values()].sort(comparePairs);
 }
 
 export function sortCollisionResults(inputs) {

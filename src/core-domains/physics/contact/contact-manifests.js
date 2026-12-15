@@ -2,7 +2,7 @@ import { domainNode, atomicKit } from "../../manifest-input.js";
 
 const domainPath = "n:physics:contact";
 const requires = ["n:physics", "physics:collision-detection-result"];
-const proofReferences = ["tests/core-domains/core-physics-render-contact-geometry.mjs"];
+const proofReferences = ["tests/core-domains/core-physics-render-contact-geometry.mjs", "tests/core-domains/core-physics-foundations-integration.mjs"];
 
 export const PHYSICS_CONTACT_KIT_MANIFESTS = Object.freeze([
   atomicKit({

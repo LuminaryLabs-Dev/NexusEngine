@@ -1,3 +1,4 @@
+import { compareId, comparePairs } from "./pair-order.js";
 import { normalizeSignedZero, requireNonemptyText as requireDetectionText } from "../../../foundation/contract-fields.js";
 export { requireDetectionText };
 import { canonicalizePortableValue } from "../contracts/portable-value.js";
@@ -247,7 +248,7 @@ export function normalizeBroadPhasePair(input = {}, label = "Broad-phase pair") 
   if (first.proxyId === second.proxyId || first.colliderId === second.colliderId) {
     throw new TypeError(`${label} must reference two different proxies and colliders.`);
   }
-  const [a, b] = first.proxyId.localeCompare(second.proxyId) <= 0 ? [first, second] : [second, first];
+  const [a, b] = compareId(first.proxyId, second.proxyId) <= 0 ? [first, second] : [second, first];
   const id = `${a.proxyId}|${b.proxyId}`;
   if (value.id !== undefined && value.id !== id) throw new TypeError(`${label}.id must equal ${id}.`);
   return {
@@ -362,9 +363,10 @@ export function compareCollisionDetectionResults(leftInput, rightInput) {
   const right = normalizeCollisionDetectionResult(rightInput, "Right collision result");
   const leftPair = left.pair?.id ?? "";
   const rightPair = right.pair?.id ?? "";
-  return leftPair.localeCompare(rightPair)
-    || left.status.localeCompare(right.status)
-    || left.algorithm.localeCompare(right.algorithm);
+  return compareId(leftPair, rightPair)
+    || (left.pair && right.pair ? comparePairs(left.pair, right.pair) : 0)
+    || compareId(left.status, right.status)
+    || compareId(left.algorithm, right.algorithm);
 }
 
 function normalizeProxyCommand(command, schema, allowedFields, label) {

@@ -1,10 +1,11 @@
+import { pairKey } from "../detection/pair-order.js";
 import { normalizeBroadPhasePair, normalizeCollisionDetectionResult, normalizeDetectionVector } from "../detection/detection-contracts.js";
 
 export function contactPair(pair) {
   const {key, ...record} = pair;
   const order = normalizeBroadPhasePair(record);
   // Proxy IDs may contain the broad-phase display delimiter.
-  const expected = JSON.stringify([order.proxyAId, order.proxyBId, order.colliderAId, order.colliderBId]);
+  const expected = pairKey(order);
   if (key !== undefined && key !== expected) throw new TypeError("Invalid pair key");
   return { ...order, key: expected };
 }
@@ -40,11 +41,15 @@ export function contactManifold(pair, results, sensor = false) {
       depth: hit.depth
     });
   }
-  points.sort((a,b) => b.depth - a.depth || compare(JSON.stringify(a), JSON.stringify(b)));
+  points.sort(comparePoints);
   return points.length ? { pair: ordered, sensor, points } : null;
 }
 
 function compare(a,b) { return a < b ? -1 : a > b ? 1 : 0; }
+
+function comparePoints(a,b) {
+  return b.depth - a.depth || compare(JSON.stringify([a.point,a.normal]), JSON.stringify([b.point,b.normal]));
+}
 
 function indexFrame(frame) {
   const index = new Map();
@@ -52,14 +57,17 @@ function indexFrame(frame) {
     const {pair, sensor, points} = manifold;
     if (typeof sensor !== "boolean" || !Array.isArray(points) || !points.length) throw new TypeError("Invalid contact frame");
     const {key, ...record} = pair;
-    if (contactPair(record).key !== key) throw new Error("Invalid contact key");
-    for (const point of points) {
-      normalizeDetectionVector(point.point, "Contact position");
-      contactNormal(point.normal);
-      if (!Number.isFinite(point.depth) || point.depth < 0) throw new RangeError("Invalid depth");
-    }
+    const canonical = contactPair(record);
+    if (canonical.key !== key || pairKey(record) !== key) throw new Error("Invalid contact key or orientation");
     if (index.has(key)) throw new Error("Duplicate pair");
-    index.set(key, manifold);
+    const normalized = Array.from(points, point => {
+      const position = normalizeDetectionVector(point.point, "Contact position");
+      const normal = contactNormal(point.normal);
+      if (!Number.isFinite(point.depth) || point.depth < 0) throw new RangeError("Invalid depth");
+      return { ...point, point: position, normal };
+    });
+    normalized.sort(comparePoints);
+    index.set(key, { ...manifold, pair: canonical, points: normalized });
   }
   return index;
 }

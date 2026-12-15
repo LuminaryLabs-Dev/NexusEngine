@@ -160,3 +160,48 @@ assert.deepEqual(batches.getSnapshot(),clean);
   assert.throws(()=>sample(NaN,0));
   assert.throws(()=>kit.prepare({...grid,samples:[]}));
 }
+
+{
+  const close = (a,b) => assert.ok(Math.abs(a-b)<=1e-10*Math.max(1,Math.abs(b)));
+  const grid = {id:"fractional", columns:4,rows:4,cellSize:[0.1,0.1],
+    samples:Array.from({length:16},(_,i)=>i%4+Math.floor(i/4))};
+  const edge=3*0.1, outside=edge+2**-54;
+  for (const at of [(x,z)=>heightAt(grid,x,z), n.physicsHeightfieldCollision.prepare(grid)]) {
+    close(at(edge,0).height,3);
+    close(at(0,edge).height,3);
+    close(at(edge,edge).height,6);
+    assert.equal(at(outside,edge),null);
+    assert.equal(at(edge,outside),null);
+    const adjacent={...grid,samples:grid.samples.map(x=>x+3)};
+    close(at(edge,0.15).height,heightAt(adjacent,0,0.15).height);
+  }
+  const reversed={...mesh,indices:[1,2,0,3,2,1]};
+  close(n.physicsMeshSurfaceContact.evaluate(reversed,[0.5,3,0.5]).height,0.5);
+  const {evaluate:drag}=n.physicsDragResponse;
+  for (const [coefficient,fraction,dt] of [[0,1,1],[1,0,1],[1,1,0]]) {
+    const flow={current:{x:1e17,y:0},drag:coefficient};
+    assert.deepEqual(drag([1,0,0],flow,fraction,dt),[1,0,0]);
+    assert.throws(()=>drag([NaN,0,0],flow,fraction,dt));
+  }
+  const first=drag([3,0,0],water,0.5,0.5);
+  close(dragged[0],1+2*Math.exp(-0.5));
+  close(drag(first,water,0.5,0.5)[0],dragged[0]);
+  for(const [kind,base] of [["air",null],["ground",{gap:0,walkable:true}],["steep",{gap:0,walkable:false}]])
+    for(const [state,fraction] of [["dry",0],["partial",0.5],["submerged",1]]) {
+      assert.deepEqual(n.physicsSurfaceClassification.evaluate(base,{fraction}),{support:kind,water:state});
+      close(n.physicsBuoyancyQuery.evaluate(2,fraction,500,10)[1],10000*fraction);
+    }
+  for(const filter of [{},{exclude:["floor"]},{mask:{bits:2}},{includeSensors:true}])
+    assert.deepEqual(n.physicsGroundContact.evaluate(ground,[0,2,0],1,filter),
+      n.physicsGroundQuery.query(ground,{origin:[0,2,0],maxDistance:1,filter}));
+}
+
+{
+  const layered={id:"two",vertices:[[0,0,0],[1,0,0],[0,0,1],[0,1,0],[1,1,0],[0,1,1]],indices:[0,1,2,3,5,4]};
+  for (const y of [0.75,1.25])
+    assert.equal(n.physicsMeshSurfaceContact.evaluate(layered,[0.2,y,0.2]).height,Math.floor(y));
+  for (const offset of [-1e-8,0,1e-8])
+    assert.equal(n.physicsSlopeContact.evaluate([1,1,0],Math.PI/4+offset).walkable,offset>=0);
+  assert.throws(()=>n.physicsWaterContact.evaluate(water,0,1,1));
+  assert.throws(()=>n.physicsBuoyancyQuery.evaluate(1,1.1));
+}

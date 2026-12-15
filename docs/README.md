@@ -45,6 +45,8 @@ The modular source for the guide is `guide/book.json` plus
 - [0.0.5 Physics Lifecycle Cutover](migrations/0.0.5-physics-lifecycle.md)
 - [0.0.5 Physics Material Domain](migrations/0.0.5-physics-material.md)
 - [0.0.5 Physics World Domain](migrations/0.0.5-physics-world.md)
+- [0.0.5 Physics Contact](migrations/0.0.5-physics-contact.md)
+- [0.0.5 Physics Surfaces](migrations/0.0.5-physics-surfaces.md)
 - [0.0.5 Physics Constraints (development candidate)](migrations/0.0.5-physics-constraints.md)
 - [Migration to 0.0.5](guide/chapters/11-migration-0.0.5.md)
 - [Restored Behaviors](migrations/restored-behaviors.md)

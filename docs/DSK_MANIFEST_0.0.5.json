@@ -6,7 +6,7 @@
   "generatedBy": "scripts/generate-dsk-manifest.mjs",
   "registrySchema": "nexusengine.composition-registry/3",
   "registryHash": "sha256:a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c390df",
-  "compositionRegistryHash": "sha256:adc674b492e467dd7de392865bdeae1407ecf138080203c1d99780fdc29352db",
+  "compositionRegistryHash": "sha256:d22f086f5ff4d8a6f5755676142ac0b7e159ac68879f2d6bd4600c4a92dca28d",
   "sources": [
     {
       "registryId": "nexusengine-core",
@@ -15135,6 +15135,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-surface-frame-scene.mjs"
           ],
           "consumers": [
@@ -18434,6 +18435,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-physics-render-contact-geometry.mjs"
           ],
           "consumers": [
@@ -18509,6 +18511,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-physics-render-contact-geometry.mjs"
           ],
           "consumers": [
@@ -18584,6 +18587,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-physics-render-contact-geometry.mjs"
           ],
           "consumers": [
@@ -18659,6 +18663,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-physics-render-contact-geometry.mjs"
           ],
           "consumers": [
@@ -18734,6 +18739,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-physics-render-contact-geometry.mjs"
           ],
           "consumers": [
@@ -18810,6 +18816,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-physics-render-contact-geometry.mjs"
           ],
           "consumers": [
@@ -18885,6 +18892,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-physics-render-contact-geometry.mjs"
           ],
           "consumers": [
@@ -18960,6 +18968,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-physics-render-contact-geometry.mjs"
           ],
           "consumers": [
@@ -19188,6 +19197,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-physics-render-contact-geometry.mjs"
           ],
           "consumers": [
@@ -21527,6 +21537,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-surface-frame-scene.mjs"
           ],
           "consumers": [
@@ -24427,6 +24438,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-surface-frame-scene.mjs"
           ],
           "consumers": [
@@ -24655,6 +24667,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-surface-frame-scene.mjs"
           ],
           "consumers": [
@@ -28352,6 +28365,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-surface-frame-scene.mjs"
           ],
           "consumers": [
@@ -39270,6 +39284,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-physics-render-contact-geometry.mjs"
           ],
           "consumers": [
@@ -39345,6 +39360,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-physics-render-contact-geometry.mjs"
           ],
           "consumers": [
@@ -39420,6 +39436,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-physics-render-contact-geometry.mjs"
           ],
           "consumers": [
@@ -41860,6 +41877,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-surface-frame-scene.mjs"
           ],
           "consumers": [
@@ -43814,6 +43832,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-surface-frame-scene.mjs"
           ],
           "consumers": [
@@ -44491,6 +44510,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-surface-frame-scene.mjs"
           ],
           "consumers": [
@@ -47511,6 +47531,7 @@
         "proof": {
           "status": "proven",
           "references": [
+            "tests/core-domains/core-physics-foundations-integration.mjs",
             "tests/core-domains/core-surface-frame-scene.mjs"
           ],
           "consumers": [
