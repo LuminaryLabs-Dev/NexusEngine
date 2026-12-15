@@ -2,7 +2,7 @@
 
 ## December 15 development review
 
-The [M01 review](../../evidence/2026-12-15-m01-review/review.json) covers 231 actions. Contact and Surfaces are complete in the development matrix. Constraints has 63 completed, seven blocked provider actions and 14 pending dependent actions. Verify native slider, cone-twist, spring, drive, limit, motor and break policies, then recheck their dependent documentation and package gates. Exact-commit receipts remain separate from recorded progress.
+The [M01 and M02 review](../../evidence/2026-12-15-m01-m02/review.json) covers 322 actions. M01 has 213 of 231 and M02 has 85 of 91. The native slider passed. Six provider gates and two dependent solver composition gates remain blocked. Their 16 dependent actions are pending. The projected profile passed bounded tests. Verify native cone-twist, spring, limit, motor, drive and per-joint break reactions. Rerun affected composition gates and their documentation and package dependents.
 
 The December 13 inventory below is historical.
 

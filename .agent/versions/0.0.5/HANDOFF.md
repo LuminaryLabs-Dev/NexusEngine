@@ -15,8 +15,8 @@ approval. Preserve the unrelated `.agent/target.md`.
 - Development branch `0.0.5` was created from `main` at `ab9870ee5497183e70c8605f3baaa22d9db5b3c9`.
 - Package and runtime metadata identify the `0.0.5` development candidate. The regression runner retains its historical filename.
 - Recorded master completion: 20 of 67, 47 remaining.
-- Recorded atomic completion: 1,386 of 3,268, 1,882 remaining.
-- Qualified Kit rows: 194 of 461. Constraints has 21 actions open.
+- Recorded atomic completion: 1,474 of 3,268, 1,794 remaining.
+- Qualified Kit rows: 206 of 461. Constraints has 18 actions open and Solver has six.
 - The historical 2026-10-27 hosted run 40434054848 passed its 137-smoke-test
   suite, including the existing Constraints suites. This is not current-SHA
   proof. Earlier Collider/Constraints strict-catalog failure records are
@@ -25,7 +25,7 @@ approval. Preserve the unrelated `.agent/target.md`.
 
 ## December 13 audit at 85bac075
 
-The [M01 review](../../evidence/2026-12-15-m01-review/review.json) covers 231 actions. Contact and Surfaces are complete in the development matrix. Constraints has 63 completed, seven blocked provider actions and 14 pending dependent actions. Verify native slider, cone-twist, spring, drive, limit, motor and break policies, then recheck their dependent documentation and package gates. Exact-commit receipts remain separate from recorded progress.
+The [M01 and M02 review](../../evidence/2026-12-15-m01-m02/review.json) covers 322 actions. M01 has 213 of 231 and M02 has 85 of 91. The native slider passed. Six provider gates and two dependent solver composition gates remain blocked. Their 16 dependent actions are pending. The projected profile passed bounded tests. Verify native cone-twist, spring, limit, motor, drive and per-joint break reactions. Rerun affected composition gates and their documentation and package dependents.
 
 ## Historical scoped Constraints repair
 

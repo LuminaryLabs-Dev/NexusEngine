@@ -14,10 +14,10 @@ This is a deterministic strong-model execution projection over the detailed matr
 - Detailed nodes represented exactly once: 3343
 - Detailed atomic nodes covered exactly once: 3268
 - Completed packages: 20
-- Active packages: 1
-- Pending packages: 46
+- Active packages: 2
+- Pending packages: 45
 - Dependency-ready packages: 6
-- Detailed matrix SHA-256: `86132266ea444419867ddab8da4e454aba0c57728ffb6947d8e8c5823da3d59a`
+- Detailed matrix SHA-256: `446715a5f7d18b0c859a5335f01e35e1db42c9c2c7e3d1acb16df18f79c17c52`
 
 ## Execution Contract
 
@@ -61,7 +61,7 @@ This is a deterministic strong-model execution projection over the detailed matr
 | `n:physics/material` | 42 | completed | 1 |
 | `n:physics/detection` | 77 | completed | 2 |
 | `n:physics/contact` | 84 | completed | 1 |
-| `n:physics/solver` | 91 | pending | 4 |
+| `n:physics/solver` | 91 | in_progress | 4 |
 | `n:physics/constraints` | 84 | in_progress | 1 |
 | `n:physics/articulation` | 56 | pending | 3 |
 | `n:physics/surfaces` | 63 | completed | 3 |

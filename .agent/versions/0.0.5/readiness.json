@@ -4,14 +4,14 @@
   "updatedAt": "2026-12-15",
   "phase": "development-qualification-in-progress",
   "baseSha": "16aee598c06efcb7b511e4827ee3f7e23ce3549b",
-  "lastCommittedDevelopmentSha": "85bac0757c56c75cb940e504739d5dce29e1dc9e",
+  "lastCommittedDevelopmentSha": "c39f01d5a278a0dd1f8948c17607bdd3a3e45262",
   "candidateSha": null,
   "sanitizedSourceSnapshotSha": "d2a32b01e21446a593cf037a68fce3051b7af45c",
   "masterPackages": {
     "total": 67,
     "proven": 20,
-    "pending": 46,
-    "inProgress": 1
+    "pending": 45,
+    "inProgress": 2
   },
   "sourceIntegration": {
     "integratedUnproven": 2,
@@ -45,23 +45,23 @@
   "pushSafe": false,
   "failureRecord": ".agent/versions/0.0.5/failure-point.json",
   "handoff": ".agent/versions/0.0.5/HANDOFF.md",
-  "nextAction": "Verify native slider, cone-twist, spring, drive, limit, motor and break policies, then recheck their dependent documentation and package gates.",
+  "nextAction": "Verify native cone-twist, spring, limit, motor, drive and per-joint break reactions. Rerun affected composition gates and their documentation and package dependents.",
   "currentAssessment": {
-    "source": "85bac0757c56c75cb940e504739d5dce29e1dc9e",
+    "source": "c39f01d5a278a0dd1f8948c17607bdd3a3e45262",
     "atomicActions": {
       "total": 3268,
-      "completed": 1386,
-      "pending": 1875,
-      "blocked": 7
+      "completed": 1474,
+      "pending": 1786,
+      "blocked": 8
     },
-    "qualifiedKits": 194,
+    "qualifiedKits": 206,
     "totalKits": 461,
     "historicalSanitizedSnapshotIsNotCurrentProof": true,
     "integratedUnprovenCountIsHistorical": true,
     "hostedCutover": "pending actual replacement validation",
     "scopedConstraintsEvidence": ".agent/evidence/2026-12-05-physics-constraints-normalization/validation.json",
     "branchBaseSha": "ab9870ee5497183e70c8605f3baaa22d9db5b3c9",
-    "branchHeadBeforeOutcome": "61b2435a0d49c177120f64e81f9d02e5052995c1",
+    "branchHeadBeforeOutcome": "c39f01d5a278a0dd1f8948c17607bdd3a3e45262",
     "installedDevelopmentEvidence": {
       "commit": "646420c47ffe02d90fadfa7a47f1f742a1c89c69",
       "packageSha256": "ef55a4e68a5c91d144a4914ed4d310faeb4a9e54114257560dd8a80196f277b9",
@@ -71,6 +71,7 @@
     "scopedQueriesEvidence": ".agent/evidence/2026-12-13-physics-queries/validation.json",
     "countScope": "Recorded development coverage only. Exact release qualification requires independent review.",
     "reconciliation": ".agent/versions/0.0.5/reconciliation.md",
+    "mixedPhysicsReview": ".agent/evidence/2026-12-15-m01-m02/review.json",
     "m01Review": ".agent/evidence/2026-12-15-m01-review/review.json",
     "auditEvidence": ".agent/evidence/2026-12-13-package-reconciliation/validation.json"
   }

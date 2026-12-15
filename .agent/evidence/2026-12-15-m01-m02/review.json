@@ -1,0 +1,1664 @@
+{
+  "scope": "Development review of 322 actions. Exact commit qualification uses separate receipts.",
+  "implementation": "c39f01d5a278a0dd1f8948c17607bdd3a3e45262",
+  "provider": "22b25bdd176a9e5bcbdcd4c9f2533a9cc3b2fd74",
+  "providerPayload": "ab5eaffba6f5fc3c6179a91879156cea2b55dfb6",
+  "trees": {
+    "src": "c022405834e0fbc16bcca6003fb4ba191b49fb56",
+    "tests": "8fed034357e4d6a65f18a6bfcea351f9fb94d221",
+    "docs": "47be3944833fcafaab2f7636a4df633b0c827c2b",
+    "scripts": "ed80e95d43cc3a34ff78a0077a2331a84b692613"
+  },
+  "sha256": {
+    "luminarylabs-nexusengine-kits-0.0.1.tgz": "8663ac3269fc69a6103b77e4a395afc54b85c814e68c0c3a8b4dee06954c5d14",
+    "nexusengine-0.0.5.tgz": "0a7a82175a955c66d10520d2aee980db6c9fb8ba094518185c490b41c468b7ef",
+    "package-lock.json": "d4d0771764e121cb4be3a708af6d27e33c3a74ef378c502830ccb3f884722b38"
+  },
+  "binding": "Rapier 0.19.0. Native slider verified. Cone-twist, spring, limit, motor, drive and breakable joints use Core velocity projection before native contact and integration. Native reaction readback remains unsupported.",
+  "results": {
+    "contact": {
+      "passed": 84
+    },
+    "surfaces": {
+      "passed": 63
+    },
+    "constraints": {
+      "passed": 66,
+      "blocked": 6,
+      "pending": 12
+    },
+    "solver": {
+      "passed": 85,
+      "blocked": 2,
+      "pending": 4
+    }
+  },
+  "validation": {
+    "focusedFiles": 27,
+    "physicsChecks": 19,
+    "releaseChecks": 34,
+    "consumerFiles": 12,
+    "installedProviderTests": 36,
+    "kitsCheck": "passed",
+    "replay600": "a60a6204aae974ecf1b2ebec15630671701d07c6dd1761c82d5214677fb51c0d",
+    "mixed12000": {
+      "maxPenetrationM": 0,
+      "maxSeparationM": 1.893498520465717e-12,
+      "maxAngleRad": 0,
+      "maxResidual": 5.551115123125783e-17
+    },
+    "timing": "Installed mixed 32, 128 and 512 body p95 times were 7.05, 10.40 and 42.19 ms on a contended host. Two 32-body batches exceeded 8.33 ms. No device certification."
+  },
+  "requirements": {
+    "goal-kit-n-physics-contact-contact-pair-kit-c": {
+      "result": "passed",
+      "detail": "createContactPairKit installed physicsContactPair under n:physics:contact. Both required tokens and physics:contact-pair were checked in the installed manifest.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-pair-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/contact/kits/contact-pair-kit/index.js delegates to the pure operation in contacts.js. Distinct delimiter tuples retained different keys and reversing proxy order preserved the key. A mismatched key threw.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-pair-kit-l": {
+      "result": "passed",
+      "detail": "physicsContactPair preserved API identity on reinstall, rejected a foreign snapshot atomically and reset and restored the original snapshot.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-pair-kit-p": {
+      "result": "passed",
+      "detail": "Distinct delimiter tuples retained different keys and reversing proxy order preserved the key. A mismatched key threw. See contact/review.mjs and the installed contact-geometry regression.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-pair-kit-g": {
+      "result": "passed",
+      "detail": "physicsContactPair rejected missing dependencies without exposing a partial API. Real Rapier 0.19.0 collider frames exercised the composed API through test-side mapping. Core and native transitions agreed on enter/stay/exit counts for solids (2/24/1) and sensors (1/19/1). Sensors have identity-only native records. The test derived sphere normals separately. No general provider bridge or native impulse readback claimed.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-pair-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/contact/contact-pair resolves createContactPairKit. Reviewed DSK entry, MCP kits_list and kit_explain token checks and docs/migrations/0.0.5-physics-contact.md.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-pair-kit-r": {
+      "result": "passed",
+      "detail": "contact-pair-kit installed source bytes match the checkout, package SHA-512 matches the consumer lock, and physicsContactPair ran in the external consumer.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-point-kit-c": {
+      "result": "passed",
+      "detail": "createContactPointKit installed physicsContactPoint under n:physics:contact. Both required tokens and physics:contact-point were checked in the installed manifest.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-point-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/contact/kits/contact-point-kit/index.js delegates to the pure operation in contacts.js. Swapped witnesses produced the same midpoint and sparse input threw.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-point-kit-l": {
+      "result": "passed",
+      "detail": "physicsContactPoint preserved API identity on reinstall, rejected a foreign snapshot atomically and reset and restored the original snapshot.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-point-kit-p": {
+      "result": "passed",
+      "detail": "Swapped witnesses produced the same midpoint and sparse input threw. See contact/review.mjs and the installed contact-geometry regression.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-point-kit-g": {
+      "result": "passed",
+      "detail": "physicsContactPoint rejected missing dependencies without exposing a partial API. Real Rapier 0.19.0 collider frames exercised the composed API through test-side mapping. Core and native transitions agreed on enter/stay/exit counts for solids (2/24/1) and sensors (1/19/1). Sensors have identity-only native records. The test derived sphere normals separately. No general provider bridge or native impulse readback claimed.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-point-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/contact/contact-point resolves createContactPointKit. Reviewed DSK entry, MCP kits_list and kit_explain token checks and docs/migrations/0.0.5-physics-contact.md.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-point-kit-r": {
+      "result": "passed",
+      "detail": "contact-point-kit installed source bytes match the checkout, package SHA-512 matches the consumer lock, and physicsContactPoint ran in the external consumer.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-normal-kit-c": {
+      "result": "passed",
+      "detail": "createContactNormalKit installed physicsContactNormal under n:physics:contact. Both required tokens and physics:contact-normal were checked in the installed manifest.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-normal-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/contact/kits/contact-normal-kit/index.js delegates to the pure operation in contacts.js. Finite native normals returned unit vectors, while a zero normal threw.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-normal-kit-l": {
+      "result": "passed",
+      "detail": "physicsContactNormal preserved API identity on reinstall, rejected a foreign snapshot atomically and reset and restored the original snapshot.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-normal-kit-p": {
+      "result": "passed",
+      "detail": "Finite native normals returned unit vectors, while a zero normal threw. See contact/review.mjs and the installed contact-geometry regression.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-normal-kit-g": {
+      "result": "passed",
+      "detail": "physicsContactNormal rejected missing dependencies without exposing a partial API. Real Rapier 0.19.0 collider frames exercised the composed API through test-side mapping. Core and native transitions agreed on enter/stay/exit counts for solids (2/24/1) and sensors (1/19/1). Sensors have identity-only native records. The test derived sphere normals separately. No general provider bridge or native impulse readback claimed.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-normal-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/contact/contact-normal resolves createContactNormalKit. Reviewed DSK entry, MCP kits_list and kit_explain token checks and docs/migrations/0.0.5-physics-contact.md.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-normal-kit-r": {
+      "result": "passed",
+      "detail": "contact-normal-kit installed source bytes match the checkout, package SHA-512 matches the consumer lock, and physicsContactNormal ran in the external consumer.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-manifold-kit-c": {
+      "result": "passed",
+      "detail": "createContactManifoldKit installed physicsContactManifold under n:physics:contact. Both required tokens and physics:contact-manifold were checked in the installed manifest.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-manifold-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/contact/kits/contact-manifold-kit/index.js delegates to the pure operation in contacts.js. Reversed pair normals oriented toward canonical B. Equal-depth witnesses sorted identically, and zero normals threw.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-manifold-kit-l": {
+      "result": "passed",
+      "detail": "physicsContactManifold preserved API identity on reinstall, rejected a foreign snapshot atomically and reset and restored the original snapshot.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-manifold-kit-p": {
+      "result": "passed",
+      "detail": "Reversed pair normals oriented toward canonical B. Equal-depth witnesses sorted identically, and zero normals threw. See contact/review.mjs and the installed contact-geometry regression.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-manifold-kit-g": {
+      "result": "passed",
+      "detail": "physicsContactManifold rejected missing dependencies without exposing a partial API. Real Rapier 0.19.0 collider frames exercised the composed API through test-side mapping. Core and native transitions agreed on enter/stay/exit counts for solids (2/24/1) and sensors (1/19/1). Sensors have identity-only native records. The test derived sphere normals separately. No general provider bridge or native impulse readback claimed.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-manifold-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/contact/contact-manifold resolves createContactManifoldKit. Reviewed DSK entry, MCP kits_list and kit_explain token checks and docs/migrations/0.0.5-physics-contact.md.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-manifold-kit-r": {
+      "result": "passed",
+      "detail": "contact-manifold-kit installed source bytes match the checkout, package SHA-512 matches the consumer lock, and physicsContactManifold ran in the external consumer.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-persistence-kit-c": {
+      "result": "passed",
+      "detail": "createContactPersistenceKit installed physicsContactPersistence under n:physics:contact. Both required tokens and physics:contact-persistence were checked in the installed manifest.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-persistence-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/contact/kits/contact-persistence-kit/index.js delegates to the pure operation in contacts.js. Permuted distinct frames yielded identical transitions. Duplicate pairs and zero normals threw.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-persistence-kit-l": {
+      "result": "passed",
+      "detail": "physicsContactPersistence preserved API identity on reinstall, rejected a foreign snapshot atomically and reset and restored the original snapshot.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-persistence-kit-p": {
+      "result": "passed",
+      "detail": "Permuted distinct frames yielded identical transitions. Duplicate pairs and zero normals threw. See contact/review.mjs and the installed contact-geometry regression.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-persistence-kit-g": {
+      "result": "passed",
+      "detail": "physicsContactPersistence rejected missing dependencies without exposing a partial API. Real Rapier 0.19.0 collider frames exercised the composed API through test-side mapping. Core and native transitions agreed on enter/stay/exit counts for solids (2/24/1) and sensors (1/19/1). Sensors have identity-only native records. The test derived sphere normals separately. No general provider bridge or native impulse readback claimed.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-persistence-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/contact/contact-persistence resolves createContactPersistenceKit. Reviewed DSK entry, MCP kits_list and kit_explain token checks and docs/migrations/0.0.5-physics-contact.md.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-persistence-kit-r": {
+      "result": "passed",
+      "detail": "contact-persistence-kit installed source bytes match the checkout, package SHA-512 matches the consumer lock, and physicsContactPersistence ran in the external consumer.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-impulse-kit-c": {
+      "result": "passed",
+      "detail": "createContactImpulseKit installed physicsContactImpulse under n:physics:contact. Both required tokens and physics:contact-impulse were checked in the installed manifest.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-impulse-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/contact/kits/contact-impulse-kit/index.js delegates to the pure operation in contacts.js. Non-unit direction yielded requested magnitude and negative magnitude threw.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-impulse-kit-l": {
+      "result": "passed",
+      "detail": "physicsContactImpulse preserved API identity on reinstall, rejected a foreign snapshot atomically and reset and restored the original snapshot.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-impulse-kit-p": {
+      "result": "passed",
+      "detail": "Non-unit direction yielded requested magnitude and negative magnitude threw. See contact/review.mjs and the installed contact-geometry regression.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-impulse-kit-g": {
+      "result": "passed",
+      "detail": "physicsContactImpulse rejected missing dependencies without exposing a partial API. Real Rapier 0.19.0 collider frames exercised the composed API through test-side mapping. Core and native transitions agreed on enter/stay/exit counts for solids (2/24/1) and sensors (1/19/1). Sensors have identity-only native records. The test derived sphere normals separately. No general provider bridge or native impulse readback claimed.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-impulse-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/contact/contact-impulse resolves createContactImpulseKit. Reviewed DSK entry, MCP kits_list and kit_explain token checks and docs/migrations/0.0.5-physics-contact.md.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-impulse-kit-r": {
+      "result": "passed",
+      "detail": "contact-impulse-kit installed source bytes match the checkout, package SHA-512 matches the consumer lock, and physicsContactImpulse ran in the external consumer.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-enter-kit-c": {
+      "result": "passed",
+      "detail": "createContactEnterKit installed physicsContactEnter under n:physics:contact. Both required tokens and physics:contact-enter were checked in the installed manifest.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-enter-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/contact/kits/contact-enter-kit/index.js delegates to the pure operation in contacts.js. contact-enter selected only its own transition and isolated replay from output mutation. Non-array input threw.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-enter-kit-l": {
+      "result": "passed",
+      "detail": "physicsContactEnter preserved API identity on reinstall, rejected a foreign snapshot atomically and reset and restored the original snapshot.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-enter-kit-p": {
+      "result": "passed",
+      "detail": "contact-enter selected only its own transition and isolated replay from output mutation. Non-array input threw. See contact/review.mjs and the installed contact-geometry regression.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-enter-kit-g": {
+      "result": "passed",
+      "detail": "physicsContactEnter rejected missing dependencies without exposing a partial API. Real Rapier 0.19.0 collider frames exercised the composed API through test-side mapping. Core and native transitions agreed on enter/stay/exit counts for solids (2/24/1) and sensors (1/19/1). Sensors have identity-only native records. The test derived sphere normals separately. No general provider bridge or native impulse readback claimed.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-enter-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/contact/contact-enter resolves createContactEnterKit. Reviewed DSK entry, MCP kits_list and kit_explain token checks and docs/migrations/0.0.5-physics-contact.md.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-enter-kit-r": {
+      "result": "passed",
+      "detail": "contact-enter-kit installed source bytes match the checkout, package SHA-512 matches the consumer lock, and physicsContactEnter ran in the external consumer.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-stay-kit-c": {
+      "result": "passed",
+      "detail": "createContactStayKit installed physicsContactStay under n:physics:contact. Both required tokens and physics:contact-stay were checked in the installed manifest.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-stay-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/contact/kits/contact-stay-kit/index.js delegates to the pure operation in contacts.js. contact-stay selected only its own transition and isolated replay from output mutation. Non-array input threw.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-stay-kit-l": {
+      "result": "passed",
+      "detail": "physicsContactStay preserved API identity on reinstall, rejected a foreign snapshot atomically and reset and restored the original snapshot.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-stay-kit-p": {
+      "result": "passed",
+      "detail": "contact-stay selected only its own transition and isolated replay from output mutation. Non-array input threw. See contact/review.mjs and the installed contact-geometry regression.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-stay-kit-g": {
+      "result": "passed",
+      "detail": "physicsContactStay rejected missing dependencies without exposing a partial API. Real Rapier 0.19.0 collider frames exercised the composed API through test-side mapping. Core and native transitions agreed on enter/stay/exit counts for solids (2/24/1) and sensors (1/19/1). Sensors have identity-only native records. The test derived sphere normals separately. No general provider bridge or native impulse readback claimed.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-stay-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/contact/contact-stay resolves createContactStayKit. Reviewed DSK entry, MCP kits_list and kit_explain token checks and docs/migrations/0.0.5-physics-contact.md.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-stay-kit-r": {
+      "result": "passed",
+      "detail": "contact-stay-kit installed source bytes match the checkout, package SHA-512 matches the consumer lock, and physicsContactStay ran in the external consumer.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-exit-kit-c": {
+      "result": "passed",
+      "detail": "createContactExitKit installed physicsContactExit under n:physics:contact. Both required tokens and physics:contact-exit were checked in the installed manifest.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-exit-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/contact/kits/contact-exit-kit/index.js delegates to the pure operation in contacts.js. contact-exit selected only its own transition and isolated replay from output mutation. Non-array input threw.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-exit-kit-l": {
+      "result": "passed",
+      "detail": "physicsContactExit preserved API identity on reinstall, rejected a foreign snapshot atomically and reset and restored the original snapshot.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-exit-kit-p": {
+      "result": "passed",
+      "detail": "contact-exit selected only its own transition and isolated replay from output mutation. Non-array input threw. See contact/review.mjs and the installed contact-geometry regression.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-exit-kit-g": {
+      "result": "passed",
+      "detail": "physicsContactExit rejected missing dependencies without exposing a partial API. Real Rapier 0.19.0 collider frames exercised the composed API through test-side mapping. Core and native transitions agreed on enter/stay/exit counts for solids (2/24/1) and sensors (1/19/1). Sensors have identity-only native records. The test derived sphere normals separately. No general provider bridge or native impulse readback claimed.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-exit-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/contact/contact-exit resolves createContactExitKit. Reviewed DSK entry, MCP kits_list and kit_explain token checks and docs/migrations/0.0.5-physics-contact.md.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-contact-exit-kit-r": {
+      "result": "passed",
+      "detail": "contact-exit-kit installed source bytes match the checkout, package SHA-512 matches the consumer lock, and physicsContactExit ran in the external consumer.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-enter-kit-c": {
+      "result": "passed",
+      "detail": "createSensorEnterKit installed physicsSensorEnter under n:physics:contact. Both required tokens and physics:sensor-enter were checked in the installed manifest.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-enter-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/contact/kits/sensor-enter-kit/index.js delegates to the pure operation in contacts.js. sensor-enter selected only its own transition and isolated replay from output mutation. Non-array input threw.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-enter-kit-l": {
+      "result": "passed",
+      "detail": "physicsSensorEnter preserved API identity on reinstall, rejected a foreign snapshot atomically and reset and restored the original snapshot.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-enter-kit-p": {
+      "result": "passed",
+      "detail": "sensor-enter selected only its own transition and isolated replay from output mutation. Non-array input threw. See contact/review.mjs and the installed contact-geometry regression.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-enter-kit-g": {
+      "result": "passed",
+      "detail": "physicsSensorEnter rejected missing dependencies without exposing a partial API. Real Rapier 0.19.0 collider frames exercised the composed API through test-side mapping. Core and native transitions agreed on enter/stay/exit counts for solids (2/24/1) and sensors (1/19/1). Sensors have identity-only native records. The test derived sphere normals separately. No general provider bridge or native impulse readback claimed.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-enter-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/contact/sensor-enter resolves createSensorEnterKit. Reviewed DSK entry, MCP kits_list and kit_explain token checks and docs/migrations/0.0.5-physics-contact.md.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-enter-kit-r": {
+      "result": "passed",
+      "detail": "sensor-enter-kit installed source bytes match the checkout, package SHA-512 matches the consumer lock, and physicsSensorEnter ran in the external consumer.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-stay-kit-c": {
+      "result": "passed",
+      "detail": "createSensorStayKit installed physicsSensorStay under n:physics:contact. Both required tokens and physics:sensor-stay were checked in the installed manifest.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-stay-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/contact/kits/sensor-stay-kit/index.js delegates to the pure operation in contacts.js. sensor-stay selected only its own transition and isolated replay from output mutation. Non-array input threw.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-stay-kit-l": {
+      "result": "passed",
+      "detail": "physicsSensorStay preserved API identity on reinstall, rejected a foreign snapshot atomically and reset and restored the original snapshot.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-stay-kit-p": {
+      "result": "passed",
+      "detail": "sensor-stay selected only its own transition and isolated replay from output mutation. Non-array input threw. See contact/review.mjs and the installed contact-geometry regression.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-stay-kit-g": {
+      "result": "passed",
+      "detail": "physicsSensorStay rejected missing dependencies without exposing a partial API. Real Rapier 0.19.0 collider frames exercised the composed API through test-side mapping. Core and native transitions agreed on enter/stay/exit counts for solids (2/24/1) and sensors (1/19/1). Sensors have identity-only native records. The test derived sphere normals separately. No general provider bridge or native impulse readback claimed.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-stay-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/contact/sensor-stay resolves createSensorStayKit. Reviewed DSK entry, MCP kits_list and kit_explain token checks and docs/migrations/0.0.5-physics-contact.md.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-stay-kit-r": {
+      "result": "passed",
+      "detail": "sensor-stay-kit installed source bytes match the checkout, package SHA-512 matches the consumer lock, and physicsSensorStay ran in the external consumer.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-exit-kit-c": {
+      "result": "passed",
+      "detail": "createSensorExitKit installed physicsSensorExit under n:physics:contact. Both required tokens and physics:sensor-exit were checked in the installed manifest.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-exit-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/contact/kits/sensor-exit-kit/index.js delegates to the pure operation in contacts.js. sensor-exit selected only its own transition and isolated replay from output mutation. Non-array input threw.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-exit-kit-l": {
+      "result": "passed",
+      "detail": "physicsSensorExit preserved API identity on reinstall, rejected a foreign snapshot atomically and reset and restored the original snapshot.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-exit-kit-p": {
+      "result": "passed",
+      "detail": "sensor-exit selected only its own transition and isolated replay from output mutation. Non-array input threw. See contact/review.mjs and the installed contact-geometry regression.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-exit-kit-g": {
+      "result": "passed",
+      "detail": "physicsSensorExit rejected missing dependencies without exposing a partial API. Real Rapier 0.19.0 collider frames exercised the composed API through test-side mapping. Core and native transitions agreed on enter/stay/exit counts for solids (2/24/1) and sensors (1/19/1). Sensors have identity-only native records. The test derived sphere normals separately. No general provider bridge or native impulse readback claimed.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-exit-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/contact/sensor-exit resolves createSensorExitKit. Reviewed DSK entry, MCP kits_list and kit_explain token checks and docs/migrations/0.0.5-physics-contact.md.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-contact-sensor-exit-kit-r": {
+      "result": "passed",
+      "detail": "sensor-exit-kit installed source bytes match the checkout, package SHA-512 matches the consumer lock, and physicsSensorExit ran in the external consumer.",
+      "reviewer": "/root/contact_review"
+    },
+    "goal-kit-n-physics-surfaces-ground-contact-kit-c": {
+      "result": "passed",
+      "detail": "createGroundContactKit supplies physics:ground-contact under n:physics:surfaces and exposes physicsGroundContact. Verified manifest and installed contract.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-ground-contact-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/surfaces/kits/ground-contact-kit/index.js exposes physicsGroundContact as a pure operation. Ground query parity across filtering, sensors, exclusions and reach. Negative reach rejected.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-ground-contact-kit-l": {
+      "result": "passed",
+      "detail": "physicsGroundContact preserved identity through reinstall and snapshot through invalid load and raw mutation. Reset and restored replay isolated mutated output.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-ground-contact-kit-p": {
+      "result": "passed",
+      "detail": "Ground query parity across filtering, sensors, exclusions and reach. Negative reach rejected. Checked installed replay and failure paths in surfaces/check.mjs and core-surface-frame-scene.mjs.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-ground-contact-kit-g": {
+      "result": "passed",
+      "detail": "physicsGroundContact rejected missing dependencies without partial installation. Passed with real Rapier 0.19.0 body readback in the same engine. Core computes surfaces from supplied data. No native terrain or water simulation claimed.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-ground-contact-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/surfaces/ground-contact resolves createGroundContactKit. Verified DSK, kits_list, kit_explain, docs/migrations/0.0.5-physics-surfaces.md.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-ground-contact-kit-r": {
+      "result": "passed",
+      "detail": "physicsGroundContact ran against external locked npm installation. All surface source bytes match checkout and tarball SHA512 matches consumer lock.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-slope-contact-kit-c": {
+      "result": "passed",
+      "detail": "createSlopeContactKit supplies physics:slope-contact under n:physics:surfaces and exposes physicsSlopeContact. Verified manifest and installed contract.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-slope-contact-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/surfaces/kits/slope-contact-kit/index.js exposes physicsSlopeContact as a pure operation. Slope thresholds including 0 and 1e-12 tolerance. The 1e-9 case now exceeds zero. Zero normal rejected.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-slope-contact-kit-l": {
+      "result": "passed",
+      "detail": "physicsSlopeContact preserved identity through reinstall and snapshot through invalid load and raw mutation. Reset and restored replay isolated mutated output.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-slope-contact-kit-p": {
+      "result": "passed",
+      "detail": "Slope thresholds including 0 and 1e-12 tolerance. The 1e-9 case now exceeds zero. Zero normal rejected. Checked installed replay and failure paths in surfaces/check.mjs and core-surface-frame-scene.mjs.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-slope-contact-kit-g": {
+      "result": "passed",
+      "detail": "physicsSlopeContact rejected missing dependencies without partial installation. Passed with real Rapier 0.19.0 body readback in the same engine. Core computes surfaces from supplied data. No native terrain or water simulation claimed.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-slope-contact-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/surfaces/slope-contact resolves createSlopeContactKit. Verified DSK, kits_list, kit_explain, docs/migrations/0.0.5-physics-surfaces.md.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-slope-contact-kit-r": {
+      "result": "passed",
+      "detail": "physicsSlopeContact ran against external locked npm installation. All surface source bytes match checkout and tarball SHA512 matches consumer lock.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-terrain-collision-kit-c": {
+      "result": "passed",
+      "detail": "createTerrainCollisionKit supplies physics:terrain-collision under n:physics:surfaces and exposes physicsTerrainCollision. Verified manifest and installed contract.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-terrain-collision-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/surfaces/kits/terrain-collision-kit/index.js exposes physicsTerrainCollision as a pure operation. Both gap signs, zero and clamped penetration. Invalid terrain rejected.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-terrain-collision-kit-l": {
+      "result": "passed",
+      "detail": "physicsTerrainCollision preserved identity through reinstall and snapshot through invalid load and raw mutation. Reset and restored replay isolated mutated output.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-terrain-collision-kit-p": {
+      "result": "passed",
+      "detail": "Both gap signs, zero and clamped penetration. Invalid terrain rejected. Checked installed replay and failure paths in surfaces/check.mjs and core-surface-frame-scene.mjs.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-terrain-collision-kit-g": {
+      "result": "passed",
+      "detail": "physicsTerrainCollision rejected missing dependencies without partial installation. Passed with real Rapier 0.19.0 body readback in the same engine. Core computes surfaces from supplied data. No native terrain or water simulation claimed.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-terrain-collision-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/surfaces/terrain-collision resolves createTerrainCollisionKit. Verified DSK, kits_list, kit_explain, docs/migrations/0.0.5-physics-surfaces.md.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-terrain-collision-kit-r": {
+      "result": "passed",
+      "detail": "physicsTerrainCollision ran against external locked npm installation. All surface source bytes match checkout and tarball SHA512 matches consumer lock.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-heightfield-collision-kit-c": {
+      "result": "passed",
+      "detail": "createHeightfieldCollisionKit supplies physics:heightfield-collision under n:physics:surfaces and exposes physicsHeightfieldCollision. Verified manifest and installed contract.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-heightfield-collision-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/surfaces/kits/heightfield-collision-kit/index.js exposes physicsHeightfieldCollision as a pure operation. Fractional boundaries, next float outside, adjacent tile and prepared parity. NaN coordinate rejected.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-heightfield-collision-kit-l": {
+      "result": "passed",
+      "detail": "physicsHeightfieldCollision preserved identity through reinstall and snapshot through invalid load and raw mutation. Reset and restored replay isolated mutated output.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-heightfield-collision-kit-p": {
+      "result": "passed",
+      "detail": "Fractional boundaries, next float outside, adjacent tile and prepared parity. NaN coordinate rejected. Checked installed replay and failure paths in surfaces/check.mjs and core-surface-frame-scene.mjs.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-heightfield-collision-kit-g": {
+      "result": "passed",
+      "detail": "physicsHeightfieldCollision rejected missing dependencies without partial installation. Passed with real Rapier 0.19.0 body readback in the same engine. Core computes surfaces from supplied data. No native terrain or water simulation claimed.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-heightfield-collision-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/surfaces/heightfield-collision resolves createHeightfieldCollisionKit. Verified DSK, kits_list, kit_explain, docs/migrations/0.0.5-physics-surfaces.md.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-heightfield-collision-kit-r": {
+      "result": "passed",
+      "detail": "physicsHeightfieldCollision ran against external locked npm installation. All surface source bytes match checkout and tarball SHA512 matches consumer lock.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-mesh-surface-contact-kit-c": {
+      "result": "passed",
+      "detail": "createMeshSurfaceContactKit supplies physics:mesh-surface-contact under n:physics:surfaces and exposes physicsMeshSurfaceContact. Verified manifest and installed contract.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-mesh-surface-contact-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/surfaces/kits/mesh-surface-contact-kit/index.js exposes physicsMeshSurfaceContact as a pure operation. Reversed winding, shared diagonal and highest supporting triangle. Nonfinite origin rejected.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-mesh-surface-contact-kit-l": {
+      "result": "passed",
+      "detail": "physicsMeshSurfaceContact preserved identity through reinstall and snapshot through invalid load and raw mutation. Reset and restored replay isolated mutated output.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-mesh-surface-contact-kit-p": {
+      "result": "passed",
+      "detail": "Reversed winding, shared diagonal and highest supporting triangle. Nonfinite origin rejected. Checked installed replay and failure paths in surfaces/check.mjs and core-surface-frame-scene.mjs.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-mesh-surface-contact-kit-g": {
+      "result": "passed",
+      "detail": "physicsMeshSurfaceContact rejected missing dependencies without partial installation. Passed with real Rapier 0.19.0 body readback in the same engine. Core computes surfaces from supplied data. No native terrain or water simulation claimed.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-mesh-surface-contact-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/surfaces/mesh-surface-contact resolves createMeshSurfaceContactKit. Verified DSK, kits_list, kit_explain, docs/migrations/0.0.5-physics-surfaces.md.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-mesh-surface-contact-kit-r": {
+      "result": "passed",
+      "detail": "physicsMeshSurfaceContact ran against external locked npm installation. All surface source bytes match checkout and tarball SHA512 matches consumer lock.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-water-contact-kit-c": {
+      "result": "passed",
+      "detail": "createWaterContactKit supplies physics:water-contact under n:physics:surfaces and exposes physicsWaterContact. Verified manifest and installed contract.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-water-contact-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/surfaces/kits/water-contact-kit/index.js exposes physicsWaterContact as a pure operation. Partial, dry and submerged intervals. Empty body rejected.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-water-contact-kit-l": {
+      "result": "passed",
+      "detail": "physicsWaterContact preserved identity through reinstall and snapshot through invalid load and raw mutation. Reset and restored replay isolated mutated output.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-water-contact-kit-p": {
+      "result": "passed",
+      "detail": "Partial, dry and submerged intervals. Empty body rejected. Checked installed replay and failure paths in surfaces/check.mjs and core-surface-frame-scene.mjs.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-water-contact-kit-g": {
+      "result": "passed",
+      "detail": "physicsWaterContact rejected missing dependencies without partial installation. Passed with real Rapier 0.19.0 body readback in the same engine. Core computes surfaces from supplied data. No native terrain or water simulation claimed.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-water-contact-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/surfaces/water-contact resolves createWaterContactKit. Verified DSK, kits_list, kit_explain, docs/migrations/0.0.5-physics-surfaces.md.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-water-contact-kit-r": {
+      "result": "passed",
+      "detail": "physicsWaterContact ran against external locked npm installation. All surface source bytes match checkout and tarball SHA512 matches consumer lock.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-buoyancy-query-kit-c": {
+      "result": "passed",
+      "detail": "createBuoyancyQueryKit supplies physics:buoyancy-query under n:physics:surfaces and exposes physicsBuoyancyQuery. Verified manifest and installed contract.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-buoyancy-query-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/surfaces/kits/buoyancy-query-kit/index.js exposes physicsBuoyancyQuery as a pure operation. Density times fraction times gravity times volume. Excess fraction rejected.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-buoyancy-query-kit-l": {
+      "result": "passed",
+      "detail": "physicsBuoyancyQuery preserved identity through reinstall and snapshot through invalid load and raw mutation. Reset and restored replay isolated mutated output.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-buoyancy-query-kit-p": {
+      "result": "passed",
+      "detail": "Density times fraction times gravity times volume. Excess fraction rejected. Checked installed replay and failure paths in surfaces/check.mjs and core-surface-frame-scene.mjs.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-buoyancy-query-kit-g": {
+      "result": "passed",
+      "detail": "physicsBuoyancyQuery rejected missing dependencies without partial installation. Passed with real Rapier 0.19.0 body readback in the same engine. Core computes surfaces from supplied data. No native terrain or water simulation claimed.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-buoyancy-query-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/surfaces/buoyancy-query resolves createBuoyancyQueryKit. Verified DSK, kits_list, kit_explain, docs/migrations/0.0.5-physics-surfaces.md.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-buoyancy-query-kit-r": {
+      "result": "passed",
+      "detail": "physicsBuoyancyQuery ran against external locked npm installation. All surface source bytes match checkout and tarball SHA512 matches consumer lock.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-drag-response-kit-c": {
+      "result": "passed",
+      "detail": "createDragResponseKit supplies physics:drag-response under n:physics:surfaces and exposes physicsDragResponse. Verified manifest and installed contract.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-drag-response-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/surfaces/kits/drag-response-kit/index.js exposes physicsDragResponse as a pure operation. Zero terms preserve velocity, split steps match analytic drag. Negative duration rejected.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-drag-response-kit-l": {
+      "result": "passed",
+      "detail": "physicsDragResponse preserved identity through reinstall and snapshot through invalid load and raw mutation. Reset and restored replay isolated mutated output.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-drag-response-kit-p": {
+      "result": "passed",
+      "detail": "Zero terms preserve velocity, split steps match analytic drag. Negative duration rejected. Checked installed replay and failure paths in surfaces/check.mjs and core-surface-frame-scene.mjs.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-drag-response-kit-g": {
+      "result": "passed",
+      "detail": "physicsDragResponse rejected missing dependencies without partial installation. Passed with real Rapier 0.19.0 body readback in the same engine. Core computes surfaces from supplied data. No native terrain or water simulation claimed.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-drag-response-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/surfaces/drag-response resolves createDragResponseKit. Verified DSK, kits_list, kit_explain, docs/migrations/0.0.5-physics-surfaces.md.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-drag-response-kit-r": {
+      "result": "passed",
+      "detail": "physicsDragResponse ran against external locked npm installation. All surface source bytes match checkout and tarball SHA512 matches consumer lock.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-surface-classification-kit-c": {
+      "result": "passed",
+      "detail": "createSurfaceClassificationKit supplies physics:surface-classification under n:physics:surfaces and exposes physicsSurfaceClassification. Verified manifest and installed contract.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-surface-classification-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/surfaces/kits/surface-classification-kit/index.js exposes physicsSurfaceClassification as a pure operation. Nine support and immersion combinations. Negative fraction rejected.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-surface-classification-kit-l": {
+      "result": "passed",
+      "detail": "physicsSurfaceClassification preserved identity through reinstall and snapshot through invalid load and raw mutation. Reset and restored replay isolated mutated output.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-surface-classification-kit-p": {
+      "result": "passed",
+      "detail": "Nine support and immersion combinations. Negative fraction rejected. Checked installed replay and failure paths in surfaces/check.mjs and core-surface-frame-scene.mjs.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-surface-classification-kit-g": {
+      "result": "passed",
+      "detail": "physicsSurfaceClassification rejected missing dependencies without partial installation. Passed with real Rapier 0.19.0 body readback in the same engine. Core computes surfaces from supplied data. No native terrain or water simulation claimed.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-surface-classification-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/surfaces/surface-classification resolves createSurfaceClassificationKit. Verified DSK, kits_list, kit_explain, docs/migrations/0.0.5-physics-surfaces.md.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-surfaces-surface-classification-kit-r": {
+      "result": "passed",
+      "detail": "physicsSurfaceClassification ran against external locked npm installation. All surface source bytes match checkout and tarball SHA512 matches consumer lock.",
+      "reviewer": "/root/surface_review"
+    },
+    "goal-kit-n-physics-constraints-constraint-registry-kit-c": {
+      "result": "passed",
+      "detail": "constraint-registry-kit — createConstraintRegistryKit resolves the canonical manifest and capability tokens for physicsConstraintRegistry at n:physics:constraints.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-constraint-registry-kit-i": {
+      "result": "passed",
+      "detail": "constraint-registry-kit — src/core-domains/physics/constraints/kits/constraint-registry-kit/index.js provides the installed portable operation. Stale revisions and conflicting receipt reuse rejected, original create receipts reproduced after restore.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-constraint-registry-kit-l": {
+      "result": "passed",
+      "detail": "constraint-registry-kit — Duplicate install retained API identity, invalid snapshots rejected atomically and reset/load round-tripped in review.mjs and core-physics-constraints-integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-constraint-registry-kit-p": {
+      "result": "passed",
+      "detail": "constraint-registry-kit — Stale revisions and conflicting receipt reuse rejected, original create receipts reproduced after restore. See review.mjs and core-physics-constraints-registry, core-physics-coupled-joint, core-physics-linear-solver and descriptor regressions.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-constraint-registry-kit-g": {
+      "result": "passed",
+      "detail": "constraint-registry-kit — Disable, re-enable, detach, provider rollback and restore across revisions. Installed dependency guard and Rapier 0.19.0 synchronization, removal and checkpoint restore verified.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-constraint-registry-kit-d": {
+      "result": "passed",
+      "detail": "constraint-registry-kit — nexusengine/domains/physics/constraints/registry matches the migration table. Public factory and MCP list/detail checks passed in foundations integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-constraint-registry-kit-r": {
+      "result": "passed",
+      "detail": "constraint-registry-kit — Installed lock integrity verified and independent public API exercised via review.mjs and packed consumer tests.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-distance-constraint-kit-c": {
+      "result": "passed",
+      "detail": "distance-constraint-kit — createDistanceConstraintKit resolves the canonical manifest and capability tokens for physicsDistanceConstraint at n:physics:constraints.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-distance-constraint-kit-i": {
+      "result": "passed",
+      "detail": "distance-constraint-kit — src/core-domains/physics/constraints/kits/distance-constraint-kit/index.js provides the installed portable operation. Equal minimum and maximum targets of 0, 1 and 2 gave the predicted corrective impulse.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-distance-constraint-kit-l": {
+      "result": "passed",
+      "detail": "distance-constraint-kit — Duplicate install retained API identity, invalid snapshots rejected atomically and reset/load round-tripped in review.mjs and core-physics-constraints-integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-distance-constraint-kit-p": {
+      "result": "passed",
+      "detail": "distance-constraint-kit — Equal minimum and maximum targets of 0, 1 and 2 gave the predicted corrective impulse. See review.mjs and core-physics-constraints-registry, core-physics-coupled-joint, core-physics-linear-solver and descriptor regressions.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-distance-constraint-kit-g": {
+      "result": "passed",
+      "detail": "distance-constraint-kit — Native rope, minimum distance zero. Installed dependency guard and Rapier 0.19.0 synchronization, removal and checkpoint restore verified.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-distance-constraint-kit-d": {
+      "result": "passed",
+      "detail": "distance-constraint-kit — nexusengine/domains/physics/constraints/distance matches the migration table. Public factory and MCP list/detail checks passed in foundations integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-distance-constraint-kit-r": {
+      "result": "passed",
+      "detail": "distance-constraint-kit — Installed lock integrity verified and independent public API exercised via review.mjs and packed consumer tests.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-fixed-constraint-kit-c": {
+      "result": "passed",
+      "detail": "fixed-constraint-kit — createFixedConstraintKit resolves the canonical manifest and capability tokens for physicsFixedConstraint at n:physics:constraints.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-fixed-constraint-kit-i": {
+      "result": "passed",
+      "detail": "fixed-constraint-kit — src/core-domains/physics/constraints/kits/fixed-constraint-kit/index.js provides the installed portable operation. Both distinct local frames restore from JSON and the pair solver cancels relative motion.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-fixed-constraint-kit-l": {
+      "result": "passed",
+      "detail": "fixed-constraint-kit — Duplicate install retained API identity, invalid snapshots rejected atomically and reset/load round-tripped in review.mjs and core-physics-constraints-integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-fixed-constraint-kit-p": {
+      "result": "passed",
+      "detail": "fixed-constraint-kit — Both distinct local frames restore from JSON and the pair solver cancels relative motion. See review.mjs and core-physics-constraints-registry, core-physics-coupled-joint, core-physics-linear-solver and descriptor regressions.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-fixed-constraint-kit-g": {
+      "result": "passed",
+      "detail": "fixed-constraint-kit — Native fixed joint. Installed dependency guard and Rapier 0.19.0 synchronization, removal and checkpoint restore verified.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-fixed-constraint-kit-d": {
+      "result": "passed",
+      "detail": "fixed-constraint-kit — nexusengine/domains/physics/constraints/fixed matches the migration table. Public factory and MCP list/detail checks passed in foundations integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-fixed-constraint-kit-r": {
+      "result": "passed",
+      "detail": "fixed-constraint-kit — Installed lock integrity verified and independent public API exercised via review.mjs and packed consumer tests.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-hinge-constraint-kit-c": {
+      "result": "passed",
+      "detail": "hinge-constraint-kit — createHingeConstraintKit resolves the canonical manifest and capability tokens for physicsHingeConstraint at n:physics:constraints.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-hinge-constraint-kit-i": {
+      "result": "passed",
+      "detail": "hinge-constraint-kit — src/core-domains/physics/constraints/kits/hinge-constraint-kit/index.js provides the installed portable operation. World Y retained its free spin and the zero axis was rejected.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-hinge-constraint-kit-l": {
+      "result": "passed",
+      "detail": "hinge-constraint-kit — Duplicate install retained API identity, invalid snapshots rejected atomically and reset/load round-tripped in review.mjs and core-physics-constraints-integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-hinge-constraint-kit-p": {
+      "result": "passed",
+      "detail": "hinge-constraint-kit — World Y retained its free spin and the zero axis was rejected. See review.mjs and core-physics-constraints-registry, core-physics-coupled-joint, core-physics-linear-solver and descriptor regressions.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-hinge-constraint-kit-g": {
+      "result": "passed",
+      "detail": "hinge-constraint-kit — Native revolute, matching axes and identity frame rotations. Installed dependency guard and Rapier 0.19.0 synchronization, removal and checkpoint restore verified.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-hinge-constraint-kit-d": {
+      "result": "passed",
+      "detail": "hinge-constraint-kit — nexusengine/domains/physics/constraints/hinge matches the migration table. Public factory and MCP list/detail checks passed in foundations integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-hinge-constraint-kit-r": {
+      "result": "passed",
+      "detail": "hinge-constraint-kit — Installed lock integrity verified and independent public API exercised via review.mjs and packed consumer tests.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-slider-constraint-kit-c": {
+      "result": "passed",
+      "detail": "slider-constraint-kit — createSliderConstraintKit resolves the canonical manifest and capability tokens for physicsSliderConstraint at n:physics:constraints.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-slider-constraint-kit-i": {
+      "result": "passed",
+      "detail": "slider-constraint-kit — src/core-domains/physics/constraints/kits/slider-constraint-kit/index.js provides the installed portable operation. Rotated frames moved the free axis to world Y.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-slider-constraint-kit-l": {
+      "result": "passed",
+      "detail": "slider-constraint-kit — Duplicate install retained API identity, invalid snapshots rejected atomically and reset/load round-tripped in review.mjs and core-physics-constraints-integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-slider-constraint-kit-p": {
+      "result": "passed",
+      "detail": "slider-constraint-kit — Rotated frames moved the free axis to world Y. See review.mjs and core-physics-constraints-registry, core-physics-coupled-joint, core-physics-linear-solver and descriptor regressions.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-slider-constraint-kit-g": {
+      "result": "passed",
+      "detail": "slider-constraint-kit — Native prismatic motion X/Y, offset anchors, locked rotation and atomic replacement for representable frames. Installed dependency guard and Rapier 0.19.0 synchronization, removal and checkpoint restore verified.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-slider-constraint-kit-d": {
+      "result": "passed",
+      "detail": "slider-constraint-kit — nexusengine/domains/physics/constraints/slider matches the migration table. Public factory and MCP list/detail checks passed in foundations integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-slider-constraint-kit-r": {
+      "result": "passed",
+      "detail": "slider-constraint-kit — Installed lock integrity verified and independent public API exercised via review.mjs and packed consumer tests.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-ball-socket-constraint-kit-c": {
+      "result": "passed",
+      "detail": "ball-socket-constraint-kit — createBallSocketConstraintKit resolves the canonical manifest and capability tokens for physicsBallSocketConstraint at n:physics:constraints.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-ball-socket-constraint-kit-i": {
+      "result": "passed",
+      "detail": "ball-socket-constraint-kit — src/core-domains/physics/constraints/kits/ball-socket-constraint-kit/index.js provides the installed portable operation. Offset coincident pivot conserves free spin and responds at the anchor.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-ball-socket-constraint-kit-l": {
+      "result": "passed",
+      "detail": "ball-socket-constraint-kit — Duplicate install retained API identity, invalid snapshots rejected atomically and reset/load round-tripped in review.mjs and core-physics-constraints-integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-ball-socket-constraint-kit-p": {
+      "result": "passed",
+      "detail": "ball-socket-constraint-kit — Offset coincident pivot conserves free spin and responds at the anchor. See review.mjs and core-physics-constraints-registry, core-physics-coupled-joint, core-physics-linear-solver and descriptor regressions.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-ball-socket-constraint-kit-g": {
+      "result": "passed",
+      "detail": "ball-socket-constraint-kit — Native spherical joint. Installed dependency guard and Rapier 0.19.0 synchronization, removal and checkpoint restore verified.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-ball-socket-constraint-kit-d": {
+      "result": "passed",
+      "detail": "ball-socket-constraint-kit — nexusengine/domains/physics/constraints/ball-socket matches the migration table. Public factory and MCP list/detail checks passed in foundations integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-ball-socket-constraint-kit-r": {
+      "result": "passed",
+      "detail": "ball-socket-constraint-kit — Installed lock integrity verified and independent public API exercised via review.mjs and packed consumer tests.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-cone-twist-constraint-kit-c": {
+      "result": "passed",
+      "detail": "cone-twist-constraint-kit — createConeTwistConstraintKit resolves the canonical manifest and capability tokens for physicsConeTwistConstraint at n:physics:constraints.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-cone-twist-constraint-kit-i": {
+      "result": "passed",
+      "detail": "cone-twist-constraint-kit — src/core-domains/physics/constraints/kits/cone-twist-constraint-kit/index.js provides the installed portable operation. Cone endpoints 0 and pi accepted, excess angle and inverted twist rejected, predicted swing and twist clamped.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-cone-twist-constraint-kit-l": {
+      "result": "passed",
+      "detail": "cone-twist-constraint-kit — Duplicate install retained API identity, invalid snapshots rejected atomically and reset/load round-tripped in review.mjs and core-physics-constraints-integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-cone-twist-constraint-kit-p": {
+      "result": "passed",
+      "detail": "cone-twist-constraint-kit — Cone endpoints 0 and pi accepted, excess angle and inverted twist rejected, predicted swing and twist clamped. See review.mjs and core-physics-constraints-registry, core-physics-coupled-joint, core-physics-linear-solver and descriptor regressions.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-cone-twist-constraint-kit-g": {
+      "result": "blocked",
+      "detail": "cone-twist-constraint-kit — Local rotations with separate swing and asymmetric twist bounds verified with Core velocity projection and Rapier integration. Native G remains open under M02.06 step 5. Projected reactions exclude subsequent native contacts and joint loads.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-cone-twist-constraint-kit-d": {
+      "result": "pending",
+      "detail": "cone-twist-constraint-kit — nexusengine/domains/physics/constraints/cone-twist matches the migration table. Public factory and MCP list/detail checks passed in foundations integration. Await completion of goal-kit-n-physics-constraints-cone-twist-constraint-kit-g.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-cone-twist-constraint-kit-r": {
+      "result": "pending",
+      "detail": "cone-twist-constraint-kit — Installed lock integrity verified and independent public API exercised via review.mjs and packed consumer tests. Await completion of goal-kit-n-physics-constraints-cone-twist-constraint-kit-d.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-spring-constraint-kit-c": {
+      "result": "passed",
+      "detail": "spring-constraint-kit — createSpringConstraintKit resolves the canonical manifest and capability tokens for physicsSpringConstraint at n:physics:constraints.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-spring-constraint-kit-i": {
+      "result": "passed",
+      "detail": "spring-constraint-kit — src/core-domains/physics/constraints/kits/spring-constraint-kit/index.js provides the installed portable operation. Resting spring impulse vanished and invalid stiffness and damping were rejected.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-spring-constraint-kit-l": {
+      "result": "passed",
+      "detail": "spring-constraint-kit — Duplicate install retained API identity, invalid snapshots rejected atomically and reset/load round-tripped in review.mjs and core-physics-constraints-integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-spring-constraint-kit-p": {
+      "result": "passed",
+      "detail": "spring-constraint-kit — Resting spring impulse vanished and invalid stiffness and damping were rejected. See review.mjs and core-physics-constraints-registry, core-physics-coupled-joint, core-physics-linear-solver and descriptor regressions.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-spring-constraint-kit-g": {
+      "result": "blocked",
+      "detail": "spring-constraint-kit — Linear and angular implicit spring force balance at zero and nonzero rest verified with Core velocity projection and Rapier integration. Native G remains open under M02.06 step 5. Projected reactions exclude subsequent native contacts and joint loads.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-spring-constraint-kit-d": {
+      "result": "pending",
+      "detail": "spring-constraint-kit — nexusengine/domains/physics/constraints/spring matches the migration table. Public factory and MCP list/detail checks passed in foundations integration. Await completion of goal-kit-n-physics-constraints-spring-constraint-kit-g.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-spring-constraint-kit-r": {
+      "result": "pending",
+      "detail": "spring-constraint-kit — Installed lock integrity verified and independent public API exercised via review.mjs and packed consumer tests. Await completion of goal-kit-n-physics-constraints-spring-constraint-kit-d.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-limit-constraint-kit-c": {
+      "result": "passed",
+      "detail": "limit-constraint-kit — createLimitConstraintKit resolves the canonical manifest and capability tokens for physicsLimitConstraint at n:physics:constraints.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-limit-constraint-kit-i": {
+      "result": "passed",
+      "detail": "limit-constraint-kit — src/core-domains/physics/constraints/kits/limit-constraint-kit/index.js provides the installed portable operation. Both bounds corrected symmetrically and an inverted interval failed.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-limit-constraint-kit-l": {
+      "result": "passed",
+      "detail": "limit-constraint-kit — Duplicate install retained API identity, invalid snapshots rejected atomically and reset/load round-tripped in review.mjs and core-physics-constraints-integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-limit-constraint-kit-p": {
+      "result": "passed",
+      "detail": "limit-constraint-kit — Both bounds corrected symmetrically and an inverted interval failed. See review.mjs and core-physics-constraints-registry, core-physics-coupled-joint, core-physics-linear-solver and descriptor regressions.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-limit-constraint-kit-g": {
+      "result": "blocked",
+      "detail": "limit-constraint-kit — Interior, outward and returning linear and angular motion verified with Core velocity projection and Rapier integration. Native G remains open under M02.06 step 5. Projected reactions exclude subsequent native contacts and joint loads.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-limit-constraint-kit-d": {
+      "result": "pending",
+      "detail": "limit-constraint-kit — nexusengine/domains/physics/constraints/limit matches the migration table. Public factory and MCP list/detail checks passed in foundations integration. Await completion of goal-kit-n-physics-constraints-limit-constraint-kit-g.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-limit-constraint-kit-r": {
+      "result": "pending",
+      "detail": "limit-constraint-kit — Installed lock integrity verified and independent public API exercised via review.mjs and packed consumer tests. Await completion of goal-kit-n-physics-constraints-limit-constraint-kit-d.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-motor-constraint-kit-c": {
+      "result": "passed",
+      "detail": "motor-constraint-kit — createMotorConstraintKit resolves the canonical manifest and capability tokens for physicsMotorConstraint at n:physics:constraints.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-motor-constraint-kit-i": {
+      "result": "passed",
+      "detail": "motor-constraint-kit — src/core-domains/physics/constraints/kits/motor-constraint-kit/index.js provides the installed portable operation. Opposite speed requests saturated at +/-0.75 impulse for step 0.25 and force cap 3.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-motor-constraint-kit-l": {
+      "result": "passed",
+      "detail": "motor-constraint-kit — Duplicate install retained API identity, invalid snapshots rejected atomically and reset/load round-tripped in review.mjs and core-physics-constraints-integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-motor-constraint-kit-p": {
+      "result": "passed",
+      "detail": "motor-constraint-kit — Opposite speed requests saturated at +/-0.75 impulse for step 0.25 and force cap 3. See review.mjs and core-physics-constraints-registry, core-physics-coupled-joint, core-physics-linear-solver and descriptor regressions.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-motor-constraint-kit-g": {
+      "result": "blocked",
+      "detail": "motor-constraint-kit — Both signs at 60 and 120 Hz with transverse freedom verified with Core velocity projection and Rapier integration. Native G remains open under M02.06 step 5. Projected reactions exclude subsequent native contacts and joint loads.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-motor-constraint-kit-d": {
+      "result": "pending",
+      "detail": "motor-constraint-kit — nexusengine/domains/physics/constraints/motor matches the migration table. Public factory and MCP list/detail checks passed in foundations integration. Await completion of goal-kit-n-physics-constraints-motor-constraint-kit-g.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-motor-constraint-kit-r": {
+      "result": "pending",
+      "detail": "motor-constraint-kit — Installed lock integrity verified and independent public API exercised via review.mjs and packed consumer tests. Await completion of goal-kit-n-physics-constraints-motor-constraint-kit-d.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-drive-constraint-kit-c": {
+      "result": "passed",
+      "detail": "drive-constraint-kit — createDriveConstraintKit resolves the canonical manifest and capability tokens for physicsDriveConstraint at n:physics:constraints.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-drive-constraint-kit-i": {
+      "result": "passed",
+      "detail": "drive-constraint-kit — src/core-domains/physics/constraints/kits/drive-constraint-kit/index.js provides the installed portable operation. Opposite targets saturated at +/-0.5 impulse and damping applied -1 impulse independently.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-drive-constraint-kit-l": {
+      "result": "passed",
+      "detail": "drive-constraint-kit — Duplicate install retained API identity, invalid snapshots rejected atomically and reset/load round-tripped in review.mjs and core-physics-constraints-integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-drive-constraint-kit-p": {
+      "result": "passed",
+      "detail": "drive-constraint-kit — Opposite targets saturated at +/-0.5 impulse and damping applied -1 impulse independently. See review.mjs and core-physics-constraints-registry, core-physics-coupled-joint, core-physics-linear-solver and descriptor regressions.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-drive-constraint-kit-g": {
+      "result": "blocked",
+      "detail": "drive-constraint-kit — Damped drive convergence and signed effort caps verified with Core velocity projection and Rapier integration. Native G remains open under M02.06 step 5. Projected reactions exclude subsequent native contacts and joint loads.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-drive-constraint-kit-d": {
+      "result": "pending",
+      "detail": "drive-constraint-kit — nexusengine/domains/physics/constraints/drive matches the migration table. Public factory and MCP list/detail checks passed in foundations integration. Await completion of goal-kit-n-physics-constraints-drive-constraint-kit-g.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-drive-constraint-kit-r": {
+      "result": "pending",
+      "detail": "drive-constraint-kit — Installed lock integrity verified and independent public API exercised via review.mjs and packed consumer tests. Await completion of goal-kit-n-physics-constraints-drive-constraint-kit-d.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-constraint-break-kit-c": {
+      "result": "passed",
+      "detail": "constraint-break-kit — createConstraintBreakKit resolves the canonical manifest and capability tokens for physicsConstraintBreak at n:physics:constraints.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-constraint-break-kit-i": {
+      "result": "passed",
+      "detail": "constraint-break-kit — src/core-domains/physics/constraints/kits/constraint-break-kit/index.js provides the installed portable operation. Registry threshold probes below, at and above 5 rejected or broke exactly once, retries replayed after snapshot restore.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-constraint-break-kit-l": {
+      "result": "passed",
+      "detail": "constraint-break-kit — Duplicate install retained API identity, invalid snapshots rejected atomically and reset/load round-tripped in review.mjs and core-physics-constraints-integration.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-constraint-break-kit-p": {
+      "result": "passed",
+      "detail": "constraint-break-kit — Registry threshold probes below, at and above 5 rejected or broke exactly once, retries replayed after snapshot restore. See review.mjs and core-physics-constraints-registry, core-physics-coupled-joint, core-physics-linear-solver and descriptor regressions.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-constraint-break-kit-g": {
+      "result": "blocked",
+      "detail": "constraint-break-kit — Inclusive projected force and torque thresholds, rollback, clean retry and detachment verified with Core velocity projection and Rapier integration. Native G remains open under M02.06 step 5. Projected reactions exclude subsequent native contacts and joint loads.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-constraint-break-kit-d": {
+      "result": "pending",
+      "detail": "constraint-break-kit — nexusengine/domains/physics/constraints/break matches the migration table. Public factory and MCP list/detail checks passed in foundations integration. Await completion of goal-kit-n-physics-constraints-constraint-break-kit-g.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-constraints-constraint-break-kit-r": {
+      "result": "pending",
+      "detail": "constraint-break-kit — Installed lock integrity verified and independent public API exercised via review.mjs and packed consumer tests. Await completion of goal-kit-n-physics-constraints-constraint-break-kit-d.",
+      "reviewer": "/root/constraints_review"
+    },
+    "goal-kit-n-physics-solver-fixed-step-solver-kit-c": {
+      "result": "passed",
+      "detail": "createFixedStepSolverKit exposes physicsFixedStepSolver with physics:fixed-step-solver under n:physics:solver. Verified five dependencies, public factory identity and rejection without partial API.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-fixed-step-solver-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/solver/kits/fixed-step-solver-kit/index.js delegates solve to fixedStepSolver in linear-solver.js. A failed squeeze on either of the first two ticks retained the original bodies and zero committed ticks. The original two-contact case now stops before the next empty tick. Invalid clock rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-fixed-step-solver-kit-l": {
+      "result": "passed",
+      "detail": "physicsFixedStepSolver retained identity on both reinstalls. A foreign snapshot left it unchanged. Reset and a separately restored peer replayed identical results.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-fixed-step-solver-kit-p": {
+      "result": "passed",
+      "detail": "A failed squeeze on either of the first two ticks retained the original bodies and zero committed ticks. The original two-contact case now stops before the next empty tick. Invalid clock rejected. See core-physics-mixed-solver.mjs and solver/final.log.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-fixed-step-solver-kit-g": {
+      "result": "blocked",
+      "detail": "physicsFixedStepSolver composed through solver/compare.mjs. Rapier 0.19.0 and portable fixed spheres preserved horizontal motion and anchors, replayed a checkpoint, and held support under gravity. Unsupported unequal friction rejected atomically. Zero-gravity native impact had residual rebound, so exact trajectory parity is excluded. Its mixed tick stages break measurements from net final joint impulses. In the provider, projected reactions omit later native contacts and joint impulses, so the full mixed native tick remains unverified. See the Rapier profile LIMITATIONS.md. Recheck after the six native Constraints G gates pass.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-fixed-step-solver-kit-d": {
+      "result": "pending",
+      "detail": "nexusengine/domains/physics/solver/fixed-step-solver resolves createFixedStepSolverKit. Verified DSK proof paths, MCP kits_list and kit_explain, installed Solver migration and index. Await goal-kit-n-physics-solver-fixed-step-solver-kit-g under the M02.06 dependency rule.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-fixed-step-solver-kit-r": {
+      "result": "pending",
+      "detail": "physicsFixedStepSolver ran through its public installed factory. Both archive SHA-512 digests matched consumer lock and the installed Solver sources matched packed and checkout bytes. A failed squeeze on either of the first two ticks retained the original bodies and zero committed ticks. The original two-contact case now stops before the next empty tick. Invalid clock rejected. Await goal-kit-n-physics-solver-fixed-step-solver-kit-d under the M02.06 dependency rule.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-accumulator-kit-c": {
+      "result": "passed",
+      "detail": "createAccumulatorKit exposes physicsAccumulator with physics:accumulator under n:physics:solver. Verified five dependencies, public factory identity and rejection without partial API.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-accumulator-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/solver/kits/accumulator-kit/index.js delegates solve to accumulator in linear-solver.js. A 35 ms input at a 10 ms step with limit 2 advanced twice, retained 5 ms and dropped 10 ms to within 1e-12 s. Negative delta rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-accumulator-kit-l": {
+      "result": "passed",
+      "detail": "physicsAccumulator retained identity on both reinstalls. A foreign snapshot left it unchanged. Reset and a separately restored peer replayed identical results.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-accumulator-kit-p": {
+      "result": "passed",
+      "detail": "A 35 ms input at a 10 ms step with limit 2 advanced twice, retained 5 ms and dropped 10 ms to within 1e-12 s. Negative delta rejected. See core-physics-mixed-solver.mjs and solver/final.log.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-accumulator-kit-g": {
+      "result": "passed",
+      "detail": "physicsAccumulator composed through solver/compare.mjs. Rapier 0.19.0 and portable fixed spheres preserved horizontal motion and anchors, replayed a checkpoint, and held support under gravity. Unsupported unequal friction rejected atomically. Zero-gravity native impact had residual rebound, so exact trajectory parity is excluded.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-accumulator-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/solver/accumulator resolves createAccumulatorKit. Verified DSK proof paths, MCP kits_list and kit_explain, installed Solver migration and index.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-accumulator-kit-r": {
+      "result": "passed",
+      "detail": "physicsAccumulator ran through its public installed factory. Both archive SHA-512 digests matched consumer lock and the installed Solver sources matched packed and checkout bytes. A 35 ms input at a 10 ms step with limit 2 advanced twice, retained 5 ms and dropped 10 ms to within 1e-12 s. Negative delta rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-solver-iteration-kit-c": {
+      "result": "passed",
+      "detail": "createSolverIterationKit exposes physicsSolverIteration with physics:solver-iteration under n:physics:solver. Verified five dependencies, public factory identity and rejection without partial API.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-solver-iteration-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/solver/kits/solver-iteration-kit/index.js delegates solve to solverIteration in linear-solver.js. Counts 1 and 1024 accepted. Counts 0, 1025, 1.5 and NaN rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-solver-iteration-kit-l": {
+      "result": "passed",
+      "detail": "physicsSolverIteration retained identity on both reinstalls. A foreign snapshot left it unchanged. Reset and a separately restored peer replayed identical results.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-solver-iteration-kit-p": {
+      "result": "passed",
+      "detail": "Counts 1 and 1024 accepted. Counts 0, 1025, 1.5 and NaN rejected. See core-physics-mixed-solver.mjs and solver/final.log.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-solver-iteration-kit-g": {
+      "result": "passed",
+      "detail": "physicsSolverIteration composed through solver/compare.mjs. Rapier 0.19.0 and portable fixed spheres preserved horizontal motion and anchors, replayed a checkpoint, and held support under gravity. Unsupported unequal friction rejected atomically. Zero-gravity native impact had residual rebound, so exact trajectory parity is excluded.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-solver-iteration-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/solver/solver-iteration resolves createSolverIterationKit. Verified DSK proof paths, MCP kits_list and kit_explain, installed Solver migration and index.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-solver-iteration-kit-r": {
+      "result": "passed",
+      "detail": "physicsSolverIteration ran through its public installed factory. Both archive SHA-512 digests matched consumer lock and the installed Solver sources matched packed and checkout bytes. Counts 1 and 1024 accepted. Counts 0, 1025, 1.5 and NaN rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-island-solver-kit-c": {
+      "result": "passed",
+      "detail": "createIslandSolverKit exposes physicsIslandSolver with physics:island-solver under n:physics:solver. Verified five dependencies, public factory identity and rejection without partial API.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-island-solver-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/solver/kits/island-solver-kit/index.js delegates solve to islandSolver in linear-solver.js. Only the enabled fixed joint connected two dynamic bodies. A shared floor, disabled joint and sensor did not fuse them. Bad index rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-island-solver-kit-l": {
+      "result": "passed",
+      "detail": "physicsIslandSolver retained identity on both reinstalls. A foreign snapshot left it unchanged. Reset and a separately restored peer replayed identical results.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-island-solver-kit-p": {
+      "result": "passed",
+      "detail": "Only the enabled fixed joint connected two dynamic bodies. A shared floor, disabled joint and sensor did not fuse them. Bad index rejected. See core-physics-mixed-solver.mjs and solver/final.log.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-island-solver-kit-g": {
+      "result": "passed",
+      "detail": "physicsIslandSolver composed through solver/compare.mjs. Rapier 0.19.0 and portable fixed spheres preserved horizontal motion and anchors, replayed a checkpoint, and held support under gravity. Unsupported unequal friction rejected atomically. Zero-gravity native impact had residual rebound, so exact trajectory parity is excluded.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-island-solver-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/solver/island-solver resolves createIslandSolverKit. Verified DSK proof paths, MCP kits_list and kit_explain, installed Solver migration and index.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-island-solver-kit-r": {
+      "result": "passed",
+      "detail": "physicsIslandSolver ran through its public installed factory. Both archive SHA-512 digests matched consumer lock and the installed Solver sources matched packed and checkout bytes. Only the enabled fixed joint connected two dynamic bodies. A shared floor, disabled joint and sensor did not fuse them. Bad index rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-constraint-solver-kit-c": {
+      "result": "passed",
+      "detail": "createConstraintSolverKit exposes physicsConstraintSolver with physics:constraint-solver under n:physics:solver. Verified five dependencies, public factory identity and rejection without partial API.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-constraint-solver-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/solver/kits/constraint-solver-kit/index.js delegates solve to constraintSolver in linear-solver.js. Ten descriptors checked. A 12 N or Nm cap yielded signed 0.1 increments at 120 Hz at budgets 1, 8, 48. Stiff spring, rotated slider, witness offset, inclusive breaking and invalid state checked.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-constraint-solver-kit-l": {
+      "result": "passed",
+      "detail": "physicsConstraintSolver retained identity on both reinstalls. A foreign snapshot left it unchanged. Reset and a separately restored peer replayed identical results.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-constraint-solver-kit-p": {
+      "result": "passed",
+      "detail": "Ten descriptors checked. A 12 N or Nm cap yielded signed 0.1 increments at 120 Hz at budgets 1, 8, 48. Stiff spring, rotated slider, witness offset, inclusive breaking and invalid state checked. See core-physics-mixed-solver.mjs and solver/final.log.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-constraint-solver-kit-g": {
+      "result": "blocked",
+      "detail": "physicsConstraintSolver composed through solver/compare.mjs. Rapier 0.19.0 and portable fixed spheres preserved horizontal motion and anchors, replayed a checkpoint, and held support under gravity. Unsupported unequal friction rejected atomically. Zero-gravity native impact had residual rebound, so exact trajectory parity is excluded. Its scalar and coupled pair operations calculate break measurements. The provider projects cone-twist, spring, limit, motor and drive with Core before native integration and lacks native per-joint reaction measurement. See the Rapier profile LIMITATIONS.md. Recheck after the six native Constraints G gates pass.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-constraint-solver-kit-d": {
+      "result": "pending",
+      "detail": "nexusengine/domains/physics/solver/constraint-solver resolves createConstraintSolverKit. Verified DSK proof paths, MCP kits_list and kit_explain, installed Solver migration and index. Await goal-kit-n-physics-solver-constraint-solver-kit-g under the M02.06 dependency rule.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-constraint-solver-kit-r": {
+      "result": "pending",
+      "detail": "physicsConstraintSolver ran through its public installed factory. Both archive SHA-512 digests matched consumer lock and the installed Solver sources matched packed and checkout bytes. Ten descriptors checked. A 12 N or Nm cap yielded signed 0.1 increments at 120 Hz at budgets 1, 8, 48. Stiff spring, rotated slider, witness offset, inclusive breaking and invalid state checked. Await goal-kit-n-physics-solver-constraint-solver-kit-d under the M02.06 dependency rule.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-impulse-solver-kit-c": {
+      "result": "passed",
+      "detail": "createImpulseSolverKit exposes physicsImpulseSolver with physics:impulse-solver under n:physics:solver. Verified five dependencies, public factory identity and rejection without partial API.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-impulse-solver-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/solver/kits/impulse-solver-kit/index.js delegates solve to impulseSolver in linear-solver.js. An impulse of 2 gave mass 1 a velocity of -2 and mass 2 a velocity of 1 with no net momentum change. Infinity rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-impulse-solver-kit-l": {
+      "result": "passed",
+      "detail": "physicsImpulseSolver retained identity on both reinstalls. A foreign snapshot left it unchanged. Reset and a separately restored peer replayed identical results.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-impulse-solver-kit-p": {
+      "result": "passed",
+      "detail": "An impulse of 2 gave mass 1 a velocity of -2 and mass 2 a velocity of 1 with no net momentum change. Infinity rejected. See core-physics-mixed-solver.mjs and solver/final.log.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-impulse-solver-kit-g": {
+      "result": "passed",
+      "detail": "physicsImpulseSolver composed through solver/compare.mjs. Rapier 0.19.0 and portable fixed spheres preserved horizontal motion and anchors, replayed a checkpoint, and held support under gravity. Unsupported unequal friction rejected atomically. Zero-gravity native impact had residual rebound, so exact trajectory parity is excluded.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-impulse-solver-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/solver/impulse-solver resolves createImpulseSolverKit. Verified DSK proof paths, MCP kits_list and kit_explain, installed Solver migration and index.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-impulse-solver-kit-r": {
+      "result": "passed",
+      "detail": "physicsImpulseSolver ran through its public installed factory. Both archive SHA-512 digests matched consumer lock and the installed Solver sources matched packed and checkout bytes. An impulse of 2 gave mass 1 a velocity of -2 and mass 2 a velocity of 1 with no net momentum change. Infinity rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-sequential-impulse-kit-c": {
+      "result": "passed",
+      "detail": "createSequentialImpulseKit exposes physicsSequentialImpulse with physics:sequential-impulse under n:physics:solver. Verified five dependencies, public factory identity and rejection without partial API.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-sequential-impulse-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/solver/kits/sequential-impulse-kit/index.js delegates solve to sequentialImpulse in linear-solver.js. Standalone contact converged. Mixed fixed pair reached the unilateral momentum oracle at mass ratios 1, 10, 100 and inverses in both body orders. Reversed chain rows also matched. 128 seeded comparisons verified angular and linear impulses. Identical endpoints rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-sequential-impulse-kit-l": {
+      "result": "passed",
+      "detail": "physicsSequentialImpulse retained identity on both reinstalls. A foreign snapshot left it unchanged. Reset and a separately restored peer replayed identical results.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-sequential-impulse-kit-p": {
+      "result": "passed",
+      "detail": "Standalone contact converged. Mixed fixed pair reached the unilateral momentum oracle at mass ratios 1, 10, 100 and inverses in both body orders. Reversed chain rows also matched. 128 seeded comparisons verified angular and linear impulses. Identical endpoints rejected. See core-physics-mixed-solver.mjs and solver/final.log.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-sequential-impulse-kit-g": {
+      "result": "passed",
+      "detail": "physicsSequentialImpulse composed through solver/compare.mjs. Rapier 0.19.0 and portable fixed spheres preserved horizontal motion and anchors, replayed a checkpoint, and held support under gravity. Unsupported unequal friction rejected atomically. Zero-gravity native impact had residual rebound, so exact trajectory parity is excluded.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-sequential-impulse-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/solver/sequential-impulse resolves createSequentialImpulseKit. Verified DSK proof paths, MCP kits_list and kit_explain, installed Solver migration and index.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-sequential-impulse-kit-r": {
+      "result": "passed",
+      "detail": "physicsSequentialImpulse ran through its public installed factory. Both archive SHA-512 digests matched consumer lock and the installed Solver sources matched packed and checkout bytes. Standalone contact converged. Mixed fixed pair reached the unilateral momentum oracle at mass ratios 1, 10, 100 and inverses in both body orders. Reversed chain rows also matched. 128 seeded comparisons verified angular and linear impulses. Identical endpoints rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-contact-resolution-kit-c": {
+      "result": "passed",
+      "detail": "createContactResolutionKit exposes physicsContactResolution with physics:contact-resolution under n:physics:solver. Verified five dependencies, public factory identity and rejection without partial API.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-contact-resolution-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/solver/kits/contact-resolution-kit/index.js delegates solve to contactResolution in linear-solver.js. Standalone impact applied unit impulse. At -1 and 2 m/s equal masses left together at 0.5 with no floor impulse. Zero normal rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-contact-resolution-kit-l": {
+      "result": "passed",
+      "detail": "physicsContactResolution retained identity on both reinstalls. A foreign snapshot left it unchanged. Reset and a separately restored peer replayed identical results.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-contact-resolution-kit-p": {
+      "result": "passed",
+      "detail": "Standalone impact applied unit impulse. At -1 and 2 m/s equal masses left together at 0.5 with no floor impulse. Zero normal rejected. See core-physics-mixed-solver.mjs and solver/final.log.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-contact-resolution-kit-g": {
+      "result": "passed",
+      "detail": "physicsContactResolution composed through solver/compare.mjs. Rapier 0.19.0 and portable fixed spheres preserved horizontal motion and anchors, replayed a checkpoint, and held support under gravity. Unsupported unequal friction rejected atomically. Zero-gravity native impact had residual rebound, so exact trajectory parity is excluded.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-contact-resolution-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/solver/contact-resolution resolves createContactResolutionKit. Verified DSK proof paths, MCP kits_list and kit_explain, installed Solver migration and index.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-contact-resolution-kit-r": {
+      "result": "passed",
+      "detail": "physicsContactResolution ran through its public installed factory. Both archive SHA-512 digests matched consumer lock and the installed Solver sources matched packed and checkout bytes. Standalone impact applied unit impulse. At -1 and 2 m/s equal masses left together at 0.5 with no floor impulse. Zero normal rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-positional-correction-kit-c": {
+      "result": "passed",
+      "detail": "createPositionalCorrectionKit exposes physicsPositionalCorrection with physics:positional-correction under n:physics:solver. Verified five dependencies, public factory identity and rejection without partial API.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-positional-correction-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/solver/kits/positional-correction-kit/index.js delegates solve to positionalCorrection in linear-solver.js. Depth .05 minus .01 slop split into opposite .01 and .03 m adjustments. Static pose held fixed. Negative depth rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-positional-correction-kit-l": {
+      "result": "passed",
+      "detail": "physicsPositionalCorrection retained identity on both reinstalls. A foreign snapshot left it unchanged. Reset and a separately restored peer replayed identical results.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-positional-correction-kit-p": {
+      "result": "passed",
+      "detail": "Depth .05 minus .01 slop split into opposite .01 and .03 m adjustments. Static pose held fixed. Negative depth rejected. See core-physics-mixed-solver.mjs and solver/final.log.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-positional-correction-kit-g": {
+      "result": "passed",
+      "detail": "physicsPositionalCorrection composed through solver/compare.mjs. Rapier 0.19.0 and portable fixed spheres preserved horizontal motion and anchors, replayed a checkpoint, and held support under gravity. Unsupported unequal friction rejected atomically. Zero-gravity native impact had residual rebound, so exact trajectory parity is excluded.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-positional-correction-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/solver/positional-correction resolves createPositionalCorrectionKit. Verified DSK proof paths, MCP kits_list and kit_explain, installed Solver migration and index.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-positional-correction-kit-r": {
+      "result": "passed",
+      "detail": "physicsPositionalCorrection ran through its public installed factory. Both archive SHA-512 digests matched consumer lock and the installed Solver sources matched packed and checkout bytes. Depth .05 minus .01 slop split into opposite .01 and .03 m adjustments. Static pose held fixed. Negative depth rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-friction-solver-kit-c": {
+      "result": "passed",
+      "detail": "createFrictionSolverKit exposes physicsFrictionSolver with physics:friction-solver under n:physics:solver. Verified five dependencies, public factory identity and rejection without partial API.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-friction-solver-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/solver/kits/friction-solver-kit/index.js delegates solve to frictionSolver in linear-solver.js. Request 2 with unit normal and coefficient .5 capped at .5. Zero load retained no drag. Oblique rebound hit the vector bound and the lifting pair retained no drag. Negative load rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-friction-solver-kit-l": {
+      "result": "passed",
+      "detail": "physicsFrictionSolver retained identity on both reinstalls. A foreign snapshot left it unchanged. Reset and a separately restored peer replayed identical results.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-friction-solver-kit-p": {
+      "result": "passed",
+      "detail": "Request 2 with unit normal and coefficient .5 capped at .5. Zero load retained no drag. Oblique rebound hit the vector bound and the lifting pair retained no drag. Negative load rejected. See core-physics-mixed-solver.mjs and solver/final.log.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-friction-solver-kit-g": {
+      "result": "passed",
+      "detail": "physicsFrictionSolver composed through solver/compare.mjs. Rapier 0.19.0 and portable fixed spheres preserved horizontal motion and anchors, replayed a checkpoint, and held support under gravity. Unsupported unequal friction rejected atomically. Zero-gravity native impact had residual rebound, so exact trajectory parity is excluded.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-friction-solver-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/solver/friction-solver resolves createFrictionSolverKit. Verified DSK proof paths, MCP kits_list and kit_explain, installed Solver migration and index.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-friction-solver-kit-r": {
+      "result": "passed",
+      "detail": "physicsFrictionSolver ran through its public installed factory. Both archive SHA-512 digests matched consumer lock and the installed Solver sources matched packed and checkout bytes. Request 2 with unit normal and coefficient .5 capped at .5. Zero load retained no drag. Oblique rebound hit the vector bound and the lifting pair retained no drag. Negative load rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-restitution-solver-kit-c": {
+      "result": "passed",
+      "detail": "createRestitutionSolverKit exposes physicsRestitutionSolver with physics:restitution-solver under n:physics:solver. Verified five dependencies, public factory identity and rejection without partial API.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-restitution-solver-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/solver/kits/restitution-solver-kit/index.js delegates solve to restitutionSolver in linear-solver.js. At threshold 1 the coefficient .5 produced zero for speed 1 and 1 for speed 2, unchanged across iteration budgets. Coefficient above unity rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-restitution-solver-kit-l": {
+      "result": "passed",
+      "detail": "physicsRestitutionSolver retained identity on both reinstalls. A foreign snapshot left it unchanged. Reset and a separately restored peer replayed identical results.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-restitution-solver-kit-p": {
+      "result": "passed",
+      "detail": "At threshold 1 the coefficient .5 produced zero for speed 1 and 1 for speed 2, unchanged across iteration budgets. Coefficient above unity rejected. See core-physics-mixed-solver.mjs and solver/final.log.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-restitution-solver-kit-g": {
+      "result": "passed",
+      "detail": "physicsRestitutionSolver composed through solver/compare.mjs. Rapier 0.19.0 and portable fixed spheres preserved horizontal motion and anchors, replayed a checkpoint, and held support under gravity. Unsupported unequal friction rejected atomically. Zero-gravity native impact had residual rebound, so exact trajectory parity is excluded.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-restitution-solver-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/solver/restitution-solver resolves createRestitutionSolverKit. Verified DSK proof paths, MCP kits_list and kit_explain, installed Solver migration and index.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-restitution-solver-kit-r": {
+      "result": "passed",
+      "detail": "physicsRestitutionSolver ran through its public installed factory. Both archive SHA-512 digests matched consumer lock and the installed Solver sources matched packed and checkout bytes. At threshold 1 the coefficient .5 produced zero for speed 1 and 1 for speed 2, unchanged across iteration budgets. Coefficient above unity rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-stabilization-kit-c": {
+      "result": "passed",
+      "detail": "createStabilizationKit exposes physicsStabilization with physics:stabilization under n:physics:solver. Verified five dependencies, public factory identity and rejection without partial API.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-stabilization-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/solver/kits/stabilization-kit/index.js delegates solve to stabilization in linear-solver.js. Tolerance .125 zeroed speed .125, kept .25 and rejected NaN.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-stabilization-kit-l": {
+      "result": "passed",
+      "detail": "physicsStabilization retained identity on both reinstalls. A foreign snapshot left it unchanged. Reset and a separately restored peer replayed identical results.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-stabilization-kit-p": {
+      "result": "passed",
+      "detail": "Tolerance .125 zeroed speed .125, kept .25 and rejected NaN. See core-physics-mixed-solver.mjs and solver/final.log.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-stabilization-kit-g": {
+      "result": "passed",
+      "detail": "physicsStabilization composed through solver/compare.mjs. Rapier 0.19.0 and portable fixed spheres preserved horizontal motion and anchors, replayed a checkpoint, and held support under gravity. Unsupported unequal friction rejected atomically. Zero-gravity native impact had residual rebound, so exact trajectory parity is excluded.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-stabilization-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/solver/stabilization resolves createStabilizationKit. Verified DSK proof paths, MCP kits_list and kit_explain, installed Solver migration and index.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-stabilization-kit-r": {
+      "result": "passed",
+      "detail": "physicsStabilization ran through its public installed factory. Both archive SHA-512 digests matched consumer lock and the installed Solver sources matched packed and checkout bytes. Tolerance .125 zeroed speed .125, kept .25 and rejected NaN.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-solver-convergence-kit-c": {
+      "result": "passed",
+      "detail": "createSolverConvergenceKit exposes physicsSolverConvergence with physics:solver-convergence under n:physics:solver. Verified five dependencies, public factory identity and rejection without partial API.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-solver-convergence-kit-i": {
+      "result": "passed",
+      "detail": "src/core-domains/physics/solver/kits/solver-convergence-kit/index.js delegates solve to solverConvergence in linear-solver.js. A zero contact residual coexisted with a unit translation or angular residual, failed the first sweep and identified the lock. The capped motor converged on retry despite speed error. NaN rejected.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-solver-convergence-kit-l": {
+      "result": "passed",
+      "detail": "physicsSolverConvergence retained identity on both reinstalls. A foreign snapshot left it unchanged. Reset and a separately restored peer replayed identical results.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-solver-convergence-kit-p": {
+      "result": "passed",
+      "detail": "A zero contact residual coexisted with a unit translation or angular residual, failed the first sweep and identified the lock. The capped motor converged on retry despite speed error. NaN rejected. See core-physics-mixed-solver.mjs and solver/final.log.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-solver-convergence-kit-g": {
+      "result": "passed",
+      "detail": "physicsSolverConvergence composed through solver/compare.mjs. Rapier 0.19.0 and portable fixed spheres preserved horizontal motion and anchors, replayed a checkpoint, and held support under gravity. Unsupported unequal friction rejected atomically. Zero-gravity native impact had residual rebound, so exact trajectory parity is excluded.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-solver-convergence-kit-d": {
+      "result": "passed",
+      "detail": "nexusengine/domains/physics/solver/solver-convergence resolves createSolverConvergenceKit. Verified DSK proof paths, MCP kits_list and kit_explain, installed Solver migration and index.",
+      "reviewer": "/root/solver_review"
+    },
+    "goal-kit-n-physics-solver-solver-convergence-kit-r": {
+      "result": "passed",
+      "detail": "physicsSolverConvergence ran through its public installed factory. Both archive SHA-512 digests matched consumer lock and the installed Solver sources matched packed and checkout bytes. A zero contact residual coexisted with a unit translation or angular residual, failed the first sweep and identified the lock. The capped motor converged on retry despite speed error. NaN rejected.",
+      "reviewer": "/root/solver_review"
+    }
+  }
+}
