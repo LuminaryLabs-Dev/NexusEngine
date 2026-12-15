@@ -58,6 +58,14 @@ export function createFactoryService(resolve) {
     }
     return Object.freeze({
       ...session,
+      // A separate execution per consumer. Keep the original definition and
+      // verify resolution before admitting another independent session.
+      fork() {
+        const child = open(def);
+        if (digest.digest(child.identity).digest !== lock)
+          throw Error("Producer identity changed during fork");
+        return child;
+      },
       evolving,
       produce,
       async reproduce(record) {

@@ -37,3 +37,20 @@ test("Carry forward committed output, reject conflicting updates and reproduce",
   assert.equal(a.read(), 7);
   assert.equal((await s.reproduce(b.receipt)).outputs.state, 7);
 });
+
+test("Independent actor sessions retain replay identity and reject provider changes", async () => {
+  let fingerprint="first";
+  const ports={inputs:{n:"integer"},outputs:{n:"integer"},version:"1"};
+  const s=createFactoryService(()=>({...ports,id:"step",fingerprint,execute:async({n})=>({n:n+1})})).open({
+    ...ports,id:"agent",steps:[{id:"job",use:"step",version:"1",bind:{n:"input.n"}}],publish:{n:"job.n"}
+  });
+  const peers=Array.from({length:12},()=>s.fork());
+  const runs=await Promise.all(peers.map((p,n)=>p.produce({n})));
+  for(const [n,r] of runs.entries()){
+    assert.equal(r.outputs.n,n+1);
+    assert.deepEqual((await s.reproduce(r.receipt)).outputs,r.outputs);
+    assert.equal(peers[n].inspect().last.output.n,n+1);
+  }
+  fingerprint="second";
+  assert.throws(()=>s.fork(),/identity changed/);
+});
