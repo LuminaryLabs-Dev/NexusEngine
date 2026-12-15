@@ -423,3 +423,115 @@ for (const type of ["motor","drive"]) for (const mode of ["linear","angular"]) {
     assert.equal(evaluation.shouldBreak,cap>=5);
   }
 }
+
+// One moving body can still couple contacts through rotation alone.
+{
+  const rotor = {...body("rotor",zero,0),inverseInertia:1};
+  const bodies = [body("top",[0,2,0]),rotor,body("bottom")];
+  bodies[0].inverseInertia = bodies[2].inverseInertia = 0;
+  const contacts = [0,1].map(a=>({a,b:a+1,normal:up,point:x}));
+  assert.deepEqual(n.physicsIslandSolver.solve(bodies,contacts),[[0,1,2]]);
+  const solved = n.physicsFixedStepSolver.solveCoupled({bodies,contacts,step});
+  assert.ok(solved.ok);
+  for (const b of solved.bodies) close(b.id==="rotor" ? b.angularVelocity[2] : b.velocity[1],2/3);
+}
+
+for (const type of ["motor","drive"]) for (const mode of ["linear","angular"]) {
+  const angular = mode==="angular", kind = angular ? "torque" : "force";
+  const parameters = {axisA:x,axisB:x,mode,targetVelocity:100,[angular ? "maxTorque" : "maxForce"]:1.9};
+  if (type==="drive") Object.assign(parameters,{targetPosition:0,stiffness:1,damping:1000});
+  const joint = {type,id:"limited",bodyA:"a",bodyB:"b",parameters,breakPolicy:{enabled:true,[kind]:1.9}};
+  const out = n.physicsConstraintSolver.solveRow(joint,{position:0,velocityA:0,velocityB:0,inverseA:1,inverseB:1,step});
+  assert.equal(out.evaluation.measurement[kind],1.9);
+  assert.ok(out.evaluation.shouldBreak);
+}
+
+{
+  const solver = n.physicsFixedStepSolver;
+  const motor = {type:"motor",id:"m",bodyA:"a",bodyB:"b",parameters:{mode:"linear",targetVelocity:10,maxForce:1}};
+  const spec = {step,bodies:[a,b],contacts:[row]};
+  const prepared = solver.prepareCoupled([motor]);
+  const expected = solver.solveCoupled({...spec,joints:[motor]});
+  motor.parameters.targetVelocity = -10;
+  const first = prepared(spec);
+  assert.deepEqual(first,expected);
+  first.steps[0].contacts[0].tangentImpulse[0] = 42;
+  first.steps[0].joints[0].angularImpulse[1] = 3;
+  first.steps[0].joints[0].evaluation.policy.enabled = true;
+  assert.deepEqual(prepared(spec),expected);
+  assert.throws(()=>prepared({...spec,joints:[]}));
+  const socket = {type:"ball-socket",bodyA:"a",bodyB:"b",id:"socket"};
+  const pair = () => n.physicsConstraintSolver.solveJoint(socket,{bodyA:a,bodyB:b,step});
+  pair().angularImpulse[0] = 42;
+  assert.deepEqual(pair().angularImpulse,zero);
+}
+
+// Freeze the audited 960-fixture distribution. Prescribed endpoint
+// velocities make the following locked-contact combinations infeasible.
+function convergenceGrid() {
+  const conflicts = new Set(["fixed65","fixed89","cone-twist5","cone-twist29",
+    "cone-twist65","cone-twist77","cone-twist89"]);
+  let passed = 0, rejected = 0;
+  let seed=693110;
+  const rand = ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/2**32);
+  const vec=f=>[0,1,2].map(()=>(rand()-.5)*f);
+  const quat=()=>[...vec(.7),.95];
+  const body=(id,inv)=>({id,position:vec(.1),velocity:vec(4),angularVelocity:vec(4),rotation:quat(),inverseMass:inv,inverseInertia:inv*.5});
+  const anchor=()=>({position:vec(.2),rotation:quat()});
+
+  for (let i=0;i<96;i++) for (const type of ['ball-socket','cone-twist','distance','drive','fixed','hinge','limit','motor','slider','spring']){
+    const mode=i%2?'angular':'linear';
+    const axes={axisA:vec(1),axisB:vec(1)};
+    const p={...axes,mode};
+    const max={[(mode==='angular'?'maxTorque':'maxForce')]:12};
+    const opts={
+        fixed:{},'ball-socket':{},hinge:axes,slider:axes,
+        distance:{minimumDistance:0,maximumDistance:.09},
+        'cone-twist':{...axes,coneAngle:.5,twistMinimum:-.22,twistMaximum:.31},
+        motor:{...p,targetVelocity:100*(i%3?-1:1),...max},
+        drive:{...p,targetPosition:-.1,targetVelocity:.6,...max,stiffness:1000,damping:5},
+        spring:{...p,rest:.25,stiffness:1000,damping:5},
+        limit:{...p,minimum:-.2,maximum:.22}
+    };
+    const bodies=[body('a',i%4===1?0:1),body('b',i%3?1:.01)];
+    const j={type,id:'test',bodyA:'a',bodyB:'b',frames:{bodyA:anchor(),bodyB:anchor()},parameters:opts[type],breakPolicy:{enabled:true,force:12,torque:12}};
+    const input={bodies,joints:[j],contacts:[],step,tickId:i};
+    if (i%3===2) {
+       bodies.push(body('c',0));
+       input.contacts.push({a:'c',b:'b',id:'touch',normal:[0,1,0],point:vec(.15),friction:.1,restitution:.1});
+    }
+
+    const initial = structuredClone(input);
+    const r = n.physicsFixedStepSolver.solveCoupled(input);
+    assert.deepEqual(input,initial);
+    const island = r.steps[0].islands[0];
+    assert.ok(island.iterations<=48);
+    if (conflicts.has(type+i)) {
+      assert.equal(r.ok,false,type+i);
+      assert.equal(r.ticks,0);
+      assert.equal(r.failedStepId,i);
+      assert.ok(island.offendingRowIds.length && island.residual>1e-10);
+      const start = n.physicsFixedStepSolver.solveCoupled({...input,delta:0});
+      assert.deepEqual(r.bodies,start.bodies);
+      rejected++;
+    } else {
+      assert.ok(r.ok && r.ticks===1 && island.converged && island.residual<=1e-10,type+i);
+      passed++;
+    }
+    assert.deepEqual(n.physicsFixedStepSolver.solveCoupled({...input,bodies:[...bodies].reverse()}),r);
+  }
+  assert.deepEqual([passed,rejected],[953,7]);
+  console.log("Default coupled solve", {passed,rejected});
+}
+convergenceGrid();
+
+// A rejected collision must leave both the protected Kit and source list intact.
+{
+  const registry = control.composition.registry;
+  const before = registry.getSnapshot();
+  for (const {id} of entries) {
+    const kit = registry.getKit(id);
+    assert.throws(()=>registry.registerKit({...kit,responsibility:"conflict"}),/cannot be replaced/);
+  }
+  assert.deepEqual(registry.getSnapshot(),before);
+}

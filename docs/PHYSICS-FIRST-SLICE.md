@@ -1,8 +1,8 @@
 # Physics first-slice Core changes
 
-This development milestone keeps package version `0.0.5`. It supplies the small
-missing Core connections required by the external Physics-to-render candidate;
-it does not complete the original 0.0.5 matrix.
+Core supports a [portable coupled solver](migrations/0.0.5-physics-solver.md)
+on the existing Engine clock. Choose one solver for each set of bodies.
+The original external rendering example used this sequence.
 
 ```text
 engine.tick(1/60)
@@ -50,17 +50,10 @@ large journal rollback no longer exceeds a function argument limit.
 
 ## Proof
 
-Run `npm run test:physics:streaming` for 24 Core/ECS regression checks and
-`npm run core:contracts` for installed manifest parity. The complete real
-provider tests and browser proof live in `LuminaryLabs-Dev/NexusEngine-Kits` at
-`tests/physics/` and `examples/physics-runtime/`. They consume a packed Core
-package through public imports, not a sibling-source alias.
-
-The external candidate proves falling, friction, restitution, sensors, raycasts,
-a hinge, repeated 1,200-tick traces, snapshot/reset/replay, and injected failures
-through actual `engine.tick()`. The browser uses Three r180 SVGRenderer for
-real visible frames when explicitly selected. WebGL context creation was not
-available in this sandbox; SVG proof does not establish GPU rendering.
+Run `npm run validate:physics` to exercise the Core registry, constraints,
+contacts, solver and rollback. The [Core benchmark](migrations/0.0.5-physics-solver.md#core-qualification)
+uses the installed Engine without an external adapter. Historical external
+rendering evidence is separate.
 
 ## Limits and remaining gates
 
@@ -89,15 +82,7 @@ adds an opt-in boundary around a host-supplied backend. Core checks ownership,
 sequencing, reaction measurements and contact transitions. The external adapter
 still schedules the transaction and the backend still owns native resources.
 
-Run `npm run validate:physics` on a clean commit. To exercise an installed
-backend use `node scripts/validate-external-kits.mjs <kits-checkout> <kits-sha> physics`.
-This runs the provider tests, the handover test and the reusable
-`tests/providers/physics-runtime.mjs` fixtures against a packed Engine. Supply
-a memory sampler for backend storage checks where available. Whole-host tick
-timing includes synchronization and rollback checkpoints. It is a separate
-measurement from an isolated solver call.
-
-The stock integration at `22b25bdd` has no native joint reaction reader.
-Its deferred mass update can drop a newly created body's first impulse or
-use the old inertia immediately after replacement. Verify these cases on
-the exact provider build before relying on same-tick impulse submission.
+For a separate backend, run the reusable `tests/providers/physics-runtime.mjs`
+fixtures against an installed, revision-pinned provider and packed Engine.
+Capture memory, reaction, rollback and whole-host timing evidence for that
+specific backend. Core qualification cannot establish those results.

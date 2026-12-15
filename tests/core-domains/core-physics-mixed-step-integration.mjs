@@ -252,7 +252,7 @@ function stability() {
     inverseMass:1,inverseInertia:1,angularVelocity:[0,i===1 ? 0.2 : i===3 ? -0.2 : 0,0]}));
   const worst = {penetration:0,separation:0,angle:0,residual:0};
   const distance = (u,v)=>Math.hypot(...u.map((x,i)=>x-v[i]));
-  for (let tickId=0;tickId<12000;tickId++) {
+  for (let tickId=0;tickId<120000;tickId++) {
     const falling = bodies.map(b=>({...b,velocity:[b.velocity[0],b.velocity[1]-g*step,b.velocity[2]]}));
     const contacts = [];
     for (let i=0;i<2;i++) {
@@ -288,6 +288,6 @@ function stability() {
       assert.fail(JSON.stringify({tickId,worst,result}));
   }
   digest(bodies);
-  console.log("Mixed stack and chain, 12000 ticks at 120 Hz",worst);
+  console.log("Mixed stack and chain, 120000 ticks at 120 Hz",worst);
 }
 stability();

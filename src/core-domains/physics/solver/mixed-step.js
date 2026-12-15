@@ -1,6 +1,6 @@
 import { accumulator, integrateSolverBody, normalizeSolverBody, prepareContact, restitutionSolver, solverIteration } from "./linear-solver.js";
 import { alignment, angularError, inverse, product } from "./coupled-joint.js";
-import { projectJointImpulse } from "./joint-row.js";
+import { jointEffort, projectJointImpulse } from "./joint-row.js";
 import { evaluateNormalizedBreak } from "../constraints/break-evaluation.js";
 import { CONSTRAINT_BREAK_MEASUREMENT_SCHEMA, normalizeConstraintDescriptor, normalizeConstraintRecord } from "../constraints/constraints-contracts.js";
 import {
@@ -23,7 +23,13 @@ function row(pair,n,ja,jb,bias=0) {
   const mass = (a.inverseMass+b.inverseMass)*dot(n,n)
     + a.inverseInertia*dot(ja,ja) + b.inverseInertia*dot(jb,jb);
   if (!Number.isFinite(mass+bias)) throw new RangeError("Invalid row");
-  return {a,b,id,n,ja,jb,mass,bias,lambda:0};
+  return {a,b,id,n,ja,jb,mass,bias,lambda:0,normal:false};
+}
+
+function accumulate(v,n,k) {
+  v[0] += n[0]*k;
+  v[1] += n[1]*k;
+  v[2] += n[2]*k;
 }
 
 function setImpulse(r,value) {
@@ -32,10 +38,10 @@ function setImpulse(r,value) {
   if (!change) return;
   r.lambda = value;
   const {a,b,n,ja,jb} = r;
-  a.velocity = sub(a.velocity,mul(n,a.inverseMass*change));
-  b.velocity = add(b.velocity,mul(n,b.inverseMass*change));
-  a.angularVelocity = sub(a.angularVelocity,mul(ja,a.inverseInertia*change));
-  b.angularVelocity = add(b.angularVelocity,mul(jb,b.inverseInertia*change));
+  accumulate(a.velocity,n,-a.inverseMass*change);
+  accumulate(b.velocity,n,b.inverseMass*change);
+  accumulate(a.angularVelocity,ja,-a.inverseInertia*change);
+  accumulate(b.angularVelocity,jb,b.inverseInertia*change);
 }
 
 function contact(pair,c) {
@@ -51,18 +57,25 @@ function contact(pair,c) {
   return {...pair,normal,tangents,friction,hard:[normal]};
 }
 
+function isIdentity(q) {
+  return q[3]===1 && q[0]===0 && q[1]===0 && q[2]===0;
+}
+
+function leverArm(position,rotation) {
+  return isIdentity(rotation) ? position : rotate(position,rotation);
+}
+
 function orientation(body,local) {
   // Identity frames are overwhelmingly common. Skip quaternion work only
   // when both inputs are exactly identity (no tolerance-dependent paths).
-  return body[3]===1 && local[3]===1 && body[0]===0 && body[1]===0 && body[2]===0 &&
-    local[0]===0 && local[1]===0 && local[2]===0 ? identity : product(body,local);
+  return isIdentity(body) && isIdentity(local) ? identity : product(body,local);
 }
 const identity = [0,0,0,1];
 
 function joint(pair,c,step) {
   const {a,b} = pair;
   const {type,parameters:p,frames} = c;
-  const ra = rotate(frames.bodyA.position,a.rotation), rb = rotate(frames.bodyB.position,b.rotation);
+  const ra = leverArm(frames.bodyA.position,a.rotation), rb = leverArm(frames.bodyB.position,b.rotation);
   const qa = orientation(a.rotation,frames.bodyA.rotation), qb = orientation(b.rotation,frames.bodyB.rotation);
   const delta = sub(add(b.position,rb),add(a.position,ra));
   const axis = p.axisA && rotate(p.axisA,qa);
@@ -102,14 +115,15 @@ function joint(pair,c,step) {
     const rotationB = slider ? product(qb,alignment(p.axisA,p.axisB)) : qb;
     const error = type==="fixed" && qa===identity && rotationB===identity ? zero : angularError(type,p,qa,rotationB,zero,step);
     for (const n of type==="hinge" ? transverse : basis)
-      result.hard.push({...angular(n),bias:dot(error,n)/step});
+      result.hard.push(row(pair,zero,n,n,dot(error,n)/step));
   }
   return result;
 }
 
 // Shared anchors with zero inverse mass and inertia never join dynamic islands.
 function groups(bodies,pairs) {
-  const parents = new Map(bodies.map(b=>[b,b]));
+  const parents = new Map();
+  for (const b of bodies) parents.set(b,b);
   function root(b) {
     while (parents.get(b)!==b) {
       parents.set(b,parents.get(parents.get(b)));
@@ -138,15 +152,14 @@ function coupling(r,s) {
 
 // Solve J M^-1 J^T for a small active set. Redundant rows fall back to
 // projection. Bound dense work independently of the size of a scene.
-function block(rows) {
-  const n = rows.length, a = [];
+function block(rows,scratch,rhs) {
+  const n = rows.length, a = scratch;
   for (let i=0;i<n;i++) {
-    const r=rows[i], values=[];
-    for (let j=0;j<i;j++) values.push(a[j][i]);
-    values.push(coupling(r,r));
-    for (let j=i+1;j<n;j++) values.push(coupling(r,rows[j]));
-    values.push(-speed(r)-r.bias);
-    a.push(values);
+    const r=rows[i], values=a[i] ??= new Float64Array(33);
+    for (let j=0;j<i;j++) values[j]=a[j][i];
+    values[i] = coupling(r,r);
+    for (let j=i+1;j<n;j++) values[j]=coupling(r,rows[j]);
+    values[n] = rhs ? rhs[i] : -speed(r)-r.bias;
   }
   for (let i=0;i<n;i++) {
     const pivot = a[i][i];
@@ -157,7 +170,7 @@ function block(rows) {
       for (let j=i+1;j<=n;j++) a[k][j] -= factor*a[i][j];
     }
   }
-  const result = [];
+  const result = scratch.solution ??= new Float64Array(32);
   for (let i=n-1;i>=0;i--) {
     let v = a[i][n];
     for (let k=i+1;k<n;k++) v -= a[i][k]*result[k];
@@ -175,6 +188,7 @@ function sparseBlock(rows) {
   const diagonal = new Float64Array(n);
   const rhs = new Float64Array(n);
   const incident = new Map();
+  const visited = new Int32Array(n);
   for (let i=0;i<n;i++) {
     const r = rows[i];
     diagonal[i] = coupling(r,r);
@@ -186,6 +200,8 @@ function sparseBlock(rows) {
       if (neighbors.length >= 512) return null;
       for (const j of neighbors) {
         // A pair of rows may share both endpoints. coupling includes both.
+        if (visited[j]===i) continue;
+        visited[j] = i;
         const value = coupling(rows[j],r);
         if (value) matrix[j].set(i,value);
       }
@@ -224,14 +240,16 @@ function sparseBlock(rows) {
   return rhs;
 }
 
-function sweep(rows) {
+function sweep(rows,scratch) {
   if (rows.length) {
-    const active = rows.filter(r=>r.mass && (!r.normal || r.lambda || speed(r)+r.bias<=0));
+    const active = scratch.active ??= [];
+    active.length = 0;
+    for (const r of rows) if (r.mass && (!r.normal || r.lambda || speed(r)+r.bias<=0)) active.push(r);
     // Bound large active-set retries per sweep. The next sweep revisits
     // any remaining changes in contact membership.
     let attempts = rows.length<=32 ? rows.length : 4;
     while (active.length && attempts-- > 0) {
-      const changes = active.length<=32 ? block(active) : sparseBlock(active);
+      const changes = active.length<=32 ? block(active,scratch) : sparseBlock(active);
       if (!changes) break;
       const drop = active.findIndex((r,i)=>r.normal && r.lambda+changes[i]<0);
       if (drop<0) {
@@ -255,22 +273,110 @@ function project(pair) {
   return length>cap ? values.map(v=>v*cap/length) : values;
 }
 
-function solveIsland({ids,pairs},iterations,tolerance) {
-  const hard = pairs.flatMap(p=>p.hard);
-  const soft = pairs.filter(p=>(p.soft ?? p.tangents).length);
-  let report;
+// When six independent hard rows lock the motion of one body, the slip
+// velocity is fixed. Solve the sliding direction and the normal load
+// together, including the change of support due to tangential friction.
+function lockedSlip(hard,hit,scratch) {
+  const {normal,tangents,friction} = hit;
+  if (!normal.lambda || tangents.some(t=>!t.mass || t.lambda)) return false;
+  const [u,v] = tangents;
+  const x = -speed(u)/u.mass, y = -speed(v)/v.mass;
+  const length = Math.hypot(x,y);
+  if (!length) return false;
+  const a = friction*x/length, b = friction*y/length;
+  const response = block(hard,scratch,hard.map(r=>-a*coupling(r,u)-b*coupling(r,v)));
+  if (!response) return false;
+  const load = normal.lambda/(1-response[hard.indexOf(normal)]);
+  if (!(load>0 && Number.isFinite(load))) return false;
+  hard.forEach((r,i)=>setImpulse(r,r.lambda+response[i]*load));
+  setImpulse(u,a*load);
+  setImpulse(v,b*load);
+  return true;
+}
+
+// Extrapolate a slowly contracting fixed point using recent differences
+// of projected impulses. Orthonormalize only independent directions and
+// restart after each extrapolation. The ordinary residual pass still
+// checks all original equations, including the friction disk.
+function accelerate(rows) {
+  const history = [];
+  let prior = rows.map(r=>r.lambda);
+  const inner = (a,b) => a.reduce((v,x,j)=>v+x*b[j],0);
+  return () => {
+    const next = rows.map(r=>r.lambda);
+    const delta = next.map((x,j)=>x-prior[j]);
+    history.push({next,delta});
+    prior = next;
+    if (history.length<4) return;
+    const basis = [], trial = next.slice();
+    const last = history.pop();
+    while (history.length) {
+      const prev = history.pop();
+      const d = last.delta.map((x,j)=>x-prev.delta[j]);
+      const w = last.next.map((x,j)=>x-prev.next[j]);
+      const magnitude = Math.sqrt(inner(d,d));
+      for (const q of basis) {
+        const scale = inner(d,q.d);
+        for (let j=0;j<rows.length;j++) {
+          d[j] -= scale*q.d[j];
+          w[j] -= scale*q.w[j];
+        }
+      }
+      const norm = Math.sqrt(inner(d,d));
+      if (!(norm>1e-8*magnitude)) continue;
+      for (let j=0;j<rows.length;j++) { d[j]/=norm; w[j]/=norm; }
+      basis.push({d,w});
+      const scale = inner(delta,d);
+      for (let j=0;j<rows.length;j++) trial[j] -= scale*w[j];
+    }
+    if (trial.some((x,j)=>!Number.isFinite(x) || (rows[j].normal && x<0))) return;
+    const change = trial.map((x,j)=>x-next[j]);
+    if (inner(change,change)>4096*inner(delta,delta)) return;
+    rows.forEach((r,j)=>setImpulse(r,trial[j]));
+    prior = trial;
+  };
+}
+
+function solveIsland({ids,pairs},iterations,tolerance,scratch) {
+  if (pairs.length===1 && pairs[0].normal && !pairs[0].tangents.length) {
+    // An independent frictionless row has a closed-form projected solution.
+    const r = pairs[0].normal;
+    let residual;
+    for (let i=1;i<=iterations;i++) {
+      if (r.mass) setImpulse(r,Math.max(0,r.lambda-(speed(r)+r.bias)/r.mass));
+      const error = speed(r)+r.bias;
+      residual = r.lambda ? Math.abs(error) : Math.max(0,-error);
+      if (!Number.isFinite(residual)) throw new RangeError("Nonfinite residual");
+      const converged = residual<=tolerance;
+      if (converged || i===iterations) return {ids,iterations:i,residuals:{contact:residual,translation:0,angular:0},
+        residual,converged,offendingRowIds:converged ? [] : [r.id]};
+    }
+  }
+  const hard = scratch.hard ??= [], soft = scratch.soft ??= [];
+  hard.length = soft.length = 0;
+  for (const p of pairs) {
+    for (const r of p.hard) hard.push(r);
+    if ((p.soft ?? p.tangents).length) soft.push(p);
+  }
+  const hit = pairs.length===2 && ids.length===1 && pairs.find(p=>p.tangents?.length);
+  const locked = hit && hard.length===6 && soft.length===1;
+  let report, extrapolate;
   for (let i=1;i<=iterations;i++) {
-    sweep(hard);
+    if (i===9 && hit && hard.length===4) extrapolate = accelerate([...hard,...soft.flatMap(p=>p.soft ?? p.tangents)]);
+    sweep(hard,scratch);
+    if (locked) lockedSlip(hard,hit,scratch);
     for (const p of soft) {
       const values = project(p);
       (p.soft ?? p.tangents).forEach((r,j)=>setImpulse(r,values[j]));
     }
-    const residuals = {contact:0,translation:0,angular:0}, failed = new Set();
+    extrapolate?.();
+    const residuals = {contact:0,translation:0,angular:0};
+    let failed;
     function measure(r,error,contact) {
       const kind = contact ? "contact" : r.n===zero ? "angular" : "translation";
       if (!Number.isFinite(error)) throw new RangeError("Nonfinite residual");
       residuals[kind] = Math.max(residuals[kind],error);
-      if (error>tolerance) failed.add(r.id);
+      if (error>tolerance) (failed ??= new Set()).add(r.id);
     }
     for (const r of hard) {
       const error = speed(r)+r.bias;
@@ -280,14 +386,18 @@ function solveIsland({ids,pairs},iterations,tolerance) {
       const values = project(p);
       (p.soft ?? p.tangents).forEach((r,j)=>measure(r,Math.abs(values[j]-r.lambda)*r.mass,p.normal));
     }
-    report = {ids,iterations:i,residuals,residual:Math.max(...Object.values(residuals)),
-      converged:!failed.size,offendingRowIds:[...failed]};
+    report = {ids,iterations:i,residuals,residual:Math.max(residuals.contact,residuals.translation,residuals.angular),
+      converged:!failed,offendingRowIds:failed ? [...failed] : []};
     if (report.converged) break;
   }
   return report;
 }
 
-const sum = (rows,key) => rows.reduce((v,r)=>add(v,mul(r[key],r.lambda)),zero);
+function sum(rows,key) {
+  const result = [0,0,0];
+  for (const r of rows) if (key==="n" || r.n===zero) accumulate(result,r[key],r.lambda);
+  return result;
+}
 function unique(entries) {
   entries.sort(compare);
   entries.forEach(({id},i)=>{
@@ -296,26 +406,49 @@ function unique(entries) {
   return entries;
 }
 
-export function solveCoupled({bodies,contacts=[],joints=[],step,tickId=0,iterations=48,tolerance=1e-10,delta=step,remainder=0,limit=8}) {
+function describe(c) {
+  const record = c.constraint ? normalizeConstraintRecord(c) : null;
+  const d = record?.constraint ?? normalizeConstraintDescriptor(c);
+  return {id:d.id,d,enabled:!record || record.status==="enabled"};
+}
+
+// Capture immutable topology, never live bodies, impulses or break state.
+// The caller prepares a fresh function whenever registry revisions change.
+export function prepareCoupled(joints) {
+  const topology = unique(joints.map(describe));
+  return input => {
+    if (input.joints !== undefined) throw new TypeError("Prepared solver already owns its joint descriptors");
+    return solve(input,topology);
+  };
+}
+
+export function solveCoupled(input) {
+  return solve(input);
+}
+
+function solve({bodies,contacts=[],joints=[],step,tickId=0,iterations=48,tolerance=1e-10,delta=step,remainder=0,limit=8},topology) {
   solverIteration(iterations);
   const clock = accumulator({delta,step,remainder,limit});
   if (!Number.isSafeInteger(tickId) || tickId<0 || !Number.isSafeInteger(tickId+clock.ticks)
     || !Number.isFinite(tolerance) || tolerance<0) throw new RangeError("Invalid coupled clock or tolerance");
-  const inputs = bodies.map(b=>({...normalizeSolverBody({...b,angularVelocity:b.angularVelocity ?? zero}),id:b.id}));
+  const inputs = bodies.map(b=>{
+    const state = normalizeSolverBody(b.angularVelocity == null ? {...b,angularVelocity:zero} : b);
+    state.id = b.id;
+    return state;
+  });
   const states = unique([...inputs]);
-  // Impulses and integration replace arrays, leaving the initial vectors intact.
-  const original = states.map(b=>({...b}));
-  const byId = new Map(states.map(b=>[b.id,b]));
+  // Only velocities are edited in place. Integration replaces pose arrays.
+  const original = states.map(b=>({position:b.position,velocity:b.velocity.slice(),inverseMass:b.inverseMass,
+    rotation:b.rotation,angularVelocity:b.angularVelocity.slice(),inverseInertia:b.inverseInertia,id:b.id}));
+  const byId = new Map();
+  for (const b of states) byId.set(b.id,b);
   const lookup = key => Number.isInteger(key) ? inputs[key] : byId.get(key);
   function pair(a,b,id) {
     if (!a || !b || a===b) throw new RangeError("Invalid solver endpoints");
     return {a,b,id};
   }
-  const descriptors = unique(joints.map(c=>{
-    const record = c.constraint ? normalizeConstraintRecord(c) : null;
-    const d = record?.constraint ?? normalizeConstraintDescriptor(c);
-    return {...pair(byId.get(d.bodyA),byId.get(d.bodyB),d.id),d,enabled:!record || record.status==="enabled"};
-  }));
+  const descriptors = (topology ?? unique(joints.map(describe))).map(({d,enabled}) =>
+    ({...pair(byId.get(d.bodyA),byId.get(d.bodyB),d.id),d,enabled}));
   function prepareRows(rows,refresh) {
     const resolve = key => refresh && Number.isInteger(key) ? states[key] : lookup(key);
     return unique(rows.map(c=>{
@@ -327,13 +460,13 @@ export function solveCoupled({bodies,contacts=[],joints=[],step,tickId=0,iterati
   }
   const refresh = typeof contacts==="function";
   if (!clock.ticks && !refresh) prepareRows(contacts,false);
-  const steps = [];
+  const steps = [], scratch = [];
   for (let k=0;k<clock.ticks;k++) {
     const tick = tickId+k;
     const hits = prepareRows(refresh ? contacts(structuredClone(states),tick,step) : contacts,refresh);
     const active = descriptors.filter(p=>p.enabled);
     const links = active.map(p=>joint(p,p.d,step));
-    const islands = groups(states,[...hits,...links]).map(g=>solveIsland(g,iterations,tolerance));
+    const islands = groups(states,[...hits,...links]).map(g=>solveIsland(g,iterations,tolerance,scratch));
     const report = {tickId:tick,islands,contacts:hits.map(h=>({id:h.id,a:h.a.id,b:h.b.id,
       normalImpulse:h.normal.lambda,tangentImpulse:sum(h.tangents,"n")})),joints:[]};
     steps.push(report);
@@ -341,16 +474,14 @@ export function solveCoupled({bodies,contacts=[],joints=[],step,tickId=0,iterati
       return {ok:false,bodies:original,steps,ticks:0,dropped:0,remainder,failedStepId:tick};
     for (const [index,link] of links.entries()) {
       const all = [...link.hard,...link.soft];
-      const impulse = sum(all,"n"), angularImpulse = sum(all.filter(r=>r.n===zero),"jb");
+      const impulse = sum(all,"n"), angularImpulse = sum(all,"jb");
       let force = Math.hypot(...impulse)/step, torque = Math.hypot(...angularImpulse)/step;
       // A rotated unit axis need not round to exactly unit length. Use
       // the actual scalar row for a single bounded coordinate, preserving
       // equality at the impulse cap without relaxing the break threshold.
       if (link.c.type==="motor" || link.c.type==="drive") {
         const p = link.c.parameters, angular = p.mode==="angular";
-        const cap = angular ? p.maxTorque : p.maxForce;
-        const applied = Math.abs(link.soft[0].lambda);
-        const effort = applied>0 && applied===cap*step ? cap : applied/step;
+        const effort = jointEffort(p,link.soft[0].lambda,step);
         if (angular) torque = effort;
         else force = effort;
       }

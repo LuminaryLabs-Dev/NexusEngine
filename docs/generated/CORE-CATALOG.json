@@ -13977,7 +13977,7 @@
     {
       "domainPath": "n:physics:solver",
       "forbiddenResponsibilities": [
-        "angular dynamics and native provider ownership"
+        "native provider ownership and persistent body state"
       ],
       "id": "physics-solver-domain",
       "inputs": [
@@ -14108,7 +14108,7 @@
         }
       ],
       "ownedMeaning": [
-        "Bounded time stepping and translational impulse resolution"
+        "Bounded time stepping and coupled linear and angular impulse resolution"
       ],
       "ownedState": [
         {
@@ -14141,7 +14141,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -14152,7 +14153,7 @@
         "physics:distance-constraint",
         "physics:material"
       ],
-      "responsibility": "Bounded time stepping and translational impulse resolution.",
+      "responsibility": "Bounded time stepping and coupled linear and angular impulse resolution.",
       "settingsSchema": {
         "additionalProperties": true,
         "type": "object"
@@ -38888,6 +38889,7 @@
         ],
         "references": [
           "tests/core-domains/core-physics-canonical-domain-contract-smoke.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs",
           "tests/core-domains/core-physics-streaming-smoke.mjs"
         ],
         "status": "proven"
@@ -42937,7 +42939,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -43014,7 +43017,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -43090,7 +43094,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -43166,7 +43171,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -43242,7 +43248,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -43318,7 +43325,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -43394,7 +43402,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -43470,7 +43479,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -43546,7 +43556,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -43622,7 +43633,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -43698,7 +43710,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -43774,7 +43787,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -43850,7 +43864,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -64418,7 +64433,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147",
+  "registryHash": "f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -67187,7 +67202,7 @@
     },
     {
       "path": "src/core-domains/composition/kits/composition-registry-kit/services.js",
-      "sha256": "f640fe64c321396be27189e5147d7ec52fd7956d71a433ae354cdfc2df93bfae"
+      "sha256": "aab702296f5ea36b8dbbed82b64de12c755013e0f682ed4293b6f5d99f012929"
     },
     {
       "path": "src/core-domains/composition/recipes/restored-behavior-recipes.js",
@@ -67295,7 +67310,7 @@
     },
     {
       "path": "src/core-domains/domain-kit.js",
-      "sha256": "dbb941062b5be317c9a69d5a4d7f49a0d0217f0a9127c1ab37bca03fec478f9d"
+      "sha256": "ae6a83e1577b15a17c1de8921419d6739c232f2e4a93c4f2f90a17da8f3501ab"
     },
     {
       "path": "src/core-domains/domain-manifest.js",
@@ -68239,19 +68254,19 @@
     },
     {
       "path": "src/core-domains/physics/body/kits/body-registry-kit/contracts.js",
-      "sha256": "59e8df365137374c77cbfb2e8e6422200539c71e7ff77a9f3e194416216e4e2a"
+      "sha256": "55e309f548649ba5ee835d5123a5b3d77b0249bb782cdd4c901bed4c6c7a0a30"
     },
     {
       "path": "src/core-domains/physics/body/kits/body-registry-kit/index.js",
-      "sha256": "9d2cff38a61f56b8620bb12a818e3fee1275aadef0222c1993f8a788b7e62ed0"
+      "sha256": "6bbc51d88d2bda9bc804f32f3fef41af46c888769dd2b02a90f78434b7575da1"
     },
     {
       "path": "src/core-domains/physics/body/kits/body-registry-kit/kit.manifest.js",
-      "sha256": "c78fc256494ced440e9cc3f2b58c4abfcbf437f0a9410cae58bbb13c9fa933e4"
+      "sha256": "42babf51d74b15a2a0ae79cf794c0cc0075852fa294c187c4f1077cd1233f168"
     },
     {
       "path": "src/core-domains/physics/body/kits/body-registry-kit/step-commit.js",
-      "sha256": "37de03ed522c63eab19368b465f57bc4033dc4092717f7d6f4b1df4ab38fa017"
+      "sha256": "47b70370f193b9c8f77a56d7e8c4d2f3bbc44b5f81eb7713b413ffa40fb8396c"
     },
     {
       "path": "src/core-domains/physics/body/kits/body-sleep-kit/contracts.js",
@@ -68767,7 +68782,7 @@
     },
     {
       "path": "src/core-domains/physics/contracts/kits/physics-provider-contract-kit/runtime.js",
-      "sha256": "0e3bddaa8641d4d445200776615ef61aa3b74e0c91e42a8a45022b8a7f22e222"
+      "sha256": "a8a3dce459b2cfeaaaad3263b38470e2405d408d0a780d0268770b185500162f"
     },
     {
       "path": "src/core-domains/physics/contracts/kits/physics-query-schema-kit/contracts.js",
@@ -69347,7 +69362,7 @@
     },
     {
       "path": "src/core-domains/physics/solver/coupled-joint.js",
-      "sha256": "7e0c3bb3ffcc2deb1061b46f79579b25ca29565818657eb661f4f02cfa183473"
+      "sha256": "8a36d0829252944f751ff0a1911338077bad8ca0d90a7f29df0a5b23e3e48c63"
     },
     {
       "path": "src/core-domains/physics/solver/index.js",
@@ -69355,7 +69370,7 @@
     },
     {
       "path": "src/core-domains/physics/solver/joint-row.js",
-      "sha256": "31ebd1d8595c67671d716d232f78c21a74fc1d49973cee0c91b6deec402fcddb"
+      "sha256": "a01b40fae5736c4b6bab8428037200ed0af2617975d1d0016ce046786e3856e2"
     },
     {
       "path": "src/core-domains/physics/solver/kits/accumulator-kit/index.js",
@@ -69371,7 +69386,7 @@
     },
     {
       "path": "src/core-domains/physics/solver/kits/fixed-step-solver-kit/index.js",
-      "sha256": "e942b6e77707c656963ac387735b5e20ca8051931123d1649f7970b02a804cdf"
+      "sha256": "4c7c548c4483078b05ad6783abcf91d780fc6285a552ed8b0c865aa1b389cb99"
     },
     {
       "path": "src/core-domains/physics/solver/kits/friction-solver-kit/index.js",
@@ -69411,15 +69426,15 @@
     },
     {
       "path": "src/core-domains/physics/solver/linear-solver.js",
-      "sha256": "1825b7310526b978c9125bd52cba656b7e794306bf735f5ba0353b1e3f0f302c"
+      "sha256": "70ff13be0ebb2e95e4f10b73492943bef3c4f5731249cdd5c5addba6e7945b15"
     },
     {
       "path": "src/core-domains/physics/solver/mixed-step.js",
-      "sha256": "aea70dfecd1dbe100f5b9927471c11cd22f1c174bb358b35b1064188af3a22d1"
+      "sha256": "2eff068ac4e448c5aee1d4b30bf81f23d493b500d2a52e73b6982a988af7f85c"
     },
     {
       "path": "src/core-domains/physics/solver/solver-manifests.js",
-      "sha256": "4b7149dfcb65165767a328ca1bbf6f333ceffd970321828c2bd9bd6d2fee9416"
+      "sha256": "19490e6e8a7161f047dfe87ef2b38fda0907dc4508dac17815bf8a825b98d4a0"
     },
     {
       "path": "src/core-domains/physics/surfaces/index.js",
@@ -71279,7 +71294,7 @@
     },
     {
       "path": "src/core-domains/runtime/sequence/runtime/sequence-node-runtime.js",
-      "sha256": "9d4eba84ce47ee52a7e25ac66a4166041ed4c6e714b81586958827739eaf031b"
+      "sha256": "6287f3a1838fcc43e8a15779cef26c82810e15348591a1266d68cfeb5e0316d5"
     },
     {
       "path": "src/core-domains/runtime/sequence/runtime/sequence-runtime.js",
@@ -72563,7 +72578,7 @@
     },
     {
       "path": "src/engine.js",
-      "sha256": "62d037392e1c1cafa3d058d2549314fbbba5b2ac56b2aea4287e5d0aa7a8f400"
+      "sha256": "f6cbbb924030afdae22ce378541617ef729635498367587f04e270ac715c57c8"
     },
     {
       "path": "src/foundation/completion-ledger.js",

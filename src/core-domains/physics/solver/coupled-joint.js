@@ -83,7 +83,7 @@ export function solveJoint(input,{bodyA,bodyB,step,tickId=0,iterations=16}) {
     n, ja:cross(lever,n), jb:cross(rb,n), bias:dot(delta,n)/step
   }));
   const angular = type==="hinge" ? transverse : basis;
-  let impulse = zero, angularImpulse = zero;
+  let impulse = [0,0,0], angularImpulse = [0,0,0];
   for (let i=0;i<iterations;i++) {
     for (const {n,ja,jb,bias} of linear) {
       const mass = a.inverseMass+b.inverseMass+a.inverseInertia*dot(ja,ja)+b.inverseInertia*dot(jb,jb);

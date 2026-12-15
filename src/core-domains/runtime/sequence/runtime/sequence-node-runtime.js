@@ -126,10 +126,8 @@ export function createSequenceNodeEvent(typeOrEvent, payload = {}, meta = {}) {
     frame: input.frame ?? meta.frame ?? null,
     delta: input.delta ?? meta.delta ?? null,
     elapsed: input.elapsed ?? meta.elapsed ?? null,
-    meta: {
-      ...clone(inputMeta),
-      ...clone(meta)
-    }
+    // The positional overload aliases input.meta and meta. Snapshot once.
+    meta: inputMeta === meta ? clone(inputMeta) : { ...clone(inputMeta), ...clone(meta) }
   };
 }
 

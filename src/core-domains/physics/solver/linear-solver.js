@@ -20,7 +20,8 @@ function add(a,b,k = 1) {
 function body({position,velocity,inverseMass,rotation,angularVelocity,inverseInertia}) {
   const result = {position: vector(position), velocity: vector(velocity), inverseMass: scalar(inverseMass)};
   if (rotation !== undefined || angularVelocity !== undefined || inverseInertia !== undefined) {
-    result.rotation = normalizeDetectionQuaternion(rotation);
+    result.rotation = Array.isArray(rotation) && rotation.length===4 && rotation[0]===0 && rotation[1]===0 && rotation[2]===0 && rotation[3]===1
+      ? [0,0,0,1] : normalizeDetectionQuaternion(rotation);
     result.angularVelocity = vector(angularVelocity ?? [0,0,0]);
     result.inverseInertia = scalar(inverseInertia ?? 0);
   }
@@ -154,10 +155,11 @@ export function islandSolver(inputs,rows) {
     }
     return i;
   }
-  for (const {a,b} of rows) if (bodies[a].inverseMass && bodies[b].inverseMass) parents[root(a)] = root(b);
+  const moving = b => b.inverseMass || b.inverseInertia;
+  for (const {a,b} of rows) if (moving(bodies[a]) && moving(bodies[b])) parents[root(a)] = root(b);
   const groups = new Map();
-  bodies.forEach(({inverseMass},i) => {
-    if (!inverseMass) return;
+  bodies.forEach((b,i) => {
+    if (!moving(b)) return;
     const id = root(i);
     if (!groups.has(id)) groups.set(id,[]);
     groups.get(id).push(i);

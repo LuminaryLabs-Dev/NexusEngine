@@ -72,6 +72,7 @@ function scene(profile, bodies, colliders, joints) {
     const kind = c.type === "distance" && c.parameters.minimumDistance === 0 ? "distance-rope" : c.type;
     check(profile.native.includes(kind) || profile.projected.includes(kind), "unsupported constraint " + kind);
     if (c.breakPolicy.enabled) check(profile.breakMeasurement === "native-joint-impulse" ||
+      profile.breakMeasurement === "core-coupled-joint-impulse" ||
       (profile.fallback === "projected" && profile.breakMeasurement === "core-projected-joint-impulse"),
       "missing joint reaction capability");
   }

@@ -59,3 +59,21 @@ manual.sequenceNodeRuntime.frame();
 assert.equal(manual.sequenceNodeRuntime.getNodeState("frame_flow"), "finished");
 
 console.log("sequence-node-frame-driver-smoke ok");
+
+// Compact frames still drive sequence nodes and retain detached clock history.
+const compact = createEngine({tick:{sequenceFrameMetadata:"clock"}});
+compact.mountSequenceNode(createRoot());
+compact.startSequenceNode("frame_flow");
+for (let i=0;i<3;i++) compact.tick(1/120);
+assert.equal(compact.sequenceNodeRuntime.getNodeState("frame_flow"),"finished");
+const frames = engine => engine.sequenceNodeRuntime.snapshot().events.filter(e=>e.meta.driver==="frame");
+const first = frames(compact)[0];
+assert.equal(first.meta.clock.frame,1);
+assert.equal(first.meta.tickContext.frame,1);
+assert.equal(first.meta.tickContext.delta,1/120);
+assert.equal(first.meta.world,undefined);
+assert.equal(first.meta.engine,undefined);
+first.meta.clock.frame = -1;
+assert.equal(compact.clock.frame,3);
+assert.ok(frames(driven)[0].meta.engine);
+assert.ok(frames(driven)[0].meta.world);

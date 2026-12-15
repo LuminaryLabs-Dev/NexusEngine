@@ -46,9 +46,9 @@ export function createBodyRegistryKit(config = {}) {
     owns: ["body registry", "body record revisions", "exact-once body state transitions"],
     doesNotOwn: ["solver integration", "colliders", "contacts", "provider body objects", "gameplay actors"],
     initialState: { bodies: {}, order: [], bodyRevision: 0, lastStep: null },
-    createApi({ baseApi, engine }) {
+    createApi({ baseApi, engine, readState, commitStream }) {
       const normalizeBody = (input) => engine.n.physicsBodyState.normalize(input);
-      const readRecord = (bodyId) => baseApi.getState().bodies[String(bodyId)] ?? null;
+      const readRecord = (bodyId) => structuredClone(readState().bodies[String(bodyId)] ?? null);
 
       const commitRecord = (state, bodyId, record, changed) => {
         const bodies = changed ? { ...state.bodies, [bodyId]: record } : state.bodies;
@@ -69,7 +69,18 @@ export function createBodyRegistryKit(config = {}) {
       return {
         ...baseApi,
         getContract: bodyRegistryContract,
-        commitStep(command) { return commitBodyStep(baseApi, command); },
+        commitStep(command) { return commitBodyStep(readState, commitStream, command); },
+        listMotion() {
+          const state = readState();
+          return state.order.map(id => {
+            const {body,revision} = state.bodies[id];
+            return {id,revision,kind:body.type.kind,status:body.lifecycle.status,
+              position:body.pose.position.slice(),rotation:body.pose.rotation.slice(),
+              velocity:body.velocity.linear.slice(),angularVelocity:body.velocity.angular.slice(),
+              inverseMass:body.mass.inverseMass,inversePrincipal:body.inertia.inversePrincipal.slice(),
+              sleeping:body.sleep.sleeping,idleSeconds:body.sleep.idleSeconds};
+          });
+        },
         loadSnapshot(snapshot) {
           return baseApi.loadSnapshot(normalizeBodyRegistrySnapshot(snapshot, normalizeBody));
         },

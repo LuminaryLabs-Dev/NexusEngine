@@ -34,6 +34,7 @@ function stableFingerprintValue(value, stack = new WeakSet()) {
 function contentFingerprint(config, domain, apiName) {
   const payload = stableFingerprintValue({
     manifestFingerprint: config.metadata?.manifestFingerprint ?? null,
+    ...(config.eventState === "receipt" ? { eventState: "receipt" } : {}),
     id: config.id ?? `n-${domain}-kit`,
     domain,
     domainPath: config.domainPath ?? `n:${domain}`,
@@ -188,11 +189,27 @@ export function createDomainKit(config = {}) {
       const getState = () => cloneSerializableState(readState());
       const setState = (next, eventName = "updated", payload = {}) => {
         const portable = cloneSerializableState(next);
-        if (JSON.stringify(readState()) === JSON.stringify(portable)) return getState();
+        const current = readState();
+        if (current.sequence === portable.sequence && JSON.stringify(current) === JSON.stringify(portable)) return getState();
         world.setResource(State, portable);
         const event = events[toPascal(eventName)] ?? events.Updated;
         if (event) world.emit(event, config.eventState === "delta" ? { domain, sequence: portable.sequence, ...clone(payload) } : { domain, state: clone(portable), ...clone(payload) });
         return clone(portable);
+      };
+
+      // Internal streaming path for Kits owning a validated, detached patch.
+      // References to unchanged records are read-only across ECS checkpoints.
+      // No caller or event listener receives a reference to the new state.
+      const commitStream = (previous, patch, receipt) => {
+        if (previous !== readState()) throw new Error("Stale domain stream.");
+        if (config.eventState !== "receipt") {
+          api.update(patch);
+          return;
+        }
+        const sequence = Number(previous.sequence) + 1;
+        if (!Number.isSafeInteger(sequence)) throw new RangeError("Invalid stream sequence.");
+        world.setResource(State, { ...previous, ...patch, sequence, lastEvent: "updated" });
+        world.emit(events.Updated, { domain, sequence, receipt: clone(receipt) });
       };
 
       const applyCommand = (command, execute) => {
@@ -309,7 +326,7 @@ export function createDomainKit(config = {}) {
       };
 
       return typeof config.createApi === "function"
-        ? { ...api, ...config.createApi({ engine, world, State, events, descriptor, baseApi: api }) }
+        ? { ...api, ...config.createApi({ engine, world, State, events, descriptor, baseApi: api, readState, commitStream }) }
         : api;
     },
     install: config.install

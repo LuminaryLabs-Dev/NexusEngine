@@ -127,6 +127,9 @@ export function createEngine(options = {}) {
   const registry = { event: [], resource: [], query: [], lifecycle: [] };
   const tickOptions = options.tick && typeof options.tick === "object" ? options.tick : {};
   const maxDelta = Math.max(0, number(tickOptions.maxDelta, 1 / 15));
+  // Opt in to detached clock metadata for frame consumers that do not
+  // need a recursive copy of the entire host. Node context stays live.
+  const clockFrames = tickOptions.sequenceFrameMetadata === "clock";
   const rejectReentry = tickOptions.rejectReentry !== false;
   const tickState = {
     running: false,
@@ -211,7 +214,8 @@ export function createEngine(options = {}) {
     const beforeRevision = tickState.revision;
     const beforeCommit = tickState.lastCommit;
     const checkpointValues = [];
-    const queryMembership = registry.query.map(surface => ({surface, members: new Set(surface.members ?? []), initialized: surface.initialized}));
+    const atomic = tickOptions.atomic === true || tickCheckpoints.size > 0;
+    const queryMembership = atomic ? registry.query.map(surface => ({surface, members: new Set(surface.members ?? []), initialized: surface.initialized})) : [];
     const requestedDelta = number(delta, clock.delta ?? 1 / 60);
     const nextDelta = Math.min(maxDelta, Math.max(0, requestedDelta));
     clock.delta = nextDelta;
@@ -344,7 +348,7 @@ export function createEngine(options = {}) {
           frame: clock.frame,
           delta: clock.delta,
           elapsed: clock.elapsed,
-          meta: { engine, world, clock, tickContext }
+          meta: clockFrames ? { clock, tickContext } : { engine, world, clock, tickContext }
         });
       }
 
@@ -367,7 +371,7 @@ export function createEngine(options = {}) {
 
       return world;
       };
-      return tickCheckpoints.size ? world.atomic(execute) : execute();
+      return atomic ? world.atomic(execute) : execute();
     } catch (error) {
       const errors = [error];
       for (const {checkpoint, value} of checkpointValues.reverse()) {
@@ -376,7 +380,7 @@ export function createEngine(options = {}) {
           if (result && typeof result.then === "function") throw new TypeError("Tick checkpoints must restore synchronously.");
         } catch (restoreError) { errors.push(restoreError); }
       }
-      if (tickCheckpoints.size) {
+      if (atomic) {
         Object.assign(clock, beforeClock);
         tickState.revision = beforeRevision;
         tickState.lastCommit = beforeCommit;

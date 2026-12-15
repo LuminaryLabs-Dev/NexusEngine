@@ -2,7 +2,7 @@ import { domainNode, atomicKit } from "../../manifest-input.js";
 
 const domainPath = "n:physics:solver";
 const requires = ["n:physics", "physics:contact-manifold", "physics:body-registry", "physics:material", "physics:distance-constraint"];
-const proofReferences = ["tests/core-domains/core-physics-linear-solver.mjs", "tests/core-domains/core-physics-mixed-solver.mjs", "tests/core-domains/core-physics-mixed-step-integration.mjs"];
+const proofReferences = ["tests/core-domains/core-physics-linear-solver.mjs", "tests/core-domains/core-physics-mixed-solver.mjs", "tests/core-domains/core-physics-mixed-step-integration.mjs", "tests/core-domains/core-physics-solver-tick.mjs"];
 
 export const PHYSICS_SOLVER_KIT_MANIFESTS = Object.freeze([
   atomicKit({
@@ -100,7 +100,7 @@ export const PHYSICS_SOLVER_KIT_MANIFESTS = Object.freeze([
 
 export const physicsSolverSubdomainManifest = domainNode({
   id: "physics-solver-domain", domainPath, parentDomainPath: "n:physics",
-  label: "Physics Solver", responsibility: "Bounded time stepping and translational impulse resolution.",
-  owns: ["Bounded time stepping and translational impulse resolution"], forbiddenResponsibilities: ["angular dynamics and native provider ownership"],
+  label: "Physics Solver", responsibility: "Bounded time stepping and coupled linear and angular impulse resolution.",
+  owns: ["Bounded time stepping and coupled linear and angular impulse resolution"], forbiddenResponsibilities: ["native provider ownership and persistent body state"],
   requires, provides: PHYSICS_SOLVER_KIT_MANIFESTS.flatMap(kit => kit.provides), proofReferences
 });

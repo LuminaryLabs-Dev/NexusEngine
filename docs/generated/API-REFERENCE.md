@@ -2,7 +2,7 @@
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`
+Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb`
 
 ## Domains
 
@@ -150,7 +150,7 @@ Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f
 | `n:physics:collider` | `n:physics` | Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records. | stable-candidate |
 | `n:physics:detection` | `n:physics` | Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior. | stable-candidate |
 | `n:physics:contact` | `n:physics` | Contact witnesses, manifold orientation and deterministic contact or sensor transitions. | stable-candidate |
-| `n:physics:solver` | `n:physics` | Bounded time stepping and translational impulse resolution. | stable-candidate |
+| `n:physics:solver` | `n:physics` | Bounded time stepping and coupled linear and angular impulse resolution. | stable-candidate |
 | `n:physics:queries` | `n:physics` | Deterministic spatial queries over collider poses. | stable-candidate |
 | `n:physics:surfaces` | `n:physics` | Surface interaction and fluid response. | stable-candidate |
 | `n:physics:constraints` | `n:physics` | Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics. | stable-candidate |

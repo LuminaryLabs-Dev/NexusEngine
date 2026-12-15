@@ -10,7 +10,7 @@ export function solveJointRow(input, { position, velocityA, velocityB, inverseA,
       || inverseA < 0 || inverseB < 0 || step <= 0) throw new RangeError("Invalid projected joint state");
   const angular = p.mode === "angular";
   const impulse = projectJointImpulse(type, p, position, speed, inverse, step);
-  const measurement = { [angular ? "torque" : "force"]: Math.abs(impulse) / step, tickId: tickId ?? 0 };
+  const measurement = { [angular ? "torque" : "force"]: jointEffort(p, impulse, step), tickId: tickId ?? 0 };
   const evaluation = evaluateConstraintBreak(breakPolicy, measurement);
   const nextA = velocityA - inverseA * impulse;
   const nextB = velocityB + inverseB * impulse;
@@ -49,4 +49,12 @@ export function projectJointImpulse(type, p, position, speed, inverse, step) {
   if (!Number.isFinite(requested)) throw new RangeError("Joint impulse overflow");
   const bounded = type === "motor" || type === "drive";
   return !inverse ? 0 : bounded ? Math.max(-cap, Math.min(cap, requested)) : requested;
+}
+
+// Preserve exact equality at a saturated drive or motor limit. Dividing
+// the impulse by dt a second time can round below the configured threshold.
+export function jointEffort(p, impulse, step) {
+  const cap = p.mode === "angular" ? p.maxTorque : p.maxForce;
+  const applied = Math.abs(impulse);
+  return applied > 0 && applied === cap * step ? cap : applied / step;
 }

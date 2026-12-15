@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.5`<br>
-Core registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`<br>
-Guide content SHA-256: `f1ca10f0f8e5770c489676d681e08bda2cff173e48548a641f82f2e8a0b72b26`
+Core registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb`<br>
+Guide content SHA-256: `f17ad3c59ef5b16e2954ddfafec0c725172f97fa69f7105b441e69bd568ecae6`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1457,7 +1457,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`
+Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1601,7 +1601,7 @@ Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f
 - `n:physics:collider`: Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records.
 - `n:physics:detection`: Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior.
 - `n:physics:contact`: Contact witnesses, manifold orientation and deterministic contact or sensor transitions.
-- `n:physics:solver`: Bounded time stepping and translational impulse resolution.
+- `n:physics:solver`: Bounded time stepping and coupled linear and angular impulse resolution.
 - `n:physics:queries`: Deterministic spatial queries over collider poses.
 - `n:physics:surfaces`: Surface interaction and fluid response.
 - `n:physics:constraints`: Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics.
@@ -1699,7 +1699,7 @@ Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f
 
 # Core Dependency Table
 
-Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`
+Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1945,7 +1945,7 @@ Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`
+Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb`
 
 ## Domains
 
@@ -2093,7 +2093,7 @@ Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f
 | `n:physics:collider` | `n:physics` | Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records. | stable-candidate |
 | `n:physics:detection` | `n:physics` | Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior. | stable-candidate |
 | `n:physics:contact` | `n:physics` | Contact witnesses, manifold orientation and deterministic contact or sensor transitions. | stable-candidate |
-| `n:physics:solver` | `n:physics` | Bounded time stepping and translational impulse resolution. | stable-candidate |
+| `n:physics:solver` | `n:physics` | Bounded time stepping and coupled linear and angular impulse resolution. | stable-candidate |
 | `n:physics:queries` | `n:physics` | Deterministic spatial queries over collider poses. | stable-candidate |
 | `n:physics:surfaces` | `n:physics` | Surface interaction and fluid response. | stable-candidate |
 | `n:physics:constraints` | `n:physics` | Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics. | stable-candidate |
@@ -2741,7 +2741,7 @@ Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147`
+Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb`
 
 - Source modules: 1958
 - Manifest-proven public atoms: 543

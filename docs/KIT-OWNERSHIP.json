@@ -21863,6 +21863,7 @@
         ],
         "references": [
           "tests/core-domains/core-physics-canonical-domain-contract-smoke.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs",
           "tests/core-domains/core-physics-streaming-smoke.mjs"
         ],
         "status": "proven"
@@ -29845,6 +29846,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "jointEffort",
         "projectJointImpulse",
         "solveJointRow"
       ],
@@ -29887,7 +29889,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -29933,7 +29936,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -29979,7 +29983,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -30025,7 +30030,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -30071,7 +30077,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -30117,7 +30124,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -30163,7 +30171,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -30209,7 +30218,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -30255,7 +30265,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -30301,7 +30312,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -30347,7 +30359,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -30393,7 +30406,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -30439,7 +30453,8 @@
         "references": [
           "tests/core-domains/core-physics-linear-solver.mjs",
           "tests/core-domains/core-physics-mixed-solver.mjs",
-          "tests/core-domains/core-physics-mixed-step-integration.mjs"
+          "tests/core-domains/core-physics-mixed-step-integration.mjs",
+          "tests/core-domains/core-physics-solver-tick.mjs"
         ],
         "status": "proven"
       },
@@ -30496,6 +30511,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "prepareCoupled",
         "solveCoupled"
       ],
       "responsibility": null,
@@ -52954,7 +52970,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "62ed049752b636000d1e14fa300248a7b9c8785d33e8dd99bdc299bfbcf2f147",
+  "registrySha256": "f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

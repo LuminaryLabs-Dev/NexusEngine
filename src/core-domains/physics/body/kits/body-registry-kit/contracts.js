@@ -21,7 +21,7 @@ export function bodyRegistryContract() {
     bodySchema: BODY_STATE_SCHEMA,
     recordSchema: BODY_RECORD_SCHEMA,
     operations: Object.freeze(["defineBody", "replaceBody", "removeBody", "sleepBody", "wakeBody", "transitionBody", "commitStep"]),
-    queries: Object.freeze(["hasBody", "getBody", "getRecord", "listBodies", "listRecords"]),
+    queries: Object.freeze(["hasBody", "getBody", "getRecord", "listBodies", "listRecords", "listMotion"]),
     oneStateOwner: true,
     streamingReceiptRetention: "latest-step-only",
     exactOnceCommands: true,

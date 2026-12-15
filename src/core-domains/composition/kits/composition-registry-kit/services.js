@@ -74,7 +74,6 @@ export function createKitRegistryService(config = {}) {
   }
 
   function register(map, value, normalize, label) {
-    ensureRuntimeSource();
     const normalized = normalize(value);
     const existing = map.get(normalized.id);
     if (existing && sameValue(existing, normalized)) return clone(existing);
@@ -85,6 +84,7 @@ export function createKitRegistryService(config = {}) {
       if (pathCollision) throw new TypeError(`Domain path collision: ${normalized.domainPath}`);
       if (protectedDomainPaths.has(normalized.domainPath) && existing?.domainPath !== normalized.domainPath) throw new TypeError(`Core domain path ${normalized.domainPath} cannot be replaced.`);
     }
+    ensureRuntimeSource();
     map.set(normalized.id, normalized); revision += 1; return clone(normalized);
   }
   function sortedValues(map) { return [...map.values()].sort((left, right) => left.id.localeCompare(right.id)).map(clone); }

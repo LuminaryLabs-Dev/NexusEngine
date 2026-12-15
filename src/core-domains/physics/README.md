@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:physics`
 - Status: `stable-candidate`
-- Registry SHA-256: `96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973eb1`
+- Registry SHA-256: `27394a7d6f3f823b9c2c28fa872cbd0956c0421fe7adaa3d64bd32575e95c488`
 - Public entry: `nexusengine/domains/physics`
 
 ## Responsibility
@@ -36,7 +36,7 @@ Own the canonical backend-neutral Physics boundary and compose its atomic capabi
 | `n:physics:collider` | Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records. |
 | `n:physics:detection` | Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior. |
 | `n:physics:contact` | Contact witnesses, manifold orientation and deterministic contact or sensor transitions. |
-| `n:physics:solver` | Bounded time stepping and translational impulse resolution. |
+| `n:physics:solver` | Bounded time stepping and coupled linear and angular impulse resolution. |
 | `n:physics:queries` | Deterministic spatial queries over collider poses. |
 | `n:physics:surfaces` | Surface interaction and fluid response. |
 | `n:physics:constraints` | Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics. |
