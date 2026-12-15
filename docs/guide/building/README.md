@@ -102,7 +102,7 @@ their requested capabilities are supported. OpenXR and QuickJS-NG source comes
 from exact commits with verified archive SHA-256 values. A native target is
 `package-proven` only after its target compiler and package validator succeed.
 The release requires Linux Android XR and Windows PCVR package jobs; runtime and
-headset execution remain separate `hardware: false` evidence for `0.0.4`.
+headset execution remain separate `hardware: false` evidence.
 Every Web artifact also contains `nexusengine-build-diagnostics.json` with its
 exact plan, registry, target, closure, source, Engine dependency, and linker
 identity for a product diagnostic view.

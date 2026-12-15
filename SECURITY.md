@@ -8,7 +8,7 @@ remain responsible for the behavior and privileges they add.
 
 ## Supported Versions
 
-Repository metadata identifies version `0.0.4` as a stable candidate. This
+Repository metadata identifies version `0.0.5` as a stable candidate. This
 repository does not currently define a supported-version matrix, backport
 policy, or security-support window.
 

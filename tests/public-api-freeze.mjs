@@ -59,9 +59,9 @@ const expectedRootApi = [
 ].sort();
 
 assert.deepEqual(Object.keys(api).sort(), expectedRootApi, "The root API must remain the minimal bootstrap and contract surface");
-assert.equal(api.NEXUS_ENGINE_VERSION, "0.0.4");
+assert.equal(api.NEXUS_ENGINE_VERSION, "0.0.5");
 assert.equal(api.NEXUS_ENGINE_STABILITY, "stable-candidate");
-assert.equal(api.NEXUS_ENGINE_RELEASE.version, "0.0.4");
+assert.equal(api.NEXUS_ENGINE_RELEASE.version, "0.0.5");
 
 const engine = api.createEngine();
 assert.equal(engine.step, undefined, "The retired tick alias is not installed");

@@ -2,9 +2,9 @@
 
 Core architecture, composition, integration, and migration reference
 
-Version: `0.0.4`<br>
+Version: `0.0.5`<br>
 Core registry SHA-256: `a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c390df`<br>
-Guide content SHA-256: `8d949fa630c43aba794945e5bd8e7fe04ba1c7f70cc10c52c602088e0492af2d`
+Guide content SHA-256: `2dd93454e4b69e4d163972c45adc25cfd293e516c010c7f7d94b1e07fb2bb965`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -22,7 +22,7 @@ This combined file is generated from `docs/guide/book.json` and modular Markdown
 10. [Hosts, Providers, And Adapters](#integration-boundaries)
 11. [Build Projects And Targets](#build-domain)
 12. [Testing And Proof](#testing)
-13. [Migrating To 0.0.4](#migration)
+13. [Migrating To 0.0.5](#migration)
 14. [ProtoKit Extraction](#protokit-extraction)
 15. [Release And Operating Model](#release-operation)
 16. [Generated Domain Index](#domain-index)
@@ -56,7 +56,7 @@ Hosts and adapters           platform and vendor implementations
 - Kit authors who need to choose an owner and dependency contract.
 - Host authors who connect browsers, renderers, storage, networks, or SDKs.
 - Agents that inspect and plan compositions through MCP.
-- Maintainers migrating code to the `0.0.4` semantic Domain model.
+- Maintainers migrating code to the `0.0.5` semantic Domain model.
 
 ## Reading Paths
 
@@ -66,7 +66,7 @@ Hosts and adapters           platform and vendor implementations
 
 **Use an agent:** read Composition And Recipes, then MCP Agent Workflow.
 
-**Maintain Core:** read State, Lifecycle, And Idempotence, Testing And Proof, and Migrating To 0.0.4.
+**Maintain Core:** read State, Lifecycle, And Idempotence, Testing And Proof, and Migrating To 0.0.5.
 
 ## The Non-Negotiable Boundary
 
@@ -1158,7 +1158,7 @@ their requested capabilities are supported. OpenXR and QuickJS-NG source comes
 from exact commits with verified archive SHA-256 values. A native target is
 `package-proven` only after its target compiler and package validator succeed.
 The release requires Linux Android XR and Windows PCVR package jobs; runtime and
-headset execution remain separate `hardware: false` evidence for `0.0.4`.
+headset execution remain separate `hardware: false` evidence.
 Every Web artifact also contains `nexusengine-build-diagnostics.json` with its
 exact plan, registry, target, closure, source, Engine dependency, and linker
 identity for a product diagnostic view.
@@ -1258,9 +1258,9 @@ Regenerate all derived files, run drift checks, execute guide examples, resolve 
 
 <a id="migration"></a>
 
-# Migrating To 0.0.4
+# Migrating To 0.0.5
 
-`0.0.4` is a hard semantic cutover. Old paths and root symbols are removed in the same change as their replacements. There are no runtime forwarding exports.
+The package and runtime report the 0.0.5 development version. Existing data formats and independent Kit versions remain unchanged.
 
 ## Import Strategy
 
@@ -4628,9 +4628,9 @@ Registry SHA-256: `a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c39
 
 <a id="restored-behavior-migration"></a>
 
-# NexusEngine 0.0.4 Restored Behaviors
+# NexusEngine Restored Behaviors
 
-This guide is generated from `0.0.4-restored-behaviors.json`. It is a hard migration: no root forwarding exports and no legacy snapshot coercion.
+This guide is generated from `restored-behaviors.json`. It is a hard migration: no root forwarding exports and no legacy snapshot coercion.
 
 - Historical modules: **26**
 - Restored behavior atoms: **27**
@@ -5799,7 +5799,7 @@ The historical `createPhysicsKit` from `src/world-physics-kit.js` and the curren
 
 <a id="root-migration-map"></a>
 
-# NexusEngine 0.0.4 Root Module Dispositions
+# NexusEngine Root Module Dispositions
 
 Source commit: `a9adca5b3620f996f00860358c4864dd4bdfa6d9`
 

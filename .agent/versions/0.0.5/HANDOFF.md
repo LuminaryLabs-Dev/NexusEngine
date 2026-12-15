@@ -13,7 +13,7 @@ approval. Preserve the unrelated `.agent/target.md`.
 
 - Milestone 03 source/evidence base: `e964a4dc6921053acd465468f47fdce00b6110de` (historical).
 - Development branch `0.0.5` was created from `main` at `ab9870ee5497183e70c8605f3baaa22d9db5b3c9`.
-- Package metadata and historical release test remain at `0.0.4`.
+- Package and runtime metadata identify the `0.0.5` development candidate. The regression runner retains its historical filename.
 - Recorded master completion: 18 of 67; 49 pending.
 - Recorded atomic completion: 1,176 of 3,268; 2,092 pending.
 - Qualified Kit rows: 168 of 461. Constraints: 84 actions pending.

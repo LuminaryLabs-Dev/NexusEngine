@@ -38,7 +38,7 @@ function resolveRepoFile(relativePath, label) {
 }
 
 if (book.schema !== "nexusengine.guide-book/1") throw new TypeError("Unsupported guide book manifest.");
-if (book.version !== "0.0.4") throw new TypeError("Guide book version must match 0.0.4.");
+if (book.version !== "0.0.5") throw new TypeError("Guide book version must match 0.0.5.");
 if (!Array.isArray(book.chapters) || book.chapters.length === 0) throw new TypeError("Guide book requires chapters.");
 
 const ids = book.chapters.map(({ id }) => id);

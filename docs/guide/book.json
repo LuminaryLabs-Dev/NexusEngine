@@ -3,7 +3,7 @@
   "id": "nexusengine-guide",
   "title": "NexusEngine Guide",
   "subtitle": "Core architecture, composition, integration, and migration reference",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "chapters": [
     {
       "id": "start-here",
@@ -79,8 +79,8 @@
     },
     {
       "id": "migration",
-      "title": "Migrating To 0.0.4",
-      "source": "docs/guide/chapters/11-migration-0.0.4.md",
+      "title": "Migrating To 0.0.5",
+      "source": "docs/guide/chapters/11-migration-0.0.5.md",
       "googleDocTab": "11 Migration"
     },
     {
@@ -126,14 +126,14 @@
     {
       "id": "restored-behavior-migration",
       "title": "Generated Restored Behavior Migration",
-      "source": "docs/migrations/0.0.4-restored-behaviors.md",
+      "source": "docs/migrations/restored-behaviors.md",
       "googleDocTab": "E Restored Behaviors",
       "generated": true
     },
     {
       "id": "root-migration-map",
       "title": "Generated Root Migration Map",
-      "source": "docs/migrations/0.0.4-root-module-dispositions.md",
+      "source": "docs/migrations/root-module-dispositions.md",
       "googleDocTab": "F Migration Map",
       "generated": true
     },

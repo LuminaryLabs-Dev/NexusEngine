@@ -1,0 +1,1868 @@
+{
+  "schema": "nexusengine.root-module-dispositions/1",
+  "source": {
+    "repository": "NexusEngine",
+    "commit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9"
+  },
+  "policy": "Hard cutover: no runtime forwarding exports. Git history and this ledger preserve lineage.",
+  "counts": {
+    "core-reuse": 0,
+    "core-composition": 0,
+    "core-new-atom": 0,
+    "core-restored": 26,
+    "external-kit": 29,
+    "recipe-data": 2,
+    "game-owned": 2,
+    "duplicate": 2,
+    "rejected-unproven": 0
+  },
+  "removedExports": [
+    {
+      "sourcePath": "src/core-domains/compute/model/kits/model-kit/index.js",
+      "exportNames": [
+        "createMockModelAdapter"
+      ],
+      "disposition": "recipe-data",
+      "targetOwner": "NexusEngine tests",
+      "replacement": "Inject createModelAdapterBoundary({ infer }) into createModelKit({ adapters }).",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9"
+    },
+    {
+      "sourcePath": "src/core-domains/presentation/sky/kits/sky-kit/index.js",
+      "exportNames": [
+        "CORE_SKYBOX_PRESETS"
+      ],
+      "disposition": "recipe-data",
+      "targetOwner": "NexusEngine-Kits recipes or game repositories",
+      "replacement": "Pass caller-owned preset data to createSkyDescriptorKit({ presets }) or registerPreset().",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9"
+    },
+    {
+      "sourcePath": "src/core-domains/presentation/speech/kits/speech-kit/index.js",
+      "exportNames": [
+        "createTinyTTSAssetManifest",
+        "createTinyTTSProvider",
+        "registerTinyTTSAssets"
+      ],
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits adapters",
+      "replacement": "Install a model, network, and asset implementation through createSpeechKit().registerProvider().",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9"
+    },
+    {
+      "sourcePath": "src/core-domains/presentation/speech/kits/speech-kit/pocket-tts-provider.js",
+      "exportNames": [
+        "createPocketTTSAssetManifest",
+        "createPocketTTSHttpAssetProvider",
+        "createPocketTTSProvider",
+        "registerPocketTTSAssets"
+      ],
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits adapters",
+      "replacement": "Install PocketTTS through createSpeechKit().registerProvider().",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9"
+    }
+  ],
+  "records": [
+    {
+      "sourcePath": "bin/nexus-editor.mjs",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Editor",
+      "requiredCoreAtoms": [
+        "n:composition",
+        "n:host",
+        "n:mcp"
+      ],
+      "reconstructionRecipe": "Ship the CLI from NexusEngine-Editor against committed NexusEngine contracts.",
+      "semanticBehavior": "Headless editor command-line host.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": []
+    },
+    {
+      "sourcePath": "src/action-movement-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:simulation:motion:locomotion",
+      "requiredCoreAtoms": [
+        "action-locomotion-kit"
+      ],
+      "reconstructionRecipe": "engine.n.actionLocomotion.step({ operationId: \"movement:1\", delta: 1 / 60, input })",
+      "semanticBehavior": "Restored by action-locomotion-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "bdf54ee25fb3e8d8cc623a80d16cd3575844e89f2d9210ede0dfc96a2fcf978d",
+        "lineage": [
+          "I",
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "action-locomotion-kit",
+            "domainPath": "n:simulation:motion:locomotion",
+            "packageSubpath": "nexusengine/domains/simulation/motion/locomotion",
+            "factory": "createActionLocomotionKit",
+            "engineApi": "engine.n.actionLocomotion",
+            "sourceModule": "src/core-domains/simulation/motion/locomotion/kits/action-locomotion-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [
+          "locomotion-contact-response-adapter-kit"
+        ],
+        "proofReferences": [
+          "src/core-domains/simulation/tests/restored-motion-behaviors.mjs",
+          "src/core-domains/simulation/tests/restored-integration-adapters.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createActionMovementKit",
+        "createCharacterMovementKit",
+        "createLocomotionKit"
+      ]
+    },
+    {
+      "sourcePath": "src/assistance-target-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:interaction:assistance-target",
+      "requiredCoreAtoms": [
+        "assistance-target-kit"
+      ],
+      "reconstructionRecipe": "engine.n.assistanceTargets.complete({ operationId: \"assist:complete:1\", targetId })",
+      "semanticBehavior": "Restored by assistance-target-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "15f8e2e4972126bc8b254cf323cfbfdb8ef658b63edb853c776d6af314fdb04e",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "assistance-target-kit",
+            "domainPath": "n:interaction:assistance-target",
+            "packageSubpath": "nexusengine/domains/interaction/assistance-target",
+            "factory": "createAssistanceTargetKit",
+            "engineApi": "engine.n.assistanceTargets",
+            "sourceModule": "src/core-domains/interaction/assistance-target/kits/assistance-target-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/interaction/tests/restored-interaction-behaviors.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "AssistanceTargetAttached",
+        "AssistanceTargetCompleted",
+        "AssistanceTargetLost",
+        "AssistanceTargetStabilized",
+        "AssistanceTargetState",
+        "createAssistanceTargetKit"
+      ]
+    },
+    {
+      "sourcePath": "src/cargo-manifest-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:simulation:economy:cargo",
+      "requiredCoreAtoms": [
+        "cargo-manifest-kit"
+      ],
+      "reconstructionRecipe": "engine.n.cargoManifest.pickUp({ operationId: \"cargo:pickup:1\", itemId, carrierId })",
+      "semanticBehavior": "Restored by cargo-manifest-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "96bc115eb1e25cc89a8280b6e9c6cf1be08c69666185783a58d348eb813957e3",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "cargo-manifest-kit",
+            "domainPath": "n:simulation:economy:cargo",
+            "packageSubpath": "nexusengine/domains/simulation/economy/cargo",
+            "factory": "createCargoManifestKit",
+            "engineApi": "engine.n.cargoManifest",
+            "sourceModule": "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/simulation/tests/restored-economy-operations.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "CargoConditionChanged",
+        "CargoConditionDepleted",
+        "CargoDeposited",
+        "CargoManifestState",
+        "CargoPickedUp",
+        "CargoQuotaCompleted",
+        "createCargoManifestKit",
+        "queryNearestCargo"
+      ]
+    },
+    {
+      "sourcePath": "src/character-camera-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:camera:third-person",
+      "requiredCoreAtoms": [
+        "third-person-camera-kit"
+      ],
+      "reconstructionRecipe": "engine.n.thirdPersonCamera.describe({ operationId: \"camera:1\", delta: 1 / 60 })",
+      "semanticBehavior": "Restored by third-person-camera-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "15ef74380bbb6b1d575b1ca6d7a2c486f7dbfe7944903cdd7e95d1d35e6f2891",
+        "lineage": [
+          "I",
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "third-person-camera-kit",
+            "domainPath": "n:camera:third-person",
+            "packageSubpath": "nexusengine/domains/camera/third-person",
+            "factory": "createThirdPersonCameraKit",
+            "engineApi": "engine.n.thirdPersonCamera",
+            "sourceModule": "src/core-domains/camera/third-person/kits/third-person-camera-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [
+          "camera-world-occlusion-adapter-kit"
+        ],
+        "proofReferences": [
+          "src/core-domains/presentation/tests/third-person-camera-restoration.mjs",
+          "src/core-domains/simulation/tests/restored-integration-adapters.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createCameraKit",
+        "createCharacterCameraKit"
+      ]
+    },
+    {
+      "sourcePath": "src/common-game-definitions.js",
+      "disposition": "recipe-data",
+      "targetOwner": "NexusEngine-Kits recipes",
+      "requiredCoreAtoms": [
+        "n:actor",
+        "n:interaction",
+        "n:simulation"
+      ],
+      "reconstructionRecipe": "Replace shared game-shaped ECS definitions with recipe-local descriptors over semantic Core atoms.",
+      "semanticBehavior": "Legacy shared game component, resource, and event definitions.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "CommonGameComponents",
+        "CommonGameEvents",
+        "CommonGameResources",
+        "commonGameDefinitions",
+        "getCommonGameDefinitions"
+      ]
+    },
+    {
+      "sourcePath": "src/core-domains/compute/model/kits/model-kit/mock-model-adapter.js",
+      "disposition": "recipe-data",
+      "targetOwner": "NexusEngine tests",
+      "requiredCoreAtoms": [
+        "n:compute:model"
+      ],
+      "reconstructionRecipe": "Inject a deterministic fixture adapter through the neutral Model adapter contract when testing inference flows.",
+      "semanticBehavior": "Concrete mock inference implementation used only for tests.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": []
+    },
+    {
+      "sourcePath": "src/core-domains/presentation/speech/kits/speech-kit/pocket-tts-provider.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits adapters",
+      "requiredCoreAtoms": [
+        "n:asset",
+        "n:compute:model",
+        "n:presentation:speech"
+      ],
+      "reconstructionRecipe": "Install PocketTTS or another model/network implementation through the neutral Speech provider contract.",
+      "semanticBehavior": "Concrete hosted PocketTTS HTTP provider and model asset manifest.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "POCKET_TTS_DEFAULT_BUNDLE_ID",
+        "POCKET_TTS_DEFAULT_LANGUAGE",
+        "POCKET_TTS_DEFAULT_MODEL_REPOSITORY",
+        "POCKET_TTS_DEFAULT_MODEL_REVISION",
+        "POCKET_TTS_PROVIDER_ID",
+        "createPocketTTSAssetManifest",
+        "createPocketTTSHttpAssetProvider",
+        "createPocketTTSProvider",
+        "registerPocketTTSAssets"
+      ]
+    },
+    {
+      "sourcePath": "src/core-domains/world/scene/kits/scene-kit/hosts/headless-scene-host.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Editor adapters",
+      "requiredCoreAtoms": [
+        "n:host",
+        "n:world:scene"
+      ],
+      "reconstructionRecipe": "Implement web, native, or headless scene loading as host-owned leaf adapters against the neutral Scene host contract.",
+      "semanticBehavior": "Concrete web navigation, native loading, and headless scene host implementations.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createHeadlessSceneHostBinding"
+      ]
+    },
+    {
+      "sourcePath": "src/core-domains/world/scene/kits/scene-kit/hosts/native-scene-host.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Editor adapters",
+      "requiredCoreAtoms": [
+        "n:host",
+        "n:world:scene"
+      ],
+      "reconstructionRecipe": "Implement web, native, or headless scene loading as host-owned leaf adapters against the neutral Scene host contract.",
+      "semanticBehavior": "Concrete web navigation, native loading, and headless scene host implementations.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createNativeSceneHostBinding"
+      ]
+    },
+    {
+      "sourcePath": "src/core-domains/world/scene/kits/scene-kit/hosts/rust-native-scene-host.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Editor adapters",
+      "requiredCoreAtoms": [
+        "n:host",
+        "n:world:scene"
+      ],
+      "reconstructionRecipe": "Implement web, native, or headless scene loading as host-owned leaf adapters against the neutral Scene host contract.",
+      "semanticBehavior": "Concrete web navigation, native loading, and headless scene host implementations.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createNativeSceneHostBinding",
+        "createRustNativeSceneHostBinding"
+      ]
+    },
+    {
+      "sourcePath": "src/core-domains/world/scene/kits/scene-kit/hosts/web-html-scene-host.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Editor adapters",
+      "requiredCoreAtoms": [
+        "n:host",
+        "n:world:scene"
+      ],
+      "reconstructionRecipe": "Implement web, native, or headless scene loading as host-owned leaf adapters against the neutral Scene host contract.",
+      "semanticBehavior": "Concrete web navigation, native loading, and headless scene host implementations.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createWebHtmlSceneHostBinding",
+        "createWebSceneHostBinding"
+      ]
+    },
+    {
+      "sourcePath": "src/core-domains/world/scene/kits/scene-kit/hosts/web-scene-host.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Editor adapters",
+      "requiredCoreAtoms": [
+        "n:host",
+        "n:world:scene"
+      ],
+      "reconstructionRecipe": "Implement web, native, or headless scene loading as host-owned leaf adapters against the neutral Scene host contract.",
+      "semanticBehavior": "Concrete web navigation, native loading, and headless scene host implementations.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createWebHtmlSceneHostBinding",
+        "createWebSceneHostBinding"
+      ]
+    },
+    {
+      "sourcePath": "src/economy-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:simulation:economy:accounts",
+      "requiredCoreAtoms": [
+        "economy-account-kit"
+      ],
+      "reconstructionRecipe": "engine.n.economy.transact({ operationId: \"economy:1\", account: \"cash\", amount: 10 })",
+      "semanticBehavior": "Restored by economy-account-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "c503e016dee6bda434349c2231080c735744ca478c5a199be9f6316fd7c4fc7a",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "economy-account-kit",
+            "domainPath": "n:simulation:economy:accounts",
+            "packageSubpath": "nexusengine/domains/simulation/economy/accounts",
+            "factory": "createEconomyAccountKit",
+            "engineApi": "engine.n.economy",
+            "sourceModule": "src/core-domains/simulation/economy/accounts/kits/economy-account-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/simulation/tests/restored-economy-operations.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "EconomyState",
+        "EconomyTransactionCompleted",
+        "EconomyTransactionRejected",
+        "EconomyTransactionRequest",
+        "createEconomyKit"
+      ]
+    },
+    {
+      "sourcePath": "src/environmental-affordance-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:interaction:environmental-affordance",
+      "requiredCoreAtoms": [
+        "environmental-affordance-kit"
+      ],
+      "reconstructionRecipe": "engine.n.environmentalAffordances.activate({ operationId: \"affordance:1\", affordanceId })",
+      "semanticBehavior": "Restored by environmental-affordance-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "4f2e25cce64efff5b250cae303e568f1e90b0e8eb821fbf3f9701d3e16745a2c",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "environmental-affordance-kit",
+            "domainPath": "n:interaction:environmental-affordance",
+            "packageSubpath": "nexusengine/domains/interaction/environmental-affordance",
+            "factory": "createEnvironmentalAffordanceKit",
+            "engineApi": "engine.n.environmentalAffordances",
+            "sourceModule": "src/core-domains/interaction/environmental-affordance/kits/environmental-affordance-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/interaction/tests/restored-interaction-behaviors.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "AffordanceActivated",
+        "AffordanceCompleted",
+        "AffordanceEntered",
+        "EnvironmentalAffordanceState",
+        "createEnvironmentalAffordanceKit",
+        "queryNearbyAffordances"
+      ]
+    },
+    {
+      "sourcePath": "src/facility-operations-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:simulation:operations:facility",
+      "requiredCoreAtoms": [
+        "facility-operations-kit"
+      ],
+      "reconstructionRecipe": "engine.n.facilityOperations.advance({ operationId: \"facility:step:1\", delta: 1 })",
+      "semanticBehavior": "Restored by facility-operations-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "f2e287cea085c259825c7321c70784c26f9f7a8084e74ed6bdc00bd99e419712",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "facility-operations-kit",
+            "domainPath": "n:simulation:operations:facility",
+            "packageSubpath": "nexusengine/domains/simulation/operations/facility",
+            "factory": "createFacilityOperationsKit",
+            "engineApi": "engine.n.facilityOperations",
+            "sourceModule": "src/core-domains/simulation/operations/facility/kits/facility-operations-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [
+          "facility-economy-adapter-kit"
+        ],
+        "proofReferences": [
+          "src/core-domains/simulation/tests/restored-economy-operations.mjs",
+          "src/core-domains/simulation/tests/restored-integration-adapters.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "FacilityConditionChanged",
+        "FacilityOperationsState",
+        "FacilityOutputProduced",
+        "createFacilityOperationsKit"
+      ]
+    },
+    {
+      "sourcePath": "src/game-kit-composer.js",
+      "disposition": "duplicate",
+      "targetOwner": "n:composition",
+      "requiredCoreAtoms": [
+        "n:composition",
+        "n:policy"
+      ],
+      "reconstructionRecipe": "Use the manifest-backed Composition registry, planner, validator, apply controller, and receipts.",
+      "semanticBehavior": "Legacy game composition helper superseded by Core Composition.",
+      "stateAndLifecycle": "Replacement owns lifecycle through manifest-backed composition receipts.",
+      "proofStatus": "replacement-proved",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createGameKitComposer",
+        "createRealtimeGame"
+      ]
+    },
+    {
+      "sourcePath": "src/hazard-field-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:simulation:hazard-field",
+      "requiredCoreAtoms": [
+        "hazard-field-kit"
+      ],
+      "reconstructionRecipe": "engine.n.hazardField.advance({ operationId: \"hazard:step:1\", delta: 1 / 60 })",
+      "semanticBehavior": "Restored by hazard-field-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "555f7b16007f8adb7fc1e58c6143524e9f8ff37f18c0ca7bfa087921d77e0895",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "hazard-field-kit",
+            "domainPath": "n:simulation:hazard-field",
+            "packageSubpath": "nexusengine/domains/simulation/hazard-field",
+            "factory": "createHazardFieldKit",
+            "engineApi": "engine.n.hazardField",
+            "sourceModule": "src/core-domains/simulation/hazard-field/kits/hazard-field-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/simulation/tests/restored-progression-pressure.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "HazardFieldCollision",
+        "HazardFieldSpawned",
+        "HazardFieldState",
+        "createHazardFieldKit",
+        "queryHazardCircle"
+      ]
+    },
+    {
+      "sourcePath": "src/host.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Editor",
+      "requiredCoreAtoms": [
+        "n:composition",
+        "n:host",
+        "n:policy"
+      ],
+      "reconstructionRecipe": "Implement host lifecycle and adapter mounting in the owning application against Core host capability contracts.",
+      "semanticBehavior": "Concrete host orchestration and adapter lifecycle.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createHostGraphSnapshot",
+        "createNexusHost",
+        "defineHostAdapter"
+      ]
+    },
+    {
+      "sourcePath": "src/hosts/browser/browser-indexeddb-asset-cache-adapter.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Editor adapters",
+      "requiredCoreAtoms": [
+        "n:asset",
+        "n:host",
+        "n:presentation"
+      ],
+      "reconstructionRecipe": "Install browser storage and presentation implementations as host-owned leaf adapters.",
+      "semanticBehavior": "Browser IndexedDB, presentation surface, and startup adapters.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createBrowserIndexedDbAssetCacheAdapter"
+      ]
+    },
+    {
+      "sourcePath": "src/hosts/browser/browser-presentation-surface-adapter.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Editor adapters",
+      "requiredCoreAtoms": [
+        "n:asset",
+        "n:host",
+        "n:presentation"
+      ],
+      "reconstructionRecipe": "Install browser storage and presentation implementations as host-owned leaf adapters.",
+      "semanticBehavior": "Browser IndexedDB, presentation surface, and startup adapters.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createBrowserPresentationSurfaceAdapter"
+      ]
+    },
+    {
+      "sourcePath": "src/hosts/browser/browser-startup-presentation-adapter.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Editor adapters",
+      "requiredCoreAtoms": [
+        "n:asset",
+        "n:host",
+        "n:presentation"
+      ],
+      "reconstructionRecipe": "Install browser storage and presentation implementations as host-owned leaf adapters.",
+      "semanticBehavior": "Browser IndexedDB, presentation surface, and startup adapters.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createBrowserStartupPresentationAdapter"
+      ]
+    },
+    {
+      "sourcePath": "src/landmark-guidance-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:world:navigation:landmark-guidance",
+      "requiredCoreAtoms": [
+        "landmark-guidance-kit"
+      ],
+      "reconstructionRecipe": "engine.n.landmarkGuidance.reach({ operationId: \"landmark:reach:1\", landmarkId })",
+      "semanticBehavior": "Restored by landmark-guidance-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "2233a9b147af597c62472152736a133c797b6ca554fdba0c5f8d43760f06894b",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "landmark-guidance-kit",
+            "domainPath": "n:world:navigation:landmark-guidance",
+            "packageSubpath": "nexusengine/domains/world/navigation/landmark-guidance",
+            "factory": "createLandmarkGuidanceKit",
+            "engineApi": "engine.n.landmarkGuidance",
+            "sourceModule": "src/core-domains/world/navigation/landmark-guidance/kits/landmark-guidance-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/world/tests/restored-world-behaviors.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "LandmarkActivated",
+        "LandmarkDiscovered",
+        "LandmarkGuidanceState",
+        "LandmarkReached",
+        "createLandmarkGuidanceKit",
+        "queryNearestLandmark"
+      ]
+    },
+    {
+      "sourcePath": "src/lifecycle-progression-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:simulation:progression:lifecycle",
+      "requiredCoreAtoms": [
+        "lifecycle-progression-kit"
+      ],
+      "reconstructionRecipe": "engine.n.lifecycleProgression.start({ operationId: \"lifecycle:start:1\", itemId })",
+      "semanticBehavior": "Restored by lifecycle-progression-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "8e42b8135cb5d18351d7bc5589d94cfd84e248bdd9223bd0d4e609d2cfdb6da8",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "lifecycle-progression-kit",
+            "domainPath": "n:simulation:progression:lifecycle",
+            "packageSubpath": "nexusengine/domains/simulation/progression/lifecycle",
+            "factory": "createLifecycleProgressionKit",
+            "engineApi": "engine.n.lifecycleProgression",
+            "sourceModule": "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [
+          "lifecycle-economy-adapter-kit",
+          "lifecycle-facility-adapter-kit"
+        ],
+        "proofReferences": [
+          "src/core-domains/simulation/tests/restored-progression-pressure.mjs",
+          "src/core-domains/simulation/tests/restored-integration-adapters.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "LifecycleProgressionCompleted",
+        "LifecycleProgressionStart",
+        "LifecycleProgressionState",
+        "createLifecycleProgressionKit"
+      ]
+    },
+    {
+      "sourcePath": "src/modules/nexus-diffusion/backend/index.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits",
+      "requiredCoreAtoms": [
+        "n:compute",
+        "n:compute:model",
+        "n:runtime:data"
+      ],
+      "reconstructionRecipe": "Expose diffusion backends through Compute/Model providers and keep training/sampling policy in an optional package.",
+      "semanticBehavior": "Diffusion model, dataset, training, sampling, tensor, noise, and preview implementation.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createBackendAutoSelectKit",
+        "createBackendCapabilityReportKit",
+        "createCpuBackendKit",
+        "createDiffusionBackendDomain",
+        "createWebGPUBackendDescriptorKit"
+      ]
+    },
+    {
+      "sourcePath": "src/modules/nexus-diffusion/checkpoint/index.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits",
+      "requiredCoreAtoms": [
+        "n:compute",
+        "n:compute:model",
+        "n:runtime:data"
+      ],
+      "reconstructionRecipe": "Expose diffusion backends through Compute/Model providers and keep training/sampling policy in an optional package.",
+      "semanticBehavior": "Diffusion model, dataset, training, sampling, tensor, noise, and preview implementation.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createCheckpointDescriptorKit",
+        "createCheckpointRestoreKit",
+        "createDiffusionCheckpointDomain",
+        "createMemoryCheckpointKit"
+      ]
+    },
+    {
+      "sourcePath": "src/modules/nexus-diffusion/dataset/index.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits",
+      "requiredCoreAtoms": [
+        "n:compute",
+        "n:compute:model",
+        "n:runtime:data"
+      ],
+      "reconstructionRecipe": "Expose diffusion backends through Compute/Model providers and keep training/sampling policy in an optional package.",
+      "semanticBehavior": "Diffusion model, dataset, training, sampling, tensor, noise, and preview implementation.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createDatasetBatchStreamKit",
+        "createDiffusionDatasetDomain",
+        "createProceduralShapeDatasetKit"
+      ]
+    },
+    {
+      "sourcePath": "src/modules/nexus-diffusion/index.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits",
+      "requiredCoreAtoms": [
+        "n:compute",
+        "n:compute:model",
+        "n:runtime:data"
+      ],
+      "reconstructionRecipe": "Expose diffusion backends through Compute/Model providers and keep training/sampling policy in an optional package.",
+      "semanticBehavior": "Diffusion model, dataset, training, sampling, tensor, noise, and preview implementation.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "*"
+      ]
+    },
+    {
+      "sourcePath": "src/modules/nexus-diffusion/model/index.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits",
+      "requiredCoreAtoms": [
+        "n:compute",
+        "n:compute:model",
+        "n:runtime:data"
+      ],
+      "reconstructionRecipe": "Expose diffusion backends through Compute/Model providers and keep training/sampling policy in an optional package.",
+      "semanticBehavior": "Diffusion model, dataset, training, sampling, tensor, noise, and preview implementation.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createDiffusionModelDomain",
+        "createModelDescriptorKit",
+        "createModelWeightKit",
+        "createTimestepEmbeddingKit",
+        "createTinyDenoiserKit"
+      ]
+    },
+    {
+      "sourcePath": "src/modules/nexus-diffusion/nexus-diffusion-domain.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits",
+      "requiredCoreAtoms": [
+        "n:compute",
+        "n:compute:model",
+        "n:runtime:data"
+      ],
+      "reconstructionRecipe": "Expose diffusion backends through Compute/Model providers and keep training/sampling policy in an optional package.",
+      "semanticBehavior": "Diffusion model, dataset, training, sampling, tensor, noise, and preview implementation.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createNexusDiffusionDomain",
+        "createNexusDiffusionKits"
+      ]
+    },
+    {
+      "sourcePath": "src/modules/nexus-diffusion/noise/index.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits",
+      "requiredCoreAtoms": [
+        "n:compute",
+        "n:compute:model",
+        "n:runtime:data"
+      ],
+      "reconstructionRecipe": "Expose diffusion backends through Compute/Model providers and keep training/sampling policy in an optional package.",
+      "semanticBehavior": "Diffusion model, dataset, training, sampling, tensor, noise, and preview implementation.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createAddNoiseKit",
+        "createDiffusionNoiseDomain",
+        "createEducationalStepNoiseKit",
+        "createLinearNoiseScheduleKit"
+      ]
+    },
+    {
+      "sourcePath": "src/modules/nexus-diffusion/preview/index.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits",
+      "requiredCoreAtoms": [
+        "n:compute",
+        "n:compute:model",
+        "n:runtime:data"
+      ],
+      "reconstructionRecipe": "Expose diffusion backends through Compute/Model providers and keep training/sampling policy in an optional package.",
+      "semanticBehavior": "Diffusion model, dataset, training, sampling, tensor, noise, and preview implementation.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createBackendStatusKit",
+        "createDatasetPreviewKit",
+        "createDenoisePreviewKit",
+        "createDiffusionPreviewDomain",
+        "createLossChartKit",
+        "createNoisePreviewKit"
+      ]
+    },
+    {
+      "sourcePath": "src/modules/nexus-diffusion/sampling/index.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits",
+      "requiredCoreAtoms": [
+        "n:compute",
+        "n:compute:model",
+        "n:runtime:data"
+      ],
+      "reconstructionRecipe": "Expose diffusion backends through Compute/Model providers and keep training/sampling policy in an optional package.",
+      "semanticBehavior": "Diffusion model, dataset, training, sampling, tensor, noise, and preview implementation.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createDDPMSamplerKit",
+        "createDiffusionSamplingDomain",
+        "createReverseStepKit",
+        "createSampleFrameKit",
+        "createSeededNoiseKit"
+      ]
+    },
+    {
+      "sourcePath": "src/modules/nexus-diffusion/tensor/index.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits",
+      "requiredCoreAtoms": [
+        "n:compute",
+        "n:compute:model",
+        "n:runtime:data"
+      ],
+      "reconstructionRecipe": "Expose diffusion backends through Compute/Model providers and keep training/sampling policy in an optional package.",
+      "semanticBehavior": "Diffusion model, dataset, training, sampling, tensor, noise, and preview implementation.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createCpuTensorBufferKit",
+        "createDiffusionTensorDomain",
+        "createTensorDescriptorKit",
+        "createTensorNormalizeKit",
+        "createTensorOpsKit",
+        "createTensorRandomKit"
+      ]
+    },
+    {
+      "sourcePath": "src/modules/nexus-diffusion/training/index.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits",
+      "requiredCoreAtoms": [
+        "n:compute",
+        "n:compute:model",
+        "n:runtime:data"
+      ],
+      "reconstructionRecipe": "Expose diffusion backends through Compute/Model providers and keep training/sampling policy in an optional package.",
+      "semanticBehavior": "Diffusion model, dataset, training, sampling, tensor, noise, and preview implementation.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createDiffusionTrainingDomain",
+        "createEpochRunnerKit",
+        "createMSELossKit",
+        "createSGDOptimizerKit",
+        "createTrainingMetricsKit"
+      ]
+    },
+    {
+      "sourcePath": "src/modules/nexus-diffusion/utils/seeded-random.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits",
+      "requiredCoreAtoms": [
+        "n:compute",
+        "n:compute:model",
+        "n:runtime:data"
+      ],
+      "reconstructionRecipe": "Expose diffusion backends through Compute/Model providers and keep training/sampling policy in an optional package.",
+      "semanticBehavior": "Diffusion model, dataset, training, sampling, tensor, noise, and preview implementation.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "clamp01",
+        "createDiffusionSeededRandom",
+        "randomNormal"
+      ]
+    },
+    {
+      "sourcePath": "src/navmesh-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:world:navigation:navmesh",
+      "requiredCoreAtoms": [
+        "navmesh-kit"
+      ],
+      "reconstructionRecipe": "engine.n.navmesh.build({ operationId: \"navmesh:build:1\", walkability })",
+      "semanticBehavior": "Restored by navmesh-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "6b655c26562901c360c9152a01b22e0adc8d20352e900f8bcab301b9c856de3a",
+        "lineage": [
+          "N",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "navmesh-kit",
+            "domainPath": "n:world:navigation:navmesh",
+            "packageSubpath": "nexusengine/domains/world/navigation/navmesh",
+            "factory": "createNavMeshKit",
+            "engineApi": "engine.n.navmesh",
+            "sourceModule": "src/core-domains/world/navigation/navmesh/kits/navmesh-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/world/tests/restored-world-behaviors.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "create3DNavigationGraph",
+        "createNavMeshFromWalkability",
+        "createNavMeshKit"
+      ]
+    },
+    {
+      "sourcePath": "src/occupant-flow-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:simulation:operations:occupant-flow",
+      "requiredCoreAtoms": [
+        "occupant-flow-kit"
+      ],
+      "reconstructionRecipe": "engine.n.occupantFlow.advance({ operationId: \"occupants:step:1\", delta: 1 })",
+      "semanticBehavior": "Restored by occupant-flow-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "c07eb5bc1d6e862b4462324cbf707f442da08afd86c9ca87af1e0f2b19077d29",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "occupant-flow-kit",
+            "domainPath": "n:simulation:operations:occupant-flow",
+            "packageSubpath": "nexusengine/domains/simulation/operations/occupant-flow",
+            "factory": "createOccupantFlowKit",
+            "engineApi": "engine.n.occupantFlow",
+            "sourceModule": "src/core-domains/simulation/operations/occupant-flow/kits/occupant-flow-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [
+          "occupant-request-adapter-kit"
+        ],
+        "proofReferences": [
+          "src/core-domains/simulation/tests/restored-economy-operations.mjs",
+          "src/core-domains/simulation/tests/restored-integration-adapters.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "OccupantAbandoned",
+        "OccupantFlowState",
+        "OccupantNeedCreated",
+        "OccupantServed",
+        "OccupantSpawn",
+        "createOccupantFlowKit"
+      ]
+    },
+    {
+      "sourcePath": "src/pathfinding-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:world:navigation:pathfinding",
+      "requiredCoreAtoms": [
+        "pathfinding-kit"
+      ],
+      "reconstructionRecipe": "engine.n.pathfinding.findPath({ operationId: \"path:1\", start, goal })",
+      "semanticBehavior": "Restored by pathfinding-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "54fcc95c2e9a2dd8afdcf44629627de7b712de6f558608a948b7cb00e5d37b7b",
+        "lineage": [
+          "N",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "pathfinding-kit",
+            "domainPath": "n:world:navigation:pathfinding",
+            "packageSubpath": "nexusengine/domains/world/navigation/pathfinding",
+            "factory": "createPathfindingKit",
+            "engineApi": "engine.n.pathfinding",
+            "sourceModule": "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/world/tests/restored-world-behaviors.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createAStarPathfinder",
+        "createNavigationQuery",
+        "createPathfindingKit",
+        "navigationAdapters",
+        "navigationHeuristics"
+      ]
+    },
+    {
+      "sourcePath": "src/procedural-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:world:generation",
+      "requiredCoreAtoms": [
+        "procedural-generation-kit"
+      ],
+      "reconstructionRecipe": "engine.n.proceduralGeneration.generate({ operationId: \"generation:1\" })",
+      "semanticBehavior": "Restored by procedural-generation-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "26a313962334fe915b21d079d0f93a4c99962cbf19bcc7d90a94ca506d312962",
+        "lineage": [
+          "N",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "procedural-generation-kit",
+            "domainPath": "n:world:generation",
+            "packageSubpath": "nexusengine/domains/world/generation",
+            "factory": "createProceduralGenerationKit",
+            "engineApi": "engine.n.proceduralGeneration",
+            "sourceModule": "src/core-domains/world/generation/kits/procedural-generation-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/world/tests/restored-world-behaviors.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createProceduralKit",
+        "createProceduralQuery",
+        "createProceduralSnapshot",
+        "proceduralAlgorithms"
+      ]
+    },
+    {
+      "sourcePath": "src/procedural-navigation-extensions.js",
+      "disposition": "duplicate",
+      "targetOwner": "NexusEngine-Kits",
+      "requiredCoreAtoms": [
+        "n:composition"
+      ],
+      "reconstructionRecipe": "Use registry recipes to compose the independently owned optional Kits instead of a forwarding barrel.",
+      "semanticBehavior": "Forwarding barrel for unrelated procedural-navigation mechanics.",
+      "stateAndLifecycle": "Replacement owns lifecycle through manifest-backed composition receipts.",
+      "proofStatus": "replacement-proved",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "*"
+      ]
+    },
+    {
+      "sourcePath": "src/pursuit-pressure-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:simulation:pursuit-pressure",
+      "requiredCoreAtoms": [
+        "pursuit-pressure-kit"
+      ],
+      "reconstructionRecipe": "engine.n.pursuitPressure.setDistance({ operationId: \"pursuit:1\", distance })",
+      "semanticBehavior": "Restored by pursuit-pressure-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "3925ee176302ba2936cd2fd767e760b8dcc52bc7f661b4f6ee356876ea669915",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "pursuit-pressure-kit",
+            "domainPath": "n:simulation:pursuit-pressure",
+            "packageSubpath": "nexusengine/domains/simulation/pursuit-pressure",
+            "factory": "createPursuitPressureKit",
+            "engineApi": "engine.n.pursuitPressure",
+            "sourceModule": "src/core-domains/simulation/pursuit-pressure/kits/pursuit-pressure-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/simulation/tests/restored-progression-pressure.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "PursuitPressureCaught",
+        "PursuitPressureChanged",
+        "PursuitPressureRecovered",
+        "PursuitPressureState",
+        "createPursuitPressureKit",
+        "pursuitBand"
+      ]
+    },
+    {
+      "sourcePath": "src/renderers.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits adapters",
+      "requiredCoreAtoms": [
+        "n:host",
+        "n:presentation:output"
+      ],
+      "reconstructionRecipe": "Inject a renderer/output adapter into the engine host; Core never selects or constructs one.",
+      "semanticBehavior": "Concrete headless renderer implementation and renderer selector.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createHeadlessRenderer",
+        "createRenderer"
+      ]
+    },
+    {
+      "sourcePath": "src/renderers/three/three-object-capture-provider.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits adapters",
+      "requiredCoreAtoms": [
+        "n:host",
+        "n:object",
+        "n:presentation"
+      ],
+      "reconstructionRecipe": "Install Three.js capture/output/bounds implementations as approved leaf adapters.",
+      "semanticBehavior": "Three.js capture, presentation output, and subject-bounds adapters.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createThreeObjectCaptureProvider"
+      ]
+    },
+    {
+      "sourcePath": "src/renderers/three/three-presentation-output-adapter.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits adapters",
+      "requiredCoreAtoms": [
+        "n:host",
+        "n:object",
+        "n:presentation"
+      ],
+      "reconstructionRecipe": "Install Three.js capture/output/bounds implementations as approved leaf adapters.",
+      "semanticBehavior": "Three.js capture, presentation output, and subject-bounds adapters.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createThreePresentationOutputAdapter"
+      ]
+    },
+    {
+      "sourcePath": "src/renderers/three/three-subject-bounds-adapter.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits adapters",
+      "requiredCoreAtoms": [
+        "n:host",
+        "n:object",
+        "n:presentation"
+      ],
+      "reconstructionRecipe": "Install Three.js capture/output/bounds implementations as approved leaf adapters.",
+      "semanticBehavior": "Three.js capture, presentation output, and subject-bounds adapters.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createThreeSubjectBoundsAdapter",
+        "getThreeSubjectBounds"
+      ]
+    },
+    {
+      "sourcePath": "src/request-fulfillment-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:interaction:request:fulfillment",
+      "requiredCoreAtoms": [
+        "request-fulfillment-kit"
+      ],
+      "reconstructionRecipe": "engine.n.requestFulfillment.complete({ operationId: \"request:complete:1\", requestId })",
+      "semanticBehavior": "Restored by request-fulfillment-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "d491b00e3c4e6f3b0762bea676340ba12e1a1ce30ef9beaace0c6dc6f610f0b8",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "request-fulfillment-kit",
+            "domainPath": "n:interaction:request:fulfillment",
+            "packageSubpath": "nexusengine/domains/interaction/request/fulfillment",
+            "factory": "createRequestFulfillmentKit",
+            "engineApi": "engine.n.requestFulfillment",
+            "sourceModule": "src/core-domains/interaction/request/fulfillment/kits/request-fulfillment-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/interaction/tests/restored-interaction-behaviors.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "RequestFulfillmentCompleted",
+        "RequestFulfillmentCreated",
+        "RequestFulfillmentExpired",
+        "RequestFulfillmentState",
+        "createRequestFulfillmentKit",
+        "queryNearestOpenRequest"
+      ]
+    },
+    {
+      "sourcePath": "src/request-queue-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:interaction:request:queue",
+      "requiredCoreAtoms": [
+        "request-queue-kit"
+      ],
+      "reconstructionRecipe": "engine.n.requestQueue.add({ operationId: \"request:add:1\", request })",
+      "semanticBehavior": "Restored by request-queue-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "4f4471547e57c848054f18a81fdd296472a74171703961c44c90a80e37aa5fc3",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "request-queue-kit",
+            "domainPath": "n:interaction:request:queue",
+            "packageSubpath": "nexusengine/domains/interaction/request/queue",
+            "factory": "createRequestQueueKit",
+            "engineApi": "engine.n.requestQueue",
+            "sourceModule": "src/core-domains/interaction/request/queue/kits/request-queue-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [
+          "request-economy-adapter-kit"
+        ],
+        "proofReferences": [
+          "src/core-domains/interaction/tests/restored-interaction-behaviors.mjs",
+          "src/core-domains/simulation/tests/restored-integration-adapters.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "RequestQueueAdd",
+        "RequestQueueExpired",
+        "RequestQueueFulfill",
+        "RequestQueueFulfilled",
+        "RequestQueueState",
+        "createRequestQueueKit"
+      ]
+    },
+    {
+      "sourcePath": "src/route-field-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:world:navigation:route-field",
+      "requiredCoreAtoms": [
+        "route-field-kit"
+      ],
+      "reconstructionRecipe": "engine.n.routeField.nearest(point, { filter })",
+      "semanticBehavior": "Restored by route-field-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "fcbbf44196b5f8dc1ab3b705f84ee0fe20d1b80ec6b02533da6c3a47e49a571a",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "route-field-kit",
+            "domainPath": "n:world:navigation:route-field",
+            "packageSubpath": "nexusengine/domains/world/navigation/route-field",
+            "factory": "createRouteFieldKit",
+            "engineApi": "engine.n.routeField",
+            "sourceModule": "src/core-domains/world/navigation/route-field/kits/route-field-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/world/tests/restored-world-behaviors.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "RouteFieldState",
+        "createRouteFieldKit",
+        "queryNearestRouteMarker"
+      ]
+    },
+    {
+      "sourcePath": "src/scenario-driver-kit.js",
+      "disposition": "game-owned",
+      "targetOwner": "Experiments or game repository",
+      "requiredCoreAtoms": [
+        "n:composition",
+        "n:runtime:sequence",
+        "n:simulation"
+      ],
+      "reconstructionRecipe": "Express the scenario as a game-owned composition recipe and authored sequence.",
+      "semanticBehavior": "Complete scenario orchestration policy.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "ScenarioDriverState",
+        "createScenarioDriverKit"
+      ]
+    },
+    {
+      "sourcePath": "src/scenario-duration-kit.js",
+      "disposition": "game-owned",
+      "targetOwner": "Experiments or game repository",
+      "requiredCoreAtoms": [
+        "n:runtime:sequence",
+        "n:simulation"
+      ],
+      "reconstructionRecipe": "Use generic timers and checkpoints with game-owned duration thresholds and completion rules.",
+      "semanticBehavior": "Authored scenario duration and checkpoint rules.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "ScenarioCheckpointReached",
+        "ScenarioDurationCompleted",
+        "ScenarioDurationState",
+        "createScenarioDurationKit"
+      ]
+    },
+    {
+      "sourcePath": "src/schedule-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:runtime:sequence:schedule",
+      "requiredCoreAtoms": [
+        "schedule-kit"
+      ],
+      "reconstructionRecipe": "engine.n.schedule.advance({ operationId: \"schedule:step:1\", delta })",
+      "semanticBehavior": "Restored by schedule-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "5f5b0c2af888fa1db633627ce04bcf5d742357f9a4e693fc9ac644d8d7058dbc",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "schedule-kit",
+            "domainPath": "n:runtime:sequence:schedule",
+            "packageSubpath": "nexusengine/domains/runtime/sequence/schedule",
+            "factory": "createScheduleKit",
+            "engineApi": "engine.n.schedule",
+            "sourceModule": "src/core-domains/runtime/sequence/schedule/kits/schedule-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/simulation/tests/restored-economy-operations.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "ScheduleCycle",
+        "ScheduleState",
+        "createScheduleKit"
+      ]
+    },
+    {
+      "sourcePath": "src/shaders.js",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Kits adapters",
+      "requiredCoreAtoms": [
+        "n:host",
+        "n:render:shader",
+        "n:material"
+      ],
+      "reconstructionRecipe": "Keep descriptors with Material and Render and compile them only inside an approved renderer adapter.",
+      "semanticBehavior": "WebGL shader compilation and concrete material registry.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createMaterialRegistry",
+        "createShaderRegistry"
+      ]
+    },
+    {
+      "sourcePath": "src/spatial-scale-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:spatial:scale",
+      "requiredCoreAtoms": [
+        "spatial-scale-kit"
+      ],
+      "reconstructionRecipe": "engine.n.spatialScale.update({ operationId: \"scale:1\", subject: point })",
+      "semanticBehavior": "Restored by spatial-scale-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "34dd18654c89f523e211beddc00438ed5e1e7cbca52be81c1c0f19365b8c602c",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "spatial-scale-kit",
+            "domainPath": "n:spatial:scale",
+            "packageSubpath": "nexusengine/domains/spatial/scale",
+            "factory": "createSpatialScaleKit",
+            "engineApi": "engine.n.spatialScale",
+            "sourceModule": "src/core-domains/spatial/scale/kits/spatial-scale-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/spatial/tests/spatial-scale-restoration.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "SpatialScaleAnchorEntered",
+        "SpatialScaleBandChanged",
+        "SpatialScaleState",
+        "createSpatialScaleKit",
+        "queryNearestScaleAnchor"
+      ]
+    },
+    {
+      "sourcePath": "src/terrain-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:world:terrain",
+      "requiredCoreAtoms": [
+        "terrain-kit"
+      ],
+      "reconstructionRecipe": "engine.n.terrain.sample({ operationId: \"terrain:sample:1\", points })",
+      "semanticBehavior": "Restored by terrain-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "cf81275942d6e019a31b0a060f162f67eeadc3e424d88f78d87eb4578c4106b5",
+        "lineage": [
+          "I",
+          "K",
+          "T",
+          "R",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "terrain-kit",
+            "domainPath": "n:world:terrain",
+            "packageSubpath": "nexusengine/domains/world/terrain",
+            "factory": "createTerrainKit",
+            "engineApi": "engine.n.terrain",
+            "sourceModule": "src/core-domains/world/terrain/kits/terrain-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [
+          "camera-world-occlusion-adapter-kit"
+        ],
+        "proofReferences": [
+          "src/core-domains/world/tests/restored-world-behaviors.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createTerrainKit",
+        "createTerrainQuery",
+        "terrainLayers"
+      ]
+    },
+    {
+      "sourcePath": "src/transfer-zone-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:interaction:transfer-zone",
+      "requiredCoreAtoms": [
+        "transfer-zone-kit"
+      ],
+      "reconstructionRecipe": "engine.n.transferZones.transfer({ operationId: \"transfer:1\", zoneId, candidate })",
+      "semanticBehavior": "Restored by transfer-zone-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "b1fc29d1665490f3b68abe9380cedd405273e246a492cd546681e65f3d7de4c7",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "transfer-zone-kit",
+            "domainPath": "n:interaction:transfer-zone",
+            "packageSubpath": "nexusengine/domains/interaction/transfer-zone",
+            "factory": "createTransferZoneKit",
+            "engineApi": "engine.n.transferZones",
+            "sourceModule": "src/core-domains/interaction/transfer-zone/kits/transfer-zone-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [],
+        "proofReferences": [
+          "src/core-domains/interaction/tests/restored-interaction-behaviors.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "TransferZoneCompleted",
+        "TransferZoneState",
+        "createTransferZoneKit"
+      ]
+    },
+    {
+      "sourcePath": "src/transport-route-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:simulation:operations:transport-route",
+      "requiredCoreAtoms": [
+        "transport-route-kit"
+      ],
+      "reconstructionRecipe": "engine.n.transportRoutes.advance({ operationId: \"transport:step:1\", delta })",
+      "semanticBehavior": "Restored by transport-route-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "a49cc513571ffdb9b9bf723507f8f7392108a222fdc52749e1771475468ee51b",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "transport-route-kit",
+            "domainPath": "n:simulation:operations:transport-route",
+            "packageSubpath": "nexusengine/domains/simulation/operations/transport-route",
+            "factory": "createTransportRouteKit",
+            "engineApi": "engine.n.transportRoutes",
+            "sourceModule": "src/core-domains/simulation/operations/transport-route/kits/transport-route-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [
+          "transport-request-adapter-kit"
+        ],
+        "proofReferences": [
+          "src/core-domains/simulation/tests/restored-economy-operations.mjs",
+          "src/core-domains/simulation/tests/restored-integration-adapters.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "TransportRouteArrived",
+        "TransportRouteCall",
+        "TransportRouteState",
+        "createTransportRouteKit"
+      ]
+    },
+    {
+      "sourcePath": "src/vehicle-dynamics-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:simulation:motion:vehicle",
+      "requiredCoreAtoms": [
+        "vehicle-dynamics-kit"
+      ],
+      "reconstructionRecipe": "engine.n.vehicleDynamics.step({ operationId: \"vehicle:step:1\", delta: 1 / 60, input })",
+      "semanticBehavior": "Restored by vehicle-dynamics-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "07cd227201a85f0aa6a2ba202332ffac87e69a98e3b6893fb7f1b8cdc19db7e6",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "vehicle-dynamics-kit",
+            "domainPath": "n:simulation:motion:vehicle",
+            "packageSubpath": "nexusengine/domains/simulation/motion/vehicle",
+            "factory": "createVehicleDynamicsKit",
+            "engineApi": "engine.n.vehicleDynamics",
+            "sourceModule": "src/core-domains/simulation/motion/vehicle/kits/vehicle-dynamics-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [
+          "vehicle-water-response-adapter-kit"
+        ],
+        "proofReferences": [
+          "src/core-domains/simulation/tests/restored-motion-behaviors.mjs",
+          "src/core-domains/simulation/tests/restored-integration-adapters.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "VehicleDynamicsInput",
+        "VehicleDynamicsState",
+        "VehicleImpact",
+        "createVehicleDynamicsKit"
+      ]
+    },
+    {
+      "sourcePath": "src/water-surface-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:world:water-surface",
+      "requiredCoreAtoms": [
+        "water-surface-kit"
+      ],
+      "reconstructionRecipe": "engine.n.waterSurface.query(point)",
+      "semanticBehavior": "Restored by water-surface-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "d278cedbd3d1903148ec5fd3bd1b64b79972364890ece485260822bd266518bf",
+        "lineage": [
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "water-surface-kit",
+            "domainPath": "n:world:water-surface",
+            "packageSubpath": "nexusengine/domains/world/water-surface",
+            "factory": "createWaterSurfaceKit",
+            "engineApi": "engine.n.waterSurface",
+            "sourceModule": "src/core-domains/world/water-surface/kits/water-surface-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [
+          "vehicle-water-response-adapter-kit"
+        ],
+        "proofReferences": [
+          "src/core-domains/world/tests/restored-world-behaviors.mjs",
+          "src/core-domains/simulation/tests/restored-integration-adapters.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "WaterSurfaceState",
+        "createWaterSurfaceKit",
+        "queryWaterSurface"
+      ]
+    },
+    {
+      "sourcePath": "src/world-physics-kit.js",
+      "disposition": "core-restored",
+      "targetOwner": "NexusEngine manifests: n:simulation:physics:world-contact, n:simulation:recovery:soft-respawn",
+      "requiredCoreAtoms": [
+        "world-contact-kit",
+        "soft-respawn-kit"
+      ],
+      "reconstructionRecipe": "engine.n.worldContact.resolve({ operationId: \"contact:1\", body, sample }); engine.n.softRespawn.recover({ operationId: \"respawn:1\", subjectId, reason })",
+      "semanticBehavior": "Restored by world-contact-kit, soft-respawn-kit.",
+      "stateAndLifecycle": "Manifest-owned JSON-portable state with validated snapshot/load/reset and exact-once operation receipts.",
+      "proofStatus": "implemented-and-proven",
+      "restoration": {
+        "sourceSha256": "ad6f7324b3e9ae4c2048198ada08458b5a5d25f320599cb0fe04ad89841fe84a",
+        "lineage": [
+          "I",
+          "K",
+          "S",
+          "X"
+        ],
+        "newAtoms": [
+          {
+            "kitId": "world-contact-kit",
+            "domainPath": "n:simulation:physics:world-contact",
+            "packageSubpath": "nexusengine/domains/simulation/physics/world-contact",
+            "factory": "createWorldContactKit",
+            "engineApi": "engine.n.worldContact",
+            "sourceModule": "src/core-domains/simulation/physics/world-contact/kits/world-contact-kit/index.js"
+          },
+          {
+            "kitId": "soft-respawn-kit",
+            "domainPath": "n:simulation:recovery:soft-respawn",
+            "packageSubpath": "nexusengine/domains/simulation/recovery/soft-respawn",
+            "factory": "createSoftRespawnKit",
+            "engineApi": "engine.n.softRespawn",
+            "sourceModule": "src/core-domains/simulation/recovery/soft-respawn/kits/soft-respawn-kit/index.js"
+          }
+        ],
+        "requiredAdapters": [
+          "locomotion-contact-response-adapter-kit"
+        ],
+        "proofReferences": [
+          "src/core-domains/simulation/tests/restored-motion-behaviors.mjs",
+          "src/core-domains/simulation/tests/restored-integration-adapters.mjs"
+        ]
+      },
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": [
+        "createPhysicsKit",
+        "createWorldPhysicsKit"
+      ]
+    },
+    {
+      "sourcePath": "tools/headless-editor/",
+      "disposition": "external-kit",
+      "targetOwner": "NexusEngine-Editor",
+      "requiredCoreAtoms": [
+        "n:composition",
+        "n:host",
+        "n:mcp",
+        "n:policy"
+      ],
+      "reconstructionRecipe": "Own editor routing, transports, workspaces, repository tools, and guided-development implementation in NexusEngine-Editor.",
+      "semanticBehavior": "Headless editor implementation and repository development tooling.",
+      "stateAndLifecycle": "The target owner must define install, duplicate-install, snapshot, load, and reset behavior before promotion.",
+      "proofStatus": "scheduled-external",
+      "sourceCommit": "a9adca5b3620f996f00860358c4864dd4bdfa6d9",
+      "publicExports": []
+    }
+  ]
+}

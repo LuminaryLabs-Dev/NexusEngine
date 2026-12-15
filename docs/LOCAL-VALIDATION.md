@@ -121,8 +121,8 @@ requirements may be removed only when the replacement is verified. Do not
 lower the publish-safety gate. Revalidate the changed source and introduced
 history before integrating the cutover commit.
 
-The 0.0.4 release runner is a historical regression, not a sufficient 0.0.5
-release test. Full release acceptance still needs all 67 work packages, all
+The candidate regression runner alone cannot qualify 0.0.5.
+Full release acceptance still needs all 67 work packages, all
 3,268 atomic actions, 461 Kit rows, actual provider/device and consumer proof,
 representative empirical benchmarks, generated documentation, and exact
 approval. The current runner deliberately fails closed on missing full provider,

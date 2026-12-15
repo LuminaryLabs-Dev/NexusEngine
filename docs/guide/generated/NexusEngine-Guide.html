@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NexusEngine Guide 0.0.4</title>
+  <title>NexusEngine Guide 0.0.5</title>
   <style>
     @page { size: Letter; margin: 0.65in 0.68in; }
     :root { --ink: #172027; --muted: #59656d; --line: #ccd4d8; --soft: #f3f6f6; --teal: #176f73; --rust: #9b432c; }
@@ -52,9 +52,9 @@
       <div class="subtitle">Core architecture, composition, integration, and migration reference</div>
     </div>
     <div class="metadata">
-      <strong>Version 0.0.4</strong><br>
+      <strong>Version 0.0.5</strong><br>
       Core registry SHA-256: a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c390df<br>
-      Guide content SHA-256: 8d949fa630c43aba794945e5bd8e7fe04ba1c7f70cc10c52c602088e0492af2d<br><br>
+      Guide content SHA-256: 2dd93454e4b69e4d163972c45adc25cfd293e516c010c7f7d94b1e07fb2bb965<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -73,7 +73,7 @@
       <li><a href="#integration-boundaries"><span>10</span>Hosts, Providers, And Adapters</a></li>
       <li><a href="#build-domain"><span>11</span>Build Projects And Targets</a></li>
       <li><a href="#testing"><span>12</span>Testing And Proof</a></li>
-      <li><a href="#migration"><span>13</span>Migrating To 0.0.4</a></li>
+      <li><a href="#migration"><span>13</span>Migrating To 0.0.5</a></li>
       <li><a href="#protokit-extraction"><span>14</span>ProtoKit Extraction</a></li>
       <li><a href="#release-operation"><span>15</span>Release And Operating Model</a></li>
       <li><a href="#domain-index"><span>16</span>Generated Domain Index</a></li>
@@ -101,13 +101,13 @@ Hosts and adapters           platform and vendor implementations
 <li>Kit authors who need to choose an owner and dependency contract.</li>
 <li>Host authors who connect browsers, renderers, storage, networks, or SDKs.</li>
 <li>Agents that inspect and plan compositions through MCP.</li>
-<li>Maintainers migrating code to the <code>0.0.4</code> semantic Domain model.</li>
+<li>Maintainers migrating code to the <code>0.0.5</code> semantic Domain model.</li>
 </ul>
 <h2>Reading Paths</h2>
 <p><strong>Build something:</strong> read First Runtime, Domains And Atomic Kits, then Composition And Recipes.</p>
 <p><strong>Integrate a platform:</strong> read Registries And Security, then Hosts, Providers, And Adapters.</p>
 <p><strong>Use an agent:</strong> read Composition And Recipes, then MCP Agent Workflow.</p>
-<p><strong>Maintain Core:</strong> read State, Lifecycle, And Idempotence, Testing And Proof, and Migrating To 0.0.4.</p>
+<p><strong>Maintain Core:</strong> read State, Lifecycle, And Idempotence, Testing And Proof, and Migrating To 0.0.5.</p>
 <h2>The Non-Negotiable Boundary</h2>
 <p>A Core atom has one responsibility, is product-neutral, installs idempotently, owns explicit state, supports snapshot and reset, isolates nondeterminism, and has direct proof. If any requirement is unknown, the behavior remains outside Core until proved.</p>
 <p>This fail-closed rule keeps Core small enough to understand and flexible enough to compose.</p>
@@ -1172,7 +1172,7 @@ their requested capabilities are supported. OpenXR and QuickJS-NG source comes
 from exact commits with verified archive SHA-256 values. A native target is
 <code>package-proven</code> only after its target compiler and package validator succeed.
 The release requires Linux Android XR and Windows PCVR package jobs; runtime and
-headset execution remain separate <code>hardware: false</code> evidence for <code>0.0.4</code>.
+headset execution remain separate <code>hardware: false</code> evidence.
 Every Web artifact also contains <code>nexusengine-build-diagnostics.json</code> with its
 exact plan, registry, target, closure, source, Engine dependency, and linker
 identity for a product diagnostic view.</p>
@@ -1246,8 +1246,8 @@ migration checks.</p>
 
     <article class="chapter" id="migration">
       <div class="chapter-kicker">Guide chapter</div>
-      <h1>Migrating To 0.0.4</h1>
-<p><code>0.0.4</code> is a hard semantic cutover. Old paths and root symbols are removed in the same change as their replacements. There are no runtime forwarding exports.</p>
+      <h1>Migrating To 0.0.5</h1>
+<p>The package and runtime report the 0.0.5 development version. Existing data formats and independent Kit versions remain unchanged.</p>
 <h2>Import Strategy</h2>
 <p>Keep root imports for bootstrap and runtime contracts. Import Domain factories and atoms from generated semantic subpaths.</p>
 <pre><code class="language-js">import { createEngine } from &quot;nexusengine&quot;;
@@ -19004,8 +19004,8 @@ npm pack --dry-run --json
 
     <article class="chapter" id="restored-behavior-migration">
       <div class="chapter-kicker">Generated reference</div>
-      <h1>NexusEngine 0.0.4 Restored Behaviors</h1>
-<p>This guide is generated from <code>0.0.4-restored-behaviors.json</code>. It is a hard migration: no root forwarding exports and no legacy snapshot coercion.</p>
+      <h1>NexusEngine Restored Behaviors</h1>
+<p>This guide is generated from <code>restored-behaviors.json</code>. It is a hard migration: no root forwarding exports and no legacy snapshot coercion.</p>
 <ul>
 <li>Historical modules: <strong>26</strong></li>
 <li>Restored behavior atoms: <strong>27</strong></li>
@@ -20106,7 +20106,7 @@ engine.n.worldContact.resolve({ operationId: &quot;contact:1&quot;, body, sample
 
     <article class="chapter" id="root-migration-map">
       <div class="chapter-kicker">Generated reference</div>
-      <h1>NexusEngine 0.0.4 Root Module Dispositions</h1>
+      <h1>NexusEngine Root Module Dispositions</h1>
 <p>Source commit: <code>a9adca5b3620f996f00860358c4864dd4bdfa6d9</code></p>
 <p>This is a hard cutover. Removed modules are not forwarded. Sources marked core-restored now use manifest-owned semantic subpaths; all other rows name their external owner or replacement.</p>
 <h2>Removed Exports From Retained Modules</h2>

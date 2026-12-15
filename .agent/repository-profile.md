@@ -4,7 +4,7 @@
 
 - Repository: `LuminaryLabs-Dev/NexusEngine`
 - Package: `nexusengine`
-- Package metadata version: `0.0.4`
+- Package metadata version: `0.0.5`
 - Runtime: ESM, Node.js 18 or later
 - Default branch: `main`
 - Visibility: public

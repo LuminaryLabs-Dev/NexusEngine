@@ -17,7 +17,7 @@ Hosts and adapters           platform and vendor implementations
 - Kit authors who need to choose an owner and dependency contract.
 - Host authors who connect browsers, renderers, storage, networks, or SDKs.
 - Agents that inspect and plan compositions through MCP.
-- Maintainers migrating code to the `0.0.4` semantic Domain model.
+- Maintainers migrating code to the `0.0.5` semantic Domain model.
 
 ## Reading Paths
 
@@ -27,7 +27,7 @@ Hosts and adapters           platform and vendor implementations
 
 **Use an agent:** read Composition And Recipes, then MCP Agent Workflow.
 
-**Maintain Core:** read State, Lifecycle, And Idempotence, Testing And Proof, and Migrating To 0.0.4.
+**Maintain Core:** read State, Lifecycle, And Idempotence, Testing And Proof, and Migrating To 0.0.5.
 
 ## The Non-Negotiable Boundary
 

@@ -1,6 +1,6 @@
 # facility-economy-adapter-kit
 
-This file is generated from the Core manifest and the 0.0.4 restoration ledger. Do not edit it directly.
+This file is generated from the Core manifest and the restoration ledger. Do not edit it directly.
 
 - Kind: `adapter-kit`
 - Domain: `n:simulation:operations:facility`

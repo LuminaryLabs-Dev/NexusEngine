@@ -1,8 +1,8 @@
 {
   "schema": "nexusengine.guide-book-state/1",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "registryHash": "a80fc5a90eb316141d7755949082ccf3ba5f16bcc8a421f3f436a538e4c390df",
-  "contentHash": "sha256:8d949fa630c43aba794945e5bd8e7fe04ba1c7f70cc10c52c602088e0492af2d",
+  "contentHash": "sha256:2dd93454e4b69e4d163972c45adc25cfd293e516c010c7f7d94b1e07fb2bb965",
   "chapters": [
     {
       "id": "start-here",
@@ -10,7 +10,7 @@
       "source": "docs/guide/chapters/01-start-here.md",
       "googleDocTab": "01 Start Here",
       "generated": false,
-      "contentHash": "sha256:fa6425d0841137940db804604800d4118406b6db92e801a68f63df5fe9f0aa0c"
+      "contentHash": "sha256:0f5522593b20fda839ed7e2abf92b745c2b6bda5a79b37338c6c09bd330aa7ee"
     },
     {
       "id": "mental-model",
@@ -90,7 +90,7 @@
       "source": "docs/guide/building/README.md",
       "googleDocTab": "10 Build Domain",
       "generated": false,
-      "contentHash": "sha256:ec38f6186ffef6627e08597d5c079753e7ccb556003ae14421ca7cb97d065732"
+      "contentHash": "sha256:3255c3dd0d15392076c49082937d3523a99c0e4b73e9fbc7b80d30b3d47d9b23"
     },
     {
       "id": "testing",
@@ -102,11 +102,11 @@
     },
     {
       "id": "migration",
-      "title": "Migrating To 0.0.4",
-      "source": "docs/guide/chapters/11-migration-0.0.4.md",
+      "title": "Migrating To 0.0.5",
+      "source": "docs/guide/chapters/11-migration-0.0.5.md",
       "googleDocTab": "11 Migration",
       "generated": false,
-      "contentHash": "sha256:3b505b2831728b0a7f4144b7ca9b75a99614d3a3c9ea9d15977579f4cf1e24d3"
+      "contentHash": "sha256:719228c874d69ed6c3247249d3f9fb3c93dd28c2d5d84d6153861112212dce60"
     },
     {
       "id": "protokit-extraction",
@@ -159,18 +159,18 @@
     {
       "id": "restored-behavior-migration",
       "title": "Generated Restored Behavior Migration",
-      "source": "docs/migrations/0.0.4-restored-behaviors.md",
+      "source": "docs/migrations/restored-behaviors.md",
       "googleDocTab": "E Restored Behaviors",
       "generated": true,
-      "contentHash": "sha256:56c7e40467a3d62c33b0a4d6148bdf1c0a3bf9783867358be598fa2268eb48fd"
+      "contentHash": "sha256:038a1746a33efe1eb4cde881010c3ac5f4490b56d7008d9aee82082dc9966929"
     },
     {
       "id": "root-migration-map",
       "title": "Generated Root Migration Map",
-      "source": "docs/migrations/0.0.4-root-module-dispositions.md",
+      "source": "docs/migrations/root-module-dispositions.md",
       "googleDocTab": "F Migration Map",
       "generated": true,
-      "contentHash": "sha256:a9ee9b730186d0a6338fd0f01ffb0536ac3304d5dfe3f22d2f0a6631d0dcf06a"
+      "contentHash": "sha256:394f535ab23a66475804d7381da36fc98ed1d80ec8384ff271b4862f74cf161e"
     },
     {
       "id": "extraction-summary",

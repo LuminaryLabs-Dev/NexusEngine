@@ -118,11 +118,11 @@ assert.doesNotMatch(
 );
 
 const restoration = JSON.parse(await readFile(
-  path.join(root, "docs", "migrations", "0.0.4-restored-behaviors.json"),
+  path.join(root, "docs", "migrations", "restored-behaviors.json"),
   "utf8"
 ));
 const dispositions = JSON.parse(await readFile(
-  path.join(root, "docs", "migrations", "0.0.4-root-module-dispositions.json"),
+  path.join(root, "docs", "migrations", "root-module-dispositions.json"),
   "utf8"
 ));
 assert.equal(restoration.schema, "nexusengine.restored-behaviors/1");
@@ -151,12 +151,12 @@ assert.deepEqual(
 const docsRouter = await readFile(path.join(root, "docs", "README.md"), "utf8");
 assert.match(
   docsRouter,
-  /migrations\/0\.0\.4-restored-behaviors\.md/,
+  /migrations\/restored-behaviors\.md/,
   "Documentation router is missing the restored behavior migration."
 );
 
 const candidateAudit = JSON.parse(await readFile(
-  path.join(root, "docs", "audits", "0.0.4-post-restoration-core-candidate-audit.json"),
+  path.join(root, ".agent", "archive", "0.0.4", "docs", "audits", "0.0.4-post-restoration-core-candidate-audit.json"),
   "utf8"
 ));
 assert.equal(candidateAudit.schema, "nexusengine.post-restoration-core-candidate-audit/1");

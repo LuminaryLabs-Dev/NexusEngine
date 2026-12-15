@@ -138,7 +138,7 @@ subresource residency; an eviction invalidates dependent Material validation
 and cache use without mutating Material state. Providers still own GPU binding
 objects and execution, while Material owns authored surface meaning.
 
-The `0.0.4` restoration ledger is an active ownership contract. Its 26
+The restoration ledger is an active ownership contract. Its 26
 historical modules map to 27 corrected atoms, nine optional integration
 adapters, and six data recipes. Do not reintroduce old root exports, historical
 aliases, implicit adapter effects, or legacy snapshot coercion. Do not classify

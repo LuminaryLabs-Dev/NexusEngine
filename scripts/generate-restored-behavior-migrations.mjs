@@ -9,8 +9,8 @@ import { CORE_DOMAIN_CATALOG } from "../src/core-domains/catalog.js";
 import { createEngineRegistrySnapshot } from "../src/core-domains/composition/kits/composition-registry-kit/registry.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const sourcePath = path.join(root, "docs", "migrations", "0.0.4-restored-behaviors.json");
-const markdownPath = path.join(root, "docs", "migrations", "0.0.4-restored-behaviors.md");
+const sourcePath = path.join(root, "docs", "migrations", "restored-behaviors.json");
+const markdownPath = path.join(root, "docs", "migrations", "restored-behaviors.md");
 const check = process.argv.includes("--check");
 const document = JSON.parse(fs.readFileSync(sourcePath, "utf8"));
 const rootExported = new Set(document.historicalRootExportedSources);
@@ -105,9 +105,9 @@ assert.deepEqual([...document.recipes].sort(), registry.recipes.map((recipe) => 
 verifyHistory();
 
 const lines = [
-  "# NexusEngine 0.0.4 Restored Behaviors",
+  "# NexusEngine Restored Behaviors",
   "",
-  "This guide is generated from `0.0.4-restored-behaviors.json`. It is a hard migration: no root forwarding exports and no legacy snapshot coercion.",
+  "This guide is generated from `restored-behaviors.json`. It is a hard migration: no root forwarding exports and no legacy snapshot coercion.",
   "",
   `- Historical modules: **${document.counts.historicalModules}**`,
   `- Restored behavior atoms: **${document.counts.behaviorAtoms}**`,
@@ -199,7 +199,7 @@ function kitReadme(kit, context) {
   return [
     `# ${kit.id}`,
     "",
-    "This file is generated from the Core manifest and the 0.0.4 restoration ledger. Do not edit it directly.",
+    "This file is generated from the Core manifest and the restoration ledger. Do not edit it directly.",
     "",
     `- Kind: \`${kit.kind}\``,
     `- Domain: \`${kit.domainPath}\``,
@@ -229,7 +229,7 @@ const outputs = new Map([[markdownPath, markdown]]);
 for (const record of document.records) {
   for (const atom of record.newAtoms) {
     const kit = kitById.get(atom.kitId);
-    outputs.set(path.join(root, path.dirname(atom.sourceModule), "README.md"), kitReadme(kit, `Restores behavior from \`${record.sourcePath}\` at \`${document.history.S.commit}\`; see \`docs/migrations/0.0.4-restored-behaviors.md\`.`));
+    outputs.set(path.join(root, path.dirname(atom.sourceModule), "README.md"), kitReadme(kit, `Restores behavior from \`${record.sourcePath}\` at \`${document.history.S.commit}\`; see \`docs/migrations/restored-behaviors.md\`.`));
   }
 }
 for (const adapter of document.adapters) {

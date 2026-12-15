@@ -34,12 +34,12 @@ const manifest = {
   recipes: registry.recipes
 };
 
-const outputPath = resolve(root, "docs", "DSK_MANIFEST_0.0.4.json");
+const outputPath = resolve(root, "docs", "DSK_MANIFEST_0.0.5.json");
 const contents = `${JSON.stringify(manifest, null, 2)}\n`;
 
 if (check) {
   if (!existsSync(outputPath) || readFileSync(outputPath, "utf8") !== contents) {
-    throw new Error("Generated file drift: docs/DSK_MANIFEST_0.0.4.json");
+    throw new Error("Generated file drift: docs/DSK_MANIFEST_0.0.5.json");
   }
   console.log(`Checked ${outputPath}`);
 } else {

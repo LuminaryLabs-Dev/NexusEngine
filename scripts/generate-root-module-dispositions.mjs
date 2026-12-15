@@ -4,9 +4,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const jsonPath = path.join(root, "docs", "migrations", "0.0.4-root-module-dispositions.json");
-const markdownPath = path.join(root, "docs", "migrations", "0.0.4-root-module-dispositions.md");
-const restorationLedgerPath = path.join(root, "docs", "migrations", "0.0.4-restored-behaviors.json");
+const jsonPath = path.join(root, "docs", "migrations", "root-module-dispositions.json");
+const markdownPath = path.join(root, "docs", "migrations", "root-module-dispositions.md");
+const restorationLedgerPath = path.join(root, "docs", "migrations", "restored-behaviors.json");
 const ownershipPath = path.join(root, "docs", "KIT-OWNERSHIP.json");
 const sourceCommit = "a9adca5b3620f996f00860358c4864dd4bdfa6d9";
 const allowedDispositions = new Set([
@@ -188,7 +188,7 @@ const document = {
 };
 
 const markdown = [
-  "# NexusEngine 0.0.4 Root Module Dispositions",
+  "# NexusEngine Root Module Dispositions",
   "",
   `Source commit: \`${sourceCommit}\``,
   "",

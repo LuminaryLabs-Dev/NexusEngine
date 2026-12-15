@@ -85,7 +85,7 @@ guide indexes, MCP records, and registry SHA-256.
 
 ## Restored Universal Behavior
 
-The `0.0.4` restoration ledger maps 26 historical source modules to 27 atomic
+The restoration ledger maps 26 historical source modules to 27 atomic
 Core behaviors. World Physics was the overloaded source and is split into World
 Contact and Soft Respawn. All restored atoms are explicit installs under their
 semantic owners; none are bootstrap defaults or root exports.
@@ -96,7 +96,7 @@ are registry data, not new state owners. Authored presets, tuning, product
 rules, and complete scenarios remain outside Core.
 
 The canonical mapping is
-[`docs/migrations/0.0.4-restored-behaviors.json`](migrations/0.0.4-restored-behaviors.json).
+[`docs/migrations/restored-behaviors.json`](migrations/restored-behaviors.json).
 Its generated Markdown is included in the Guide and exposed chapter-by-chapter
 through MCP resources.
 

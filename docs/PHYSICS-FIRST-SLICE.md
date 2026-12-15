@@ -1,6 +1,6 @@
 # Physics first-slice Core changes
 
-This development milestone keeps package version `0.0.4`. It supplies the small
+This development milestone keeps package version `0.0.5`. It supplies the small
 missing Core connections required by the external Physics-to-render candidate;
 it does not complete the original 0.0.5 matrix.
 

@@ -61,7 +61,7 @@ npm run boundaries:check
 | Command | Evidence |
 | --- | --- |
 | `npm test` | Complete Core smoke suite |
-| `npm run test:release` | Historical 0.0.4 release regression suite |
+| `npm run test:release` | 0.0.5 candidate regression suite |
 | `npm run ownership:generate` | Source-derived Kit ownership ledger |
 | `npm run release:manifest` | Current DSK release manifest |
 | `npm run docs:check` | Active versus historical documentation classification |
@@ -95,8 +95,7 @@ suite is necessary evidence but is not proof that a release exists.
 
 ## Current Limitations
 
-- No npm publication, Git tag, or GitHub release for `0.0.4` was verified
-  during the 2026-08-01 documentation review.
+- The 0.0.5 development candidate has no publication approval from local checks.
 - Android XR and PCVR are package-proven for this release only after their
   applicable exact-candidate package proof passes; hosted checks remain required until the validated cutover. Runtime and headset proof remain separate.
 - No incident-response procedure, support channel, or release timetable is

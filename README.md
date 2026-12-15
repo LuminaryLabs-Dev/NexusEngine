@@ -9,7 +9,7 @@ targets, artifacts, and proof without entering the application runtime graph.
 
 ## Physics queries
 
-The [query migration table](docs/guide/chapters/11-migration-0.0.4.md#physics-queries-on-the-005-development-branch)
+The [query migration table](docs/guide/chapters/11-migration-0.0.5.md#physics-queries-on-the-005-development-branch)
 lists the eleven public imports, request fields, filtering rules and MCP
 discovery route. Run `node tests/core-domains/core-physics-queries.mjs`
 to verify the local or installed public APIs.
@@ -260,7 +260,7 @@ execute a queue, compile shaders, or render a frame.
 
 ## Restored Core Behaviors
 
-`0.0.4` restores the reusable semantics from 26 removed source modules as 27
+Core restores the reusable semantics from 26 removed source modules as 27
 manifest-owned atoms. The historical World Physics module is intentionally
 split into World Contact and Soft Respawn. Navigation, terrain, water, spatial
 scale, motion, economy, operations, requests, hazards, progression, and the
@@ -269,7 +269,7 @@ subpaths; none return as root exports.
 
 Nine optional adapter Kits connect otherwise independent atoms, and six
 composition recipes describe useful combinations without creating hidden state
-owners. See the [restored behavior migration](docs/migrations/0.0.4-restored-behaviors.md)
+owners. See the [restored behavior migration](docs/migrations/restored-behaviors.md)
 for exact old exports, corrected defects, new imports, adapters, and proof.
 
 ## Composition And MCP
@@ -291,14 +291,10 @@ providers, resolves immutable trusted sources, supplies transactional
 snapshot/restore behavior, and requires exact-plan approval for mutation. An
 applied runtime continues when MCP disconnects.
 
-## Breaking Cutover
+## Migration
 
-`0.0.4` removes old root symbols, `n:core-*` identifiers, Core Kit subpaths,
-concrete runtime hosts/providers, authored game behavior, and forwarding
-exports. Reusable historical primitives return only as corrected semantic
-atoms. Use the [Domain migration](docs/migrations/0.0.4-domain-cutover.md),
-[restored behavior migration](docs/migrations/0.0.4-restored-behaviors.md), and
-[Build migration](docs/migrations/0.0.4-build-domain.md).
+See the [current migration guide](docs/guide/chapters/11-migration-0.0.5.md)
+and [restored behavior reference](docs/migrations/restored-behaviors.md).
 
 ## Validation
 
@@ -321,14 +317,14 @@ See [Operations](docs/OPERATIONS.md) for expected evidence.
 
 ## Project Status
 
-- Package metadata version: `0.0.4`
+- Package metadata version: `0.0.5`
 - Runtime: ESM on Node.js 18 or later
 - API status: release candidate under active proof
 - License: MIT
 - Publication: no npm publication, Git tag, GitHub Release, deployment, or
-  immutable `0.0.4` branch is implied by local validation
+  immutable `0.0.5` branch is implied by local validation
 
-See [CHANGELOG.md](CHANGELOG.md), [RELEASE_0.0.4.md](RELEASE_0.0.4.md), and
+See [CHANGELOG.md](CHANGELOG.md), [RELEASE_0.0.5.md](RELEASE_0.0.5.md), and
 [Security](SECURITY.md) for current boundaries.
 
 Native and hybrid host builds: [Build host guide](docs/BUILD-NATIVE-HOST.md).
