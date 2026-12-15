@@ -9,6 +9,18 @@ export function solveJointRow(input, { position, velocityA, velocityB, inverseA,
   if (![position, velocityA, velocityB, inverseA, inverseB, step, inverse, speed].every(Number.isFinite)
       || inverseA < 0 || inverseB < 0 || step <= 0) throw new RangeError("Invalid projected joint state");
   const angular = p.mode === "angular";
+  const impulse = projectJointImpulse(type, p, position, speed, inverse, step);
+  const measurement = { [angular ? "torque" : "force"]: Math.abs(impulse) / step, tickId: tickId ?? 0 };
+  const evaluation = evaluateConstraintBreak(breakPolicy, measurement);
+  const nextA = velocityA - inverseA * impulse;
+  const nextB = velocityB + inverseB * impulse;
+  if (![nextA, nextB].every(Number.isFinite)) throw new RangeError("Joint velocity overflow");
+  return { velocityA: nextA, velocityB: nextB, impulse, evaluation };
+}
+
+// Speed excludes this row's accumulated impulse. Return the new total.
+export function projectJointImpulse(type, p, position, speed, inverse, step) {
+  const angular = p.mode === "angular";
   const cap = (angular ? p.maxTorque : p.maxForce) * step;
   let requested;
   switch (type) {
@@ -36,11 +48,5 @@ export function solveJointRow(input, { position, velocityA, velocityB, inverseA,
   }
   if (!Number.isFinite(requested)) throw new RangeError("Joint impulse overflow");
   const bounded = type === "motor" || type === "drive";
-  const impulse = !inverse ? 0 : bounded ? Math.max(-cap, Math.min(cap, requested)) : requested;
-  const measurement = { [angular ? "torque" : "force"]: Math.abs(impulse) / step, tickId: tickId ?? 0 };
-  const evaluation = evaluateConstraintBreak(breakPolicy, measurement);
-  const nextA = velocityA - inverseA * impulse;
-  const nextB = velocityB + inverseB * impulse;
-  if (![nextA, nextB].every(Number.isFinite)) throw new RangeError("Joint velocity overflow");
-  return { velocityA: nextA, velocityB: nextB, impulse, evaluation };
+  return !inverse ? 0 : bounded ? Math.max(-cap, Math.min(cap, requested)) : requested;
 }

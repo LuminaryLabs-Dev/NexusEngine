@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1298,
+    "manifestOwnedInternalModules": 1299,
     "manifestProvenPublicAtoms": 537,
     "optionalProviderModules": 52,
     "rootContractModules": 32,
-    "sourceModules": 1919,
+    "sourceModules": 1920,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -29569,6 +29569,10 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "alignment",
+        "angularError",
+        "inverse",
+        "product",
         "solveJoint"
       ],
       "responsibility": null,
@@ -29606,7 +29610,8 @@
         "createSolverConvergenceKit",
         "createSolverIterationKit",
         "createStabilizationKit",
-        "physicsSolverSubdomainManifest"
+        "physicsSolverSubdomainManifest",
+        "solveCoupled"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -29624,6 +29629,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "projectJointImpulse",
         "solveJointRow"
       ],
       "responsibility": null,
@@ -29663,7 +29669,9 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-physics-linear-solver.mjs"
+          "tests/core-domains/core-physics-linear-solver.mjs",
+          "tests/core-domains/core-physics-mixed-solver.mjs",
+          "tests/core-domains/core-physics-mixed-step-integration.mjs"
         ],
         "status": "proven"
       },
@@ -29707,7 +29715,9 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-physics-linear-solver.mjs"
+          "tests/core-domains/core-physics-linear-solver.mjs",
+          "tests/core-domains/core-physics-mixed-solver.mjs",
+          "tests/core-domains/core-physics-mixed-step-integration.mjs"
         ],
         "status": "proven"
       },
@@ -29751,7 +29761,9 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-physics-linear-solver.mjs"
+          "tests/core-domains/core-physics-linear-solver.mjs",
+          "tests/core-domains/core-physics-mixed-solver.mjs",
+          "tests/core-domains/core-physics-mixed-step-integration.mjs"
         ],
         "status": "proven"
       },
@@ -29795,14 +29807,16 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-physics-linear-solver.mjs"
+          "tests/core-domains/core-physics-linear-solver.mjs",
+          "tests/core-domains/core-physics-mixed-solver.mjs",
+          "tests/core-domains/core-physics-mixed-step-integration.mjs"
         ],
         "status": "proven"
       },
       "publicExports": [
         "createFixedStepSolverKit"
       ],
-      "responsibility": "Integrate a bounded fixed-step batch of linear velocities.",
+      "responsibility": "Integrate fixed steps and solve coupled contact and joint islands.",
       "reviewStatus": "manifest-proven-public-atom"
     },
     {
@@ -29839,7 +29853,9 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-physics-linear-solver.mjs"
+          "tests/core-domains/core-physics-linear-solver.mjs",
+          "tests/core-domains/core-physics-mixed-solver.mjs",
+          "tests/core-domains/core-physics-mixed-step-integration.mjs"
         ],
         "status": "proven"
       },
@@ -29883,7 +29899,9 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-physics-linear-solver.mjs"
+          "tests/core-domains/core-physics-linear-solver.mjs",
+          "tests/core-domains/core-physics-mixed-solver.mjs",
+          "tests/core-domains/core-physics-mixed-step-integration.mjs"
         ],
         "status": "proven"
       },
@@ -29927,7 +29945,9 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-physics-linear-solver.mjs"
+          "tests/core-domains/core-physics-linear-solver.mjs",
+          "tests/core-domains/core-physics-mixed-solver.mjs",
+          "tests/core-domains/core-physics-mixed-step-integration.mjs"
         ],
         "status": "proven"
       },
@@ -29971,7 +29991,9 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-physics-linear-solver.mjs"
+          "tests/core-domains/core-physics-linear-solver.mjs",
+          "tests/core-domains/core-physics-mixed-solver.mjs",
+          "tests/core-domains/core-physics-mixed-step-integration.mjs"
         ],
         "status": "proven"
       },
@@ -30015,7 +30037,9 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-physics-linear-solver.mjs"
+          "tests/core-domains/core-physics-linear-solver.mjs",
+          "tests/core-domains/core-physics-mixed-solver.mjs",
+          "tests/core-domains/core-physics-mixed-step-integration.mjs"
         ],
         "status": "proven"
       },
@@ -30059,7 +30083,9 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-physics-linear-solver.mjs"
+          "tests/core-domains/core-physics-linear-solver.mjs",
+          "tests/core-domains/core-physics-mixed-solver.mjs",
+          "tests/core-domains/core-physics-mixed-step-integration.mjs"
         ],
         "status": "proven"
       },
@@ -30103,7 +30129,9 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-physics-linear-solver.mjs"
+          "tests/core-domains/core-physics-linear-solver.mjs",
+          "tests/core-domains/core-physics-mixed-solver.mjs",
+          "tests/core-domains/core-physics-mixed-step-integration.mjs"
         ],
         "status": "proven"
       },
@@ -30147,7 +30175,9 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-physics-linear-solver.mjs"
+          "tests/core-domains/core-physics-linear-solver.mjs",
+          "tests/core-domains/core-physics-mixed-solver.mjs",
+          "tests/core-domains/core-physics-mixed-step-integration.mjs"
         ],
         "status": "proven"
       },
@@ -30191,7 +30221,9 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-physics-linear-solver.mjs"
+          "tests/core-domains/core-physics-linear-solver.mjs",
+          "tests/core-domains/core-physics-mixed-solver.mjs",
+          "tests/core-domains/core-physics-mixed-step-integration.mjs"
         ],
         "status": "proven"
       },
@@ -30221,14 +30253,34 @@
         "fixedStepSolver",
         "frictionSolver",
         "impulseSolver",
+        "integrateSolverBody",
         "islandSolver",
         "normalizeSolverBody",
         "positionalCorrection",
+        "prepareContact",
         "restitutionSolver",
         "sequentialImpulse",
         "solverConvergence",
         "solverIteration",
         "stabilization"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:physics",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/physics/solver/mixed-step.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "solveCoupled"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -52042,7 +52094,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a246",
+  "registrySha256": "96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973eb1",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

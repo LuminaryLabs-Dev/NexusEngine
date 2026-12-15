@@ -21,7 +21,7 @@ export const suites = Object.freeze({
     node('local-validation-self-test', '--test', 'tests/local-validation-runner.mjs'),
   ],
   physics: [
-    ...['canonical-domain-contract-smoke','domain-smoke','body-smoke','shape-smoke','collider-smoke','detection-smoke','constraints-descriptors','constraints-registry','constraints-integration','constraints-public','streaming-smoke'].map(n => test('physics-'+n, cd+'core-physics-'+n+'.mjs')),
+    ...['canonical-domain-contract-smoke','domain-smoke','body-smoke','shape-smoke','collider-smoke','detection-smoke','constraints-descriptors','constraints-registry','constraints-integration','constraints-public','linear-solver','coupled-joint','mixed-solver','mixed-step-integration','streaming-smoke'].map(n => test('physics-'+n, cd+'core-physics-'+n+'.mjs')),
     test('physics-foundations', cd+'core-physics-foundations-integration.mjs'),
     test('five-package-public-surface', cd+'core-0.0.5-five-goal-public-surface-smoke.mjs'),
     npm('physics-streaming-transactions', 'test:physics:streaming'),

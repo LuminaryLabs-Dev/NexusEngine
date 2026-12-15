@@ -2,12 +2,12 @@ import { domainNode, atomicKit } from "../../manifest-input.js";
 
 const domainPath = "n:physics:solver";
 const requires = ["n:physics", "physics:contact-manifold", "physics:body-registry", "physics:material", "physics:distance-constraint"];
-const proofReferences = ["tests/core-domains/core-physics-linear-solver.mjs"];
+const proofReferences = ["tests/core-domains/core-physics-linear-solver.mjs", "tests/core-domains/core-physics-mixed-solver.mjs", "tests/core-domains/core-physics-mixed-step-integration.mjs"];
 
 export const PHYSICS_SOLVER_KIT_MANIFESTS = Object.freeze([
   atomicKit({
     id: "fixed-step-solver-kit", domainPath, apiName: "physicsFixedStepSolver", requires,
-    responsibility: "Integrate a bounded fixed-step batch of linear velocities.",
+    responsibility: "Integrate fixed steps and solve coupled contact and joint islands.",
     provides: ["n:physics:solver", "physics:fixed-step-solver"], proofReferences,
     module: "./src/core-domains/physics/solver/kits/fixed-step-solver-kit/index.js",
     exportName: "createFixedStepSolverKit", publicSubpath: "./domains/physics/solver/fixed-step-solver"

@@ -116,3 +116,5 @@ export function solveJoint(input,{bodyA,bodyB,step,tickId=0,iterations=16}) {
     impulse, angularImpulse, evaluation
   };
 }
+
+export { alignment, product, inverse, angularError };

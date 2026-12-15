@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:physics`
 - Status: `stable-candidate`
-- Registry SHA-256: `0130c3d91637b5392975ba777845ab6f12c3ad119b5f0684fcb85a7e395aaa63`
+- Registry SHA-256: `96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973eb1`
 - Public entry: `nexusengine/domains/physics`
 
 ## Responsibility
@@ -126,7 +126,7 @@ Own the canonical backend-neutral Physics boundary and compose its atomic capabi
 | `sensor-enter-kit` | `nexusengine/domains/physics/contact/sensor-enter` | Select enter transitions for sensor pairs. |
 | `sensor-stay-kit` | `nexusengine/domains/physics/contact/sensor-stay` | Select stay transitions for sensor pairs. |
 | `sensor-exit-kit` | `nexusengine/domains/physics/contact/sensor-exit` | Select exit transitions for sensor pairs. |
-| `fixed-step-solver-kit` | `nexusengine/domains/physics/solver/fixed-step-solver` | Integrate a bounded fixed-step batch of linear velocities. |
+| `fixed-step-solver-kit` | `nexusengine/domains/physics/solver/fixed-step-solver` | Integrate fixed steps and solve coupled contact and joint islands. |
 | `accumulator-kit` | `nexusengine/domains/physics/solver/accumulator` | Partition elapsed time into ticks, remainder and dropped time. |
 | `solver-iteration-kit` | `nexusengine/domains/physics/solver/solver-iteration` | Check iteration budgets. |
 | `island-solver-kit` | `nexusengine/domains/physics/solver/island-solver` | Partition connected dynamic bodies without joining through static anchors. |

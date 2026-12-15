@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.5`<br>
-Core registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a246`<br>
-Guide content SHA-256: `6f058c187cb1c3a5038bf6f1c7e14f5ca107663b88bd39d243f9f131a434d3ab`
+Core registry SHA-256: `96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973eb1`<br>
+Guide content SHA-256: `0b9e2286efdd3f5d1056bacd74c131dd7ba80d769343441f6170cf81441d4068`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1433,7 +1433,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a246`
+Registry SHA-256: `96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973eb1`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1669,7 +1669,7 @@ Registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a
 
 # Core Dependency Table
 
-Registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a246`
+Registry SHA-256: `96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973eb1`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1909,7 +1909,7 @@ Registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a246`
+Registry SHA-256: `96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973eb1`
 
 ## Domains
 
@@ -2401,7 +2401,7 @@ Registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a
 | `sensor-enter-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/sensor-enter` | Select enter transitions for sensor pairs. |
 | `sensor-stay-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/sensor-stay` | Select stay transitions for sensor pairs. |
 | `sensor-exit-kit` | `n:physics:contact` | `nexusengine/domains/physics/contact/sensor-exit` | Select exit transitions for sensor pairs. |
-| `fixed-step-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/fixed-step-solver` | Integrate a bounded fixed-step batch of linear velocities. |
+| `fixed-step-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/fixed-step-solver` | Integrate fixed steps and solve coupled contact and joint islands. |
 | `accumulator-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/accumulator` | Partition elapsed time into ticks, remainder and dropped time. |
 | `solver-iteration-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/solver-iteration` | Check iteration budgets. |
 | `island-solver-kit` | `n:physics:solver` | `nexusengine/domains/physics/solver/island-solver` | Partition connected dynamic bodies without joining through static anchors. |
@@ -2693,11 +2693,11 @@ Registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a246`
+Registry SHA-256: `96faf0d3c9fcc73f6386e91afff52842e10fa4a17c92cf58db52999d20973eb1`
 
-- Source modules: 1919
+- Source modules: 1920
 - Manifest-proven public atoms: 537
-- Manifest-owned internal modules: 1298
+- Manifest-owned internal modules: 1299
 - Root contract modules: 32
 - Optional provider modules: 52
 - Unreviewed modules: 0
@@ -3859,6 +3859,7 @@ Registry SHA-256: `616952dd5700a91d809b712ddfd1a06a9b47f6205c4970d1e0b25fd16df4a
 | `src/core-domains/physics/solver/kits/solver-iteration-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/solver/kits/stabilization-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/solver/linear-solver.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/solver/mixed-step.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/solver/solver-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/surfaces/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/surfaces/kits/buoyancy-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |

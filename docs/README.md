@@ -48,6 +48,7 @@ The modular source for the guide is `guide/book.json` plus
 - [0.0.5 Physics Contact](migrations/0.0.5-physics-contact.md)
 - [0.0.5 Physics Surfaces](migrations/0.0.5-physics-surfaces.md)
 - [0.0.5 Physics Constraints (development candidate)](migrations/0.0.5-physics-constraints.md)
+- [0.0.5 Coupled Physics Solver](migrations/0.0.5-physics-solver.md)
 - [Migration to 0.0.5](guide/chapters/11-migration-0.0.5.md)
 - [Restored Behaviors](migrations/restored-behaviors.md)
 - [Root Module Dispositions](migrations/root-module-dispositions.md)

@@ -46,3 +46,4 @@ export function createPhysicsSolverDomain(config = {}) {
     createSolverConvergenceKit(config.solverConvergence)
   ];
 }
+export { solveCoupled } from "./mixed-step.js";

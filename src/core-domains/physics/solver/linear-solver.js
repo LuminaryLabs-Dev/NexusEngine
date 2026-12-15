@@ -226,4 +226,4 @@ export function advanceSpherePair(first,second,{shapeA,shapeB,step,friction=0,re
   }
   return {a,b,impulse,timeOfImpact:hit.intersects ? time : null};
 }
-export { body as normalizeSolverBody };
+export { body as normalizeSolverBody, integrate as integrateSolverBody, prepare as prepareContact };
