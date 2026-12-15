@@ -1,6 +1,22 @@
 # 0.0.5 release matrix reconciliation
 
-## December 15 development review
+## M02 Core Solver, December 15
+
+The [Core review](../../evidence/2026-12-15-m02-core/review.json) covers
+91 of 91 Solver actions on `63322b368365db2320aa50613b60b9de3bb6d7f5`.
+Three reviewers checked all seven gates on 13 Kits. The two composition
+checks used a checked host running the installed Core solver. The same
+package passed all documentation and consumer checks. The release policy,
+acceptance text, provider requirements and dependency edges are unchanged.
+
+The Solver rollup reports its own completed actions. Its master dependency
+on Constraints remains open. M01 retains 213 of 231 actions. Native
+cone-twist, spring, limit, motor, drive and automatic breaking still need
+separate backend evidence. No native integration or release is approved.
+The retirement of an external repository does not transfer those obligations
+to Core or waive them.
+
+## Earlier December 15 development review (historical)
 
 The [M01 and M02 review](../../evidence/2026-12-15-m01-m02/review.json) covers 322 actions. M01 has 213 of 231 and M02 has 85 of 91. The native slider passed. Six provider gates and two dependent solver composition gates remain blocked. Their 16 dependent actions are pending. The projected profile passed bounded tests. Verify native cone-twist, spring, limit, motor, drive and per-joint break reactions. Rerun affected composition gates and their documentation and package dependents.
 

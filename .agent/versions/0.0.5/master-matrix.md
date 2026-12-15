@@ -13,11 +13,11 @@ This is a deterministic strong-model execution projection over the detailed matr
 - Executable work packages: 67
 - Detailed nodes represented exactly once: 3343
 - Detailed atomic nodes covered exactly once: 3268
-- Completed packages: 20
-- Active packages: 2
+- Completed packages: 21
+- Active packages: 1
 - Pending packages: 45
-- Dependency-ready packages: 6
-- Detailed matrix SHA-256: `446715a5f7d18b0c859a5335f01e35e1db42c9c2c7e3d1acb16df18f79c17c52`
+- Dependency-ready packages: 8
+- Detailed matrix SHA-256: `0a69e1563f51512b727e915481817f903b62d427bf707ce10711019f6b863e38`
 
 ## Execution Contract
 
@@ -31,6 +31,8 @@ This is a deterministic strong-model execution projection over the detailed matr
 ## Current Eligible Packages
 
 - `n:physics/constraints`: in_progress, 84 detailed actions
+- `n:physics/integration`: pending, 49 detailed actions
+- `n:physics/execution`: pending, 56 detailed actions
 - `n:render/geometry`: pending, 63 detailed actions
 - `n:render/lighting`: pending, 84 detailed actions
 - `n:render/pipeline`: pending, 112 detailed actions
@@ -61,7 +63,7 @@ This is a deterministic strong-model execution projection over the detailed matr
 | `n:physics/material` | 42 | completed | 1 |
 | `n:physics/detection` | 77 | completed | 2 |
 | `n:physics/contact` | 84 | completed | 1 |
-| `n:physics/solver` | 91 | in_progress | 4 |
+| `n:physics/solver` | 91 | completed | 4 |
 | `n:physics/constraints` | 84 | in_progress | 1 |
 | `n:physics/articulation` | 56 | pending | 3 |
 | `n:physics/surfaces` | 63 | completed | 3 |

@@ -14,18 +14,35 @@ approval. Preserve the unrelated `.agent/target.md`.
 - Milestone 03 source/evidence base: `e964a4dc6921053acd465468f47fdce00b6110de` (historical).
 - Development branch `0.0.5` was created from `main` at `ab9870ee5497183e70c8605f3baaa22d9db5b3c9`.
 - Package and runtime metadata identify the `0.0.5` development candidate. The regression runner retains its historical filename.
-- Recorded master completion: 20 of 67, 47 remaining.
-- Recorded atomic completion: 1,474 of 3,268, 1,794 remaining.
-- Qualified Kit rows: 206 of 461. Constraints has 18 actions open and Solver has six.
+- Recorded master completion: 21 of 67, 46 remaining.
+- Recorded atomic completion: 1,480 of 3,268, 1,788 remaining.
+- Qualified Kit rows: 208 of 461. Constraints has 18 actions open.
 - The historical 2026-10-27 hosted run 40434054848 passed its 137-smoke-test
   suite, including the existing Constraints suites. This is not current-SHA
   proof. Earlier Collider/Constraints strict-catalog failure records are
   historical, not current executable results.
 - The old sanitized snapshot does not clear the current tree or candidate.
 
-## December 13 audit at 85bac075
+## M02 Core Solver, December 15
 
-The [M01 and M02 review](../../evidence/2026-12-15-m01-m02/review.json) covers 322 actions. M01 has 213 of 231 and M02 has 85 of 91. The native slider passed. Six provider gates and two dependent solver composition gates remain blocked. Their 16 dependent actions are pending. The projected profile passed bounded tests. Verify native cone-twist, spring, limit, motor, drive and per-joint break reactions. Rerun affected composition gates and their documentation and package dependents.
+The [Core review](../../evidence/2026-12-15-m02-core/review.json) covers
+91 of 91 Solver actions on `63322b368365db2320aa50613b60b9de3bb6d7f5`.
+Three reviewers checked all seven gates on 13 Kits. The two composition
+checks used a checked host running the installed Core solver. The same
+package passed all documentation and consumer checks. The release policy,
+acceptance text, provider requirements and dependency edges are unchanged.
+
+The Solver rollup reports its own completed actions. Its master dependency
+on Constraints remains open. M01 retains 213 of 231 actions. Native
+cone-twist, spring, limit, motor, drive and automatic breaking still need
+separate backend evidence. No native integration or release is approved.
+The retirement of an external repository does not transfer those obligations
+to Core or waive them.
+
+## Historical work
+
+The [earlier M01 and M02 review](../../evidence/2026-12-15-m01-m02/review.json)
+records the previous 85 Solver passes and native limitations.
 
 ## Historical scoped Constraints repair
 

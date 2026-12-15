@@ -1,0 +1,740 @@
+{
+  "scope": "M02 Core Solver only. The checked host executes the installed Core solver. Separate native bindings, M01 Constraints and release gates remain open.",
+  "sourceCommit": "63322b368365db2320aa50613b60b9de3bb6d7f5",
+  "baseline": "517c8b4f73fbca492436672e6aa8c5f9a7344049",
+  "packageSha256": "58aef42140db2defd79c0d4432bb0f4a33679ed461b1a5c7122f026faf924077",
+  "proofPolicy": "Independent reviews apply to this implementation commit. Exact-commit receipts must be rerun for subsequent commits. Original requirements, dependencies and historical evidence remain in the matrix.",
+  "checks": {
+    "physics": 21,
+    "logSha256": "cef8815335eb9a4695542a8cd18b4978d7086460cd4c6341e47eb551a4e84125",
+    "packageFiles": 2714,
+    "coupledGrid": {
+      "accepted": 953,
+      "rejectedAndRolledBack": 7,
+      "iterationLimit": 48,
+      "tolerance": 1e-10,
+      "conflicts": [
+        "5cone-twist",
+        "29cone-twist",
+        "65cone-twist",
+        "65fixed",
+        "77cone-twist",
+        "89cone-twist",
+        "89fixed"
+      ],
+      "minimumConflictGap": 6.03379824522344,
+      "independentChecks": 14223,
+      "maximumIndependentError": 9.918377230633268e-11
+    },
+    "additionalExploration": {
+      "pass": 2620,
+      "unresolved": 841,
+      "improved": 635,
+      "regressed": 0,
+      "shifted": 0,
+      "flipped": 0,
+      "errors": 0
+    },
+    "explorationLimit": "The 841 previously unsuccessful cases still fail the bounded solve. They are not classified as infeasible.",
+    "simulationLog": [
+      "Mixed step 600 ticks at 120 Hz, checkpoint 300, reversed input and rollback a60a6204aae974ecf1b2ebec15630671701d07c6dd1761c82d5214677fb51c0d",
+      "Mixed stack and chain, 120000 ticks at 120 Hz {",
+      "  penetration: 0,",
+      "  separation: 1.9183864539567723e-12,",
+      "  angle: 0,",
+      "  residual: 5.551115123125783e-17",
+      "}"
+    ],
+    "checkedHost": "All 65 missing provider-token cases, 13 protected registration collisions and 15 rollback injections behaved as expected. Used Core joint reactions under core-coupled-joint-impulse.",
+    "reproduce": [
+      "npm run validate:physics",
+      "node tests/core-domains/core-physics-solver-tick.mjs --benchmark",
+      "node .agent/versions/0.0.5/tools/generate-master-matrix.mjs --check"
+    ]
+  },
+  "timing": {
+    "scope": "Public Engine ticks using compact sequence metadata, receipt events, prepared links and refreshed plane contacts. Each scene uses 300 warmup ticks and five 1,200-tick blocks. Milliseconds, pooled p95, default Node flags. Tail spikes can exceed a frame. No rendering or external backends.",
+    "environment": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "node": "v24.24.0",
+      "platform": "linux",
+      "flags": []
+    },
+    "benchmarkSha256": "63ae423ddecd6286ef638db343fe687233e05812d8135eaf2b1fe75677fe601e",
+    "scenes": [
+      {
+        "count": 32,
+        "mixed": false,
+        "seed": 33421,
+        "step": 0.008333333333333333,
+        "ticks": 6000,
+        "p50": 0.29540499999984604,
+        "p95": 0.5485950000002049,
+        "p99": 1.3759509999999864,
+        "blockP95": [
+          0.7679659999998876,
+          0.5665019999999004,
+          0.46179499999971085,
+          0.5349849999997787,
+          0.5145339999999123
+        ]
+      },
+      {
+        "count": 32,
+        "mixed": true,
+        "seed": 33421,
+        "step": 0.008333333333333333,
+        "ticks": 6000,
+        "p50": 0.338448999999855,
+        "p95": 0.863589999999931,
+        "p99": 2.1289029999998093,
+        "blockP95": [
+          1.4802880000002006,
+          0.6212649999997666,
+          0.5543440000001283,
+          0.6464420000002065,
+          1.1311719999994239
+        ]
+      },
+      {
+        "count": 128,
+        "mixed": false,
+        "seed": 33421,
+        "step": 0.008333333333333333,
+        "ticks": 6000,
+        "p50": 0.6849500000007538,
+        "p95": 1.1571309999999357,
+        "p99": 2.648616000000402,
+        "blockP95": [
+          1.3224600000003193,
+          1.760097999998834,
+          1.005762999999206,
+          1.3291300000000774,
+          0.9711510000015551
+        ]
+      },
+      {
+        "count": 128,
+        "mixed": true,
+        "seed": 33421,
+        "step": 0.008333333333333333,
+        "ticks": 6000,
+        "p50": 0.7911599999988539,
+        "p95": 1.8624029999991762,
+        "p99": 4.313430999998673,
+        "blockP95": [
+          1.495058999998946,
+          1.3244829999985086,
+          2.229064000001017,
+          1.484292999997706,
+          2.4181289999978617
+        ]
+      },
+      {
+        "count": 512,
+        "mixed": false,
+        "seed": 33421,
+        "step": 0.008333333333333333,
+        "ticks": 6000,
+        "p50": 1.9142100000026403,
+        "p95": 3.801449999999022,
+        "p99": 13.598014999999577,
+        "blockP95": [
+          3.89854700000069,
+          3.46205899999768,
+          3.5878989999982878,
+          4.149784000001091,
+          3.933879000003799
+        ]
+      },
+      {
+        "count": 512,
+        "mixed": true,
+        "seed": 33421,
+        "step": 0.008333333333333333,
+        "ticks": 6000,
+        "p50": 2.7047400000010384,
+        "p95": 4.9755629999999655,
+        "p99": 14.372006000005058,
+        "blockP95": [
+          4.291407000004256,
+          5.617613000002166,
+          5.630111000005854,
+          4.90992499999993,
+          4.840433999997913
+        ]
+      }
+    ]
+  },
+  "reviews": {
+    "gates": {
+      "artifact": "gates.json",
+      "sha256": "63ee6cae86955daae9e0b2ba34f9a9081b7a0a45c7d86eaeeecdbf48ff08422c",
+      "validator": "m02-independent-core-solver-cildr",
+      "reviewer": "/root/review_gates",
+      "requirements": 65
+    },
+    "numerics": {
+      "artifact": "numerics.json",
+      "sha256": "2b1b9ce711be491686b1690c34c2f3da3b2b20fde03fda1ea3d66259f0abcdcc",
+      "validator": "core-solver-public-numerics",
+      "reviewer": "review_numerics",
+      "requirements": 13
+    },
+    "composition": {
+      "artifact": "composition.json",
+      "sha256": "468a4ae5f724c36367ea38b8f82c56ae73be0495d412eb6434a761571af45f69",
+      "validator": "M02 independent installed Core composition",
+      "reviewer": "review_integration",
+      "requirements": 13
+    }
+  },
+  "requirements": {
+    "goal-kit-n-physics-solver-accumulator-kit-c": {
+      "gate": "C",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked atomic ownership in the catalog, runtime and ownership ledger. Partition elapsed time into ticks, remainder and dropped time. The public physicsAccumulator contract exposes solve. Required and provided tokens agree with the Solver domain."
+    },
+    "goal-kit-n-physics-solver-accumulator-kit-d": {
+      "gate": "D",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked nexusengine/domains/physics/solver/accumulator and physicsAccumulator against the installed DSK, generated Core catalog, ownership ledger, exports, API and Guide entries, MCP list and explanation with all five dependencies, and the linked Solver migration, whose installed example executed with one tick and zero final vertical speed. Matched registry f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb."
+    },
+    "goal-kit-n-physics-solver-accumulator-kit-g": {
+      "gate": "G",
+      "result": "passed",
+      "review": "composition",
+      "observation": "3.25 time quanta at limit one dropped two with .25 left. Portable checked provider stepped one quantum per Engine tick."
+    },
+    "goal-kit-n-physics-solver-accumulator-kit-i": {
+      "gate": "I",
+      "result": "passed",
+      "review": "gates",
+      "observation": "0.75 s split into four 0.125 s ticks and 0.25 s dropped. A full-tick remainder was rejected. Invalid inputs did not mutate state, arguments or replay. The Core boundary check passed."
+    },
+    "goal-kit-n-physics-solver-accumulator-kit-l": {
+      "gate": "L",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Installed createAccumulatorKit twice, retained the host API, rejected two changed-config retries, reset and restored JSON snapshots twice on isolated hosts. Checked input, output and snapshot separation, malformed snapshots, raw mutation rejection and repeated operation equality."
+    },
+    "goal-kit-n-physics-solver-accumulator-kit-p": {
+      "gate": "P",
+      "result": "passed",
+      "review": "numerics",
+      "observation": "Fractional carry, overflow and dropped-time accounting over a range of limits"
+    },
+    "goal-kit-n-physics-solver-accumulator-kit-r": {
+      "gate": "R",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Imported createAccumulatorKit from nexusengine/domains/physics/solver/accumulator in a locked offline consumer. Rejected its private import. Two packs matched byte for byte, 2714 payloads matched Git blobs, 19 Solver source SHA-256 digests matched the catalog. Locked transitive dependency integrity matched the source lock."
+    },
+    "goal-kit-n-physics-solver-constraint-solver-kit-c": {
+      "gate": "C",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked atomic ownership in the catalog, runtime and ownership ledger. Project distance, scalar and coupled pair constraints with break measurements. The public physicsConstraintSolver contract exposes solve, solveRow, solveJoint. Required and provided tokens agree with the Solver domain."
+    },
+    "goal-kit-n-physics-solver-constraint-solver-kit-d": {
+      "gate": "D",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked nexusengine/domains/physics/solver/constraint-solver and physicsConstraintSolver against the installed DSK, generated Core catalog, ownership ledger, exports, API and Guide entries, MCP list and explanation with all five dependencies, and the linked Solver migration, whose installed example executed with one tick and zero final vertical speed. Matched registry f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb."
+    },
+    "goal-kit-n-physics-solver-constraint-solver-kit-g": {
+      "gate": "G",
+      "result": "passed",
+      "review": "composition",
+      "observation": "Joint and isolated projection agree for fixed link under impact. Checked cone-twist, spring, limit, motor, drive and automatic breaks. Equality and no-contact controls. Mutating ball-socket and fixed impulses did not affect later solves."
+    },
+    "goal-kit-n-physics-solver-constraint-solver-kit-i": {
+      "gate": "I",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Inverse weights 1 and 3 split a distance correction into displacements of -1 m and +3 m. Infinite distance rejected. Checked independent fixed and ball joint responses, detached angular result and scalar motor cap. Invalid inputs did not mutate state, arguments or replay. The Core boundary check passed."
+    },
+    "goal-kit-n-physics-solver-constraint-solver-kit-l": {
+      "gate": "L",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Installed createConstraintSolverKit twice, retained the host API, rejected two changed-config retries, reset and restored JSON snapshots twice on isolated hosts. Checked input, output and snapshot separation, malformed snapshots, raw mutation rejection and repeated operation equality."
+    },
+    "goal-kit-n-physics-solver-constraint-solver-kit-p": {
+      "gate": "P",
+      "result": "passed",
+      "review": "numerics",
+      "observation": "Inverse-mass distance, fixed joint equality, motor and drive exact force and torque threshold at the cap"
+    },
+    "goal-kit-n-physics-solver-constraint-solver-kit-r": {
+      "gate": "R",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Imported createConstraintSolverKit from nexusengine/domains/physics/solver/constraint-solver in a locked offline consumer. Rejected its private import. Two packs matched byte for byte, 2714 payloads matched Git blobs, 19 Solver source SHA-256 digests matched the catalog. Locked transitive dependency integrity matched the source lock."
+    },
+    "goal-kit-n-physics-solver-contact-resolution-kit-c": {
+      "gate": "C",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked atomic ownership in the catalog, runtime and ownership ledger. Resolve normal and friction impulses between two bodies. The public physicsContactResolution contract exposes solve. Required and provided tokens agree with the Solver domain."
+    },
+    "goal-kit-n-physics-solver-contact-resolution-kit-d": {
+      "gate": "D",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked nexusengine/domains/physics/solver/contact-resolution and physicsContactResolution against the installed DSK, generated Core catalog, ownership ledger, exports, API and Guide entries, MCP list and explanation with all five dependencies, and the linked Solver migration, whose installed example executed with one tick and zero final vertical speed. Matched registry f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb."
+    },
+    "goal-kit-n-physics-solver-contact-resolution-kit-g": {
+      "gate": "G",
+      "result": "passed",
+      "review": "composition",
+      "observation": "Resolved an actual overlapping sphere manifold with material-derived friction and restitution. Compared a second time in the checked provider."
+    },
+    "goal-kit-n-physics-solver-contact-resolution-kit-i": {
+      "gate": "I",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Restitution 0.25 changed -4 m/s to +1 m/s with impulse 5. Zero normal rejected. Invalid inputs did not mutate state, arguments or replay. The Core boundary check passed."
+    },
+    "goal-kit-n-physics-solver-contact-resolution-kit-l": {
+      "gate": "L",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Installed createContactResolutionKit twice, retained the host API, rejected two changed-config retries, reset and restored JSON snapshots twice on isolated hosts. Checked input, output and snapshot separation, malformed snapshots, raw mutation rejection and repeated operation equality."
+    },
+    "goal-kit-n-physics-solver-contact-resolution-kit-p": {
+      "gate": "P",
+      "result": "passed",
+      "review": "numerics",
+      "observation": "Eccentric contact gives the expected normal impulse, spin, and restitution. Separating motion stays unchanged."
+    },
+    "goal-kit-n-physics-solver-contact-resolution-kit-r": {
+      "gate": "R",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Imported createContactResolutionKit from nexusengine/domains/physics/solver/contact-resolution in a locked offline consumer. Rejected its private import. Two packs matched byte for byte, 2714 payloads matched Git blobs, 19 Solver source SHA-256 digests matched the catalog. Locked transitive dependency integrity matched the source lock."
+    },
+    "goal-kit-n-physics-solver-fixed-step-solver-kit-c": {
+      "gate": "C",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked atomic ownership in the catalog, runtime and ownership ledger. Integrate fixed steps and solve coupled contact and joint islands. The public physicsFixedStepSolver contract exposes solve, prepareCoupled, solveCoupled, advanceSpherePair. Required and provided tokens agree with the Solver domain."
+    },
+    "goal-kit-n-physics-solver-fixed-step-solver-kit-d": {
+      "gate": "D",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked nexusengine/domains/physics/solver/fixed-step-solver and physicsFixedStepSolver against the installed DSK, generated Core catalog, ownership ledger, exports, API and Guide entries, MCP list and explanation with all five dependencies, and the linked Solver migration, whose installed example executed with one tick and zero final vertical speed. Matched registry f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb."
+    },
+    "goal-kit-n-physics-solver-fixed-step-solver-kit-g": {
+      "gate": "G",
+      "result": "passed",
+      "review": "composition",
+      "observation": "Checked coupled impulses, public Engine ticks, prepared/direct identity, rejection of bad events or reactions, body/registry/lifecycle rollback, restore and reversed replay."
+    },
+    "goal-kit-n-physics-solver-fixed-step-solver-kit-i": {
+      "gate": "I",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Three 120 Hz substeps moved the body by -0.1 m. Negative timestep rejected. Checked sphere impact, coupled response, detached public impulses, prepared descriptors and repeated break isolation. Invalid inputs did not mutate state, arguments or replay. The Core boundary check passed."
+    },
+    "goal-kit-n-physics-solver-fixed-step-solver-kit-l": {
+      "gate": "L",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Installed createFixedStepSolverKit twice, retained the host API, rejected two changed-config retries, reset and restored JSON snapshots twice on isolated hosts. Checked input, output and snapshot separation, malformed snapshots, raw mutation rejection and repeated operation equality."
+    },
+    "goal-kit-n-physics-solver-fixed-step-solver-kit-p": {
+      "gate": "P",
+      "result": "passed",
+      "review": "numerics",
+      "observation": "Bounded clocks, detached callback states, nonconvergence with atomic rollback on tick 2, deterministic replay"
+    },
+    "goal-kit-n-physics-solver-fixed-step-solver-kit-r": {
+      "gate": "R",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Imported createFixedStepSolverKit from nexusengine/domains/physics/solver/fixed-step-solver in a locked offline consumer. Rejected its private import. Two packs matched byte for byte, 2714 payloads matched Git blobs, 19 Solver source SHA-256 digests matched the catalog. Locked transitive dependency integrity matched the source lock."
+    },
+    "goal-kit-n-physics-solver-friction-solver-kit-c": {
+      "gate": "C",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked atomic ownership in the catalog, runtime and ownership ledger. Clamp tangential impulses to the Coulomb bound. The public physicsFrictionSolver contract exposes solve. Required and provided tokens agree with the Solver domain."
+    },
+    "goal-kit-n-physics-solver-friction-solver-kit-d": {
+      "gate": "D",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked nexusengine/domains/physics/solver/friction-solver and physicsFrictionSolver against the installed DSK, generated Core catalog, ownership ledger, exports, API and Guide entries, MCP list and explanation with all five dependencies, and the linked Solver migration, whose installed example executed with one tick and zero final vertical speed. Matched registry f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb."
+    },
+    "goal-kit-n-physics-solver-friction-solver-kit-g": {
+      "gate": "G",
+      "result": "passed",
+      "review": "composition",
+      "observation": "Material-derived Coulomb cap produced 1.5 N s and the expected post-impact horizontal speed. Verified zero drag on the checked provider support."
+    },
+    "goal-kit-n-physics-solver-friction-solver-kit-i": {
+      "gate": "I",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Tangential demand of 9 clamped to 0.5. Negative friction rejected. Invalid inputs did not mutate state, arguments or replay. The Core boundary check passed."
+    },
+    "goal-kit-n-physics-solver-friction-solver-kit-l": {
+      "gate": "L",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Installed createFrictionSolverKit twice, retained the host API, rejected two changed-config retries, reset and restored JSON snapshots twice on isolated hosts. Checked input, output and snapshot separation, malformed snapshots, raw mutation rejection and repeated operation equality."
+    },
+    "goal-kit-n-physics-solver-friction-solver-kit-p": {
+      "gate": "P",
+      "result": "passed",
+      "review": "numerics",
+      "observation": "Requested tangential impulse is bounded by the product of friction and normal impulse"
+    },
+    "goal-kit-n-physics-solver-friction-solver-kit-r": {
+      "gate": "R",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Imported createFrictionSolverKit from nexusengine/domains/physics/solver/friction-solver in a locked offline consumer. Rejected its private import. Two packs matched byte for byte, 2714 payloads matched Git blobs, 19 Solver source SHA-256 digests matched the catalog. Locked transitive dependency integrity matched the source lock."
+    },
+    "goal-kit-n-physics-solver-impulse-solver-kit-c": {
+      "gate": "C",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked atomic ownership in the catalog, runtime and ownership ledger. Apply equal and opposite linear impulses. The public physicsImpulseSolver contract exposes solve. Required and provided tokens agree with the Solver domain."
+    },
+    "goal-kit-n-physics-solver-impulse-solver-kit-d": {
+      "gate": "D",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked nexusengine/domains/physics/solver/impulse-solver and physicsImpulseSolver against the installed DSK, generated Core catalog, ownership ledger, exports, API and Guide entries, MCP list and explanation with all five dependencies, and the linked Solver migration, whose installed example executed with one tick and zero final vertical speed. Matched registry f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb."
+    },
+    "goal-kit-n-physics-solver-impulse-solver-kit-g": {
+      "gate": "G",
+      "result": "passed",
+      "review": "composition",
+      "observation": "Applied 6 N s vertical and -1.5 N s tangential impulses to 2 kg. Registry-based collision probes matched the stand-alone pair response."
+    },
+    "goal-kit-n-physics-solver-impulse-solver-kit-i": {
+      "gate": "I",
+      "result": "passed",
+      "review": "gates",
+      "observation": "An impulse of 2 changed velocities by -2 and +6 for inverse masses 1 and 3. Nonfinite impulse rejected. Invalid inputs did not mutate state, arguments or replay. The Core boundary check passed."
+    },
+    "goal-kit-n-physics-solver-impulse-solver-kit-l": {
+      "gate": "L",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Installed createImpulseSolverKit twice, retained the host API, rejected two changed-config retries, reset and restored JSON snapshots twice on isolated hosts. Checked input, output and snapshot separation, malformed snapshots, raw mutation rejection and repeated operation equality."
+    },
+    "goal-kit-n-physics-solver-impulse-solver-kit-p": {
+      "gate": "P",
+      "result": "passed",
+      "review": "numerics",
+      "observation": "Paired impulse conserves unequal-mass momentum and leaves a fixed endpoint unchanged"
+    },
+    "goal-kit-n-physics-solver-impulse-solver-kit-r": {
+      "gate": "R",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Imported createImpulseSolverKit from nexusengine/domains/physics/solver/impulse-solver in a locked offline consumer. Rejected its private import. Two packs matched byte for byte, 2714 payloads matched Git blobs, 19 Solver source SHA-256 digests matched the catalog. Locked transitive dependency integrity matched the source lock."
+    },
+    "goal-kit-n-physics-solver-island-solver-kit-c": {
+      "gate": "C",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked atomic ownership in the catalog, runtime and ownership ledger. Partition connected dynamic bodies without joining through static anchors. The public physicsIslandSolver contract exposes solve. Required and provided tokens agree with the Solver domain."
+    },
+    "goal-kit-n-physics-solver-island-solver-kit-d": {
+      "gate": "D",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked nexusengine/domains/physics/solver/island-solver and physicsIslandSolver against the installed DSK, generated Core catalog, ownership ledger, exports, API and Guide entries, MCP list and explanation with all five dependencies, and the linked Solver migration, whose installed example executed with one tick and zero final vertical speed. Matched registry f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb."
+    },
+    "goal-kit-n-physics-solver-island-solver-kit-g": {
+      "gate": "G",
+      "result": "passed",
+      "review": "composition",
+      "observation": "Two moving bodies remained separate against one static support. Checked public partition against mixed topology before and after link breaks."
+    },
+    "goal-kit-n-physics-solver-island-solver-kit-i": {
+      "gate": "I",
+      "result": "passed",
+      "review": "gates",
+      "observation": "A shared fixed anchor left the connected pair and singleton independent. Out-of-range body rejected. Invalid inputs did not mutate state, arguments or replay. The Core boundary check passed."
+    },
+    "goal-kit-n-physics-solver-island-solver-kit-l": {
+      "gate": "L",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Installed createIslandSolverKit twice, retained the host API, rejected two changed-config retries, reset and restored JSON snapshots twice on isolated hosts. Checked input, output and snapshot separation, malformed snapshots, raw mutation rejection and repeated operation equality."
+    },
+    "goal-kit-n-physics-solver-island-solver-kit-p": {
+      "gate": "P",
+      "result": "passed",
+      "review": "numerics",
+      "observation": "Shared static anchors stay separate while off-axis contacts couple both sides of a pinned rotor"
+    },
+    "goal-kit-n-physics-solver-island-solver-kit-r": {
+      "gate": "R",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Imported createIslandSolverKit from nexusengine/domains/physics/solver/island-solver in a locked offline consumer. Rejected its private import. Two packs matched byte for byte, 2714 payloads matched Git blobs, 19 Solver source SHA-256 digests matched the catalog. Locked transitive dependency integrity matched the source lock."
+    },
+    "goal-kit-n-physics-solver-positional-correction-kit-c": {
+      "gate": "C",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked atomic ownership in the catalog, runtime and ownership ledger. Separate penetrations in proportion to inverse mass. The public physicsPositionalCorrection contract exposes solve. Required and provided tokens agree with the Solver domain."
+    },
+    "goal-kit-n-physics-solver-positional-correction-kit-d": {
+      "gate": "D",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked nexusengine/domains/physics/solver/positional-correction and physicsPositionalCorrection against the installed DSK, generated Core catalog, ownership ledger, exports, API and Guide entries, MCP list and explanation with all five dependencies, and the linked Solver migration, whose installed example executed with one tick and zero final vertical speed. Matched registry f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb."
+    },
+    "goal-kit-n-physics-solver-positional-correction-kit-g": {
+      "gate": "G",
+      "result": "passed",
+      "review": "composition",
+      "observation": "Removed .125 m penetration against a fixed sphere, matching the configured distance target. Verified support separation inside provider."
+    },
+    "goal-kit-n-physics-solver-positional-correction-kit-i": {
+      "gate": "I",
+      "result": "passed",
+      "review": "gates",
+      "observation": "After slop, correction 0.5 m split into -0.125 m and +0.375 m. Negative slop rejected. Invalid inputs did not mutate state, arguments or replay. The Core boundary check passed."
+    },
+    "goal-kit-n-physics-solver-positional-correction-kit-l": {
+      "gate": "L",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Installed createPositionalCorrectionKit twice, retained the host API, rejected two changed-config retries, reset and restored JSON snapshots twice on isolated hosts. Checked input, output and snapshot separation, malformed snapshots, raw mutation rejection and repeated operation equality."
+    },
+    "goal-kit-n-physics-solver-positional-correction-kit-p": {
+      "gate": "P",
+      "result": "passed",
+      "review": "numerics",
+      "observation": "Remove penetration beyond slop in inverse-mass proportion with a nonunit normal"
+    },
+    "goal-kit-n-physics-solver-positional-correction-kit-r": {
+      "gate": "R",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Imported createPositionalCorrectionKit from nexusengine/domains/physics/solver/positional-correction in a locked offline consumer. Rejected its private import. Two packs matched byte for byte, 2714 payloads matched Git blobs, 19 Solver source SHA-256 digests matched the catalog. Locked transitive dependency integrity matched the source lock."
+    },
+    "goal-kit-n-physics-solver-restitution-solver-kit-c": {
+      "gate": "C",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked atomic ownership in the catalog, runtime and ownership ledger. Evaluate restitution above a closing speed threshold. The public physicsRestitutionSolver contract exposes solve. Required and provided tokens agree with the Solver domain."
+    },
+    "goal-kit-n-physics-solver-restitution-solver-kit-d": {
+      "gate": "D",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked nexusengine/domains/physics/solver/restitution-solver and physicsRestitutionSolver against the installed DSK, generated Core catalog, ownership ledger, exports, API and Guide entries, MCP list and explanation with all five dependencies, and the linked Solver migration, whose installed example executed with one tick and zero final vertical speed. Matched registry f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb."
+    },
+    "goal-kit-n-physics-solver-restitution-solver-kit-g": {
+      "gate": "G",
+      "result": "passed",
+      "review": "composition",
+      "observation": "Material-derived restitution produced 1 m/s above threshold and zero at threshold. Provider control verified inelastic support response."
+    },
+    "goal-kit-n-physics-solver-restitution-solver-kit-i": {
+      "gate": "I",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Closing speed 8 above threshold 7 gave rebound speed 3. Negative threshold rejected. Invalid inputs did not mutate state, arguments or replay. The Core boundary check passed."
+    },
+    "goal-kit-n-physics-solver-restitution-solver-kit-l": {
+      "gate": "L",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Installed createRestitutionSolverKit twice, retained the host API, rejected two changed-config retries, reset and restored JSON snapshots twice on isolated hosts. Checked input, output and snapshot separation, malformed snapshots, raw mutation rejection and repeated operation equality."
+    },
+    "goal-kit-n-physics-solver-restitution-solver-kit-p": {
+      "gate": "P",
+      "result": "passed",
+      "review": "numerics",
+      "observation": "Restitution is active only above threshold and remains in [0,1]"
+    },
+    "goal-kit-n-physics-solver-restitution-solver-kit-r": {
+      "gate": "R",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Imported createRestitutionSolverKit from nexusengine/domains/physics/solver/restitution-solver in a locked offline consumer. Rejected its private import. Two packs matched byte for byte, 2714 payloads matched Git blobs, 19 Solver source SHA-256 digests matched the catalog. Locked transitive dependency integrity matched the source lock."
+    },
+    "goal-kit-n-physics-solver-sequential-impulse-kit-c": {
+      "gate": "C",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked atomic ownership in the catalog, runtime and ownership ledger. Sweep ordered contact rows over shared body state. The public physicsSequentialImpulse contract exposes solve. Required and provided tokens agree with the Solver domain."
+    },
+    "goal-kit-n-physics-solver-sequential-impulse-kit-d": {
+      "gate": "D",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked nexusengine/domains/physics/solver/sequential-impulse and physicsSequentialImpulse against the installed DSK, generated Core catalog, ownership ledger, exports, API and Guide entries, MCP list and explanation with all five dependencies, and the linked Solver migration, whose installed example executed with one tick and zero final vertical speed. Matched registry f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb."
+    },
+    "goal-kit-n-physics-solver-sequential-impulse-kit-g": {
+      "gate": "G",
+      "result": "passed",
+      "review": "composition",
+      "observation": "Sequential sweep agreed with the material pair response and explicit impulses. Actual support contacts also matched the independent pair projection."
+    },
+    "goal-kit-n-physics-solver-sequential-impulse-kit-i": {
+      "gate": "I",
+      "result": "passed",
+      "review": "gates",
+      "observation": "One falling body came to rest with zero residual. Zero iterations rejected. Invalid inputs did not mutate state, arguments or replay. The Core boundary check passed."
+    },
+    "goal-kit-n-physics-solver-sequential-impulse-kit-l": {
+      "gate": "L",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Installed createSequentialImpulseKit twice, retained the host API, rejected two changed-config retries, reset and restored JSON snapshots twice on isolated hosts. Checked input, output and snapshot separation, malformed snapshots, raw mutation rejection and repeated operation equality."
+    },
+    "goal-kit-n-physics-solver-sequential-impulse-kit-p": {
+      "gate": "P",
+      "result": "passed",
+      "review": "numerics",
+      "observation": "Three stacked contacts fail a short budget and settle at higher iterations"
+    },
+    "goal-kit-n-physics-solver-sequential-impulse-kit-r": {
+      "gate": "R",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Imported createSequentialImpulseKit from nexusengine/domains/physics/solver/sequential-impulse in a locked offline consumer. Rejected its private import. Two packs matched byte for byte, 2714 payloads matched Git blobs, 19 Solver source SHA-256 digests matched the catalog. Locked transitive dependency integrity matched the source lock."
+    },
+    "goal-kit-n-physics-solver-solver-convergence-kit-c": {
+      "gate": "C",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked atomic ownership in the catalog, runtime and ownership ledger. Measure residual approach speeds. The public physicsSolverConvergence contract exposes solve. Required and provided tokens agree with the Solver domain."
+    },
+    "goal-kit-n-physics-solver-solver-convergence-kit-d": {
+      "gate": "D",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked nexusengine/domains/physics/solver/solver-convergence and physicsSolverConvergence against the installed DSK, generated Core catalog, ownership ledger, exports, API and Guide entries, MCP list and explanation with all five dependencies, and the linked Solver migration, whose installed example executed with one tick and zero final vertical speed. Matched registry f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb."
+    },
+    "goal-kit-n-physics-solver-solver-convergence-kit-g": {
+      "gate": "G",
+      "result": "passed",
+      "review": "composition",
+      "observation": "Independent pair discrepancy and sequential residual passed convergence. Validated all mixed islands at 1e-10 before a checked frame."
+    },
+    "goal-kit-n-physics-solver-solver-convergence-kit-i": {
+      "gate": "I",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Maximum residual 0.25 met the inclusive tolerance 0.25. Negative approach speed rejected. Invalid inputs did not mutate state, arguments or replay. The Core boundary check passed."
+    },
+    "goal-kit-n-physics-solver-solver-convergence-kit-l": {
+      "gate": "L",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Installed createSolverConvergenceKit twice, retained the host API, rejected two changed-config retries, reset and restored JSON snapshots twice on isolated hosts. Checked input, output and snapshot separation, malformed snapshots, raw mutation rejection and repeated operation equality."
+    },
+    "goal-kit-n-physics-solver-solver-convergence-kit-p": {
+      "gate": "P",
+      "result": "passed",
+      "review": "numerics",
+      "observation": "Maximum residual, equality and empty input produce consistent diagnostics"
+    },
+    "goal-kit-n-physics-solver-solver-convergence-kit-r": {
+      "gate": "R",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Imported createSolverConvergenceKit from nexusengine/domains/physics/solver/solver-convergence in a locked offline consumer. Rejected its private import. Two packs matched byte for byte, 2714 payloads matched Git blobs, 19 Solver source SHA-256 digests matched the catalog. Locked transitive dependency integrity matched the source lock."
+    },
+    "goal-kit-n-physics-solver-solver-iteration-kit-c": {
+      "gate": "C",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked atomic ownership in the catalog, runtime and ownership ledger. Check iteration budgets. The public physicsSolverIteration contract exposes solve. Required and provided tokens agree with the Solver domain."
+    },
+    "goal-kit-n-physics-solver-solver-iteration-kit-d": {
+      "gate": "D",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked nexusengine/domains/physics/solver/solver-iteration and physicsSolverIteration against the installed DSK, generated Core catalog, ownership ledger, exports, API and Guide entries, MCP list and explanation with all five dependencies, and the linked Solver migration, whose installed example executed with one tick and zero final vertical speed. Matched registry f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb."
+    },
+    "goal-kit-n-physics-solver-solver-iteration-kit-g": {
+      "gate": "G",
+      "result": "passed",
+      "review": "composition",
+      "observation": "A validated 11-sweep budget drove the isolated contact sequence. A validated 48-sweep budget drove each prepared and direct coupled solve."
+    },
+    "goal-kit-n-physics-solver-solver-iteration-kit-i": {
+      "gate": "I",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Upper iteration boundary 1024 accepted. Fractional budget rejected. Invalid inputs did not mutate state, arguments or replay. The Core boundary check passed."
+    },
+    "goal-kit-n-physics-solver-solver-iteration-kit-l": {
+      "gate": "L",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Installed createSolverIterationKit twice, retained the host API, rejected two changed-config retries, reset and restored JSON snapshots twice on isolated hosts. Checked input, output and snapshot separation, malformed snapshots, raw mutation rejection and repeated operation equality."
+    },
+    "goal-kit-n-physics-solver-solver-iteration-kit-p": {
+      "gate": "P",
+      "result": "passed",
+      "review": "numerics",
+      "observation": "Integer boundaries and rejection of fractional, symbolic, null and nonfinite budgets"
+    },
+    "goal-kit-n-physics-solver-solver-iteration-kit-r": {
+      "gate": "R",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Imported createSolverIterationKit from nexusengine/domains/physics/solver/solver-iteration in a locked offline consumer. Rejected its private import. Two packs matched byte for byte, 2714 payloads matched Git blobs, 19 Solver source SHA-256 digests matched the catalog. Locked transitive dependency integrity matched the source lock."
+    },
+    "goal-kit-n-physics-solver-stabilization-kit-c": {
+      "gate": "C",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked atomic ownership in the catalog, runtime and ownership ledger. Remove small velocity noise. The public physicsStabilization contract exposes solve. Required and provided tokens agree with the Solver domain."
+    },
+    "goal-kit-n-physics-solver-stabilization-kit-d": {
+      "gate": "D",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Checked nexusengine/domains/physics/solver/stabilization and physicsStabilization against the installed DSK, generated Core catalog, ownership ledger, exports, API and Guide entries, MCP list and explanation with all five dependencies, and the linked Solver migration, whose installed example executed with one tick and zero final vertical speed. Matched registry f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb."
+    },
+    "goal-kit-n-physics-solver-stabilization-kit-g": {
+      "gate": "G",
+      "result": "passed",
+      "review": "composition",
+      "observation": "Pair and sequential response error passed through stabilization into convergence. Repeated on actual support contact rows."
+    },
+    "goal-kit-n-physics-solver-stabilization-kit-i": {
+      "gate": "I",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Velocity norm below 0.0015 was removed. Negative tolerance rejected. Invalid inputs did not mutate state, arguments or replay. The Core boundary check passed."
+    },
+    "goal-kit-n-physics-solver-stabilization-kit-l": {
+      "gate": "L",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Installed createStabilizationKit twice, retained the host API, rejected two changed-config retries, reset and restored JSON snapshots twice on isolated hosts. Checked input, output and snapshot separation, malformed snapshots, raw mutation rejection and repeated operation equality."
+    },
+    "goal-kit-n-physics-solver-stabilization-kit-p": {
+      "gate": "P",
+      "result": "passed",
+      "review": "numerics",
+      "observation": "Euclidean cutoff includes equality, preserves larger velocities and isolates returned vectors"
+    },
+    "goal-kit-n-physics-solver-stabilization-kit-r": {
+      "gate": "R",
+      "result": "passed",
+      "review": "gates",
+      "observation": "Imported createStabilizationKit from nexusengine/domains/physics/solver/stabilization in a locked offline consumer. Rejected its private import. Two packs matched byte for byte, 2714 payloads matched Git blobs, 19 Solver source SHA-256 digests matched the catalog. Locked transitive dependency integrity matched the source lock."
+    }
+  }
+}
