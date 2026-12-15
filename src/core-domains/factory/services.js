@@ -5,6 +5,20 @@ export function defineProducer(definition) {
 }
 export function createFactoryService(resolve) {
   const digest = createStateDigestService();
+  // Portable .nexus files hold the same declarative composition used by open.
+  // All operations are still supplied by the host's resolver.
+  function openDocument(text) {
+    if (typeof text !== "string" || text.length > 2_000_000)
+      throw TypeError("Expected a bounded Nexus producer document");
+    const def = JSON.parse(text, (key, value) => {
+      if (["__proto__", "prototype", "constructor", "execute"].includes(key))
+        throw TypeError("Unsupported document field " + key);
+      return value;
+    });
+    if (def?.kind !== "producer" || !Array.isArray(def.steps))
+      throw TypeError("Nexus producer required");
+    return open(def);
+  }
   function open(source) {
     const def = structuredClone(
       typeof source === "string" ? resolve(source) : source,
@@ -87,6 +101,7 @@ export function createFactoryService(resolve) {
   return Object.freeze({
     defineProducer,
     resolveProducer: resolve,
+    openDocument,
     open,
     validateProducer: (source) => open(source).identity,
     produce: (source, input) => open(source).produce(input),
