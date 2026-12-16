@@ -13,11 +13,11 @@ This is a deterministic strong-model execution projection over the detailed matr
 - Executable work packages: 67
 - Detailed nodes represented exactly once: 3343
 - Detailed atomic nodes covered exactly once: 3268
-- Completed packages: 27
-- Active packages: 2
+- Completed packages: 28
+- Active packages: 1
 - Pending packages: 38
-- Dependency-ready packages: 7
-- Detailed matrix SHA-256: `bacda3d1f02db9dd9682845b7a0ac23026a70583f222305c0ed148606b94cb45`
+- Dependency-ready packages: 9
+- Detailed matrix SHA-256: `d039090d38631fbd7a1f152a6e0a131b8ad41255ecef6ca6cf3bef9a0e90a21d`
 
 ## Execution Contract
 
@@ -31,11 +31,13 @@ This is a deterministic strong-model execution projection over the detailed matr
 ## Current Eligible Packages
 
 - `n:physics/constraints`: in_progress, 84 detailed actions
-- `n:physics/diagnostics`: in_progress, 56 detailed actions
 - `n:render/geometry`: pending, 63 detailed actions
 - `n:render/lighting`: pending, 84 detailed actions
 - `n:render/pipeline`: pending, 112 detailed actions
 - `n:render/camera`: pending, 56 detailed actions
+- `NexusEngine-Kits/n:physics/reference`: pending, 28 detailed actions
+- `NexusEngine-Kits/n:physics/rapier`: pending, 35 detailed actions
+- `NexusEngine-Kits/n:physics/physx`: pending, 35 detailed actions
 - `goal-checklist-kit-c-contract-and-ownership`: pending, 1 detailed actions
 
 ## Domain Rollup
@@ -72,7 +74,7 @@ This is a deterministic strong-model execution projection over the detailed matr
 | `n:physics/determinism` | 56 | completed | 3 |
 | `n:physics/recovery` | 35 | completed | 3 |
 | `n:physics/provider` | 42 | completed | 4 |
-| `n:physics/diagnostics` | 56 | in_progress | 3 |
+| `n:physics/diagnostics` | 56 | completed | 3 |
 | `n:render/contracts` | 49 | completed | 0 |
 | `n:render/lifecycle` | 42 | completed | 1 |
 | `n:render/device` | 63 | completed | 2 |

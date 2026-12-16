@@ -1,0 +1,66 @@
+{
+  "sourceCommit": "69f036fb4194c3df155aaadb75c2a8cbd606991f",
+  "packageSha256": "7a9cb2214e9001a53a3fa16a75cefec6ffa6a26dcc38117cdce4f8e83dc62581",
+  "run": "m03-m06-e3f7411d",
+  "scope": "Direct, composition, documentation and installed-package evidence for the Core performance profiler.",
+  "reviewModel": "gpt-6.3-astra",
+  "reasoningEffort": "medium",
+  "reports": {
+    "V5": {
+      "file": "results.json",
+      "sha256": "2bdacc3cb8adf2c7b258221eb96736303eb967ac0ac7e68f75e121219d952634"
+    },
+    "V6": {
+      "file": "results.json",
+      "sha256": "7f5a65efcc741700f23b67f1f788c0cb4e8680f7ebce2c44f0e93b4414d75aa7"
+    },
+    "R2": {
+      "file": "review.json",
+      "sha256": "c225a5092475a8216e0952ab9adcae136082f4855eb4b87c19bcd458e5c055cc"
+    }
+  },
+  "observations": {
+    "integrated": "144000 measured ticks across 24 pooled p95 passes. Worst 7.298 ms. 1668 ticks exceeded 8.33 ms. One of 120 block p95 values exceeded it at 8.494 ms for 512 bodies, two workers, projections off, first block. Overlap in 66092 of 72000 multiworker ticks. Final body/output digests match across all configurations by size and equal K. Per-step telemetry equivalence observed separately for four ticks.",
+    "original": "Primary exit 1 on both 512-body modes at p95 9.121/9.362 ms before trailing stream check. Matched control exit 0 at 4.031/5.244 ms. Only summaries and block percentiles emitted for these runs.",
+    "stability": "120000 ticks, four bodies, two workers, 120 stream/reset cycles. Last 1200 phase records retained."
+  },
+  "limitations": "The 24 complete-path pooled P95 measurements met 8.33 ms on this run. A prior run of the identical package missed nine configurations. The first isolated 512-body solver measurements also missed. These results cover diagnostic behavior and do not certify repeatable speed, external providers or release readiness.",
+  "requirements": {
+    "goal-kit-n-physics-diagnostics-physics-performance-kit-p": {
+      "validator": "V6",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed",
+      "review": "accepted",
+      "finding": "Verified 144000 raw installed complete-path samples with all 24 pooled p95 values within budget. Bad samples rejected and timings excluded from physics digests. Separate primary solver misses retained."
+    },
+    "goal-kit-n-physics-diagnostics-physics-performance-kit-g": {
+      "validator": "V6",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed",
+      "review": "accepted",
+      "finding": "Verified missing n:physics rejection, four equivalent real ticks with disabled, enabled and throwing telemetry, worker overlap and identical same-size final digests. Scoped to this integrated run."
+    },
+    "goal-kit-n-physics-diagnostics-physics-performance-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "MCP explanation, regenerated guide and exports, ownership, migration and installed diagnostics cases corroborated. Scope limits and isolated timing misses retained."
+    },
+    "goal-kit-n-physics-diagnostics-physics-performance-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Exact L archive resolved in two V5 installs and independent consumer. Installed public profiler and complete 24-scene timing matrix confirmed, including projection and worker variants."
+    }
+  }
+}
