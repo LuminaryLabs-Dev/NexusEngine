@@ -10,6 +10,10 @@ import {
   normalizeBodyReplacementCommand
 } from "./contracts.js";
 
+const idleForce=Object.freeze([0,0,0]);
+function loadVector(value) {
+  return value[0] || value[1] || value[2] ? value.slice() : idleForce;
+}
 const REQUIRES = Object.freeze([
   "n:physics",
   "physics:state-schema",
@@ -45,7 +49,7 @@ export function createBodyRegistryKit(config = {}) {
     purpose: "Own portable Physics body records and exact-once lifecycle transitions without executing a solver.",
     owns: ["body registry", "body record revisions", "exact-once body state transitions"],
     doesNotOwn: ["solver integration", "colliders", "contacts", "provider body objects", "gameplay actors"],
-    initialState: { bodies: {}, order: [], bodyRevision: 0, lastStep: null },
+    initialState: { bodies: {}, order: [], generations: {}, bodyRevision: 0, lastStep: null },
     createApi({ baseApi, engine, readState, commitStream }) {
       const normalizeBody = (input) => engine.n.physicsBodyState.normalize(input);
       const readRecord = (bodyId) => structuredClone(readState().bodies[String(bodyId)] ?? null);
@@ -70,7 +74,12 @@ export function createBodyRegistryKit(config = {}) {
         ...baseApi,
         getContract: bodyRegistryContract,
         commitStep(command) { return commitBodyStep(readState, commitStream, command); },
-        listMotion() {
+        generation(id) { return readState().generations[id] ?? null; },
+        cursor() {
+          const {bodyRevision,lastStep} = readState();
+          return {bodyRevision, stepId:lastStep?.stepId ?? -1};
+        },
+        listMotion({loads=false}={}) {
           const state = readState();
           return state.order.map(id => {
             const {body,revision} = state.bodies[id];
@@ -78,6 +87,10 @@ export function createBodyRegistryKit(config = {}) {
               position:body.pose.position.slice(),rotation:body.pose.rotation.slice(),
               velocity:body.velocity.linear.slice(),angularVelocity:body.velocity.angular.slice(),
               inverseMass:body.mass.inverseMass,inversePrincipal:body.inertia.inversePrincipal.slice(),
+              ...(loads ? {inertiaOrientation:body.inertia.orientation.slice(),
+                force:{force:loadVector(body.force.force),torque:loadVector(body.force.torque),
+                  linearImpulse:loadVector(body.force.linearImpulse),angularImpulse:loadVector(body.force.angularImpulse)},
+                damping:{linear:body.damping.linear,angular:body.damping.angular}} : {}),
               sleeping:body.sleep.sleeping,idleSeconds:body.sleep.idleSeconds};
           });
         },
@@ -99,6 +112,7 @@ export function createBodyRegistryKit(config = {}) {
             }
             const record = normalizeBodyRecord({ body: request.body, revision: 1 }, normalizeBody);
             const outcome = commitRecord(state, bodyId, record, true);
+            outcome.patch.generations = { ...state.generations, [bodyId]: outcome.patch.bodyRevision };
             outcome.result.created = true;
             return outcome;
           });
@@ -120,11 +134,14 @@ export function createBodyRegistryKit(config = {}) {
             const existing = state.bodies[request.bodyId];
             if (!existing) throw new TypeError(`Unknown Physics body ${request.bodyId}.`);
             assertRevision(existing, request.expectedRevision, `Physics body ${request.bodyId}`);
+            engine.n.physicsConstraintRegistry?.assertBodyDetachable(request.bodyId);
             const bodies = { ...state.bodies };
             delete bodies[request.bodyId];
+            const generations = { ...state.generations };
+            delete generations[request.bodyId];
             return {
               patch: {
-                bodies,
+                bodies, generations,
                 order: Object.keys(bodies).sort(),
                 bodyRevision: state.bodyRevision + 1
               },

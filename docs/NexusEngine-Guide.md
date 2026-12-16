@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.5`<br>
-Core registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb`<br>
-Guide content SHA-256: `f17ad3c59ef5b16e2954ddfafec0c725172f97fa69f7105b441e69bd568ecae6`
+Core registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b`<br>
+Guide content SHA-256: `8ad41cbce5525f7ce2fb3d0de8c47122b7aa6bdc93f82685ef0059ccbbaddd9e`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1457,7 +1457,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb`
+Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1593,6 +1593,13 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 - `n:object:vegetation:ecology`: Own deterministic vegetation suitability scoring and species selection.
 - `n:object:placement`: Own deterministic placement transforms, grounding, alignment, fit, and validation receipts.
 - `n:physics`: Own the canonical backend-neutral Physics boundary and compose its atomic capability subdomains.
+- `n:physics:diagnostics`: Report bounded evidence without feeding telemetry into solver state.
+- `n:physics:provider`: Discover and select host providers and recover compatible checkpoints.
+- `n:physics:articulation`: Resolve rig ownership, projected joint controls and inverse dynamics.
+- `n:physics:recovery`: Isolate invalid frames and apply approved recovery with stable identity.
+- `n:physics:determinism`: Record deterministic inputs, compare replay and restore participating owners.
+- `n:physics:execution`: Schedule one bounded, ordered set of mixed solver jobs per frame.
+- `n:physics:integration`: Bind World and Simulation inputs and publish committed Physics frames.
 - `n:physics:contracts`: Own portable Physics provider, state, command, event, and query boundary schemas.
 - `n:physics:lifecycle`: Own deterministic installation, startup, stepping, shutdown, reset, and snapshot orchestration contracts.
 - `n:physics:body`: Own portable provider-neutral body identity, state, mass properties, sleep state, lifecycle, and exact-once registry mutations.
@@ -1699,7 +1706,7 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 
 # Core Dependency Table
 
-Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb`
+Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1837,6 +1844,13 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `n:object:vegetation:ecology` | `n:object:vegetation` | - |
 | `n:object:placement` | `object:descriptor-contract` | - |
 | `n:physics` | `n:runtime` | - |
+| `n:physics:diagnostics` | `n:physics` | - |
+| `n:physics:provider` | `n:physics` | - |
+| `n:physics:articulation` | `n:physics` | - |
+| `n:physics:recovery` | `n:physics` | - |
+| `n:physics:determinism` | `n:physics` | - |
+| `n:physics:execution` | `n:physics` | - |
+| `n:physics:integration` | `n:physics` | - |
 | `n:physics:contracts` | `n:physics` | - |
 | `n:physics:lifecycle` | `n:physics`, `physics:command-schema`, `physics:event-schema`, `physics:provider-contract`, `physics:state-schema` | - |
 | `n:physics:body` | `n:physics`, `physics:command-schema`, `physics:event-schema`, `physics:state-schema` | - |
@@ -1945,7 +1959,7 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb`
+Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b`
 
 ## Domains
 
@@ -2085,6 +2099,13 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `n:object:vegetation:ecology` | `n:object:vegetation` | Own deterministic vegetation suitability scoring and species selection. | stable-candidate |
 | `n:object:placement` | `n:object` | Own deterministic placement transforms, grounding, alignment, fit, and validation receipts. | stable-candidate |
 | `n:physics` | - | Own the canonical backend-neutral Physics boundary and compose its atomic capability subdomains. | stable-candidate |
+| `n:physics:diagnostics` | `n:physics` | Report bounded evidence without feeding telemetry into solver state. | stable-candidate |
+| `n:physics:provider` | `n:physics` | Discover and select host providers and recover compatible checkpoints. | stable-candidate |
+| `n:physics:articulation` | `n:physics` | Resolve rig ownership, projected joint controls and inverse dynamics. | stable-candidate |
+| `n:physics:recovery` | `n:physics` | Isolate invalid frames and apply approved recovery with stable identity. | stable-candidate |
+| `n:physics:determinism` | `n:physics` | Record deterministic inputs, compare replay and restore participating owners. | stable-candidate |
+| `n:physics:execution` | `n:physics` | Schedule one bounded, ordered set of mixed solver jobs per frame. | stable-candidate |
+| `n:physics:integration` | `n:physics` | Bind World and Simulation inputs and publish committed Physics frames. | stable-candidate |
 | `n:physics:contracts` | `n:physics` | Own portable Physics provider, state, command, event, and query boundary schemas. | stable-candidate |
 | `n:physics:lifecycle` | `n:physics` | Own deterministic installation, startup, stepping, shutdown, reset, and snapshot orchestration contracts. | stable-candidate |
 | `n:physics:body` | `n:physics` | Own portable provider-neutral body identity, state, mass properties, sleep state, lifecycle, and exact-once registry mutations. | stable-candidate |
@@ -2363,6 +2384,55 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `object-meshoptimizer-shape-provider-kit` | `n:object:shape` | `nexusengine/domains/object/shape/meshoptimizer-provider` | Resolve object shape jobs through an explicitly registered meshoptimizer-compatible provider. |
 | `object-shape-fidelity-adapter-kit` | `n:object:fidelity` | `nexusengine/domains/object/adapters/shape-fidelity` | Translate qualified shape records into Object Fidelity form requests. |
 | `object-vegetation-bridge-kit` | `n:object:vegetation` | `nexusengine/domains/object/adapters/vegetation-object` | Project vegetation identities into canonical Object descriptors without owning either state. |
+| `physics-body-report-kit` | `n:physics:diagnostics` | `nexusengine/domains/physics/diagnostics/physics-body-report` | Expose filtered, detached body counts, status, revisions and motion summaries. |
+| `physics-contact-report-kit` | `n:physics:diagnostics` | `nexusengine/domains/physics/diagnostics/physics-contact-report` | Summarize active manifolds, sensors and contact transitions per tick. |
+| `physics-query-report-kit` | `n:physics:diagnostics` | `nexusengine/domains/physics/diagnostics/physics-query-report` | Report filtered hits, misses, unsupported shapes and cost without changing queries. |
+| `physics-capability-report-kit` | `n:physics:diagnostics` | `nexusengine/domains/physics/diagnostics/physics-capability-report` | Describe available, selected and missing capabilities with their origins. |
+| `physics-debug-descriptor-kit` | `n:physics:diagnostics` | `nexusengine/domains/physics/diagnostics/physics-debug-descriptor` | Emit bounded portable debug primitives for poses, proxies and constraints. |
+| `physics-error-report-kit` | `n:physics:diagnostics` | `nexusengine/domains/physics/diagnostics/physics-error-report` | Expose bounded structured errors with provenance and recovery status. |
+| `physics-performance-kit` | `n:physics:diagnostics` | `nexusengine/domains/physics/diagnostics/physics-performance` | Measure complete host latency, worker queue time, transfer, allocation and phase costs. |
+| `physics-step-report-kit` | `n:physics:diagnostics` | `nexusengine/domains/physics/diagnostics/physics-step-report` | Join tick identity, solver results, island costs, break counts and commit status. |
+| `physics-provider-capability-kit` | `n:physics:provider` | `nexusengine/domains/physics/provider/physics-provider-capability` | Reuse runtime negotiation to distinguish native, projected and unsupported behavior. |
+| `physics-provider-selection-kit` | `n:physics:provider` | `nexusengine/domains/physics/provider/physics-provider-selection` | Select deterministically by required features, version, environment and explicit preference. |
+| `physics-provider-health-kit` | `n:physics:provider` | `nexusengine/domains/physics/provider/physics-provider-health` | Report startup, ready, degraded, reset and disposed status without mutating the solver. |
+| `physics-provider-registry-kit` | `n:physics:provider` | `nexusengine/domains/physics/provider/physics-provider-registry` | Track immutable provider descriptors keyed by ID and version separately from live handles. |
+| `physics-provider-fallback-kit` | `n:physics:provider` | `nexusengine/domains/physics/provider/physics-provider-fallback` | Apply explicit reject or projected policy only at a valid transaction boundary. |
+| `articulation-tree-kit` | `n:physics:articulation` | `nexusengine/domains/physics/articulation/articulation-tree` | Build stable parent and child traversal per supported tree. |
+| `articulation-registry-kit` | `n:physics:articulation` | `nexusengine/domains/physics/articulation/articulation-registry` | Bind articulation IDs and generations to the existing body and constraint registries. |
+| `articulated-body-kit` | `n:physics:articulation` | `nexusengine/domains/physics/articulation/articulated-body` | Compile validated links into existing coupled islands. Resolve mass and inertia explicitly. |
+| `inverse-dynamics-kit` | `n:physics:articulation` | `nexusengine/domains/physics/articulation/inverse-dynamics` | Compute required joint efforts by forward kinematics and reverse force accumulation on supported trees. |
+| `joint-state-kit` | `n:physics:articulation` | `nexusengine/domains/physics/articulation/joint-state` | Derive local position, angular or linear rate and effort from committed joint frames. |
+| `joint-limit-kit` | `n:physics:articulation` | `nexusengine/domains/physics/articulation/joint-limit` | Use existing limit descriptors and projection for per-joint bounds. |
+| `joint-motor-kit` | `n:physics:articulation` | `nexusengine/domains/physics/articulation/joint-motor` | Map approved motor targets to one effort budget per joint and tick. |
+| `articulated-drive-kit` | `n:physics:articulation` | `nexusengine/domains/physics/articulation/articulated-drive` | Translate Simulation pose targets through bounded joint drives with one integration authority. |
+| `contact-recovery-kit` | `n:physics:recovery` | `nexusengine/domains/physics/recovery/contact-recovery` | Reconstruct or invalidate manifolds and proxies after restore, detach or relocation. |
+| `invalid-state-detection-kit` | `n:physics:recovery` | `nexusengine/domains/physics/recovery/invalid-state-detection` | Validate finite state, pose, topology, receipt consistency and convergence before commit. |
+| `kill-boundary-kit` | `n:physics:recovery` | `nexusengine/domains/physics/recovery/kill-boundary` | Report configured physical bounds crossings without choosing game rules. |
+| `physics-failure-receipt-kit` | `n:physics:recovery` | `nexusengine/domains/physics/recovery/physics-failure-receipt` | Return a bounded structured failure with tick, cause, ownership and restoration status. |
+| `soft-respawn-contract-kit` | `n:physics:recovery` | `nexusengine/domains/physics/recovery/soft-respawn-contract` | Offer a portable recovery request to the existing Simulation recovery service. |
+| `deterministic-math-kit` | `n:physics:determinism` | `nexusengine/domains/physics/determinism/deterministic-math` | Fix accumulation order, operation order and finite-value policy for declared targets. |
+| `deterministic-order-kit` | `n:physics:determinism` | `nexusengine/domains/physics/determinism/deterministic-order` | Define a total order over structured identities, avoiding locale-sensitive comparison. |
+| `deterministic-seed-kit` | `n:physics:determinism` | `nexusengine/domains/physics/determinism/deterministic-seed` | Use explicit seeds and stable per-world, tick and entity streams where randomness is required. |
+| `physics-state-hash-kit` | `n:physics:determinism` | `nexusengine/domains/physics/determinism/physics-state-hash` | Version a canonical encoding of authoritative state and logical events. |
+| `physics-parity-kit` | `n:physics:determinism` | `nexusengine/domains/physics/determinism/physics-parity` | Compare serial and worker timelines using state digests and field-level differences. |
+| `physics-checkpoint-kit` | `n:physics:determinism` | `nexusengine/domains/physics/determinism/physics-checkpoint` | Capture restorable state, participant revisions, cursors, provider identity and time. |
+| `physics-rollback-kit` | `n:physics:determinism` | `nexusengine/domains/physics/determinism/physics-rollback` | Restore participants in dependency order and invalidate all abandoned job attempts. |
+| `physics-replay-kit` | `n:physics:determinism` | `nexusengine/domains/physics/determinism/physics-replay` | Replay accepted inputs from the same checkpoint and content identities. |
+| `physics-command-buffer-kit` | `n:physics:execution` | `nexusengine/domains/physics/execution/physics-command-buffer` | Freeze commands by world, epoch, tick, emitter and sequence. |
+| `physics-event-buffer-kit` | `n:physics:execution` | `nexusengine/domains/physics/execution/physics-event-buffer` | Stage contact, sensor and joint transitions until the host confirms success. |
+| `physics-island-kit` | `n:physics:execution` | `nexusengine/domains/physics/execution/physics-island` | Share moving-body connectivity with the mixed solver and keep static anchors read-only. |
+| `physics-job-kit` | `n:physics:execution` | `nexusengine/domains/physics/execution/physics-job` | Describe immutable island inputs with epoch, tick, partition, topology and attempt. |
+| `physics-scheduling-kit` | `n:physics:execution` | `nexusengine/domains/physics/execution/physics-scheduling` | Plan ready work deterministically, cap queue depth and backpressure. |
+| `physics-barrier-kit` | `n:physics:execution` | `nexusengine/domains/physics/execution/physics-barrier` | Accept each current result once and commit only a complete matching set. |
+| `physics-worker-kit` | `n:physics:execution` | `nexusengine/domains/physics/execution/physics-worker` | Use the Compute worker transport for isolated solves and explicit teardown. |
+| `physics-parallel-dispatch-kit` | `n:physics:execution` | `nexusengine/domains/physics/execution/physics-parallel-dispatch` | Send independent jobs to actual workers and preserve a serial reference route. |
+| `spatial-transform-sync-kit` | `n:physics:integration` | `nexusengine/domains/physics/integration/spatial-transform-sync` | Separate scale and local rotation, compose local collider offsets and return one detached world pose per target. |
+| `object-shape-sync-kit` | `n:physics:integration` | `nexusengine/domains/physics/integration/object-shape-sync` | Resolve explicit root and part references, verify the provider and content, derive local attachment plans and reuse equivalent shape IDs. |
+| `actor-body-sync-kit` | `n:physics:integration` | `nexusengine/domains/physics/integration/actor-body-sync` | Map distinct actor, optional object and body IDs. Validate current records, status and generation on every use. |
+| `motion-intent-sync-kit` | `n:physics:integration` | `nexusengine/domains/physics/integration/motion-intent-sync` | Validate explicit IDs, sequence and target binding. Translate object vectors to arrays and sort deterministically. |
+| `world-surface-sync-kit` | `n:physics:integration` | `nexusengine/domains/physics/integration/world-surface-sync` | Use the explicit world link and frame, map normal and signed distance, select eligible support once. |
+| `terrain-collider-sync-kit` | `n:physics:integration` | `nexusengine/domains/physics/integration/terrain-collider-sync` | Plan content-keyed static shapes, place their origins once, sample the prepared triangles, reconcile owned collider and proxy records. |
+| `physics-output-state-kit` | `n:physics:integration` | `nexusengine/domains/physics/integration/physics-output-state` | Join solver, body receipt and lifecycle step, canonicalize ordering, reject mismatched revisions and keep output bounded. |
 | `physics-domain-contract-kit` | `n:physics` | `nexusengine/domains/physics/contract` | Expose the canonical backend-neutral Physics ownership and contract boundary. |
 | `physics-provider-contract-kit` | `n:physics:contracts` | `nexusengine/domains/physics/provider-contract` | Describe and validate backend Physics providers without owning a concrete solver. |
 | `physics-state-schema-kit` | `n:physics:contracts` | `nexusengine/domains/physics/state-schema` | Validate and normalize portable Physics snapshots for deterministic replay. |
@@ -2741,11 +2811,11 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb`
+Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b`
 
-- Source modules: 1958
-- Manifest-proven public atoms: 543
-- Manifest-owned internal modules: 1322
+- Source modules: 2038
+- Manifest-proven public atoms: 592
+- Manifest-owned internal modules: 1353
 - Root contract modules: 32
 - Optional provider modules: 61
 - Unreviewed modules: 0
@@ -3599,6 +3669,18 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `src/core-domains/object/vegetation/kits/object-vegetation-kit/index.js` | `n:object` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/object/vegetation/tree-domain/index.js` | `n:object` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/object/vegetation/vector.js` | `n:object` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/articulation/articulation-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/articulation/dynamics.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/articulation/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/articulated-body-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/articulated-drive-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/articulation-registry-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/articulation-tree-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/inverse-dynamics-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/joint-limit-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/joint-motor-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/joint-state-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/rig.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/body/atomic-body-kit.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/body/body-contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/body/body-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
@@ -3726,6 +3808,7 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `src/core-domains/physics/constraints/kits/spring-constraint-kit/contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/constraints/kits/spring-constraint-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/constraints/kits/spring-constraint-kit/kit.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/constraints/reactions.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/constraints/subdomain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/contact/contact-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/contact/contacts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
@@ -3806,8 +3889,58 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `src/core-domains/physics/detection/kits/sweep-and-prune-kit/kit.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/detection/pair-order.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/detection/subdomain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/determinism/determinism-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/determinism/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/deterministic-math-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/deterministic-order-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/deterministic-seed-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/physics-checkpoint-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/physics-parity-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/physics-replay-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/physics-rollback-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/physics-state-hash-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/state.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/diagnostics-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-body-report-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-capability-report-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-contact-report-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-debug-descriptor-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-error-report-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-performance-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-query-report-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-step-report-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/reports.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/domain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/execution/execution-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/execution/execution.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/execution/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-barrier-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-command-buffer-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-event-buffer-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-island-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-job-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-parallel-dispatch-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-scheduling-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-worker-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/packed.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/execution/pipeline.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/execution/scene.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/execution/workers.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/integration/attachments.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/integration/entities.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/integration/environment.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/integration/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/integration/integration-contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/integration/integration-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/integration/kits/actor-body-sync-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/integration/kits/motion-intent-sync-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/integration/kits/object-shape-sync-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/integration/kits/physics-output-state-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/integration/kits/spatial-transform-sync-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/integration/kits/terrain-collider-sync-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/integration/kits/world-surface-sync-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/lifecycle/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/lifecycle/kits/physics-installation-kit/contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/lifecycle/kits/physics-installation-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
@@ -3852,6 +3985,14 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `src/core-domains/physics/material/material-contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/material/material-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/material/subdomain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/provider/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/provider/kits/physics-provider-capability-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/provider/kits/physics-provider-fallback-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/provider/kits/physics-provider-health-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/provider/kits/physics-provider-registry-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/provider/kits/physics-provider-selection-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/provider/provider-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/provider/providers.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/queries/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/queries/kits/closest-point-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/queries/kits/distance-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
@@ -3866,6 +4007,14 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `src/core-domains/physics/queries/kits/visibility-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/queries/queries-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/queries/queries.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/recovery/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/recovery/kits/contact-recovery-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/recovery/kits/invalid-state-detection-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/recovery/kits/kill-boundary-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/recovery/kits/physics-failure-receipt-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/recovery/kits/soft-respawn-contract-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/recovery/recovery-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/recovery/recovery.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/shape/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/shape/kits/box-shape/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/shape/kits/box-shape/kit.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
@@ -3920,6 +4069,7 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `src/core-domains/physics/solver/linear-solver.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/solver/mixed-step.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/solver/solver-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/solver/tensor.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/surfaces/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/surfaces/kits/buoyancy-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/surfaces/kits/drag-response-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |

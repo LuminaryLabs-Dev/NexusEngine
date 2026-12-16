@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:physics`
 - Status: `stable-candidate`
-- Registry SHA-256: `27394a7d6f3f823b9c2c28fa872cbd0956c0421fe7adaa3d64bd32575e95c488`
+- Registry SHA-256: `4902f2b6649fe5589081c09c0251c41a0ccfdef386a0c45dba16c82144fadede`
 - Public entry: `nexusengine/domains/physics`
 
 ## Responsibility
@@ -28,6 +28,13 @@ Own the canonical backend-neutral Physics boundary and compose its atomic capabi
 
 | Path | Responsibility |
 | --- | --- |
+| `n:physics:diagnostics` | Report bounded evidence without feeding telemetry into solver state. |
+| `n:physics:provider` | Discover and select host providers and recover compatible checkpoints. |
+| `n:physics:articulation` | Resolve rig ownership, projected joint controls and inverse dynamics. |
+| `n:physics:recovery` | Isolate invalid frames and apply approved recovery with stable identity. |
+| `n:physics:determinism` | Record deterministic inputs, compare replay and restore participating owners. |
+| `n:physics:execution` | Schedule one bounded, ordered set of mixed solver jobs per frame. |
+| `n:physics:integration` | Bind World and Simulation inputs and publish committed Physics frames. |
 | `n:physics:contracts` | Own portable Physics provider, state, command, event, and query boundary schemas. |
 | `n:physics:lifecycle` | Own deterministic installation, startup, stepping, shutdown, reset, and snapshot orchestration contracts. |
 | `n:physics:body` | Own portable provider-neutral body identity, state, mass properties, sleep state, lifecycle, and exact-once registry mutations. |
@@ -46,6 +53,55 @@ Own the canonical backend-neutral Physics boundary and compose its atomic capabi
 
 | Kit | Import | Responsibility |
 | --- | --- | --- |
+| `physics-body-report-kit` | `nexusengine/domains/physics/diagnostics/physics-body-report` | Expose filtered, detached body counts, status, revisions and motion summaries. |
+| `physics-contact-report-kit` | `nexusengine/domains/physics/diagnostics/physics-contact-report` | Summarize active manifolds, sensors and contact transitions per tick. |
+| `physics-query-report-kit` | `nexusengine/domains/physics/diagnostics/physics-query-report` | Report filtered hits, misses, unsupported shapes and cost without changing queries. |
+| `physics-capability-report-kit` | `nexusengine/domains/physics/diagnostics/physics-capability-report` | Describe available, selected and missing capabilities with their origins. |
+| `physics-debug-descriptor-kit` | `nexusengine/domains/physics/diagnostics/physics-debug-descriptor` | Emit bounded portable debug primitives for poses, proxies and constraints. |
+| `physics-error-report-kit` | `nexusengine/domains/physics/diagnostics/physics-error-report` | Expose bounded structured errors with provenance and recovery status. |
+| `physics-performance-kit` | `nexusengine/domains/physics/diagnostics/physics-performance` | Measure complete host latency, worker queue time, transfer, allocation and phase costs. |
+| `physics-step-report-kit` | `nexusengine/domains/physics/diagnostics/physics-step-report` | Join tick identity, solver results, island costs, break counts and commit status. |
+| `physics-provider-capability-kit` | `nexusengine/domains/physics/provider/physics-provider-capability` | Reuse runtime negotiation to distinguish native, projected and unsupported behavior. |
+| `physics-provider-selection-kit` | `nexusengine/domains/physics/provider/physics-provider-selection` | Select deterministically by required features, version, environment and explicit preference. |
+| `physics-provider-health-kit` | `nexusengine/domains/physics/provider/physics-provider-health` | Report startup, ready, degraded, reset and disposed status without mutating the solver. |
+| `physics-provider-registry-kit` | `nexusengine/domains/physics/provider/physics-provider-registry` | Track immutable provider descriptors keyed by ID and version separately from live handles. |
+| `physics-provider-fallback-kit` | `nexusengine/domains/physics/provider/physics-provider-fallback` | Apply explicit reject or projected policy only at a valid transaction boundary. |
+| `articulation-tree-kit` | `nexusengine/domains/physics/articulation/articulation-tree` | Build stable parent and child traversal per supported tree. |
+| `articulation-registry-kit` | `nexusengine/domains/physics/articulation/articulation-registry` | Bind articulation IDs and generations to the existing body and constraint registries. |
+| `articulated-body-kit` | `nexusengine/domains/physics/articulation/articulated-body` | Compile validated links into existing coupled islands. Resolve mass and inertia explicitly. |
+| `inverse-dynamics-kit` | `nexusengine/domains/physics/articulation/inverse-dynamics` | Compute required joint efforts by forward kinematics and reverse force accumulation on supported trees. |
+| `joint-state-kit` | `nexusengine/domains/physics/articulation/joint-state` | Derive local position, angular or linear rate and effort from committed joint frames. |
+| `joint-limit-kit` | `nexusengine/domains/physics/articulation/joint-limit` | Use existing limit descriptors and projection for per-joint bounds. |
+| `joint-motor-kit` | `nexusengine/domains/physics/articulation/joint-motor` | Map approved motor targets to one effort budget per joint and tick. |
+| `articulated-drive-kit` | `nexusengine/domains/physics/articulation/articulated-drive` | Translate Simulation pose targets through bounded joint drives with one integration authority. |
+| `contact-recovery-kit` | `nexusengine/domains/physics/recovery/contact-recovery` | Reconstruct or invalidate manifolds and proxies after restore, detach or relocation. |
+| `invalid-state-detection-kit` | `nexusengine/domains/physics/recovery/invalid-state-detection` | Validate finite state, pose, topology, receipt consistency and convergence before commit. |
+| `kill-boundary-kit` | `nexusengine/domains/physics/recovery/kill-boundary` | Report configured physical bounds crossings without choosing game rules. |
+| `physics-failure-receipt-kit` | `nexusengine/domains/physics/recovery/physics-failure-receipt` | Return a bounded structured failure with tick, cause, ownership and restoration status. |
+| `soft-respawn-contract-kit` | `nexusengine/domains/physics/recovery/soft-respawn-contract` | Offer a portable recovery request to the existing Simulation recovery service. |
+| `deterministic-math-kit` | `nexusengine/domains/physics/determinism/deterministic-math` | Fix accumulation order, operation order and finite-value policy for declared targets. |
+| `deterministic-order-kit` | `nexusengine/domains/physics/determinism/deterministic-order` | Define a total order over structured identities, avoiding locale-sensitive comparison. |
+| `deterministic-seed-kit` | `nexusengine/domains/physics/determinism/deterministic-seed` | Use explicit seeds and stable per-world, tick and entity streams where randomness is required. |
+| `physics-state-hash-kit` | `nexusengine/domains/physics/determinism/physics-state-hash` | Version a canonical encoding of authoritative state and logical events. |
+| `physics-parity-kit` | `nexusengine/domains/physics/determinism/physics-parity` | Compare serial and worker timelines using state digests and field-level differences. |
+| `physics-checkpoint-kit` | `nexusengine/domains/physics/determinism/physics-checkpoint` | Capture restorable state, participant revisions, cursors, provider identity and time. |
+| `physics-rollback-kit` | `nexusengine/domains/physics/determinism/physics-rollback` | Restore participants in dependency order and invalidate all abandoned job attempts. |
+| `physics-replay-kit` | `nexusengine/domains/physics/determinism/physics-replay` | Replay accepted inputs from the same checkpoint and content identities. |
+| `physics-command-buffer-kit` | `nexusengine/domains/physics/execution/physics-command-buffer` | Freeze commands by world, epoch, tick, emitter and sequence. |
+| `physics-event-buffer-kit` | `nexusengine/domains/physics/execution/physics-event-buffer` | Stage contact, sensor and joint transitions until the host confirms success. |
+| `physics-island-kit` | `nexusengine/domains/physics/execution/physics-island` | Share moving-body connectivity with the mixed solver and keep static anchors read-only. |
+| `physics-job-kit` | `nexusengine/domains/physics/execution/physics-job` | Describe immutable island inputs with epoch, tick, partition, topology and attempt. |
+| `physics-scheduling-kit` | `nexusengine/domains/physics/execution/physics-scheduling` | Plan ready work deterministically, cap queue depth and backpressure. |
+| `physics-barrier-kit` | `nexusengine/domains/physics/execution/physics-barrier` | Accept each current result once and commit only a complete matching set. |
+| `physics-worker-kit` | `nexusengine/domains/physics/execution/physics-worker` | Use the Compute worker transport for isolated solves and explicit teardown. |
+| `physics-parallel-dispatch-kit` | `nexusengine/domains/physics/execution/physics-parallel-dispatch` | Send independent jobs to actual workers and preserve a serial reference route. |
+| `spatial-transform-sync-kit` | `nexusengine/domains/physics/integration/spatial-transform-sync` | Separate scale and local rotation, compose local collider offsets and return one detached world pose per target. |
+| `object-shape-sync-kit` | `nexusengine/domains/physics/integration/object-shape-sync` | Resolve explicit root and part references, verify the provider and content, derive local attachment plans and reuse equivalent shape IDs. |
+| `actor-body-sync-kit` | `nexusengine/domains/physics/integration/actor-body-sync` | Map distinct actor, optional object and body IDs. Validate current records, status and generation on every use. |
+| `motion-intent-sync-kit` | `nexusengine/domains/physics/integration/motion-intent-sync` | Validate explicit IDs, sequence and target binding. Translate object vectors to arrays and sort deterministically. |
+| `world-surface-sync-kit` | `nexusengine/domains/physics/integration/world-surface-sync` | Use the explicit world link and frame, map normal and signed distance, select eligible support once. |
+| `terrain-collider-sync-kit` | `nexusengine/domains/physics/integration/terrain-collider-sync` | Plan content-keyed static shapes, place their origins once, sample the prepared triangles, reconcile owned collider and proxy records. |
+| `physics-output-state-kit` | `nexusengine/domains/physics/integration/physics-output-state` | Join solver, body receipt and lifecycle step, canonicalize ordering, reject mismatched revisions and keep output bounded. |
 | `physics-domain-contract-kit` | `nexusengine/domains/physics/contract` | Expose the canonical backend-neutral Physics ownership and contract boundary. |
 | `physics-provider-contract-kit` | `nexusengine/domains/physics/provider-contract` | Describe and validate backend Physics providers without owning a concrete solver. |
 | `physics-state-schema-kit` | `nexusengine/domains/physics/state-schema` | Validate and normalize portable Physics snapshots for deterministic replay. |

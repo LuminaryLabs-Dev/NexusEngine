@@ -20,3 +20,10 @@ export function createPhysicsDomain(config = {}) {
 }
 
 export default createPhysicsDomain;
+export * from "./integration/index.js";
+export * from "./execution/index.js";
+export * from "./determinism/index.js";
+export * from "./recovery/index.js";
+export * from "./articulation/index.js";
+export * from "./provider/index.js";
+export * from "./diagnostics/index.js";

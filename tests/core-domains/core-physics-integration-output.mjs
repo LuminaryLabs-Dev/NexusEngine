@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {joinFrame} from "nexusengine/domains/physics/integration";
+const key={worldId:"w",epoch:1,topology:1,stepId:12,providerId:"p"};
+const solver={ok:true,ticks:1,steps:[{tickId:12,islands:[]}]};
+const body={stepId:12,bodyRevision:13,changedBodyIds:["y","x"]};
+const lifecycle={...key,frame:{...key,bodyRevision:13}};
+const join=()=>joinFrame(key,solver,body,lifecycle,["x","y"]);
+const first=join();
+assert.throws(()=>first.changedBodyIds.pop());
+body.changedBodyIds.reverse();
+assert.deepEqual(join(),first);
+body.stepId=11;
+assert.throws(join);
+body.stepId=12;
+lifecycle.frame.bodyRevision=9999;
+assert.throws(join);

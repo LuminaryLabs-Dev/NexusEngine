@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.5</strong><br>
-      Core registry SHA-256: f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb<br>
-      Guide content SHA-256: f17ad3c59ef5b16e2954ddfafec0c725172f97fa69f7105b441e69bd568ecae6<br><br>
+      Core registry SHA-256: f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b<br>
+      Guide content SHA-256: 8ad41cbce5525f7ce2fb3d0de8c47122b7aa6bdc93f82685ef0059ccbbaddd9e<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1518,7 +1518,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb</code></p>
+<p>Registry SHA-256: <code>f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1654,6 +1654,13 @@ npm pack --dry-run --json
 <li><code>n:object:vegetation:ecology</code>: Own deterministic vegetation suitability scoring and species selection.</li>
 <li><code>n:object:placement</code>: Own deterministic placement transforms, grounding, alignment, fit, and validation receipts.</li>
 <li><code>n:physics</code>: Own the canonical backend-neutral Physics boundary and compose its atomic capability subdomains.</li>
+<li><code>n:physics:diagnostics</code>: Report bounded evidence without feeding telemetry into solver state.</li>
+<li><code>n:physics:provider</code>: Discover and select host providers and recover compatible checkpoints.</li>
+<li><code>n:physics:articulation</code>: Resolve rig ownership, projected joint controls and inverse dynamics.</li>
+<li><code>n:physics:recovery</code>: Isolate invalid frames and apply approved recovery with stable identity.</li>
+<li><code>n:physics:determinism</code>: Record deterministic inputs, compare replay and restore participating owners.</li>
+<li><code>n:physics:execution</code>: Schedule one bounded, ordered set of mixed solver jobs per frame.</li>
+<li><code>n:physics:integration</code>: Bind World and Simulation inputs and publish committed Physics frames.</li>
 <li><code>n:physics:contracts</code>: Own portable Physics provider, state, command, event, and query boundary schemas.</li>
 <li><code>n:physics:lifecycle</code>: Own deterministic installation, startup, stepping, shutdown, reset, and snapshot orchestration contracts.</li>
 <li><code>n:physics:body</code>: Own portable provider-neutral body identity, state, mass properties, sleep state, lifecycle, and exact-once registry mutations.</li>
@@ -1760,7 +1767,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb</code></p>
+<p>Registry SHA-256: <code>f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b</code></p>
 <table>
 <thead>
 <tr>
@@ -2440,6 +2447,41 @@ npm pack --dry-run --json
 <td>-</td>
 </tr>
 <tr>
+<td><code>n:physics:diagnostics</code></td>
+<td><code>n:physics</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:physics:provider</code></td>
+<td><code>n:physics</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:physics:articulation</code></td>
+<td><code>n:physics</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:physics:recovery</code></td>
+<td><code>n:physics</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:physics:determinism</code></td>
+<td><code>n:physics</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:physics:execution</code></td>
+<td><code>n:physics</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:physics:integration</code></td>
+<td><code>n:physics</code></td>
+<td>-</td>
+</tr>
+<tr>
 <td><code>n:physics:contracts</code></td>
 <td><code>n:physics</code></td>
 <td>-</td>
@@ -2942,7 +2984,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb</code></p>
+<p>Registry SHA-256: <code>f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -3755,6 +3797,48 @@ npm pack --dry-run --json
 <td><code>n:physics</code></td>
 <td>-</td>
 <td>Own the canonical backend-neutral Physics boundary and compose its atomic capability subdomains.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:physics:diagnostics</code></td>
+<td><code>n:physics</code></td>
+<td>Report bounded evidence without feeding telemetry into solver state.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:physics:provider</code></td>
+<td><code>n:physics</code></td>
+<td>Discover and select host providers and recover compatible checkpoints.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:physics:articulation</code></td>
+<td><code>n:physics</code></td>
+<td>Resolve rig ownership, projected joint controls and inverse dynamics.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:physics:recovery</code></td>
+<td><code>n:physics</code></td>
+<td>Isolate invalid frames and apply approved recovery with stable identity.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:physics:determinism</code></td>
+<td><code>n:physics</code></td>
+<td>Record deterministic inputs, compare replay and restore participating owners.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:physics:execution</code></td>
+<td><code>n:physics</code></td>
+<td>Schedule one bounded, ordered set of mixed solver jobs per frame.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:physics:integration</code></td>
+<td><code>n:physics</code></td>
+<td>Bind World and Simulation inputs and publish committed Physics frames.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -5405,6 +5489,300 @@ npm pack --dry-run --json
 <td><code>n:object:vegetation</code></td>
 <td><code>nexusengine/domains/object/adapters/vegetation-object</code></td>
 <td>Project vegetation identities into canonical Object descriptors without owning either state.</td>
+</tr>
+<tr>
+<td><code>physics-body-report-kit</code></td>
+<td><code>n:physics:diagnostics</code></td>
+<td><code>nexusengine/domains/physics/diagnostics/physics-body-report</code></td>
+<td>Expose filtered, detached body counts, status, revisions and motion summaries.</td>
+</tr>
+<tr>
+<td><code>physics-contact-report-kit</code></td>
+<td><code>n:physics:diagnostics</code></td>
+<td><code>nexusengine/domains/physics/diagnostics/physics-contact-report</code></td>
+<td>Summarize active manifolds, sensors and contact transitions per tick.</td>
+</tr>
+<tr>
+<td><code>physics-query-report-kit</code></td>
+<td><code>n:physics:diagnostics</code></td>
+<td><code>nexusengine/domains/physics/diagnostics/physics-query-report</code></td>
+<td>Report filtered hits, misses, unsupported shapes and cost without changing queries.</td>
+</tr>
+<tr>
+<td><code>physics-capability-report-kit</code></td>
+<td><code>n:physics:diagnostics</code></td>
+<td><code>nexusengine/domains/physics/diagnostics/physics-capability-report</code></td>
+<td>Describe available, selected and missing capabilities with their origins.</td>
+</tr>
+<tr>
+<td><code>physics-debug-descriptor-kit</code></td>
+<td><code>n:physics:diagnostics</code></td>
+<td><code>nexusengine/domains/physics/diagnostics/physics-debug-descriptor</code></td>
+<td>Emit bounded portable debug primitives for poses, proxies and constraints.</td>
+</tr>
+<tr>
+<td><code>physics-error-report-kit</code></td>
+<td><code>n:physics:diagnostics</code></td>
+<td><code>nexusengine/domains/physics/diagnostics/physics-error-report</code></td>
+<td>Expose bounded structured errors with provenance and recovery status.</td>
+</tr>
+<tr>
+<td><code>physics-performance-kit</code></td>
+<td><code>n:physics:diagnostics</code></td>
+<td><code>nexusengine/domains/physics/diagnostics/physics-performance</code></td>
+<td>Measure complete host latency, worker queue time, transfer, allocation and phase costs.</td>
+</tr>
+<tr>
+<td><code>physics-step-report-kit</code></td>
+<td><code>n:physics:diagnostics</code></td>
+<td><code>nexusengine/domains/physics/diagnostics/physics-step-report</code></td>
+<td>Join tick identity, solver results, island costs, break counts and commit status.</td>
+</tr>
+<tr>
+<td><code>physics-provider-capability-kit</code></td>
+<td><code>n:physics:provider</code></td>
+<td><code>nexusengine/domains/physics/provider/physics-provider-capability</code></td>
+<td>Reuse runtime negotiation to distinguish native, projected and unsupported behavior.</td>
+</tr>
+<tr>
+<td><code>physics-provider-selection-kit</code></td>
+<td><code>n:physics:provider</code></td>
+<td><code>nexusengine/domains/physics/provider/physics-provider-selection</code></td>
+<td>Select deterministically by required features, version, environment and explicit preference.</td>
+</tr>
+<tr>
+<td><code>physics-provider-health-kit</code></td>
+<td><code>n:physics:provider</code></td>
+<td><code>nexusengine/domains/physics/provider/physics-provider-health</code></td>
+<td>Report startup, ready, degraded, reset and disposed status without mutating the solver.</td>
+</tr>
+<tr>
+<td><code>physics-provider-registry-kit</code></td>
+<td><code>n:physics:provider</code></td>
+<td><code>nexusengine/domains/physics/provider/physics-provider-registry</code></td>
+<td>Track immutable provider descriptors keyed by ID and version separately from live handles.</td>
+</tr>
+<tr>
+<td><code>physics-provider-fallback-kit</code></td>
+<td><code>n:physics:provider</code></td>
+<td><code>nexusengine/domains/physics/provider/physics-provider-fallback</code></td>
+<td>Apply explicit reject or projected policy only at a valid transaction boundary.</td>
+</tr>
+<tr>
+<td><code>articulation-tree-kit</code></td>
+<td><code>n:physics:articulation</code></td>
+<td><code>nexusengine/domains/physics/articulation/articulation-tree</code></td>
+<td>Build stable parent and child traversal per supported tree.</td>
+</tr>
+<tr>
+<td><code>articulation-registry-kit</code></td>
+<td><code>n:physics:articulation</code></td>
+<td><code>nexusengine/domains/physics/articulation/articulation-registry</code></td>
+<td>Bind articulation IDs and generations to the existing body and constraint registries.</td>
+</tr>
+<tr>
+<td><code>articulated-body-kit</code></td>
+<td><code>n:physics:articulation</code></td>
+<td><code>nexusengine/domains/physics/articulation/articulated-body</code></td>
+<td>Compile validated links into existing coupled islands. Resolve mass and inertia explicitly.</td>
+</tr>
+<tr>
+<td><code>inverse-dynamics-kit</code></td>
+<td><code>n:physics:articulation</code></td>
+<td><code>nexusengine/domains/physics/articulation/inverse-dynamics</code></td>
+<td>Compute required joint efforts by forward kinematics and reverse force accumulation on supported trees.</td>
+</tr>
+<tr>
+<td><code>joint-state-kit</code></td>
+<td><code>n:physics:articulation</code></td>
+<td><code>nexusengine/domains/physics/articulation/joint-state</code></td>
+<td>Derive local position, angular or linear rate and effort from committed joint frames.</td>
+</tr>
+<tr>
+<td><code>joint-limit-kit</code></td>
+<td><code>n:physics:articulation</code></td>
+<td><code>nexusengine/domains/physics/articulation/joint-limit</code></td>
+<td>Use existing limit descriptors and projection for per-joint bounds.</td>
+</tr>
+<tr>
+<td><code>joint-motor-kit</code></td>
+<td><code>n:physics:articulation</code></td>
+<td><code>nexusengine/domains/physics/articulation/joint-motor</code></td>
+<td>Map approved motor targets to one effort budget per joint and tick.</td>
+</tr>
+<tr>
+<td><code>articulated-drive-kit</code></td>
+<td><code>n:physics:articulation</code></td>
+<td><code>nexusengine/domains/physics/articulation/articulated-drive</code></td>
+<td>Translate Simulation pose targets through bounded joint drives with one integration authority.</td>
+</tr>
+<tr>
+<td><code>contact-recovery-kit</code></td>
+<td><code>n:physics:recovery</code></td>
+<td><code>nexusengine/domains/physics/recovery/contact-recovery</code></td>
+<td>Reconstruct or invalidate manifolds and proxies after restore, detach or relocation.</td>
+</tr>
+<tr>
+<td><code>invalid-state-detection-kit</code></td>
+<td><code>n:physics:recovery</code></td>
+<td><code>nexusengine/domains/physics/recovery/invalid-state-detection</code></td>
+<td>Validate finite state, pose, topology, receipt consistency and convergence before commit.</td>
+</tr>
+<tr>
+<td><code>kill-boundary-kit</code></td>
+<td><code>n:physics:recovery</code></td>
+<td><code>nexusengine/domains/physics/recovery/kill-boundary</code></td>
+<td>Report configured physical bounds crossings without choosing game rules.</td>
+</tr>
+<tr>
+<td><code>physics-failure-receipt-kit</code></td>
+<td><code>n:physics:recovery</code></td>
+<td><code>nexusengine/domains/physics/recovery/physics-failure-receipt</code></td>
+<td>Return a bounded structured failure with tick, cause, ownership and restoration status.</td>
+</tr>
+<tr>
+<td><code>soft-respawn-contract-kit</code></td>
+<td><code>n:physics:recovery</code></td>
+<td><code>nexusengine/domains/physics/recovery/soft-respawn-contract</code></td>
+<td>Offer a portable recovery request to the existing Simulation recovery service.</td>
+</tr>
+<tr>
+<td><code>deterministic-math-kit</code></td>
+<td><code>n:physics:determinism</code></td>
+<td><code>nexusengine/domains/physics/determinism/deterministic-math</code></td>
+<td>Fix accumulation order, operation order and finite-value policy for declared targets.</td>
+</tr>
+<tr>
+<td><code>deterministic-order-kit</code></td>
+<td><code>n:physics:determinism</code></td>
+<td><code>nexusengine/domains/physics/determinism/deterministic-order</code></td>
+<td>Define a total order over structured identities, avoiding locale-sensitive comparison.</td>
+</tr>
+<tr>
+<td><code>deterministic-seed-kit</code></td>
+<td><code>n:physics:determinism</code></td>
+<td><code>nexusengine/domains/physics/determinism/deterministic-seed</code></td>
+<td>Use explicit seeds and stable per-world, tick and entity streams where randomness is required.</td>
+</tr>
+<tr>
+<td><code>physics-state-hash-kit</code></td>
+<td><code>n:physics:determinism</code></td>
+<td><code>nexusengine/domains/physics/determinism/physics-state-hash</code></td>
+<td>Version a canonical encoding of authoritative state and logical events.</td>
+</tr>
+<tr>
+<td><code>physics-parity-kit</code></td>
+<td><code>n:physics:determinism</code></td>
+<td><code>nexusengine/domains/physics/determinism/physics-parity</code></td>
+<td>Compare serial and worker timelines using state digests and field-level differences.</td>
+</tr>
+<tr>
+<td><code>physics-checkpoint-kit</code></td>
+<td><code>n:physics:determinism</code></td>
+<td><code>nexusengine/domains/physics/determinism/physics-checkpoint</code></td>
+<td>Capture restorable state, participant revisions, cursors, provider identity and time.</td>
+</tr>
+<tr>
+<td><code>physics-rollback-kit</code></td>
+<td><code>n:physics:determinism</code></td>
+<td><code>nexusengine/domains/physics/determinism/physics-rollback</code></td>
+<td>Restore participants in dependency order and invalidate all abandoned job attempts.</td>
+</tr>
+<tr>
+<td><code>physics-replay-kit</code></td>
+<td><code>n:physics:determinism</code></td>
+<td><code>nexusengine/domains/physics/determinism/physics-replay</code></td>
+<td>Replay accepted inputs from the same checkpoint and content identities.</td>
+</tr>
+<tr>
+<td><code>physics-command-buffer-kit</code></td>
+<td><code>n:physics:execution</code></td>
+<td><code>nexusengine/domains/physics/execution/physics-command-buffer</code></td>
+<td>Freeze commands by world, epoch, tick, emitter and sequence.</td>
+</tr>
+<tr>
+<td><code>physics-event-buffer-kit</code></td>
+<td><code>n:physics:execution</code></td>
+<td><code>nexusengine/domains/physics/execution/physics-event-buffer</code></td>
+<td>Stage contact, sensor and joint transitions until the host confirms success.</td>
+</tr>
+<tr>
+<td><code>physics-island-kit</code></td>
+<td><code>n:physics:execution</code></td>
+<td><code>nexusengine/domains/physics/execution/physics-island</code></td>
+<td>Share moving-body connectivity with the mixed solver and keep static anchors read-only.</td>
+</tr>
+<tr>
+<td><code>physics-job-kit</code></td>
+<td><code>n:physics:execution</code></td>
+<td><code>nexusengine/domains/physics/execution/physics-job</code></td>
+<td>Describe immutable island inputs with epoch, tick, partition, topology and attempt.</td>
+</tr>
+<tr>
+<td><code>physics-scheduling-kit</code></td>
+<td><code>n:physics:execution</code></td>
+<td><code>nexusengine/domains/physics/execution/physics-scheduling</code></td>
+<td>Plan ready work deterministically, cap queue depth and backpressure.</td>
+</tr>
+<tr>
+<td><code>physics-barrier-kit</code></td>
+<td><code>n:physics:execution</code></td>
+<td><code>nexusengine/domains/physics/execution/physics-barrier</code></td>
+<td>Accept each current result once and commit only a complete matching set.</td>
+</tr>
+<tr>
+<td><code>physics-worker-kit</code></td>
+<td><code>n:physics:execution</code></td>
+<td><code>nexusengine/domains/physics/execution/physics-worker</code></td>
+<td>Use the Compute worker transport for isolated solves and explicit teardown.</td>
+</tr>
+<tr>
+<td><code>physics-parallel-dispatch-kit</code></td>
+<td><code>n:physics:execution</code></td>
+<td><code>nexusengine/domains/physics/execution/physics-parallel-dispatch</code></td>
+<td>Send independent jobs to actual workers and preserve a serial reference route.</td>
+</tr>
+<tr>
+<td><code>spatial-transform-sync-kit</code></td>
+<td><code>n:physics:integration</code></td>
+<td><code>nexusengine/domains/physics/integration/spatial-transform-sync</code></td>
+<td>Separate scale and local rotation, compose local collider offsets and return one detached world pose per target.</td>
+</tr>
+<tr>
+<td><code>object-shape-sync-kit</code></td>
+<td><code>n:physics:integration</code></td>
+<td><code>nexusengine/domains/physics/integration/object-shape-sync</code></td>
+<td>Resolve explicit root and part references, verify the provider and content, derive local attachment plans and reuse equivalent shape IDs.</td>
+</tr>
+<tr>
+<td><code>actor-body-sync-kit</code></td>
+<td><code>n:physics:integration</code></td>
+<td><code>nexusengine/domains/physics/integration/actor-body-sync</code></td>
+<td>Map distinct actor, optional object and body IDs. Validate current records, status and generation on every use.</td>
+</tr>
+<tr>
+<td><code>motion-intent-sync-kit</code></td>
+<td><code>n:physics:integration</code></td>
+<td><code>nexusengine/domains/physics/integration/motion-intent-sync</code></td>
+<td>Validate explicit IDs, sequence and target binding. Translate object vectors to arrays and sort deterministically.</td>
+</tr>
+<tr>
+<td><code>world-surface-sync-kit</code></td>
+<td><code>n:physics:integration</code></td>
+<td><code>nexusengine/domains/physics/integration/world-surface-sync</code></td>
+<td>Use the explicit world link and frame, map normal and signed distance, select eligible support once.</td>
+</tr>
+<tr>
+<td><code>terrain-collider-sync-kit</code></td>
+<td><code>n:physics:integration</code></td>
+<td><code>nexusengine/domains/physics/integration/terrain-collider-sync</code></td>
+<td>Plan content-keyed static shapes, place their origins once, sample the prepared triangles, reconcile owned collider and proxy records.</td>
+</tr>
+<tr>
+<td><code>physics-output-state-kit</code></td>
+<td><code>n:physics:integration</code></td>
+<td><code>nexusengine/domains/physics/integration/physics-output-state</code></td>
+<td>Join solver, body receipt and lifecycle step, canonicalize ordering, reject mismatched revisions and keep output bounded.</td>
 </tr>
 <tr>
 <td><code>physics-domain-contract-kit</code></td>
@@ -7628,11 +8006,11 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb</code></p>
+<p>Registry SHA-256: <code>f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b</code></p>
 <ul>
-<li>Source modules: 1958</li>
-<li>Manifest-proven public atoms: 543</li>
-<li>Manifest-owned internal modules: 1322</li>
+<li>Source modules: 2038</li>
+<li>Manifest-proven public atoms: 592</li>
+<li>Manifest-owned internal modules: 1353</li>
 <li>Root contract modules: 32</li>
 <li>Optional provider modules: 61</li>
 <li>Unreviewed modules: 0</li>
@@ -12724,6 +13102,78 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/physics/articulation/articulation-manifests.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/articulation/dynamics.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/articulation/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/articulation/kits/articulated-body-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/articulation/kits/articulated-drive-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/articulation/kits/articulation-registry-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/articulation/kits/articulation-tree-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/articulation/kits/inverse-dynamics-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/articulation/kits/joint-limit-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/articulation/kits/joint-motor-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/articulation/kits/joint-state-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/articulation/rig.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/physics/body/atomic-body-kit.js</code></td>
 <td><code>n:physics</code></td>
 <td>manifest-owned-internal</td>
@@ -13486,6 +13936,12 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/physics/constraints/reactions.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/physics/constraints/subdomain.manifest.js</code></td>
 <td><code>n:physics</code></td>
 <td>manifest-owned-internal</td>
@@ -13966,7 +14422,229 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/physics/determinism/determinism-manifests.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/determinism/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/determinism/kits/deterministic-math-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/determinism/kits/deterministic-order-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/determinism/kits/deterministic-seed-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/determinism/kits/physics-checkpoint-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/determinism/kits/physics-parity-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/determinism/kits/physics-replay-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/determinism/kits/physics-rollback-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/determinism/kits/physics-state-hash-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/determinism/state.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/diagnostics/diagnostics-manifests.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/diagnostics/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/diagnostics/kits/physics-body-report-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/diagnostics/kits/physics-capability-report-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/diagnostics/kits/physics-contact-report-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/diagnostics/kits/physics-debug-descriptor-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/diagnostics/kits/physics-error-report-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/diagnostics/kits/physics-performance-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/diagnostics/kits/physics-query-report-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/diagnostics/kits/physics-step-report-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/diagnostics/reports.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/physics/domain.manifest.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/execution-manifests.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/execution.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/kits/physics-barrier-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/kits/physics-command-buffer-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/kits/physics-event-buffer-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/kits/physics-island-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/kits/physics-job-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/kits/physics-parallel-dispatch-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/kits/physics-scheduling-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/kits/physics-worker-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/packed.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/pipeline.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/scene.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/execution/workers.js</code></td>
 <td><code>n:physics</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -13975,6 +14653,84 @@ npm pack --dry-run --json
 <td><code>src/core-domains/physics/index.js</code></td>
 <td><code>n:physics</code></td>
 <td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/integration/attachments.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/integration/entities.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/integration/environment.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/integration/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/integration/integration-contracts.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/integration/integration-manifests.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/integration/kits/actor-body-sync-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/integration/kits/motion-intent-sync-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/integration/kits/object-shape-sync-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/integration/kits/physics-output-state-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/integration/kits/spatial-transform-sync-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/integration/kits/terrain-collider-sync-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/integration/kits/world-surface-sync-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
@@ -14242,6 +14998,54 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/physics/provider/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/provider/kits/physics-provider-capability-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/provider/kits/physics-provider-fallback-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/provider/kits/physics-provider-health-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/provider/kits/physics-provider-registry-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/provider/kits/physics-provider-selection-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/provider/provider-manifests.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/provider/providers.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/physics/queries/index.js</code></td>
 <td><code>n:physics</code></td>
 <td>manifest-owned-internal</td>
@@ -14321,6 +15125,54 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/physics/queries/queries.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/recovery/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/recovery/kits/contact-recovery-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/recovery/kits/invalid-state-detection-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/recovery/kits/kill-boundary-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/recovery/kits/physics-failure-receipt-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/recovery/kits/soft-respawn-contract-kit/index.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/recovery/recovery-manifests.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/recovery/recovery.js</code></td>
 <td><code>n:physics</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -14645,6 +15497,12 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/physics/solver/solver-manifests.js</code></td>
+<td><code>n:physics</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/physics/solver/tensor.js</code></td>
 <td><code>n:physics</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>

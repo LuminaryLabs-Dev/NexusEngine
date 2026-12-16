@@ -34,6 +34,12 @@ const pageCount = Number(pageMatch[1]);
 assert.ok(pageCount >= 20, `Expected a substantial guide, found ${pageCount} pages.`);
 assert.ok(Math.abs(Number(sizeMatch[1]) - 612) < 1 && Math.abs(Number(sizeMatch[2]) - 792) < 1, "Guide pages must be US Letter.");
 
+const composition = JSON.parse(fs.readFileSync(path.join(root, "docs", "guide", "generated", "book-state.json"), "utf8"));
+const cover = run("pdftotext", ["-f", "1", "-l", "1", pdfPath, "-"]).replace(/\s/g,"");
+for (const digest of [composition.registryHash, composition.contentHash.replace(/^sha256:/,"")]) {
+  assert.ok(cover.includes(digest), "Guide PDF cover references stale generated content");
+}
+
 const extracted = run("pdftotext", ["-layout", pdfPath, "-"]);
 assert.doesNotMatch(extracted, /\uFFFD/, "Guide text contains replacement glyphs.");
 for (const heading of [

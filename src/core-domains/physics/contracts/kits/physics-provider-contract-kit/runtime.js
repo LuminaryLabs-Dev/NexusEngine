@@ -6,6 +6,10 @@ import { canonicalizePortableValue as portable } from "../../portable-value.js";
 // older descriptor-only provider remains available through validateProvider.
 const schema = "nexusengine.physics-runtime-provider/1";
 const clone = structuredClone;
+function sync(value) {
+  check(!value || typeof value.then!=="function","asynchronous provider operation");
+  return value;
+}
 // Detect accidentally spliced checkpoints, including opaque native bytes.
 // This is not authentication. Only restore snapshots from a trusted source.
 const checksum = value => hashText(stableStringify(value));
@@ -33,6 +37,8 @@ function triple(v) {
 
 export function negotiateRuntime(provider, { fixedDelta, fallback = "reject", constraints = [], queries = [] } = {}) {
   const report = validatePhysicsProvider(provider);
+  for (const name of [...report.requiredMethods,...report.implementedOptionalMethods])
+    check(provider[name]?.constructor?.name!=="AsyncFunction","async method "+name);
   check(Number.isFinite(fixedDelta) && fixedDelta > 0 && fixedDelta <= 1/15, "invalid fixed delta");
   check(fallback === "reject" || fallback === "projected", "invalid fallback policy");
   check(Array.isArray(constraints) && Array.isArray(queries), "invalid capability request");
@@ -171,7 +177,7 @@ export function createRuntimeProvider(provider, options) {
       try { unchanged = stableStringify(provider.getSnapshot()) === stableStringify(checkpoint); }
       catch { /* A failed capture also needs rollback. */ }
       try {
-        if (!unchanged) provider.loadSnapshot(checkpoint);
+        if (!unchanged) sync(provider.loadSnapshot(checkpoint));
         phase = "ready";
       }
       catch (rollback) {
@@ -199,10 +205,10 @@ export function createRuntimeProvider(provider, options) {
     }
     atomic(() => {
       if (staged) {
-        provider.syncBodies(clone(bodies));
-        provider.syncColliders(clone(colliders));
+        sync(provider.syncBodies(clone(bodies)));
+        sync(provider.syncColliders(clone(colliders)));
       }
-      provider.syncConstraints(clone(joints));
+      sync(provider.syncConstraints(clone(joints)));
     });
     bindings = target;
   }
@@ -240,7 +246,7 @@ export function createRuntimeProvider(provider, options) {
       const batch = motions;
       motions = null;
       return atomic(() => {
-        provider.submitMotionRequests(batch);
+        sync(provider.submitMotionRequests(batch));
         const frame = portable(provider.step({stepId,deltaSeconds}));
         const {bodies,pairs} = validateFrame(frame,stepId,profile,bindings,previous);
         check(same(frame,provider.getFrame()),"provider frame readback mismatch");
@@ -277,7 +283,7 @@ export function createRuntimeProvider(provider, options) {
       check(target.links.size === s.joints.length,"inactive snapshot joint");
       const contacts = list(s.contacts,byId,"snapshot contacts");
       function restore() {
-        provider.loadSnapshot(s.payload);
+        sync(provider.loadSnapshot(s.payload));
         const frame = provider.getFrame();
         check(frame.stepId === s.nextStepId - 1 && same(frame.contacts,s.contacts) &&
           checksum(frame) === s.frameHash,"inconsistent restored frame");
@@ -292,7 +298,7 @@ export function createRuntimeProvider(provider, options) {
     reset() {
       ready();
       atomic(() => {
-        provider.reset();
+        sync(provider.reset());
         const frame = provider.getFrame();
         check(frame.stepId === -1 && !frame.bodies.length && !frame.contacts.length &&
           !frame.events.length, "incomplete provider reset");
@@ -305,7 +311,7 @@ export function createRuntimeProvider(provider, options) {
       check(phase !== "busy","busy provider");
       phase = "disposed"; pending = motions = null; previous.clear();
       bindings = scene(profile,[],[],[]);
-      provider.dispose();
+      sync(provider.dispose());
       return true;
     }
   });

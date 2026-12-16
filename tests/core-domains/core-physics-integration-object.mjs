@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import { planObject } from "nexusengine/domains/physics/integration";
+const collision={descriptorId:"ball"};
+const source={id:"root",collision,parts:[{id:"hand",collision}]};
+const records={ball:{shape:{id:"s",type:"sphere",radius:2}}};
+const plan=planObject(source,records);
+assert.equal(plan.shapes.length,1);
+assert.equal(plan.attachments.length,2);
+assert.throws(()=>planObject(source,{}));
+assert.throws(()=>planObject({...source,parts:[{id:"x",parentId:"x"}]},records));
+assert.notDeepEqual(planObject({...source,contentHash:"next"},records),plan);
+
+const {host,boot,p}=await import("./core-physics-qualification-host.mjs");
+const engine=host(),n=boot(engine),registry=n.physicsBodyRegistry;
+const bridge=n.physicsObjectShapeSync;
+n.physicsMaterial.defineMaterial({operationId:"material",material:{id:"m"}});
+const [first,second]=["first","second"].map((id,i)=>{
+  n.object.register({id,collision:"ball"});
+  const bodyId="moving-"+i;
+  const body={identity:{id:bodyId},velocity:{linear:[1,0,0]}};
+  const init=position=>p.bootstrapBody(n,{body,operationId:bodyId,transform:{position}});
+  init([2*i,1,0]);
+  assert.equal(init([10,0,0]).body.pose.position[0],2*i);
+  return {bodyId,objectId:id,materialId:"m",generation:registry.generation(bodyId),records};
+});
+const one=bridge.attachObject(engine,first),two=bridge.attachObject(engine,second);
+const pipeline=p.createPhysicsPipeline(engine,{worldId:"object",attachments:[one,two]});
+const baseline=pipeline.checkpoint(),proxy=one.colliders[0].proxyId;
+const get=()=>n.physicsSpatialPartition.getProxy(proxy);
+const bounds=get().bounds;
+pipeline.step();
+assert.notDeepEqual(get().bounds,bounds);
+pipeline.restore(baseline);
+assert.deepEqual(get().bounds,bounds);
+bridge.detachObject(engine,one,{retire:["s"]});
+assert(n.shapeRegistry.hasShape("s"));
+bridge.detachObject(engine,two,{retire:["s"]});
+assert(!n.shapeRegistry.hasShape("s"));
+assert.throws(()=>bridge.attachObject(engine,first),/retired/);
+n.shapeRegistry.defineShape({operationId:"unrelated",shape:{id:"s",type:"sphere",radius:42}});
+bridge.detachObject(engine,one,{retire:["s"]});
+assert.equal(n.shapeRegistry.getShape("s").radius,42);
+n.shapeRegistry.removeShape({operationId:"clear-unrelated",shapeId:"s"});
+const fresh=bridge.attachObject(engine,{...first,attachmentGeneration:1});
+assert(n.physicsSpatialPartition.hasProxy(fresh.colliders[0].proxyId));
+assert.throws(()=>n.physicsGroundQuery.query([{id:"field",shape:{type:"heightfield",id:"field",rows:2,columns:2,
+  samples:[0,0,0,0],cellSize:[1,1]}}],{origin:[0,1,0],maxDistance:2}),/unsupported/i);

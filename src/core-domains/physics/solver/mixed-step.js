@@ -1,3 +1,4 @@
+import { bindInertia, applyInverse, angularMass } from "./tensor.js";
 import { accumulator, integrateSolverBody, normalizeSolverBody, prepareContact, restitutionSolver, solverIteration } from "./linear-solver.js";
 import { alignment, angularError, inverse, product } from "./coupled-joint.js";
 import { jointEffort, projectJointImpulse } from "./joint-row.js";
@@ -11,7 +12,7 @@ import {
 const zero = [0,0,0];
 const basis = [[1,0,0],[0,1,0],[0,0,1]];
 const compare = (a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
-const moving = b => b.inverseMass || b.inverseInertia;
+export const moving = b => b.inverseMass || b.inverseInertia || b.inversePrincipal?.some(x=>x!==0);
 function speed(r) {
   const a = r.a.velocity, b = r.b.velocity, n = r.n;
   return (b[0]-a[0])*n[0]+(b[1]-a[1])*n[1]+(b[2]-a[2])*n[2]
@@ -21,7 +22,7 @@ function speed(r) {
 function row(pair,n,ja,jb,bias=0) {
   const {a,b,id} = pair;
   const mass = (a.inverseMass+b.inverseMass)*dot(n,n)
-    + a.inverseInertia*dot(ja,ja) + b.inverseInertia*dot(jb,jb);
+    + angularMass(a,ja,ja) + angularMass(b,jb,jb);
   if (!Number.isFinite(mass+bias)) throw new RangeError("Invalid row");
   return {a,b,id,n,ja,jb,mass,bias,lambda:0,normal:false};
 }
@@ -40,8 +41,10 @@ function setImpulse(r,value) {
   const {a,b,n,ja,jb} = r;
   accumulate(a.velocity,n,-a.inverseMass*change);
   accumulate(b.velocity,n,b.inverseMass*change);
-  accumulate(a.angularVelocity,ja,-a.inverseInertia*change);
-  accumulate(b.angularVelocity,jb,b.inverseInertia*change);
+  if (a.inversePrincipal) accumulate(a.angularVelocity,applyInverse(a,ja),-change);
+  else accumulate(a.angularVelocity,ja,-a.inverseInertia*change);
+  if (b.inversePrincipal) accumulate(b.angularVelocity,applyInverse(b,jb),change);
+  else accumulate(b.angularVelocity,jb,b.inverseInertia*change);
 }
 
 function contact(pair,c) {
@@ -121,7 +124,7 @@ function joint(pair,c,step) {
 }
 
 // Shared anchors with zero inverse mass and inertia never join dynamic islands.
-function groups(bodies,pairs) {
+export function groups(bodies,pairs) {
   const parents = new Map();
   for (const b of bodies) parents.set(b,b);
   function root(b) {
@@ -145,7 +148,7 @@ function groups(bodies,pairs) {
 
 function coupling(r,s) {
   const linear = dot(r.n,s.n);
-  const entry = (b,u,v) => b.inverseMass*linear+b.inverseInertia*dot(u,v);
+  const entry = (b,u,v) => b.inverseMass*linear+angularMass(b,u,v);
   return (r.a===s.a ? entry(r.a,r.ja,s.ja) : r.a===s.b ? -entry(r.a,r.ja,s.jb) : 0)
        + (r.b===s.b ? entry(r.b,r.jb,s.jb) : r.b===s.a ? -entry(r.b,r.jb,s.ja) : 0);
 }
@@ -433,13 +436,14 @@ function solve({bodies,contacts=[],joints=[],step,tickId=0,iterations=48,toleran
     || !Number.isFinite(tolerance) || tolerance<0) throw new RangeError("Invalid coupled clock or tolerance");
   const inputs = bodies.map(b=>{
     const state = normalizeSolverBody(b.angularVelocity == null ? {...b,angularVelocity:zero} : b);
+    bindInertia(state,b);
     state.id = b.id;
     return state;
   });
   const states = unique([...inputs]);
   // Only velocities are edited in place. Integration replaces pose arrays.
   const original = states.map(b=>({position:b.position,velocity:b.velocity.slice(),inverseMass:b.inverseMass,
-    rotation:b.rotation,angularVelocity:b.angularVelocity.slice(),inverseInertia:b.inverseInertia,id:b.id}));
+    rotation:b.rotation,angularVelocity:b.angularVelocity.slice(),...(b.inversePrincipal ? {inversePrincipal:b.inversePrincipal,inertiaOrientation:b.inertiaOrientation} : {inverseInertia:b.inverseInertia}),id:b.id}));
   const byId = new Map();
   for (const b of states) byId.set(b.id,b);
   const lookup = key => Number.isInteger(key) ? inputs[key] : byId.get(key);

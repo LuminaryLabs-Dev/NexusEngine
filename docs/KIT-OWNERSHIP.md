@@ -2,11 +2,11 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb`
+Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b`
 
-- Source modules: 1958
-- Manifest-proven public atoms: 543
-- Manifest-owned internal modules: 1322
+- Source modules: 2038
+- Manifest-proven public atoms: 592
+- Manifest-owned internal modules: 1353
 - Root contract modules: 32
 - Optional provider modules: 61
 - Unreviewed modules: 0
@@ -860,6 +860,18 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `src/core-domains/object/vegetation/kits/object-vegetation-kit/index.js` | `n:object` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/object/vegetation/tree-domain/index.js` | `n:object` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/object/vegetation/vector.js` | `n:object` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/articulation/articulation-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/articulation/dynamics.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/articulation/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/articulated-body-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/articulated-drive-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/articulation-registry-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/articulation-tree-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/inverse-dynamics-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/joint-limit-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/joint-motor-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/kits/joint-state-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/articulation/rig.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/body/atomic-body-kit.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/body/body-contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/body/body-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
@@ -987,6 +999,7 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `src/core-domains/physics/constraints/kits/spring-constraint-kit/contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/constraints/kits/spring-constraint-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/constraints/kits/spring-constraint-kit/kit.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/constraints/reactions.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/constraints/subdomain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/contact/contact-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/contact/contacts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
@@ -1067,8 +1080,58 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `src/core-domains/physics/detection/kits/sweep-and-prune-kit/kit.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/detection/pair-order.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/detection/subdomain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/determinism/determinism-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/determinism/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/deterministic-math-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/deterministic-order-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/deterministic-seed-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/physics-checkpoint-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/physics-parity-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/physics-replay-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/physics-rollback-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/kits/physics-state-hash-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/determinism/state.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/diagnostics-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-body-report-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-capability-report-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-contact-report-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-debug-descriptor-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-error-report-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-performance-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-query-report-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/kits/physics-step-report-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/diagnostics/reports.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/domain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/execution/execution-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/execution/execution.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/execution/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-barrier-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-command-buffer-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-event-buffer-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-island-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-job-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-parallel-dispatch-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-scheduling-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/kits/physics-worker-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/execution/packed.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/execution/pipeline.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/execution/scene.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/execution/workers.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/integration/attachments.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/integration/entities.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/integration/environment.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/integration/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/integration/integration-contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/integration/integration-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/integration/kits/actor-body-sync-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/integration/kits/motion-intent-sync-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/integration/kits/object-shape-sync-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/integration/kits/physics-output-state-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/integration/kits/spatial-transform-sync-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/integration/kits/terrain-collider-sync-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/integration/kits/world-surface-sync-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/lifecycle/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/lifecycle/kits/physics-installation-kit/contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/lifecycle/kits/physics-installation-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
@@ -1113,6 +1176,14 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `src/core-domains/physics/material/material-contracts.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/material/material-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/material/subdomain.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/provider/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/provider/kits/physics-provider-capability-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/provider/kits/physics-provider-fallback-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/provider/kits/physics-provider-health-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/provider/kits/physics-provider-registry-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/provider/kits/physics-provider-selection-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/provider/provider-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/provider/providers.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/queries/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/queries/kits/closest-point-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/queries/kits/distance-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
@@ -1127,6 +1198,14 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `src/core-domains/physics/queries/kits/visibility-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/queries/queries-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/queries/queries.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/recovery/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/recovery/kits/contact-recovery-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/recovery/kits/invalid-state-detection-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/recovery/kits/kill-boundary-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/recovery/kits/physics-failure-receipt-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/recovery/kits/soft-respawn-contract-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/physics/recovery/recovery-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/recovery/recovery.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/shape/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/shape/kits/box-shape/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/shape/kits/box-shape/kit.manifest.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
@@ -1181,6 +1260,7 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `src/core-domains/physics/solver/linear-solver.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/solver/mixed-step.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/solver/solver-manifests.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/physics/solver/tensor.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/surfaces/index.js` | `n:physics` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/physics/surfaces/kits/buoyancy-query-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/physics/surfaces/kits/drag-response-kit/index.js` | `n:physics` | manifest-proven-public-atom | NexusEngine Core |

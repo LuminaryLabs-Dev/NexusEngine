@@ -74,11 +74,15 @@ function indexFrame(frame) {
 
 // Caller owns both frame snapshots, so replay does not mutate a hidden cache.
 export function contactPersistence(previous, current) {
-  const before = indexFrame(previous);
-  const after = indexFrame(current);
+  return indexedTransitions(indexFrame(previous),indexFrame(current),true);
+}
+
+// The pipeline has already validated and owns its immutable frame. Diff
+// keys and sensor flags directly, without copying every witness twice.
+export function indexedTransitions(before,after,copy=false) {
   const events = [];
   function emit(phase, manifold) {
-    events.push({ phase, sensor: manifold.sensor, manifold: structuredClone(manifold) });
+    events.push({ phase, sensor: manifold.sensor, manifold: copy ? structuredClone(manifold) : manifold });
   }
   for (const key of [...new Set([...before.keys(), ...after.keys()])].sort(compare)) {
     const old = before.get(key), next = after.get(key);

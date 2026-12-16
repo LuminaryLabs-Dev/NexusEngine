@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import {worldSupport} from "nexusengine/domains/physics/integration";
+const surface={id:"planet",sampleFrame:({u})=>({position:{x:u,y:u*u/100,z:0},normal:{x:.6,y:.8,z:0}})};
+const input={uv:{u:100},foot:[100,99,0]};
+assert.equal(worldSupport(surface,input).penetration,.8);
+assert(worldSupport(surface,{...input,sensor:true}).sensor);
+for(const more of [{foot:[100,101,0]},{mask:[1]},{exclude:["planet"]}]) assert.equal(worldSupport(surface,{...input,...more}),null);
+assert.throws(()=>worldSupport({id:"bad",sampleFrame:()=>({position:[0,0,0],normal:[0,-1,0]})},input),/inverted/);
+
+const {host,w}=await import("./core-physics-qualification-host.mjs");
+const {n}=host();
+const curve=w.createCurvedHorizonSurface({curveStart:0,curveEnd:1,visualRadius:1000});
+const register=()=>n.world.registerWorld({id:"planet",seed:"s",surface:curve,
+  partition:w.createUniformGridPartition({id:"partition",radius:1,cellSize:10}),providers:[]});
+register();
+const link={worldId:"planet",surfaceId:curve.id,curved:true};
+const probe={uv:{u:100,v:0},foot:[100,-5,0]};
+const sync=n.physicsWorldSurfaceSync;
+assert.equal(sync.sampleSupport(n,{...link,curved:false},probe),null);
+const ground=sync.sampleSupport(n,link,probe);
+assert.equal(ground.gap,0);
+assert.equal(sync.selectSupport([null,{...ground,sensor:true},ground]),ground);
+const saved=n.world.getSnapshot();
+n.world.loadSnapshot(saved);
+assert.deepEqual(sync.sampleSupport(n,link,probe),ground);
+assert.throws(()=>sync.sampleSupport(n,{...link,surfaceId:"replaced"},probe));
+const flat=w.createFlatWorldSurface();
+const support=worldSupport(flat,{uv:{u:0,v:0},foot:[0,1,0],reach:2});
+const box={id:"box",shape:{id:"s",type:"box",halfExtents:[2,1,2]},pose:{position:[0,-1,0]}};
+assert.equal(n.physicsGroundQuery.query([box],{origin:[0,1,0],maxDistance:2}).distance,support.gap);

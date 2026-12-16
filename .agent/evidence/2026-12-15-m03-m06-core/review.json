@@ -1,0 +1,3501 @@
+{
+  "scope": "M03–M06 Core development. The unimplemented external provider obligations and release gates stay open.",
+  "sourceCommit": "0bfe82610a0bb313a06df13cc6a9a5b6d8b1145d",
+  "baseline": "e3f7411de36a2f8269643723194917eb93781b5d",
+  "packageSha256": "a8ce575d82d4521dbd6773dbb666f300f79354e5562a435e5549cb8ffa37f161",
+  "run": "m03-m06-e3f7411d",
+  "owner": "physics-core-owner",
+  "policy": "Reviewed history applies to this commit only. Recheck every new revision. External constraints, global master dependencies and release approval remain separate.",
+  "reviewModel": "gpt-6.3-astra",
+  "reasoningEffort": "medium",
+  "reports": {
+    "V1": {
+      "file": "results.json",
+      "sha256": "2ae3911f5070389513113b391aba1defd5f62dcf41888f8850debfd90eea7a9f"
+    },
+    "V2": {
+      "file": "results.json",
+      "sha256": "3e2fbe8cd81696bdb6b00513973743387b6437aa2fbf5cc9ad0e372b52783c43"
+    },
+    "V3": {
+      "file": "results.json",
+      "sha256": "7321389686080ed8a63beb0b2cef44f47b1246ce48622e94c5c5a17eb5a47664"
+    },
+    "V4": {
+      "file": "rows.json",
+      "sha256": "590e2d90a8b9d4dad6efbef84f6395d4021e6f0d09e067bf3aa5e4d507587c86"
+    },
+    "V5": {
+      "file": "results.json",
+      "sha256": "51cea5eed541c44076ddaef23fae79749c150d47155d1878b8d03631e5a87a56"
+    },
+    "V6": {
+      "file": "results.json",
+      "sha256": "9d5bf883d08e69a8dc7986d5283a41587ccb500935fbc29c28fae07bc6ce9090"
+    },
+    "R1": {
+      "file": "review.json",
+      "sha256": "a3fa3496ab23892463dc6759eafbbb975eecb219c1454de83abd4727d66b528c"
+    },
+    "R2": {
+      "file": "review.json",
+      "sha256": "75ae7155b52c156d0295289009cc3c0941e3a4f8b62716ad138855aa97b92aea"
+    }
+  },
+  "checks": {
+    "phase": "Core development, before final exact-commit regression and performance qualification",
+    "scenario": {
+      "commands": [
+        "node tests/core-domains/core-physics-integration-public.mjs",
+        "node tests/core-domains/core-physics-integration-tick.mjs",
+        "node tests/core-domains/core-physics-execution-workers.mjs",
+        "node tests/core-domains/core-physics-qualification-public.mjs"
+      ],
+      "frequencyHz": 120,
+      "steps": 600,
+      "replayStepsPerConfiguration": 300,
+      "workerCounts": [
+        1,
+        2,
+        4
+      ],
+      "stepDigest": "sha256:df974a6f217c940a6c47c4bae2e0900034ff4d12597e5528cb40ee318bbe9e74",
+      "uniqueEvents": 1263,
+      "sensorEntries": 1,
+      "sensorExits": 1,
+      "breaks": 1,
+      "rollbackInjections": 9,
+      "physicalComparison": "Every replay step compared in both the checkout and exact installed consumer. Independent reordered contact, synchronous dispatch failure, JSON queue restore and shared shape retirement probes passed.",
+      "parallelism": "Real installed worker threads overlapped on 4096 independent islands. Injected port errors used synthetic transports."
+    },
+    "solver": {
+      "commands": [
+        "node tests/core-domains/core-physics-mixed-solver.mjs",
+        "node tests/core-domains/core-physics-mixed-step-integration.mjs",
+        "node tests/core-domains/core-physics-articulation.mjs"
+      ],
+      "solutions": 953,
+      "conflictsRejected": 7,
+      "iterations": 48,
+      "tolerance": 1e-10,
+      "mixedStabilitySteps": 120000,
+      "penetration": 0,
+      "separation": 1.9183864539567723e-12,
+      "angularDrift": 0,
+      "residual": 5.551115123125783e-17,
+      "unresolvedHistoricalCases": "The 841 exploratory inputs were not available. They are excluded from the measured grid and remain unresolved."
+    },
+    "provider": "Installed Core contract, registry, version selection and fault recovery exercised with synthetic backends. No external native constraint measurements were supplied.",
+    "distribution": "Two independent package installations, Kit factories, MCP descriptions, executable contracts, migration cases, generated surfaces and PDF cover hashes checked by V5.",
+    "timing": "24 smoke configurations matched across worker counts and projections at each size. This proves the instrumentation path only. Full measured performance gates and downstream qualification remain open.",
+    "exceptions": "Native constraint gates and their dependent evidence remain open. Master prerequisites, including Constraints for Articulation, are independent of these leaf observations.",
+    "integratedStability": {
+      "consumer": "Clean package install",
+      "command": "node core-physics-execution-benchmark.mjs --stability",
+      "ticks": 120000,
+      "terrainActivations": 120,
+      "workerResets": 120,
+      "workerCount": 2,
+      "finalRssBytes": 260661248,
+      "logSha256": "ec9e5213cee9cd1835448ceaffdf31fdc0fac06ff0cfaac1c800b0079d68731a"
+    },
+    "serialTiming": {
+      "command": "PHYSICS_SIZES=512 PHYSICS_WORKERS=0 PHYSICS_PROJECT=0,1 node core-physics-execution-benchmark.mjs --benchmark",
+      "runtimeFlags": "--max-old-space-size=512 --max-semi-space-size=32",
+      "exit": 1,
+      "targetP95ms": 8.33,
+      "warmup": 300,
+      "measuredTicksPerMode": 6000,
+      "logSha256": "f55dd319156274231c250e86aa007fbc06146c681eef1efd1b8acf946ec425bf",
+      "projectionsOff": {
+        "p50ms": 6.234,
+        "p95ms": 24.43,
+        "p99ms": 51.666,
+        "missed": 2024
+      },
+      "projectionsOn": {
+        "p50ms": 6.881,
+        "p95ms": 20.572,
+        "p99ms": 32.231,
+        "missed": 2098
+      },
+      "finding": "Output hashes matched. Both modes missed the unchanged p95 budget on this shared host. No performance qualification."
+    }
+  },
+  "counts": {
+    "M03": {
+      "passed": 49
+    },
+    "M04": {
+      "passed": 147
+    },
+    "M05": {
+      "blocked": 18,
+      "passed": 56
+    },
+    "M06": {
+      "passed": 94,
+      "pending": 1,
+      "blocked": 3
+    }
+  },
+  "requirements": {
+    "goal-kit-n-physics-integration-actor-body-sync-kit-c": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsActorBodySync exposes bindActors, verifyBindings, unbindActor through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-integration-actor-body-sync-kit-i": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "bindActors, verifyBindings, unbindActor inspected in integration. Lifetime and epoch guard reject a recreated body until explicit generation advance. Protected body removal fails until the joint detaches"
+    },
+    "goal-kit-n-physics-integration-actor-body-sync-kit-l": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsActorBodySync snapshot round trip and repeated installation verified. Lifetime and epoch guard reject a recreated body until explicit generation advance. Protected body removal fails until the joint detaches"
+    },
+    "goal-kit-n-physics-integration-actor-body-sync-kit-p": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Lifetime and epoch guard reject a recreated body until explicit generation advance. Protected body removal fails until the joint detaches"
+    },
+    "goal-kit-n-physics-integration-actor-body-sync-kit-g": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Lifetime and epoch guard reject a recreated body until explicit generation advance. Protected body removal fails until the joint detaches"
+    },
+    "goal-kit-n-physics-integration-actor-body-sync-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/integration/actor-body-sync matches generated services and migration example. MCP and guide checks agree with physicsActorBodySync"
+    },
+    "goal-kit-n-physics-integration-actor-body-sync-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createActorBodySyncKit. Lifetime and epoch guard reject a recreated body until explicit generation advance. Protected body removal fails until the joint detaches"
+    },
+    "goal-kit-n-physics-integration-motion-intent-sync-kit-c": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsMotionIntentSync exposes resolveIntents through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-integration-motion-intent-sync-kit-i": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "resolveIntents inspected in integration. Sequence 7 supersedes 2, exact retry has no new velocity, wall cancels X while gravity persists and Motion advances once"
+    },
+    "goal-kit-n-physics-integration-motion-intent-sync-kit-l": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsMotionIntentSync snapshot round trip and repeated installation verified. Sequence 7 supersedes 2, exact retry has no new velocity, wall cancels X while gravity persists and Motion advances once"
+    },
+    "goal-kit-n-physics-integration-motion-intent-sync-kit-p": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Sequence 7 supersedes 2, exact retry has no new velocity, wall cancels X while gravity persists and Motion advances once"
+    },
+    "goal-kit-n-physics-integration-motion-intent-sync-kit-g": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Sequence 7 supersedes 2, exact retry has no new velocity, wall cancels X while gravity persists and Motion advances once"
+    },
+    "goal-kit-n-physics-integration-motion-intent-sync-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/integration/motion-intent-sync matches generated services and migration example. MCP and guide checks agree with physicsMotionIntentSync"
+    },
+    "goal-kit-n-physics-integration-motion-intent-sync-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createMotionIntentSyncKit. Sequence 7 supersedes 2, exact retry has no new velocity, wall cancels X while gravity persists and Motion advances once"
+    },
+    "goal-kit-n-physics-integration-object-shape-sync-kit-c": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsObjectShapeSync exposes planObject, attachObject through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-integration-object-shape-sync-kit-i": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "planObject, attachObject inspected in integration. Nested rotated offsets, cycle rejection and one shared shape for two owners verified. Stale detach leaves the unrelated radius-42 replacement untouched"
+    },
+    "goal-kit-n-physics-integration-object-shape-sync-kit-l": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsObjectShapeSync snapshot round trip and repeated installation verified. Nested rotated offsets, cycle rejection and one shared shape for two owners verified. Stale detach leaves the unrelated radius-42 replacement untouched"
+    },
+    "goal-kit-n-physics-integration-object-shape-sync-kit-p": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Nested rotated offsets, cycle rejection and one shared shape for two owners verified. Stale detach leaves the unrelated radius-42 replacement untouched"
+    },
+    "goal-kit-n-physics-integration-object-shape-sync-kit-g": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Nested rotated offsets, cycle rejection and one shared shape for two owners verified. Stale detach leaves the unrelated radius-42 replacement untouched"
+    },
+    "goal-kit-n-physics-integration-object-shape-sync-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/integration/object-shape-sync matches generated services and migration example. MCP and guide checks agree with physicsObjectShapeSync"
+    },
+    "goal-kit-n-physics-integration-object-shape-sync-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createObjectShapeSyncKit. Nested rotated offsets, cycle rejection and one shared shape for two owners verified. Stale detach leaves the unrelated radius-42 replacement untouched"
+    },
+    "goal-kit-n-physics-integration-spatial-transform-sync-kit-c": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsSpatialTransformSync exposes rigidPose, composePose, projectTransforms through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-integration-spatial-transform-sync-kit-i": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "rigidPose, composePose, projectTransforms inspected in integration. Z rotation maps X to Y, invalid scale and quaternion reject, abort restores unrelated descriptors"
+    },
+    "goal-kit-n-physics-integration-spatial-transform-sync-kit-l": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsSpatialTransformSync snapshot round trip and repeated installation verified. Z rotation maps X to Y, invalid scale and quaternion reject, abort restores unrelated descriptors"
+    },
+    "goal-kit-n-physics-integration-spatial-transform-sync-kit-p": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Z rotation maps X to Y, invalid scale and quaternion reject, abort restores unrelated descriptors"
+    },
+    "goal-kit-n-physics-integration-spatial-transform-sync-kit-g": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Z rotation maps X to Y, invalid scale and quaternion reject, abort restores unrelated descriptors"
+    },
+    "goal-kit-n-physics-integration-spatial-transform-sync-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/integration/spatial-transform-sync matches generated services and migration example. MCP and guide checks agree with physicsSpatialTransformSync"
+    },
+    "goal-kit-n-physics-integration-spatial-transform-sync-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createSpatialTransformSyncKit. Z rotation maps X to Y, invalid scale and quaternion reject, abort restores unrelated descriptors"
+    },
+    "goal-kit-n-physics-integration-physics-output-state-kit-c": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsOutputState exposes frameKey, joinFrame through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-integration-physics-output-state-kit-i": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "frameKey, joinFrame inspected in integration. Sorted changed IDs are immutable. Tick 11 and revision 9999 reject. Late Spatial overwrite rolls back"
+    },
+    "goal-kit-n-physics-integration-physics-output-state-kit-l": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsOutputState snapshot round trip and repeated installation verified. Sorted changed IDs are immutable. Tick 11 and revision 9999 reject. Late Spatial overwrite rolls back"
+    },
+    "goal-kit-n-physics-integration-physics-output-state-kit-p": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Sorted changed IDs are immutable. Tick 11 and revision 9999 reject. Late Spatial overwrite rolls back"
+    },
+    "goal-kit-n-physics-integration-physics-output-state-kit-g": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Sorted changed IDs are immutable. Tick 11 and revision 9999 reject. Late Spatial overwrite rolls back"
+    },
+    "goal-kit-n-physics-integration-physics-output-state-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/integration/physics-output-state matches generated services and migration example. MCP and guide checks agree with physicsOutputState"
+    },
+    "goal-kit-n-physics-integration-physics-output-state-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsOutputStateKit. Sorted changed IDs are immutable. Tick 11 and revision 9999 reject. Late Spatial overwrite rolls back"
+    },
+    "goal-kit-n-physics-integration-terrain-collider-sync-kit-c": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsTerrainColliderSync exposes terrainPlan, prepareTerrain, activateTerrain, releaseTerrain through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-integration-terrain-collider-sync-kit-i": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "terrainPlan, prepareTerrain, activateTerrain, releaseTerrain inspected in integration. Nine samples, negative seam owner -1,0 at x=10, one support at height 3.5. Reload expires the old sampler"
+    },
+    "goal-kit-n-physics-integration-terrain-collider-sync-kit-l": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsTerrainColliderSync snapshot round trip and repeated installation verified. Nine samples, negative seam owner -1,0 at x=10, one support at height 3.5. Reload expires the old sampler"
+    },
+    "goal-kit-n-physics-integration-terrain-collider-sync-kit-p": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Nine samples, negative seam owner -1,0 at x=10, one support at height 3.5. Reload expires the old sampler"
+    },
+    "goal-kit-n-physics-integration-terrain-collider-sync-kit-g": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Nine samples, negative seam owner -1,0 at x=10, one support at height 3.5. Reload expires the old sampler"
+    },
+    "goal-kit-n-physics-integration-terrain-collider-sync-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/integration/terrain-collider-sync matches generated services and migration example. MCP and guide checks agree with physicsTerrainColliderSync"
+    },
+    "goal-kit-n-physics-integration-terrain-collider-sync-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createTerrainColliderSyncKit. Nine samples, negative seam owner -1,0 at x=10, one support at height 3.5. Reload expires the old sampler"
+    },
+    "goal-kit-n-physics-integration-world-surface-sync-kit-c": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsWorldSurfaceSync exposes worldSupport through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-integration-world-surface-sync-kit-i": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "worldSupport inspected in integration. Vertical normal 0.8 gives penetration 0.8, mask and gap miss. Curvature opt-in and flat box distance match"
+    },
+    "goal-kit-n-physics-integration-world-surface-sync-kit-l": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsWorldSurfaceSync snapshot round trip and repeated installation verified. Vertical normal 0.8 gives penetration 0.8, mask and gap miss. Curvature opt-in and flat box distance match"
+    },
+    "goal-kit-n-physics-integration-world-surface-sync-kit-p": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Vertical normal 0.8 gives penetration 0.8, mask and gap miss. Curvature opt-in and flat box distance match"
+    },
+    "goal-kit-n-physics-integration-world-surface-sync-kit-g": {
+      "validator": "V1",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Vertical normal 0.8 gives penetration 0.8, mask and gap miss. Curvature opt-in and flat box distance match"
+    },
+    "goal-kit-n-physics-integration-world-surface-sync-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/integration/world-surface-sync matches generated services and migration example. MCP and guide checks agree with physicsWorldSurfaceSync"
+    },
+    "goal-kit-n-physics-integration-world-surface-sync-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M03",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createWorldSurfaceSyncKit. Vertical normal 0.8 gives penetration 0.8, mask and gap miss. Curvature opt-in and flat box distance match"
+    },
+    "goal-kit-n-physics-execution-physics-command-buffer-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsCommandBuffer exposes orderCommands through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-execution-physics-command-buffer-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "orderCommands inspected in execution. Sequence then ID ordering collapses exact repeats and rejects conflicting IDs and overflow"
+    },
+    "goal-kit-n-physics-execution-physics-command-buffer-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsCommandBuffer snapshot round trip and repeated installation verified. Sequence then ID ordering collapses exact repeats and rejects conflicting IDs and overflow"
+    },
+    "goal-kit-n-physics-execution-physics-command-buffer-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Sequence then ID ordering collapses exact repeats and rejects conflicting IDs and overflow"
+    },
+    "goal-kit-n-physics-execution-physics-command-buffer-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Sequence then ID ordering collapses exact repeats and rejects conflicting IDs and overflow"
+    },
+    "goal-kit-n-physics-execution-physics-command-buffer-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/execution/physics-command-buffer matches generated services and migration example. MCP and guide checks agree with physicsCommandBuffer"
+    },
+    "goal-kit-n-physics-execution-physics-command-buffer-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsCommandBufferKit. Sequence then ID ordering collapses exact repeats and rejects conflicting IDs and overflow"
+    },
+    "goal-kit-n-physics-execution-physics-event-buffer-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsEventBuffer exposes stageEvents through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-execution-physics-event-buffer-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "stageEvents inspected in execution. Late throw publishes nothing, retry emits one transition per pair and restored pairs stay"
+    },
+    "goal-kit-n-physics-execution-physics-event-buffer-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsEventBuffer snapshot round trip and repeated installation verified. Late throw publishes nothing, retry emits one transition per pair and restored pairs stay"
+    },
+    "goal-kit-n-physics-execution-physics-event-buffer-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Late throw publishes nothing, retry emits one transition per pair and restored pairs stay"
+    },
+    "goal-kit-n-physics-execution-physics-event-buffer-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Late throw publishes nothing, retry emits one transition per pair and restored pairs stay"
+    },
+    "goal-kit-n-physics-execution-physics-event-buffer-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/execution/physics-event-buffer matches generated services and migration example. MCP and guide checks agree with physicsEventBuffer"
+    },
+    "goal-kit-n-physics-execution-physics-event-buffer-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsEventBufferKit. Late throw publishes nothing, retry emits one transition per pair and restored pairs stay"
+    },
+    "goal-kit-n-physics-execution-physics-island-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsIsland exposes partitionIslands through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-execution-physics-island-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "partitionIslands inspected in execution. Four movable islands share a static floor, connecting two reduces the count to three"
+    },
+    "goal-kit-n-physics-execution-physics-island-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsIsland snapshot round trip and repeated installation verified. Four movable islands share a static floor, connecting two reduces the count to three"
+    },
+    "goal-kit-n-physics-execution-physics-island-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Four movable islands share a static floor, connecting two reduces the count to three"
+    },
+    "goal-kit-n-physics-execution-physics-island-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Four movable islands share a static floor, connecting two reduces the count to three"
+    },
+    "goal-kit-n-physics-execution-physics-island-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/execution/physics-island matches generated services and migration example. MCP and guide checks agree with physicsIsland"
+    },
+    "goal-kit-n-physics-execution-physics-island-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsIslandKit. Four movable islands share a static floor, connecting two reduces the count to three"
+    },
+    "goal-kit-n-physics-execution-physics-job-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsJob exposes createJobs through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-execution-physics-job-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "createJobs inspected in execution. Structured clone succeeds, stale tick and topology reject before worker creation and missing endpoints fail"
+    },
+    "goal-kit-n-physics-execution-physics-job-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsJob snapshot round trip and repeated installation verified. Structured clone succeeds, stale tick and topology reject before worker creation and missing endpoints fail"
+    },
+    "goal-kit-n-physics-execution-physics-job-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Structured clone succeeds, stale tick and topology reject before worker creation and missing endpoints fail"
+    },
+    "goal-kit-n-physics-execution-physics-job-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Structured clone succeeds, stale tick and topology reject before worker creation and missing endpoints fail"
+    },
+    "goal-kit-n-physics-execution-physics-job-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/execution/physics-job matches generated services and migration example. MCP and guide checks agree with physicsJob"
+    },
+    "goal-kit-n-physics-execution-physics-job-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsJobKit. Structured clone succeeds, stale tick and topology reject before worker creation and missing endpoints fail"
+    },
+    "goal-kit-n-physics-execution-physics-scheduling-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsScheduling exposes scheduleJobs through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-execution-physics-scheduling-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "scheduleJobs inspected in execution. Reversed submissions yield identical lanes. Capacity overflow fails and 1, 2 and 4 lanes agree"
+    },
+    "goal-kit-n-physics-execution-physics-scheduling-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsScheduling snapshot round trip and repeated installation verified. Reversed submissions yield identical lanes. Capacity overflow fails and 1, 2 and 4 lanes agree"
+    },
+    "goal-kit-n-physics-execution-physics-scheduling-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reversed submissions yield identical lanes. Capacity overflow fails and 1, 2 and 4 lanes agree"
+    },
+    "goal-kit-n-physics-execution-physics-scheduling-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Reversed submissions yield identical lanes. Capacity overflow fails and 1, 2 and 4 lanes agree"
+    },
+    "goal-kit-n-physics-execution-physics-scheduling-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/execution/physics-scheduling matches generated services and migration example. MCP and guide checks agree with physicsScheduling"
+    },
+    "goal-kit-n-physics-execution-physics-scheduling-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsSchedulingKit. Reversed submissions yield identical lanes. Capacity overflow fails and 1, 2 and 4 lanes agree"
+    },
+    "goal-kit-n-physics-execution-physics-barrier-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsBarrier exposes mergeJobs through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-execution-physics-barrier-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "mergeJobs inspected in execution. Duplicate, missing, stale attempt, NaN and timeout replies reject before publication"
+    },
+    "goal-kit-n-physics-execution-physics-barrier-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsBarrier snapshot round trip and repeated installation verified. Duplicate, missing, stale attempt, NaN and timeout replies reject before publication"
+    },
+    "goal-kit-n-physics-execution-physics-barrier-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Duplicate, missing, stale attempt, NaN and timeout replies reject before publication"
+    },
+    "goal-kit-n-physics-execution-physics-barrier-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Duplicate, missing, stale attempt, NaN and timeout replies reject before publication"
+    },
+    "goal-kit-n-physics-execution-physics-barrier-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/execution/physics-barrier matches generated services and migration example. MCP and guide checks agree with physicsBarrier"
+    },
+    "goal-kit-n-physics-execution-physics-barrier-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsBarrierKit. Duplicate, missing, stale attempt, NaN and timeout replies reject before publication"
+    },
+    "goal-kit-n-physics-execution-physics-parallel-dispatch-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsParallelDispatch exposes createPhysicsPool, createPhysicsPipeline through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-execution-physics-parallel-dispatch-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "createPhysicsPool, createPhysicsPipeline inspected in execution. Distinct worker intervals overlap, delayed replies merge identically and connected control remains serial. Synchronous submission failure now permits retry"
+    },
+    "goal-kit-n-physics-execution-physics-parallel-dispatch-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsParallelDispatch snapshot round trip and repeated installation verified. Distinct worker intervals overlap, delayed replies merge identically and connected control remains serial. Synchronous submission failure now permits retry"
+    },
+    "goal-kit-n-physics-execution-physics-parallel-dispatch-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Distinct worker intervals overlap, delayed replies merge identically and connected control remains serial. Synchronous submission failure now permits retry"
+    },
+    "goal-kit-n-physics-execution-physics-parallel-dispatch-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Distinct worker intervals overlap, delayed replies merge identically and connected control remains serial. Synchronous submission failure now permits retry"
+    },
+    "goal-kit-n-physics-execution-physics-parallel-dispatch-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/execution/physics-parallel-dispatch matches generated services and migration example. MCP and guide checks agree with physicsParallelDispatch"
+    },
+    "goal-kit-n-physics-execution-physics-parallel-dispatch-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsParallelDispatchKit. Distinct worker intervals overlap, delayed replies merge identically and connected control remains serial. Synchronous submission failure now permits retry"
+    },
+    "goal-kit-n-physics-execution-physics-worker-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsWorker exposes answerPhysicsJob through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-execution-physics-worker-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "answerPhysicsJob inspected in execution. Worker reset cancels pending work, reuse succeeds and disposal leaves zero listeners"
+    },
+    "goal-kit-n-physics-execution-physics-worker-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsWorker snapshot round trip and repeated installation verified. Worker reset cancels pending work, reuse succeeds and disposal leaves zero listeners"
+    },
+    "goal-kit-n-physics-execution-physics-worker-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Worker reset cancels pending work, reuse succeeds and disposal leaves zero listeners"
+    },
+    "goal-kit-n-physics-execution-physics-worker-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Worker reset cancels pending work, reuse succeeds and disposal leaves zero listeners"
+    },
+    "goal-kit-n-physics-execution-physics-worker-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/execution/physics-worker matches generated services and migration example. MCP and guide checks agree with physicsWorker"
+    },
+    "goal-kit-n-physics-execution-physics-worker-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsWorkerKit. Worker reset cancels pending work, reuse succeeds and disposal leaves zero listeners"
+    },
+    "goal-kit-n-physics-determinism-deterministic-math-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsDeterministicMath exposes fixedTime through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-determinism-deterministic-math-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "fixedTime inspected in determinism. 120 fixed intervals produce one second, Infinity rejects and negative zero hashes like zero"
+    },
+    "goal-kit-n-physics-determinism-deterministic-math-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsDeterministicMath snapshot round trip and repeated installation verified. 120 fixed intervals produce one second, Infinity rejects and negative zero hashes like zero"
+    },
+    "goal-kit-n-physics-determinism-deterministic-math-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "120 fixed intervals produce one second, Infinity rejects and negative zero hashes like zero"
+    },
+    "goal-kit-n-physics-determinism-deterministic-math-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. 120 fixed intervals produce one second, Infinity rejects and negative zero hashes like zero"
+    },
+    "goal-kit-n-physics-determinism-deterministic-math-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/determinism/deterministic-math matches generated services and migration example. MCP and guide checks agree with physicsDeterministicMath"
+    },
+    "goal-kit-n-physics-determinism-deterministic-math-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createDeterministicMathKit. 120 fixed intervals produce one second, Infinity rejects and negative zero hashes like zero"
+    },
+    "goal-kit-n-physics-determinism-deterministic-order-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsDeterministicOrder exposes deterministicOrder through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-determinism-deterministic-order-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "deterministicOrder inspected in determinism. Unicode IDs stay distinct. Reversing input or sampled contacts leaves both manifold order and checkpoint digest unchanged"
+    },
+    "goal-kit-n-physics-determinism-deterministic-order-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsDeterministicOrder snapshot round trip and repeated installation verified. Unicode IDs stay distinct. Reversing input or sampled contacts leaves both manifold order and checkpoint digest unchanged"
+    },
+    "goal-kit-n-physics-determinism-deterministic-order-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Unicode IDs stay distinct. Reversing input or sampled contacts leaves both manifold order and checkpoint digest unchanged"
+    },
+    "goal-kit-n-physics-determinism-deterministic-order-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Unicode IDs stay distinct. Reversing input or sampled contacts leaves both manifold order and checkpoint digest unchanged"
+    },
+    "goal-kit-n-physics-determinism-deterministic-order-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/determinism/deterministic-order matches generated services and migration example. MCP and guide checks agree with physicsDeterministicOrder"
+    },
+    "goal-kit-n-physics-determinism-deterministic-order-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createDeterministicOrderKit. Unicode IDs stay distinct. Reversing input or sampled contacts leaves both manifold order and checkpoint digest unchanged"
+    },
+    "goal-kit-n-physics-determinism-deterministic-seed-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsDeterministicSeed exposes islandRandom through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-determinism-deterministic-seed-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "islandRandom inspected in determinism. Unrelated island draws and 1, 2 and 4 lane assignments preserve seeded draws by ID"
+    },
+    "goal-kit-n-physics-determinism-deterministic-seed-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsDeterministicSeed snapshot round trip and repeated installation verified. Unrelated island draws and 1, 2 and 4 lane assignments preserve seeded draws by ID"
+    },
+    "goal-kit-n-physics-determinism-deterministic-seed-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Unrelated island draws and 1, 2 and 4 lane assignments preserve seeded draws by ID"
+    },
+    "goal-kit-n-physics-determinism-deterministic-seed-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Unrelated island draws and 1, 2 and 4 lane assignments preserve seeded draws by ID"
+    },
+    "goal-kit-n-physics-determinism-deterministic-seed-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/determinism/deterministic-seed matches generated services and migration example. MCP and guide checks agree with physicsDeterministicSeed"
+    },
+    "goal-kit-n-physics-determinism-deterministic-seed-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createDeterministicSeedKit. Unrelated island draws and 1, 2 and 4 lane assignments preserve seeded draws by ID"
+    },
+    "goal-kit-n-physics-determinism-physics-checkpoint-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsCheckpoint exposes captureCheckpoint through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-determinism-physics-checkpoint-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "captureCheckpoint inspected in determinism. Missing participant or corrupt digest rejects before restore. Shared shapes and active supports restored at tick 300. JSON round-trip preserves pending journal and multiple queues"
+    },
+    "goal-kit-n-physics-determinism-physics-checkpoint-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsCheckpoint snapshot round trip and repeated installation verified. Missing participant or corrupt digest rejects before restore. Shared shapes and active supports restored at tick 300. JSON round-trip preserves pending journal and multiple queues"
+    },
+    "goal-kit-n-physics-determinism-physics-checkpoint-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Missing participant or corrupt digest rejects before restore. Shared shapes and active supports restored at tick 300. JSON round-trip preserves pending journal and multiple queues"
+    },
+    "goal-kit-n-physics-determinism-physics-checkpoint-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Missing participant or corrupt digest rejects before restore. Shared shapes and active supports restored at tick 300. JSON round-trip preserves pending journal and multiple queues"
+    },
+    "goal-kit-n-physics-determinism-physics-checkpoint-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/determinism/physics-checkpoint matches generated services and migration example. MCP and guide checks agree with physicsCheckpoint"
+    },
+    "goal-kit-n-physics-determinism-physics-checkpoint-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsCheckpointKit. Missing participant or corrupt digest rejects before restore. Shared shapes and active supports restored at tick 300. JSON round-trip preserves pending journal and multiple queues"
+    },
+    "goal-kit-n-physics-determinism-physics-parity-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsParity exposes firstDifference through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-determinism-physics-parity-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "firstDifference inspected in determinism. Replay reports tick 2 and body.a.x despite matching final state"
+    },
+    "goal-kit-n-physics-determinism-physics-parity-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsParity snapshot round trip and repeated installation verified. Replay reports tick 2 and body.a.x despite matching final state"
+    },
+    "goal-kit-n-physics-determinism-physics-parity-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Replay reports tick 2 and body.a.x despite matching final state"
+    },
+    "goal-kit-n-physics-determinism-physics-parity-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Replay reports tick 2 and body.a.x despite matching final state"
+    },
+    "goal-kit-n-physics-determinism-physics-parity-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/determinism/physics-parity matches generated services and migration example. MCP and guide checks agree with physicsParity"
+    },
+    "goal-kit-n-physics-determinism-physics-parity-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsParityKit. Replay reports tick 2 and body.a.x despite matching final state"
+    },
+    "goal-kit-n-physics-determinism-physics-replay-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsReplay exposes replayFrames through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-determinism-physics-replay-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "replayFrames inspected in determinism. Tick 300 restoration matches the remaining 300 digests on 1, 2 and 4 workers with a break"
+    },
+    "goal-kit-n-physics-determinism-physics-replay-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsReplay snapshot round trip and repeated installation verified. Tick 300 restoration matches the remaining 300 digests on 1, 2 and 4 workers with a break"
+    },
+    "goal-kit-n-physics-determinism-physics-replay-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Tick 300 restoration matches the remaining 300 digests on 1, 2 and 4 workers with a break"
+    },
+    "goal-kit-n-physics-determinism-physics-replay-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Tick 300 restoration matches the remaining 300 digests on 1, 2 and 4 workers with a break"
+    },
+    "goal-kit-n-physics-determinism-physics-replay-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/determinism/physics-replay matches generated services and migration example. MCP and guide checks agree with physicsReplay"
+    },
+    "goal-kit-n-physics-determinism-physics-replay-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsReplayKit. Tick 300 restoration matches the remaining 300 digests on 1, 2 and 4 workers with a break"
+    },
+    "goal-kit-n-physics-determinism-physics-rollback-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsRollback exposes restoreCheckpoint through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-determinism-physics-rollback-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "restoreCheckpoint inspected in determinism. Nine injected write and late faults preserve baseline digest. Retry consumes one impulse"
+    },
+    "goal-kit-n-physics-determinism-physics-rollback-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsRollback snapshot round trip and repeated installation verified. Nine injected write and late faults preserve baseline digest. Retry consumes one impulse"
+    },
+    "goal-kit-n-physics-determinism-physics-rollback-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Nine injected write and late faults preserve baseline digest. Retry consumes one impulse"
+    },
+    "goal-kit-n-physics-determinism-physics-rollback-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Nine injected write and late faults preserve baseline digest. Retry consumes one impulse"
+    },
+    "goal-kit-n-physics-determinism-physics-rollback-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/determinism/physics-rollback matches generated services and migration example. MCP and guide checks agree with physicsRollback"
+    },
+    "goal-kit-n-physics-determinism-physics-rollback-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsRollbackKit. Nine injected write and late faults preserve baseline digest. Retry consumes one impulse"
+    },
+    "goal-kit-n-physics-determinism-physics-state-hash-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsStateHash exposes stateHash through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-determinism-physics-state-hash-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "stateHash inspected in determinism. Top-level telemetry excluded, field perturbations detected and canonical digest cross-checked with node crypto"
+    },
+    "goal-kit-n-physics-determinism-physics-state-hash-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsStateHash snapshot round trip and repeated installation verified. Top-level telemetry excluded, field perturbations detected and canonical digest cross-checked with node crypto"
+    },
+    "goal-kit-n-physics-determinism-physics-state-hash-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Top-level telemetry excluded, field perturbations detected and canonical digest cross-checked with node crypto"
+    },
+    "goal-kit-n-physics-determinism-physics-state-hash-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Top-level telemetry excluded, field perturbations detected and canonical digest cross-checked with node crypto"
+    },
+    "goal-kit-n-physics-determinism-physics-state-hash-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/determinism/physics-state-hash matches generated services and migration example. MCP and guide checks agree with physicsStateHash"
+    },
+    "goal-kit-n-physics-determinism-physics-state-hash-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsStateHashKit. Top-level telemetry excluded, field perturbations detected and canonical digest cross-checked with node crypto"
+    },
+    "goal-kit-n-physics-recovery-contact-recovery-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsContactRecovery exposes recoverContacts through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-recovery-contact-recovery-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "recoverContacts inspected in recovery. Support and sensor survive restore as stays then both exit once"
+    },
+    "goal-kit-n-physics-recovery-contact-recovery-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsContactRecovery snapshot round trip and repeated installation verified. Support and sensor survive restore as stays then both exit once"
+    },
+    "goal-kit-n-physics-recovery-contact-recovery-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Support and sensor survive restore as stays then both exit once"
+    },
+    "goal-kit-n-physics-recovery-contact-recovery-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Support and sensor survive restore as stays then both exit once"
+    },
+    "goal-kit-n-physics-recovery-contact-recovery-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/recovery/contact-recovery matches generated services and migration example. MCP and guide checks agree with physicsContactRecovery"
+    },
+    "goal-kit-n-physics-recovery-contact-recovery-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createContactRecoveryKit. Support and sensor survive restore as stays then both exit once"
+    },
+    "goal-kit-n-physics-recovery-invalid-state-detection-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsInvalidStateDetection exposes detectInvalidState through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-recovery-invalid-state-detection-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "detectInvalidState inspected in recovery. Nonunit and zero rotations, NaN velocity, bad endpoints and unconverged island fail"
+    },
+    "goal-kit-n-physics-recovery-invalid-state-detection-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsInvalidStateDetection snapshot round trip and repeated installation verified. Nonunit and zero rotations, NaN velocity, bad endpoints and unconverged island fail"
+    },
+    "goal-kit-n-physics-recovery-invalid-state-detection-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Nonunit and zero rotations, NaN velocity, bad endpoints and unconverged island fail"
+    },
+    "goal-kit-n-physics-recovery-invalid-state-detection-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Nonunit and zero rotations, NaN velocity, bad endpoints and unconverged island fail"
+    },
+    "goal-kit-n-physics-recovery-invalid-state-detection-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/recovery/invalid-state-detection matches generated services and migration example. MCP and guide checks agree with physicsInvalidStateDetection"
+    },
+    "goal-kit-n-physics-recovery-invalid-state-detection-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createInvalidStateDetectionKit. Nonunit and zero rotations, NaN velocity, bad endpoints and unconverged island fail"
+    },
+    "goal-kit-n-physics-recovery-kill-boundary-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsKillBoundary exposes boundaryTransition through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-recovery-kill-boundary-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "boundaryTransition inspected in recovery. All six inclusive faces permit equality and emit one exit followed by one re-entry"
+    },
+    "goal-kit-n-physics-recovery-kill-boundary-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsKillBoundary snapshot round trip and repeated installation verified. All six inclusive faces permit equality and emit one exit followed by one re-entry"
+    },
+    "goal-kit-n-physics-recovery-kill-boundary-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "All six inclusive faces permit equality and emit one exit followed by one re-entry"
+    },
+    "goal-kit-n-physics-recovery-kill-boundary-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. All six inclusive faces permit equality and emit one exit followed by one re-entry"
+    },
+    "goal-kit-n-physics-recovery-kill-boundary-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/recovery/kill-boundary matches generated services and migration example. MCP and guide checks agree with physicsKillBoundary"
+    },
+    "goal-kit-n-physics-recovery-kill-boundary-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createKillBoundaryKit. All six inclusive faces permit equality and emit one exit followed by one re-entry"
+    },
+    "goal-kit-n-physics-recovery-physics-failure-receipt-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsFailureReceipt exposes failureReceipt through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-recovery-physics-failure-receipt-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "failureReceipt inspected in recovery. Synchronous and asynchronous worker loss produces solve failure. Restore exception suspends until healthy reload"
+    },
+    "goal-kit-n-physics-recovery-physics-failure-receipt-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsFailureReceipt snapshot round trip and repeated installation verified. Synchronous and asynchronous worker loss produces solve failure. Restore exception suspends until healthy reload"
+    },
+    "goal-kit-n-physics-recovery-physics-failure-receipt-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Synchronous and asynchronous worker loss produces solve failure. Restore exception suspends until healthy reload"
+    },
+    "goal-kit-n-physics-recovery-physics-failure-receipt-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Synchronous and asynchronous worker loss produces solve failure. Restore exception suspends until healthy reload"
+    },
+    "goal-kit-n-physics-recovery-physics-failure-receipt-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/recovery/physics-failure-receipt matches generated services and migration example. MCP and guide checks agree with physicsFailureReceipt"
+    },
+    "goal-kit-n-physics-recovery-physics-failure-receipt-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createPhysicsFailureReceiptKit. Synchronous and asynchronous worker loss produces solve failure. Restore exception suspends until healthy reload"
+    },
+    "goal-kit-n-physics-recovery-soft-respawn-contract-kit-c": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsSoftRespawnContract exposes respawnRequest through one factory. Removing each required capability prevented construction"
+    },
+    "goal-kit-n-physics-recovery-soft-respawn-contract-kit-i": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "respawnRequest inspected in recovery. Actor mismatch and stale generation reject. Aborted recovery restores digest and two approvals count once"
+    },
+    "goal-kit-n-physics-recovery-soft-respawn-contract-kit-l": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "physicsSoftRespawnContract snapshot round trip and repeated installation verified. Actor mismatch and stale generation reject. Aborted recovery restores digest and two approvals count once"
+    },
+    "goal-kit-n-physics-recovery-soft-respawn-contract-kit-p": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Actor mismatch and stale generation reject. Aborted recovery restores digest and two approvals count once"
+    },
+    "goal-kit-n-physics-recovery-soft-respawn-contract-kit-g": {
+      "validator": "V2",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Engine graph and negative token checks verified. Actor mismatch and stale generation reject. Aborted recovery restores digest and two approvals count once"
+    },
+    "goal-kit-n-physics-recovery-soft-respawn-contract-kit-d": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "nexusengine/domains/physics/recovery/soft-respawn-contract matches generated services and migration example. MCP and guide checks agree with physicsSoftRespawnContract"
+    },
+    "goal-kit-n-physics-recovery-soft-respawn-contract-kit-r": {
+      "validator": "V5",
+      "reviewer": "R1",
+      "milestone": "M04",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Installed leaf matches aggregate createSoftRespawnContractKit. Actor mismatch and stale generation reject. Aborted recovery restores digest and two approvals count once"
+    },
+    "goal-kit-n-physics-constraints-cone-twist-constraint-kit-g": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "blocked",
+      "finding": "cone-twist-constraint lacks pinned external native measurements. Projected and synthetic evidence excluded."
+    },
+    "goal-kit-n-physics-constraints-cone-twist-constraint-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "pending",
+      "finding": "cone-twist-constraint lacks pinned external native measurements. Native composition prerequisite open.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-cone-twist-constraint-kit-g"
+      ]
+    },
+    "goal-kit-n-physics-constraints-cone-twist-constraint-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "pending",
+      "finding": "cone-twist-constraint lacks pinned external native measurements. Native composition and documentation prerequisites open.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-cone-twist-constraint-kit-d"
+      ]
+    },
+    "goal-kit-n-physics-constraints-constraint-break-kit-g": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "blocked",
+      "finding": "constraint-break lacks pinned external native measurements. Projected and synthetic evidence excluded."
+    },
+    "goal-kit-n-physics-constraints-constraint-break-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "pending",
+      "finding": "constraint-break lacks pinned external native measurements. Native composition prerequisite open.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-constraint-break-kit-g"
+      ]
+    },
+    "goal-kit-n-physics-constraints-constraint-break-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "pending",
+      "finding": "constraint-break lacks pinned external native measurements. Native composition and documentation prerequisites open.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-constraint-break-kit-d"
+      ]
+    },
+    "goal-kit-n-physics-constraints-drive-constraint-kit-g": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "blocked",
+      "finding": "drive-constraint lacks pinned external native measurements. Projected and synthetic evidence excluded."
+    },
+    "goal-kit-n-physics-constraints-drive-constraint-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "pending",
+      "finding": "drive-constraint lacks pinned external native measurements. Native composition prerequisite open.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-drive-constraint-kit-g"
+      ]
+    },
+    "goal-kit-n-physics-constraints-drive-constraint-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "pending",
+      "finding": "drive-constraint lacks pinned external native measurements. Native composition and documentation prerequisites open.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-drive-constraint-kit-d"
+      ]
+    },
+    "goal-kit-n-physics-constraints-limit-constraint-kit-g": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "blocked",
+      "finding": "limit-constraint lacks pinned external native measurements. Projected and synthetic evidence excluded."
+    },
+    "goal-kit-n-physics-constraints-limit-constraint-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "pending",
+      "finding": "limit-constraint lacks pinned external native measurements. Native composition prerequisite open.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-limit-constraint-kit-g"
+      ]
+    },
+    "goal-kit-n-physics-constraints-limit-constraint-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "pending",
+      "finding": "limit-constraint lacks pinned external native measurements. Native composition and documentation prerequisites open.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-limit-constraint-kit-d"
+      ]
+    },
+    "goal-kit-n-physics-constraints-motor-constraint-kit-g": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "blocked",
+      "finding": "motor-constraint lacks pinned external native measurements. Projected and synthetic evidence excluded."
+    },
+    "goal-kit-n-physics-constraints-motor-constraint-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "pending",
+      "finding": "motor-constraint lacks pinned external native measurements. Native composition prerequisite open.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-motor-constraint-kit-g"
+      ]
+    },
+    "goal-kit-n-physics-constraints-motor-constraint-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "pending",
+      "finding": "motor-constraint lacks pinned external native measurements. Native composition and documentation prerequisites open.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-motor-constraint-kit-d"
+      ]
+    },
+    "goal-kit-n-physics-constraints-spring-constraint-kit-g": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "blocked",
+      "finding": "spring-constraint lacks pinned external native measurements. Projected and synthetic evidence excluded."
+    },
+    "goal-kit-n-physics-constraints-spring-constraint-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "pending",
+      "finding": "spring-constraint lacks pinned external native measurements. Native composition prerequisite open.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-spring-constraint-kit-g"
+      ]
+    },
+    "goal-kit-n-physics-constraints-spring-constraint-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "pending",
+      "finding": "spring-constraint lacks pinned external native measurements. Native composition and documentation prerequisites open.",
+      "dependsOn": [
+        "goal-kit-n-physics-constraints-spring-constraint-kit-d"
+      ]
+    },
+    "goal-kit-n-physics-articulation-articulated-body-kit-c": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for articulated-body. Loaded hinge support 9.81 cancels torque. Active A/B compile rejects stale generation and zero principal."
+    },
+    "goal-kit-n-physics-articulation-articulated-body-kit-i": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Traced public operation to rig or dynamics implementation without implicit installation. Loaded hinge support 9.81 cancels torque. Active A/B compile rejects stale generation and zero principal."
+    },
+    "goal-kit-n-physics-articulation-articulated-body-kit-l": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for articulated-body. Loaded hinge support 9.81 cancels torque. Active A/B compile rejects stale generation and zero principal."
+    },
+    "goal-kit-n-physics-articulation-articulated-body-kit-p": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Loaded hinge support 9.81 cancels torque. Active A/B compile rejects stale generation and zero principal."
+    },
+    "goal-kit-n-physics-articulation-articulated-body-kit-g": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Loaded hinge support 9.81 cancels torque. Active A/B compile rejects stale generation and zero principal."
+    },
+    "goal-kit-n-physics-articulation-articulated-body-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for articulated-body. Loaded hinge support 9.81 cancels torque. Active A/B compile rejects stale generation and zero principal."
+    },
+    "goal-kit-n-physics-articulation-articulated-body-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Loaded hinge support 9.81 cancels torque. Active A/B compile rejects stale generation and zero principal."
+    },
+    "goal-kit-n-physics-articulation-articulated-drive-kit-c": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for articulated-drive. Rebound drive saturates at 5 dt, disables to zero and converges to 1 in 600 updates."
+    },
+    "goal-kit-n-physics-articulation-articulated-drive-kit-i": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Traced public operation to rig or dynamics implementation without implicit installation. Rebound drive saturates at 5 dt, disables to zero and converges to 1 in 600 updates."
+    },
+    "goal-kit-n-physics-articulation-articulated-drive-kit-l": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for articulated-drive. Rebound drive saturates at 5 dt, disables to zero and converges to 1 in 600 updates."
+    },
+    "goal-kit-n-physics-articulation-articulated-drive-kit-p": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Rebound drive saturates at 5 dt, disables to zero and converges to 1 in 600 updates."
+    },
+    "goal-kit-n-physics-articulation-articulated-drive-kit-g": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Rebound drive saturates at 5 dt, disables to zero and converges to 1 in 600 updates."
+    },
+    "goal-kit-n-physics-articulation-articulated-drive-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for articulated-drive. Rebound drive saturates at 5 dt, disables to zero and converges to 1 in 600 updates."
+    },
+    "goal-kit-n-physics-articulation-articulated-drive-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Rebound drive saturates at 5 dt, disables to zero and converges to 1 in 600 updates."
+    },
+    "goal-kit-n-physics-articulation-articulation-registry-kit-c": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for articulation-registry. Replacing generation 1 with 2 rejects old commands. Missing joints, shared ownership and referenced deletion rejected."
+    },
+    "goal-kit-n-physics-articulation-articulation-registry-kit-i": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Traced public operation to rig or dynamics implementation without implicit installation. Replacing generation 1 with 2 rejects old commands. Missing joints, shared ownership and referenced deletion rejected."
+    },
+    "goal-kit-n-physics-articulation-articulation-registry-kit-l": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for articulation-registry. Replacing generation 1 with 2 rejects old commands. Missing joints, shared ownership and referenced deletion rejected."
+    },
+    "goal-kit-n-physics-articulation-articulation-registry-kit-p": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Replacing generation 1 with 2 rejects old commands. Missing joints, shared ownership and referenced deletion rejected."
+    },
+    "goal-kit-n-physics-articulation-articulation-registry-kit-g": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Replacing generation 1 with 2 rejects old commands. Missing joints, shared ownership and referenced deletion rejected."
+    },
+    "goal-kit-n-physics-articulation-articulation-registry-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for articulation-registry. Replacing generation 1 with 2 rejects old commands. Missing joints, shared ownership and referenced deletion rejected."
+    },
+    "goal-kit-n-physics-articulation-articulation-registry-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Replacing generation 1 with 2 rejects old commands. Missing joints, shared ownership and referenced deletion rejected."
+    },
+    "goal-kit-n-physics-articulation-articulation-tree-kit-c": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for articulation-tree. Reversed edges agree. Cycle, disconnected graph and second parent rejected. Compilation uses full joint registry."
+    },
+    "goal-kit-n-physics-articulation-articulation-tree-kit-i": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Traced public operation to rig or dynamics implementation without implicit installation. Reversed edges agree. Cycle, disconnected graph and second parent rejected. Compilation uses full joint registry."
+    },
+    "goal-kit-n-physics-articulation-articulation-tree-kit-l": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for articulation-tree. Reversed edges agree. Cycle, disconnected graph and second parent rejected. Compilation uses full joint registry."
+    },
+    "goal-kit-n-physics-articulation-articulation-tree-kit-p": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Reversed edges agree. Cycle, disconnected graph and second parent rejected. Compilation uses full joint registry."
+    },
+    "goal-kit-n-physics-articulation-articulation-tree-kit-g": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Reversed edges agree. Cycle, disconnected graph and second parent rejected. Compilation uses full joint registry."
+    },
+    "goal-kit-n-physics-articulation-articulation-tree-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for articulation-tree. Reversed edges agree. Cycle, disconnected graph and second parent rejected. Compilation uses full joint registry."
+    },
+    "goal-kit-n-physics-articulation-articulation-tree-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Reversed edges agree. Cycle, disconnected graph and second parent rejected. Compilation uses full joint registry."
+    },
+    "goal-kit-n-physics-articulation-inverse-dynamics-kit-c": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for inverse-dynamics. 29.43 and 9.81 gravity efforts, mass matrix recovery and independent negative-axis torque 42 agree."
+    },
+    "goal-kit-n-physics-articulation-inverse-dynamics-kit-i": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Traced public operation to rig or dynamics implementation without implicit installation. 29.43 and 9.81 gravity efforts, mass matrix recovery and independent negative-axis torque 42 agree."
+    },
+    "goal-kit-n-physics-articulation-inverse-dynamics-kit-l": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for inverse-dynamics. 29.43 and 9.81 gravity efforts, mass matrix recovery and independent negative-axis torque 42 agree."
+    },
+    "goal-kit-n-physics-articulation-inverse-dynamics-kit-p": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. 29.43 and 9.81 gravity efforts, mass matrix recovery and independent negative-axis torque 42 agree."
+    },
+    "goal-kit-n-physics-articulation-inverse-dynamics-kit-g": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. 29.43 and 9.81 gravity efforts, mass matrix recovery and independent negative-axis torque 42 agree."
+    },
+    "goal-kit-n-physics-articulation-inverse-dynamics-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for inverse-dynamics. 29.43 and 9.81 gravity efforts, mass matrix recovery and independent negative-axis torque 42 agree."
+    },
+    "goal-kit-n-physics-articulation-inverse-dynamics-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. 29.43 and 9.81 gravity efforts, mass matrix recovery and independent negative-axis torque 42 agree."
+    },
+    "goal-kit-n-physics-articulation-joint-limit-kit-c": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for joint-limit. Interior and returning velocities preserved. Outward velocity stopped with transverse [2,3] unchanged."
+    },
+    "goal-kit-n-physics-articulation-joint-limit-kit-i": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Traced public operation to rig or dynamics implementation without implicit installation. Interior and returning velocities preserved. Outward velocity stopped with transverse [2,3] unchanged."
+    },
+    "goal-kit-n-physics-articulation-joint-limit-kit-l": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for joint-limit. Interior and returning velocities preserved. Outward velocity stopped with transverse [2,3] unchanged."
+    },
+    "goal-kit-n-physics-articulation-joint-limit-kit-p": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Interior and returning velocities preserved. Outward velocity stopped with transverse [2,3] unchanged."
+    },
+    "goal-kit-n-physics-articulation-joint-limit-kit-g": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Interior and returning velocities preserved. Outward velocity stopped with transverse [2,3] unchanged."
+    },
+    "goal-kit-n-physics-articulation-joint-limit-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for joint-limit. Interior and returning velocities preserved. Outward velocity stopped with transverse [2,3] unchanged."
+    },
+    "goal-kit-n-physics-articulation-joint-limit-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Interior and returning velocities preserved. Outward velocity stopped with transverse [2,3] unchanged."
+    },
+    "goal-kit-n-physics-articulation-joint-motor-kit-c": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for joint-motor. Signed 3/hz and 6/hz saturation at 60 and 120 Hz, zero when disabled. Mixed solver grid preserved."
+    },
+    "goal-kit-n-physics-articulation-joint-motor-kit-i": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Traced public operation to rig or dynamics implementation without implicit installation. Signed 3/hz and 6/hz saturation at 60 and 120 Hz, zero when disabled. Mixed solver grid preserved."
+    },
+    "goal-kit-n-physics-articulation-joint-motor-kit-l": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for joint-motor. Signed 3/hz and 6/hz saturation at 60 and 120 Hz, zero when disabled. Mixed solver grid preserved."
+    },
+    "goal-kit-n-physics-articulation-joint-motor-kit-p": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Signed 3/hz and 6/hz saturation at 60 and 120 Hz, zero when disabled. Mixed solver grid preserved."
+    },
+    "goal-kit-n-physics-articulation-joint-motor-kit-g": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Signed 3/hz and 6/hz saturation at 60 and 120 Hz, zero when disabled. Mixed solver grid preserved."
+    },
+    "goal-kit-n-physics-articulation-joint-motor-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for joint-motor. Signed 3/hz and 6/hz saturation at 60 and 120 Hz, zero when disabled. Mixed solver grid preserved."
+    },
+    "goal-kit-n-physics-articulation-joint-motor-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Signed 3/hz and 6/hz saturation at 60 and 120 Hz, zero when disabled. Mixed solver grid preserved."
+    },
+    "goal-kit-n-physics-articulation-joint-state-kit-c": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for joint-state. Equivalent quaternion signs yield pi/2 and velocity -3. Signed forces and torques checked at two rates."
+    },
+    "goal-kit-n-physics-articulation-joint-state-kit-i": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Traced public operation to rig or dynamics implementation without implicit installation. Equivalent quaternion signs yield pi/2 and velocity -3. Signed forces and torques checked at two rates."
+    },
+    "goal-kit-n-physics-articulation-joint-state-kit-l": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for joint-state. Equivalent quaternion signs yield pi/2 and velocity -3. Signed forces and torques checked at two rates."
+    },
+    "goal-kit-n-physics-articulation-joint-state-kit-p": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Equivalent quaternion signs yield pi/2 and velocity -3. Signed forces and torques checked at two rates."
+    },
+    "goal-kit-n-physics-articulation-joint-state-kit-g": {
+      "validator": "V3",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Equivalent quaternion signs yield pi/2 and velocity -3. Signed forces and torques checked at two rates."
+    },
+    "goal-kit-n-physics-articulation-joint-state-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for joint-state. Equivalent quaternion signs yield pi/2 and velocity -3. Signed forces and torques checked at two rates."
+    },
+    "goal-kit-n-physics-articulation-joint-state-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M05",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Equivalent quaternion signs yield pi/2 and velocity -3. Signed forces and torques checked at two rates."
+    },
+    "goal-kit-n-physics-provider-physics-provider-capability-kit-c": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for provider-capability. Shape and query negotiation, contradictory routes and mandatory native motor rejection checked on fake."
+    },
+    "goal-kit-n-physics-provider-physics-provider-capability-kit-i": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Traced public operation to provider or report implementation without implicit installation. Shape and query negotiation, contradictory routes and mandatory native motor rejection checked on fake."
+    },
+    "goal-kit-n-physics-provider-physics-provider-capability-kit-l": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for provider-capability. Shape and query negotiation, contradictory routes and mandatory native motor rejection checked on fake."
+    },
+    "goal-kit-n-physics-provider-physics-provider-capability-kit-p": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Shape and query negotiation, contradictory routes and mandatory native motor rejection checked on fake."
+    },
+    "goal-kit-n-physics-provider-physics-provider-capability-kit-g": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Shape and query negotiation, contradictory routes and mandatory native motor rejection checked on fake."
+    },
+    "goal-kit-n-physics-provider-physics-provider-capability-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for provider-capability. Shape and query negotiation, contradictory routes and mandatory native motor rejection checked on fake."
+    },
+    "goal-kit-n-physics-provider-physics-provider-capability-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Shape and query negotiation, contradictory routes and mandatory native motor rejection checked on fake."
+    },
+    "goal-kit-n-physics-provider-physics-provider-contract-kit-c": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for provider-contract. Existing Contracts factory equals Provider export. Invalid snapshot, clock and frame validation exercised."
+    },
+    "goal-kit-n-physics-provider-physics-provider-contract-kit-i": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Traced public operation to provider or report implementation without implicit installation. Existing Contracts factory equals Provider export. Invalid snapshot, clock and frame validation exercised."
+    },
+    "goal-kit-n-physics-provider-physics-provider-contract-kit-l": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for provider-contract. Existing Contracts factory equals Provider export. Invalid snapshot, clock and frame validation exercised."
+    },
+    "goal-kit-n-physics-provider-physics-provider-contract-kit-p": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Existing Contracts factory equals Provider export. Invalid snapshot, clock and frame validation exercised."
+    },
+    "goal-kit-n-physics-provider-physics-provider-contract-kit-g": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Existing Contracts factory equals Provider export. Invalid snapshot, clock and frame validation exercised."
+    },
+    "goal-kit-n-physics-provider-physics-provider-contract-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for provider-contract. Existing Contracts factory equals Provider export. Invalid snapshot, clock and frame validation exercised."
+    },
+    "goal-kit-n-physics-provider-physics-provider-contract-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Existing Contracts factory equals Provider export. Invalid snapshot, clock and frame validation exercised."
+    },
+    "goal-kit-n-physics-provider-physics-provider-fallback-kit-c": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for provider-fallback. Injected fake backend mutation restored before retry. Failed restore stops retry with AggregateError."
+    },
+    "goal-kit-n-physics-provider-physics-provider-fallback-kit-i": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Traced public operation to provider or report implementation without implicit installation. Injected fake backend mutation restored before retry. Failed restore stops retry with AggregateError."
+    },
+    "goal-kit-n-physics-provider-physics-provider-fallback-kit-l": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for provider-fallback. Injected fake backend mutation restored before retry. Failed restore stops retry with AggregateError."
+    },
+    "goal-kit-n-physics-provider-physics-provider-fallback-kit-p": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Injected fake backend mutation restored before retry. Failed restore stops retry with AggregateError."
+    },
+    "goal-kit-n-physics-provider-physics-provider-fallback-kit-g": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Injected fake backend mutation restored before retry. Failed restore stops retry with AggregateError."
+    },
+    "goal-kit-n-physics-provider-physics-provider-fallback-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for provider-fallback. Injected fake backend mutation restored before retry. Failed restore stops retry with AggregateError."
+    },
+    "goal-kit-n-physics-provider-physics-provider-fallback-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Injected fake backend mutation restored before retry. Failed restore stops retry with AggregateError."
+    },
+    "goal-kit-n-physics-provider-physics-provider-health-kit-c": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for provider-health. Fake startup and restore failures mark failed. Stale and expired operations rejected."
+    },
+    "goal-kit-n-physics-provider-physics-provider-health-kit-i": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Traced public operation to provider or report implementation without implicit installation. Fake startup and restore failures mark failed. Stale and expired operations rejected."
+    },
+    "goal-kit-n-physics-provider-physics-provider-health-kit-l": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for provider-health. Fake startup and restore failures mark failed. Stale and expired operations rejected."
+    },
+    "goal-kit-n-physics-provider-physics-provider-health-kit-p": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Fake startup and restore failures mark failed. Stale and expired operations rejected."
+    },
+    "goal-kit-n-physics-provider-physics-provider-health-kit-g": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Fake startup and restore failures mark failed. Stale and expired operations rejected."
+    },
+    "goal-kit-n-physics-provider-physics-provider-health-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for provider-health. Fake startup and restore failures mark failed. Stale and expired operations rejected."
+    },
+    "goal-kit-n-physics-provider-physics-provider-health-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Fake startup and restore failures mark failed. Stale and expired operations rejected."
+    },
+    "goal-kit-n-physics-provider-physics-provider-registry-kit-c": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for provider-registry. Duplicate registration stable. Conflict and in-use removal rejected, replacement isolated across versions."
+    },
+    "goal-kit-n-physics-provider-physics-provider-registry-kit-i": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Traced public operation to provider or report implementation without implicit installation. Duplicate registration stable. Conflict and in-use removal rejected, replacement isolated across versions."
+    },
+    "goal-kit-n-physics-provider-physics-provider-registry-kit-l": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for provider-registry. Duplicate registration stable. Conflict and in-use removal rejected, replacement isolated across versions."
+    },
+    "goal-kit-n-physics-provider-physics-provider-registry-kit-p": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Duplicate registration stable. Conflict and in-use removal rejected, replacement isolated across versions."
+    },
+    "goal-kit-n-physics-provider-physics-provider-registry-kit-g": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Duplicate registration stable. Conflict and in-use removal rejected, replacement isolated across versions."
+    },
+    "goal-kit-n-physics-provider-physics-provider-registry-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for provider-registry. Duplicate registration stable. Conflict and in-use removal rejected, replacement isolated across versions."
+    },
+    "goal-kit-n-physics-provider-physics-provider-registry-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Duplicate registration stable. Conflict and in-use removal rejected, replacement isolated across versions."
+    },
+    "goal-kit-n-physics-provider-physics-provider-selection-kit-c": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for provider-selection. Reversed version ties select null version. Missing native motor and mesh requests rejected."
+    },
+    "goal-kit-n-physics-provider-physics-provider-selection-kit-i": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Traced public operation to provider or report implementation without implicit installation. Reversed version ties select null version. Missing native motor and mesh requests rejected."
+    },
+    "goal-kit-n-physics-provider-physics-provider-selection-kit-l": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for provider-selection. Reversed version ties select null version. Missing native motor and mesh requests rejected."
+    },
+    "goal-kit-n-physics-provider-physics-provider-selection-kit-p": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Reversed version ties select null version. Missing native motor and mesh requests rejected."
+    },
+    "goal-kit-n-physics-provider-physics-provider-selection-kit-g": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Reversed version ties select null version. Missing native motor and mesh requests rejected."
+    },
+    "goal-kit-n-physics-provider-physics-provider-selection-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for provider-selection. Reversed version ties select null version. Missing native motor and mesh requests rejected."
+    },
+    "goal-kit-n-physics-provider-physics-provider-selection-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Reversed version ties select null version. Missing native motor and mesh requests rejected."
+    },
+    "goal-kit-n-physics-diagnostics-physics-body-report-kit-c": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for body-report. Three distinct body kinds counted with output capped at two. Nested mutation rejected."
+    },
+    "goal-kit-n-physics-diagnostics-physics-body-report-kit-i": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Traced public operation to provider or report implementation without implicit installation. Three distinct body kinds counted with output capped at two. Nested mutation rejected."
+    },
+    "goal-kit-n-physics-diagnostics-physics-body-report-kit-l": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for body-report. Three distinct body kinds counted with output capped at two. Nested mutation rejected."
+    },
+    "goal-kit-n-physics-diagnostics-physics-body-report-kit-p": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Three distinct body kinds counted with output capped at two. Nested mutation rejected."
+    },
+    "goal-kit-n-physics-diagnostics-physics-body-report-kit-g": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Three distinct body kinds counted with output capped at two. Nested mutation rejected."
+    },
+    "goal-kit-n-physics-diagnostics-physics-body-report-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for body-report. Three distinct body kinds counted with output capped at two. Nested mutation rejected."
+    },
+    "goal-kit-n-physics-diagnostics-physics-body-report-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Three distinct body kinds counted with output capped at two. Nested mutation rejected."
+    },
+    "goal-kit-n-physics-diagnostics-physics-capability-report-kit-c": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for capability-report. Mock fixed reported Core, motor projected, mesh unavailable. Native distinct in native fixture."
+    },
+    "goal-kit-n-physics-diagnostics-physics-capability-report-kit-i": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Traced public operation to provider or report implementation without implicit installation. Mock fixed reported Core, motor projected, mesh unavailable. Native distinct in native fixture."
+    },
+    "goal-kit-n-physics-diagnostics-physics-capability-report-kit-l": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for capability-report. Mock fixed reported Core, motor projected, mesh unavailable. Native distinct in native fixture."
+    },
+    "goal-kit-n-physics-diagnostics-physics-capability-report-kit-p": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Mock fixed reported Core, motor projected, mesh unavailable. Native distinct in native fixture."
+    },
+    "goal-kit-n-physics-diagnostics-physics-capability-report-kit-g": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Mock fixed reported Core, motor projected, mesh unavailable. Native distinct in native fixture."
+    },
+    "goal-kit-n-physics-diagnostics-physics-capability-report-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for capability-report. Mock fixed reported Core, motor projected, mesh unavailable. Native distinct in native fixture."
+    },
+    "goal-kit-n-physics-diagnostics-physics-capability-report-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Mock fixed reported Core, motor projected, mesh unavailable. Native distinct in native fixture."
+    },
+    "goal-kit-n-physics-diagnostics-physics-contact-report-kit-c": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for contact-report. Sensor restored then exited on replay. Tile transition retained one solid pair and enter/exit."
+    },
+    "goal-kit-n-physics-diagnostics-physics-contact-report-kit-i": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Traced public operation to provider or report implementation without implicit installation. Sensor restored then exited on replay. Tile transition retained one solid pair and enter/exit."
+    },
+    "goal-kit-n-physics-diagnostics-physics-contact-report-kit-l": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for contact-report. Sensor restored then exited on replay. Tile transition retained one solid pair and enter/exit."
+    },
+    "goal-kit-n-physics-diagnostics-physics-contact-report-kit-p": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Sensor restored then exited on replay. Tile transition retained one solid pair and enter/exit."
+    },
+    "goal-kit-n-physics-diagnostics-physics-contact-report-kit-g": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Sensor restored then exited on replay. Tile transition retained one solid pair and enter/exit."
+    },
+    "goal-kit-n-physics-diagnostics-physics-contact-report-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for contact-report. Sensor restored then exited on replay. Tile transition retained one solid pair and enter/exit."
+    },
+    "goal-kit-n-physics-diagnostics-physics-contact-report-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Sensor restored then exited on replay. Tile transition retained one solid pair and enter/exit."
+    },
+    "goal-kit-n-physics-diagnostics-physics-debug-descriptor-kit-c": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for debug-descriptor. Body axes match registry pose. Capacity and hidden view enforced without mutation."
+    },
+    "goal-kit-n-physics-diagnostics-physics-debug-descriptor-kit-i": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Traced public operation to provider or report implementation without implicit installation. Body axes match registry pose. Capacity and hidden view enforced without mutation."
+    },
+    "goal-kit-n-physics-diagnostics-physics-debug-descriptor-kit-l": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for debug-descriptor. Body axes match registry pose. Capacity and hidden view enforced without mutation."
+    },
+    "goal-kit-n-physics-diagnostics-physics-debug-descriptor-kit-p": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Body axes match registry pose. Capacity and hidden view enforced without mutation."
+    },
+    "goal-kit-n-physics-diagnostics-physics-debug-descriptor-kit-g": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Body axes match registry pose. Capacity and hidden view enforced without mutation."
+    },
+    "goal-kit-n-physics-diagnostics-physics-debug-descriptor-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for debug-descriptor. Body axes match registry pose. Capacity and hidden view enforced without mutation."
+    },
+    "goal-kit-n-physics-diagnostics-physics-debug-descriptor-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Body axes match registry pose. Capacity and hidden view enforced without mutation."
+    },
+    "goal-kit-n-physics-diagnostics-physics-error-report-kit-c": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for error-report. Four recoverable faults retain two rows. Fatal counted separately. Enabled and disabled replay digests equal."
+    },
+    "goal-kit-n-physics-diagnostics-physics-error-report-kit-i": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Traced public operation to provider or report implementation without implicit installation. Four recoverable faults retain two rows. Fatal counted separately. Enabled and disabled replay digests equal."
+    },
+    "goal-kit-n-physics-diagnostics-physics-error-report-kit-l": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for error-report. Four recoverable faults retain two rows. Fatal counted separately. Enabled and disabled replay digests equal."
+    },
+    "goal-kit-n-physics-diagnostics-physics-error-report-kit-p": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Four recoverable faults retain two rows. Fatal counted separately. Enabled and disabled replay digests equal."
+    },
+    "goal-kit-n-physics-diagnostics-physics-error-report-kit-g": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Four recoverable faults retain two rows. Fatal counted separately. Enabled and disabled replay digests equal."
+    },
+    "goal-kit-n-physics-diagnostics-physics-error-report-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for error-report. Four recoverable faults retain two rows. Fatal counted separately. Enabled and disabled replay digests equal."
+    },
+    "goal-kit-n-physics-diagnostics-physics-error-report-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Four recoverable faults retain two rows. Fatal counted separately. Enabled and disabled replay digests equal."
+    },
+    "goal-kit-n-physics-diagnostics-physics-performance-kit-c": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for performance. Three retained samples of nine yield median 8. Independent serial and two-worker smoke plus V6 24 configurations confirm update/transform counts, 22/19-double buffers and phase totals. Timed allocations cover packed buffers only."
+    },
+    "goal-kit-n-physics-diagnostics-physics-performance-kit-i": {
+      "validator": "V6",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed",
+      "review": "accepted",
+      "finding": "Traced public operation to provider or report implementation without implicit installation. Three retained samples of nine yield median 8. Independent serial and two-worker smoke plus V6 24 configurations confirm update/transform counts, 22/19-double buffers and phase totals. Timed allocations cover packed buffers only."
+    },
+    "goal-kit-n-physics-diagnostics-physics-performance-kit-l": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for performance. Three retained samples of nine yield median 8. Independent serial and two-worker smoke plus V6 24 configurations confirm update/transform counts, 22/19-double buffers and phase totals. Timed allocations cover packed buffers only."
+    },
+    "goal-kit-n-physics-diagnostics-physics-performance-kit-p": {
+      "validator": "V6",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "pending",
+      "observed": "pending",
+      "review": "pending",
+      "finding": "Installed direct and rejection controls passed. Three retained samples of nine yield median 8. Independent serial and two-worker smoke plus V6 24 configurations confirm update/transform counts, 22/19-double buffers and phase totals. Timed allocations cover packed buffers only. Withheld pending complete V6 timing and predecessor review."
+    },
+    "goal-kit-n-physics-diagnostics-physics-performance-kit-g": {
+      "validator": "V6",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "blocked",
+      "observed": "pending",
+      "review": "pending",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Three retained samples of nine yield median 8. Independent serial and two-worker smoke plus V6 24 configurations confirm update/transform counts, 22/19-double buffers and phase totals. Timed allocations cover packed buffers only. Withheld pending complete V6 timing and predecessor review.",
+      "dependsOn": [
+        "goal-kit-n-physics-diagnostics-physics-performance-kit-p"
+      ]
+    },
+    "goal-kit-n-physics-diagnostics-physics-performance-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "blocked",
+      "observed": "passed",
+      "review": "pending",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for performance. Three retained samples of nine yield median 8. Independent serial and two-worker smoke plus V6 24 configurations confirm update/transform counts, 22/19-double buffers and phase totals. Timed allocations cover packed buffers only. Withheld pending complete V6 timing and predecessor review.",
+      "dependsOn": [
+        "goal-kit-n-physics-diagnostics-physics-performance-kit-g"
+      ]
+    },
+    "goal-kit-n-physics-diagnostics-physics-performance-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "blocked",
+      "observed": "blocked",
+      "review": "pending",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Three retained samples of nine yield median 8. Independent serial and two-worker smoke plus V6 24 configurations confirm update/transform counts, 22/19-double buffers and phase totals. Timed allocations cover packed buffers only. Withheld pending complete V6 timing and predecessor review.",
+      "dependsOn": [
+        "goal-kit-n-physics-diagnostics-physics-performance-kit-d"
+      ]
+    },
+    "goal-kit-n-physics-diagnostics-physics-query-report-kit-c": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for query-report. Ray hit, masked miss and unsupported heightfield retained c,b,a order."
+    },
+    "goal-kit-n-physics-diagnostics-physics-query-report-kit-i": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Traced public operation to provider or report implementation without implicit installation. Ray hit, masked miss and unsupported heightfield retained c,b,a order."
+    },
+    "goal-kit-n-physics-diagnostics-physics-query-report-kit-l": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for query-report. Ray hit, masked miss and unsupported heightfield retained c,b,a order."
+    },
+    "goal-kit-n-physics-diagnostics-physics-query-report-kit-p": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Ray hit, masked miss and unsupported heightfield retained c,b,a order."
+    },
+    "goal-kit-n-physics-diagnostics-physics-query-report-kit-g": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Ray hit, masked miss and unsupported heightfield retained c,b,a order."
+    },
+    "goal-kit-n-physics-diagnostics-physics-query-report-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for query-report. Ray hit, masked miss and unsupported heightfield retained c,b,a order."
+    },
+    "goal-kit-n-physics-diagnostics-physics-query-report-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Ray hit, masked miss and unsupported heightfield retained c,b,a order."
+    },
+    "goal-kit-n-physics-diagnostics-physics-step-report-kit-c": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "One registered public factory, owner and declared tokens checked for step-report. Late rollback retained prior receipt. Negative friction rejected at solve stage."
+    },
+    "goal-kit-n-physics-diagnostics-physics-step-report-kit-i": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Traced public operation to provider or report implementation without implicit installation. Late rollback retained prior receipt. Negative friction rejected at solve stage."
+    },
+    "goal-kit-n-physics-diagnostics-physics-step-report-kit-l": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Reinstallation preserved service identity. Invalid snapshot rejected and reset/restore repeated for step-report. Late rollback retained prior receipt. Negative friction rejected at solve stage."
+    },
+    "goal-kit-n-physics-diagnostics-physics-step-report-kit-p": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Installed direct and rejection controls passed. Late rollback retained prior receipt. Negative friction rejected at solve stage."
+    },
+    "goal-kit-n-physics-diagnostics-physics-step-report-kit-g": {
+      "validator": "V4",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "observed-pass",
+      "review": "accepted",
+      "finding": "Required tokens removed individually. Tick failure and retry exercised. Late rollback retained prior receipt. Negative friction rejected at solve stage."
+    },
+    "goal-kit-n-physics-diagnostics-physics-step-report-kit-d": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Checked generated references, MCP tokens, migration execution and exports for step-report. Late rollback retained prior receipt. Negative friction rejected at solve stage."
+    },
+    "goal-kit-n-physics-diagnostics-physics-step-report-kit-r": {
+      "validator": "V5",
+      "reviewer": "R2",
+      "milestone": "M06",
+      "result": "passed",
+      "observed": "passed",
+      "review": "accepted",
+      "finding": "Verified installed leaf resolution and behavior in isolated consumer. Late rollback retained prior receipt. Negative friction rejected at solve stage."
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Core Dependency Table
 
-Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb`
+Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -138,6 +138,13 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 | `n:object:vegetation:ecology` | `n:object:vegetation` | - |
 | `n:object:placement` | `object:descriptor-contract` | - |
 | `n:physics` | `n:runtime` | - |
+| `n:physics:diagnostics` | `n:physics` | - |
+| `n:physics:provider` | `n:physics` | - |
+| `n:physics:articulation` | `n:physics` | - |
+| `n:physics:recovery` | `n:physics` | - |
+| `n:physics:determinism` | `n:physics` | - |
+| `n:physics:execution` | `n:physics` | - |
+| `n:physics:integration` | `n:physics` | - |
 | `n:physics:contracts` | `n:physics` | - |
 | `n:physics:lifecycle` | `n:physics`, `physics:command-schema`, `physics:event-schema`, `physics:provider-contract`, `physics:state-schema` | - |
 | `n:physics:body` | `n:physics`, `physics:command-schema`, `physics:event-schema`, `physics:state-schema` | - |

@@ -1,3 +1,10 @@
+import { PHYSICS_DIAGNOSTICS_KIT_MANIFESTS, physicsDiagnosticsSubdomainManifest } from "./diagnostics/diagnostics-manifests.js";
+import { PHYSICS_PROVIDER_KIT_MANIFESTS, physicsProviderSubdomainManifest } from "./provider/provider-manifests.js";
+import { PHYSICS_ARTICULATION_KIT_MANIFESTS, physicsArticulationSubdomainManifest } from "./articulation/articulation-manifests.js";
+import { PHYSICS_RECOVERY_KIT_MANIFESTS, physicsRecoverySubdomainManifest } from "./recovery/recovery-manifests.js";
+import { PHYSICS_DETERMINISM_KIT_MANIFESTS, physicsDeterminismSubdomainManifest } from "./determinism/determinism-manifests.js";
+import { PHYSICS_EXECUTION_KIT_MANIFESTS, physicsExecutionSubdomainManifest } from "./execution/execution-manifests.js";
+import { PHYSICS_INTEGRATION_KIT_MANIFESTS, physicsIntegrationSubdomainManifest } from "./integration/integration-manifests.js";
 import { PHYSICS_SURFACES_KIT_MANIFESTS, physicsSurfacesSubdomainManifest } from "./surfaces/surfaces-manifests.js";
 import { PHYSICS_QUERIES_KIT_MANIFESTS, physicsQueriesSubdomainManifest } from "./queries/queries-manifests.js";
 import { PHYSICS_SOLVER_KIT_MANIFESTS, physicsSolverSubdomainManifest } from "./solver/solver-manifests.js";
@@ -38,6 +45,13 @@ export const physicsDomainManifest = defineCoreDomainManifest(manifestShell({
     proofReferences: proof
   }),
   subdomains: [
+    physicsDiagnosticsSubdomainManifest,
+    physicsProviderSubdomainManifest,
+    physicsArticulationSubdomainManifest,
+    physicsRecoverySubdomainManifest,
+    physicsDeterminismSubdomainManifest,
+    physicsExecutionSubdomainManifest,
+    physicsIntegrationSubdomainManifest,
     physicsContractsSubdomainManifest,
     physicsLifecycleSubdomainManifest,
     physicsBodySubdomainManifest,
@@ -50,6 +64,13 @@ export const physicsDomainManifest = defineCoreDomainManifest(manifestShell({
   ],
   publicEntry: { subpath: "./domains/physics", module: "./src/core-domains/physics/index.js" },
   publicEntries: [
+    { domainPath: "n:physics:diagnostics", subpath: "./domains/physics/diagnostics", module: "./src/core-domains/physics/diagnostics/index.js" },
+    { domainPath: "n:physics:provider", subpath: "./domains/physics/provider", module: "./src/core-domains/physics/provider/index.js" },
+    { domainPath: "n:physics:articulation", subpath: "./domains/physics/articulation", module: "./src/core-domains/physics/articulation/index.js" },
+    { domainPath: "n:physics:recovery", subpath: "./domains/physics/recovery", module: "./src/core-domains/physics/recovery/index.js" },
+    { domainPath: "n:physics:determinism", subpath: "./domains/physics/determinism", module: "./src/core-domains/physics/determinism/index.js" },
+    { domainPath: "n:physics:execution", subpath: "./domains/physics/execution", module: "./src/core-domains/physics/execution/index.js" },
+    { domainPath: "n:physics:integration", subpath: "./domains/physics/integration", module: "./src/core-domains/physics/integration/index.js" },
     { domainPath: "n:physics:contracts", subpath: "./domains/physics/contracts", module: "./src/core-domains/physics/contracts/index.js" },
     { domainPath: "n:physics:lifecycle", subpath: "./domains/physics/lifecycle", module: "./src/core-domains/physics/lifecycle/index.js" },
     { domainPath: "n:physics:body", subpath: "./domains/physics/body", module: "./src/core-domains/physics/body/index.js" },
@@ -65,6 +86,13 @@ export const physicsDomainManifest = defineCoreDomainManifest(manifestShell({
     { domainPath: "n:physics:world", subpath: "./domains/physics/world", module: "./src/core-domains/physics/world/index.js" }
   ],
   publicKits: [
+    ...PHYSICS_DIAGNOSTICS_KIT_MANIFESTS,
+    ...PHYSICS_PROVIDER_KIT_MANIFESTS,
+    ...PHYSICS_ARTICULATION_KIT_MANIFESTS,
+    ...PHYSICS_RECOVERY_KIT_MANIFESTS,
+    ...PHYSICS_DETERMINISM_KIT_MANIFESTS,
+    ...PHYSICS_EXECUTION_KIT_MANIFESTS,
+    ...PHYSICS_INTEGRATION_KIT_MANIFESTS,
     ...PHYSICS_CONTRACT_KIT_MANIFESTS,
     ...PHYSICS_LIFECYCLE_KIT_MANIFESTS,
     ...PHYSICS_BODY_KIT_MANIFESTS,

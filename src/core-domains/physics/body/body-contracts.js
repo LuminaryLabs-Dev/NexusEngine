@@ -413,7 +413,7 @@ export function normalizeAtomicBodySnapshot(snapshot, domain) {
 export function normalizeBodyRegistrySnapshot(snapshot, normalize = normalizeBodyState) {
   return normalizeBodyStateSnapshot(snapshot, {
     domain: "physics-body-registry",
-    fields: ["bodies", "order", "bodyRevision", "lastStep"],
+    fields: ["bodies", "order", "bodyRevision", "lastStep", "generations"],
     validate(value) {
       requireBodyObject(value.bodies, "Physics body registry snapshot.bodies");
       const bodies = {};
@@ -431,6 +431,13 @@ export function normalizeBodyRegistrySnapshot(snapshot, normalize = normalizeBod
       }
       value.order = order;
       value.bodyRevision = requireBodyNonnegativeInteger(value.bodyRevision, "Physics body registry snapshot.bodyRevision");
+      // A legacy checkpoint has no binding records. Establish fresh lifetimes.
+      if (value.generations == null || !Object.keys(value.generations).length) value.generations = Object.fromEntries(order.map(id => [id, value.bodyRevision]));
+      requireBodyObject(value.generations, "Physics generations");
+      if (Object.keys(value.generations).length !== order.length || order.some(id => {
+        const g = value.generations[id];
+        return !Number.isSafeInteger(g) || g < 1 || g > value.bodyRevision;
+      })) throw new TypeError("Invalid body generations");
       if (value.lastStep != null) {
         requireBodyObject(value.lastStep, "Physics body registry snapshot.lastStep");
         requireBodyNonnegativeInteger(value.lastStep.stepId, "Physics body registry snapshot.lastStep.stepId");

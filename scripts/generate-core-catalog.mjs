@@ -30,6 +30,7 @@ const fixedPackageExports = Object.freeze({
   "./domains": "./src/core-domains/index.js",
   "./domains/catalog": "./src/core-domains/catalog.js",
   "./domains/manifest": "./src/core-domains/domain-manifest.js",
+  "./domains/physics/execution/worker-runtime": "./src/core-domains/physics/execution/workers.js",
   "./domains/render/graphics-language": "./kits/render/graphics-language-kit/index.js",
   "./kits": "./kits/catalog.js",
   "./kits/simulation/spatial": "./kits/simulation/spatial/index.js",

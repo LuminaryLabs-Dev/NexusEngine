@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import { bindActors,verifyBindings } from "nexusengine/domains/physics/integration";
+import { host } from "./core-physics-qualification-host.mjs";
+const {n}=host(), r=n.physicsBodyRegistry;
+n.actor.register({id:"a",embodimentId:"o"});
+n.object.register({id:"o"});
+const body={identity:{id:"b"}};
+r.defineBody({operationId:"d",body});
+const link={actorId:"a",bodyId:"b",objectId:"o",generation:1};
+const bindings=bindActors(n,[link],0);
+assert.throws(()=>bindActors(n,[{...link,epoch:0}],1),/stale/);
+assert.throws(()=>bindActors(n,[link,link],0));
+assert.throws(()=>bindActors(n,[{...link,embodimentId:"x"}],0));
+r.removeBody({operationId:"remove",bodyId:"b"});
+r.defineBody({operationId:"recreate",body});
+assert.throws(()=>verifyBindings(n,bindings,0),/stale/);

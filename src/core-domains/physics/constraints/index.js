@@ -45,3 +45,4 @@ export function createPhysicsConstraintsDomain(config = {}) {
 }
 
 export default createPhysicsConstraintsDomain;
+export { commitReactions } from "./reactions.js";

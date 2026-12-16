@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f01eb`
+Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -136,6 +136,13 @@ Registry SHA-256: `f886157f1e920af209ea2787b07340646b90a53eaa356e5e0c1f4f59812f0
 - `n:object:vegetation:ecology`: Own deterministic vegetation suitability scoring and species selection.
 - `n:object:placement`: Own deterministic placement transforms, grounding, alignment, fit, and validation receipts.
 - `n:physics`: Own the canonical backend-neutral Physics boundary and compose its atomic capability subdomains.
+- `n:physics:diagnostics`: Report bounded evidence without feeding telemetry into solver state.
+- `n:physics:provider`: Discover and select host providers and recover compatible checkpoints.
+- `n:physics:articulation`: Resolve rig ownership, projected joint controls and inverse dynamics.
+- `n:physics:recovery`: Isolate invalid frames and apply approved recovery with stable identity.
+- `n:physics:determinism`: Record deterministic inputs, compare replay and restore participating owners.
+- `n:physics:execution`: Schedule one bounded, ordered set of mixed solver jobs per frame.
+- `n:physics:integration`: Bind World and Simulation inputs and publish committed Physics frames.
 - `n:physics:contracts`: Own portable Physics provider, state, command, event, and query boundary schemas.
 - `n:physics:lifecycle`: Own deterministic installation, startup, stepping, shutdown, reset, and snapshot orchestration contracts.
 - `n:physics:body`: Own portable provider-neutral body identity, state, mass properties, sleep state, lifecycle, and exact-once registry mutations.

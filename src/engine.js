@@ -352,6 +352,12 @@ export function createEngine(options = {}) {
         });
       }
 
+      // Let enlisted owners veto a stale draft after all systems and before
+      // the atomic journal is released. Verification is synchronous and read-only.
+      for (const {checkpoint, value} of checkpointValues) {
+        const result = checkpoint.verify?.(value);
+        if (result && typeof result.then === "function") throw new TypeError("Tick checkpoint verification must be synchronous.");
+      }
       const simulationApi = engine.n?.simulation;
       const committedSimulation = simulationApi?.getCommittedFrame?.() ?? null;
       tickState.lastCommit = Object.freeze({
@@ -447,10 +453,12 @@ export function createEngine(options = {}) {
       for (const key of ["capture", "restore"]) {
         if (typeof checkpoint[key] !== "function" || checkpoint[key].constructor?.name === "AsyncFunction") throw new TypeError(`Tick checkpoint requires synchronous ${key}.`);
       }
+      if (checkpoint.verify !== undefined && (typeof checkpoint.verify !== "function" || checkpoint.verify.constructor?.name === "AsyncFunction"))
+        throw new TypeError("Tick checkpoint requires synchronous verification.");
       const old = tickCheckpoints.get(checkpoint.id);
-      if (old && (old.capture !== checkpoint.capture || old.restore !== checkpoint.restore)) throw new TypeError("Conflicting tick checkpoint.");
+      if (old && (old.capture !== checkpoint.capture || old.restore !== checkpoint.restore || old.verify !== checkpoint.verify)) throw new TypeError("Conflicting tick checkpoint.");
       if (!old) {
-        tickCheckpoints.set(checkpoint.id, { id: checkpoint.id, capture: checkpoint.capture, restore: checkpoint.restore });
+        tickCheckpoints.set(checkpoint.id, { id: checkpoint.id, capture: checkpoint.capture, restore: checkpoint.restore, verify: checkpoint.verify });
         checkpointOrder = null;
       }
       return checkpoint.id;

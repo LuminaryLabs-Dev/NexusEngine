@@ -320,6 +320,40 @@ export function createWorld() {
       }
     },
 
+    // Loading a resource snapshot itself emits change records. Restore the
+    // pending journal last so observers see the same next tick after replay.
+    capturePendingMutations() {
+      const {records,sequence}=journal.snapshot();
+      return structuredClone({sequence,records:records.map(record=>{
+        if (record.action!=="add" || record.previous!==undefined || !Object.hasOwn(record,"previous")) return record;
+        const {previous,...added}=record;
+        return added;
+      }),events:[...eventQueues].filter(([,values])=>values.length)});
+    },
+    restorePendingMutations(snapshot) {
+      const {records,sequence,events}=structuredClone(snapshot);
+      if (!Number.isSafeInteger(sequence) || sequence<0 || !Array.isArray(records) || !Array.isArray(events))
+        throw new TypeError("Invalid pending world snapshot.");
+      let prior=0;
+      for (const record of records) {
+        if (!Number.isSafeInteger(record.sequence) || record.sequence<=prior || record.sequence>sequence ||
+            !["resource","component","entity","event"].includes(record.kind))
+          throw new TypeError("Invalid pending world record.");
+        prior=record.sequence;
+        if (record.kind!=="entity") assertDefinition(record[record.kind],record.kind,"Pending world snapshot");
+        if (record.action==="add" && (record.kind==="resource" || record.kind==="component") &&
+            !Object.hasOwn(record,"previous")) record.previous=undefined;
+      }
+      const queues=new Map();
+      for (const [name,values] of events) {
+        if (typeof name!=="string" || !name.trim() || queues.has(name) || !Array.isArray(values))
+          throw new TypeError("Invalid pending event queue.");
+        queues.set(name,values);
+      }
+      journal.restore({records,sequence});
+      eventQueues.clear();
+      for (const [key,values] of queues) eventQueues.set(key,values);
+    },
     peekJournal() { return journal.snapshot().records; },
     pendingMutations() {
       return { journalRecords: journal.size, queuedEvents: [...eventQueues.values()].reduce((n, q) => n + q.length, 0) };

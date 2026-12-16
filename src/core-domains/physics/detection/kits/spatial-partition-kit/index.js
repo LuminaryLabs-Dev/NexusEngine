@@ -2,6 +2,7 @@ import { createDomainKit } from "../../../../domain-kit.js";
 import {
   detectionBoundsOverlap,
   normalizeDetectionProxy,
+  normalizeDetectionBounds,
   normalizeProxyDefinitionCommand,
   normalizeProxyRemovalCommand,
   normalizeProxyReplacementCommand,
@@ -43,8 +44,8 @@ export function createSpatialPartitionKit(config = {}) {
     owns: ["broad-phase proxy registry", "proxy bounds", "proxy query ordering", "exact-once proxy receipts"],
     doesNotOwn: ["provider trees", "shape definitions", "collider lifecycle", "contact generation", "solver execution"],
     initialState: { proxies, order: Object.keys(proxies), partitionRevision: 0 },
-    createApi({ baseApi }) {
-      const readProxy = (proxyId) => baseApi.getState().proxies[String(proxyId)] ?? null;
+    createApi({ baseApi, readState, commitStream }) {
+      const readProxy = (proxyId) => structuredClone(readState().proxies[String(proxyId)] ?? null);
       const commit = (state, proxyId, proxy, changed) => {
         const nextProxies = changed ? { ...state.proxies, [proxyId]: proxy } : state.proxies;
         const partitionRevision = changed ? state.partitionRevision + 1 : state.partitionRevision;
@@ -58,6 +59,26 @@ export function createSpatialPartitionKit(config = {}) {
         getContract: () => spatialPartitionContract,
         loadSnapshot(snapshot) {
           return baseApi.loadSnapshot(normalizeSpatialPartitionSnapshot(snapshot));
+        },
+        // Per-tick movements have the lifetime of their Body step. Preserve
+        // structural receipts without appending a receipt per moving proxy.
+        commitBounds(changes) {
+          const state=readState(), proxies={...state.proxies}, changed=new Set();
+          for (const {id,expectedRevision,bounds} of changes) {
+            const current=state.proxies[id];
+            if (!current || changed.has(id) || current.revision!==expectedRevision)
+              throw new TypeError("Duplicate or stale proxy movement");
+            const next=normalizeDetectionBounds(bounds);
+            changed.add(id);
+            proxies[id]={...current,bounds:next,revision:requireNext(current.revision)};
+          }
+          function requireNext(previous) {
+            if (!Number.isSafeInteger(previous+1)) throw new RangeError("Invalid proxy revision");
+            return previous+1;
+          }
+          if (!changed.size) return;
+          const partitionRevision=requireNext(state.partitionRevision);
+          commitStream(state,{proxies,partitionRevision},{partitionRevision,changed:[...changed].sort()});
         },
         defineProxy(command = {}) {
           const request = normalizeProxyDefinitionCommand(command);
