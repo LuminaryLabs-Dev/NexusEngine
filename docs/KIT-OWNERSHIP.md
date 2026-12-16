@@ -2,11 +2,11 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc`
+Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`
 
-- Source modules: 2038
-- Manifest-proven public atoms: 592
-- Manifest-owned internal modules: 1353
+- Source modules: 2109
+- Manifest-proven public atoms: 644
+- Manifest-owned internal modules: 1372
 - Root contract modules: 32
 - Optional provider modules: 61
 - Unreviewed modules: 0
@@ -1337,6 +1337,19 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `src/core-domains/render/animation/kits/skinning-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/batch/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/batch/instance-batches.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/bridge/bridge-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/bridge/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/animation-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/asset-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/camera-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/lighting-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/object-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/presentation-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/sky-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/terrain-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/water-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/world-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/operations.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/buffer/buffer-contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/buffer/buffer-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/buffer/buffer-registry-kit.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
@@ -1366,6 +1379,15 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `src/core-domains/render/buffer/kits/vertex-buffer-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/buffer/kits/vertex-buffer-kit/kit.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/buffer/subdomain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/capture/capture-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/capture/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/capture/kits/capture-integrity-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/capture/kits/multi-view-capture-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/capture/kits/render-capture-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/capture/kits/render-readback-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/capture/kits/screenshot-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/capture/kits/video-frame-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/capture/operations.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/contracts/contract-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/contracts/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/contracts/kits/render-domain-contract-kit/contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
@@ -1423,6 +1445,20 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `src/core-domains/render/device/kits/render-device-contract-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/device/kits/render-device-contract-kit/kit.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/device/subdomain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/diagnostics/diagnostics-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/diagnostics/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-capability-report-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-debug-draw-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-device-report-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-error-report-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-frame-proof-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-gpu-timing-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-memory-report-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-pass-report-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-performance-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-resource-report-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-shader-report-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/operations.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/domain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/effects/effects-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/effects/effects.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
@@ -1437,6 +1473,7 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `src/core-domains/render/effects/kits/trail-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/effects/kits/volumetric-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/effects/kits/water-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/execution-values.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/frame/frame-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/frame/frame.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/frame/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
@@ -1526,6 +1563,30 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `src/core-domains/render/pipeline/pipeline-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/pipeline/quality-profiles.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/pipeline/render-descriptors.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/postprocess/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/ambient-occlusion-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/anti-aliasing-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/bloom-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/color-grade-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/depth-of-field-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/motion-blur-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/postprocess-debug-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/postprocess-graph-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/screen-space-reflection-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/temporal-upscale-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/tone-map-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/operations.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/postprocess/postprocess-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/provider/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/provider/kits/render-provider-capability-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/provider/kits/render-provider-fallback-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/provider/kits/render-provider-health-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/provider/kits/render-provider-integrity-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/provider/kits/render-provider-registry-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/provider/kits/render-provider-selection-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/provider/kits/render-provider-version-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/provider/operations.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/provider/provider-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/resource/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/resource/kits/render-resource-contract-kit/contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/resource/kits/render-resource-contract-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
@@ -1697,6 +1758,16 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `src/core-domains/render/visibility/kits/visibility-cache-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/visibility/visibility-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/visibility/visibility.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/xr/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/xr/kits/xr-compositor-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/xr/kits/xr-foveation-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/xr/kits/xr-frame-timing-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/xr/kits/xr-multiview-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/xr/kits/xr-render-device-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/xr/kits/xr-swapchain-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/xr/kits/xr-view-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/xr/operations.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/xr/xr-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/data/index.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/data/kits/data-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/runtime/data/kits/data-kit/ledger.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |

@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1353,
-    "manifestProvenPublicAtoms": 592,
+    "manifestOwnedInternalModules": 1372,
+    "manifestProvenPublicAtoms": 644,
     "optionalProviderModules": 61,
     "rootContractModules": 32,
-    "sourceModules": 2038,
+    "sourceModules": 2109,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -30609,6 +30609,7 @@
         "createPhysicsProviderRegistryKit",
         "createPhysicsProviderSelectionKit",
         "createProviderRegistry",
+        "nativeReactions",
         "physicsProviderSubdomainManifest",
         "providerCapabilities",
         "providerHealth",
@@ -30877,6 +30878,7 @@
       "proof": null,
       "publicExports": [
         "createProviderRegistry",
+        "nativeReactions",
         "providerCapabilities",
         "providerHealth",
         "selectProvider",
@@ -32812,6 +32814,8 @@
       "proof": null,
       "publicExports": [
         "PHYSICS_SOLVER_KIT_MANIFESTS",
+        "accumulator",
+        "contactResolution",
         "createAccumulatorKit",
         "createConstraintSolverKit",
         "createContactResolutionKit",
@@ -32826,6 +32830,7 @@
         "createSolverConvergenceKit",
         "createSolverIterationKit",
         "createStabilizationKit",
+        "fixedStepSolver",
         "physicsSolverSubdomainManifest",
         "solveCoupled"
       ],
@@ -36044,6 +36049,526 @@
       "owner": "n:render",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
+      "path": "src/core-domains/render/bridge/bridge-manifests.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "RENDER_BRIDGE_KIT_MANIFESTS",
+        "renderBridgeSubdomainManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [
+        "./domains/render/bridge"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [
+        "./domains/render/bridge"
+      ],
+      "path": "src/core-domains/render/bridge/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "*",
+        "createAnimationRenderBridgeKit",
+        "createAssetRenderBridgeKit",
+        "createCameraRenderBridgeKit",
+        "createLightingRenderBridgeKit",
+        "createObjectRenderBridgeKit",
+        "createPresentationRenderBridgeKit",
+        "createRenderBridgeDomain",
+        "createSkyRenderBridgeKit",
+        "createTerrainRenderBridgeKit",
+        "createWaterRenderBridgeKit",
+        "createWorldRenderBridgeKit"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/bridge/animation-render-bridge"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/bridge/animation-render-bridge"
+      ],
+      "path": "src/core-domains/render/bridge/kits/animation-render-bridge-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "animation-render-bridge-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "animation-render-bridge-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createAnimationRenderBridgeKit"
+      ],
+      "responsibility": "Evaluate animation render bridge for published world and view projections.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/bridge/asset-render-bridge"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/bridge/asset-render-bridge"
+      ],
+      "path": "src/core-domains/render/bridge/kits/asset-render-bridge-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "asset-render-bridge-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "asset-render-bridge-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createAssetRenderBridgeKit"
+      ],
+      "responsibility": "Evaluate asset render bridge for published world and view projections.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/bridge/camera-render-bridge"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/bridge/camera-render-bridge"
+      ],
+      "path": "src/core-domains/render/bridge/kits/camera-render-bridge-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "camera-render-bridge-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "camera-render-bridge-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createCameraRenderBridgeKit"
+      ],
+      "responsibility": "Evaluate camera render bridge for published world and view projections.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/bridge/lighting-render-bridge"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/bridge/lighting-render-bridge"
+      ],
+      "path": "src/core-domains/render/bridge/kits/lighting-render-bridge-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "lighting-render-bridge-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "lighting-render-bridge-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createLightingRenderBridgeKit"
+      ],
+      "responsibility": "Evaluate lighting render bridge for published world and view projections.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/bridge/object-render-bridge"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/bridge/object-render-bridge"
+      ],
+      "path": "src/core-domains/render/bridge/kits/object-render-bridge-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "object-render-bridge-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "object-render-bridge-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createObjectRenderBridgeKit"
+      ],
+      "responsibility": "Evaluate object render bridge for published world and view projections.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/bridge/presentation-render-bridge"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/bridge/presentation-render-bridge"
+      ],
+      "path": "src/core-domains/render/bridge/kits/presentation-render-bridge-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "presentation-render-bridge-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "presentation-render-bridge-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createPresentationRenderBridgeKit"
+      ],
+      "responsibility": "Evaluate presentation render bridge for published world and view projections.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/bridge/sky-render-bridge"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/bridge/sky-render-bridge"
+      ],
+      "path": "src/core-domains/render/bridge/kits/sky-render-bridge-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "sky-render-bridge-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "sky-render-bridge-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createSkyRenderBridgeKit"
+      ],
+      "responsibility": "Evaluate sky render bridge for published world and view projections.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/bridge/terrain-render-bridge"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/bridge/terrain-render-bridge"
+      ],
+      "path": "src/core-domains/render/bridge/kits/terrain-render-bridge-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "terrain-render-bridge-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "terrain-render-bridge-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createTerrainRenderBridgeKit"
+      ],
+      "responsibility": "Evaluate terrain render bridge for published world and view projections.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/bridge/water-render-bridge"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/bridge/water-render-bridge"
+      ],
+      "path": "src/core-domains/render/bridge/kits/water-render-bridge-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "water-render-bridge-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "water-render-bridge-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createWaterRenderBridgeKit"
+      ],
+      "responsibility": "Evaluate water render bridge for published world and view projections.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/bridge/world-render-bridge"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/bridge/world-render-bridge"
+      ],
+      "path": "src/core-domains/render/bridge/kits/world-render-bridge-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "world-render-bridge-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "world-render-bridge-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createWorldRenderBridgeKit"
+      ],
+      "responsibility": "Evaluate world render bridge for published world and view projections.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/render/bridge/operations.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "animationRenderBridge",
+        "assetRenderBridge",
+        "cameraRenderBridge",
+        "lightingRenderBridge",
+        "objectRenderBridge",
+        "presentSubmission",
+        "presentationRenderBridge",
+        "skyRenderBridge",
+        "terrainRenderBridge",
+        "waterRenderBridge",
+        "worldRenderBridge"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
       "path": "src/core-domains/render/buffer/buffer-contracts.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -36840,6 +37365,341 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/render/capture/capture-manifests.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "RENDER_CAPTURE_KIT_MANIFESTS",
+        "renderCaptureSubdomainManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [
+        "./domains/render/capture"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [
+        "./domains/render/capture"
+      ],
+      "path": "src/core-domains/render/capture/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "*",
+        "createCaptureIntegrityKit",
+        "createMultiViewCaptureKit",
+        "createRenderCaptureDomain",
+        "createRenderCaptureKit",
+        "createRenderReadbackKit",
+        "createScreenshotKit",
+        "createVideoFrameKit"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/capture/capture-integrity"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/capture/capture-integrity"
+      ],
+      "path": "src/core-domains/render/capture/kits/capture-integrity-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "capture-integrity-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "capture-integrity-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createCaptureIntegrityKit"
+      ],
+      "responsibility": "Evaluate capture integrity for portable RGBA frame extraction.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/capture/multi-view-capture"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/capture/multi-view-capture"
+      ],
+      "path": "src/core-domains/render/capture/kits/multi-view-capture-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "multi-view-capture-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "multi-view-capture-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createMultiViewCaptureKit"
+      ],
+      "responsibility": "Evaluate multi view capture for portable RGBA frame extraction.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/capture/render-capture"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/capture/render-capture"
+      ],
+      "path": "src/core-domains/render/capture/kits/render-capture-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-capture-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-capture-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderCaptureKit"
+      ],
+      "responsibility": "Evaluate render capture for portable RGBA frame extraction.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/capture/render-readback"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/capture/render-readback"
+      ],
+      "path": "src/core-domains/render/capture/kits/render-readback-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-readback-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-readback-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderReadbackKit"
+      ],
+      "responsibility": "Evaluate render readback for portable RGBA frame extraction.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/capture/screenshot"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/capture/screenshot"
+      ],
+      "path": "src/core-domains/render/capture/kits/screenshot-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "screenshot-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "screenshot-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createScreenshotKit"
+      ],
+      "responsibility": "Evaluate screenshot for portable RGBA frame extraction.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/capture/video-frame"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/capture/video-frame"
+      ],
+      "path": "src/core-domains/render/capture/kits/video-frame-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "video-frame-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "video-frame-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createVideoFrameKit"
+      ],
+      "responsibility": "Evaluate video frame for portable RGBA frame extraction.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/render/capture/operations.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "captureIntegrity",
+        "multiViewCapture",
+        "renderCapture",
+        "renderReadback",
+        "screenshot",
+        "videoFrame"
+      ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
     },
@@ -38459,6 +39319,571 @@
       "owner": "n:render",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
+      "path": "src/core-domains/render/diagnostics/diagnostics-manifests.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "RENDER_DIAGNOSTICS_KIT_MANIFESTS",
+        "renderDiagnosticsSubdomainManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [
+        "./domains/render/diagnostics"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [
+        "./domains/render/diagnostics"
+      ],
+      "path": "src/core-domains/render/diagnostics/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "*",
+        "createRenderCapabilityReportKit",
+        "createRenderDebugDrawKit",
+        "createRenderDeviceReportKit",
+        "createRenderDiagnosticsDomain",
+        "createRenderErrorReportKit",
+        "createRenderFrameProofKit",
+        "createRenderGpuTimingKit",
+        "createRenderMemoryReportKit",
+        "createRenderPassReportKit",
+        "createRenderPerformanceKit",
+        "createRenderResourceReportKit",
+        "createRenderShaderReportKit"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/diagnostics/render-capability-report"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/diagnostics/render-capability-report"
+      ],
+      "path": "src/core-domains/render/diagnostics/kits/render-capability-report-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-capability-report-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-capability-report-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderCapabilityReportKit"
+      ],
+      "responsibility": "Evaluate render capability report for observed rendering metrics.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/diagnostics/render-debug-draw"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/diagnostics/render-debug-draw"
+      ],
+      "path": "src/core-domains/render/diagnostics/kits/render-debug-draw-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-debug-draw-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-debug-draw-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderDebugDrawKit"
+      ],
+      "responsibility": "Evaluate render debug draw for observed rendering metrics.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/diagnostics/render-device-report"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/diagnostics/render-device-report"
+      ],
+      "path": "src/core-domains/render/diagnostics/kits/render-device-report-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-device-report-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-device-report-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderDeviceReportKit"
+      ],
+      "responsibility": "Evaluate render device report for observed rendering metrics.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/diagnostics/render-error-report"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/diagnostics/render-error-report"
+      ],
+      "path": "src/core-domains/render/diagnostics/kits/render-error-report-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-error-report-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-error-report-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderErrorReportKit"
+      ],
+      "responsibility": "Evaluate render error report for observed rendering metrics.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/diagnostics/render-frame-proof"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/diagnostics/render-frame-proof"
+      ],
+      "path": "src/core-domains/render/diagnostics/kits/render-frame-proof-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-frame-proof-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-frame-proof-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderFrameProofKit"
+      ],
+      "responsibility": "Evaluate render frame proof for observed rendering metrics.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/diagnostics/render-gpu-timing"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/diagnostics/render-gpu-timing"
+      ],
+      "path": "src/core-domains/render/diagnostics/kits/render-gpu-timing-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-gpu-timing-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-gpu-timing-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderGpuTimingKit"
+      ],
+      "responsibility": "Evaluate render gpu timing for observed rendering metrics.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/diagnostics/render-memory-report"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/diagnostics/render-memory-report"
+      ],
+      "path": "src/core-domains/render/diagnostics/kits/render-memory-report-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-memory-report-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-memory-report-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderMemoryReportKit"
+      ],
+      "responsibility": "Evaluate render memory report for observed rendering metrics.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/diagnostics/render-pass-report"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/diagnostics/render-pass-report"
+      ],
+      "path": "src/core-domains/render/diagnostics/kits/render-pass-report-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-pass-report-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-pass-report-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderPassReportKit"
+      ],
+      "responsibility": "Evaluate render pass report for observed rendering metrics.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/diagnostics/render-performance"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/diagnostics/render-performance"
+      ],
+      "path": "src/core-domains/render/diagnostics/kits/render-performance-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-performance-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-performance-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderPerformanceKit"
+      ],
+      "responsibility": "Evaluate render performance for observed rendering metrics.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/diagnostics/render-resource-report"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/diagnostics/render-resource-report"
+      ],
+      "path": "src/core-domains/render/diagnostics/kits/render-resource-report-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-resource-report-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-resource-report-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderResourceReportKit"
+      ],
+      "responsibility": "Evaluate render resource report for observed rendering metrics.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/diagnostics/render-shader-report"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/diagnostics/render-shader-report"
+      ],
+      "path": "src/core-domains/render/diagnostics/kits/render-shader-report-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-shader-report-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-shader-report-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderShaderReportKit"
+      ],
+      "responsibility": "Evaluate render shader report for observed rendering metrics.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/render/diagnostics/operations.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "renderCapabilityReport",
+        "renderDebugDraw",
+        "renderDeviceReport",
+        "renderErrorReport",
+        "renderFrameProof",
+        "renderGpuTiming",
+        "renderMemoryReport",
+        "renderPassReport",
+        "renderPerformance",
+        "renderResourceReport",
+        "renderShaderReport"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
       "path": "src/core-domains/render/domain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -38989,6 +40414,30 @@
       ],
       "responsibility": "Shade a water surface with Fresnel reflection.",
       "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/render/execution-values.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "check",
+        "copy",
+        "count",
+        "distinct",
+        "id",
+        "scalar",
+        "vector"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
     },
     {
       "atomic": null,
@@ -42242,6 +43691,952 @@
       "publicExports": [
         "createInstanceDescriptor",
         "createRenderDescriptor"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [
+        "./domains/render/postprocess"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [
+        "./domains/render/postprocess"
+      ],
+      "path": "src/core-domains/render/postprocess/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "*",
+        "createAmbientOcclusionKit",
+        "createAntiAliasingKit",
+        "createBloomKit",
+        "createColorGradeKit",
+        "createDepthOfFieldKit",
+        "createMotionBlurKit",
+        "createPostprocessDebugKit",
+        "createPostprocessGraphKit",
+        "createRenderPostprocessDomain",
+        "createScreenSpaceReflectionKit",
+        "createTemporalUpscaleKit",
+        "createToneMapKit"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/postprocess/ambient-occlusion"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/postprocess/ambient-occlusion"
+      ],
+      "path": "src/core-domains/render/postprocess/kits/ambient-occlusion-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "ambient-occlusion-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "ambient-occlusion-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createAmbientOcclusionKit"
+      ],
+      "responsibility": "Evaluate ambient occlusion for portable image processing.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/postprocess/anti-aliasing"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/postprocess/anti-aliasing"
+      ],
+      "path": "src/core-domains/render/postprocess/kits/anti-aliasing-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "anti-aliasing-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "anti-aliasing-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createAntiAliasingKit"
+      ],
+      "responsibility": "Evaluate anti aliasing for portable image processing.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/postprocess/bloom"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/postprocess/bloom"
+      ],
+      "path": "src/core-domains/render/postprocess/kits/bloom-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "bloom-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "bloom-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createBloomKit"
+      ],
+      "responsibility": "Evaluate bloom for portable image processing.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/postprocess/color-grade"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/postprocess/color-grade"
+      ],
+      "path": "src/core-domains/render/postprocess/kits/color-grade-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "color-grade-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "color-grade-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createColorGradeKit"
+      ],
+      "responsibility": "Evaluate color grade for portable image processing.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/postprocess/depth-of-field"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/postprocess/depth-of-field"
+      ],
+      "path": "src/core-domains/render/postprocess/kits/depth-of-field-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "depth-of-field-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "depth-of-field-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createDepthOfFieldKit"
+      ],
+      "responsibility": "Evaluate depth of field for portable image processing.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/postprocess/motion-blur"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/postprocess/motion-blur"
+      ],
+      "path": "src/core-domains/render/postprocess/kits/motion-blur-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "motion-blur-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "motion-blur-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createMotionBlurKit"
+      ],
+      "responsibility": "Evaluate motion blur for portable image processing.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/postprocess/postprocess-debug"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/postprocess/postprocess-debug"
+      ],
+      "path": "src/core-domains/render/postprocess/kits/postprocess-debug-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "postprocess-debug-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "postprocess-debug-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createPostprocessDebugKit"
+      ],
+      "responsibility": "Evaluate postprocess debug for portable image processing.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/postprocess/postprocess-graph"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/postprocess/postprocess-graph"
+      ],
+      "path": "src/core-domains/render/postprocess/kits/postprocess-graph-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "postprocess-graph-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "postprocess-graph-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createPostprocessGraphKit"
+      ],
+      "responsibility": "Evaluate postprocess graph for portable image processing.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/postprocess/screen-space-reflection"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/postprocess/screen-space-reflection"
+      ],
+      "path": "src/core-domains/render/postprocess/kits/screen-space-reflection-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "screen-space-reflection-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "screen-space-reflection-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createScreenSpaceReflectionKit"
+      ],
+      "responsibility": "Evaluate screen space reflection for portable image processing.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/postprocess/temporal-upscale"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/postprocess/temporal-upscale"
+      ],
+      "path": "src/core-domains/render/postprocess/kits/temporal-upscale-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "temporal-upscale-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "temporal-upscale-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createTemporalUpscaleKit"
+      ],
+      "responsibility": "Evaluate temporal upscale for portable image processing.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/postprocess/tone-map"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/postprocess/tone-map"
+      ],
+      "path": "src/core-domains/render/postprocess/kits/tone-map-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "tone-map-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "tone-map-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createToneMapKit"
+      ],
+      "responsibility": "Evaluate tone map for portable image processing.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/render/postprocess/operations.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "ambientOcclusion",
+        "antiAliasing",
+        "bloom",
+        "colorGrade",
+        "depthOfField",
+        "motionBlur",
+        "postprocessDebug",
+        "postprocessGraph",
+        "screenSpaceReflection",
+        "temporalUpscale",
+        "toneMap"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/render/postprocess/postprocess-manifests.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "RENDER_POSTPROCESS_KIT_MANIFESTS",
+        "renderPostprocessSubdomainManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [
+        "./domains/render/provider"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [
+        "./domains/render/provider"
+      ],
+      "path": "src/core-domains/render/provider/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "*",
+        "createRenderProviderCapabilityKit",
+        "createRenderProviderDomain",
+        "createRenderProviderFallbackKit",
+        "createRenderProviderHealthKit",
+        "createRenderProviderIntegrityKit",
+        "createRenderProviderRegistryKit",
+        "createRenderProviderSelectionKit",
+        "createRenderProviderVersionKit"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/provider/render-provider-capability"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/provider/render-provider-capability"
+      ],
+      "path": "src/core-domains/render/provider/kits/render-provider-capability-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-provider-capability-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-provider-capability-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderProviderCapabilityKit"
+      ],
+      "responsibility": "Evaluate render provider capability for render backend admission and selection.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/provider/render-provider-fallback"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/provider/render-provider-fallback"
+      ],
+      "path": "src/core-domains/render/provider/kits/render-provider-fallback-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-provider-fallback-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-provider-fallback-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderProviderFallbackKit"
+      ],
+      "responsibility": "Evaluate render provider fallback for render backend admission and selection.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/provider/render-provider-health"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/provider/render-provider-health"
+      ],
+      "path": "src/core-domains/render/provider/kits/render-provider-health-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-provider-health-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-provider-health-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderProviderHealthKit"
+      ],
+      "responsibility": "Evaluate render provider health for render backend admission and selection.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/provider/render-provider-integrity"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/provider/render-provider-integrity"
+      ],
+      "path": "src/core-domains/render/provider/kits/render-provider-integrity-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-provider-integrity-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-provider-integrity-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderProviderIntegrityKit"
+      ],
+      "responsibility": "Evaluate render provider integrity for render backend admission and selection.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/provider/render-provider-registry"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/provider/render-provider-registry"
+      ],
+      "path": "src/core-domains/render/provider/kits/render-provider-registry-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-provider-registry-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-provider-registry-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderProviderRegistryKit"
+      ],
+      "responsibility": "Evaluate render provider registry for render backend admission and selection.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/provider/render-provider-selection"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/provider/render-provider-selection"
+      ],
+      "path": "src/core-domains/render/provider/kits/render-provider-selection-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-provider-selection-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-provider-selection-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderProviderSelectionKit"
+      ],
+      "responsibility": "Evaluate render provider selection for render backend admission and selection.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/provider/render-provider-version"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/provider/render-provider-version"
+      ],
+      "path": "src/core-domains/render/provider/kits/render-provider-version-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "render-provider-version-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "render-provider-version-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createRenderProviderVersionKit"
+      ],
+      "responsibility": "Evaluate render provider version for render backend admission and selection.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/render/provider/operations.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "renderProviderCapability",
+        "renderProviderFallback",
+        "renderProviderHealth",
+        "renderProviderIntegrity",
+        "renderProviderRegistry",
+        "renderProviderSelection",
+        "renderProviderVersion"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/render/provider/provider-manifests.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "RENDER_PROVIDER_KIT_MANIFESTS",
+        "renderProviderSubdomainManifest"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -47304,6 +49699,387 @@
         "prepareBoxFrustum",
         "renderVisibilityQuery",
         "visibilityCache"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [
+        "./domains/render/xr"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [
+        "./domains/render/xr"
+      ],
+      "path": "src/core-domains/render/xr/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "*",
+        "createRenderXrDomain",
+        "createXrCompositorKit",
+        "createXrFoveationKit",
+        "createXrFrameTimingKit",
+        "createXrMultiviewKit",
+        "createXrRenderDeviceKit",
+        "createXrSwapchainKit",
+        "createXrViewKit"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/xr/xr-compositor"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/xr/xr-compositor"
+      ],
+      "path": "src/core-domains/render/xr/kits/xr-compositor-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "xr-compositor-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "xr-compositor-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createXrCompositorKit"
+      ],
+      "responsibility": "Evaluate xr compositor for portable XR frame and swapchain contracts.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/xr/xr-foveation"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/xr/xr-foveation"
+      ],
+      "path": "src/core-domains/render/xr/kits/xr-foveation-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "xr-foveation-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "xr-foveation-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createXrFoveationKit"
+      ],
+      "responsibility": "Evaluate xr foveation for portable XR frame and swapchain contracts.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/xr/xr-frame-timing"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/xr/xr-frame-timing"
+      ],
+      "path": "src/core-domains/render/xr/kits/xr-frame-timing-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "xr-frame-timing-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "xr-frame-timing-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createXrFrameTimingKit"
+      ],
+      "responsibility": "Evaluate xr frame timing for portable XR frame and swapchain contracts.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/xr/xr-multiview"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/xr/xr-multiview"
+      ],
+      "path": "src/core-domains/render/xr/kits/xr-multiview-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "xr-multiview-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "xr-multiview-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createXrMultiviewKit"
+      ],
+      "responsibility": "Evaluate xr multiview for portable XR frame and swapchain contracts.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/xr/xr-render-device"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/xr/xr-render-device"
+      ],
+      "path": "src/core-domains/render/xr/kits/xr-render-device-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "xr-render-device-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "xr-render-device-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createXrRenderDeviceKit"
+      ],
+      "responsibility": "Evaluate xr render device for portable XR frame and swapchain contracts.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/xr/xr-swapchain"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/xr/xr-swapchain"
+      ],
+      "path": "src/core-domains/render/xr/kits/xr-swapchain-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "xr-swapchain-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "xr-swapchain-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createXrSwapchainKit"
+      ],
+      "responsibility": "Evaluate xr swapchain for portable XR frame and swapchain contracts.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/xr/xr-view"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/xr/xr-view"
+      ],
+      "path": "src/core-domains/render/xr/kits/xr-view-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "xr-view-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "xr-view-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-flight.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createXrViewKit"
+      ],
+      "responsibility": "Evaluate xr view for portable XR frame and swapchain contracts.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/render/xr/operations.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "xrCompositor",
+        "xrFoveation",
+        "xrFrameTiming",
+        "xrMultiview",
+        "xrRenderDevice",
+        "xrSwapchain",
+        "xrView"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/render/xr/xr-manifests.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "RENDER_XR_KIT_MANIFESTS",
+        "renderXrSubdomainManifest"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -55992,7 +58768,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc",
+  "registrySha256": "f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

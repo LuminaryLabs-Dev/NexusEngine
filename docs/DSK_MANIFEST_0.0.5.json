@@ -5,15 +5,15 @@
   "stability": "stable-candidate",
   "generatedBy": "scripts/generate-dsk-manifest.mjs",
   "registrySchema": "nexusengine.composition-registry/3",
-  "registryHash": "sha256:245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc",
-  "compositionRegistryHash": "sha256:39d2c0869f4b28455c459ce8bb3df2a2bf60fd1be2b4ec3eb8386552e303855f",
+  "registryHash": "sha256:f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6",
+  "compositionRegistryHash": "sha256:b5c6e7a6355e57a09f76dde3da435d7d3f15556a3022995e196d9289e9b69e9d",
   "sources": [
     {
       "registryId": "nexusengine-core",
       "package": "nexusengine",
       "version": "0.0.5",
-      "sourceCommit": "builtin:245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc",
-      "integrity": "sha256:245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc",
+      "sourceCommit": "builtin:f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6",
+      "integrity": "sha256:f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6",
       "status": "available",
       "environments": [
         "browser",
@@ -5045,6 +5045,35 @@
       }
     },
     {
+      "id": "render-bridge-domain",
+      "domainPath": "n:render:bridge",
+      "parentDomainPath": "n:render",
+      "label": "Render Bridge",
+      "status": "stable-candidate",
+      "responsibility": "Own published world and view projections.",
+      "ownedMeaning": [
+        "published world and view projections"
+      ],
+      "forbiddenResponsibilities": [
+        "authored world state",
+        "native handles"
+      ],
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "n:render:bridge"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
       "id": "render-buffer-domain",
       "domainPath": "n:render:buffer",
       "parentDomainPath": "n:render",
@@ -5075,6 +5104,35 @@
       ],
       "provides": [
         "n:render:buffer"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "render-capture-domain",
+      "domainPath": "n:render:capture",
+      "parentDomainPath": "n:render",
+      "label": "Render Capture",
+      "status": "stable-candidate",
+      "responsibility": "Own portable RGBA frame extraction.",
+      "ownedMeaning": [
+        "portable RGBA frame extraction"
+      ],
+      "forbiddenResponsibilities": [
+        "authored world state",
+        "native handles"
+      ],
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "n:render:capture"
       ],
       "settingsSchema": {
         "type": "object",
@@ -5154,6 +5212,35 @@
       ],
       "provides": [
         "n:render:device"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "render-diagnostics-domain",
+      "domainPath": "n:render:diagnostics",
+      "parentDomainPath": "n:render",
+      "label": "Render Diagnostics",
+      "status": "stable-candidate",
+      "responsibility": "Own observed rendering metrics.",
+      "ownedMeaning": [
+        "observed rendering metrics"
+      ],
+      "forbiddenResponsibilities": [
+        "authored world state",
+        "native handles"
+      ],
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "n:render:diagnostics"
       ],
       "settingsSchema": {
         "type": "object",
@@ -5450,6 +5537,64 @@
       }
     },
     {
+      "id": "render-postprocess-domain",
+      "domainPath": "n:render:postprocess",
+      "parentDomainPath": "n:render",
+      "label": "Render Postprocess",
+      "status": "stable-candidate",
+      "responsibility": "Own portable image processing.",
+      "ownedMeaning": [
+        "portable image processing"
+      ],
+      "forbiddenResponsibilities": [
+        "authored world state",
+        "native handles"
+      ],
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "n:render:postprocess"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "render-provider-domain",
+      "domainPath": "n:render:provider",
+      "parentDomainPath": "n:render",
+      "label": "Render Provider",
+      "status": "stable-candidate",
+      "responsibility": "Own render backend admission and selection.",
+      "ownedMeaning": [
+        "render backend admission and selection"
+      ],
+      "forbiddenResponsibilities": [
+        "authored world state",
+        "native handles"
+      ],
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "n:render:provider"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
       "id": "render-resource-domain",
       "domainPath": "n:render:resource",
       "parentDomainPath": "n:render",
@@ -5680,6 +5825,35 @@
       ],
       "provides": [
         "n:render:visibility"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "render-xr-domain",
+      "domainPath": "n:render:xr",
+      "parentDomainPath": "n:render",
+      "label": "Render Xr",
+      "status": "stable-candidate",
+      "responsibility": "Own portable XR frame and swapchain contracts.",
+      "ownedMeaning": [
+        "portable XR frame and swapchain contracts"
+      ],
+      "forbiddenResponsibilities": [
+        "authored world state",
+        "native handles"
+      ],
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "n:render:xr"
       ],
       "settingsSchema": {
         "type": "object",
@@ -8671,6 +8845,80 @@
       }
     },
     {
+      "id": "ambient-occlusion-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate ambient occlusion for portable image processing.",
+      "domainPath": "n:render:postprocess",
+      "parentDomainPath": "n:render",
+      "apiName": "renderAmbientOcclusion",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:ambient-occlusion"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/postprocess/ambient-occlusion",
+        "exportName": "createAmbientOcclusionKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "ambient-occlusion-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "ambient-occlusion-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "android-xr-target-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -8900,6 +9148,80 @@
       }
     },
     {
+      "id": "animation-render-bridge-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate animation render bridge for published world and view projections.",
+      "domainPath": "n:render:bridge",
+      "parentDomainPath": "n:render",
+      "apiName": "renderAnimationRenderBridge",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:animation-render-bridge"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/bridge/animation-render-bridge",
+        "exportName": "createAnimationRenderBridgeKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "animation-render-bridge-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "animation-render-bridge-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "animation-render-state-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -8968,6 +9290,80 @@
             },
             {
               "id": "animation-render-state-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anti-aliasing-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate anti aliasing for portable image processing.",
+      "domainPath": "n:render:postprocess",
+      "parentDomainPath": "n:render",
+      "apiName": "renderAntiAliasing",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:anti-aliasing"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/postprocess/anti-aliasing",
+        "exportName": "createAntiAliasingKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "anti-aliasing-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "anti-aliasing-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -9952,6 +10348,80 @@
             },
             {
               "id": "asset-registry-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "asset-render-bridge-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate asset render bridge for published world and view projections.",
+      "domainPath": "n:render:bridge",
+      "parentDomainPath": "n:render",
+      "apiName": "renderAssetRenderBridge",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:asset-render-bridge"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/bridge/asset-render-bridge",
+        "exportName": "createAssetRenderBridgeKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "asset-render-bridge-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "asset-render-bridge-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -14066,6 +14536,80 @@
       }
     },
     {
+      "id": "bloom-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate bloom for portable image processing.",
+      "domainPath": "n:render:postprocess",
+      "parentDomainPath": "n:render",
+      "apiName": "renderBloom",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:bloom"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/postprocess/bloom",
+        "exportName": "createBloomKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "bloom-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "bloom-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "body-damping-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -16443,6 +16987,80 @@
       }
     },
     {
+      "id": "camera-render-bridge-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate camera render bridge for published world and view projections.",
+      "domainPath": "n:render:bridge",
+      "parentDomainPath": "n:render",
+      "apiName": "renderCameraRenderBridge",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:camera-render-bridge"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/bridge/camera-render-bridge",
+        "exportName": "createCameraRenderBridgeKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "camera-render-bridge-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "camera-render-bridge-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "camera-reprojection-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -16961,6 +17579,80 @@
             },
             {
               "id": "capture-contract-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "capture-integrity-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate capture integrity for portable RGBA frame extraction.",
+      "domainPath": "n:render:capture",
+      "parentDomainPath": "n:render",
+      "apiName": "renderCaptureIntegrity",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:capture-integrity"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/capture/capture-integrity",
+        "exportName": "createCaptureIntegrityKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "capture-integrity-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "capture-integrity-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -18436,6 +19128,80 @@
             },
             {
               "id": "color-attachment-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "color-grade-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate color grade for portable image processing.",
+      "domainPath": "n:render:postprocess",
+      "parentDomainPath": "n:render",
+      "apiName": "renderColorGrade",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:color-grade"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/postprocess/color-grade",
+        "exportName": "createColorGradeKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "color-grade-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "color-grade-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -21180,6 +21946,80 @@
             },
             {
               "id": "depth-attachment-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "depth-of-field-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate depth of field for portable image processing.",
+      "domainPath": "n:render:postprocess",
+      "parentDomainPath": "n:render",
+      "apiName": "renderDepthOfField",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:depth-of-field"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/postprocess/depth-of-field",
+        "exportName": "createDepthOfFieldKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "depth-of-field-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "depth-of-field-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -28787,6 +29627,80 @@
       }
     },
     {
+      "id": "lighting-render-bridge-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate lighting render bridge for published world and view projections.",
+      "domainPath": "n:render:bridge",
+      "parentDomainPath": "n:render",
+      "apiName": "renderLightingRenderBridge",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:lighting-render-bridge"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/bridge/lighting-render-bridge",
+        "exportName": "createLightingRenderBridgeKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "lighting-render-bridge-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "lighting-render-bridge-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "limit-constraint-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -30306,6 +31220,80 @@
       }
     },
     {
+      "id": "motion-blur-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate motion blur for portable image processing.",
+      "domainPath": "n:render:postprocess",
+      "parentDomainPath": "n:render",
+      "apiName": "renderMotionBlur",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:motion-blur"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/postprocess/motion-blur",
+        "exportName": "createMotionBlurKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "motion-blur-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "motion-blur-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "motion-contract-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -30607,6 +31595,80 @@
             },
             {
               "id": "multi-raycast-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "multi-view-capture-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate multi view capture for portable RGBA frame extraction.",
+      "domainPath": "n:render:capture",
+      "parentDomainPath": "n:render",
+      "apiName": "renderMultiViewCapture",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:multi-view-capture"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/capture/multi-view-capture",
+        "exportName": "createMultiViewCaptureKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "multi-view-capture-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "multi-view-capture-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -31830,6 +32892,80 @@
             {
               "id": "object-registry-kit-installed-consumer",
               "description": "Installed Object composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "object-render-bridge-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate object render bridge for published world and view projections.",
+      "domainPath": "n:render:bridge",
+      "parentDomainPath": "n:render",
+      "apiName": "renderObjectRenderBridge",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:object-render-bridge"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/bridge/object-render-bridge",
+        "exportName": "createObjectRenderBridgeKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "object-render-bridge-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "object-render-bridge-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
             }
@@ -37640,6 +38776,155 @@
       }
     },
     {
+      "id": "postprocess-debug-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate postprocess debug for portable image processing.",
+      "domainPath": "n:render:postprocess",
+      "parentDomainPath": "n:render",
+      "apiName": "renderPostprocessDebug",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:postprocess-debug"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/postprocess/postprocess-debug",
+        "exportName": "createPostprocessDebugKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "postprocess-debug-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "postprocess-debug-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "postprocess-graph-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate postprocess graph for portable image processing.",
+      "domainPath": "n:render:postprocess",
+      "parentDomainPath": "n:render",
+      "apiName": "renderPostprocessGraph",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "n:render:postprocess",
+        "render:postprocess-graph"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/postprocess/postprocess-graph",
+        "exportName": "createPostprocessGraphKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "postprocess-graph-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "postprocess-graph-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "presentation-output-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -37781,6 +39066,81 @@
             },
             {
               "id": "presentation-registry-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "presentation-render-bridge-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate presentation render bridge for published world and view projections.",
+      "domainPath": "n:render:bridge",
+      "parentDomainPath": "n:render",
+      "apiName": "renderPresentationRenderBridge",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "n:render:bridge",
+        "render:presentation-render-bridge"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/bridge/presentation-render-bridge",
+        "exportName": "createPresentationRenderBridgeKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "presentation-render-bridge-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "presentation-render-bridge-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -38687,6 +40047,230 @@
       }
     },
     {
+      "id": "render-capability-report-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render capability report for observed rendering metrics.",
+      "domainPath": "n:render:diagnostics",
+      "parentDomainPath": "n:render",
+      "apiName": "renderCapabilityReport",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "n:render:diagnostics",
+        "render:render-capability-report"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/diagnostics/render-capability-report",
+        "exportName": "createRenderCapabilityReportKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-capability-report-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-capability-report-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "render-capture-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render capture for portable RGBA frame extraction.",
+      "domainPath": "n:render:capture",
+      "parentDomainPath": "n:render",
+      "apiName": "renderCapture",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "n:render:capture",
+        "render:render-capture"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/capture/render-capture",
+        "exportName": "createRenderCaptureKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-capture-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-capture-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "render-debug-draw-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render debug draw for observed rendering metrics.",
+      "domainPath": "n:render:diagnostics",
+      "parentDomainPath": "n:render",
+      "apiName": "renderDebugDraw",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-debug-draw"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/diagnostics/render-debug-draw",
+        "exportName": "createRenderDebugDrawKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-debug-draw-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-debug-draw-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "render-device-contract-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -38754,6 +40338,80 @@
             },
             {
               "id": "render-device-contract-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "render-device-report-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render device report for observed rendering metrics.",
+      "domainPath": "n:render:diagnostics",
+      "parentDomainPath": "n:render",
+      "apiName": "renderDeviceReport",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-device-report"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/diagnostics/render-device-report",
+        "exportName": "createRenderDeviceReportKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-device-report-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-device-report-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -38839,6 +40497,80 @@
       }
     },
     {
+      "id": "render-error-report-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render error report for observed rendering metrics.",
+      "domainPath": "n:render:diagnostics",
+      "parentDomainPath": "n:render",
+      "apiName": "renderErrorReport",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-error-report"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/diagnostics/render-error-report",
+        "exportName": "createRenderErrorReportKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-error-report-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-error-report-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "render-event-schema-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -38913,6 +40645,80 @@
       }
     },
     {
+      "id": "render-frame-proof-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render frame proof for observed rendering metrics.",
+      "domainPath": "n:render:diagnostics",
+      "parentDomainPath": "n:render",
+      "apiName": "renderFrameProof",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-frame-proof"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/diagnostics/render-frame-proof",
+        "exportName": "createRenderFrameProofKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-frame-proof-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-frame-proof-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "render-frame-schema-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -38978,6 +40784,80 @@
             },
             {
               "id": "render-frame-schema-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "render-gpu-timing-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render gpu timing for observed rendering metrics.",
+      "domainPath": "n:render:diagnostics",
+      "parentDomainPath": "n:render",
+      "apiName": "renderGpuTiming",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-gpu-timing"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/diagnostics/render-gpu-timing",
+        "exportName": "createRenderGpuTimingKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-gpu-timing-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-gpu-timing-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -39288,6 +41168,80 @@
       }
     },
     {
+      "id": "render-memory-report-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render memory report for observed rendering metrics.",
+      "domainPath": "n:render:diagnostics",
+      "parentDomainPath": "n:render",
+      "apiName": "renderMemoryReport",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-memory-report"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/diagnostics/render-memory-report",
+        "exportName": "createRenderMemoryReportKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-memory-report-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-memory-report-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "render-order-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -39441,6 +41395,80 @@
       }
     },
     {
+      "id": "render-pass-report-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render pass report for observed rendering metrics.",
+      "domainPath": "n:render:diagnostics",
+      "parentDomainPath": "n:render",
+      "apiName": "renderPassReport",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-pass-report"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/diagnostics/render-pass-report",
+        "exportName": "createRenderPassReportKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-pass-report-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-pass-report-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "render-pass-schema-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -39515,6 +41543,154 @@
       }
     },
     {
+      "id": "render-performance-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render performance for observed rendering metrics.",
+      "domainPath": "n:render:diagnostics",
+      "parentDomainPath": "n:render",
+      "apiName": "renderPerformance",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-performance"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/diagnostics/render-performance",
+        "exportName": "createRenderPerformanceKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-performance-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-performance-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "render-provider-capability-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render provider capability for render backend admission and selection.",
+      "domainPath": "n:render:provider",
+      "parentDomainPath": "n:render",
+      "apiName": "renderProviderCapability",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-provider-capability"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/provider/render-provider-capability",
+        "exportName": "createRenderProviderCapabilityKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-provider-capability-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-provider-capability-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "render-provider-contract-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -39580,6 +41756,525 @@
             },
             {
               "id": "render-provider-contract-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "render-provider-fallback-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render provider fallback for render backend admission and selection.",
+      "domainPath": "n:render:provider",
+      "parentDomainPath": "n:render",
+      "apiName": "renderProviderFallback",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-provider-fallback"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/provider/render-provider-fallback",
+        "exportName": "createRenderProviderFallbackKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-provider-fallback-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-provider-fallback-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "render-provider-health-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render provider health for render backend admission and selection.",
+      "domainPath": "n:render:provider",
+      "parentDomainPath": "n:render",
+      "apiName": "renderProviderHealth",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-provider-health"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/provider/render-provider-health",
+        "exportName": "createRenderProviderHealthKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-provider-health-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-provider-health-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "render-provider-integrity-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render provider integrity for render backend admission and selection.",
+      "domainPath": "n:render:provider",
+      "parentDomainPath": "n:render",
+      "apiName": "renderProviderIntegrity",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-provider-integrity"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/provider/render-provider-integrity",
+        "exportName": "createRenderProviderIntegrityKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-provider-integrity-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-provider-integrity-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "render-provider-registry-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render provider registry for render backend admission and selection.",
+      "domainPath": "n:render:provider",
+      "parentDomainPath": "n:render",
+      "apiName": "renderProviderRegistry",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "n:render:provider",
+        "render:render-provider-registry"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/provider/render-provider-registry",
+        "exportName": "createRenderProviderRegistryKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-provider-registry-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-provider-registry-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "render-provider-selection-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render provider selection for render backend admission and selection.",
+      "domainPath": "n:render:provider",
+      "parentDomainPath": "n:render",
+      "apiName": "renderProviderSelection",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-provider-selection"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/provider/render-provider-selection",
+        "exportName": "createRenderProviderSelectionKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-provider-selection-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-provider-selection-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "render-provider-version-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render provider version for render backend admission and selection.",
+      "domainPath": "n:render:provider",
+      "parentDomainPath": "n:render",
+      "apiName": "renderProviderVersion",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-provider-version"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/provider/render-provider-version",
+        "exportName": "createRenderProviderVersionKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-provider-version-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-provider-version-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "render-readback-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render readback for portable RGBA frame extraction.",
+      "domainPath": "n:render:capture",
+      "parentDomainPath": "n:render",
+      "apiName": "renderReadback",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-readback"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/capture/render-readback",
+        "exportName": "createRenderReadbackKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-readback-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-readback-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -39819,6 +42514,80 @@
       }
     },
     {
+      "id": "render-resource-report-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render resource report for observed rendering metrics.",
+      "domainPath": "n:render:diagnostics",
+      "parentDomainPath": "n:render",
+      "apiName": "renderResourceReport",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-resource-report"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/diagnostics/render-resource-report",
+        "exportName": "createRenderResourceReportKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-resource-report-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-resource-report-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "render-resource-schema-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -39884,6 +42653,80 @@
             },
             {
               "id": "render-resource-schema-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "render-shader-report-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate render shader report for observed rendering metrics.",
+      "domainPath": "n:render:diagnostics",
+      "parentDomainPath": "n:render",
+      "apiName": "renderShaderReport",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:render-shader-report"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/diagnostics/render-shader-report",
+        "exportName": "createRenderShaderReportKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "render-shader-report-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "render-shader-report-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -42936,6 +45779,154 @@
       }
     },
     {
+      "id": "screen-space-reflection-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate screen space reflection for portable image processing.",
+      "domainPath": "n:render:postprocess",
+      "parentDomainPath": "n:render",
+      "apiName": "renderScreenSpaceReflection",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:screen-space-reflection"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/postprocess/screen-space-reflection",
+        "exportName": "createScreenSpaceReflectionKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "screen-space-reflection-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "screen-space-reflection-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "screenshot-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate screenshot for portable RGBA frame extraction.",
+      "domainPath": "n:render:capture",
+      "parentDomainPath": "n:render",
+      "apiName": "renderScreenshot",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:screenshot"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/capture/screenshot",
+        "exportName": "createScreenshotKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "screenshot-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "screenshot-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "semantic-world-feature-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -45593,6 +48584,80 @@
             },
             {
               "id": "sky-descriptor-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sky-render-bridge-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate sky render bridge for published world and view projections.",
+      "domainPath": "n:render:bridge",
+      "parentDomainPath": "n:render",
+      "apiName": "renderSkyRenderBridge",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:sky-render-bridge"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/bridge/sky-render-bridge",
+        "exportName": "createSkyRenderBridgeKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "sky-render-bridge-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "sky-render-bridge-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -48922,6 +51987,80 @@
       }
     },
     {
+      "id": "temporal-upscale-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate temporal upscale for portable image processing.",
+      "domainPath": "n:render:postprocess",
+      "parentDomainPath": "n:render",
+      "apiName": "renderTemporalUpscale",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:temporal-upscale"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/postprocess/temporal-upscale",
+        "exportName": "createTemporalUpscaleKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "temporal-upscale-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "temporal-upscale-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "terrain-collider-sync-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -49227,6 +52366,80 @@
             },
             {
               "id": "terrain-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "terrain-render-bridge-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate terrain render bridge for published world and view projections.",
+      "domainPath": "n:render:bridge",
+      "parentDomainPath": "n:render",
+      "apiName": "renderTerrainRenderBridge",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:terrain-render-bridge"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/bridge/terrain-render-bridge",
+        "exportName": "createTerrainRenderBridgeKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "terrain-render-bridge-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "terrain-render-bridge-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -50073,6 +53286,80 @@
             },
             {
               "id": "time-scale-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tone-map-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate tone map for portable image processing.",
+      "domainPath": "n:render:postprocess",
+      "parentDomainPath": "n:render",
+      "apiName": "renderToneMap",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:tone-map"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/postprocess/tone-map",
+        "exportName": "createToneMapKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "tone-map-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "tone-map-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -51724,6 +55011,80 @@
       }
     },
     {
+      "id": "video-frame-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate video frame for portable RGBA frame extraction.",
+      "domainPath": "n:render:capture",
+      "parentDomainPath": "n:render",
+      "apiName": "renderVideoFrame",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:video-frame"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/capture/video-frame",
+        "exportName": "createVideoFrameKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "video-frame-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "video-frame-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "viewport-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -52097,6 +55458,80 @@
             },
             {
               "id": "water-contact-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "water-render-bridge-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate water render bridge for published world and view projections.",
+      "domainPath": "n:render:bridge",
+      "parentDomainPath": "n:render",
+      "apiName": "renderWaterRenderBridge",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:water-render-bridge"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/bridge/water-render-bridge",
+        "exportName": "createWaterRenderBridgeKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "water-render-bridge-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "water-render-bridge-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -52941,6 +56376,80 @@
       }
     },
     {
+      "id": "world-render-bridge-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate world render bridge for published world and view projections.",
+      "domainPath": "n:render:bridge",
+      "parentDomainPath": "n:render",
+      "apiName": "renderWorldRenderBridge",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:world-render-bridge"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/bridge/world-render-bridge",
+        "exportName": "createWorldRenderBridgeKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "world-render-bridge-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "world-render-bridge-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "world-state-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -53091,6 +56600,525 @@
             },
             {
               "id": "world-surface-sync-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "xr-compositor-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate xr compositor for portable XR frame and swapchain contracts.",
+      "domainPath": "n:render:xr",
+      "parentDomainPath": "n:render",
+      "apiName": "renderXrCompositor",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:xr-compositor"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/xr/xr-compositor",
+        "exportName": "createXrCompositorKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "xr-compositor-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "xr-compositor-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "xr-foveation-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate xr foveation for portable XR frame and swapchain contracts.",
+      "domainPath": "n:render:xr",
+      "parentDomainPath": "n:render",
+      "apiName": "renderXrFoveation",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:xr-foveation"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/xr/xr-foveation",
+        "exportName": "createXrFoveationKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "xr-foveation-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "xr-foveation-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "xr-frame-timing-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate xr frame timing for portable XR frame and swapchain contracts.",
+      "domainPath": "n:render:xr",
+      "parentDomainPath": "n:render",
+      "apiName": "renderXrFrameTiming",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:xr-frame-timing"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/xr/xr-frame-timing",
+        "exportName": "createXrFrameTimingKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "xr-frame-timing-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "xr-frame-timing-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "xr-multiview-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate xr multiview for portable XR frame and swapchain contracts.",
+      "domainPath": "n:render:xr",
+      "parentDomainPath": "n:render",
+      "apiName": "renderXrMultiview",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:xr-multiview"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/xr/xr-multiview",
+        "exportName": "createXrMultiviewKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "xr-multiview-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "xr-multiview-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "xr-render-device-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate xr render device for portable XR frame and swapchain contracts.",
+      "domainPath": "n:render:xr",
+      "parentDomainPath": "n:render",
+      "apiName": "renderXrRenderDevice",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "n:render:xr",
+        "render:xr-render-device"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/xr/xr-render-device",
+        "exportName": "createXrRenderDeviceKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "xr-render-device-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "xr-render-device-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "xr-swapchain-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate xr swapchain for portable XR frame and swapchain contracts.",
+      "domainPath": "n:render:xr",
+      "parentDomainPath": "n:render",
+      "apiName": "renderXrSwapchain",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:xr-swapchain"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/xr/xr-swapchain",
+        "exportName": "createXrSwapchainKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "xr-swapchain-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "xr-swapchain-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "xr-view-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Evaluate xr view for portable XR frame and swapchain contracts.",
+      "domainPath": "n:render:xr",
+      "parentDomainPath": "n:render",
+      "apiName": "renderXrView",
+      "apiVisibility": "public",
+      "requires": [
+        "n:render"
+      ],
+      "provides": [
+        "render:xr-view"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/render/xr/xr-view",
+        "exportName": "createXrViewKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-render-flight.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "xr-view-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "xr-view-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true

@@ -28,3 +28,4 @@ export function createPhysicsProviderDomain(config = {}) {
     createPhysicsProviderFallbackKit(config.providerFallback)
   ];
 }
+export { nativeReactions } from "./providers.js";

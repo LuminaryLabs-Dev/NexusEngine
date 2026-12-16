@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.5`<br>
-Core registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc`<br>
-Guide content SHA-256: `69d78e5e46aefb1049a68ac6decc1c781790ae121f6d55cbd64a36357d22af7c`
+Core registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`<br>
+Guide content SHA-256: `de02e856cc762455bdaba9071ad3b1ac0bc452a11b4342f4614aa2acd6584891`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1481,7 +1481,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc`
+Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1661,6 +1661,12 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 - `n:render:scene`: Order scene instances and build draw batches.
 - `n:render:animation`: Skin and deform indexed geometry.
 - `n:render:effects`: Prepare effect samples and graph passes.
+- `n:render:bridge`: Own published world and view projections.
+- `n:render:capture`: Own portable RGBA frame extraction.
+- `n:render:diagnostics`: Own observed rendering metrics.
+- `n:render:postprocess`: Own portable image processing.
+- `n:render:provider`: Own render backend admission and selection.
+- `n:render:xr`: Own portable XR frame and swapchain contracts.
 - `n:render:visibility`: Determine multi-view visibility and detail.
 - `n:render:pipeline`: Validate rendering state and order attachment execution.
 - `n:render:batch`: Own portable rendering batch state and validation.
@@ -1730,7 +1736,7 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 
 # Core Dependency Table
 
-Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc`
+Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1912,6 +1918,12 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `n:render:scene` | `n:render`, `n:render:batch`, `render:light-binding`, `render:mesh-resource` | - |
 | `n:render:animation` | `n:render`, `render:morph-target`, `render:skinning-buffer` | - |
 | `n:render:effects` | `n:render`, `render:render-graph`, `render:terrain-geometry` | - |
+| `n:render:bridge` | `n:render` | - |
+| `n:render:capture` | `n:render` | - |
+| `n:render:diagnostics` | `n:render` | - |
+| `n:render:postprocess` | `n:render` | - |
+| `n:render:provider` | `n:render` | - |
+| `n:render:xr` | `n:render` | - |
 | `n:render:visibility` | `n:render`, `render:camera-view`, `render:scene-instance` | - |
 | `n:render:pipeline` | `n:render`, `render:pass-schema` | - |
 | `n:render:batch` | `n:render` | - |
@@ -1983,7 +1995,7 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc`
+Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`
 
 ## Domains
 
@@ -2167,6 +2179,12 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `n:render:scene` | `n:render` | Order scene instances and build draw batches. | stable-candidate |
 | `n:render:animation` | `n:render` | Skin and deform indexed geometry. | stable-candidate |
 | `n:render:effects` | `n:render` | Prepare effect samples and graph passes. | stable-candidate |
+| `n:render:bridge` | `n:render` | Own published world and view projections. | stable-candidate |
+| `n:render:capture` | `n:render` | Own portable RGBA frame extraction. | stable-candidate |
+| `n:render:diagnostics` | `n:render` | Own observed rendering metrics. | stable-candidate |
+| `n:render:postprocess` | `n:render` | Own portable image processing. | stable-candidate |
+| `n:render:provider` | `n:render` | Own render backend admission and selection. | stable-candidate |
+| `n:render:xr` | `n:render` | Own portable XR frame and swapchain contracts. | stable-candidate |
 | `n:render:visibility` | `n:render` | Determine multi-view visibility and detail. | stable-candidate |
 | `n:render:pipeline` | `n:render` | Validate rendering state and order attachment execution. | stable-candidate |
 | `n:render:batch` | `n:render` | Own portable rendering batch state and validation. | stable-candidate |
@@ -2734,6 +2752,58 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `cloud-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/cloud-render` | Composite cloud density layers. |
 | `water-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/water-render` | Shade a water surface with Fresnel reflection. |
 | `terrain-render-kit` | `n:render:effects` | `nexusengine/domains/render/effects/terrain-render` | Build terrain geometry with vertex slope attributes. |
+| `presentation-render-bridge-kit` | `n:render:bridge` | `nexusengine/domains/render/bridge/presentation-render-bridge` | Evaluate presentation render bridge for published world and view projections. |
+| `object-render-bridge-kit` | `n:render:bridge` | `nexusengine/domains/render/bridge/object-render-bridge` | Evaluate object render bridge for published world and view projections. |
+| `world-render-bridge-kit` | `n:render:bridge` | `nexusengine/domains/render/bridge/world-render-bridge` | Evaluate world render bridge for published world and view projections. |
+| `asset-render-bridge-kit` | `n:render:bridge` | `nexusengine/domains/render/bridge/asset-render-bridge` | Evaluate asset render bridge for published world and view projections. |
+| `camera-render-bridge-kit` | `n:render:bridge` | `nexusengine/domains/render/bridge/camera-render-bridge` | Evaluate camera render bridge for published world and view projections. |
+| `animation-render-bridge-kit` | `n:render:bridge` | `nexusengine/domains/render/bridge/animation-render-bridge` | Evaluate animation render bridge for published world and view projections. |
+| `lighting-render-bridge-kit` | `n:render:bridge` | `nexusengine/domains/render/bridge/lighting-render-bridge` | Evaluate lighting render bridge for published world and view projections. |
+| `sky-render-bridge-kit` | `n:render:bridge` | `nexusengine/domains/render/bridge/sky-render-bridge` | Evaluate sky render bridge for published world and view projections. |
+| `terrain-render-bridge-kit` | `n:render:bridge` | `nexusengine/domains/render/bridge/terrain-render-bridge` | Evaluate terrain render bridge for published world and view projections. |
+| `water-render-bridge-kit` | `n:render:bridge` | `nexusengine/domains/render/bridge/water-render-bridge` | Evaluate water render bridge for published world and view projections. |
+| `render-capture-kit` | `n:render:capture` | `nexusengine/domains/render/capture/render-capture` | Evaluate render capture for portable RGBA frame extraction. |
+| `screenshot-kit` | `n:render:capture` | `nexusengine/domains/render/capture/screenshot` | Evaluate screenshot for portable RGBA frame extraction. |
+| `video-frame-kit` | `n:render:capture` | `nexusengine/domains/render/capture/video-frame` | Evaluate video frame for portable RGBA frame extraction. |
+| `multi-view-capture-kit` | `n:render:capture` | `nexusengine/domains/render/capture/multi-view-capture` | Evaluate multi view capture for portable RGBA frame extraction. |
+| `render-readback-kit` | `n:render:capture` | `nexusengine/domains/render/capture/render-readback` | Evaluate render readback for portable RGBA frame extraction. |
+| `capture-integrity-kit` | `n:render:capture` | `nexusengine/domains/render/capture/capture-integrity` | Evaluate capture integrity for portable RGBA frame extraction. |
+| `render-capability-report-kit` | `n:render:diagnostics` | `nexusengine/domains/render/diagnostics/render-capability-report` | Evaluate render capability report for observed rendering metrics. |
+| `render-device-report-kit` | `n:render:diagnostics` | `nexusengine/domains/render/diagnostics/render-device-report` | Evaluate render device report for observed rendering metrics. |
+| `render-resource-report-kit` | `n:render:diagnostics` | `nexusengine/domains/render/diagnostics/render-resource-report` | Evaluate render resource report for observed rendering metrics. |
+| `render-frame-proof-kit` | `n:render:diagnostics` | `nexusengine/domains/render/diagnostics/render-frame-proof` | Evaluate render frame proof for observed rendering metrics. |
+| `render-pass-report-kit` | `n:render:diagnostics` | `nexusengine/domains/render/diagnostics/render-pass-report` | Evaluate render pass report for observed rendering metrics. |
+| `render-shader-report-kit` | `n:render:diagnostics` | `nexusengine/domains/render/diagnostics/render-shader-report` | Evaluate render shader report for observed rendering metrics. |
+| `render-memory-report-kit` | `n:render:diagnostics` | `nexusengine/domains/render/diagnostics/render-memory-report` | Evaluate render memory report for observed rendering metrics. |
+| `render-performance-kit` | `n:render:diagnostics` | `nexusengine/domains/render/diagnostics/render-performance` | Evaluate render performance for observed rendering metrics. |
+| `render-gpu-timing-kit` | `n:render:diagnostics` | `nexusengine/domains/render/diagnostics/render-gpu-timing` | Evaluate render gpu timing for observed rendering metrics. |
+| `render-error-report-kit` | `n:render:diagnostics` | `nexusengine/domains/render/diagnostics/render-error-report` | Evaluate render error report for observed rendering metrics. |
+| `render-debug-draw-kit` | `n:render:diagnostics` | `nexusengine/domains/render/diagnostics/render-debug-draw` | Evaluate render debug draw for observed rendering metrics. |
+| `postprocess-graph-kit` | `n:render:postprocess` | `nexusengine/domains/render/postprocess/postprocess-graph` | Evaluate postprocess graph for portable image processing. |
+| `tone-map-kit` | `n:render:postprocess` | `nexusengine/domains/render/postprocess/tone-map` | Evaluate tone map for portable image processing. |
+| `color-grade-kit` | `n:render:postprocess` | `nexusengine/domains/render/postprocess/color-grade` | Evaluate color grade for portable image processing. |
+| `bloom-kit` | `n:render:postprocess` | `nexusengine/domains/render/postprocess/bloom` | Evaluate bloom for portable image processing. |
+| `ambient-occlusion-kit` | `n:render:postprocess` | `nexusengine/domains/render/postprocess/ambient-occlusion` | Evaluate ambient occlusion for portable image processing. |
+| `screen-space-reflection-kit` | `n:render:postprocess` | `nexusengine/domains/render/postprocess/screen-space-reflection` | Evaluate screen space reflection for portable image processing. |
+| `motion-blur-kit` | `n:render:postprocess` | `nexusengine/domains/render/postprocess/motion-blur` | Evaluate motion blur for portable image processing. |
+| `depth-of-field-kit` | `n:render:postprocess` | `nexusengine/domains/render/postprocess/depth-of-field` | Evaluate depth of field for portable image processing. |
+| `temporal-upscale-kit` | `n:render:postprocess` | `nexusengine/domains/render/postprocess/temporal-upscale` | Evaluate temporal upscale for portable image processing. |
+| `anti-aliasing-kit` | `n:render:postprocess` | `nexusengine/domains/render/postprocess/anti-aliasing` | Evaluate anti aliasing for portable image processing. |
+| `postprocess-debug-kit` | `n:render:postprocess` | `nexusengine/domains/render/postprocess/postprocess-debug` | Evaluate postprocess debug for portable image processing. |
+| `render-provider-registry-kit` | `n:render:provider` | `nexusengine/domains/render/provider/render-provider-registry` | Evaluate render provider registry for render backend admission and selection. |
+| `render-provider-selection-kit` | `n:render:provider` | `nexusengine/domains/render/provider/render-provider-selection` | Evaluate render provider selection for render backend admission and selection. |
+| `render-provider-capability-kit` | `n:render:provider` | `nexusengine/domains/render/provider/render-provider-capability` | Evaluate render provider capability for render backend admission and selection. |
+| `render-provider-health-kit` | `n:render:provider` | `nexusengine/domains/render/provider/render-provider-health` | Evaluate render provider health for render backend admission and selection. |
+| `render-provider-fallback-kit` | `n:render:provider` | `nexusengine/domains/render/provider/render-provider-fallback` | Evaluate render provider fallback for render backend admission and selection. |
+| `render-provider-version-kit` | `n:render:provider` | `nexusengine/domains/render/provider/render-provider-version` | Evaluate render provider version for render backend admission and selection. |
+| `render-provider-integrity-kit` | `n:render:provider` | `nexusengine/domains/render/provider/render-provider-integrity` | Evaluate render provider integrity for render backend admission and selection. |
+| `xr-render-device-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-render-device` | Evaluate xr render device for portable XR frame and swapchain contracts. |
+| `xr-view-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-view` | Evaluate xr view for portable XR frame and swapchain contracts. |
+| `xr-swapchain-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-swapchain` | Evaluate xr swapchain for portable XR frame and swapchain contracts. |
+| `xr-frame-timing-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-frame-timing` | Evaluate xr frame timing for portable XR frame and swapchain contracts. |
+| `xr-compositor-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-compositor` | Evaluate xr compositor for portable XR frame and swapchain contracts. |
+| `xr-foveation-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-foveation` | Evaluate xr foveation for portable XR frame and swapchain contracts. |
+| `xr-multiview-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-multiview` | Evaluate xr multiview for portable XR frame and swapchain contracts. |
 | `render-visibility-query-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/render-visibility-query` | Union visible views for a bounded scene instance. |
 | `frustum-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/frustum-culling` | Test spheres and batches of axis-aligned boxes against clip planes. |
 | `occlusion-culling-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/occlusion-culling` | Apply per-view occlusion evidence. |
@@ -2835,11 +2905,11 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc`
+Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`
 
-- Source modules: 2038
-- Manifest-proven public atoms: 592
-- Manifest-owned internal modules: 1353
+- Source modules: 2109
+- Manifest-proven public atoms: 644
+- Manifest-owned internal modules: 1372
 - Root contract modules: 32
 - Optional provider modules: 61
 - Unreviewed modules: 0
@@ -4170,6 +4240,19 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `src/core-domains/render/animation/kits/skinning-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/batch/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/batch/instance-batches.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/bridge/bridge-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/bridge/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/animation-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/asset-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/camera-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/lighting-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/object-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/presentation-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/sky-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/terrain-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/water-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/kits/world-render-bridge-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/bridge/operations.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/buffer/buffer-contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/buffer/buffer-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/buffer/buffer-registry-kit.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
@@ -4199,6 +4282,15 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `src/core-domains/render/buffer/kits/vertex-buffer-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/buffer/kits/vertex-buffer-kit/kit.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/buffer/subdomain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/capture/capture-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/capture/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/capture/kits/capture-integrity-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/capture/kits/multi-view-capture-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/capture/kits/render-capture-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/capture/kits/render-readback-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/capture/kits/screenshot-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/capture/kits/video-frame-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/capture/operations.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/contracts/contract-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/contracts/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/contracts/kits/render-domain-contract-kit/contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
@@ -4256,6 +4348,20 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `src/core-domains/render/device/kits/render-device-contract-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/device/kits/render-device-contract-kit/kit.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/device/subdomain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/diagnostics/diagnostics-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/diagnostics/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-capability-report-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-debug-draw-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-device-report-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-error-report-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-frame-proof-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-gpu-timing-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-memory-report-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-pass-report-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-performance-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-resource-report-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/kits/render-shader-report-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/diagnostics/operations.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/domain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/effects/effects-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/effects/effects.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
@@ -4270,6 +4376,7 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `src/core-domains/render/effects/kits/trail-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/effects/kits/volumetric-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/effects/kits/water-render-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/execution-values.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/frame/frame-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/frame/frame.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/frame/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
@@ -4359,6 +4466,30 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `src/core-domains/render/pipeline/pipeline-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/pipeline/quality-profiles.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/pipeline/render-descriptors.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/postprocess/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/ambient-occlusion-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/anti-aliasing-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/bloom-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/color-grade-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/depth-of-field-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/motion-blur-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/postprocess-debug-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/postprocess-graph-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/screen-space-reflection-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/temporal-upscale-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/kits/tone-map-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/postprocess/operations.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/postprocess/postprocess-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/provider/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/provider/kits/render-provider-capability-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/provider/kits/render-provider-fallback-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/provider/kits/render-provider-health-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/provider/kits/render-provider-integrity-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/provider/kits/render-provider-registry-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/provider/kits/render-provider-selection-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/provider/kits/render-provider-version-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/provider/operations.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/provider/provider-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/resource/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/resource/kits/render-resource-contract-kit/contracts.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/resource/kits/render-resource-contract-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
@@ -4530,6 +4661,16 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `src/core-domains/render/visibility/kits/visibility-cache-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/visibility/visibility-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/visibility/visibility.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/xr/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/xr/kits/xr-compositor-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/xr/kits/xr-foveation-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/xr/kits/xr-frame-timing-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/xr/kits/xr-multiview-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/xr/kits/xr-render-device-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/xr/kits/xr-swapchain-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/xr/kits/xr-view-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/xr/operations.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/xr/xr-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/data/index.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/data/kits/data-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/runtime/data/kits/data-kit/ledger.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |

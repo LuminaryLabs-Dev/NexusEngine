@@ -47,3 +47,4 @@ export function createPhysicsSolverDomain(config = {}) {
   ];
 }
 export { solveCoupled } from "./mixed-step.js";
+export { accumulator, contactResolution, fixedStepSolver } from "./linear-solver.js";

@@ -1,6 +1,6 @@
 # Core Dependency Table
 
-Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc`
+Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -182,6 +182,12 @@ Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1
 | `n:render:scene` | `n:render`, `n:render:batch`, `render:light-binding`, `render:mesh-resource` | - |
 | `n:render:animation` | `n:render`, `render:morph-target`, `render:skinning-buffer` | - |
 | `n:render:effects` | `n:render`, `render:render-graph`, `render:terrain-geometry` | - |
+| `n:render:bridge` | `n:render` | - |
+| `n:render:capture` | `n:render` | - |
+| `n:render:diagnostics` | `n:render` | - |
+| `n:render:postprocess` | `n:render` | - |
+| `n:render:provider` | `n:render` | - |
+| `n:render:xr` | `n:render` | - |
 | `n:render:visibility` | `n:render`, `render:camera-view`, `render:scene-instance` | - |
 | `n:render:pipeline` | `n:render`, `render:pass-schema` | - |
 | `n:render:batch` | `n:render` | - |

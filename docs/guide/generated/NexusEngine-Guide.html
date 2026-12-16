@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.5</strong><br>
-      Core registry SHA-256: 245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc<br>
-      Guide content SHA-256: 69d78e5e46aefb1049a68ac6decc1c781790ae121f6d55cbd64a36357d22af7c<br><br>
+      Core registry SHA-256: f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6<br>
+      Guide content SHA-256: de02e856cc762455bdaba9071ad3b1ac0bc452a11b4342f4614aa2acd6584891<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1537,7 +1537,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc</code></p>
+<p>Registry SHA-256: <code>f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1717,6 +1717,12 @@ npm pack --dry-run --json
 <li><code>n:render:scene</code>: Order scene instances and build draw batches.</li>
 <li><code>n:render:animation</code>: Skin and deform indexed geometry.</li>
 <li><code>n:render:effects</code>: Prepare effect samples and graph passes.</li>
+<li><code>n:render:bridge</code>: Own published world and view projections.</li>
+<li><code>n:render:capture</code>: Own portable RGBA frame extraction.</li>
+<li><code>n:render:diagnostics</code>: Own observed rendering metrics.</li>
+<li><code>n:render:postprocess</code>: Own portable image processing.</li>
+<li><code>n:render:provider</code>: Own render backend admission and selection.</li>
+<li><code>n:render:xr</code>: Own portable XR frame and swapchain contracts.</li>
 <li><code>n:render:visibility</code>: Determine multi-view visibility and detail.</li>
 <li><code>n:render:pipeline</code>: Validate rendering state and order attachment execution.</li>
 <li><code>n:render:batch</code>: Own portable rendering batch state and validation.</li>
@@ -1786,7 +1792,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc</code></p>
+<p>Registry SHA-256: <code>f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6</code></p>
 <table>
 <thead>
 <tr>
@@ -2686,6 +2692,36 @@ npm pack --dry-run --json
 <td>-</td>
 </tr>
 <tr>
+<td><code>n:render:bridge</code></td>
+<td><code>n:render</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:render:capture</code></td>
+<td><code>n:render</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:render:diagnostics</code></td>
+<td><code>n:render</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:render:postprocess</code></td>
+<td><code>n:render</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:render:provider</code></td>
+<td><code>n:render</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:render:xr</code></td>
+<td><code>n:render</code></td>
+<td>-</td>
+</tr>
+<tr>
 <td><code>n:render:visibility</code></td>
 <td><code>n:render</code>, <code>render:camera-view</code>, <code>render:scene-instance</code></td>
 <td>-</td>
@@ -3003,7 +3039,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc</code></p>
+<p>Registry SHA-256: <code>f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -4080,6 +4116,42 @@ npm pack --dry-run --json
 <td><code>n:render:effects</code></td>
 <td><code>n:render</code></td>
 <td>Prepare effect samples and graph passes.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:render:bridge</code></td>
+<td><code>n:render</code></td>
+<td>Own published world and view projections.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:render:capture</code></td>
+<td><code>n:render</code></td>
+<td>Own portable RGBA frame extraction.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:render:diagnostics</code></td>
+<td><code>n:render</code></td>
+<td>Own observed rendering metrics.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:render:postprocess</code></td>
+<td><code>n:render</code></td>
+<td>Own portable image processing.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:render:provider</code></td>
+<td><code>n:render</code></td>
+<td>Own render backend admission and selection.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:render:xr</code></td>
+<td><code>n:render</code></td>
+<td>Own portable XR frame and swapchain contracts.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -7466,6 +7538,318 @@ npm pack --dry-run --json
 <td>Build terrain geometry with vertex slope attributes.</td>
 </tr>
 <tr>
+<td><code>presentation-render-bridge-kit</code></td>
+<td><code>n:render:bridge</code></td>
+<td><code>nexusengine/domains/render/bridge/presentation-render-bridge</code></td>
+<td>Evaluate presentation render bridge for published world and view projections.</td>
+</tr>
+<tr>
+<td><code>object-render-bridge-kit</code></td>
+<td><code>n:render:bridge</code></td>
+<td><code>nexusengine/domains/render/bridge/object-render-bridge</code></td>
+<td>Evaluate object render bridge for published world and view projections.</td>
+</tr>
+<tr>
+<td><code>world-render-bridge-kit</code></td>
+<td><code>n:render:bridge</code></td>
+<td><code>nexusengine/domains/render/bridge/world-render-bridge</code></td>
+<td>Evaluate world render bridge for published world and view projections.</td>
+</tr>
+<tr>
+<td><code>asset-render-bridge-kit</code></td>
+<td><code>n:render:bridge</code></td>
+<td><code>nexusengine/domains/render/bridge/asset-render-bridge</code></td>
+<td>Evaluate asset render bridge for published world and view projections.</td>
+</tr>
+<tr>
+<td><code>camera-render-bridge-kit</code></td>
+<td><code>n:render:bridge</code></td>
+<td><code>nexusengine/domains/render/bridge/camera-render-bridge</code></td>
+<td>Evaluate camera render bridge for published world and view projections.</td>
+</tr>
+<tr>
+<td><code>animation-render-bridge-kit</code></td>
+<td><code>n:render:bridge</code></td>
+<td><code>nexusengine/domains/render/bridge/animation-render-bridge</code></td>
+<td>Evaluate animation render bridge for published world and view projections.</td>
+</tr>
+<tr>
+<td><code>lighting-render-bridge-kit</code></td>
+<td><code>n:render:bridge</code></td>
+<td><code>nexusengine/domains/render/bridge/lighting-render-bridge</code></td>
+<td>Evaluate lighting render bridge for published world and view projections.</td>
+</tr>
+<tr>
+<td><code>sky-render-bridge-kit</code></td>
+<td><code>n:render:bridge</code></td>
+<td><code>nexusengine/domains/render/bridge/sky-render-bridge</code></td>
+<td>Evaluate sky render bridge for published world and view projections.</td>
+</tr>
+<tr>
+<td><code>terrain-render-bridge-kit</code></td>
+<td><code>n:render:bridge</code></td>
+<td><code>nexusengine/domains/render/bridge/terrain-render-bridge</code></td>
+<td>Evaluate terrain render bridge for published world and view projections.</td>
+</tr>
+<tr>
+<td><code>water-render-bridge-kit</code></td>
+<td><code>n:render:bridge</code></td>
+<td><code>nexusengine/domains/render/bridge/water-render-bridge</code></td>
+<td>Evaluate water render bridge for published world and view projections.</td>
+</tr>
+<tr>
+<td><code>render-capture-kit</code></td>
+<td><code>n:render:capture</code></td>
+<td><code>nexusengine/domains/render/capture/render-capture</code></td>
+<td>Evaluate render capture for portable RGBA frame extraction.</td>
+</tr>
+<tr>
+<td><code>screenshot-kit</code></td>
+<td><code>n:render:capture</code></td>
+<td><code>nexusengine/domains/render/capture/screenshot</code></td>
+<td>Evaluate screenshot for portable RGBA frame extraction.</td>
+</tr>
+<tr>
+<td><code>video-frame-kit</code></td>
+<td><code>n:render:capture</code></td>
+<td><code>nexusengine/domains/render/capture/video-frame</code></td>
+<td>Evaluate video frame for portable RGBA frame extraction.</td>
+</tr>
+<tr>
+<td><code>multi-view-capture-kit</code></td>
+<td><code>n:render:capture</code></td>
+<td><code>nexusengine/domains/render/capture/multi-view-capture</code></td>
+<td>Evaluate multi view capture for portable RGBA frame extraction.</td>
+</tr>
+<tr>
+<td><code>render-readback-kit</code></td>
+<td><code>n:render:capture</code></td>
+<td><code>nexusengine/domains/render/capture/render-readback</code></td>
+<td>Evaluate render readback for portable RGBA frame extraction.</td>
+</tr>
+<tr>
+<td><code>capture-integrity-kit</code></td>
+<td><code>n:render:capture</code></td>
+<td><code>nexusengine/domains/render/capture/capture-integrity</code></td>
+<td>Evaluate capture integrity for portable RGBA frame extraction.</td>
+</tr>
+<tr>
+<td><code>render-capability-report-kit</code></td>
+<td><code>n:render:diagnostics</code></td>
+<td><code>nexusengine/domains/render/diagnostics/render-capability-report</code></td>
+<td>Evaluate render capability report for observed rendering metrics.</td>
+</tr>
+<tr>
+<td><code>render-device-report-kit</code></td>
+<td><code>n:render:diagnostics</code></td>
+<td><code>nexusengine/domains/render/diagnostics/render-device-report</code></td>
+<td>Evaluate render device report for observed rendering metrics.</td>
+</tr>
+<tr>
+<td><code>render-resource-report-kit</code></td>
+<td><code>n:render:diagnostics</code></td>
+<td><code>nexusengine/domains/render/diagnostics/render-resource-report</code></td>
+<td>Evaluate render resource report for observed rendering metrics.</td>
+</tr>
+<tr>
+<td><code>render-frame-proof-kit</code></td>
+<td><code>n:render:diagnostics</code></td>
+<td><code>nexusengine/domains/render/diagnostics/render-frame-proof</code></td>
+<td>Evaluate render frame proof for observed rendering metrics.</td>
+</tr>
+<tr>
+<td><code>render-pass-report-kit</code></td>
+<td><code>n:render:diagnostics</code></td>
+<td><code>nexusengine/domains/render/diagnostics/render-pass-report</code></td>
+<td>Evaluate render pass report for observed rendering metrics.</td>
+</tr>
+<tr>
+<td><code>render-shader-report-kit</code></td>
+<td><code>n:render:diagnostics</code></td>
+<td><code>nexusengine/domains/render/diagnostics/render-shader-report</code></td>
+<td>Evaluate render shader report for observed rendering metrics.</td>
+</tr>
+<tr>
+<td><code>render-memory-report-kit</code></td>
+<td><code>n:render:diagnostics</code></td>
+<td><code>nexusengine/domains/render/diagnostics/render-memory-report</code></td>
+<td>Evaluate render memory report for observed rendering metrics.</td>
+</tr>
+<tr>
+<td><code>render-performance-kit</code></td>
+<td><code>n:render:diagnostics</code></td>
+<td><code>nexusengine/domains/render/diagnostics/render-performance</code></td>
+<td>Evaluate render performance for observed rendering metrics.</td>
+</tr>
+<tr>
+<td><code>render-gpu-timing-kit</code></td>
+<td><code>n:render:diagnostics</code></td>
+<td><code>nexusengine/domains/render/diagnostics/render-gpu-timing</code></td>
+<td>Evaluate render gpu timing for observed rendering metrics.</td>
+</tr>
+<tr>
+<td><code>render-error-report-kit</code></td>
+<td><code>n:render:diagnostics</code></td>
+<td><code>nexusengine/domains/render/diagnostics/render-error-report</code></td>
+<td>Evaluate render error report for observed rendering metrics.</td>
+</tr>
+<tr>
+<td><code>render-debug-draw-kit</code></td>
+<td><code>n:render:diagnostics</code></td>
+<td><code>nexusengine/domains/render/diagnostics/render-debug-draw</code></td>
+<td>Evaluate render debug draw for observed rendering metrics.</td>
+</tr>
+<tr>
+<td><code>postprocess-graph-kit</code></td>
+<td><code>n:render:postprocess</code></td>
+<td><code>nexusengine/domains/render/postprocess/postprocess-graph</code></td>
+<td>Evaluate postprocess graph for portable image processing.</td>
+</tr>
+<tr>
+<td><code>tone-map-kit</code></td>
+<td><code>n:render:postprocess</code></td>
+<td><code>nexusengine/domains/render/postprocess/tone-map</code></td>
+<td>Evaluate tone map for portable image processing.</td>
+</tr>
+<tr>
+<td><code>color-grade-kit</code></td>
+<td><code>n:render:postprocess</code></td>
+<td><code>nexusengine/domains/render/postprocess/color-grade</code></td>
+<td>Evaluate color grade for portable image processing.</td>
+</tr>
+<tr>
+<td><code>bloom-kit</code></td>
+<td><code>n:render:postprocess</code></td>
+<td><code>nexusengine/domains/render/postprocess/bloom</code></td>
+<td>Evaluate bloom for portable image processing.</td>
+</tr>
+<tr>
+<td><code>ambient-occlusion-kit</code></td>
+<td><code>n:render:postprocess</code></td>
+<td><code>nexusengine/domains/render/postprocess/ambient-occlusion</code></td>
+<td>Evaluate ambient occlusion for portable image processing.</td>
+</tr>
+<tr>
+<td><code>screen-space-reflection-kit</code></td>
+<td><code>n:render:postprocess</code></td>
+<td><code>nexusengine/domains/render/postprocess/screen-space-reflection</code></td>
+<td>Evaluate screen space reflection for portable image processing.</td>
+</tr>
+<tr>
+<td><code>motion-blur-kit</code></td>
+<td><code>n:render:postprocess</code></td>
+<td><code>nexusengine/domains/render/postprocess/motion-blur</code></td>
+<td>Evaluate motion blur for portable image processing.</td>
+</tr>
+<tr>
+<td><code>depth-of-field-kit</code></td>
+<td><code>n:render:postprocess</code></td>
+<td><code>nexusengine/domains/render/postprocess/depth-of-field</code></td>
+<td>Evaluate depth of field for portable image processing.</td>
+</tr>
+<tr>
+<td><code>temporal-upscale-kit</code></td>
+<td><code>n:render:postprocess</code></td>
+<td><code>nexusengine/domains/render/postprocess/temporal-upscale</code></td>
+<td>Evaluate temporal upscale for portable image processing.</td>
+</tr>
+<tr>
+<td><code>anti-aliasing-kit</code></td>
+<td><code>n:render:postprocess</code></td>
+<td><code>nexusengine/domains/render/postprocess/anti-aliasing</code></td>
+<td>Evaluate anti aliasing for portable image processing.</td>
+</tr>
+<tr>
+<td><code>postprocess-debug-kit</code></td>
+<td><code>n:render:postprocess</code></td>
+<td><code>nexusengine/domains/render/postprocess/postprocess-debug</code></td>
+<td>Evaluate postprocess debug for portable image processing.</td>
+</tr>
+<tr>
+<td><code>render-provider-registry-kit</code></td>
+<td><code>n:render:provider</code></td>
+<td><code>nexusengine/domains/render/provider/render-provider-registry</code></td>
+<td>Evaluate render provider registry for render backend admission and selection.</td>
+</tr>
+<tr>
+<td><code>render-provider-selection-kit</code></td>
+<td><code>n:render:provider</code></td>
+<td><code>nexusengine/domains/render/provider/render-provider-selection</code></td>
+<td>Evaluate render provider selection for render backend admission and selection.</td>
+</tr>
+<tr>
+<td><code>render-provider-capability-kit</code></td>
+<td><code>n:render:provider</code></td>
+<td><code>nexusengine/domains/render/provider/render-provider-capability</code></td>
+<td>Evaluate render provider capability for render backend admission and selection.</td>
+</tr>
+<tr>
+<td><code>render-provider-health-kit</code></td>
+<td><code>n:render:provider</code></td>
+<td><code>nexusengine/domains/render/provider/render-provider-health</code></td>
+<td>Evaluate render provider health for render backend admission and selection.</td>
+</tr>
+<tr>
+<td><code>render-provider-fallback-kit</code></td>
+<td><code>n:render:provider</code></td>
+<td><code>nexusengine/domains/render/provider/render-provider-fallback</code></td>
+<td>Evaluate render provider fallback for render backend admission and selection.</td>
+</tr>
+<tr>
+<td><code>render-provider-version-kit</code></td>
+<td><code>n:render:provider</code></td>
+<td><code>nexusengine/domains/render/provider/render-provider-version</code></td>
+<td>Evaluate render provider version for render backend admission and selection.</td>
+</tr>
+<tr>
+<td><code>render-provider-integrity-kit</code></td>
+<td><code>n:render:provider</code></td>
+<td><code>nexusengine/domains/render/provider/render-provider-integrity</code></td>
+<td>Evaluate render provider integrity for render backend admission and selection.</td>
+</tr>
+<tr>
+<td><code>xr-render-device-kit</code></td>
+<td><code>n:render:xr</code></td>
+<td><code>nexusengine/domains/render/xr/xr-render-device</code></td>
+<td>Evaluate xr render device for portable XR frame and swapchain contracts.</td>
+</tr>
+<tr>
+<td><code>xr-view-kit</code></td>
+<td><code>n:render:xr</code></td>
+<td><code>nexusengine/domains/render/xr/xr-view</code></td>
+<td>Evaluate xr view for portable XR frame and swapchain contracts.</td>
+</tr>
+<tr>
+<td><code>xr-swapchain-kit</code></td>
+<td><code>n:render:xr</code></td>
+<td><code>nexusengine/domains/render/xr/xr-swapchain</code></td>
+<td>Evaluate xr swapchain for portable XR frame and swapchain contracts.</td>
+</tr>
+<tr>
+<td><code>xr-frame-timing-kit</code></td>
+<td><code>n:render:xr</code></td>
+<td><code>nexusengine/domains/render/xr/xr-frame-timing</code></td>
+<td>Evaluate xr frame timing for portable XR frame and swapchain contracts.</td>
+</tr>
+<tr>
+<td><code>xr-compositor-kit</code></td>
+<td><code>n:render:xr</code></td>
+<td><code>nexusengine/domains/render/xr/xr-compositor</code></td>
+<td>Evaluate xr compositor for portable XR frame and swapchain contracts.</td>
+</tr>
+<tr>
+<td><code>xr-foveation-kit</code></td>
+<td><code>n:render:xr</code></td>
+<td><code>nexusengine/domains/render/xr/xr-foveation</code></td>
+<td>Evaluate xr foveation for portable XR frame and swapchain contracts.</td>
+</tr>
+<tr>
+<td><code>xr-multiview-kit</code></td>
+<td><code>n:render:xr</code></td>
+<td><code>nexusengine/domains/render/xr/xr-multiview</code></td>
+<td>Evaluate xr multiview for portable XR frame and swapchain contracts.</td>
+</tr>
+<tr>
 <td><code>render-visibility-query-kit</code></td>
 <td><code>n:render:visibility</code></td>
 <td><code>nexusengine/domains/render/visibility/render-visibility-query</code></td>
@@ -8025,11 +8409,11 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc</code></p>
+<p>Registry SHA-256: <code>f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6</code></p>
 <ul>
-<li>Source modules: 2038</li>
-<li>Manifest-proven public atoms: 592</li>
-<li>Manifest-owned internal modules: 1353</li>
+<li>Source modules: 2109</li>
+<li>Manifest-proven public atoms: 644</li>
+<li>Manifest-owned internal modules: 1372</li>
 <li>Root contract modules: 32</li>
 <li>Optional provider modules: 61</li>
 <li>Unreviewed modules: 0</li>
@@ -15983,6 +16367,84 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/render/bridge/bridge-manifests.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/bridge/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/bridge/kits/animation-render-bridge-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/bridge/kits/asset-render-bridge-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/bridge/kits/camera-render-bridge-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/bridge/kits/lighting-render-bridge-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/bridge/kits/object-render-bridge-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/bridge/kits/presentation-render-bridge-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/bridge/kits/sky-render-bridge-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/bridge/kits/terrain-render-bridge-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/bridge/kits/water-render-bridge-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/bridge/kits/world-render-bridge-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/bridge/operations.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/render/buffer/buffer-contracts.js</code></td>
 <td><code>n:render</code></td>
 <td>manifest-owned-internal</td>
@@ -16152,6 +16614,60 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/render/buffer/subdomain.manifest.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/capture/capture-manifests.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/capture/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/capture/kits/capture-integrity-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/capture/kits/multi-view-capture-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/capture/kits/render-capture-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/capture/kits/render-readback-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/capture/kits/screenshot-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/capture/kits/video-frame-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/capture/operations.js</code></td>
 <td><code>n:render</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -16499,6 +17015,90 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/render/diagnostics/diagnostics-manifests.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/diagnostics/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/diagnostics/kits/render-capability-report-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/diagnostics/kits/render-debug-draw-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/diagnostics/kits/render-device-report-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/diagnostics/kits/render-error-report-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/diagnostics/kits/render-frame-proof-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/diagnostics/kits/render-gpu-timing-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/diagnostics/kits/render-memory-report-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/diagnostics/kits/render-pass-report-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/diagnostics/kits/render-performance-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/diagnostics/kits/render-resource-report-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/diagnostics/kits/render-shader-report-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/diagnostics/operations.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/render/domain.manifest.js</code></td>
 <td><code>n:render</code></td>
 <td>manifest-owned-internal</td>
@@ -16580,6 +17180,12 @@ npm pack --dry-run --json
 <td><code>src/core-domains/render/effects/kits/water-render-kit/index.js</code></td>
 <td><code>n:render</code></td>
 <td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/execution-values.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
@@ -17112,6 +17718,150 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/render/pipeline/render-descriptors.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/postprocess/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/postprocess/kits/ambient-occlusion-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/postprocess/kits/anti-aliasing-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/postprocess/kits/bloom-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/postprocess/kits/color-grade-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/postprocess/kits/depth-of-field-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/postprocess/kits/motion-blur-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/postprocess/kits/postprocess-debug-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/postprocess/kits/postprocess-graph-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/postprocess/kits/screen-space-reflection-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/postprocess/kits/temporal-upscale-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/postprocess/kits/tone-map-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/postprocess/operations.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/postprocess/postprocess-manifests.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/provider/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/provider/kits/render-provider-capability-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/provider/kits/render-provider-fallback-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/provider/kits/render-provider-health-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/provider/kits/render-provider-integrity-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/provider/kits/render-provider-registry-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/provider/kits/render-provider-selection-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/provider/kits/render-provider-version-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/provider/operations.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/provider/provider-manifests.js</code></td>
 <td><code>n:render</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -18138,6 +18888,66 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/render/visibility/visibility.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/xr/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/xr/kits/xr-compositor-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/xr/kits/xr-foveation-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/xr/kits/xr-frame-timing-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/xr/kits/xr-multiview-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/xr/kits/xr-render-device-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/xr/kits/xr-swapchain-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/xr/kits/xr-view-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/xr/operations.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/xr/xr-manifests.js</code></td>
 <td><code>n:render</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>

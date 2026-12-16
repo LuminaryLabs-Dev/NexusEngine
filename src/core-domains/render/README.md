@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:render`
 - Status: `stable-candidate`
-- Registry SHA-256: `220276664123a1d5adec6e565a3252f38786d69eb6d8e293d4cbc63426bdb9c6`
+- Registry SHA-256: `9a4d4ba44c5fadef24af5344be2e2124c9b66ac9cabc547d235bcfe6c2e62c2c`
 - Public entry: `nexusengine/domains/render`
 
 ## Responsibility
@@ -44,6 +44,12 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 | `n:render:scene` | Order scene instances and build draw batches. |
 | `n:render:animation` | Skin and deform indexed geometry. |
 | `n:render:effects` | Prepare effect samples and graph passes. |
+| `n:render:bridge` | Own published world and view projections. |
+| `n:render:capture` | Own portable RGBA frame extraction. |
+| `n:render:diagnostics` | Own observed rendering metrics. |
+| `n:render:postprocess` | Own portable image processing. |
+| `n:render:provider` | Own render backend admission and selection. |
+| `n:render:xr` | Own portable XR frame and swapchain contracts. |
 | `n:render:visibility` | Determine multi-view visibility and detail. |
 | `n:render:pipeline` | Validate rendering state and order attachment execution. |
 | `n:render:batch` | Own portable rendering batch state and validation. |
@@ -188,6 +194,58 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 | `cloud-render-kit` | `nexusengine/domains/render/effects/cloud-render` | Composite cloud density layers. |
 | `water-render-kit` | `nexusengine/domains/render/effects/water-render` | Shade a water surface with Fresnel reflection. |
 | `terrain-render-kit` | `nexusengine/domains/render/effects/terrain-render` | Build terrain geometry with vertex slope attributes. |
+| `presentation-render-bridge-kit` | `nexusengine/domains/render/bridge/presentation-render-bridge` | Evaluate presentation render bridge for published world and view projections. |
+| `object-render-bridge-kit` | `nexusengine/domains/render/bridge/object-render-bridge` | Evaluate object render bridge for published world and view projections. |
+| `world-render-bridge-kit` | `nexusengine/domains/render/bridge/world-render-bridge` | Evaluate world render bridge for published world and view projections. |
+| `asset-render-bridge-kit` | `nexusengine/domains/render/bridge/asset-render-bridge` | Evaluate asset render bridge for published world and view projections. |
+| `camera-render-bridge-kit` | `nexusengine/domains/render/bridge/camera-render-bridge` | Evaluate camera render bridge for published world and view projections. |
+| `animation-render-bridge-kit` | `nexusengine/domains/render/bridge/animation-render-bridge` | Evaluate animation render bridge for published world and view projections. |
+| `lighting-render-bridge-kit` | `nexusengine/domains/render/bridge/lighting-render-bridge` | Evaluate lighting render bridge for published world and view projections. |
+| `sky-render-bridge-kit` | `nexusengine/domains/render/bridge/sky-render-bridge` | Evaluate sky render bridge for published world and view projections. |
+| `terrain-render-bridge-kit` | `nexusengine/domains/render/bridge/terrain-render-bridge` | Evaluate terrain render bridge for published world and view projections. |
+| `water-render-bridge-kit` | `nexusengine/domains/render/bridge/water-render-bridge` | Evaluate water render bridge for published world and view projections. |
+| `render-capture-kit` | `nexusengine/domains/render/capture/render-capture` | Evaluate render capture for portable RGBA frame extraction. |
+| `screenshot-kit` | `nexusengine/domains/render/capture/screenshot` | Evaluate screenshot for portable RGBA frame extraction. |
+| `video-frame-kit` | `nexusengine/domains/render/capture/video-frame` | Evaluate video frame for portable RGBA frame extraction. |
+| `multi-view-capture-kit` | `nexusengine/domains/render/capture/multi-view-capture` | Evaluate multi view capture for portable RGBA frame extraction. |
+| `render-readback-kit` | `nexusengine/domains/render/capture/render-readback` | Evaluate render readback for portable RGBA frame extraction. |
+| `capture-integrity-kit` | `nexusengine/domains/render/capture/capture-integrity` | Evaluate capture integrity for portable RGBA frame extraction. |
+| `render-capability-report-kit` | `nexusengine/domains/render/diagnostics/render-capability-report` | Evaluate render capability report for observed rendering metrics. |
+| `render-device-report-kit` | `nexusengine/domains/render/diagnostics/render-device-report` | Evaluate render device report for observed rendering metrics. |
+| `render-resource-report-kit` | `nexusengine/domains/render/diagnostics/render-resource-report` | Evaluate render resource report for observed rendering metrics. |
+| `render-frame-proof-kit` | `nexusengine/domains/render/diagnostics/render-frame-proof` | Evaluate render frame proof for observed rendering metrics. |
+| `render-pass-report-kit` | `nexusengine/domains/render/diagnostics/render-pass-report` | Evaluate render pass report for observed rendering metrics. |
+| `render-shader-report-kit` | `nexusengine/domains/render/diagnostics/render-shader-report` | Evaluate render shader report for observed rendering metrics. |
+| `render-memory-report-kit` | `nexusengine/domains/render/diagnostics/render-memory-report` | Evaluate render memory report for observed rendering metrics. |
+| `render-performance-kit` | `nexusengine/domains/render/diagnostics/render-performance` | Evaluate render performance for observed rendering metrics. |
+| `render-gpu-timing-kit` | `nexusengine/domains/render/diagnostics/render-gpu-timing` | Evaluate render gpu timing for observed rendering metrics. |
+| `render-error-report-kit` | `nexusengine/domains/render/diagnostics/render-error-report` | Evaluate render error report for observed rendering metrics. |
+| `render-debug-draw-kit` | `nexusengine/domains/render/diagnostics/render-debug-draw` | Evaluate render debug draw for observed rendering metrics. |
+| `postprocess-graph-kit` | `nexusengine/domains/render/postprocess/postprocess-graph` | Evaluate postprocess graph for portable image processing. |
+| `tone-map-kit` | `nexusengine/domains/render/postprocess/tone-map` | Evaluate tone map for portable image processing. |
+| `color-grade-kit` | `nexusengine/domains/render/postprocess/color-grade` | Evaluate color grade for portable image processing. |
+| `bloom-kit` | `nexusengine/domains/render/postprocess/bloom` | Evaluate bloom for portable image processing. |
+| `ambient-occlusion-kit` | `nexusengine/domains/render/postprocess/ambient-occlusion` | Evaluate ambient occlusion for portable image processing. |
+| `screen-space-reflection-kit` | `nexusengine/domains/render/postprocess/screen-space-reflection` | Evaluate screen space reflection for portable image processing. |
+| `motion-blur-kit` | `nexusengine/domains/render/postprocess/motion-blur` | Evaluate motion blur for portable image processing. |
+| `depth-of-field-kit` | `nexusengine/domains/render/postprocess/depth-of-field` | Evaluate depth of field for portable image processing. |
+| `temporal-upscale-kit` | `nexusengine/domains/render/postprocess/temporal-upscale` | Evaluate temporal upscale for portable image processing. |
+| `anti-aliasing-kit` | `nexusengine/domains/render/postprocess/anti-aliasing` | Evaluate anti aliasing for portable image processing. |
+| `postprocess-debug-kit` | `nexusengine/domains/render/postprocess/postprocess-debug` | Evaluate postprocess debug for portable image processing. |
+| `render-provider-registry-kit` | `nexusengine/domains/render/provider/render-provider-registry` | Evaluate render provider registry for render backend admission and selection. |
+| `render-provider-selection-kit` | `nexusengine/domains/render/provider/render-provider-selection` | Evaluate render provider selection for render backend admission and selection. |
+| `render-provider-capability-kit` | `nexusengine/domains/render/provider/render-provider-capability` | Evaluate render provider capability for render backend admission and selection. |
+| `render-provider-health-kit` | `nexusengine/domains/render/provider/render-provider-health` | Evaluate render provider health for render backend admission and selection. |
+| `render-provider-fallback-kit` | `nexusengine/domains/render/provider/render-provider-fallback` | Evaluate render provider fallback for render backend admission and selection. |
+| `render-provider-version-kit` | `nexusengine/domains/render/provider/render-provider-version` | Evaluate render provider version for render backend admission and selection. |
+| `render-provider-integrity-kit` | `nexusengine/domains/render/provider/render-provider-integrity` | Evaluate render provider integrity for render backend admission and selection. |
+| `xr-render-device-kit` | `nexusengine/domains/render/xr/xr-render-device` | Evaluate xr render device for portable XR frame and swapchain contracts. |
+| `xr-view-kit` | `nexusengine/domains/render/xr/xr-view` | Evaluate xr view for portable XR frame and swapchain contracts. |
+| `xr-swapchain-kit` | `nexusengine/domains/render/xr/xr-swapchain` | Evaluate xr swapchain for portable XR frame and swapchain contracts. |
+| `xr-frame-timing-kit` | `nexusengine/domains/render/xr/xr-frame-timing` | Evaluate xr frame timing for portable XR frame and swapchain contracts. |
+| `xr-compositor-kit` | `nexusengine/domains/render/xr/xr-compositor` | Evaluate xr compositor for portable XR frame and swapchain contracts. |
+| `xr-foveation-kit` | `nexusengine/domains/render/xr/xr-foveation` | Evaluate xr foveation for portable XR frame and swapchain contracts. |
+| `xr-multiview-kit` | `nexusengine/domains/render/xr/xr-multiview` | Evaluate xr multiview for portable XR frame and swapchain contracts. |
 | `render-visibility-query-kit` | `nexusengine/domains/render/visibility/render-visibility-query` | Union visible views for a bounded scene instance. |
 | `frustum-culling-kit` | `nexusengine/domains/render/visibility/frustum-culling` | Test spheres and batches of axis-aligned boxes against clip planes. |
 | `occlusion-culling-kit` | `nexusengine/domains/render/visibility/occlusion-culling` | Apply per-view occlusion evidence. |

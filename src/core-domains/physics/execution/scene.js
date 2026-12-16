@@ -10,8 +10,9 @@ import { respawnRequest } from "../recovery/recovery.js";
 export function prepareBodies(rows,gravity,step,bindings,intents,requests,receipts) {
   const recovery=new Map(), next={...receipts};
   unique(requests,r=>r.bodyId);
+  const recoveryBindings=requests.length ? unique(bindings,b=>b.bodyId) : null;
   for (const req of requests) {
-    const b=bindings.find(link=>link.bodyId===req.bodyId);
+    const b=recoveryBindings.get(req.bodyId);
     check(b,"unbound recovery");
     const key=JSON.stringify([b.bodyId,b.epoch,b.generation]);
     const {apply,receipt}=respawnRequest(b,req,next[key]);

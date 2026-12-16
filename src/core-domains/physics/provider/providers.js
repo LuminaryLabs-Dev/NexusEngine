@@ -127,3 +127,33 @@ export function withFallback(handle,submit,retry) {
     return retry(detached(checkpoint),error);
   }
 }
+
+// Backends supply measured joint impulses in SI units, never motor targets.
+// Require a complete set from one provider revision and one fixed step.
+export function nativeReactions(profile, records, frame) {
+  check(profile.breakMeasurement==="native-joint-impulse" &&
+    identity(frame.providerId)===identity(profile.providerId) &&
+    identity(frame.version)===identity(profile.version),"native provider mismatch");
+  check(Number.isSafeInteger(frame.stepId) && frame.stepId>=0 &&
+    frame.deltaSeconds===profile.fixedDelta && finite(frame.deltaSeconds)>0,"invalid native step");
+  const enabled=new Map();
+  for(const {constraint:c,status,revision} of records) {
+    if(status!=="enabled") continue;
+    const kind=c.type==="distance" && c.parameters.minimumDistance===0?"distance-rope":c.type;
+    check(profile.native.includes(kind) && !profile.projected?.includes(kind) &&
+      !enabled.has(identity(c.id)) && Number.isSafeInteger(revision) && revision>=0,"invalid native constraint");
+    enabled.set(c.id,revision);
+  }
+  function magnitude(impulse) {
+    check(Array.isArray(impulse) && impulse.length===3,"expected three impulse components");
+    return finite(Math.hypot(...impulse.map(finite))/frame.deltaSeconds);
+  }
+  const measurements=frame.impulses.map(row=>{
+    check(enabled.has(row.id) && row.revision===enabled.get(row.id) &&
+      row.tickId===frame.stepId,"stale native measurement");
+    enabled.delete(row.id);
+    return {id:row.id,tickId:frame.stepId,force:magnitude(row.linear),torque:magnitude(row.angular)};
+  });
+  check(!enabled.size,"missing native measurement");
+  return detached(measurements.sort(byId));
+}

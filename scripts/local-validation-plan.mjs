@@ -29,6 +29,7 @@ export const suites = Object.freeze({
     node('portable-five-package-boundary', 'scripts/validate-local-semantics.mjs', 'portable'),
   ],
   render: [
+    test("render-flight", cd+"core-render-flight.mjs"),
     test('render-surface', cd+'core-render-surface-smoke.mjs'),
     test('render-layer-contract', ck+'core-graphics-render-layer-graph-contract.mjs'),
     test('render-layer-smoke', ck+'core-graphics-render-layer-graph-smoke.mjs'),

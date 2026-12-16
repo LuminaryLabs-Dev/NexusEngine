@@ -24,3 +24,9 @@ export function createRenderDomain(config = {}) {
 }
 
 export default createRenderDomain;
+export * from "./bridge/index.js";
+export * from "./capture/index.js";
+export * from "./diagnostics/index.js";
+export * from "./postprocess/index.js";
+export * from "./provider/index.js";
+export * from "./xr/index.js";
