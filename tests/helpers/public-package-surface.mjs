@@ -767,6 +767,11 @@ export * from "../../src/core-domains/world/world-feature-domain/landform-featur
 export * from "../../src/core-domains/world/world-feature-domain/settlement-feature-domain/index.js";
 export * from "../../src/core-domains/world/world-feature-domain/world-feature-domain.js";
 export * from "../../src/core-domains/world/world-foundation-domain/world-foundation-domain.js";
+export * from "../../src/core-domains/xr/index.js";
+export * from "../../src/core-domains/xr/kits/hand-input-adapter-kit/index.js";
+export * from "../../src/core-domains/xr/kits/openxr-hand-adapter-dsk/index.js";
+export * from "../../src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js";
+export * from "../../src/core-domains/xr/kits/xr-rig-kit/index.js";
 export * from "../../src/domain-api.js";
 export * from "../../src/domain-path.js";
 export * from "../../src/domain-service-kit.js";

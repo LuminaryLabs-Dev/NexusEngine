@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`
+Registry SHA-256: `7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -248,3 +248,8 @@ Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bba
 - `n:world:generation`: Own deterministic generic region, connector, point, graph, and walkability generation.
 - `n:world:terrain`: Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence.
 - `n:world:water-surface`: Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries.
+- `n:xr`: Normalize tracked player state and device samples for optional immersive and flat applications.
+- `n:xr:rig`: Track head, hands, body, origin and movement intent in a shared rig.
+- `n:xr:hand-input-adapter`: Normalize desktop, gamepad, touch and simulated input.
+- `n:xr:webxr-hand-adapter-dsk`: Sample WebXR controllers, joints and haptic requests.
+- `n:xr:openxr-hand-adapter-dsk`: Normalize located OpenXR poses from a native host.

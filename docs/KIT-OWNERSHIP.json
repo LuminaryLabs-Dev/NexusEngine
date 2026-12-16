@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1372,
-    "manifestProvenPublicAtoms": 644,
+    "manifestOwnedInternalModules": 1375,
+    "manifestProvenPublicAtoms": 648,
     "optionalProviderModules": 61,
     "rootContractModules": 32,
-    "sourceModules": 2109,
+    "sourceModules": 2116,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -58222,6 +58222,262 @@
     },
     {
       "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:xr",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/xr/domain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "xrDomainManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [
+        "./domains/xr"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:xr",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [
+        "./domains/xr"
+      ],
+      "path": "src/core-domains/xr/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "*",
+        "createHandInputAdapterKit",
+        "createOpenxrHandAdapterDsk",
+        "createWebxrHandAdapterDsk",
+        "xrDomainManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/xr/hand-input-adapter"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:xr",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/xr/hand-input-adapter"
+      ],
+      "path": "src/core-domains/xr/kits/hand-input-adapter-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "hand-input-adapter-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "hand-input-adapter-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-xr-rig.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createHandInputAdapterKit",
+        "createSimulatedXR",
+        "sampleDesktop",
+        "sampleGamepad",
+        "sampleTouch"
+      ],
+      "responsibility": "Normalize desktop, gamepad, touch and simulated input.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/xr/openxr-hand-adapter-dsk"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:xr",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/xr/openxr-hand-adapter-dsk"
+      ],
+      "path": "src/core-domains/xr/kits/openxr-hand-adapter-dsk/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "openxr-hand-adapter-dsk-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "openxr-hand-adapter-dsk-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-xr-rig.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createOpenxrHandAdapterDsk",
+        "sampleOpenXR"
+      ],
+      "responsibility": "Normalize located OpenXR poses from a native host.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/xr/webxr-hand-adapter-dsk"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:xr",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/xr/webxr-hand-adapter-dsk"
+      ],
+      "path": "src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "webxr-hand-adapter-dsk-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "webxr-hand-adapter-dsk-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-xr-rig.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createWebxrHandAdapterDsk",
+        "pulse",
+        "sampleWebXR"
+      ],
+      "responsibility": "Sample WebXR controllers, joints and haptic requests.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:xr",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/xr/kits/xr-rig-kit/adapters.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createSimulatedXR",
+        "pulse",
+        "sampleDesktop",
+        "sampleGamepad",
+        "sampleOpenXR",
+        "sampleTouch",
+        "sampleWebXR"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/xr/rig"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:xr",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/xr/rig"
+      ],
+      "path": "src/core-domains/xr/kits/xr-rig-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "xr-rig-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "xr-rig-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-xr-rig.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "*",
+        "composePose",
+        "createXRRig",
+        "createXRRigKit",
+        "fingerCurls",
+        "focusTarget"
+      ],
+      "responsibility": "Track head, hands, body, origin and movement intent in a shared rig.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
       "currentConsumers": [
         "./domain-api"
       ],
@@ -58768,7 +59024,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6",
+  "registrySha256": "7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

@@ -26,9 +26,10 @@ import manifest24 from "./runtime/domain.manifest.js";
 import manifest25 from "./simulation/domain.manifest.js";
 import manifest26 from "./spatial/domain.manifest.js";
 import manifest27 from "./world/domain.manifest.js";
+import manifest28 from "./xr/domain.manifest.js";
 import { flattenCoreDomainManifests } from "./domain-manifest.js";
 
-export const CORE_REGISTRY_SHA256 = "f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6";
+export const CORE_REGISTRY_SHA256 = "7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13";
 
 export const CORE_DOMAIN_MANIFESTS = Object.freeze([
   manifest0,
@@ -58,7 +59,8 @@ export const CORE_DOMAIN_MANIFESTS = Object.freeze([
   manifest24,
   manifest25,
   manifest26,
-  manifest27
+  manifest27,
+  manifest28
 ]);
 
 export const CORE_DOMAIN_CATALOG = flattenCoreDomainManifests(CORE_DOMAIN_MANIFESTS);

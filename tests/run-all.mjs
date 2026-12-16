@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 
 const tests = [
+  "tests/core-domains/core-xr-rig.mjs",
   "tests/core-domains/core-owner-routes.mjs",
   "tests/core-domains/core-camera-frame.mjs",
   "tests/core-domains/core-render-execution.mjs",

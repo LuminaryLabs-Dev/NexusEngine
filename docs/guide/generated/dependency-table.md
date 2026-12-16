@@ -1,6 +1,6 @@
 # Core Dependency Table
 
-Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`
+Registry SHA-256: `7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -250,3 +250,8 @@ Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bba
 | `n:world:generation` | `n:world` | - |
 | `n:world:terrain` | `n:world` | - |
 | `n:world:water-surface` | `n:world` | - |
+| `n:xr` | - | - |
+| `n:xr:rig` | - | - |
+| `n:xr:hand-input-adapter` | - | - |
+| `n:xr:webxr-hand-adapter-dsk` | - | - |
+| `n:xr:openxr-hand-adapter-dsk` | - | - |

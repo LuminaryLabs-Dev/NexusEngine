@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.5`<br>
-Core registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`<br>
-Guide content SHA-256: `de02e856cc762455bdaba9071ad3b1ac0bc452a11b4342f4614aa2acd6584891`
+Core registry SHA-256: `7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13`<br>
+Guide content SHA-256: `b06b37dd0cde3686fa17d5da0fd0002eb6df43d5b3991c45629a786e3691fe30`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1481,7 +1481,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`
+Registry SHA-256: `7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1729,6 +1729,11 @@ Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bba
 - `n:world:generation`: Own deterministic generic region, connector, point, graph, and walkability generation.
 - `n:world:terrain`: Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence.
 - `n:world:water-surface`: Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries.
+- `n:xr`: Normalize tracked player state and device samples for optional immersive and flat applications.
+- `n:xr:rig`: Track head, hands, body, origin and movement intent in a shared rig.
+- `n:xr:hand-input-adapter`: Normalize desktop, gamepad, touch and simulated input.
+- `n:xr:webxr-hand-adapter-dsk`: Sample WebXR controllers, joints and haptic requests.
+- `n:xr:openxr-hand-adapter-dsk`: Normalize located OpenXR poses from a native host.
 
 ---
 
@@ -1736,7 +1741,7 @@ Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bba
 
 # Core Dependency Table
 
-Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`
+Registry SHA-256: `7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1986,6 +1991,11 @@ Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bba
 | `n:world:generation` | `n:world` | - |
 | `n:world:terrain` | `n:world` | - |
 | `n:world:water-surface` | `n:world` | - |
+| `n:xr` | - | - |
+| `n:xr:rig` | - | - |
+| `n:xr:hand-input-adapter` | - | - |
+| `n:xr:webxr-hand-adapter-dsk` | - | - |
+| `n:xr:openxr-hand-adapter-dsk` | - | - |
 
 ---
 
@@ -1995,7 +2005,7 @@ Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bba
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`
+Registry SHA-256: `7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13`
 
 ## Domains
 
@@ -2247,6 +2257,11 @@ Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bba
 | `n:world:generation` | `n:world` | Own deterministic generic region, connector, point, graph, and walkability generation. | stable-candidate |
 | `n:world:terrain` | `n:world` | Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence. | stable-candidate |
 | `n:world:water-surface` | `n:world` | Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries. | stable-candidate |
+| `n:xr` | - | Normalize tracked player state and device samples for optional immersive and flat applications. | stable-candidate |
+| `n:xr:rig` | `n:xr` | Track head, hands, body, origin and movement intent in a shared rig. | stable-candidate |
+| `n:xr:hand-input-adapter` | `n:xr` | Normalize desktop, gamepad, touch and simulated input. | stable-candidate |
+| `n:xr:webxr-hand-adapter-dsk` | `n:xr` | Sample WebXR controllers, joints and haptic requests. | stable-candidate |
+| `n:xr:openxr-hand-adapter-dsk` | `n:xr` | Normalize located OpenXR poses from a native host. | stable-candidate |
 
 ## Atomic Kits
 
@@ -2896,6 +2911,10 @@ Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bba
 | `procedural-generation-kit` | `n:world:generation` | `nexusengine/domains/world/generation` | Generate deterministic generic regions, connectors, points, graphs, and walkability from complete normalized configuration. |
 | `terrain-kit` | `n:world:terrain` | `nexusengine/domains/world/terrain` | Evaluate deterministic terrain layers and manage portable sampled terrain cells without rendering ownership. |
 | `water-surface-kit` | `n:world:water-surface` | `nexusengine/domains/world/water-surface` | Manage renderer-neutral water zones, currents, drag, wave phase, hazards, and pure queries. |
+| `xr-rig-kit` | `n:xr:rig` | `nexusengine/domains/xr/rig` | Track head, hands, body, origin and movement intent in a shared rig. |
+| `hand-input-adapter-kit` | `n:xr:hand-input-adapter` | `nexusengine/domains/xr/hand-input-adapter` | Normalize desktop, gamepad, touch and simulated input. |
+| `webxr-hand-adapter-dsk` | `n:xr:webxr-hand-adapter-dsk` | `nexusengine/domains/xr/webxr-hand-adapter-dsk` | Sample WebXR controllers, joints and haptic requests. |
+| `openxr-hand-adapter-dsk` | `n:xr:openxr-hand-adapter-dsk` | `nexusengine/domains/xr/openxr-hand-adapter-dsk` | Normalize located OpenXR poses from a native host. |
 
 ---
 
@@ -2905,11 +2924,11 @@ Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bba
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`
+Registry SHA-256: `7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13`
 
-- Source modules: 2109
-- Manifest-proven public atoms: 644
-- Manifest-owned internal modules: 1372
+- Source modules: 2116
+- Manifest-proven public atoms: 648
+- Manifest-owned internal modules: 1375
 - Root contract modules: 32
 - Optional provider modules: 61
 - Unreviewed modules: 0
@@ -5003,6 +5022,13 @@ Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bba
 | `src/core-domains/world/world-foundation-domain/state.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/world-foundation-domain/validation.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/world-foundation-domain/world-foundation-domain.js` | `n:world` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/xr/domain.manifest.js` | `n:xr` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/xr/index.js` | `n:xr` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/xr/kits/hand-input-adapter-kit/index.js` | `n:xr` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/xr/kits/openxr-hand-adapter-dsk/index.js` | `n:xr` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js` | `n:xr` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/xr/kits/xr-rig-kit/adapters.js` | `n:xr` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/xr/kits/xr-rig-kit/index.js` | `n:xr` | manifest-proven-public-atom | NexusEngine Core |
 | `src/domain-api.js` | `engine-root` | root-contract | NexusEngine minimal root |
 | `src/domain-path.js` | `engine-root` | root-contract | NexusEngine minimal root |
 | `src/domain-service-kit.js` | `engine-root` | root-contract | NexusEngine minimal root |

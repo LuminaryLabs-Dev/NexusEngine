@@ -5179,7 +5179,7 @@
     "./domains/build/toolchain/toolchain-resolution": "./src/core-domains/build/toolchain/kits/toolchain-resolution-kit/index.js",
     "./domains/build/toolchain/toolchain-source": "./src/core-domains/build/toolchain/kits/toolchain-source-kit/index.js"
   },
-  "registryHash": "f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6",
+  "registryHash": "7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13",
   "schema": "nexusengine.build-catalog/1",
   "sourceFiles": [
     {

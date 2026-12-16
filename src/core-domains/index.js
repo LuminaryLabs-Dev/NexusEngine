@@ -27,3 +27,4 @@ export * from "./lighting/index.js";
 export * from "./camera/index.js";
 export * from "./inference/index.js";
 export * from "./harness/index.js";
+export * from "./xr/index.js";

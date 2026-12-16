@@ -5,15 +5,15 @@
   "stability": "stable-candidate",
   "generatedBy": "scripts/generate-dsk-manifest.mjs",
   "registrySchema": "nexusengine.composition-registry/3",
-  "registryHash": "sha256:f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6",
-  "compositionRegistryHash": "sha256:b5c6e7a6355e57a09f76dde3da435d7d3f15556a3022995e196d9289e9b69e9d",
+  "registryHash": "sha256:7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13",
+  "compositionRegistryHash": "sha256:a91d3471cee307aff5818c61de77e2424f54358fd154877859a059a0e4bca066",
   "sources": [
     {
       "registryId": "nexusengine-core",
       "package": "nexusengine",
       "version": "0.0.5",
-      "sourceCommit": "builtin:f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6",
-      "integrity": "sha256:f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6",
+      "sourceCommit": "builtin:7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13",
+      "integrity": "sha256:7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13",
       "status": "available",
       "environments": [
         "browser",
@@ -2507,6 +2507,35 @@
       }
     },
     {
+      "id": "hand-input-adapter-kit-domain",
+      "domainPath": "n:xr:hand-input-adapter",
+      "parentDomainPath": "n:xr",
+      "label": "handInputAdapter",
+      "status": "stable-candidate",
+      "responsibility": "Normalize desktop, gamepad, touch and simulated input.",
+      "ownedMeaning": [
+        "handInputAdapter"
+      ],
+      "forbiddenResponsibilities": [
+        "collision response",
+        "device polling loops",
+        "rendering",
+        "session creation"
+      ],
+      "requires": [],
+      "provides": [
+        "n:xr:hand-input-adapter"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
       "id": "harness-domain",
       "domainPath": "n:harness",
       "parentDomainPath": null,
@@ -3869,6 +3898,35 @@
       ],
       "provides": [
         "n:object:vegetation:tree"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "openxr-hand-adapter-dsk-domain",
+      "domainPath": "n:xr:openxr-hand-adapter-dsk",
+      "parentDomainPath": "n:xr",
+      "label": "openxrHandAdapterDsk",
+      "status": "stable-candidate",
+      "responsibility": "Normalize located OpenXR poses from a native host.",
+      "ownedMeaning": [
+        "openxrHandAdapterDsk"
+      ],
+      "forbiddenResponsibilities": [
+        "collision response",
+        "device polling loops",
+        "rendering",
+        "session creation"
+      ],
+      "requires": [],
+      "provides": [
+        "n:xr:openxr-hand-adapter-dsk"
       ],
       "settingsSchema": {
         "type": "object",
@@ -7392,6 +7450,35 @@
       }
     },
     {
+      "id": "webxr-hand-adapter-dsk-domain",
+      "domainPath": "n:xr:webxr-hand-adapter-dsk",
+      "parentDomainPath": "n:xr",
+      "label": "webxrHandAdapterDsk",
+      "status": "stable-candidate",
+      "responsibility": "Sample WebXR controllers, joints and haptic requests.",
+      "ownedMeaning": [
+        "webxrHandAdapterDsk"
+      ],
+      "forbiddenResponsibilities": [
+        "collision response",
+        "device polling loops",
+        "rendering",
+        "session creation"
+      ],
+      "requires": [],
+      "provides": [
+        "n:xr:webxr-hand-adapter-dsk"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
       "id": "world-domain",
       "domainPath": "n:world",
       "parentDomainPath": null,
@@ -7972,6 +8059,66 @@
       ],
       "provides": [
         "n:world:weather"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "xr-domain",
+      "domainPath": "n:xr",
+      "parentDomainPath": null,
+      "label": "XR",
+      "status": "stable-candidate",
+      "responsibility": "Normalize tracked player state and device samples for optional immersive and flat applications.",
+      "ownedMeaning": [
+        "locomotion intent",
+        "rig state",
+        "tracking samples"
+      ],
+      "forbiddenResponsibilities": [
+        "collision response",
+        "device polling loops",
+        "rendering",
+        "session creation"
+      ],
+      "requires": [],
+      "provides": [
+        "n:xr"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "xr-rig-kit-domain",
+      "domainPath": "n:xr:rig",
+      "parentDomainPath": "n:xr",
+      "label": "xrRig",
+      "status": "stable-candidate",
+      "responsibility": "Track head, hands, body, origin and movement intent in a shared rig.",
+      "ownedMeaning": [
+        "xrRig"
+      ],
+      "forbiddenResponsibilities": [
+        "collision response",
+        "device polling loops",
+        "rendering",
+        "session creation"
+      ],
+      "requires": [],
+      "provides": [
+        "n:xr:rig"
       ],
       "settingsSchema": {
         "type": "object",
@@ -26460,6 +26607,78 @@
       }
     },
     {
+      "id": "hand-input-adapter-kit",
+      "version": "0.1.0",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Normalize desktop, gamepad, touch and simulated input.",
+      "domainPath": "n:xr:hand-input-adapter",
+      "parentDomainPath": "n:xr",
+      "apiName": "handInputAdapter",
+      "apiVisibility": "public",
+      "requires": [],
+      "provides": [
+        "xr:hand-input-adapter"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/xr/hand-input-adapter",
+        "exportName": "createHandInputAdapterKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-xr-rig.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "hand-input-adapter-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "hand-input-adapter-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "hazard-field-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -33960,6 +34179,78 @@
             },
             {
               "id": "opaque-sort-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "openxr-hand-adapter-dsk",
+      "version": "0.1.0",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Normalize located OpenXR poses from a native host.",
+      "domainPath": "n:xr:openxr-hand-adapter-dsk",
+      "parentDomainPath": "n:xr",
+      "apiName": "openxrHandAdapterDsk",
+      "apiVisibility": "public",
+      "requires": [],
+      "provides": [
+        "xr:openxr-hand-adapter-dsk"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/xr/openxr-hand-adapter-dsk",
+        "exportName": "createOpenxrHandAdapterDsk",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-xr-rig.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "openxr-hand-adapter-dsk-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "openxr-hand-adapter-dsk-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -55993,6 +56284,78 @@
       }
     },
     {
+      "id": "webxr-hand-adapter-dsk",
+      "version": "0.1.0",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Sample WebXR controllers, joints and haptic requests.",
+      "domainPath": "n:xr:webxr-hand-adapter-dsk",
+      "parentDomainPath": "n:xr",
+      "apiName": "webxrHandAdapterDsk",
+      "apiVisibility": "public",
+      "requires": [],
+      "provides": [
+        "xr:webxr-hand-adapter-dsk"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/xr/webxr-hand-adapter-dsk",
+        "exportName": "createWebxrHandAdapterDsk",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-xr-rig.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "webxr-hand-adapter-dsk-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "webxr-hand-adapter-dsk-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "wind-field-kit",
       "version": "0.0.4",
       "status": "stable-candidate",
@@ -56971,6 +57334,78 @@
             },
             {
               "id": "xr-render-device-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "xr-rig-kit",
+      "version": "0.1.0",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Track head, hands, body, origin and movement intent in a shared rig.",
+      "domainPath": "n:xr:rig",
+      "parentDomainPath": "n:xr",
+      "apiName": "xrRig",
+      "apiVisibility": "public",
+      "requires": [],
+      "provides": [
+        "xr:rig"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/xr/rig",
+        "exportName": "createXRRigKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "tests/core-domains/core-xr-rig.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "xr-rig-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "xr-rig-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true

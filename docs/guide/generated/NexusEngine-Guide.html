@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.5</strong><br>
-      Core registry SHA-256: f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6<br>
-      Guide content SHA-256: de02e856cc762455bdaba9071ad3b1ac0bc452a11b4342f4614aa2acd6584891<br><br>
+      Core registry SHA-256: 7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13<br>
+      Guide content SHA-256: b06b37dd0cde3686fa17d5da0fd0002eb6df43d5b3991c45629a786e3691fe30<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1537,7 +1537,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6</code></p>
+<p>Registry SHA-256: <code>7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1785,6 +1785,11 @@ npm pack --dry-run --json
 <li><code>n:world:generation</code>: Own deterministic generic region, connector, point, graph, and walkability generation.</li>
 <li><code>n:world:terrain</code>: Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence.</li>
 <li><code>n:world:water-surface</code>: Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries.</li>
+<li><code>n:xr</code>: Normalize tracked player state and device samples for optional immersive and flat applications.</li>
+<li><code>n:xr:rig</code>: Track head, hands, body, origin and movement intent in a shared rig.</li>
+<li><code>n:xr:hand-input-adapter</code>: Normalize desktop, gamepad, touch and simulated input.</li>
+<li><code>n:xr:webxr-hand-adapter-dsk</code>: Sample WebXR controllers, joints and haptic requests.</li>
+<li><code>n:xr:openxr-hand-adapter-dsk</code>: Normalize located OpenXR poses from a native host.</li>
 </ul>
 
     </article>
@@ -1792,7 +1797,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6</code></p>
+<p>Registry SHA-256: <code>7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13</code></p>
 <table>
 <thead>
 <tr>
@@ -3031,6 +3036,31 @@ npm pack --dry-run --json
 <td><code>n:world</code></td>
 <td>-</td>
 </tr>
+<tr>
+<td><code>n:xr</code></td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:xr:rig</code></td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:xr:hand-input-adapter</code></td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:xr:webxr-hand-adapter-dsk</code></td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:xr:openxr-hand-adapter-dsk</code></td>
+<td>-</td>
+<td>-</td>
+</tr>
 </tbody></table>
 
     </article>
@@ -3039,7 +3069,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6</code></p>
+<p>Registry SHA-256: <code>7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -4524,6 +4554,36 @@ npm pack --dry-run --json
 <td><code>n:world:water-surface</code></td>
 <td><code>n:world</code></td>
 <td>Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:xr</code></td>
+<td>-</td>
+<td>Normalize tracked player state and device samples for optional immersive and flat applications.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:xr:rig</code></td>
+<td><code>n:xr</code></td>
+<td>Track head, hands, body, origin and movement intent in a shared rig.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:xr:hand-input-adapter</code></td>
+<td><code>n:xr</code></td>
+<td>Normalize desktop, gamepad, touch and simulated input.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:xr:webxr-hand-adapter-dsk</code></td>
+<td><code>n:xr</code></td>
+<td>Sample WebXR controllers, joints and haptic requests.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:xr:openxr-hand-adapter-dsk</code></td>
+<td><code>n:xr</code></td>
+<td>Normalize located OpenXR poses from a native host.</td>
 <td>stable-candidate</td>
 </tr>
 </tbody></table>
@@ -8401,6 +8461,30 @@ npm pack --dry-run --json
 <td><code>nexusengine/domains/world/water-surface</code></td>
 <td>Manage renderer-neutral water zones, currents, drag, wave phase, hazards, and pure queries.</td>
 </tr>
+<tr>
+<td><code>xr-rig-kit</code></td>
+<td><code>n:xr:rig</code></td>
+<td><code>nexusengine/domains/xr/rig</code></td>
+<td>Track head, hands, body, origin and movement intent in a shared rig.</td>
+</tr>
+<tr>
+<td><code>hand-input-adapter-kit</code></td>
+<td><code>n:xr:hand-input-adapter</code></td>
+<td><code>nexusengine/domains/xr/hand-input-adapter</code></td>
+<td>Normalize desktop, gamepad, touch and simulated input.</td>
+</tr>
+<tr>
+<td><code>webxr-hand-adapter-dsk</code></td>
+<td><code>n:xr:webxr-hand-adapter-dsk</code></td>
+<td><code>nexusengine/domains/xr/webxr-hand-adapter-dsk</code></td>
+<td>Sample WebXR controllers, joints and haptic requests.</td>
+</tr>
+<tr>
+<td><code>openxr-hand-adapter-dsk</code></td>
+<td><code>n:xr:openxr-hand-adapter-dsk</code></td>
+<td><code>nexusengine/domains/xr/openxr-hand-adapter-dsk</code></td>
+<td>Normalize located OpenXR poses from a native host.</td>
+</tr>
 </tbody></table>
 
     </article>
@@ -8409,11 +8493,11 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6</code></p>
+<p>Registry SHA-256: <code>7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13</code></p>
 <ul>
-<li>Source modules: 2109</li>
-<li>Manifest-proven public atoms: 644</li>
-<li>Manifest-owned internal modules: 1372</li>
+<li>Source modules: 2116</li>
+<li>Manifest-proven public atoms: 648</li>
+<li>Manifest-owned internal modules: 1375</li>
 <li>Root contract modules: 32</li>
 <li>Optional provider modules: 61</li>
 <li>Unreviewed modules: 0</li>
@@ -20941,6 +21025,48 @@ npm pack --dry-run --json
 <tr>
 <td><code>src/core-domains/world/world-foundation-domain/world-foundation-domain.js</code></td>
 <td><code>n:world</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/xr/domain.manifest.js</code></td>
+<td><code>n:xr</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/xr/index.js</code></td>
+<td><code>n:xr</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/xr/kits/hand-input-adapter-kit/index.js</code></td>
+<td><code>n:xr</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/xr/kits/openxr-hand-adapter-dsk/index.js</code></td>
+<td><code>n:xr</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js</code></td>
+<td><code>n:xr</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/xr/kits/xr-rig-kit/adapters.js</code></td>
+<td><code>n:xr</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/xr/kits/xr-rig-kit/index.js</code></td>
+<td><code>n:xr</code></td>
 <td>manifest-proven-public-atom</td>
 <td>NexusEngine Core</td>
 </tr>

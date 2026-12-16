@@ -752,6 +752,11 @@
     "./domains/world/water-surface": "./src/core-domains/world/water-surface/kits/water-surface-kit/index.js",
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js",
+    "./domains/xr": "./src/core-domains/xr/index.js",
+    "./domains/xr/hand-input-adapter": "./src/core-domains/xr/kits/hand-input-adapter-kit/index.js",
+    "./domains/xr/openxr-hand-adapter-dsk": "./src/core-domains/xr/kits/openxr-hand-adapter-dsk/index.js",
+    "./domains/xr/rig": "./src/core-domains/xr/kits/xr-rig-kit/index.js",
+    "./domains/xr/webxr-hand-adapter-dsk": "./src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js",
     "./ecs": "./src/ecs.js",
     "./engine": "./src/engine.js",
     "./foundation": "./src/foundation/index.js",
@@ -778,6 +783,6 @@
     "./release": "./src/release.js",
     "./runtime-kit": "./src/runtime-kit.js"
   },
-  "registryHash": "f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6",
+  "registryHash": "7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13",
   "schema": "nexusengine.package-exports/1"
 }

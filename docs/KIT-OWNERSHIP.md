@@ -2,11 +2,11 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bbaaa6`
+Registry SHA-256: `7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13`
 
-- Source modules: 2109
-- Manifest-proven public atoms: 644
-- Manifest-owned internal modules: 1372
+- Source modules: 2116
+- Manifest-proven public atoms: 648
+- Manifest-owned internal modules: 1375
 - Root contract modules: 32
 - Optional provider modules: 61
 - Unreviewed modules: 0
@@ -2100,6 +2100,13 @@ Registry SHA-256: `f9af282df05f885d6465f8afb2ead823e0234d3876f8b3a2b31a71d396bba
 | `src/core-domains/world/world-foundation-domain/state.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/world-foundation-domain/validation.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/world-foundation-domain/world-foundation-domain.js` | `n:world` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/xr/domain.manifest.js` | `n:xr` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/xr/index.js` | `n:xr` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/xr/kits/hand-input-adapter-kit/index.js` | `n:xr` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/xr/kits/openxr-hand-adapter-dsk/index.js` | `n:xr` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js` | `n:xr` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/xr/kits/xr-rig-kit/adapters.js` | `n:xr` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/xr/kits/xr-rig-kit/index.js` | `n:xr` | manifest-proven-public-atom | NexusEngine Core |
 | `src/domain-api.js` | `engine-root` | root-contract | NexusEngine minimal root |
 | `src/domain-path.js` | `engine-root` | root-contract | NexusEngine minimal root |
 | `src/domain-service-kit.js` | `engine-root` | root-contract | NexusEngine minimal root |
