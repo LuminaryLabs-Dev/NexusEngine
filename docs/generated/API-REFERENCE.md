@@ -2,7 +2,7 @@
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b`
+Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc`
 
 ## Domains
 

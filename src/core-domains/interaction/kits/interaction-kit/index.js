@@ -1,6 +1,6 @@
 import { createDomainKit } from "../../../domain-kit.js";
-import { advanceInteractor } from './interactors.js';
-export { advanceInteractor } from './interactors.js';
+import { advanceInteractor, advanceInteractors } from './interactors.js';
+export { advanceInteractor, advanceInteractors } from './interactors.js';
 
 export * from "./targets.js";
 export * from "./affordances.js";
@@ -26,6 +26,11 @@ export function createInteractionKit(config = {}) {
     createApi(context) {
       const { baseApi } = context;
       return {
+        stepInteractors(request) {
+          const result = advanceInteractors(baseApi.getState().interactionFrame, request);
+          if (!result.duplicate) baseApi.update({ interactionFrame: result.state });
+          return structuredClone(result);
+        },
         stepInteractor(request) {
           const records = baseApi.getState().interactors ?? {};
           const previous = Object.hasOwn(records, request.id) ? records[request.id] : null;

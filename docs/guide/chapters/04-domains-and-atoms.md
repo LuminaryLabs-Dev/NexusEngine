@@ -146,3 +146,27 @@ const elevation = terrain.sample(-4, 2, 9);
 ```
 
 Use a new ID with `fork` to retain the original hash and version as parent provenance. Rebuild with `restore` to validate a serialized graph. Select the optional Graphics Language adapters for source generation and the Spatial simulation adapters for dispatch, replay and terrain. See the repository document `docs/PROCEDURAL-SPATIAL.md` for supported operations, precision limits and provider examples.
+
+## Sharing interaction targets
+
+Install `createInteractionKit()` from `nexusengine/domains/interaction/runtime`.
+Use one `engine.n.interaction.stepInteractors` call per frame for all participants
+competing for the same targets. For caller-owned state, the same import exposes
+`advanceInteractors(previousState, request)`. The single-pointer API is unchanged
+and maintains independent state.
+
+```js
+const { events } = engine.n.interaction.stepInteractors({
+  frame: 1,
+  targets: [{ id: "handle", intents: ["grab"], maxHolders: 2 }],
+  interactors: [{ id: "left", intent: "grab", targetId: "handle", pressed: true }]
+});
+```
+
+Supply current hits from the host and include held targets even after focus
+moves. Up to 32 interactors and 4096 target policies may participate. Targets
+default to enabled, exclusive and eligible for select or grab. Existing holders
+take priority. Ties resolve by ascending ID. A denied press requires a fresh
+press. Omission removes a participant or target. Send `tracked: false` during
+temporary tracking loss to cancel and require release before reacquisition.
+An identical frame retry emits no events. Stale or conflicting frames fail.

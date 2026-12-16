@@ -17275,6 +17275,7 @@
       "publicExports": [
         "*",
         "advanceInteractor",
+        "advanceInteractors",
         "createInteractionKit"
       ],
       "responsibility": "Manage interaction targets, affordances, activation, and results.",
@@ -17293,7 +17294,8 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "advanceInteractor"
+        "advanceInteractor",
+        "advanceInteractors"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -55990,7 +55992,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b",
+  "registrySha256": "245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

@@ -68961,7 +68961,7 @@
     "./domains/world/weather": "./src/core-domains/world/weather/weather-domain.js",
     "./domains/world/weather/layers": "./src/core-domains/world/weather/layered-weather-domain/index.js"
   },
-  "registryHash": "f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b",
+  "registryHash": "245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -72062,11 +72062,11 @@
     },
     {
       "path": "src/core-domains/interaction/kits/interaction-kit/index.js",
-      "sha256": "b54072dd5585cd3eea723ed35d4f3712e7d97b18fc6e1c156b40c890a337eb8f"
+      "sha256": "1d6befaac6d022a373cde959789ec0b3047549000a66e58d5d305db266982f8f"
     },
     {
       "path": "src/core-domains/interaction/kits/interaction-kit/interactors.js",
-      "sha256": "04bb755c6dd5f0292786bb192b5c347ff64aefd6347fffe8d665e3a8dde87d51"
+      "sha256": "4971d9a272b6f8aee0beb0da257efbfcbdc86d3c4824d98eba506894b9ff2e78"
     },
     {
       "path": "src/core-domains/interaction/kits/interaction-kit/prompts.js",

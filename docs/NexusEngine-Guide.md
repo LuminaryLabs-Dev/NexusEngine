@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.5`<br>
-Core registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b`<br>
-Guide content SHA-256: `8ad41cbce5525f7ce2fb3d0de8c47122b7aa6bdc93f82685ef0059ccbbaddd9e`
+Core registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc`<br>
+Guide content SHA-256: `69d78e5e46aefb1049a68ac6decc1c781790ae121f6d55cbd64a36357d22af7c`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -332,6 +332,30 @@ const elevation = terrain.sample(-4, 2, 9);
 ```
 
 Use a new ID with `fork` to retain the original hash and version as parent provenance. Rebuild with `restore` to validate a serialized graph. Select the optional Graphics Language adapters for source generation and the Spatial simulation adapters for dispatch, replay and terrain. See the repository document `docs/PROCEDURAL-SPATIAL.md` for supported operations, precision limits and provider examples.
+
+## Sharing interaction targets
+
+Install `createInteractionKit()` from `nexusengine/domains/interaction/runtime`.
+Use one `engine.n.interaction.stepInteractors` call per frame for all participants
+competing for the same targets. For caller-owned state, the same import exposes
+`advanceInteractors(previousState, request)`. The single-pointer API is unchanged
+and maintains independent state.
+
+```js
+const { events } = engine.n.interaction.stepInteractors({
+  frame: 1,
+  targets: [{ id: "handle", intents: ["grab"], maxHolders: 2 }],
+  interactors: [{ id: "left", intent: "grab", targetId: "handle", pressed: true }]
+});
+```
+
+Supply current hits from the host and include held targets even after focus
+moves. Up to 32 interactors and 4096 target policies may participate. Targets
+default to enabled, exclusive and eligible for select or grab. Existing holders
+take priority. Ties resolve by ascending ID. A denied press requires a fresh
+press. Omission removes a participant or target. Send `tracked: false` during
+temporary tracking loss to cancel and require release before reacquisition.
+An identical frame retry emits no events. Stale or conflicting frames fail.
 
 ---
 
@@ -1457,7 +1481,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b`
+Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1706,7 +1730,7 @@ Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b
 
 # Core Dependency Table
 
-Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b`
+Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1959,7 +1983,7 @@ Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b`
+Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc`
 
 ## Domains
 
@@ -2811,7 +2835,7 @@ Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `f393d1bdc15cb771afd468715c9f6830a3acd0e6c71248a4402c5b083aa0b34b`
+Registry SHA-256: `245d138673569ec7ddc8b7e9136e67c9e04f7ea9b24f343a4a7210fd56ee1dcc`
 
 - Source modules: 2038
 - Manifest-proven public atoms: 592
