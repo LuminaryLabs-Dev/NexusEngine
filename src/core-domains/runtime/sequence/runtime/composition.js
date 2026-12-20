@@ -86,7 +86,15 @@ function compile(def, resolve, stack = [], budget = { remaining: 1024 }) {
     name(step.id);
     name(step.use);
     check(!types.has(step.id), "Duplicate instance " + step.id);
-    const provider = resolve(step.use);
+    const agentStep = Object.hasOwn(step, "agent") || Object.hasOwn(step, "profile");
+    if (agentStep) check(typeof budget.resolveStep === "function", "Agent resolver required");
+    const provider = agentStep
+      ? budget.resolveStep(structuredClone(step), { id: def.id, version: def.version })
+      : resolve(step.use);
+    if (agentStep) {
+      budget.remaining -= provider?.internalSteps ?? 0;
+      check(stack.length + 3 < 32, "Agent nesting limit reached");
+    }
     const op = provider?.execute
       ? {
           ...provider,
@@ -167,9 +175,9 @@ function compile(def, resolve, stack = [], budget = { remaining: 1024 }) {
     },
   };
 }
-export function createComposition(definition, resolve) {
+export function createComposition(definition, resolve, { resolveStep } = {}) {
   definition = structuredClone(definition);
-  const root = compile(definition, resolve);
+  const root = compile(definition, resolve, [], { remaining: 1024, resolveStep });
   if (definition.interval !== undefined)
     check(
       Number.isFinite(definition.interval) && definition.interval >= 0.001,
@@ -228,7 +236,8 @@ export function createComposition(definition, resolve) {
     }
     async function execute(plan, input, path) {
       const { def, waves } = plan;
-      check(--remaining >= 0, "Execution limit reached");
+      remaining -= 1 + (plan.def.internalInvocations ?? 0);
+      check(remaining >= 0, "Execution limit reached");
       ports(def.inputs, input);
       await gate();
       if (!waves) {

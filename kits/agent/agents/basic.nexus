@@ -1,0 +1,29 @@
+{
+  "kind": "producer",
+  "id": "basic",
+  "version": "1",
+  "agent": {
+    "instructions": "Select the best supported option directly.",
+    "maxIterations": 1,
+    "maxModelCalls": 1
+  },
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "select",
+      "use": "select",
+      "version": "1",
+      "bind": {
+        "request": "input.request"
+      }
+    }
+  ],
+  "publish": {
+    "result": "select.result"
+  }
+}

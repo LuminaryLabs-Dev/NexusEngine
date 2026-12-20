@@ -1,6 +1,7 @@
 // Generated from package.json exports. This is test-only and is not a package entrypoint.
 export * from "../../kits/agent/loop-host/index.mjs";
 export * from "../../kits/agent/loop-host/providers/typesafe.mjs";
+export * from "../../kits/agent/operation/index.mjs";
 export * from "../../kits/agent/production/authoring-recipes.mjs";
 export * from "../../kits/agent/production/cli.mjs";
 export * from "../../kits/agent/production/index.mjs";

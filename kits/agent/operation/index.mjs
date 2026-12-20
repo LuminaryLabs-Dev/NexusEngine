@@ -51,6 +51,7 @@ export function createAgentOperation(definition, host) {
       if (!record) {
         if (replayOnly) throw new Error("Missing retained decision for " + path);
         record = await generate(request, signal);
+        await host.onRecord?.(record);
       }
       signal?.throwIfAborted();
       const judgment = validateDecisionJudgment(request, record.judgment);

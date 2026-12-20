@@ -1,0 +1,721 @@
+{
+  "id": "skyCity",
+  "kind": "producer",
+  "version": "1",
+  "inputs": {
+    "prompt": "string"
+  },
+  "outputs": {
+    "mood": "string",
+    "story": "string",
+    "landmark": "string",
+    "layout": "string",
+    "material": "string",
+    "motif": "string",
+    "scaleCue": "string",
+    "timeOfDay": "string",
+    "cloudMotion": "string",
+    "lighting": "string",
+    "palette": "string",
+    "opening": "string",
+    "cameraMove": "string",
+    "lens": "string",
+    "revealAction": "string",
+    "revealAt": "string",
+    "score": "string",
+    "soundCue": "string",
+    "closing": "string",
+    "transition": "string"
+  },
+  "steps": [
+    {
+      "id": "mood",
+      "use": "mood",
+      "version": "1",
+      "bind": {
+        "prompt": "input.prompt"
+      },
+      "after": [],
+      "agent": {
+        "id": "basic",
+        "version": "1"
+      },
+      "profile": {
+        "id": "mood",
+        "version": 1,
+        "questions": [
+          {
+            "id": "mood",
+            "instructions": "What should the audience feel at the reveal?",
+            "options": [
+              "sacred awe",
+              "uneasy dread",
+              "joyful discovery"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story",
+      "use": "story",
+      "version": "1",
+      "bind": {
+        "prompt": "input.prompt",
+        "mood": "mood.mood"
+      },
+      "after": [
+        "mood"
+      ],
+      "agent": {
+        "id": "basic",
+        "version": "1"
+      },
+      "profile": {
+        "id": "story",
+        "version": 1,
+        "questions": [
+          {
+            "id": "story",
+            "instructions": "What event earns that feeling?",
+            "options": [
+              "a sleeping city awakens",
+              "a final evacuation",
+              "a pilgrim returns"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landmark",
+      "use": "landmark",
+      "version": "1",
+      "bind": {
+        "prompt": "input.prompt",
+        "story": "story.story",
+        "mood": "mood.mood"
+      },
+      "after": [
+        "story"
+      ],
+      "agent": {
+        "id": "design",
+        "version": "1"
+      },
+      "profile": {
+        "id": "landmark",
+        "version": 1,
+        "questions": [
+          {
+            "id": "landmark",
+            "instructions": "Which landmark anchors the reveal?",
+            "options": [
+              "eclipse observatory",
+              "hanging aqueduct",
+              "colossal bell tower"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "layout",
+      "use": "layout",
+      "version": "1",
+      "bind": {
+        "prompt": "input.prompt",
+        "landmark": "landmark.landmark",
+        "story": "story.story"
+      },
+      "after": [
+        "landmark"
+      ],
+      "agent": {
+        "id": "design",
+        "version": "1"
+      },
+      "profile": {
+        "id": "layout",
+        "version": 1,
+        "questions": [
+          {
+            "id": "layout",
+            "instructions": "How is the city arranged?",
+            "options": [
+              "concentric island rings",
+              "stepped cliff terraces",
+              "a chain of bridge-linked islands"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "material",
+      "use": "material",
+      "version": "1",
+      "bind": {
+        "landmark": "landmark.landmark",
+        "layout": "layout.layout",
+        "mood": "mood.mood"
+      },
+      "after": [
+        "layout"
+      ],
+      "agent": {
+        "id": "art",
+        "version": "1"
+      },
+      "profile": {
+        "id": "material",
+        "version": 1,
+        "questions": [
+          {
+            "id": "material",
+            "instructions": "What is the architectural material palette?",
+            "options": [
+              "white travertine and aged bronze",
+              "black basalt and gold",
+              "red sandstone and copper"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "motif",
+      "use": "motif",
+      "version": "1",
+      "bind": {
+        "landmark": "landmark.landmark",
+        "material": "material.material",
+        "story": "story.story"
+      },
+      "after": [
+        "material"
+      ],
+      "agent": {
+        "id": "art",
+        "version": "1"
+      },
+      "profile": {
+        "id": "motif",
+        "version": 1,
+        "questions": [
+          {
+            "id": "motif",
+            "instructions": "Which recurring shape connects details to the landmark?",
+            "options": [
+              "nested sun discs",
+              "braided spirals",
+              "pointed arches"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scaleCue",
+      "use": "scaleCue",
+      "version": "1",
+      "bind": {
+        "layout": "layout.layout",
+        "landmark": "landmark.landmark",
+        "motif": "motif.motif"
+      },
+      "after": [
+        "motif"
+      ],
+      "agent": {
+        "id": "design",
+        "version": "1"
+      },
+      "profile": {
+        "id": "scaleCue",
+        "version": 1,
+        "questions": [
+          {
+            "id": "scaleCue",
+            "instructions": "What moving reference establishes scale?",
+            "options": [
+              "a lone glider",
+              "a procession of tiny figures",
+              "a flock of cranes"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "timeOfDay",
+      "use": "timeOfDay",
+      "version": "1",
+      "bind": {
+        "story": "story.story",
+        "mood": "mood.mood",
+        "material": "material.material"
+      },
+      "after": [
+        "scaleCue"
+      ],
+      "agent": {
+        "id": "art",
+        "version": "1"
+      },
+      "profile": {
+        "id": "timeOfDay",
+        "version": 1,
+        "questions": [
+          {
+            "id": "timeOfDay",
+            "instructions": "Which time best expresses the story?",
+            "options": [
+              "first light",
+              "high noon",
+              "last light"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cloudMotion",
+      "use": "cloudMotion",
+      "version": "1",
+      "bind": {
+        "prompt": "input.prompt",
+        "layout": "layout.layout",
+        "timeOfDay": "timeOfDay.timeOfDay",
+        "story": "story.story"
+      },
+      "after": [
+        "timeOfDay"
+      ],
+      "agent": {
+        "id": "art",
+        "version": "1"
+      },
+      "profile": {
+        "id": "cloudMotion",
+        "version": 1,
+        "questions": [
+          {
+            "id": "cloudMotion",
+            "instructions": "How do clouds conceal and reveal the city?",
+            "options": [
+              "a parted curtain of mist",
+              "a rolling inversion spilling over cliffs",
+              "a spiral opening in the cloud deck"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lighting",
+      "use": "lighting",
+      "version": "1",
+      "bind": {
+        "timeOfDay": "timeOfDay.timeOfDay",
+        "cloudMotion": "cloudMotion.cloudMotion",
+        "material": "material.material",
+        "landmark": "landmark.landmark"
+      },
+      "after": [
+        "cloudMotion"
+      ],
+      "agent": {
+        "id": "art",
+        "version": "1"
+      },
+      "profile": {
+        "id": "lighting",
+        "version": 1,
+        "questions": [
+          {
+            "id": "lighting",
+            "instructions": "Which physical light reveals the landmark?",
+            "options": [
+              "low grazing sunlight",
+              "a shaft through broken clouds",
+              "diffuse sky bounce"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "palette",
+      "use": "palette",
+      "version": "1",
+      "bind": {
+        "lighting": "lighting.lighting",
+        "material": "material.material",
+        "mood": "mood.mood"
+      },
+      "after": [
+        "lighting"
+      ],
+      "agent": {
+        "id": "art",
+        "version": "1"
+      },
+      "profile": {
+        "id": "palette",
+        "version": 1,
+        "questions": [
+          {
+            "id": "palette",
+            "instructions": "Which color grade preserves material contrast?",
+            "options": [
+              "amber highlights and blue shadows",
+              "silver and desaturated green",
+              "rose and violet"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "opening",
+      "use": "opening",
+      "version": "1",
+      "bind": {
+        "story": "story.story",
+        "motif": "motif.motif",
+        "scaleCue": "scaleCue.scaleCue",
+        "cloudMotion": "cloudMotion.cloudMotion"
+      },
+      "after": [
+        "palette"
+      ],
+      "agent": {
+        "id": "interaction",
+        "version": "1"
+      },
+      "profile": {
+        "id": "opening",
+        "version": 1,
+        "questions": [
+          {
+            "id": "opening",
+            "instructions": "What opens the film before we see the city?",
+            "options": [
+              "dew sliding along carved stone",
+              "a shadow crossing cloud tops",
+              "a bronze mechanism turning"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cameraMove",
+      "use": "cameraMove",
+      "version": "1",
+      "bind": {
+        "opening": "opening.opening",
+        "scaleCue": "scaleCue.scaleCue",
+        "layout": "layout.layout",
+        "cloudMotion": "cloudMotion.cloudMotion"
+      },
+      "after": [
+        "opening"
+      ],
+      "agent": {
+        "id": "interaction",
+        "version": "1"
+      },
+      "profile": {
+        "id": "cameraMove",
+        "version": 1,
+        "questions": [
+          {
+            "id": "cameraMove",
+            "instructions": "How do we travel into the reveal?",
+            "options": [
+              "rise vertically through mist",
+              "track a silhouette across a bridge",
+              "pull back from detail into open sky"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lens",
+      "use": "lens",
+      "version": "1",
+      "bind": {
+        "cameraMove": "cameraMove.cameraMove",
+        "layout": "layout.layout",
+        "landmark": "landmark.landmark"
+      },
+      "after": [
+        "cameraMove"
+      ],
+      "agent": {
+        "id": "art",
+        "version": "1"
+      },
+      "profile": {
+        "id": "lens",
+        "version": 1,
+        "questions": [
+          {
+            "id": "lens",
+            "instructions": "Which full-frame focal length best frames the reveal?",
+            "options": [
+              "18 mm",
+              "28 mm",
+              "50 mm"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "revealAction",
+      "use": "revealAction",
+      "version": "1",
+      "bind": {
+        "story": "story.story",
+        "landmark": "landmark.landmark",
+        "motif": "motif.motif",
+        "lighting": "lighting.lighting"
+      },
+      "after": [
+        "lens"
+      ],
+      "agent": {
+        "id": "interaction",
+        "version": "1"
+      },
+      "profile": {
+        "id": "revealAction",
+        "version": 1,
+        "questions": [
+          {
+            "id": "revealAction",
+            "instructions": "What visible action marks the climax?",
+            "options": [
+              "a bronze iris opens",
+              "a wave of light sweeps the facades",
+              "water pours from the sky gates"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "revealAt",
+      "use": "revealAt",
+      "version": "1",
+      "bind": {
+        "prompt": "input.prompt",
+        "opening": "opening.opening",
+        "cameraMove": "cameraMove.cameraMove",
+        "revealAction": "revealAction.revealAction",
+        "mood": "mood.mood"
+      },
+      "after": [
+        "revealAction"
+      ],
+      "agent": {
+        "id": "interaction",
+        "version": "1"
+      },
+      "profile": {
+        "id": "revealAt",
+        "version": 1,
+        "questions": [
+          {
+            "id": "revealAt",
+            "instructions": "When should the landmark become fully visible in this 60-second film?",
+            "options": [
+              "24 s",
+              "36 s",
+              "45 s"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "score",
+      "use": "score",
+      "version": "1",
+      "bind": {
+        "mood": "mood.mood",
+        "story": "story.story",
+        "revealAt": "revealAt.revealAt",
+        "revealAction": "revealAction.revealAction"
+      },
+      "after": [
+        "revealAt"
+      ],
+      "agent": {
+        "id": "craft",
+        "version": "1"
+      },
+      "profile": {
+        "id": "score",
+        "version": 1,
+        "questions": [
+          {
+            "id": "score",
+            "instructions": "Which score carries the emotional turn?",
+            "options": [
+              "low strings building to choir",
+              "breath flute over sparse drums",
+              "glass harmonics over a drone"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "soundCue",
+      "use": "soundCue",
+      "version": "1",
+      "bind": {
+        "score": "score.score",
+        "revealAction": "revealAction.revealAction",
+        "landmark": "landmark.landmark"
+      },
+      "after": [
+        "score"
+      ],
+      "agent": {
+        "id": "craft",
+        "version": "1"
+      },
+      "profile": {
+        "id": "soundCue",
+        "version": 1,
+        "questions": [
+          {
+            "id": "soundCue",
+            "instructions": "What sound punctuates the exact reveal?",
+            "options": [
+              "a single resonant bell",
+              "a deep mechanical rumble",
+              "a sudden drop to wind alone"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "closing",
+      "use": "closing",
+      "version": "1",
+      "bind": {
+        "story": "story.story",
+        "scaleCue": "scaleCue.scaleCue",
+        "revealAction": "revealAction.revealAction",
+        "mood": "mood.mood",
+        "layout": "layout.layout"
+      },
+      "after": [
+        "soundCue"
+      ],
+      "agent": {
+        "id": "craft",
+        "version": "1"
+      },
+      "profile": {
+        "id": "closing",
+        "version": 1,
+        "questions": [
+          {
+            "id": "closing",
+            "instructions": "Which final image resolves the event?",
+            "options": [
+              "a tiny figure framed by the awakened city",
+              "islands receding into cloud",
+              "sunlight reflected in a pilgrims eye"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transition",
+      "use": "transition",
+      "version": "1",
+      "bind": {
+        "closing": "closing.closing",
+        "soundCue": "soundCue.soundCue",
+        "score": "score.score",
+        "palette": "palette.palette",
+        "revealAt": "revealAt.revealAt"
+      },
+      "after": [
+        "closing"
+      ],
+      "agent": {
+        "id": "craft",
+        "version": "1"
+      },
+      "profile": {
+        "id": "transition",
+        "version": 1,
+        "questions": [
+          {
+            "id": "transition",
+            "instructions": "How should the last shot end?",
+            "options": [
+              "slow fade to black",
+              "cut to black on the last note",
+              "dissolve into white mist"
+            ],
+            "type": "choice"
+          }
+        ]
+      }
+    }
+  ],
+  "publish": {
+    "mood": "mood.mood",
+    "story": "story.story",
+    "landmark": "landmark.landmark",
+    "layout": "layout.layout",
+    "material": "material.material",
+    "motif": "motif.motif",
+    "scaleCue": "scaleCue.scaleCue",
+    "timeOfDay": "timeOfDay.timeOfDay",
+    "cloudMotion": "cloudMotion.cloudMotion",
+    "lighting": "lighting.lighting",
+    "palette": "palette.palette",
+    "opening": "opening.opening",
+    "cameraMove": "cameraMove.cameraMove",
+    "lens": "lens.lens",
+    "revealAction": "revealAction.revealAction",
+    "revealAt": "revealAt.revealAt",
+    "score": "score.score",
+    "soundCue": "soundCue.soundCue",
+    "closing": "closing.closing",
+    "transition": "transition.transition"
+  }
+}

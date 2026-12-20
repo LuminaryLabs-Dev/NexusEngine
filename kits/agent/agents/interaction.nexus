@@ -1,0 +1,38 @@
+{
+  "kind": "producer",
+  "id": "interaction",
+  "version": "1",
+  "agent": {
+    "instructions": "Plan motion and timing. Favor readable cause and effect across shots.",
+    "maxIterations": 2,
+    "maxModelCalls": 4
+  },
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "select",
+      "use": "planMotion",
+      "version": "1",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "review",
+      "use": "reviewChoice",
+      "version": "1",
+      "bind": {
+        "request": "input.request",
+        "candidate": "select.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "review.result"
+  }
+}

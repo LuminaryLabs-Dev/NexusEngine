@@ -1,0 +1,38 @@
+{
+  "kind": "producer",
+  "id": "art",
+  "version": "1",
+  "agent": {
+    "instructions": "Direct material, silhouette, light and camera choices for visual continuity.",
+    "maxIterations": 2,
+    "maxModelCalls": 4
+  },
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "select",
+      "use": "directArt",
+      "version": "1",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "review",
+      "use": "reviewChoice",
+      "version": "1",
+      "bind": {
+        "request": "input.request",
+        "candidate": "select.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "review.result"
+  }
+}

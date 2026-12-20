@@ -1,0 +1,38 @@
+{
+  "kind": "producer",
+  "id": "craft",
+  "version": "1",
+  "agent": {
+    "instructions": "Review the supplied choices for continuity and audience impact. Only judge supplied evidence.",
+    "maxIterations": 2,
+    "maxModelCalls": 4
+  },
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "select",
+      "use": "judgeFit",
+      "version": "1",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "review",
+      "use": "reviewChoice",
+      "version": "1",
+      "bind": {
+        "request": "input.request",
+        "candidate": "select.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "review.result"
+  }
+}

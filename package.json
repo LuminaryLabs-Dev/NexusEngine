@@ -885,6 +885,7 @@
     "RELEASE_0.0.5.md",
     "AUTHORING.md",
     "examples/authoring",
+    "examples/factories",
     "docs/BUILD-NATIVE-HOST.md",
     "kits",
     "docs/GRAPHICS-LANGUAGE.md",

@@ -3,28 +3,32 @@ import { createStateDigestService } from "../runtime/data/index.js";
 export function defineProducer(definition) {
   return structuredClone({ ...definition, kind: "producer" });
 }
-export function createFactoryService(resolve) {
+
+// Portable .nexus files hold the same declarative composition used by open.
+// All operations are still supplied by the host's resolver.
+export function parseProducerDocument(text) {
+  if (typeof text !== "string" || text.length > 2_000_000)
+    throw TypeError("Expected a bounded Nexus producer document");
+  const def = JSON.parse(text, (key, value) => {
+    if (["__proto__", "prototype", "constructor", "execute"].includes(key))
+      throw TypeError("Unsupported document field " + key);
+    return value;
+  });
+  if (def?.kind !== "producer" || !Array.isArray(def.steps))
+    throw TypeError("Nexus producer required");
+  return def;
+}
+export function createFactoryService(resolve, { resolveStep } = {}) {
   const digest = createStateDigestService();
-  // Portable .nexus files hold the same declarative composition used by open.
-  // All operations are still supplied by the host's resolver.
   function openDocument(text) {
-    if (typeof text !== "string" || text.length > 2_000_000)
-      throw TypeError("Expected a bounded Nexus producer document");
-    const def = JSON.parse(text, (key, value) => {
-      if (["__proto__", "prototype", "constructor", "execute"].includes(key))
-        throw TypeError("Unsupported document field " + key);
-      return value;
-    });
-    if (def?.kind !== "producer" || !Array.isArray(def.steps))
-      throw TypeError("Nexus producer required");
-    return open(def);
+    return open(parseProducerDocument(text));
   }
   function open(source) {
     const def = structuredClone(
       typeof source === "string" ? resolve(source) : source,
     );
     if (!def?.steps) throw Error("Producer sequence required");
-    const session = createComposition(def, resolve);
+    const session = createComposition(def, resolve, { resolveStep });
     const lock = digest.digest(session.identity).digest;
     async function produce(values, options) {
       const inputs = structuredClone(values);

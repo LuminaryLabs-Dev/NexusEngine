@@ -1,0 +1,38 @@
+{
+  "kind": "producer",
+  "id": "design",
+  "version": "1",
+  "agent": {
+    "instructions": "Plan a coherent spatial layout. Consider scale, hierarchy and sightlines.",
+    "maxIterations": 2,
+    "maxModelCalls": 4
+  },
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "select",
+      "use": "planLayout",
+      "version": "1",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "review",
+      "use": "reviewChoice",
+      "version": "1",
+      "bind": {
+        "request": "input.request",
+        "candidate": "select.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "review.result"
+  }
+}

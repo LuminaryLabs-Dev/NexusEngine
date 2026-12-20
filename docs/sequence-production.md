@@ -63,3 +63,39 @@ reproduction restore the snapshot, register the same operation with `replayOnly:
 and call `session.reproduce(receipt)`. Missing records then fail before inference.
 For fresh generation increment the definition's integer `revision` (default 1)
 and reopen the producer. Keep the old revision for replay.
+
+## Interchangeable agent producers
+
+Use the production host's `kit_factory` (also `production.factory`) with a writable workspace.
+A workflow step declares its existing `id`, `use`, `version`, `bind`, a Decision
+`profile` and an `agent` reference such as `{"id":"design","version":"1"}`.
+The profile owns the allowed answers and output names. Input ports default to
+strings. Supply a typed `inputs` map for other port types. A later step reads
+`direction.style` exactly like any other output. See `examples/factories/cinematic.nexus`.
+
+The optional step resolver passed to createFactoryService handles declared agent
+steps only. It selects trusted producers under kits/agent/agents. Basic selects
+once. Design, Art, Interaction and Craft run an internal selection and review
+sequence under Agent Loop. They may revise once using the original context and
+previous decision. These decision roles cannot edit source or certify artwork.
+The existing creative authoring runners handle authorized source changes separately.
+
+Set NEXUS_AGENT_ENDPOINT to the authorized OpenAI-compatible local base URL ending
+in /v1 and NEXUS_AGENT_MODEL to the model ID. The host supplies JSON-schema choice,
+probability and score classification. Defaults are 100 calls, 100000 tokens and
+30 minutes per production; the host may constrain maxModelCalls, maxTokens and
+maxWallTimeMs in budgets. The workflow cannot supply credentials or endpoints.
+
+From the installed Kit, use an existing workspace:
+```sh
+node src/cli.mjs --workspace /path/to/project --write kit_factory '{"runId":"sky-1","inputs":{"prompt":"A floating city at dawn"}}'
+```
+Omit file for the bundled example or give a workspace-relative .nexus path.
+Use basic:true with a distinct runId for a baseline. Repeat identical inputs and
+runId to resume. The workspace journal retains decisions and loop checkpoints.
+Re-enter interrupted passes from retained judgments; unresolved in-flight calls
+block until reconciled. For a host interruption first inspect the pending request
+with kit_status and follow kit_recover. Never discard an uncertain inference to
+retry it. Use replay:true with the original inputs and model for offline replay.
+Changed instructions, documents, selection, provider or versions require a new
+runId. Output includes fields, trace, receipt, journal file, usage and role summary.

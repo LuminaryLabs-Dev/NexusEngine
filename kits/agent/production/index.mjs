@@ -21,6 +21,7 @@ import { createEngine } from 'nexusengine';
 export {createCreativeAuthoringRunner} from './authoring-harnesses/index.mjs';
 const CREATIVE_KITS=Object.freeze({design:createAuthoringDesignKit,art:createAuthoringArtKit,interaction:createAuthoringInteractionKit,craft:createAuthoringCraftKit});
 import { createAgentKit } from 'nexusengine/domains/agent';
+import { runFactory } from './factory.mjs';
 import { createProductionStorage } from './storage.mjs';
 import {createGoalProductionWorkers} from './worker.mjs';
 export {createGoalProductionWorkers} from './worker.mjs';
@@ -40,6 +41,9 @@ const object = { type: 'object', additionalProperties: true };
 export const TOOL_DEFINITIONS = [
   ['kit_status', 'Read bound revision, project state, sessions and asset readiness.', schema()],
   ['kit_discover', 'Discover current typed Authoring operations, schemas, import/export formats and build targets.', schema()],
+  ['kit_factory', 'Run or replay a workspace agent producer or the bundled cinematic.nexus.', schema({
+    runId: string, inputs: object, file: string, basic: {type:'boolean'}, replay: {type:'boolean'}
+  }, ['runId','inputs']), true],
   ['kit_recipes', 'List reusable native authoring recipes and stages.', schema()],
   ['kit_look', 'Render a canonical GLB from six fixed views at requested pose times. Writes evidence only; appearance requires review.', schema({assemblyId:string,destination:string,times:{type:'array',minItems:1,maxItems:8,items:{type:'number',minimum:0,maximum:3600}},mode:{enum:['surface','wireframe','normals']},focus:{type:'array',maxItems:20,items:string},view:{enum:['front','back','right','left','top','oblique']},camera:object,selection:object},['assemblyId','destination']),true],
   ['kit_inspect_geometry','Inspect bounded native mesh topology, face normals, element IDs and placement metadata.',schema({meshId:string,offset:{type:'integer',minimum:0},limit:{type:'integer',minimum:1,maximum:100}},['meshId'])],
@@ -134,7 +138,7 @@ export async function createEngineProductionHost({ workspace, writable = false, 
     try { sequence=Math.max(sequence,storage.read('sequence.json').sequence); } catch(error){if(error.code!=='ENOENT')throw error;}
     // Hydration never republishes historical executions.
     await engine.n.runtime.commitOperation();
-    let commitFailure = null;
+    let commitFailure = null, activeSignal;
 
     engine.n.asset.registerProvider({ id: 'nexus-engine-kit.files', async load(request) {
       const source = request.asset?.source ?? request.source;
@@ -150,8 +154,9 @@ export async function createEngineProductionHost({ workspace, writable = false, 
           sessions: workflows.sessions(), tasks: workflows.taskIds(), receipts: receipts.size,
           diagnostics:{runtime:engine.n.runtime.operationDiagnostics(),ledger:engine.n.agent.executionDiagnostics(),receipts:receipts.diagnostics(),history:project.historyDiagnostics()},
           assets: Object.values(engine.n.asset.getSnapshot().assets).map(a => ({ id: a.id, status: engine.n.asset.getStatus(a.id) })) };
-        case 'kit_discover': return { engineRevision: ENGINE_REVISION, tools: project.tools(), kinds: project.kinds(),
+        case 'kit_discover': return { factory: {tool:'kit_factory',example:'cinematic.nexus',agents:['basic','design','art','interaction','craft']}, engineRevision: ENGINE_REVISION, tools: project.tools(), kinds: project.kinds(),
           imports: engine.n.authoringImport.formats(), exports: engine.n.authoringExport.formats(), targets: build.listTargets(), modelingHelp:MODELING_HELP, workflows:workflows.discover(), interactionLimits:workflows.limits, connection:{schema:"nexusengine.agent-connection/1",agentId,transport:["programmatic","mcp","cli"],receiptMode:"durable-reference",budgets:{maxInputBytes:8*1024*1024,...budgets}} };
+        case 'kit_factory': return runFactory({input, storage, inside, budgets, signal:activeSignal});
         case 'kit_recipes': return {recipes:AUTHORING_RECIPES,implementation:'nexusengine/kits/agent/production/recipes',guide:'skills/nexus-engine-kit/routes/expert-authoring.md'};
         case 'kit_inspect_geometry': return inspectGeometry(engine,input);
         case 'kit_select_geometry': return selectGeometry(engine,input);
@@ -260,6 +265,7 @@ export async function createEngineProductionHost({ workspace, writable = false, 
         engine.n.agent.observe(agentId, { requestId, action: name, source: before });
         engine.n.agent.proposeAction(agentId, { id: requestId, action: name, payload: { requestId } });
         try {
+          activeSignal = signal;
           const envelope = await engine.n.mcp.callTool(name, args);
           const result = envelope.structuredContent ?? envelope.content;
           const value = {...receipt(requestId, name, result, before, project.context()),agentId};
