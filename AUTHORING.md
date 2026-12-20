@@ -1,8 +1,10 @@
 # Authoring
 
 `n:authoring` owns editable source for scripts, agents and editing applications.
-Its 19 kits install together through `createAuthoringDomain()`. Project is the
-single document authority; the other kits register typed source and operations.
+`createAuthoringDomain()` installs 41 of the 46 public kits. Design, Art,
+Interaction, Craft and Agent are opt-in. The default domain registers 18
+source kinds and 80 project commands. Project owns editable documents.
+The other kits register source types, operations and services.
 Use this guide to start editing. The general Engine README remains the runtime
 entry point.
 
@@ -70,8 +72,8 @@ const savedSource = project.getSnapshot();
 
 The same workflow is executable in `examples/authoring/first-edit.mjs`. Pure Core
 scripts need no window or background process. An application host is needed for
-persistence, transport, background jobs and preview. Documents do not start a
-second runtime.
+persistence, transport, background jobs and interactive rendering.
+Transaction previews run in Core and leave the project unchanged.
 
 ## Discover paths, kits and commands
 
@@ -81,13 +83,22 @@ engine.n.api("authoringMesh");       // installed API metadata and owner
 project.kinds();                     // installed source schemas
 project.tools();                     // commands, paths, inputs, effects and limits
 project.tools().filter(tool => tool.domainPath === "n:authoring:mesh");
+project.helpers();                   // selected direct APIs and option schemas
+const primitive = project.tools().find(tool => tool.id === "mesh.primitive");
+const shapes = primitive.inputSchema.properties.parameters.oneOf;
+const boxInputs = shapes.find(s => s.properties.type.enum.includes("box"));
+console.log(boxInputs.properties, primitive.capabilities);
 ```
 
 Commands are addressed by their discovered operation ID and carry their owning
 Domain path. API aliases such as `engine.n.authoringMesh` are registered by the
 same manifests. Do not turn a path into a private filesystem import. All public
 factory subpaths are under `nexusengine/domains/authoring`; the generated catalog
-contains their exact mappings.
+contains their exact mappings. The generated inventory in
+`docs/generated/AUTHORING-CAPABILITIES.json`
+marks each kit with `installedByDefault`. Query the running installation for
+current commands. The production host exposes `tools` and `helpers` through
+`kit_discover`. A host may filter commands or restrict writes.
 
 `tools()` includes an input schema, accepted field list, profile, document reads
 and writes, cancellation boundary, common errors and receipt schema. Complex
@@ -136,12 +147,12 @@ transport delivery alone does not establish valid geometry or visual quality.
 ## Automatically discovered capability ledger
 
 `project.tools()` discovers every registered command and exposes capability
-metadata without changing operation IDs or parameter schemas. The existing
+metadata and the current operation-specific input schema. The existing
 `npm run authoring:generate` catalogue includes an additive `ledger` section;
 `npm run authoring:check` detects source or registration drift. Ownership comes
 from manifests; parameters and selectors reference the installed tool schemas.
 Mesh topology profiles are generated from the schema's operation enum. Modifier
-support metadata is declared beside its existing service. Unannotated tools stay
+support metadata is declared beside its existing service. All built-in commands describe their scope and limits. Unannotated extensions stay
 discoverable with `support: undeclared`; no generic claim of unlimited support is
 inferred. Studio bindings and export fidelity remain unknown unless separately
 established. Proposed tools are outside this executable catalogue.
@@ -181,7 +192,7 @@ system with a minimal client; it does not claim Blender feature parity.
 | Root / Project | Contract, schema registration, documents, discovery, transactions, previews, receipts, history, snapshots, recovery | One Project writer; portable source only |
 | `workspace` | Open document references, active document, named view references, mode and tool; open/close/set/delete | Closing a view never deletes its source; no new root Workspace domain |
 | `editing` | Vertex/edge/face selection; assembly-instance selection; add/remove/toggle, expand/contract, connected, quad loops/rings | Selected elements and objects must remain valid after a transaction |
-| `mesh` | Box, plane/grid, circle/disc, cylinder/cone, sphere, torus; translation, quaternion rotation, scale, pivot, coordinate frame, proportional falloff | 100,000 vertices / 200,000 faces; finite coordinates within ±1e12; Y-up source |
+| `mesh` | Box, plane/grid, circle/disc, cylinder/cone, sphere, torus, loft, branch plate, translation, quaternion rotation, scale, pivot, coordinate frame, proportional falloff | 100,000 vertices / 200,000 faces; finite coordinates within ±1e12; Y-up source |
 | `mesh` topology | Delete, extract, duplicate, split, triangulate, explicit weld, fill, extrude, inset, edge subdivision, bridge, loop cut, knife chord, dissolve, convex bevel | Details below; attribute preservation or explicit rejection |
 | `curve` | Polyline/cubic Bézier points, adaptive evaluation, parallel-transport tube sweep, caps and closed sweeps | Up to 10,000 controls / 100,000 evaluated samples; 180-degree cusps reject |
 | `modifier` | Ordered enabled stacks; mirror, array, Catmull–Clark subdivision, solidify, smooth, shrinkwrap, twist/taper/bend, Boolean, decimation, remesh; reorder/remove/apply | Evaluated output is separate until an atomic Apply |
@@ -195,7 +206,7 @@ system with a minimal client; it does not claim Blender feature parity.
 | `skin` | Explicit bind matrices, inverse-distance-to-segment binding and diffusion; normalized weights, locked influences, brush painting, smoothing, mirroring and LBS evaluation | 1–32 source influences; topology/rest changes require a same-transaction rebind/remap |
 | `animation` | Seconds-based clips, STEP/LINEAR/CUBICSPLINE TRS tracks, quaternion interpolation, key editing, poses, relative shape keys, clip arrangements | Later arrangement entries override the same property; no implicit timeline clock |
 | `animation` conversion | Explicit one-to-one rest-aligned retarget; constraint bake; common-timeline morph bake | Checks interval quarter/midpoints against 0.001 source-unit, 0.1-degree and 0.0001 scale tolerances; this is sampled evidence, not a continuous mathematical bound |
-| `assembly` | Shared assets, nested transforms, collections, visibility/export flags, variants, cameras/lights, instance duplicate/remove/update, surface scatter | Static scatter prototypes, area-weighted seeded placement, density mask, normal alignment, spacing, scale/orientation variation |
+| `assembly` | Shared assets, nested transforms, collections, visibility/export flags, variants, cameras/lights, instance duplicate/remove/update, surface scatter, static bounds and coincident mesh inspection | Static scatter prototypes, area-weighted seeded placement, density mask, normal alignment, spacing, scale/orientation variation |
 | `domain-composition` | Discover trusted Core registry, author/validate trees, add/remove nodes, plan composition | Reuses public Composition contracts; no remote code execution |
 | `sequence` | Source definitions with Before/During/After, bounded steps and named operation arrays; current Runtime execution integration | Finite Linear manual advancement; no automatic agent planning loop |
 | `publishing` | Immutable evaluated packet, source hashes/revisions, object/asset/presentation descriptors, geometry, PBR images, rigs/skins/clips/shapes, dependency closure, bounded cache | External adapters encode files; four influences by default, explicit measured reduction if requested |
@@ -227,13 +238,39 @@ source reject incompatible topology changes until explicitly rebuilt together.
 
 ### Section modeling and metric projection
 
+Choose the matching `oneOf` branch in the parameters schema. Remove unrelated
+fields from older calls. For example, use `radius` for a sphere or cylinder.
+Passing `size` to these shapes now fails instead of silently using a default.
+For a box, `width`, `height` and `depth` override `size` independently along
+X, Y and Z. A sphere or torus accepts an optional overall Y height. Keep
+topology and modifier parameters specific to the selected operation too.
+Replacing an existing modifier entry preserves its stack position.
+
 Use `mesh.primitive` with `type: "loft"` and `sections` containing matching
 ordered XYZ rings. The first and last rings must be planar for caps. A
 `closed` profile joins the final ring to the first and leaves the bore open.
 Open profiles accept `bevel` from 0 to 0.45 as a fractional end chamfer.
 The `branchPlate` primitive builds one connected web with 2–64 straight
 branches. Width, height, depth, web fraction and gap fraction are configurable.
-Both forms are generated before UV or other attributes are attached.
+Branch plate width and height span X and Z. Depth runs along Y.
+Generated lofts reject zero signed volume and reverse inward winding before
+attributes are attached. This check cannot rule out self-intersections.
+Existing assets retain their original geometry.
+
+### Direct authoring helpers
+
+`project.helpers()` lists related read-only APIs. Each entry describes its
+signature, options, result and related command. Call the method on
+`engine.n[helper.api]` in trusted code. A helper ID cannot be passed to
+`project.execute()`. Preview any proposed changes with registered commands.
+
+`engine.n.authoringAssembly.inspect(id, {variantId})` reports world bounds
+in meters, coincident static instances and local signed volumes for closed
+meshes. The options object is optional. It compares complete, exactly equal
+triangle surfaces after parent transforms, ignoring materials and winding.
+A match may be intentional. Near matches or different triangulations can
+escape detection. Nodes with skin, rig, shape or animation bindings appear
+under `excluded`. Inspection stops above two million triangles.
 
 The installed Mesh API also exposes `loftSections({rings})`, `branchPlate`
 and `fitSurface(child, parent, {maxDistance, clearance})`. Fit samples the
@@ -253,7 +290,9 @@ result for intersections and preserve intentional gaps separately.
 
 Pass the effective XYZ `instanceScale` to `uv.project` parameters or
 `authoringUV.inspect(mesh, {instanceScale})` for a flat scaled instance.
-Without it the operations use document space. Face projection targets
+Without it the operations use document space. UV projection applies `scale`
+to both coordinates after seam correction. Omit `axis` for face projection.
+Only toroidal projection accepts `majorRadius`. Face projection targets
 repeating surface tiles. Use packed islands for unique masks. Validate
 each transformed instance after export, especially with nested transforms.
 

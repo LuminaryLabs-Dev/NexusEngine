@@ -4,9 +4,9 @@ Generated from Domain manifest v2 and the production source inventory. Null comp
 
 Registry SHA-256: `8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86`
 
-- Source modules: 2120
+- Source modules: 2123
 - Manifest-proven public atoms: 648
-- Manifest-owned internal modules: 1375
+- Manifest-owned internal modules: 1378
 - Root contract modules: 32
 - Optional provider modules: 65
 - Unreviewed modules: 0
@@ -147,6 +147,7 @@ Registry SHA-256: `8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1
 | `src/core-domains/authoring/art/kits/authoring-art-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/art/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/assembly/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/assembly/inspection.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/assembly/scatter.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -167,6 +168,7 @@ Registry SHA-256: `8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1
 | `src/core-domains/authoring/code/services.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/code/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/contracts/capabilities.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/contracts/command-profiles.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/contracts/creative-harness.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/contracts/harness.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/contracts/io-kit.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -252,6 +254,7 @@ Registry SHA-256: `8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1
 | `src/core-domains/authoring/mesh/kits/authoring-mesh-document-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/primitives.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/services.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/mesh/solid.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/surface-query.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/topology.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |

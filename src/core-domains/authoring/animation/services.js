@@ -283,8 +283,10 @@ export function retargetAuthoringClip(
   source,
   target,
   mapping,
-  { scale = 1, sampleRate = 30 } = {},
+  options = {},
 ) {
+  requireFields(options, ["scale", "sampleRate"], "retargetAuthoringClip");
+  const { scale = 1, sampleRate = 30 } = options;
   requireNumber(scale, "translation scale", 1e-6, 1e6);
   requireInteger(sampleRate, "sample rate", 1, 240);
   const src = new Map(source.bones.map((b) => [b.id, b])),

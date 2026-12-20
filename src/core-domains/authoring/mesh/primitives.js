@@ -1,3 +1,5 @@
+import { signedMeshVolume } from "./solid.js";
+import { primitiveFields } from "../contracts/tool-schema.js";
 import { normalizeAuthoringMesh, createAuthoringCube } from "./geometry.js";
 import {
   authoringError as error,
@@ -7,40 +9,37 @@ import {
 } from "../contracts/value.js";
 const tau = 2 * Math.PI;
 export function createAuthoringPrimitive(input) {
-  if (input?.type === "loft") {
-    requireFields(input, ["type", "sections", "closed", "bevel"], "loft");
+  const type = input?.type;
+  const fields = typeof type === "string" && primitiveFields(type);
+  if (!fields)
+    throw error("AUTHORING_UNSUPPORTED_PRIMITIVE", "Unknown primitive type.");
+  requireFields(input, fields, type);
+  if (Object.values(input).includes(null))
+    throw error("AUTHORING_INVALID_INPUT", "Primitive fields cannot be null.");
+  if (type === "loft")
     return loftSections({
       rings: input.sections,
       closed: input.closed,
       bevel: input.bevel,
     });
+  if (type === "branchPlate") {
+    const { type: shape, ...options } = input;
+    return branchPlate(options);
   }
-  if (input?.type === "branchPlate") {
-    requireFields(
-      input,
-      ["type", "width", "height", "depth", "web", "count", "gap"],
-      "branch plate",
+  if (type === "box") {
+    const size = requireNumber(input.size ?? 2, "size", 1e-6, 1e9);
+    const axes = ["width", "height", "depth"].map((key) =>
+      requireNumber(input[key] ?? size, key, 1e-6, 1e9),
     );
-    return branchPlate(input);
+    const cube = createAuthoringCube({ size: 1 });
+    return normalizeAuthoringMesh({
+      ...cube,
+      vertices: cube.vertices.map((v) => ({
+        ...v,
+        position: v.position.map((n, i) => n * axes[i]),
+      })),
+    });
   }
-  requireFields(
-    input,
-    [
-      "type",
-      "size",
-      "radius",
-      "minorRadius",
-      "height",
-      "segments",
-      "rings",
-      "widthSegments",
-      "depthSegments",
-      "topRadius",
-    ],
-    "primitive",
-  );
-  const { type } = input;
-  if (type === "box") return createAuthoringCube({ size: input.size });
   const vertices = [],
     faces = [];
   const vertex = (p) => {
@@ -53,6 +52,11 @@ export function createAuthoringPrimitive(input) {
   const radius = requireNumber(input.radius ?? 1, "radius", 1e-6, 1e9);
   const segments = requireInteger(input.segments ?? 32, "segments", 3, 512);
   const rings = requireInteger(input.rings ?? 16, "rings", 3, 512);
+  if (
+    (type === "torus" && rings * segments > 100000) ||
+    (type === "sphere" && (rings - 1) * segments + 2 > 100000)
+  )
+    throw error("AUTHORING_MESH_BUDGET", "Primitive exceeds 100000 vertices.");
   if (type === "plane" || type === "grid") {
     const x = requireInteger(input.widthSegments ?? 1, "widthSegments", 1, 512),
       z = requireInteger(input.depthSegments ?? 1, "depthSegments", 1, 512);
@@ -172,12 +176,22 @@ export function createAuthoringPrimitive(input) {
       "AUTHORING_UNSUPPORTED_PRIMITIVE",
       `Unknown primitive ${type}.`,
     );
+  if ((type === "sphere" || type === "torus") && input.height !== undefined) {
+    const height = requireNumber(input.height, "height", 1e-6, 1e9);
+    const half = vertices.reduce(
+      (max, v) => Math.max(max, Math.abs(v.position[1])),
+      0,
+    );
+    for (const v of vertices) v.position[1] *= height / (2 * half);
+  }
   return normalizeAuthoringMesh({ vertices, faces, attributes: [] });
 }
 
 // Rings are ordered in XZ, looking down the Y axis. A closed profile
 // connects the last section to the first, leaving the bore open.
-export function loftSections({ rings, closed = false, bevel = 0 }) {
+export function loftSections(options = {}) {
+  requireFields(options, ["rings", "closed", "bevel"], "loftSections");
+  const { rings, closed = false, bevel = 0 } = options;
   if (!Array.isArray(rings) || rings.length < 2 || typeof closed !== "boolean")
     throw error("AUTHORING_INVALID_INPUT", "Two or more rings required.");
   const n = rings[0]?.length;
@@ -234,18 +248,29 @@ export function loftSections({ rings, closed = false, bevel = 0 }) {
       face([a, c, d]);
       face([a, d, b]);
     }
+  // Only generated geometry has no authored corner attributes to reorder.
+  const volume = signedMeshVolume({ vertices, faces });
+  if (!Number.isFinite(volume) || volume === 0)
+    throw error("AUTHORING_INVALID_INPUT", "Loft must enclose nonzero volume.");
+  if (volume < 0) for (const f of faces) f.vertices.reverse();
   return normalizeAuthoringMesh({ vertices, faces, attributes: [] });
 }
 
 // A planar branched plate, made as one connected solid with a common web.
-export function branchPlate({
-  count = 2,
-  width = 1,
-  depth = 0.1,
-  height = 1,
-  web = 0.35,
-  gap = 0.4,
-} = {}) {
+export function branchPlate(options = {}) {
+  requireFields(
+    options,
+    ["count", "width", "depth", "height", "web", "gap"],
+    "branchPlate",
+  );
+  const {
+    count = 2,
+    width = 1,
+    depth = 0.1,
+    height = 1,
+    web = 0.35,
+    gap = 0.4,
+  } = options;
   requireInteger(count, "branches", 2, 64);
   for (const x of [width, depth, height]) requireNumber(x, "extent", 1e-5, 1e6);
   requireNumber(web, "web fraction", 0.01, 0.99);

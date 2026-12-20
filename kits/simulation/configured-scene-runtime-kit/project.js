@@ -443,7 +443,11 @@ export class SceneProject {
         id: "mesh.primitive",
         args: {
           id: meshId,
-          parameters: { type, size: 1, radius: 0.5, height: 1 },
+          parameters: ["box", "grid", "plane"].includes(type)
+            ? { type, size: 1 }
+            : ["cylinder", "cone"].includes(type)
+              ? { type, radius: 0.5, height: 1 }
+              : { type, radius: 0.5 },
         },
       });
     }

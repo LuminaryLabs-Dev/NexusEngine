@@ -2,6 +2,7 @@ import { inspectUVTriangleOverlap, triangleUVStretch } from "./diagnostics.js";
 import { serviceRegistrar, typedDocument } from "../contracts/services.js";
 import {
   authoringError as error,
+  requireFields,
   requireInteger,
   requireNumber,
 } from "../contracts/value.js";
@@ -34,17 +35,28 @@ function metricPositions(mesh, scale = [1, 1, 1]) {
     mesh.vertices.map((v) => [v.id, v.position.map((x, i) => x * scale[i])]),
   );
 }
-export function projectAuthoringUV(
-  input,
-  {
+export function projectAuthoringUV(input, options = {}) {
+  requireFields(
+    options,
+    ["method", "axis", "scale", "majorRadius", "instanceScale"],
+    "projectAuthoringUV",
+  );
+  const {
     method = "planar",
     axis = 1,
     scale = 1,
     majorRadius = 1,
     instanceScale,
-  } = {},
-) {
+  } = options;
   const mesh = normalizeAuthoringMesh(input);
+  if (
+    (method === "face" && options.axis !== undefined) ||
+    (method !== "toroidal" && options.majorRadius !== undefined)
+  )
+    throw error(
+      "AUTHORING_INVALID_INPUT",
+      "Projection option is incompatible with the selected method.",
+    );
   requireInteger(axis, "axis", 0, 2);
   requireNumber(scale, "scale", 1e-9, 1e9);
   if (
@@ -65,10 +77,9 @@ export function projectAuthoringUV(
     const points = face.vertices.map((id) => vertices.get(id)),
       coordinates = points.map((p) => {
         const q = p.filter((_, i) => i !== faceAxis);
-        if (method === "planar" || method === "face")
-          return [q[0] * scale, q[1] * scale];
+        if (method === "planar" || method === "face") return q;
         const u = Math.atan2(q[1], q[0]) / (2 * Math.PI) + 0.5;
-        if (method === "cylindrical") return [u, p[axis] * scale];
+        if (method === "cylindrical") return [u, p[axis]];
         if (method === "toroidal")
           return [
             u,
@@ -101,7 +112,10 @@ export function projectAuthoringUV(
         0.5
     )
       for (const p of coordinates) if (p[1] < 0.5) p[1] += 1;
-    face.corners.forEach((id, i) => (values[id] = coordinates[i]));
+    face.corners.forEach(
+      (id, i) =>
+        (values[id] = coordinates[i].map((component) => component * scale)),
+    );
   }
   return setAttribute(mesh, { id: "uv0", domain: "corner", arity: 2, values });
 }
@@ -145,13 +159,18 @@ export function authoringUVIslands(input) {
     }
   return islands;
 }
-export function packAuthoringUV(
-  input,
-  { resolution = 1024, padding = 4, separateFaces = false } = {},
-) {
+export function packAuthoringUV(input, options = {}) {
+  requireFields(
+    options,
+    ["resolution", "padding", "separateFaces"],
+    "packAuthoringUV",
+  );
+  const { resolution = 1024, padding = 4, separateFaces = false } = options;
   const mesh = normalizeAuthoringMesh(input),
     uv = mesh.attributes.find((a) => a.id === "uv0" && a.domain === "corner");
   if (!uv) throw error("AUTHORING_UV_MISSING", "UVs required.");
+  if (typeof separateFaces !== "boolean")
+    throw error("AUTHORING_INVALID_INPUT", "Expected a boolean separateFaces.");
   requireInteger(resolution, "resolution", 16, 8192);
   requireInteger(padding, "padding", 1, 128);
   const islands = separateFaces
@@ -188,16 +207,19 @@ export function packAuthoringUV(
   });
   return setAttribute(mesh, { ...uv, values });
 }
-export function transformAuthoringUV(
-  input,
-  {
+export function transformAuthoringUV(input, options = {}) {
+  requireFields(
+    options,
+    ["faces", "translation", "scale", "rotation", "pivot"],
+    "transformAuthoringUV",
+  );
+  const {
     faces,
     translation = [0, 0],
     scale = [1, 1],
     rotation = 0,
     pivot = [0, 0],
-  } = {},
-) {
+  } = options;
   const mesh = normalizeAuthoringMesh(input),
     uv = mesh.attributes.find((a) => a.id === "uv0" && a.domain === "corner");
   if (!uv) throw error("AUTHORING_UV_MISSING", "UVs required.");
@@ -209,6 +231,11 @@ export function transformAuthoringUV(
   requireNumber(rotation, "rotation");
   if (scale.some((n) => Math.abs(n) < 1e-9))
     throw error("AUTHORING_UV_DEGENERATE", "Singular UV scale.");
+  if (
+    faces !== undefined &&
+    (!Array.isArray(faces) || new Set(faces).size !== faces.length)
+  )
+    throw error("AUTHORING_INVALID_INPUT", "Expected distinct face IDs.");
   const selected = new Set(faces ?? mesh.faces.map((f) => f.id));
   if ([...selected].some((id) => !mesh.faces.some((f) => f.id === id)))
     throw error("AUTHORING_ELEMENT_MISSING", "Unknown UV face.");
@@ -227,7 +254,9 @@ export function transformAuthoringUV(
       }
   return setAttribute(mesh, { ...uv, values });
 }
-export function inspectAuthoringUV(input, { instanceScale } = {}) {
+export function inspectAuthoringUV(input, options = {}) {
+  requireFields(options, ["instanceScale"], "inspectAuthoringUV");
+  const { instanceScale } = options;
   const mesh = normalizeAuthoringMesh(input),
     uv = mesh.attributes.find((a) => a.id === "uv0"),
     positions = metricPositions(mesh, instanceScale),
@@ -293,17 +322,18 @@ export function installAuthoringUVServices(project) {
     project: projectAuthoringUV,
     pack: packAuthoringUV,
     transform: transformAuthoringUV,
-    unwrap: (m, a) =>
-      packAuthoringUV(
-        projectAuthoringUV(m, {
-          method: "face",
-          instanceScale: a?.instanceScale,
-        }),
-        {
-          ...a,
-          separateFaces: true,
-        },
-      ),
+    unwrap: (m, options = {}) => {
+      requireFields(
+        options,
+        ["instanceScale", "resolution", "padding"],
+        "uv.unwrap",
+      );
+      const { instanceScale, resolution, padding } = options;
+      return packAuthoringUV(
+        projectAuthoringUV(m, { method: "face", instanceScale }),
+        { resolution, padding, separateFaces: true },
+      );
+    },
   }))
     register(name, ["id", "expectedRevision", "parameters"], (tx, a) => {
       const d = typedDocument(tx, a.id, "mesh", a.expectedRevision);
@@ -315,7 +345,7 @@ export function installAuthoringUVServices(project) {
     });
   register("seams", ["id", "expectedRevision", "edges"], (tx, a) => {
     const d = typedDocument(tx, a.id, "mesh", a.expectedRevision);
-    if (!Array.isArray(a.edges))
+    if (!Array.isArray(a.edges) || new Set(a.edges).size !== a.edges.length)
       throw error("AUTHORING_INVALID_INPUT", "Edges required.");
     tx.put(
       {

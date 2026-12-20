@@ -171,18 +171,18 @@ function normalizedInfluences(values) {
   const sum = entries.reduce((n, [, w]) => n + w, 0);
   return entries.map(([boneId, w]) => ({ boneId, weight: w / sum }));
 }
-export function bindAuthoringSkin(
-  meshId,
-  mesh,
-  rigId,
-  rig,
-  {
+export function bindAuthoringSkin(meshId, mesh, rigId, rig, options = {}) {
+  requireFields(
+    options,
+    ["power", "smoothing", "maxInfluences", "meshBindMatrix"],
+    "bindAuthoringSkin",
+  );
+  const {
     power = 2,
     smoothing = 2,
     maxInfluences = 4,
     meshBindMatrix = identityMatrix(),
-  } = {},
-) {
+  } = options;
   requireNumber(power, "distance power", 1, 8);
   requireInteger(smoothing, "smoothing passes", 0, 16);
   requireInteger(maxInfluences, "influences", 1, 32);
@@ -306,11 +306,13 @@ export function editAuthoringWeights(input, changes) {
   }
   return normalizeAuthoringSkin(skin);
 }
-export function smoothAuthoringWeights(
-  input,
-  mesh,
-  { vertices = null, iterations = 1, factor = 0.5 } = {},
-) {
+export function smoothAuthoringWeights(input, mesh, options = {}) {
+  requireFields(
+    options,
+    ["vertices", "iterations", "factor"],
+    "smoothAuthoringWeights",
+  );
+  const { vertices = null, iterations = 1, factor = 0.5 } = options;
   let skin = normalizeAuthoringSkin(input);
   requireInteger(iterations, "weight smoothing passes", 1, 32);
   requireNumber(factor, "smoothing factor", 0, 1);
@@ -346,11 +348,13 @@ export function smoothAuthoringWeights(
   }
   return skin;
 }
-export function mirrorAuthoringWeights(
-  input,
-  mesh,
-  { axis = 0, direction = 1, tolerance = 1e-5, boneMap } = {},
-) {
+export function mirrorAuthoringWeights(input, mesh, options = {}) {
+  requireFields(
+    options,
+    ["axis", "direction", "tolerance", "boneMap"],
+    "mirrorAuthoringWeights",
+  );
+  const { axis = 0, direction = 1, tolerance = 1e-5, boneMap } = options;
   const skin = normalizeAuthoringSkin(input);
   requireInteger(axis, "mirror axis", 0, 2);
   if (![1, -1].includes(direction))

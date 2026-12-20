@@ -16,7 +16,8 @@ const p = engine.n.authoringProject;
  const bevel=ledger.capabilities.find(c=>c.id==='mesh.topology#bevel');
  assert.equal(bevel.selector.value,'bevel');
  assert.ok(bevel.limitations.some(x=>x.includes('convex')));
- assert.equal(ledger.capabilities.find(c=>c.id==='mesh.cube').support,'undeclared');
+ assert.ok(ledger.capabilities.every(c=>c.support==='declared' && c.description && c.limitations.length));
+ assert.ok(commands.every(c=>c.inputSchema.required.every(k=>Object.hasOwn(c.inputSchema.properties,k))));
  const types=commands.find(c=>c.id==='mesh.topology').inputSchema.properties.parameters.properties.operation.enum;
  assert.deepEqual(ledger.capabilities.filter(c=>c.operationId==='mesh.topology').map(c=>c.selector.value).sort(),[...types].sort());
  const evidence={capabilityId:bevel.id,profileVersion:bevel.version,contractHash:bevel.contractHash,
@@ -39,7 +40,7 @@ const p = engine.n.authoringProject;
  assert.throws(()=>p.registerOperation({...definition,capabilities:[{id:'mesh.cube',version:1,description:'Duplicate identity',limitations:[],verifierRefs:[]}]}),{code:'AUTHORING_CAPABILITY_CONFLICT'});
  assert.equal(p.tools().length,toolCount);
  p.registerOperation(definition);
- assert.ok(build([],{commands:p.tools()}).capabilities.some(c=>c.id==='mesh.ledger-probe'));
+ assert.ok(build([],{commands:p.tools()}).capabilities.some(c=>c.id==='mesh.ledger-probe' && c.support==='undeclared'));
  assert.equal(calls,0);assert.deepEqual(p.getSnapshot(),before);
  console.log('Authoring ledger automatic discovery, schema selectors, evidence freshness and no-authority checks passed');
 }

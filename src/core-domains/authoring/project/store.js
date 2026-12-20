@@ -1,6 +1,8 @@
+import { nativeOperationProfile } from "../contracts/command-profiles.js";
 import {
   authoringToolInputSchema,
   authoringToolOwnership,
+  relatedAuthoringHelpers,
 } from "../contracts/tool-schema.js";
 import {normalizeAuthoringCapabilities} from '../contracts/capabilities.js';
 import {
@@ -682,15 +684,17 @@ export function createAuthoringProjectStore({
           `Operation ${definition.id} already registered.`,
         );
       const { execute, ...metadata } = definition;
-      metadata.inputSchema = authoringToolInputSchema(
+      metadata.inputSchema = definition.inputSchema ?? authoringToolInputSchema(
         definition.id,
         definition.parameters?.fields ?? [],
       );
-      metadata.effects = authoringToolOwnership(definition.id);
-      metadata.documentation = "AUTHORING.md#capability-profiles";
+      metadata.effects = authoringToolOwnership(definition.id, definition.effects);
+      metadata.documentation = definition.documentation ?? "AUTHORING.md#capability-profiles";
+      const related = relatedAuthoringHelpers(definition.id);
+      if (related.length) metadata.helpers = related;
       metadata.validation =
         "Project.preview validates typed schemas, limits, references and the complete prospective state before commit.";
-      metadata.capabilities = normalizeAuthoringCapabilities(definition.capabilities, metadata);
+      metadata.capabilities = normalizeAuthoringCapabilities(definition.capabilities ?? nativeOperationProfile(definition.id), metadata);
       const existingCapabilities = new Set([...operations.values()].flatMap(op=>op.capabilities.map(c=>c.id)));
       if(metadata.capabilities.some(c=>existingCapabilities.has(c.id))) throw error('AUTHORING_CAPABILITY_CONFLICT','Capability identities must be unique across operations.');
       operations.set(
@@ -717,6 +721,11 @@ export function createAuthoringProjectStore({
     tools() {
       return [...operations.values()]
         .map(({ execute, ...metadata }) => metadata)
+        .sort((a, b) => a.id.localeCompare(b.id));
+    },
+    helpers() {
+      return [...operations.values()]
+        .flatMap(({ helpers }) => helpers ?? [])
         .sort((a, b) => a.id.localeCompare(b.id));
     },
     kinds() {

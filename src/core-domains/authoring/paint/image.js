@@ -209,14 +209,20 @@ export function evaluateAuthoringImage(input) {
 
 // Repeatable tile. Height derivatives use wrapped neighbors so the normal
 // field has the same period as the base color and roughness fields.
-export function bakeSubstrate({
-  pattern = "grain",
-  resolution = 128,
-  seed = 0,
-  relief = 0.35,
-  roughness = 0.62,
-  metallic = 0,
-} = {}) {
+export function bakeSubstrate(options = {}) {
+  requireFields(
+    options,
+    ["pattern", "resolution", "seed", "relief", "roughness", "metallic"],
+    "bakeSubstrate",
+  );
+  const {
+    pattern = "grain",
+    resolution = 128,
+    seed = 0,
+    relief = 0.35,
+    roughness = 0.62,
+    metallic = 0,
+  } = options;
   requireInteger(resolution, "resolution", 64, 1024);
   requireInteger(seed, "seed", 0, 0x7fffffff);
   requireNumber(relief, "relief", 0, 1);

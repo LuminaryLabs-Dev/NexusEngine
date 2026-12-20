@@ -26,7 +26,8 @@ const option = flag => {
 };
 const evidencePath=option('--evidence'),output=option('--output');
 if(evidencePath&&(!output||resolve(output)===resolve('docs/generated/AUTHORING-CAPABILITIES.json')))throw Error('Evidence-enriched views require a separate --output path');
-const engine = createEngine({ kits: createAuthoringDomain() }),
+const installed = createAuthoringDomain();
+const engine = createEngine({ kits: installed }),
   project = engine.n.authoringProject;
 const value = {
   schema: "nexusengine.authoring-capabilities/1",
@@ -35,6 +36,7 @@ const value = {
   sourceKinds: project.kinds(),
   kits: authoringDomainManifest.publicKits.map((k) => ({
     id: k.id,
+    installedByDefault: installed.some(kit => kit.id === k.id),
     domainPath: k.domainPath,
     apiName: k.apiName,
     source: k.source ?? null,
@@ -42,7 +44,23 @@ const value = {
     declaredProofStatus: k.proof.status,
   })),
   commands: project.tools(),
+  helpers: project.helpers(),
 };
+const guide = readFileSync(value.guide, 'utf8').replace(/\s+/g, ' ');
+for (const claim of [
+  `installs ${installed.length} of the ${value.kits.length} public kits`,
+  `${value.sourceKinds.length} source kinds and ${value.commands.length} project commands`,
+]) {
+  if (!guide.includes(claim)) throw Error('Update AUTHORING.md inventory: ' + claim);
+}
+for (const helper of value.helpers) {
+  if (typeof engine.n[helper.api]?.[helper.method] !== 'function')
+    throw Error('Missing direct authoring helper: ' + helper.id);
+}
+for (const command of value.commands) {
+  if (command.capabilities.some(c => !c.description || !c.limitations.length))
+    throw Error('Missing built-in authoring profile: ' + command.id);
+}
 const verifierRefs=[...new Set(value.commands.flatMap(command=>command.capabilities.flatMap(capability=>capability.verifierRefs)))].sort();
 for(const ref of verifierRefs){
   if(!existsSync(ref))throw Error('Missing capability verifier: '+ref);
@@ -60,5 +78,5 @@ if (process.argv.includes("--check")) {
 } else writeFileSync(path, text);
 engine.n.authoringSequence.dispose();
 console.log(
-  `${process.argv.includes("--check") ? "Checked" : "Generated"} Authoring: ${value.kits.length} kits, ${value.sourceKinds.length} source kinds, ${value.commands.length} commands.`,
+  `${process.argv.includes("--check") ? "Checked" : "Generated"} Authoring: ${value.kits.length} public kits (${installed.length} default), ${value.sourceKinds.length} source kinds, ${value.commands.length} commands.`,
 );

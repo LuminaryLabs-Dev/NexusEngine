@@ -1,3 +1,4 @@
+import { topologyFields } from "../contracts/tool-schema.js";
 import { bevelConvexAuthoringMesh } from "./bevel.js";
 import {
   normalizeAuthoringMesh,
@@ -95,26 +96,17 @@ export function remapAuthoringMesh(source, vertices, faces, maps = {}) {
 }
 export function editAuthoringTopology(input, args) {
   const mesh = normalizeAuthoringMesh(input);
-  requireFields(
-    args,
-    [
-      "operation",
-      "faces",
-      "edges",
-      "vertices",
-      "offset",
-      "factor",
-      "segments",
-      "pairs",
-      "position",
-      "tolerance",
-      "boundary",
-      "prefix",
-      "plane",
-      "width",
-    ],
-    "topology edit",
-  );
+  requireFields(args, topologyFields(args?.operation), "topology edit");
+  for (const field of ["faces", "edges", "vertices", "boundary"]) {
+    const value = args[field];
+    if (
+      value !== undefined &&
+      (!Array.isArray(value) ||
+        new Set(value).size !== value.length ||
+        value.some((id) => typeof id !== "string"))
+    )
+      throw error("AUTHORING_INVALID_INPUT", "Expected distinct element IDs.");
+  }
   const { operation } = args,
     selected = new Set(args.faces ?? []),
     byFace = new Map(mesh.faces.map((f) => [f.id, f])),

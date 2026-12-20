@@ -13,18 +13,7 @@ import {
 import { modifierAlgorithms, shrinkwrapAuthoringMesh } from "./evaluate.js";
 import { booleanAuthoringMesh } from "./boolean.js";
 import { decimateAuthoringMesh, remeshAuthoringMesh } from "./decimation.js";
-const parameters = {
-  mirror: ["axis", "offset", "tolerance", "merge"],
-  array: ["count", "offset"],
-  subdivision: ["levels"],
-  solidify: ["thickness"],
-  smooth: ["iterations", "factor", "preserveBoundary"],
-  shrinkwrap: ["targetId", "offset", "strength"],
-  deform: ["mode", "axis", "amount"],
-  boolean: ["targetId", "operation", "tolerance", "materialOffset"],
-  decimation: ["ratio", "preserveBoundary"],
-  remesh: ["iterations", "relaxation"],
-};
+import { modifierFields, modifierTypes } from "../contracts/tool-schema.js";
 export function normalizeAuthoringModifier(input) {
   const c = canonical(input);
   requireFields(c, ["meshId", "stack"], "modifier");
@@ -41,7 +30,7 @@ export function normalizeAuthoringModifier(input) {
   for (const m of c.stack) {
     requireFields(m, ["id", "type", "enabled", "parameters"], "modifier entry");
     requireText(m.id, "modifier ID");
-    if (!Object.hasOwn(parameters, m.type))
+    if (typeof m.type !== "string" || !modifierFields(m.type))
       throw error(
         "AUTHORING_UNSUPPORTED_MODIFIER",
         `Unknown modifier ${m.type}.`,
@@ -50,7 +39,7 @@ export function normalizeAuthoringModifier(input) {
     if (typeof m.enabled !== "boolean")
       throw error("AUTHORING_INVALID_MODIFIER", "Enabled must be boolean.");
     m.parameters ??= {};
-    requireFields(m.parameters, parameters[m.type], m.type);
+    requireFields(m.parameters, modifierFields(m.type), m.type);
     if (["boolean", "shrinkwrap"].includes(m.type))
       requireText(m.parameters.targetId, "target mesh ID");
   }
@@ -89,20 +78,32 @@ export function installAuthoringModifierServices(project) {
         .map((m) => reference(m.parameters.targetId, "mesh")),
     ],
     profile: "binary-crease-catmull-clark-bsp-csg-validated-edge-collapse/1",
-    capabilities:{apply:[{id:'modifier.apply',version:1,
-      description:'Evaluate and atomically apply the native modifier stack. Supported entry types: '+Object.keys(parameters).join(', '),
-      limitations:[
-        'Ordered stack has at most 32 unique entries; disabled entries do not evaluate.',
-        'Subdivision uses binary smooth/hard creases, not fractional crease weights.',
-        'BSP Boolean supports at most 4000 faces per operand and enforces a tree-depth bound.',
-        'Validated edge-collapse decimation supports at most 5000 vertices.',
-        'Remesh is the native subdivision/triangulation/relaxation profile, not voxel remeshing.'
-      ],verifierRefs:['tests/core-domains/core-authoring-geometry.mjs']} ]},
+    capabilities: {
+      apply: [
+        {
+          id: "modifier.apply",
+          version: 1,
+          description:
+            "Evaluate and atomically apply the native modifier stack. Supported entry types: " +
+            modifierTypes.join(", "),
+          limitations: [
+            "Ordered stack has at most 32 unique entries; disabled entries do not evaluate.",
+            "Subdivision uses binary smooth/hard creases, not fractional crease weights.",
+            "BSP Boolean supports at most 4000 faces per operand and enforces a tree-depth bound.",
+            "Validated edge-collapse decimation supports at most 5000 vertices.",
+            "Remesh is the native subdivision/triangulation/relaxation profile, not voxel remeshing.",
+          ],
+          verifierRefs: ["tests/core-domains/core-authoring-geometry.mjs"],
+        },
+      ],
+    },
   });
   register("entry", ["id", "expectedRevision", "entry"], (tx, a) => {
-    const d = typedDocument(tx, a.id, "modifier", a.expectedRevision),
-      stack = d.content.stack.filter((m) => m.id !== a.entry.id);
-    stack.push(a.entry);
+    const d = typedDocument(tx, a.id, "modifier", a.expectedRevision);
+    const stack = d.content.stack.slice();
+    const index = stack.findIndex((entry) => entry.id === a.entry.id);
+    if (index < 0) stack.push(a.entry);
+    else stack[index] = a.entry;
     tx.put({ ...d, content: { ...d.content, stack } }, a.expectedRevision);
     return { id: d.id };
   });

@@ -107,6 +107,12 @@
       "topic": "authoring",
       "lesson": "Inspect directional UV stretch on transformed instance triangles and verify fixes on the original geometry separately from design revisions.",
       "source": "native-asset-repair-1e3e6868"
+    },
+    {
+      "id": "L-authoring-discovery-coverage",
+      "topic": "authoring",
+      "lesson": "Compare registered operation IDs with validated transaction samples and verify geometric effects separately. Schema acceptance alone cannot detect ignored dimensions, reversed winding or coincident instances.",
+      "source": "authoring-contracts-abfb9e19"
     }
   ]
 }

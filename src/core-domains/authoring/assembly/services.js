@@ -1,3 +1,4 @@
+import { inspectAssemblyGeometry } from "./inspection.js";
 import { scatterAuthoringInstances } from "./scatter.js";
 import {
   registerDocumentService,
@@ -313,6 +314,22 @@ export function installAuthoringAssemblyServices(project) {
   });
   return {
     normalize: normalizeAuthoringAssembly,
+    inspect(id, options = {}) {
+      requireFields(options, ["variantId"], "assembly inspection");
+      const source = project.getDocument(id);
+      if (source.kind !== "assembly")
+        throw error("AUTHORING_DEPENDENCY_KIND", "Expected an assembly.");
+      const geometry = inspectAssemblyGeometry(
+        evaluateAuthoringAssembly(source.content, options),
+        (meshId) => project.getDocument(meshId).content,
+      );
+      return {
+        id,
+        revision: source.revision,
+        context: project.context(),
+        ...geometry,
+      };
+    },
     evaluateContent: evaluateAuthoringAssembly,
     evaluate: (id, options) =>
       evaluateAuthoringAssembly(project.getDocument(id).content, options),

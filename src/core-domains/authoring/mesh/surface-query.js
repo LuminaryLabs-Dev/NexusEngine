@@ -7,7 +7,11 @@ import {
   vcross,
   vunit,
 } from "./evaluate.js";
-import { authoringError as error, vector } from "../contracts/value.js";
+import {
+  authoringError as error,
+  requireFields,
+  vector,
+} from "../contracts/value.js";
 export function closestTrianglePoint(p, a, b, c) {
   const ab = vsub(b, a),
     ac = vsub(c, a),
@@ -123,11 +127,9 @@ export function createAuthoringSurfaceQuery(mesh) {
 
 // Query in a common coordinate system. No project mutation or bounding-box
 // inference. Return an absolute delta for the child, never modify its parent.
-export function fitSurface(
-  child,
-  parent,
-  { clearance = 0, maxDistance = Infinity } = {},
-) {
+export function fitSurface(child, parent, options = {}) {
+  requireFields(options, ["clearance", "maxDistance"], "fitSurface");
+  const { clearance = 0, maxDistance = Infinity } = options;
   if (
     !Number.isFinite(clearance) ||
     !(maxDistance >= 0) ||
@@ -163,11 +165,13 @@ export function fitSurface(
 
 // Resolve an outward-facing attachment in shared model space. The child
 // can be arbitrarily translated. Its authored corner attributes stay intact.
-export function seatOnSurface(
-  child,
-  parent,
-  { axis = 1, sign = 1, anchor = [0, 0], clearance = 0 } = {},
-) {
+export function seatOnSurface(child, parent, options = {}) {
+  requireFields(
+    options,
+    ["axis", "sign", "anchor", "clearance"],
+    "seatOnSurface",
+  );
+  const { axis = 1, sign = 1, anchor = [0, 0], clearance = 0 } = options;
   if (
     ![0, 1, 2].includes(axis) ||
     ![1, -1].includes(sign) ||

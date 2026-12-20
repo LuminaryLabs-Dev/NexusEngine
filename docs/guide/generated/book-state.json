@@ -2,7 +2,7 @@
   "schema": "nexusengine.guide-book-state/1",
   "version": "0.0.5",
   "registryHash": "8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86",
-  "contentHash": "sha256:e3569ede19d7a49649a539b1c2f315027213a5f978a7741351758357ac62e911",
+  "contentHash": "sha256:56a2416daf2edc5269932b829850512896315b281c72723a44d0407ffffbe4dd",
   "chapters": [
     {
       "id": "start-here",
@@ -42,7 +42,7 @@
       "source": "AUTHORING.md",
       "googleDocTab": "04 Authoring",
       "generated": false,
-      "contentHash": "sha256:8015caad1f609ab84d5782db7b530142c8814ef6f4c683f5d8a61733e641c3de"
+      "contentHash": "sha256:936e2d8d53a2d31faf9d9bf73661d7ee05dd8b5371ae650a1ceec812fe25210b"
     },
     {
       "id": "lifecycle",
@@ -154,7 +154,7 @@
       "source": "docs/KIT-OWNERSHIP.md",
       "googleDocTab": "D Ownership",
       "generated": true,
-      "contentHash": "sha256:da4256d2def021b253e1f29217c7bfcc19fc8673e806d805accc6b725eba501b"
+      "contentHash": "sha256:d6c6a629a527f7da70b4fff1951e8d5934683ccba03baf334e28c7eeead1e7d5"
     },
     {
       "id": "restored-behavior-migration",

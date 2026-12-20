@@ -25,7 +25,8 @@ export function createCreativeHarnessContract(kind) {
   function discover(input,tools) {
     const r=request(input);
     if(!Array.isArray(tools))throw new TypeError('Current Authoring operation catalogue required');
-    return harnessData(tools.filter(t=>typeof t?.id==='string' && domains[kind].some(d=>t.domainPath===d || t.domainPath?.startsWith(d+':')) && r.allowedCapabilities.includes(t.id)).map(t=>({id:t.id,domainPath:t.domainPath,schemaVersion:t.schemaVersion??1,requiredKits:t.requiredKits??[]})));
+    return harnessData(tools.filter(t=>typeof t?.id==='string' && domains[kind].some(d=>t.domainPath===d || t.domainPath?.startsWith(d+':')) && r.allowedCapabilities.includes(t.id)).map(t=>({id:t.id,domainPath:t.domainPath,schemaVersion:t.schemaVersion??1,requiredKits:t.requiredKits??[],
+      ...Object.fromEntries(['inputSchema','effects','capabilities','helpers','documentation','validation','profile','resultSchema'].filter(key=>t[key]!==undefined).map(key=>[key,t[key]]))})));
   }
   function plan(input,operations,tools) {
     const r=request(input);

@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1375,
+    "manifestOwnedInternalModules": 1378,
     "manifestProvenPublicAtoms": 648,
     "optionalProviderModules": 65,
     "rootContractModules": 32,
-    "sourceModules": 2120,
+    "sourceModules": 2123,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -3111,6 +3111,24 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/assembly/inspection.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "inspectAssemblyGeometry"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
       "atomic": true,
       "currentConsumers": [
         "./domains/authoring/assembly"
@@ -3593,6 +3611,24 @@
       "owner": "n:authoring",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/contracts/command-profiles.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeOperationProfile"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
       "path": "src/core-domains/authoring/contracts/creative-harness.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -3774,7 +3810,12 @@
       "proof": null,
       "publicExports": [
         "authoringToolInputSchema",
-        "authoringToolOwnership"
+        "authoringToolOwnership",
+        "modifierFields",
+        "modifierTypes",
+        "primitiveFields",
+        "relatedAuthoringHelpers",
+        "topologyFields"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -5602,6 +5643,24 @@
       "proof": null,
       "publicExports": [
         "installAuthoringMeshServices"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/mesh/solid.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "signedMeshVolume"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"

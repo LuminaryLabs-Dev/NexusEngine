@@ -247,3 +247,246 @@ unchanged(() =>
 console.log(
   "Authoring integration: ten modifier algorithms, analytical CSG volumes, Runtime Sequence causality/failure/cancel, assemblies, public Object/Asset/Presentation delivery and Composition planning passed.",
 );
+// Exercise document lifecycles through the public preview and commit path.
+{
+  const { project: p } = authoringFixture();
+  const run = (id, args) => {
+    const req = {
+        requestId: "op-" + p.context().clock + "-" + id,
+        epoch: p.context().epoch,
+        operations: [{ id, args }],
+      },
+      snapshot = p.getSnapshot();
+    assert.throws(() =>
+      p.execute({
+        ...req,
+        operations: [{ id, args: { ...args, notARealField: 1 } }],
+      }),
+    );
+    assert.deepEqual(p.getSnapshot(), snapshot);
+    const prev = p.preview(req);
+    assert.deepEqual(p.getSnapshot(), snapshot);
+    const receipt = p.acceptPreview(prev);
+    assert.deepEqual(p.execute(req), receipt);
+    assert(p.validate().valid);
+  };
+  const rev = (id) => p.getDocument(id).revision;
+  const edit = (cmd, id, a = {}) =>
+    run(cmd, { id, expectedRevision: rev(id), ...a });
+  const set = (domain, id, content) => run(domain + ".set", { id, content });
+
+  run("mesh.cube", { id: "base" });
+  const brush = { radius: 2, samples: [{ position: [0, 1, 0] }] };
+  // brush
+  {
+    set("brush", "stamp", brush);
+    edit("brush.delete", "stamp");
+  }
+  // curve
+  {
+    set("curve", "curve", {
+      type: "polyline",
+      closed: false,
+      points: [
+        { id: "a", position: [0, 0, 0] },
+        { id: "b", position: [0, 2, 0] },
+      ],
+    });
+    edit("curve.point", "curve", { point: { id: "b", position: [1, 2, 0] } });
+    edit("curve.delete", "curve");
+  }
+  // code
+  {
+    set("code", "src", { path: "a.js", language: "js", text: "abc" });
+    edit("code.edit", "src", { edits: [{ start: 0, end: 1, text: "z" }] });
+    run("code.apply-edits", {
+      documents: [
+        {
+          id: "src",
+          expectedRevision: rev("src"),
+          edits: [{ start: 1, end: 2, text: "y" }],
+        },
+      ],
+    });
+    edit("code.rename", "src", { path: "b.js" });
+    edit("code.delete", "src");
+  }
+  // compose
+  {
+    set("domain-composition", "comp", {
+      id: "comp",
+      nodes: [{ id: "root", kind: "domain", registryId: "spatial-domain" }],
+      rootNodeId: "root",
+    });
+    edit("domain-composition.node", "comp", {
+      node: {
+        id: "vector",
+        kind: "kit",
+        parentNodeId: "root",
+        registryId: "spatial-vector-math-kit",
+      },
+    });
+    edit("domain-composition.remove-node", "comp", { nodeId: "vector" });
+    edit("domain-composition.delete", "comp");
+  }
+  // selections
+  {
+    run("editing.select", {
+      id: "selected",
+      meshId: "base",
+      mode: "vertex",
+      ids: ["v0"],
+    });
+    edit("editing.modify", "selected", { action: "add", ids: ["v1"] });
+    set("assembly", "pick", {
+      nodes: [{ id: "a", name: "Main", meshId: "base" }],
+    });
+    run("editing.object-select", {
+      id: "nodes",
+      assemblyId: "pick",
+      ids: ["a"],
+    });
+  }
+  // assembly
+  {
+    set("assembly", "scene", {
+      nodes: [{ id: "instance", name: "Cube", meshId: "base" }],
+    });
+    edit("assembly.node", "scene", { node: { id: "pivot", name: "Pivot" } });
+    edit("assembly.duplicate", "scene", { nodeId: "instance", newId: "clone" });
+    edit("assembly.remove-node", "scene", { nodeId: "clone" });
+    set("publishing", "deliver", { assemblyId: "scene" });
+    edit("publishing.delete", "deliver");
+    edit("assembly.delete", "scene");
+  }
+  // modifier
+  {
+    set("modifier", "stack", { meshId: "base", stack: [] });
+    edit("modifier.entry", "stack", { entry: { id: "one", type: "array" } });
+    edit("modifier.entry", "stack", {
+      entry: { id: "two", type: "subdivision" },
+    });
+    edit("modifier.entry", "stack", {
+      entry: { id: "one", type: "array", enabled: false },
+    });
+    assert.deepEqual(
+      p.getDocument("stack").content.stack.map((e) => e.id),
+      ["one", "two"],
+    );
+    edit("modifier.reorder", "stack", { order: ["two", "one"] });
+    edit("modifier.remove", "stack", { entryId: "two" });
+    edit("modifier.delete", "stack");
+  }
+  // paint
+  {
+    set("material", "mat", {
+      graph: {
+        nodes: [{ id: "a", type: "constant", value: [0.2, 0.2, 0.2, 1] }],
+        output: "a",
+      },
+    });
+    set("paint", "height", {
+      width: 16,
+      height: 16,
+      colorSpace: "linear",
+      layers: [
+        {
+          id: "one",
+          color: [1, 1, 1, 1],
+          blend: "normal",
+          opacity: 1,
+          tiles: {},
+        },
+      ],
+    });
+    edit("paint.fill", "height", { layerId: "one", color: [0.1, 0.2, 0.3, 1] });
+    edit("paint.bake-normal", "height", { layerId: "one", materialId: "mat" });
+    edit("paint.delete", "height");
+    edit("material.delete", "mat");
+  }
+  edit("paint.vertex-color", "base", { values: { v0: [1, 0, 1, 1] } });
+  const root = { id: "root", name: "Root", parent: null, rest: {} };
+  // rig
+  {
+    set("rig", "arm", { bones: [root] });
+    edit("rig.bone", "arm", { bone: { ...root, id: "tip", parent: "root" } });
+    edit("rig.remove-bone", "arm", { boneId: "tip" });
+    edit("rig.delete", "arm");
+  }
+  // skin
+  {
+    set("rig", "r", { bones: [root, { ...root, id: "tip", parent: "root" }] });
+    run("skin.bind", { id: "skin", meshId: "base", rigId: "r" });
+    run("skin.set", { id: "copy", content: p.getDocument("skin").content });
+    edit("skin.paint", "copy", { boneId: "root", stroke: brush });
+    edit("skin.delete", "copy");
+  }
+  // animation
+  {
+    run("animation.shape", {
+      id: "face",
+      meshId: "base",
+      keys: [{ id: "raise", weight: 0, deltas: { v0: [0, 0.1, 0] } }],
+    });
+    set("animation", "anim", {
+      shapeId: "face",
+      clips: [
+        {
+          id: "clip",
+          name: "Raise",
+          duration: 1,
+          tracks: [
+            {
+              id: "track",
+              target: "raise",
+              property: "weight",
+              interpolation: "LINEAR",
+              keys: [
+                { time: 0, value: [0] },
+                { time: 1, value: [1] },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+    edit("animation.key", "anim", {
+      clipId: "clip",
+      trackId: "track",
+      key: { time: 0.5, value: [0.5] },
+    });
+    edit("animation.bake-morph", "anim", { clipId: "clip", sampleRate: 4 });
+    edit("animation.delete", "anim");
+  }
+  // uv
+  {
+    edit("uv.project", "base", {
+      parameters: { method: "face", instanceScale: [2, 1, 3] },
+    });
+    edit("uv.seams", "base", { edges: [] });
+    edit("uv.transform", "base", { parameters: { rotation: 0.45 } });
+    edit("uv.pack", "base", {
+      parameters: { padding: 4, separateFaces: true },
+    });
+  }
+  // workspace
+  {
+    set("workspace", "w", {
+      active: null,
+      mode: "object",
+      open: [],
+      tool: null,
+      views: [],
+    });
+    edit("workspace.delete", "w");
+  }
+  // sequence
+  {
+    set("sequence", "seq", {
+      during: [
+        { id: "s", operations: [{ id: "mesh.cube", args: { id: "new" } }] },
+      ],
+    });
+    edit("sequence.delete", "seq");
+  }
+}

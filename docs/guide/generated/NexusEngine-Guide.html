@@ -54,7 +54,7 @@
     <div class="metadata">
       <strong>Version 0.0.5</strong><br>
       Core registry SHA-256: 8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86<br>
-      Guide content SHA-256: e3569ede19d7a49649a539b1c2f315027213a5f978a7741351758357ac62e911<br><br>
+      Guide content SHA-256: 56a2416daf2edc5269932b829850512896315b281c72723a44d0407ffffbe4dd<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -441,8 +441,10 @@ An identical frame retry emits no events. Stale or conflicting frames fail.</p>
       <div class="chapter-kicker">Guide chapter</div>
       <h1>Authoring</h1>
 <p><code>n:authoring</code> owns editable source for scripts, agents and editing applications.
-Its 19 kits install together through <code>createAuthoringDomain()</code>. Project is the
-single document authority; the other kits register typed source and operations.
+<code>createAuthoringDomain()</code> installs 41 of the 46 public kits. Design, Art,
+Interaction, Craft and Agent are opt-in. The default domain registers 18
+source kinds and 80 project commands. Project owns editable documents.
+The other kits register source types, operations and services.
 Use this guide to start editing. The general Engine README remains the runtime
 entry point.</p>
 <h2>Start editing in a local browser</h2>
@@ -498,20 +500,29 @@ const savedSource = project.getSnapshot();
 </code></pre>
 <p>The same workflow is executable in <code>examples/authoring/first-edit.mjs</code>. Pure Core
 scripts need no window or background process. An application host is needed for
-persistence, transport, background jobs and preview. Documents do not start a
-second runtime.</p>
+persistence, transport, background jobs and interactive rendering.
+Transaction previews run in Core and leave the project unchanged.</p>
 <h2>Discover paths, kits and commands</h2>
 <pre><code class="language-js">engine.n.ownerOf(&quot;n:authoring:mesh&quot;); // authoring-mesh-document-kit
 engine.n.api(&quot;authoringMesh&quot;);       // installed API metadata and owner
 project.kinds();                     // installed source schemas
 project.tools();                     // commands, paths, inputs, effects and limits
 project.tools().filter(tool =&gt; tool.domainPath === &quot;n:authoring:mesh&quot;);
+project.helpers();                   // selected direct APIs and option schemas
+const primitive = project.tools().find(tool =&gt; tool.id === &quot;mesh.primitive&quot;);
+const shapes = primitive.inputSchema.properties.parameters.oneOf;
+const boxInputs = shapes.find(s =&gt; s.properties.type.enum.includes(&quot;box&quot;));
+console.log(boxInputs.properties, primitive.capabilities);
 </code></pre>
 <p>Commands are addressed by their discovered operation ID and carry their owning
 Domain path. API aliases such as <code>engine.n.authoringMesh</code> are registered by the
 same manifests. Do not turn a path into a private filesystem import. All public
 factory subpaths are under <code>nexusengine/domains/authoring</code>; the generated catalog
-contains their exact mappings.</p>
+contains their exact mappings. The generated inventory in
+<code>docs/generated/AUTHORING-CAPABILITIES.json</code>
+marks each kit with <code>installedByDefault</code>. Query the running installation for
+current commands. The production host exposes <code>tools</code> and <code>helpers</code> through
+<code>kit_discover</code>. A host may filter commands or restrict writes.</p>
 <p><code>tools()</code> includes an input schema, accepted field list, profile, document reads
 and writes, cancellation boundary, common errors and receipt schema. Complex
 source schemas and geometric preconditions also require <code>project.preview()</code>;
@@ -555,12 +566,12 @@ identities, operation results, validation and recovery information. Successful
 transport delivery alone does not establish valid geometry or visual quality.</p>
 <h2>Automatically discovered capability ledger</h2>
 <p><code>project.tools()</code> discovers every registered command and exposes capability
-metadata without changing operation IDs or parameter schemas. The existing
+metadata and the current operation-specific input schema. The existing
 <code>npm run authoring:generate</code> catalogue includes an additive <code>ledger</code> section;
 <code>npm run authoring:check</code> detects source or registration drift. Ownership comes
 from manifests; parameters and selectors reference the installed tool schemas.
 Mesh topology profiles are generated from the schema&#39;s operation enum. Modifier
-support metadata is declared beside its existing service. Unannotated tools stay
+support metadata is declared beside its existing service. All built-in commands describe their scope and limits. Unannotated extensions stay
 discoverable with <code>support: undeclared</code>; no generic claim of unlimited support is
 inferred. Studio bindings and export fidelity remain unknown unless separately
 established. Proposed tools are outside this executable catalogue.</p>
@@ -612,7 +623,7 @@ system with a minimal client; it does not claim Blender feature parity.</p>
 </tr>
 <tr>
 <td><code>mesh</code></td>
-<td>Box, plane/grid, circle/disc, cylinder/cone, sphere, torus; translation, quaternion rotation, scale, pivot, coordinate frame, proportional falloff</td>
+<td>Box, plane/grid, circle/disc, cylinder/cone, sphere, torus, loft, branch plate, translation, quaternion rotation, scale, pivot, coordinate frame, proportional falloff</td>
 <td>100,000 vertices / 200,000 faces; finite coordinates within ±1e12; Y-up source</td>
 </tr>
 <tr>
@@ -682,7 +693,7 @@ system with a minimal client; it does not claim Blender feature parity.</p>
 </tr>
 <tr>
 <td><code>assembly</code></td>
-<td>Shared assets, nested transforms, collections, visibility/export flags, variants, cameras/lights, instance duplicate/remove/update, surface scatter</td>
+<td>Shared assets, nested transforms, collections, visibility/export flags, variants, cameras/lights, instance duplicate/remove/update, surface scatter, static bounds and coincident mesh inspection</td>
 <td>Static scatter prototypes, area-weighted seeded placement, density mask, normal alignment, spacing, scale/orientation variation</td>
 </tr>
 <tr>
@@ -724,6 +735,61 @@ source reject incompatible topology changes until explicitly rebuilt together.</
 original/chamfer planes. Run before attribute authoring; this profile rejects
 meshes with authored attributes rather than inventing UV/weight transfer.</li>
 </ul>
+<h3>Section modeling and metric projection</h3>
+<p>Choose the matching <code>oneOf</code> branch in the parameters schema. Remove unrelated
+fields from older calls. For example, use <code>radius</code> for a sphere or cylinder.
+Passing <code>size</code> to these shapes now fails instead of silently using a default.
+For a box, <code>width</code>, <code>height</code> and <code>depth</code> override <code>size</code> independently along
+X, Y and Z. A sphere or torus accepts an optional overall Y height. Keep
+topology and modifier parameters specific to the selected operation too.
+Replacing an existing modifier entry preserves its stack position.</p>
+<p>Use <code>mesh.primitive</code> with <code>type: &quot;loft&quot;</code> and <code>sections</code> containing matching
+ordered XYZ rings. The first and last rings must be planar for caps. A
+<code>closed</code> profile joins the final ring to the first and leaves the bore open.
+Open profiles accept <code>bevel</code> from 0 to 0.45 as a fractional end chamfer.
+The <code>branchPlate</code> primitive builds one connected web with 2–64 straight
+branches. Width, height, depth, web fraction and gap fraction are configurable.
+Branch plate width and height span X and Z. Depth runs along Y.
+Generated lofts reject zero signed volume and reverse inward winding before
+attributes are attached. This check cannot rule out self-intersections.
+Existing assets retain their original geometry.</p>
+<h3>Direct authoring helpers</h3>
+<p><code>project.helpers()</code> lists related read-only APIs. Each entry describes its
+signature, options, result and related command. Call the method on
+<code>engine.n[helper.api]</code> in trusted code. A helper ID cannot be passed to
+<code>project.execute()</code>. Preview any proposed changes with registered commands.</p>
+<p><code>engine.n.authoringAssembly.inspect(id, {variantId})</code> reports world bounds
+in meters, coincident static instances and local signed volumes for closed
+meshes. The options object is optional. It compares complete, exactly equal
+triangle surfaces after parent transforms, ignoring materials and winding.
+A match may be intentional. Near matches or different triangulations can
+escape detection. Nodes with skin, rig, shape or animation bindings appear
+under <code>excluded</code>. Inspection stops above two million triangles.</p>
+<p>The installed Mesh API also exposes <code>loftSections({rings})</code>, <code>branchPlate</code>
+and <code>fitSurface(child, parent, {maxDistance, clearance})</code>. Fit samples the
+vertices of both meshes against opposing triangles in shared coordinates.
+It returns a proposed translation, distance and sampled normal. Apply the
+translation once to the rigid group, then check actual contact. It does
+not solve edge-edge minima, interpenetration or multi-joint constraints.</p>
+<p>Use <code>seatOnSurface(child, parent, {axis, sign, anchor, clearance})</code> to
+place an attachment from a specified side. Axis is 0, 1 or 2. Sign is +1
+or -1. The anchor coordinates range from -1 to 1 along the two remaining
+axes in XYZ order. The initial bounds placement is refined by sampling
+opposing triangles. A positive clearance adds an outward offset along
+the chosen axis. The result includes the translated mesh, translation
+and sampled normal. Corner attributes survive the translation. Check the
+result for intersections and preserve intentional gaps separately.</p>
+<p>Pass the effective XYZ <code>instanceScale</code> to <code>uv.project</code> parameters or
+<code>authoringUV.inspect(mesh, {instanceScale})</code> for a flat scaled instance.
+Without it the operations use document space. UV projection applies <code>scale</code>
+to both coordinates after seam correction. Omit <code>axis</code> for face projection.
+Only toroidal projection accepts <code>majorRadius</code>. Face projection targets
+repeating surface tiles. Use packed islands for unique masks. Validate
+each transformed instance after export, especially with nested transforms.</p>
+<p><code>authoringPaint.bakeSubstrate</code> returns base color, packed occlusion /
+roughness / metallic and tangent normal image documents for <code>paint.set</code>.
+The square resolution is a multiple of 64 from 64 through 1024. The seed
+controls tile variation. Relief occlusion does not include scene geometry.</p>
 <p>Evaluated geometry splits source corners as needed, generates smooth/hard-edge
 normals, UVs, tangent handedness, colors and material groups. These arrays are
 portable; they are not renderer-owned buffers.</p>
@@ -8495,9 +8561,9 @@ npm pack --dry-run --json
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
 <p>Registry SHA-256: <code>8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86</code></p>
 <ul>
-<li>Source modules: 2120</li>
+<li>Source modules: 2123</li>
 <li>Manifest-proven public atoms: 648</li>
-<li>Manifest-owned internal modules: 1375</li>
+<li>Manifest-owned internal modules: 1378</li>
 <li>Root contract modules: 32</li>
 <li>Optional provider modules: 65</li>
 <li>Unreviewed modules: 0</li>
@@ -9311,6 +9377,12 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/authoring/assembly/inspection.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/index.js</code></td>
 <td><code>n:authoring</code></td>
 <td>manifest-proven-public-atom</td>
@@ -9426,6 +9498,12 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/authoring/contracts/capabilities.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/contracts/command-profiles.js</code></td>
 <td><code>n:authoring</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -9936,6 +10014,12 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/authoring/mesh/services.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/mesh/solid.js</code></td>
 <td><code>n:authoring</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>

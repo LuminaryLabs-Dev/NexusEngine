@@ -154,7 +154,7 @@ export async function createEngineProductionHost({ workspace, writable = false, 
           sessions: workflows.sessions(), tasks: workflows.taskIds(), receipts: receipts.size,
           diagnostics:{runtime:engine.n.runtime.operationDiagnostics(),ledger:engine.n.agent.executionDiagnostics(),receipts:receipts.diagnostics(),history:project.historyDiagnostics()},
           assets: Object.values(engine.n.asset.getSnapshot().assets).map(a => ({ id: a.id, status: engine.n.asset.getStatus(a.id) })) };
-        case 'kit_discover': return { factory: {tool:'kit_factory',example:'cinematic.nexus',agents:['basic','design','art','interaction','craft']}, engineRevision: ENGINE_REVISION, tools: project.tools(), kinds: project.kinds(),
+        case 'kit_discover': return { factory: {tool:'kit_factory',example:'cinematic.nexus',agents:['basic','design','art','interaction','craft']}, engineRevision: ENGINE_REVISION, tools: project.tools(), helpers: project.helpers(), kinds: project.kinds(),
           imports: engine.n.authoringImport.formats(), exports: engine.n.authoringExport.formats(), targets: build.listTargets(), modelingHelp:MODELING_HELP, workflows:workflows.discover(), interactionLimits:workflows.limits, connection:{schema:"nexusengine.agent-connection/1",agentId,transport:["programmatic","mcp","cli"],receiptMode:"durable-reference",budgets:{maxInputBytes:8*1024*1024,...budgets}} };
         case 'kit_factory': return runFactory({input, storage, inside, budgets, signal:activeSignal});
         case 'kit_recipes': return {recipes:AUTHORING_RECIPES,implementation:'nexusengine/kits/agent/production/recipes',guide:'skills/nexus-engine-kit/routes/expert-authoring.md'};

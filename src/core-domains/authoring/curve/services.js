@@ -128,10 +128,9 @@ function transport(u, a, b) {
     );
   return s < 1e-10 ? u : rotate(u, vmul(axis, 1 / s), Math.atan2(s, c));
 }
-export function sweepAuthoringCurve(
-  input,
-  { radius = 0.1, sides = 8, caps = true } = {},
-) {
+export function sweepAuthoringCurve(input, options = {}) {
+  requireFields(options, ["radius", "sides", "caps"], "sweepAuthoringCurve");
+  const { radius = 0.1, sides = 8, caps = true } = options;
   requireNumber(radius, "radius", 1e-6, 1e6);
   requireInteger(sides, "sides", 3, 256);
   if (typeof caps !== "boolean")
