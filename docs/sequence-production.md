@@ -18,3 +18,48 @@ Use run(values,{step:true}) and resume() for wave stepping. Use pause, cancel an
 - Supply playerVerb, collect, reachZone, surviveDuration, routeFollow, cargoPickup, vehicleControl, waterHazardResponse and cameraBeat through domain capabilities in new compositions.
 
 Old graph and node APIs remain callable for consumers including Authoring. Production compiles into nested node groups, without changing legacy node meanings. See tests/sequence-production.mjs for runnable definitions.
+
+## Agent operations
+
+Register an Agent Decision profile as an ordinary operation. Each question ID
+becomes a port. Choices produce strings, scores and probabilities produce numbers.
+The host supplies the installed Decision Kit, current goal binding and an Inference
+pool with a classification adapter. The operation runs without an Agent Loop.
+
+```js
+import { createAgentOperation } from "nexusengine/kits/agent/operation";
+import { createFactoryService } from "nexusengine/domains/factory";
+
+const style = createAgentOperation({
+  id: "visualStyle", version: "1", inputs: { prompt: "string" },
+  profile: {
+    id: "direction", version: 1,
+    questions: [{ id: "style", type: "choice", instructions: "Choose a visual style",
+      options: ["realistic", "stylized", "unknown"] }],
+  },
+}, {
+  decision: engine.n.decision, modelId, inference: { pool, adapter },
+  binding: { goalRef: "film", goalVersion: 1, sourceRevision, evidenceRefs: [] },
+});
+
+const factory = createFactoryService(id => id === style.id ? style : resolve(id));
+const session = factory.open({
+  id: "film", version: "1", inputs: { prompt: "string" }, outputs: { style: "string" },
+  steps: [{ id: "direction", use: "visualStyle", version: "1", bind: { prompt: "input.prompt" } }],
+  publish: { style: "direction.style" },
+});
+const { outputs, receipt } = await session.produce({ prompt: "A documentary about coral reefs" });
+```
+
+Bind a later step's string input to `direction.style` to pass the result forward.
+Use a classification provider returning typed answers and usage as described in
+[Agent Decision](AGENT-DECISION.md). Only validated, answered decisions advance.
+The optional host callback `onInference(result)` receives usage and attempt details
+even for unsuccessful inference results.
+
+Retain the decision snapshot with production receipts. Matching operation definitions,
+model, binding, step path and inputs reuse the recorded judgment. For offline
+reproduction restore the snapshot, register the same operation with `replayOnly: true`
+and call `session.reproduce(receipt)`. Missing records then fail before inference.
+For fresh generation increment the definition's integer `revision` (default 1)
+and reopen the producer. Keep the old revision for replay.

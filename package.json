@@ -771,6 +771,7 @@
     "./foundation": "./src/foundation/index.js",
     "./kits": "./kits/catalog.js",
     "./kits/agent/loop-host": "./kits/agent/loop-host/index.mjs",
+    "./kits/agent/operation": "./kits/agent/operation/index.mjs",
     "./kits/agent/production": "./kits/agent/production/index.mjs",
     "./kits/agent/production/cli": "./kits/agent/production/cli.mjs",
     "./kits/agent/production/comparison": "./kits/agent/production/inspection-comparison.mjs",
