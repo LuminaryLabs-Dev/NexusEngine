@@ -74167,7 +74167,7 @@
     "./domains/xr/rig": "./src/core-domains/xr/kits/xr-rig-kit/index.js",
     "./domains/xr/webxr-hand-adapter-dsk": "./src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js"
   },
-  "registryHash": "7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13",
+  "registryHash": "8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -77064,7 +77064,7 @@
     },
     {
       "path": "src/core-domains/factory/services.js",
-      "sha256": "58a953be25e3b12202ce7f65f601c7c7e11f9ca31ed9a5ee62e2ce85da5f2822"
+      "sha256": "c99461a07b65083bc71cd5440f393004eab374b1511aa20258c3a711f7df42cb"
     },
     {
       "path": "src/core-domains/harness/domain.manifest.js",
@@ -81620,7 +81620,7 @@
     },
     {
       "path": "src/core-domains/runtime/sequence/runtime/composition.js",
-      "sha256": "240b25ef38bf622daab3df99bff65252e689167bca0ba587b064ac71244a332e"
+      "sha256": "b38877b4ad69fe257b1e19b7cbab7811e2a7a998c493df7938c6e1c7337dcc01"
     },
     {
       "path": "src/core-domains/runtime/sequence/runtime/sequence-node-kit.js",

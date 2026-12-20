@@ -102,6 +102,7 @@ for (const absolutePath of [...walk(sourceRoot), ...walk(path.join(root, "kits")
     ["kits/render/graphics-language-kit/", "n:render", "Graphics Language Kit", "kits/render/graphics-language-kit/manifest.js"],
     ["kits/agent/production/", "n:agent", "Agent production host", "kits/agent/production/manifest.js"],
     ["kits/agent/loop-host/", "n:agent:loop", "Agent loop host", "kits/agent/loop-host/index.mjs"],
+    ["kits/agent/operation/", "n:agent:decision", "Agent operations", "kits/agent/operation/index.mjs"],
     ["kits/simulation/spatial/", "n:simulation", "Spatial simulation adapters", "kits/simulation/spatial/manifest.js"],
     ["kits/simulation/configured-scene-runtime-kit/", "n:simulation", "Configured scene runtime Kit", "kits/simulation/configured-scene-runtime-kit/manifest.js"],
     ["kits/authoring/storage/indexeddb/", "n:authoring:persistence", "IndexedDB storage host", "src/core-domains/authoring/persistence/providers/indexeddb/index.js"],

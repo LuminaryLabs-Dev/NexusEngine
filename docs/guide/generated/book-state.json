@@ -1,8 +1,8 @@
 {
   "schema": "nexusengine.guide-book-state/1",
   "version": "0.0.5",
-  "registryHash": "7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13",
-  "contentHash": "sha256:b06b37dd0cde3686fa17d5da0fd0002eb6df43d5b3991c45629a786e3691fe30",
+  "registryHash": "8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86",
+  "contentHash": "sha256:e3569ede19d7a49649a539b1c2f315027213a5f978a7741351758357ac62e911",
   "chapters": [
     {
       "id": "start-here",
@@ -130,7 +130,7 @@
       "source": "docs/guide/generated/domain-index.md",
       "googleDocTab": "A Domain Index",
       "generated": true,
-      "contentHash": "sha256:6dbf225a71d0c2f9b850cc16fbf8f6fe9f97094548eab3ac3b486bfe91321f3e"
+      "contentHash": "sha256:6ce070b3607707ce807a997db1a2cf5953337788818bdd2c8d094990a4fd9e27"
     },
     {
       "id": "dependency-table",
@@ -138,7 +138,7 @@
       "source": "docs/guide/generated/dependency-table.md",
       "googleDocTab": "B Dependencies",
       "generated": true,
-      "contentHash": "sha256:5c39c6b260b160d4755ce7721e80bb6644cbb498e0cd509f6fcb44c2550e0219"
+      "contentHash": "sha256:6f1afd5c4adcd558c3e534fe0b9486b2d4c475970d10efb43faa4295335730be"
     },
     {
       "id": "api-reference",
@@ -146,7 +146,7 @@
       "source": "docs/generated/API-REFERENCE.md",
       "googleDocTab": "C API Reference",
       "generated": true,
-      "contentHash": "sha256:bfd20a4b51ec08ecbdab094fb6aa1d00e158aa8125fd0ffbbb090b16badd48d2"
+      "contentHash": "sha256:75cc1941251f777dfd9367e171739b824685da3a9f3ee34e5c1865c05c7dd5a6"
     },
     {
       "id": "ownership-ledger",
@@ -154,7 +154,7 @@
       "source": "docs/KIT-OWNERSHIP.md",
       "googleDocTab": "D Ownership",
       "generated": true,
-      "contentHash": "sha256:a47c94b6bb83666ca15573b53a34a187714168c5b5a0244d5a0e10af92747190"
+      "contentHash": "sha256:da4256d2def021b253e1f29217c7bfcc19fc8673e806d805accc6b725eba501b"
     },
     {
       "id": "restored-behavior-migration",

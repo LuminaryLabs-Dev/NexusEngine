@@ -3,9 +3,9 @@
   "counts": {
     "manifestOwnedInternalModules": 1375,
     "manifestProvenPublicAtoms": 648,
-    "optionalProviderModules": 61,
+    "optionalProviderModules": 65,
     "rootContractModules": 32,
-    "sourceModules": 2116,
+    "sourceModules": 2120,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -91,6 +91,24 @@
       "owner": "n:agent:loop",
       "ownershipBasis": "kits/agent/loop-host/index.mjs",
       "packageEntrypoints": [],
+      "path": "kits/agent/loop-host/providers/classification.mjs",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createClassificationAdapter"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Agent loop host",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:agent:loop",
+      "ownershipBasis": "kits/agent/loop-host/index.mjs",
+      "packageEntrypoints": [],
       "path": "kits/agent/loop-host/providers/openai-compatible.mjs",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -155,6 +173,47 @@
       "proof": null,
       "publicExports": [
         "runAssignedWorker"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [
+        "./kits/agent/operation"
+      ],
+      "destination": "NexusEngine optional Agent operations",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:agent:decision",
+      "ownershipBasis": "kits/agent/operation/index.mjs",
+      "packageEntrypoints": [
+        "./kits/agent/operation"
+      ],
+      "path": "kits/agent/operation/index.mjs",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createAgentOperation"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Agent operations",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:agent:decision",
+      "ownershipBasis": "kits/agent/operation/index.mjs",
+      "packageEntrypoints": [],
+      "path": "kits/agent/operation/sequence.mjs",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "agentStepResolver",
+        "loadAgents"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -241,6 +300,24 @@
       "proof": null,
       "publicExports": [
         "runProductionCli"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Agent production host",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:agent",
+      "ownershipBasis": "kits/agent/production/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/agent/production/factory.mjs",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "runFactory"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -16013,7 +16090,8 @@
       "proof": null,
       "publicExports": [
         "createFactoryService",
-        "defineProducer"
+        "defineProducer",
+        "parseProducerDocument"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -59024,7 +59102,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13",
+  "registrySha256": "8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }
