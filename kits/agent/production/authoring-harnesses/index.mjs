@@ -1,5 +1,6 @@
 // Optional host execution for the four portable Authoring mini-harnesses.
 // Agent Loop owns continuation; Production Host owns tool receipts and source writes.
+import { operationRequestHash } from '../../../../src/foundation/idempotency-ledger.js';
 import { runAgentLoop } from '../../../../src/core-domains/agent/loop/runner.js';
 import { createDecisionRouter } from '../../../../src/core-domains/harness/routing/index.js';
 import { authoringSource, sameSource } from '../../../../src/core-domains/authoring/contracts/creative-harness.js';
@@ -21,7 +22,7 @@ export function createCreativeAuthoringRunner({host,authorize,planner,reviewer,r
     if(!retained||retained.ok!==true||retained.requestId!==id||retained.action!==r.action)throw new Error('Unverified production host receipt');
     return {id,data:r.result};
   };
-  async function run({discipline,request:input,operations=[],inspect=null,checkpoint=null,resume=null,resolvePending=null,limits={},signal}={}) {
+  async function run({discipline,request:input,operations=[],inspect=null,checkpoint=null,resume=null,resolvePending=null,limits={},parentUsage=null,signal}={}) {
     const apiName=AUTHORING_HARNESS_APIS[discipline],api=apiName&&host.engine.n[apiName];
     if(!api||!callable(api.request))throw new Error('Requested Authoring harness Kit is not installed');
     const request=api.request(input),resumeSource=resume?.program?.memory?.value?.sourceRevision;
@@ -35,7 +36,13 @@ export function createCreativeAuthoringRunner({host,authorize,planner,reviewer,r
       loopId,agentId:'authoring-'+discipline,goalRef:request.goalRef,
       decide:async({memory})=>({decision:['complete','blocked'].includes(memory.phase)?{action:'propose_completion'}:{action:'invoke_capability',capabilityId:memory.phase==='discover'?'production.discover':memory.phase==='model'?'production.author':memory.phase==='inspect'&&inspect?'production.look':memory.phase==='inspect'?'production.validate':'production.status',args:{phase:memory.phase}},usage:{modelCalls:0,tokens:0}}),
       observe:async()=>({}),
-      execute:async({decision,memory,signal})=>{
+      execute:async({decision,memory,signal,accountUsage:charge})=>{
+        // Reserve before dispatch. A child reservation is also charged to its enclosing program.
+        const accountUsage=async usage=>{
+          signal?.throwIfAborted();
+          await charge(usage);
+          if(parentUsage)await parentUsage(usage);
+        };
         const resolved=router.resolve({decisionId:loopId+':'+memory.iteration+':'+memory.phase,loopId,action:'invoke_capability',capabilityId:decision.capabilityId,args:decision.args});
         if(!resolved.ok)throw new Error('Authoring capability route rejected: '+resolved.code);
         if(memory.phase==='discover'){
@@ -45,7 +52,7 @@ export function createCreativeAuthoringRunner({host,authorize,planner,reviewer,r
         if(memory.phase==='plan'){
           const r=await call('production.status',{},signal);
           if(!sameSource(memory.sourceRevision,project.context()))throw new Error('Authoring source changed during planning');
-          const ops=callable(planner)?await planner({discipline,request,iteration:memory.iteration,operations:memory.operations,tools:project.tools(),sourceRevision:memory.sourceRevision,signal}):memory.operations;
+          const ops=callable(planner)?await planner({accountUsage,discipline,request,iteration:memory.iteration,operations:memory.operations,tools:project.tools(),sourceRevision:memory.sourceRevision,signal}):memory.operations;
           api.plan({...request,sourceRevision:memory.sourceRevision},ops,project.tools());
           return {ok:true,receiptRef:r.id,memoryPatch:{set:{phase:ops.length?'model':'inspect',operations:ops}}};
         }
@@ -54,6 +61,7 @@ export function createCreativeAuthoringRunner({host,authorize,planner,reviewer,r
           const mutation={requestId:request.requestId+':revision:'+memory.iteration,epoch:memory.sourceRevision.epoch,operations:memory.operations};
           await call('production.author',{request:mutation,preview:true},signal);
           if(!sameSource(memory.sourceRevision,project.context()))throw new Error('Source changed after modeling preview');
+          signal?.throwIfAborted();
           const committed=await call('production.author',{request:mutation,preview:false},signal);
           const changed=committed.data?.changed??project.getReceipt(mutation.requestId)?.changed??[];
           const refs=changed.filter(x=>x.after).map(x=>{const d=project.getDocument(x.id);return {id:d.id,kind:d.kind,revision:d.revision,hash:d.hash};});
@@ -73,31 +81,40 @@ export function createCreativeAuthoringRunner({host,authorize,planner,reviewer,r
         if(memory.phase==='review'){
           const read=await call('production.status',{},signal);
           if(!sameSource(memory.sourceRevision,project.context()))throw new Error('Source changed before review');
-          const v=callable(reviewer)?await reviewer({discipline,request,sourceRevision:memory.sourceRevision,outputRefs:memory.outputRefs,changeReceipts:memory.changeReceipts,inspectionEvidenceRefs:memory.inspectionEvidenceRefs,validationEvidenceRefs:memory.validationEvidenceRefs,iteration:memory.iteration,signal}):{status:'blocked',reviewer:null};
+          const v=callable(reviewer)?await reviewer({accountUsage,discipline,request,sourceRevision:memory.sourceRevision,outputRefs:memory.outputRefs,changeReceipts:memory.changeReceipts,inspectionEvidenceRefs:memory.inspectionEvidenceRefs,validationEvidenceRefs:memory.validationEvidenceRefs,iteration:memory.iteration,signal}):{status:'blocked',reviewer:null};
+          if(!sameSource(memory.sourceRevision,project.context()))throw new Error('Source changed during review');
           const review=api.review({...request,sourceRevision:memory.sourceRevision},{status:v.status,sourceRevision:memory.sourceRevision,outputRefs:memory.outputRefs,changeReceipts:memory.changeReceipts,inspectionEvidenceRefs:memory.inspectionEvidenceRefs,validationEvidenceRefs:memory.validationEvidenceRefs,reviewFindings:v.reviewFindings??[],unresolvedRequirements:v.unresolvedRequirements??[],nextRecommendedActions:v.nextRecommendedActions??[],reviewer:v.reviewer??null});
           if(review.result.status==='accepted')return {ok:true,receiptRef:read.id,memoryPatch:{set:{phase:'complete',review}}};
-          if(review.result.status==='needs_revision'&&discipline!=='craft'&&memory.iteration<request.resourceBudgets.maxIterations&&callable(reviser))return {ok:true,receiptRef:read.id,memoryPatch:{set:{phase:'revise',review}}};
+          if(review.result.status==='needs_revision'&&review.result.reviewFindings.length&&discipline!=='craft'&&memory.iteration<request.resourceBudgets.maxIterations&&callable(reviser))return {ok:true,receiptRef:read.id,memoryPatch:{set:{phase:'revise',review}}};
           return {ok:true,receiptRef:read.id,memoryPatch:{set:{phase:'blocked',review}}};
         }
         if(memory.phase==='revise'){
           const read=await call('production.status',{},signal);
           if(!sameSource(memory.sourceRevision,project.context()))throw new Error('Source changed before correction');
-          const next=await reviser({discipline,request,iteration:memory.iteration,sourceRevision:memory.sourceRevision,review:memory.review,tools:project.tools(),signal});
+          const next=await reviser({accountUsage,discipline,request,iteration:memory.iteration,sourceRevision:memory.sourceRevision,review:structuredClone(memory.review),previousOperations:memory.operations,tools:project.tools(),signal});
+          if(!sameSource(memory.sourceRevision,project.context()))throw new Error('Source changed during correction');
           api.revision({...request,sourceRevision:memory.sourceRevision},memory.review,next,project.tools(),project.context());
-          return {ok:true,receiptRef:read.id,memoryPatch:{set:{phase:'model',iteration:memory.iteration+1,operations:next,inspectionEvidenceRefs:[],validationEvidenceRefs:[],review:null}}};
+          const attempt=operationRequestHash([memory.review.result.reviewFindings,next]);
+          const attempts=memory.attempts??[];
+          if(attempts.includes(attempt))return {ok:true,receiptRef:read.id,memoryPatch:{set:{phase:'blocked',reason:'repeated_correction'}}};
+          return {ok:true,receiptRef:read.id,memoryPatch:{set:{phase:'model',attempts:[...attempts,attempt],iteration:memory.iteration+1,operations:next,inspectionEvidenceRefs:[],validationEvidenceRefs:[],review:null}}};
         }
         throw new Error('Invalid harness phase');
       },
       verify:async({memory,signal})=>{
         const r=await call('production.validate',{},signal);
-        const ok=memory.phase==='complete'&&memory.review?.result?.status==='accepted'&&sameSource(memory.sourceRevision,project.context())&&r.data?.valid!==false&&!r.data?.errors;
-        return {ok,receiptRef:r.id};
+        const ok=memory.phase==='complete'&&memory.review?.result?.status==='accepted'&&sameSource(memory.sourceRevision,project.context())&&r.data?.valid!==false&&!r.data?.errors&&!r.data?.validation?.errors;
+        const needsRevision=memory.phase==='blocked'&&memory.review?.result?.status==='needs_revision'&&
+          memory.review.result.reviewFindings.length>0&&sameSource(memory.sourceRevision,project.context())&&
+          r.data?.valid!==false&&!r.data?.errors&&!r.data?.validation?.errors;
+        return {ok,receiptRef:r.id,...(needsRevision?{reason:memory.reason??'needs_revision'}:{})};
       },
       checkpoint,resume,resolvePending,signal,
-      limits:{maxSteps:Math.min(request.resourceBudgets.maxSteps,5+request.resourceBudgets.maxIterations*6),maxModelCalls:0,maxTokens:0,maxWallTimeMs:Math.min(request.resourceBudgets.maxWallTimeMs,limits.maxWallTimeMs??request.resourceBudgets.maxWallTimeMs),maxDepth:Math.min(request.resourceBudgets.maxDepth,limits.maxDepth??request.resourceBudgets.maxDepth)},
+      limits:{maxSteps:Math.min(request.resourceBudgets.maxSteps,5+request.resourceBudgets.maxIterations*6),maxModelCalls:request.resourceBudgets.maxModelCalls,maxTokens:request.resourceBudgets.maxTokens,maxWallTimeMs:Math.min(request.resourceBudgets.maxWallTimeMs,limits.maxWallTimeMs??request.resourceBudgets.maxWallTimeMs),maxDepth:Math.min(request.resourceBudgets.maxDepth,limits.maxDepth??request.resourceBudgets.maxDepth)},
       memory:resume?undefined:initial,
     });
-    return {ok:result.state.status==='completed'&&result.memory.review?.result?.status==='accepted',status:result.state.status==='completed'?'accepted':result.state.status,discipline,review:result.memory.review??null,outputRefs:result.memory.outputRefs??[],sourceRevision:result.memory.sourceRevision,receiptRef:result.state.lastReceiptRef,checkpoint:result.checkpoint,unresolved:result.unresolved??null,steps:result.steps};
+    const reason=result.steps.at(-1)?.output?.reason??null;
+    return {reason,usage:result.state.progress,ok:result.state.status==='completed'&&result.memory.review?.result?.status==='accepted',status:result.state.status==='completed'?'accepted':result.state.status,discipline,review:result.memory.review??null,outputRefs:result.memory.outputRefs??[],sourceRevision:result.memory.sourceRevision,receiptRef:result.state.lastReceiptRef,checkpoint:result.checkpoint,unresolved:result.unresolved??null,steps:result.steps};
   }
   return Object.freeze({run});
 }
