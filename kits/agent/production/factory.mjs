@@ -49,7 +49,7 @@ export async function runFactory({ input, storage, inside, signal, budgets }) {
   }
   const pool = createInferenceProviderPool({
     providers: [{ id: "host", protocol: "openai-compatible" }],
-    instances: [{ id: "classification", providerId: "host", models: [modelId],
+    instances: [{ id: "classification", providerId: "host", baseUrl: endpoint, models: [modelId],
       free: true, capacity: 1, capabilities: ["classification"] }],
   });
   const adapter = replayOnly ? null : createClassificationAdapter(endpoint);
