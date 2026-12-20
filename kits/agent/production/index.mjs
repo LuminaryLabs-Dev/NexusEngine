@@ -122,7 +122,7 @@ export async function createEngineProductionHost({ workspace, writable = false, 
     let checkpointExists = false;
     try {
       const checkpointBytes=await readFile(file,'utf8'); const state = JSON.parse(checkpointBytes); checkpointExists = true;
-      if (![ENGINE_REVISION, '4905af9a566d66d3cd283dcb4f1032d9150110f3+integration-candidate.1', '081fea1cdd9ca1662bc15116e7174d9c27821630', ...[1,2,3,4].map(version=>`081fea1cdd9ca1662bc15116e7174d9c27821630+agent-production.${version}`)].includes(state.engineRevision)) throw Error('Checkpoint revision mismatch.');
+      if (![ENGINE_REVISION, 'nexusengine@0.0.4+authoring-fbx.1', '4905af9a566d66d3cd283dcb4f1032d9150110f3+integration-candidate.1', '081fea1cdd9ca1662bc15116e7174d9c27821630', ...[1,2,3,4].map(version=>`081fea1cdd9ca1662bc15116e7174d9c27821630+agent-production.${version}`)].includes(state.engineRevision)) throw Error('Checkpoint revision mismatch.');
       if (state.schema === 'nexus-engine-kit.checkpoint/1') {
         storage.atomic(path.join(stateDir,'checkpoint-v1-preserved.json'),checkpointBytes);
         project.loadSnapshot(state.source);

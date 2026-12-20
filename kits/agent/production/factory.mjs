@@ -55,6 +55,7 @@ export async function runFactory({ input, storage, inside, signal, budgets }) {
   const adapter = replayOnly ? null : createClassificationAdapter(endpoint);
   // Serialize access to the single local model even for independent sequence branches.
   let queue = Promise.resolve();
+  let failure;
   const host = {
     binding, modelId, decision, provider: state.provider, basic, replayOnly, maxCalls, maxTokens, timeoutMs,
     slot(key, path, agent) {
@@ -102,11 +103,12 @@ export async function runFactory({ input, storage, inside, signal, budgets }) {
       const operation = resolve(step, producer);
       return { ...operation, execute(values, context) {
         const task = queue.then(async () => {
+          if (failure) throw failure;
           context.signal.throwIfAborted();
           if (signal?.aborted) throw signal.reason;
           return operation.execute(values, context);
         });
-        queue = task.catch(() => {});
+        queue = task.catch(error => { failure = error; });
         return task;
       } };
     },
