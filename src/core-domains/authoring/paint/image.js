@@ -206,3 +206,118 @@ export function evaluateAuthoringImage(input) {
     tiles,
   };
 }
+
+// Repeatable tile. Height derivatives use wrapped neighbors so the normal
+// field has the same period as the base color and roughness fields.
+export function bakeSubstrate({
+  pattern = "grain",
+  resolution = 128,
+  seed = 0,
+  relief = 0.35,
+  roughness = 0.62,
+  metallic = 0,
+} = {}) {
+  requireInteger(resolution, "resolution", 64, 1024);
+  requireInteger(seed, "seed", 0, 0x7fffffff);
+  requireNumber(relief, "relief", 0, 1);
+  requireNumber(roughness, "roughness", 0, 1);
+  requireNumber(metallic, "metallic", 0, 1);
+  const n = resolution,
+    tau = 2 * Math.PI;
+  if (
+    n % 64 ||
+    ![
+      "grain",
+      "brush",
+      "mineral",
+      "weave",
+      "coat",
+      "pores",
+      "mould",
+      "clear",
+      "glaze",
+    ].includes(pattern)
+  )
+    throw error(
+      "AUTHORING_INVALID_IMAGE",
+      "Expected complete tiles and a known substrate.",
+    );
+  const sin = Math.sin,
+    cos = Math.cos,
+    f = new Float32Array(n * n);
+  let state = seed;
+  for (let j = 0; j < n; j++)
+    for (let i = 0; i < n; i++) {
+      const x = (i * tau) / n,
+        y = (j * tau) / n;
+      state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+      const noise = state / 4294967296 - 0.5;
+      const wave = sin(2 * y + sin(3 * x) + seed) + 0.6 * cos(4 * x - y);
+      const grain = x * 11 + 1.25 * wave + 0.25 * sin(y * 7 + x * 4);
+      const h = {
+        grain: 0.46 * sin(grain) + 0.22 * cos(grain * 3) + 0.2 * noise,
+        mineral:
+          0.46 * wave +
+          0.25 * cos(17 * x + 3 * wave) * sin(13 * y) +
+          0.35 * noise,
+        brush: 0.28 * sin(y * 29 + 0.18 * wave) + 0.28 * noise,
+        weave: sin(x * 23) * cos(y * 23) * 0.72 + 0.12 * noise,
+        pores: Math.min(noise, 0) * 1.6,
+        mould: 0.22 * noise,
+        coat: 0.28 * noise + 0.06 * wave,
+        clear: 0.018 * wave,
+        glaze: 0.08 * wave,
+      }[pattern];
+      f[j * n + i] = relief * h;
+    }
+  const hex = Array.from({ length: 256 }, (_, i) =>
+    i.toString(16).padStart(2, "0"),
+  );
+  function map(space, fn) {
+    const tiles = {};
+    const at = (x, y) => f[((y + n) % n) * n + ((x + n) % n)];
+    for (let y = 0; y < n; y += 64)
+      for (let x = 0; x < n; x += 64) {
+        const pixels = [];
+        for (let j = y; j < y + 64; j++)
+          for (let i = x; i < x + 64; i++) {
+            for (const v of fn(at(i, j), i, j, at))
+              pixels.push(hex[Math.max(0, Math.min(255, Math.round(v * 255)))]);
+            pixels.push("ff");
+          }
+        tiles[x / 64 + ":" + y / 64] = pixels.join("");
+      }
+    return normalizeAuthoringImage({
+      width: n,
+      height: n,
+      colorSpace: space,
+      layers: [
+        {
+          id: "surface",
+          color: [1, 1, 1, 1],
+          opacity: 1,
+          blend: "normal",
+          tiles,
+        },
+      ],
+    });
+  }
+  return {
+    baseColor: map("srgb", (h) => [
+      0.91 + 0.36 * h,
+      0.9 + 0.39 * h,
+      0.89 + 0.43 * h,
+    ]),
+    metallicRoughness: map("linear", (h) => [
+      1 + Math.min(h, 0) * 0.14,
+      roughness + 0.16 * h,
+      metallic,
+    ]),
+    normal: map("linear", (_, x, y, at) => {
+      const u = (at(x - 1, y) - at(x + 1, y)) * 0.6,
+        v = (at(x, y - 1) - at(x, y + 1)) * 0.6,
+        length = Math.hypot(u, v, 1);
+      return [u, v, 1].map((k) => 0.5 + (0.5 * k) / length);
+    }),
+  };
+}

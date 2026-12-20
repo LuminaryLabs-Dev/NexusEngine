@@ -10,6 +10,7 @@ import {
   vector,
 } from "../contracts/value.js";
 import {
+  bakeSubstrate,
   normalizeAuthoringImage,
   imagePixel,
   editImagePixels,
@@ -243,6 +244,7 @@ export function installAuthoringPaintServices(project, brush, material) {
     return { id: d.id };
   });
   return {
+    bakeSubstrate,
     bakeImage: bakeAuthoringImage,
     normalizeImage: normalizeAuthoringImage,
     pixel: imagePixel,

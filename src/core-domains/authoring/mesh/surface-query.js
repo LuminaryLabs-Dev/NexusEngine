@@ -120,3 +120,109 @@ export function createAuthoringSurfaceQuery(mesh) {
     },
   });
 }
+
+// Query in a common coordinate system. No project mutation or bounding-box
+// inference. Return an absolute delta for the child, never modify its parent.
+export function fitSurface(
+  child,
+  parent,
+  { clearance = 0, maxDistance = Infinity } = {},
+) {
+  if (
+    !Number.isFinite(clearance) ||
+    !(maxDistance >= 0) ||
+    typeof maxDistance !== "number"
+  )
+    throw error("AUTHORING_INVALID_INPUT", "Invalid fit limits.");
+  const a = createAuthoringSurfaceQuery(child),
+    b = createAuthoringSurfaceQuery(parent);
+  if (a.triangleCount + b.triangleCount > 200000)
+    throw error("AUTHORING_INVALID_INPUT", "Fit budget exceeded.");
+  let best;
+  function candidate(from, to, normal) {
+    const translation = to.map((v, i) => v - from[i]),
+      distance = Math.hypot(...translation);
+    if (!best || distance < best.distance)
+      best = { translation, distance, normal };
+  }
+  for (const v of child.vertices) {
+    const hit = b.nearest(v.position);
+    candidate(v.position, hit.point, hit.normal);
+  }
+  for (const v of parent.vertices) {
+    const hit = a.nearest(v.position);
+    candidate(hit.point, v.position, b.nearest(v.position).normal);
+  }
+  if (!best || best.distance > maxDistance)
+    throw error("AUTHORING_FIT_DISTANCE", "No surface within fit distance.");
+  return {
+    ...best,
+    translation: best.translation.map((v, i) => v + clearance * best.normal[i]),
+  };
+}
+
+// Resolve an outward-facing attachment in shared model space. The child
+// can be arbitrarily translated. Its authored corner attributes stay intact.
+export function seatOnSurface(
+  child,
+  parent,
+  { axis = 1, sign = 1, anchor = [0, 0], clearance = 0 } = {},
+) {
+  if (
+    ![0, 1, 2].includes(axis) ||
+    ![1, -1].includes(sign) ||
+    !Array.isArray(anchor) ||
+    anchor.length !== 2 ||
+    !anchor.every((v) => Number.isFinite(v) && Math.abs(v) <= 1) ||
+    !Number.isFinite(clearance) ||
+    clearance < 0
+  )
+    throw error("AUTHORING_INVALID_INPUT", "Invalid surface anchor.");
+  const bounds = (mesh) => {
+    const min = [Infinity, Infinity, Infinity],
+      max = [-Infinity, -Infinity, -Infinity];
+    for (const { position } of mesh.vertices)
+      for (let k = 0; k < 3; k++) {
+        min[k] = Math.min(min[k], position[k]);
+        max[k] = Math.max(max[k], position[k]);
+      }
+    return {
+      middle: min.map((v, k) => (v + max[k]) / 2),
+      half: min.map((v, k) => (max[k] - v) / 2),
+    };
+  };
+  const a = bounds(child),
+    b = bounds(parent);
+  const offset = [0, 0, 0];
+  let j = 0;
+  for (let k = 0; k < 3; k++) {
+    const gap =
+      k === axis
+        ? sign * (a.half[k] + b.half[k] + 1e-6)
+        : anchor[j++] * b.half[k];
+    offset[k] = b.middle[k] + gap - a.middle[k];
+  }
+  const placed = {
+    ...child,
+    vertices: child.vertices.map((v) => ({
+      ...v,
+      position: vadd(v.position, offset),
+    })),
+  };
+  const hit = fitSurface(placed, parent);
+  const translation = vadd(offset, hit.translation);
+  // The nearest face normal can be ambiguous at a sharp edge. Separate
+  // along the approach vector when the caller requested a gap.
+  if (clearance > 0) translation[axis] += sign * clearance;
+  return {
+    translation,
+    normal: hit.normal,
+    mesh: {
+      ...child,
+      vertices: child.vertices.map((v) => ({
+        ...v,
+        position: vadd(v.position, translation),
+      })),
+    },
+  };
+}

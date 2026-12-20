@@ -60,19 +60,22 @@ console.log("canonical two-provider failover passed");
 // Synthetic TypeSafe runtime: no credentials or network inference involved.
 const {createClassificationInferenceRequest}=await import('nexusengine/domains/inference/contract');
 const {createTypeSafeInference}=await import('nexusengine/kits/agent/typesafe-provider');
-const classification=createClassificationInferenceRequest({id:'classify',modelId:'jev-1.14.0',state:{request:'Inspect'},profileVersion:1,questions:{category:{type:'choice',instructions:'Classify',options:['inspect','unknown']}}});
+const classification=createClassificationInferenceRequest({id:'classify',modelId:'fixture-classifier-v1',state:{request:'Inspect'},profileVersion:1,questions:{category:{type:'choice',instructions:'Classify',options:['inspect','unknown']}}});
 let ran=0,state='PENDING';const runtime={writeInput:async()=>'/private/input.jsonl',call:async(name,args)=>{
  if(name==='create_job'){assert.equal(args.project,'approved');assert.equal(args.max_attempts,1);assert(JSON.parse(args.profile_json).questions.category.criteria.unknown);return{job:'job',attempts:ran};}
  if(name==='run_job'){ran++;state='DONE';return{attempts:ran};}
- if(name==='read_results')return{records:[{status:state,result:state==='DONE'?{model:'jev-1.14.0',review_needed:false,answers:{category:{type:'choice',choice:'inspect',confidence:1,probabilities:{inspect:1,unknown:0}}},usage:{input_tokens:20,output_tokens:2}}:null}]};
+ if(name==='read_results')return{records:[{status:state,result:state==='DONE'?{model:'fixture-classifier-v1',review_needed:false,answers:{category:{type:'choice',choice:'inspect',confidence:1,probabilities:{inspect:1,unknown:0}}},usage:{input_tokens:20,output_tokens:2}}:null}]};
 }};
-const adapter=createTypeSafeInference({runtime,project:'approved',thresholds:{category:{confidence:0.9}}});
+const adapter=createTypeSafeInference({runtime,modelId:classification.modelId,project:'approved',thresholds:{category:{confidence:0.9}}});
 const selected={providerId:'typesafe',protocol:'typesafe-system-one',baseUrl:'https://api.typesafe.ai/v1'};
+assert.throws(()=>createTypeSafeInference({runtime,project:'approved',thresholds:{}}),/model ID/);
+assert.equal((await adapter.infer({request:{...classification,modelId:'other'},instance:selected})).status,'rejected');
+assert.equal(ran,0);
 const typed=await adapter.infer({request:classification,instance:selected});assert.equal(typed.status,'ok');assert.equal(typed.output.answers.category.value,'inspect');assert.equal(typed.usage.modelCalls,1);
 const cachedTyped=await adapter.infer({request:classification,instance:selected});assert.equal(ran,1);assert.equal(cachedTyped.usage.modelCalls,0);
 state='UNKNOWN';assert.equal((await adapter.infer({request:classification,instance:selected})).status,'uncertain');assert.equal(ran,1);
 assert.equal((await adapter.infer({request:classification,instance:{...selected,baseUrl:'https://unapproved.invalid'}})).status,'rejected');
-console.log('Optional Jev runtime adapter routing, typed results, reuse and UNKNOWN boundaries passed');
+console.log('Optional classifier runtime adapter routing, typed results, reuse and UNKNOWN boundaries passed');
 
 const {mkdtemp,writeFile,chmod,rm,realpath}=await import('node:fs/promises');
 const {tmpdir}=await import('node:os');const {createHash}=await import('node:crypto');const path=await import('node:path');
@@ -99,7 +102,7 @@ const classificationLoop=await runAgentLoop({loopId:'classifier-composition',age
  },validateDecision:d=>['inspect','finish'].includes(d.action),execute:async()=>{classifierEffects++;return{ok:true,receiptRef:'classified-execution'};},verify:async()=>({ok:true,receiptRef:'classified-verification'})});
 assert.equal(classificationLoop.state.status,'completed');assert.equal(classificationLoop.state.progress.modelCalls,1);assert.equal(classifierEffects,1);
 console.log('Classifier-driven step with explicit caller policy and deterministic completion passed');
-const missingThreshold=createTypeSafeInference({runtime,project:'approved',thresholds:{}});assert.equal((await missingThreshold.infer({request:classification,instance:selected})).status,'rejected');
+const missingThreshold=createTypeSafeInference({runtime,modelId:classification.modelId,project:'approved',thresholds:{}});assert.equal((await missingThreshold.infer({request:classification,instance:selected})).status,'rejected');
 
 const fixturePool=()=>createInferenceProviderPool({providers:[{id:'p',protocol:'fixture'}],instances:['one','two'].map(id=>({id,providerId:'p',models:['m'],capacity:1,free:true}))});
 let attempt=0;

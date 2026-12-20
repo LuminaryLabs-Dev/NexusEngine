@@ -1,4 +1,5 @@
-import { createAuthoringPrimitive } from "./primitives.js";
+import {fitSurface,seatOnSurface} from "./surface-query.js";
+import { createAuthoringPrimitive, loftSections, branchPlate } from "./primitives.js";
 import { editAuthoringTopology } from "./topology.js";
 import { evaluateAuthoringMesh } from "./evaluate.js";
 import {
@@ -156,6 +157,7 @@ export function installAuthoringMeshServices(project) {
   );
   return Object.freeze({
     normalize: normalizeAuthoringMesh,
+    loftSections, branchPlate, fitSurface, seatOnSurface,
     createPrimitive: createAuthoringPrimitive,
     editTopology: editAuthoringTopology,
     evaluateContent: evaluateAuthoringMesh,

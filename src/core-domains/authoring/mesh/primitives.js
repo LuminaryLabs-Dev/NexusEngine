@@ -7,6 +7,22 @@ import {
 } from "../contracts/value.js";
 const tau = 2 * Math.PI;
 export function createAuthoringPrimitive(input) {
+  if (input?.type === "loft") {
+    requireFields(input, ["type", "sections", "closed", "bevel"], "loft");
+    return loftSections({
+      rings: input.sections,
+      closed: input.closed,
+      bevel: input.bevel,
+    });
+  }
+  if (input?.type === "branchPlate") {
+    requireFields(
+      input,
+      ["type", "width", "height", "depth", "web", "count", "gap"],
+      "branch plate",
+    );
+    return branchPlate(input);
+  }
   requireFields(
     input,
     [
@@ -157,4 +173,106 @@ export function createAuthoringPrimitive(input) {
       `Unknown primitive ${type}.`,
     );
   return normalizeAuthoringMesh({ vertices, faces, attributes: [] });
+}
+
+// Rings are ordered in XZ, looking down the Y axis. A closed profile
+// connects the last section to the first, leaving the bore open.
+export function loftSections({ rings, closed = false, bevel = 0 }) {
+  if (!Array.isArray(rings) || rings.length < 2 || typeof closed !== "boolean")
+    throw error("AUTHORING_INVALID_INPUT", "Two or more rings required.");
+  const n = rings[0]?.length;
+  requireInteger(n, "section size", 3, 512);
+  requireNumber(bevel, "end chamfer", 0, 0.45);
+  if (
+    (closed && (bevel || rings.length < 3)) ||
+    (rings.length + 2) * n > 100000
+  )
+    throw error(
+      "AUTHORING_INVALID_INPUT",
+      "Invalid closed profile or vertex budget.",
+    );
+  let rows = rings.map((row) => {
+    if (!Array.isArray(row) || row.length !== n)
+      throw error("AUTHORING_INVALID_INPUT", "Mismatched ring size.");
+    return row.map((p) => {
+      if (!Array.isArray(p) || p.length !== 3 || !p.every(Number.isFinite))
+        throw error("AUTHORING_INVALID_INPUT", "Expected finite XYZ.");
+      return p.slice();
+    });
+  });
+  if (bevel) {
+    const rim = (row, next) => {
+      const center = [0, 1, 2].map((k) =>
+        row.reduce((a, p) => a + p[k] / n, 0),
+      );
+      const mix = (target) =>
+        row.map((p, i) => p.map((v, k) => v + (target(i)[k] - v) * bevel));
+      return [mix(() => center), mix((i) => next[i])];
+    };
+    rows = [
+      ...rim(rows[0], rows[1]),
+      ...rows.slice(1, -1),
+      ...rim(rows.at(-1), rows.at(-2)).reverse(),
+    ];
+  }
+  const vertices = rows
+      .flat()
+      .map((position, i) => ({ id: "v" + i, position })),
+    faces = [];
+  const face = (ids) =>
+    faces.push({ id: "f" + faces.length, vertices: ids.map((i) => "v" + i) });
+  if (!closed) {
+    face(rows[0].map((_, i) => i));
+    face(rows.at(-1).map((_, i) => vertices.length - 1 - i));
+  }
+  for (let j = 0; j < rows.length - (closed ? 0 : 1); j++)
+    for (let i = 0; i < n; i++) {
+      const a = j * n + i,
+        b = j * n + ((i + 1) % n),
+        c = (a + n) % vertices.length,
+        d = (b + n) % vertices.length;
+      face([a, c, d]);
+      face([a, d, b]);
+    }
+  return normalizeAuthoringMesh({ vertices, faces, attributes: [] });
+}
+
+// A planar branched plate, made as one connected solid with a common web.
+export function branchPlate({
+  count = 2,
+  width = 1,
+  depth = 0.1,
+  height = 1,
+  web = 0.35,
+  gap = 0.4,
+} = {}) {
+  requireInteger(count, "branches", 2, 64);
+  for (const x of [width, depth, height]) requireNumber(x, "extent", 1e-5, 1e6);
+  requireNumber(web, "web fraction", 0.01, 0.99);
+  requireNumber(gap, "gap fraction", 0.01, 0.99);
+  const step = width / (count - gap),
+    outline = [
+      [0, 0],
+      [width, 0],
+      [width, height],
+    ];
+  for (let i = count - 1; i > 0; i--) {
+    const x = i * step;
+    outline.push(
+      [x, height],
+      [x, web * height],
+      [x - step * gap, web * height],
+      [x - step * gap, height],
+    );
+  }
+  outline.push([0, height]);
+  return loftSections({
+    rings: [-1, 1].map((side) =>
+      outline.map(([x, y]) => [
+        x - width / 2,
+        (side * depth) / 2,
+        y - height / 2,
+      ]),
+    ),
+  });
 }

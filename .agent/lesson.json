@@ -101,6 +101,12 @@
       "topic": "spatial-numeric-parity",
       "lesson": "Qualify generated spatial functions with the same signed coordinates and unsigned seeds on each provider, retain float readbacks and distinguish sampled numerical agreement from visual approval or device certification.",
       "source": "spatial-005-f721766"
+    },
+    {
+      "id": "L-authoring-instance-uv",
+      "topic": "authoring",
+      "lesson": "Inspect directional UV stretch on transformed instance triangles and verify fixes on the original geometry separately from design revisions.",
+      "source": "native-asset-repair-1e3e6868"
     }
   ]
 }

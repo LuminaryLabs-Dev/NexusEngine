@@ -4404,11 +4404,34 @@
           "parameters": {
             "additionalProperties": false,
             "properties": {
+              "bevel": {
+                "maximum": 0.45,
+                "minimum": 0,
+                "type": "number"
+              },
+              "closed": {
+                "type": "boolean"
+              },
+              "count": {
+                "maximum": 64,
+                "minimum": 2,
+                "type": "integer"
+              },
+              "depth": {
+                "maximum": 1000000,
+                "minimum": 0.00001,
+                "type": "number"
+              },
               "depthSegments": {
                 "default": 1,
                 "maximum": 512,
                 "minimum": 1,
                 "type": "integer"
+              },
+              "gap": {
+                "maximum": 0.99,
+                "minimum": 0.01,
+                "type": "number"
               },
               "height": {
                 "default": 2,
@@ -4432,6 +4455,24 @@
                 "maximum": 512,
                 "minimum": 3,
                 "type": "integer"
+              },
+              "sections": {
+                "items": {
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "maxItems": 512,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "maxItems": 33331,
+                "minItems": 2,
+                "type": "array"
               },
               "segments": {
                 "default": 32,
@@ -4460,8 +4501,20 @@
                   "cylinder",
                   "cone",
                   "sphere",
-                  "torus"
+                  "torus",
+                  "loft",
+                  "branchPlate"
                 ]
+              },
+              "web": {
+                "maximum": 0.99,
+                "minimum": 0.01,
+                "type": "number"
+              },
+              "width": {
+                "maximum": 1000000,
+                "minimum": 0.00001,
+                "type": "number"
               },
               "widthSegments": {
                 "default": 1,
@@ -7992,7 +8045,7 @@
   ],
   "ledger": {
     "schema": "nexusengine.authoring-capability-ledger/1",
-    "implementationIdentity": "sha256:0c1868d88176e83a60a8efe69c7aab9979ff0b301d2638314da94f3f399d5e7a",
+    "implementationIdentity": "sha256:cc58f1730e8e52c84a58a69bdb09476d331f3f58dabf3f2f9ba94bf268e2ed7b",
     "executionAuthority": false,
     "capabilities": [
       {
@@ -8976,7 +9029,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:92415efd9b3274ea3c750ff2934cae5e479c53db92bc0319331a5e186ee5077e",
+        "contractHash": "sha256:52138099c5e6ae3a445b29896effa5aeda98184331266000136719d574dd05d3",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {

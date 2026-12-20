@@ -225,6 +225,43 @@ source reject incompatible topology changes until explicitly rebuilt together.
   original/chamfer planes. Run before attribute authoring; this profile rejects
   meshes with authored attributes rather than inventing UV/weight transfer.
 
+### Section modeling and metric projection
+
+Use `mesh.primitive` with `type: "loft"` and `sections` containing matching
+ordered XYZ rings. The first and last rings must be planar for caps. A
+`closed` profile joins the final ring to the first and leaves the bore open.
+Open profiles accept `bevel` from 0 to 0.45 as a fractional end chamfer.
+The `branchPlate` primitive builds one connected web with 2–64 straight
+branches. Width, height, depth, web fraction and gap fraction are configurable.
+Both forms are generated before UV or other attributes are attached.
+
+The installed Mesh API also exposes `loftSections({rings})`, `branchPlate`
+and `fitSurface(child, parent, {maxDistance, clearance})`. Fit samples the
+vertices of both meshes against opposing triangles in shared coordinates.
+It returns a proposed translation, distance and sampled normal. Apply the
+translation once to the rigid group, then check actual contact. It does
+not solve edge-edge minima, interpenetration or multi-joint constraints.
+
+Use `seatOnSurface(child, parent, {axis, sign, anchor, clearance})` to
+place an attachment from a specified side. Axis is 0, 1 or 2. Sign is +1
+or -1. The anchor coordinates range from -1 to 1 along the two remaining
+axes in XYZ order. The initial bounds placement is refined by sampling
+opposing triangles. A positive clearance adds an outward offset along
+the chosen axis. The result includes the translated mesh, translation
+and sampled normal. Corner attributes survive the translation. Check the
+result for intersections and preserve intentional gaps separately.
+
+Pass the effective XYZ `instanceScale` to `uv.project` parameters or
+`authoringUV.inspect(mesh, {instanceScale})` for a flat scaled instance.
+Without it the operations use document space. Face projection targets
+repeating surface tiles. Use packed islands for unique masks. Validate
+each transformed instance after export, especially with nested transforms.
+
+`authoringPaint.bakeSubstrate` returns base color, packed occlusion /
+roughness / metallic and tangent normal image documents for `paint.set`.
+The square resolution is a multiple of 64 from 64 through 1024. The seed
+controls tile variation. Relief occlusion does not include scene geometry.
+
 Evaluated geometry splits source corners as needed, generates smooth/hard-edge
 normals, UVs, tangent handedness, colors and material groups. These arrays are
 portable; they are not renderer-owned buffers.

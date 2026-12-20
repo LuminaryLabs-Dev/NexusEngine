@@ -10,7 +10,7 @@ Record a validated judgment with `engine.n.decision.record(request,result)`. Dup
 
 For model calls, await `accountUsage({modelCalls:1})` before each attempt, then account actual tokens; providers/hosts retain monetary reservations. A callback may make zero, one or multiple attempts, including failed attempts. Return usage only if not already reported. Legacy infer without explicit usage conservatively counts one call, even when it throws. Model-call and token budgets can be zero for deterministic loops. Completion requires verifier proof and cannot exceed loop limits. Checkpoints during judgment are unresolved on restart and never re-inferred automatically. Pending operations require resolvePending with an authoritative receipt. Cancellation never erases provider usage or a retained execution receipt.
 
-Inference classification requests use the existing neutral `input` envelope and declare the `classification` capability. Provider selection is still explicit, respects capacity and does not silently substitute protocols. A TypeSafe provider kit is optional; see kits/agent/loop-host/providers/README.md. Core has no Jev default, mandatory classifier review, universal 1000-token cap or Cloud policy.
+Inference classification requests use the existing neutral `input` envelope and declare the `classification` capability. Provider selection is still explicit, respects capacity and does not silently substitute protocols. A TypeSafe provider kit is optional; see kits/agent/loop-host/providers/README.md. Core has no default classifier, mandatory classifier review, universal 1000-token cap or Cloud policy.
 
 Cloud is unchanged by this Engine update. Its future adapter must consume the public contracts and pin a validated Engine revision separately.
 

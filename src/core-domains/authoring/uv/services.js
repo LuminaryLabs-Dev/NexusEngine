@@ -18,9 +18,31 @@ const setAttribute = (mesh, attribute) =>
       attribute,
     ],
   });
+function metricPositions(mesh, scale = [1, 1, 1]) {
+  if (
+    !Array.isArray(scale) ||
+    scale.length !== 3 ||
+    !scale.every(
+      (x) => Number.isFinite(x) && Math.abs(x) >= 1e-9 && Math.abs(x) <= 1e9,
+    )
+  )
+    throw error(
+      "AUTHORING_INVALID_INPUT",
+      "Expected three nonzero instance scales.",
+    );
+  return new Map(
+    mesh.vertices.map((v) => [v.id, v.position.map((x, i) => x * scale[i])]),
+  );
+}
 export function projectAuthoringUV(
   input,
-  { method = "planar", axis = 1, scale = 1, majorRadius = 1 } = {},
+  {
+    method = "planar",
+    axis = 1,
+    scale = 1,
+    majorRadius = 1,
+    instanceScale,
+  } = {},
 ) {
   const mesh = normalizeAuthoringMesh(input);
   requireInteger(axis, "axis", 0, 2);
@@ -30,7 +52,7 @@ export function projectAuthoringUV(
   )
     throw error("AUTHORING_UNSUPPORTED_UV", "Unknown UV projection.");
   requireNumber(majorRadius, "major radius", 1e-9, 1e9);
-  const vertices = new Map(mesh.vertices.map((v) => [v.id, v.position])),
+  const vertices = metricPositions(mesh, instanceScale),
     values = Object.create(null);
   for (const face of mesh.faces) {
     let faceAxis = axis;
@@ -205,10 +227,10 @@ export function transformAuthoringUV(
       }
   return setAttribute(mesh, { ...uv, values });
 }
-export function inspectAuthoringUV(input) {
+export function inspectAuthoringUV(input, { instanceScale } = {}) {
   const mesh = normalizeAuthoringMesh(input),
     uv = mesh.attributes.find((a) => a.id === "uv0"),
-    positions = new Map(mesh.vertices.map((v) => [v.id, v.position])),
+    positions = metricPositions(mesh, instanceScale),
     ratios = [],
     triangles = [],
     stretch = [];
@@ -272,10 +294,16 @@ export function installAuthoringUVServices(project) {
     pack: packAuthoringUV,
     transform: transformAuthoringUV,
     unwrap: (m, a) =>
-      packAuthoringUV(projectAuthoringUV(m, { method: "face" }), {
-        ...a,
-        separateFaces: true,
-      }),
+      packAuthoringUV(
+        projectAuthoringUV(m, {
+          method: "face",
+          instanceScale: a?.instanceScale,
+        }),
+        {
+          ...a,
+          separateFaces: true,
+        },
+      ),
   }))
     register(name, ["id", "expectedRevision", "parameters"], (tx, a) => {
       const d = typedDocument(tx, a.id, "mesh", a.expectedRevision);

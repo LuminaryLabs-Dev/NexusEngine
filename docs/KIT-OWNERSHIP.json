@@ -5581,7 +5581,9 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "createAuthoringPrimitive"
+        "branchPlate",
+        "createAuthoringPrimitive",
+        "loftSections"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -5634,7 +5636,9 @@
       "proof": null,
       "publicExports": [
         "closestTrianglePoint",
-        "createAuthoringSurfaceQuery"
+        "createAuthoringSurfaceQuery",
+        "fitSurface",
+        "seatOnSurface"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -5890,6 +5894,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "bakeSubstrate",
         "editImagePixels",
         "evaluateAuthoringImage",
         "imageLayerPixel",

@@ -31,12 +31,13 @@ export function createTypeSafeRuntimeBridge({runtimeScript,scriptSha256,stateDir
   }
  });
 }
-export function createTypeSafeInference({runtime,project,thresholds,modelId='jev-1.14.0',budgetUsd='0.01',namespace='engine',maxAttempts=1}={}){
+export function createTypeSafeInference({runtime,project,thresholds,modelId,budgetUsd='0.01',namespace='engine',maxAttempts=1}={}){
+ if(typeof modelId!=='string'||!modelId.trim()||modelId.trim()!==modelId)throw new TypeError('Explicit runtime model ID required');
  if(typeof runtime?.call!=='function'||typeof runtime?.writeInput!=='function'||!project||!thresholds||!Number.isSafeInteger(maxAttempts)||maxAttempts<1||maxAttempts>3)throw new TypeError('Approved shared runtime budget, thresholds and runtime bridge required');
  const active=new Set();
  return Object.freeze({async infer({request,instance,signal}={}){
   const result=(status,output=null,extra={})=>createInferenceResult({requestId:request.id,modelId:request.modelId,status,output,providerId:instance?.providerId??'typesafe',...extra});
-  if(request?.modelId!==modelId||modelId!=='jev-1.14.0'||!request.capabilities?.includes('classification')||instance?.protocol&&instance.protocol!=='typesafe-system-one'||instance?.baseUrl&&instance.baseUrl.replace(/\/$/,'')!=='https://api.typesafe.ai/v1')return result('rejected',null,{error:{reason:'unsupported_configuration'}});
+  if(request?.modelId!==modelId||!request.capabilities?.includes('classification')||instance?.protocol&&instance.protocol!=='typesafe-system-one'||instance?.baseUrl&&instance.baseUrl.replace(/\/$/,'')!=='https://api.typesafe.ai/v1')return result('rejected',null,{error:{reason:'unsupported_configuration'}});
   if(active.has(request.id))return result('rejected',null,{error:{reason:'request_in_flight'}});active.add(request.id);
   let job=null,attempted=false;
   try{
