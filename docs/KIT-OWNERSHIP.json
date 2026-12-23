@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1378,
-    "manifestProvenPublicAtoms": 648,
+    "manifestOwnedInternalModules": 1381,
+    "manifestProvenPublicAtoms": 649,
     "optionalProviderModules": 65,
     "rootContractModules": 32,
-    "sourceModules": 2123,
+    "sourceModules": 2127,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -52288,6 +52288,10 @@
         "createLocomotionContactResponseAdapterKit",
         "createMotionKit",
         "createOccupantFlowKit",
+        "createParticleCompositionOperation",
+        "createParticleDefinitionOperation",
+        "createParticleState",
+        "createParticleSystemKit",
         "createPhysicsKit",
         "createPursuitPressureKit",
         "createSimulationKit",
@@ -52296,6 +52300,8 @@
         "createVehicleDynamicsKit",
         "createVehicleWaterResponseAdapterKit",
         "createWorldContactKit",
+        "normalizeParticleConfig",
+        "normalizeParticleDefinition",
         "simulationDomainManifest"
       ],
       "responsibility": null,
@@ -53415,6 +53421,110 @@
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
       "path": "src/core-domains/simulation/operations/transport-route/subdomain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/simulation/particles/kits/particle-system-kit/contracts.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createParticleState",
+        "launchEffect",
+        "normalizeParticleConfig",
+        "normalizeParticleDefinition",
+        "stepParticles",
+        "validateParticleState"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/simulation/particles"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:simulation",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/simulation/particles"
+      ],
+      "path": "src/core-domains/simulation/particles/kits/particle-system-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "particle-system-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "particle-system-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "src/core-domains/simulation/tests/particle-system.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createParticleCompositionOperation",
+        "createParticleDefinitionOperation",
+        "createParticleState",
+        "createParticleSystemKit",
+        "normalizeParticleConfig",
+        "normalizeParticleDefinition"
+      ],
+      "responsibility": "Own deterministic particle life, nested effect instances and tick-triggered events.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/simulation/particles/kits/particle-system-kit/kit.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/simulation/particles/subdomain.manifest.js",
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [],
@@ -59166,7 +59276,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86",
+  "registrySha256": "c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

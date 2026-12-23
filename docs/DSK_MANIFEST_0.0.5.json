@@ -5,15 +5,15 @@
   "stability": "stable-candidate",
   "generatedBy": "scripts/generate-dsk-manifest.mjs",
   "registrySchema": "nexusengine.composition-registry/3",
-  "registryHash": "sha256:8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86",
-  "compositionRegistryHash": "sha256:5293a73b6ab98669efc0885adbf74a1942890c3f9efdf6e1beaf380a387f0ec2",
+  "registryHash": "sha256:c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7",
+  "compositionRegistryHash": "sha256:d9b398335cbf1dde7c930c3d25bb2b085e98ed7d393d2e2a31260c47c5a8ae6b",
   "sources": [
     {
       "registryId": "nexusengine-core",
       "package": "nexusengine",
       "version": "0.0.5",
-      "sourceCommit": "builtin:8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86",
-      "integrity": "sha256:8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86",
+      "sourceCommit": "builtin:c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7",
+      "integrity": "sha256:c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7",
       "status": "available",
       "environments": [
         "browser",
@@ -6636,6 +6636,43 @@
       ],
       "provides": [
         "n:simulation:operations:transport-route"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "simulation-particles-domain",
+      "domainPath": "n:simulation:particles",
+      "parentDomainPath": "n:simulation",
+      "label": "Particles",
+      "status": "stable-candidate",
+      "responsibility": "Own portable particle state, emission, fixed ticks and nested activation.",
+      "ownedMeaning": [
+        "activation events",
+        "emitter schedules",
+        "nested instance identity",
+        "particle state"
+      ],
+      "forbiddenResponsibilities": [
+        "GPU ownership",
+        "factory scheduling",
+        "geometry generation",
+        "physics solving",
+        "renderer compositing"
+      ],
+      "requires": [
+        "n:simulation",
+        "n:spatial",
+        "spatial:vector-math"
+      ],
+      "provides": [
+        "n:simulation:particles"
       ],
       "settingsSchema": {
         "type": "object",
@@ -34624,6 +34661,83 @@
             },
             {
               "id": "particle-render-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "particle-system-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Own deterministic particle life, nested effect instances and tick-triggered events.",
+      "domainPath": "n:simulation:particles",
+      "parentDomainPath": "n:simulation",
+      "apiName": "particleSystem",
+      "apiVisibility": "public",
+      "requires": [
+        "n:simulation",
+        "n:spatial",
+        "spatial:vector-math"
+      ],
+      "provides": [
+        "n:simulation:particles",
+        "simulation:particle-system"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/simulation/particles",
+        "exportName": "createParticleSystemKit",
+        "environments": [
+          "browser",
+          "node",
+          "worker"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "src/core-domains/simulation/tests/particle-system.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "particle-system-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "particle-system-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true

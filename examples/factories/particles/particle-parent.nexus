@@ -1,0 +1,8 @@
+{
+  "id":"particle-parent","version":"1","inputs":{"base":"object","child":"object","trigger":"object"},"outputs":{"definition":"object"},
+  "steps":[
+    {"id":"child","use":"particle-leaf","version":"1","bind":{"definition":"input.child"}},
+    {"id":"assemble","use":"particle-compose","version":"1","bind":{"base":"input.base","child":"child.definition","trigger":"input.trigger"}}
+  ],
+  "publish":{"definition":"assemble.definition"}
+}

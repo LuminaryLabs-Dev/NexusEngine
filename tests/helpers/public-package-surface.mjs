@@ -725,6 +725,7 @@ export * from "../../src/core-domains/simulation/motion/vehicle/kits/vehicle-dyn
 export * from "../../src/core-domains/simulation/operations/facility/kits/facility-operations-kit/index.js";
 export * from "../../src/core-domains/simulation/operations/occupant-flow/kits/occupant-flow-kit/index.js";
 export * from "../../src/core-domains/simulation/operations/transport-route/kits/transport-route-kit/index.js";
+export * from "../../src/core-domains/simulation/particles/kits/particle-system-kit/index.js";
 export * from "../../src/core-domains/simulation/physics/adapters/articulated-motion-drive-adapter/index.js";
 export * from "../../src/core-domains/simulation/physics/articulated-dynamics-domain/index.js";
 export * from "../../src/core-domains/simulation/physics/kits/physics-kit/catalog-factory.js";

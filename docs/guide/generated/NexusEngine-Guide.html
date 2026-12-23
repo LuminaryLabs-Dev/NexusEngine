@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.5</strong><br>
-      Core registry SHA-256: 8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86<br>
-      Guide content SHA-256: 56a2416daf2edc5269932b829850512896315b281c72723a44d0407ffffbe4dd<br><br>
+      Core registry SHA-256: c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7<br>
+      Guide content SHA-256: 059f8312cf58c0c270fa8b7030482f7ab66016a64f77a7a3a367dd5792bdbe9a<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1603,7 +1603,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86</code></p>
+<p>Registry SHA-256: <code>c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1808,6 +1808,7 @@ npm pack --dry-run --json
 <li><code>n:simulation:physics:articulated</code>: Own articulated body topology, joint dynamics inputs, and backend-neutral articulation state.</li>
 <li><code>n:simulation:motion</code>: Own intent-to-motion descriptors, movement modes, trajectories, velocity state, movement policies, and deterministic pose solving.</li>
 <li><code>n:simulation:motion:articulated</code>: Own target poses, joint limits, articulation motion plans, and drive requests.</li>
+<li><code>n:simulation:particles</code>: Own portable particle state, emission, fixed ticks and nested activation.</li>
 <li><code>n:simulation:motion:locomotion</code>: Own deterministic action-to-motion intent and locomotion frame calculation.</li>
 <li><code>n:simulation:motion:vehicle</code>: Own deterministic vehicle movement, boost, bounds, and impact frames.</li>
 <li><code>n:simulation:physics:world-contact</code>: Own portable world-contact resolution and correction records.</li>
@@ -1863,7 +1864,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86</code></p>
+<p>Registry SHA-256: <code>c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7</code></p>
 <table>
 <thead>
 <tr>
@@ -2888,6 +2889,11 @@ npm pack --dry-run --json
 <td>-</td>
 </tr>
 <tr>
+<td><code>n:simulation:particles</code></td>
+<td><code>n:simulation</code>, <code>n:spatial</code>, <code>spatial:vector-math</code></td>
+<td>-</td>
+</tr>
+<tr>
 <td><code>n:simulation:motion:locomotion</code></td>
 <td><code>n:simulation:motion</code></td>
 <td>-</td>
@@ -3135,7 +3141,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86</code></p>
+<p>Registry SHA-256: <code>c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -4362,6 +4368,12 @@ npm pack --dry-run --json
 <td><code>n:simulation:motion:articulated</code></td>
 <td><code>n:simulation:motion</code></td>
 <td>Own target poses, joint limits, articulation motion plans, and drive requests.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:simulation:particles</code></td>
+<td><code>n:simulation</code></td>
+<td>Own portable particle state, emission, fixed ticks and nested activation.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -8234,6 +8246,12 @@ npm pack --dry-run --json
 <td>Translate articulated motion plans into backend-neutral physics drive requests.</td>
 </tr>
 <tr>
+<td><code>particle-system-kit</code></td>
+<td><code>n:simulation:particles</code></td>
+<td><code>nexusengine/domains/simulation/particles</code></td>
+<td>Own deterministic particle life, nested effect instances and tick-triggered events.</td>
+</tr>
+<tr>
 <td><code>action-locomotion-kit</code></td>
 <td><code>n:simulation:motion:locomotion</code></td>
 <td><code>nexusengine/domains/simulation/motion/locomotion</code></td>
@@ -8559,11 +8577,11 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86</code></p>
+<p>Registry SHA-256: <code>c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7</code></p>
 <ul>
-<li>Source modules: 2123</li>
-<li>Manifest-proven public atoms: 648</li>
-<li>Manifest-owned internal modules: 1378</li>
+<li>Source modules: 2127</li>
+<li>Manifest-proven public atoms: 649</li>
+<li>Manifest-owned internal modules: 1381</li>
 <li>Root contract modules: 32</li>
 <li>Optional provider modules: 65</li>
 <li>Unreviewed modules: 0</li>
@@ -19932,6 +19950,30 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>src/core-domains/simulation/operations/transport-route/subdomain.manifest.js</code></td>
+<td><code>n:simulation</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/simulation/particles/kits/particle-system-kit/contracts.js</code></td>
+<td><code>n:simulation</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/simulation/particles/kits/particle-system-kit/index.js</code></td>
+<td><code>n:simulation</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/simulation/particles/kits/particle-system-kit/kit.manifest.js</code></td>
+<td><code>n:simulation</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/simulation/particles/subdomain.manifest.js</code></td>
 <td><code>n:simulation</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>

@@ -2,6 +2,9 @@ import { defineCoreDomainManifest } from "../domain-manifest.js";
 import { atomicKit, domainNode, manifestShell } from "../manifest-input.js";
 import { RESTORED_SIMULATION_ADAPTER_KITS, RESTORED_SIMULATION_KITS, RESTORED_SIMULATION_SUBDOMAINS } from "./restored-behavior-manifests.js";
 
+import particlesDomain from "./particles/subdomain.manifest.js";
+import particleKit from "./particles/kits/particle-system-kit/kit.manifest.js";
+
 const simulationProof = ["tests/core-kits/core-simulation-kit-smoke.mjs", "tests/core-kits/core-simulation-resolution-smoke.mjs"];
 const physicsProof = ["tests/core-domains/core-physics-domain-smoke.mjs", "tests/core-kits/core-physics-provider-smoke.mjs"];
 const motionProof = ["tests/core-domains/core-motion-domain-smoke.mjs", "tests/core-kits/core-motion-kit-smoke.mjs"];
@@ -13,6 +16,7 @@ export const simulationDomainManifest = defineCoreDomainManifest(manifestShell({
     domainNode({ id: "simulation-physics-articulated-domain", domainPath: "n:simulation:physics:articulated", parentDomainPath: "n:simulation:physics", label: "Simulation Articulated Physics", responsibility: "Own articulated body topology, joint dynamics inputs, and backend-neutral articulation state.", owns: ["articulated topology", "joint dynamics", "articulation state"], forbiddenResponsibilities: ["rig animation", "physics backend", "character policy"], requires: ["n:simulation:physics"], provides: ["n:simulation:physics:articulated", "physics:articulated-dynamics"], proofReferences: physicsProof }),
     domainNode({ id: "simulation-motion-domain", domainPath: "n:simulation:motion", parentDomainPath: "n:simulation", label: "Simulation Motion", responsibility: "Own intent-to-motion descriptors, movement modes, trajectories, velocity state, movement policies, and deterministic pose solving.", owns: ["motion intent", "movement modes", "trajectories", "velocity state", "pose solving"], forbiddenResponsibilities: ["input bindings", "animation playback", "physics backend", "rendered animation"], requires: ["n:simulation"], provides: ["n:simulation:motion", "motion:intent", "motion:trajectory", "motion:velocity", "motion:inverse-kinematics"], proofReferences: motionProof }),
     domainNode({ id: "simulation-motion-articulated-domain", domainPath: "n:simulation:motion:articulated", parentDomainPath: "n:simulation:motion", label: "Simulation Articulated Motion", responsibility: "Own target poses, joint limits, articulation motion plans, and drive requests.", owns: ["joint targets", "joint limits", "articulation plans", "drive requests"], forbiddenResponsibilities: ["physics solving", "animation rendering", "rig assets"], requires: ["n:simulation:motion"], provides: ["n:simulation:motion:articulated", "motion:articulated-plan"], proofReferences: motionProof }),
+    particlesDomain,
     ...RESTORED_SIMULATION_SUBDOMAINS
   ],
   publicEntry: { subpath: "./domains/simulation", module: "./src/core-domains/simulation/index.js" },
@@ -24,6 +28,7 @@ export const simulationDomainManifest = defineCoreDomainManifest(manifestShell({
     atomicKit({ id: "two-bone-ik-kit", responsibility: "Solve deterministic two-bone inverse-kinematics poses.", domainPath: "n:simulation:motion", apiName: "twoBoneIk", provides: ["motion:inverse-kinematics"], module: "./src/core-domains/simulation/motion/kits/two-bone-ik-kit/index.js", exportName: "createTwoBoneIKKit", publicSubpath: "./domains/simulation/motion/two-bone-ik", proofReferences: ["tests/core-kits/core-utility-articulation-smoke.mjs"] }),
     atomicKit({ id: "articulated-motion-kit", responsibility: "Create target poses, joint limits, articulation plans, and drive requests.", domainPath: "n:simulation:motion:articulated", apiName: "articulatedMotion", requires: ["n:simulation:motion"], provides: ["n:simulation:motion:articulated", "motion:articulated-plan"], module: "./src/core-domains/simulation/motion/articulated-motion-domain/index.js", exportName: "createArticulatedMotionDomain", publicSubpath: "./domains/simulation/motion/articulated", proofReferences: motionProof }),
     atomicKit({ id: "articulated-motion-drive-adapter-kit", kind: "adapter-kit", responsibility: "Translate articulated motion plans into backend-neutral physics drive requests.", domainPath: "n:simulation:physics:articulated", apiName: "articulatedMotionDrive", requires: ["motion:articulated-plan", "physics:articulated-dynamics"], provides: ["simulation:articulated-drive-adapter"], module: "./src/core-domains/simulation/physics/adapters/articulated-motion-drive-adapter/index.js", exportName: "createArticulatedMotionDriveAdapter", publicSubpath: "./domains/simulation/adapters/articulated-drive", proofReferences: physicsProof }),
+    particleKit,
     ...RESTORED_SIMULATION_KITS,
     ...RESTORED_SIMULATION_ADAPTER_KITS
   ],

@@ -1,6 +1,6 @@
 # Core Dependency Table
 
-Registry SHA-256: `8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86`
+Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -207,6 +207,7 @@ Registry SHA-256: `8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1
 | `n:simulation:physics:articulated` | `n:simulation:physics` | - |
 | `n:simulation:motion` | `n:simulation` | - |
 | `n:simulation:motion:articulated` | `n:simulation:motion` | - |
+| `n:simulation:particles` | `n:simulation`, `n:spatial`, `spatial:vector-math` | - |
 | `n:simulation:motion:locomotion` | `n:simulation:motion` | - |
 | `n:simulation:motion:vehicle` | `n:simulation:motion` | - |
 | `n:simulation:physics:world-contact` | `n:simulation:physics` | - |

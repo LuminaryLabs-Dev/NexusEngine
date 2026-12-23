@@ -22,3 +22,4 @@ export { createVehicleWaterResponseAdapterKit } from "./adapters/vehicle-water-r
 export { createLifecycleEconomyAdapterKit } from "./adapters/lifecycle-economy-adapter-kit/index.js";
 export { createLifecycleFacilityAdapterKit } from "./adapters/lifecycle-facility-adapter-kit/index.js";
 export { createFacilityEconomyAdapterKit } from "./adapters/facility-economy-adapter-kit/index.js";
+export { createParticleSystemKit, createParticleDefinitionOperation, createParticleCompositionOperation, normalizeParticleDefinition, normalizeParticleConfig, createParticleState } from "./particles/kits/particle-system-kit/index.js";

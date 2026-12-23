@@ -22019,6 +22019,118 @@
       ]
     },
     {
+      "domainPath": "n:simulation:particles",
+      "forbiddenResponsibilities": [
+        "GPU ownership",
+        "factory scheduling",
+        "geometry generation",
+        "physics solving",
+        "renderer compositing"
+      ],
+      "id": "simulation-particles-domain",
+      "inputs": [
+        {
+          "description": "Particles required capability.",
+          "deterministic": true,
+          "id": "n:simulation",
+          "schema": null
+        },
+        {
+          "description": "Particles required capability.",
+          "deterministic": true,
+          "id": "n:spatial",
+          "schema": null
+        },
+        {
+          "description": "Particles required capability.",
+          "deterministic": true,
+          "id": "spatial:vector-math",
+          "schema": null
+        }
+      ],
+      "label": "Particles",
+      "lifecycle": {
+        "duplicateInstall": "Return the installed Particles API without duplicate state or systems.",
+        "install": "Create one Particles state owner and public API.",
+        "replay": "Reapply equivalent Particles inputs deterministically.",
+        "reset": "Restore the configured Particles baseline.",
+        "snapshot": "Serialize Particles state and descriptors."
+      },
+      "optionalDependencies": [],
+      "outputs": [
+        {
+          "description": "Particles provided capability.",
+          "deterministic": true,
+          "id": "n:simulation:particles",
+          "schema": null
+        },
+        {
+          "description": "Particles provided capability.",
+          "deterministic": true,
+          "id": "simulation:particle-system",
+          "schema": null
+        }
+      ],
+      "ownedMeaning": [
+        "activation events",
+        "emitter schedules",
+        "nested instance identity",
+        "particle state"
+      ],
+      "ownedState": [
+        {
+          "description": "Serializable Particles state and registry records.",
+          "id": "simulation-particles-domain-state",
+          "owner": "simulation-particles-domain",
+          "persistence": "snapshot",
+          "schema": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        }
+      ],
+      "parentDomainPath": "n:simulation",
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct Particles contract fixture.",
+            "deterministic": true,
+            "id": "simulation-particles-domain-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Particles composition fixture.",
+            "deterministic": true,
+            "id": "simulation-particles-domain-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "src/core-domains/simulation/tests/particle-system.mjs"
+        ],
+        "status": "proven"
+      },
+      "requires": [
+        "n:simulation",
+        "n:spatial",
+        "spatial:vector-math"
+      ],
+      "responsibility": "Own portable particle state, emission, fixed ticks and nested activation.",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "status": "stable-candidate",
+      "systems": [
+        {
+          "description": "Install, validate, snapshot, reset, and replay Particles behavior.",
+          "deterministic": true,
+          "id": "n:simulation:particles:lifecycle",
+          "schema": null
+        }
+      ]
+    },
+    {
       "domainPath": "n:simulation:motion:locomotion",
       "forbiddenResponsibilities": [
         "camera control",
@@ -69662,6 +69774,79 @@
       "version": "0.0.4"
     },
     {
+      "apiName": "particleSystem",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:simulation:particles",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "particle-system-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "parentDomainPath": "n:simulation",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "particle-system-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "particle-system-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "src/core-domains/simulation/tests/particle-system.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "n:simulation:particles",
+        "simulation:particle-system"
+      ],
+      "requires": [
+        "n:simulation",
+        "n:spatial",
+        "spatial:vector-math"
+      ],
+      "reset": {
+        "semantics": "Restore the configured baseline without duplicate state or systems.",
+        "supported": true
+      },
+      "responsibility": "Own deterministic particle life, nested effect instances and tick-triggered events.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "schema": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "supported": true
+      },
+      "source": {
+        "exportName": "createParticleSystemKit",
+        "module": "./src/core-domains/simulation/particles/kits/particle-system-kit/index.js",
+        "publicSubpath": "./domains/simulation/particles"
+      },
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
       "apiName": "actionLocomotion",
       "atomic": true,
       "composes": [],
@@ -74118,6 +74303,7 @@
     "./domains/simulation/operations/facility": "./src/core-domains/simulation/operations/facility/kits/facility-operations-kit/index.js",
     "./domains/simulation/operations/occupant-flow": "./src/core-domains/simulation/operations/occupant-flow/kits/occupant-flow-kit/index.js",
     "./domains/simulation/operations/transport-route": "./src/core-domains/simulation/operations/transport-route/kits/transport-route-kit/index.js",
+    "./domains/simulation/particles": "./src/core-domains/simulation/particles/kits/particle-system-kit/index.js",
     "./domains/simulation/physics": "./src/core-domains/simulation/physics/kits/physics-kit/catalog-factory.js",
     "./domains/simulation/physics/articulated": "./src/core-domains/simulation/physics/articulated-dynamics-domain/index.js",
     "./domains/simulation/physics/world-contact": "./src/core-domains/simulation/physics/world-contact/kits/world-contact-kit/index.js",
@@ -74167,7 +74353,7 @@
     "./domains/xr/rig": "./src/core-domains/xr/kits/xr-rig-kit/index.js",
     "./domains/xr/webxr-hand-adapter-dsk": "./src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js"
   },
-  "registryHash": "8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86",
+  "registryHash": "c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -74416,7 +74602,7 @@
     },
     {
       "path": "src/core-domains/authoring/animation/services.js",
-      "sha256": "b851bfe57cbbe1aac767108fb8b0294ea0fc1d62e357ea978bd6f0c742ebae7e"
+      "sha256": "5b7e00484bf9a33ec505093dc778e32ac5f4d03c1c5753abe6f7ad4581037c99"
     },
     {
       "path": "src/core-domains/authoring/animation/subdomain.manifest.js",
@@ -74443,6 +74629,10 @@
       "sha256": "614dcf8889b2b79c7db430d2415800e637636358b91d6e4e38ced807fca343ec"
     },
     {
+      "path": "src/core-domains/authoring/assembly/inspection.js",
+      "sha256": "f4d7e31eea504022c337ceb7186fc89d4a295ec3ca0fadc201268e660698f928"
+    },
+    {
       "path": "src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/index.js",
       "sha256": "c837de780a764c3fe703af465412e56fafbe56fc097440e31f9ae423364be643"
     },
@@ -74456,7 +74646,7 @@
     },
     {
       "path": "src/core-domains/authoring/assembly/services.js",
-      "sha256": "1a32d8ac42298a0d6cfbf769627642d8d73d8343b046286cc3de978d598b8ec6"
+      "sha256": "9af2aa3b3bf8275db4db07bad726f85f11597492b5bb07c7727cd8060d0eadd4"
     },
     {
       "path": "src/core-domains/authoring/assembly/subdomain.manifest.js",
@@ -74523,8 +74713,12 @@
       "sha256": "7c46fcb4b7356bf66250b09b2ee5e0828a2e6cbc487349bd29c6d5efb81f10a7"
     },
     {
+      "path": "src/core-domains/authoring/contracts/command-profiles.js",
+      "sha256": "c9b6e5169c00ccee5e8b4972ac377a0397375df1342a60e42894714944b06fca"
+    },
+    {
       "path": "src/core-domains/authoring/contracts/creative-harness.js",
-      "sha256": "00e0b04e3d438e1ce65d29ab112f9e10b8eb69b822f2ce6bf02d87a17655e3ff"
+      "sha256": "9aec32808261497268f7d3243e58a818f5d08ac05e2e76ac2dce952aefebc33c"
     },
     {
       "path": "src/core-domains/authoring/contracts/harness.js",
@@ -74556,7 +74750,7 @@
     },
     {
       "path": "src/core-domains/authoring/contracts/tool-schema.js",
-      "sha256": "300c8323f73cd7ab0b306eee6e07551735a6cf8317b2c5fa1efd9c7bbab1919c"
+      "sha256": "9b6326e556329dc6c5da80a0d4dfee1bf47aba4f7a885e9bd972c923379544f4"
     },
     {
       "path": "src/core-domains/authoring/contracts/transforms.js",
@@ -74616,7 +74810,7 @@
     },
     {
       "path": "src/core-domains/authoring/curve/services.js",
-      "sha256": "e6332a686bdc893fd771105ee2ae8ddc623709a3e301b167de42f00ab8232687"
+      "sha256": "0bd256879c9811dc8736d4dd007121e8602640835d6ad5433324ec53f0824ce7"
     },
     {
       "path": "src/core-domains/authoring/curve/subdomain.manifest.js",
@@ -74856,11 +75050,15 @@
     },
     {
       "path": "src/core-domains/authoring/mesh/primitives.js",
-      "sha256": "9602346ffbb01abc9242d2762a77f90e9189cb62d83cd430b78966c866e9c66b"
+      "sha256": "e77161d6929351efa90df4c22e3669c98dfecbb3bc21d5a9a8a77358e720cf89"
     },
     {
       "path": "src/core-domains/authoring/mesh/services.js",
-      "sha256": "ed7b2d15007752b9188ab2dde2adfe1d95e833239b56a46111a0ddcfd066bbd7"
+      "sha256": "7cb20aeb22dcd998decfc69047d1044685dd0e0e2d9bb36ba7948edca3ff9baf"
+    },
+    {
+      "path": "src/core-domains/authoring/mesh/solid.js",
+      "sha256": "28f3c9555d0afac5996dcaa86e5eb9ad24622d1b3cf1d1a6539d926ae3016d03"
     },
     {
       "path": "src/core-domains/authoring/mesh/subdomain.manifest.js",
@@ -74868,11 +75066,11 @@
     },
     {
       "path": "src/core-domains/authoring/mesh/surface-query.js",
-      "sha256": "c40a98b2d93430f46b69d318f75355f4cbcaedcf6a0c55e786970f4b51f29ffe"
+      "sha256": "dc9cbd5ae88c1ddd08b35c9830133f2dc7efa921ab6cd03284b457b6a4f10e4a"
     },
     {
       "path": "src/core-domains/authoring/mesh/topology.js",
-      "sha256": "ef3ddeb46660085513788fe3459b6e3256f9a42061dd02a7f4129fee71e00da2"
+      "sha256": "77419218221040da3fc0784b39b25ef141f8c5c375eb3359b4fda4b3297e08aa"
     },
     {
       "path": "src/core-domains/authoring/mesh/vectors.js",
@@ -74904,7 +75102,7 @@
     },
     {
       "path": "src/core-domains/authoring/modifier/services.js",
-      "sha256": "909be273a3ae36b5fa5dc18312b76f6a38b0446e45031de9848ecfa5d652c208"
+      "sha256": "dbd6c1946b997baedcdcc94ccd2bc44b8251a5cc34f94eb8a47459ee166134af"
     },
     {
       "path": "src/core-domains/authoring/modifier/subdivision.js",
@@ -74916,7 +75114,7 @@
     },
     {
       "path": "src/core-domains/authoring/paint/image.js",
-      "sha256": "20e3fe617fcfdff71b70cb6ca1fb0d20f340abe56bc8d1b29825b7fd5b60aeba"
+      "sha256": "4c5db38d7b6637cb5a1ccf8bc58d1d1b611eaca0ca380093fb55dcd654ca689e"
     },
     {
       "path": "src/core-domains/authoring/paint/index.js",
@@ -74932,7 +75130,7 @@
     },
     {
       "path": "src/core-domains/authoring/paint/services.js",
-      "sha256": "267bc44283897bc3716bde2235ed9faf83b81afb863b645cf2f9d4befc895e7c"
+      "sha256": "ebe19d2681f555975eb8c84586fee34d9ff3fe90245ebd3e6d02e4535c7db433"
     },
     {
       "path": "src/core-domains/authoring/paint/subdomain.manifest.js",
@@ -75028,7 +75226,7 @@
     },
     {
       "path": "src/core-domains/authoring/project/store.js",
-      "sha256": "ee44f596de76ff5bf87aa9feffbe6bad8d3fa3a8afd73515724acd57d53a786e"
+      "sha256": "c2ba4edb2dc0db19610671342c0442f4322cf152de0b2130b3ea981f7b898c3c"
     },
     {
       "path": "src/core-domains/authoring/project/subdomain.manifest.js",
@@ -75228,7 +75426,7 @@
     },
     {
       "path": "src/core-domains/authoring/skin/services.js",
-      "sha256": "884407e816247a38be4b10f81e99980d0a2b5ef60b7fcec38553b22259c27ccc"
+      "sha256": "bea8a74e6392f2bceafcb3001a1718b4f707b18344917cb09dd331022ffc4e2d"
     },
     {
       "path": "src/core-domains/authoring/skin/subdomain.manifest.js",
@@ -75252,7 +75450,7 @@
     },
     {
       "path": "src/core-domains/authoring/uv/services.js",
-      "sha256": "aa84851a181ba62adadae2eec17ea6f2792663e60387d51cd394294ce73242ac"
+      "sha256": "8ca80d7c5a1d44964c3dc03d7ec788654a038cba7b5f16bd06d12d6c80e59146"
     },
     {
       "path": "src/core-domains/authoring/uv/subdomain.manifest.js",
@@ -81784,7 +81982,7 @@
     },
     {
       "path": "src/core-domains/simulation/domain.manifest.js",
-      "sha256": "d7ca3fe8021546b2bbacd586f56f1415cd6a3313e0df18dfb30672d97da953e3"
+      "sha256": "ce4c986a11d05cf84bf77b8e1c92f44dd93140baf8fbdfb0f1651cb9200defe7"
     },
     {
       "path": "src/core-domains/simulation/economy/accounts/index.js",
@@ -81868,7 +82066,7 @@
     },
     {
       "path": "src/core-domains/simulation/index.js",
-      "sha256": "748a0758e5a96f3e9a55106c14c5e20ed18e828312faf34884aab830eeca2311"
+      "sha256": "3fdff75b396980f0520657d9157e67aa821a31e239361395fd3061286a26b944"
     },
     {
       "path": "src/core-domains/simulation/kits/simulation-kit/checkpoints.js",
@@ -82059,6 +82257,22 @@
       "sha256": "53b6370a54f7f3f1d31936e2f20f9305c3a24453f153b933b8c00bc15ca58487"
     },
     {
+      "path": "src/core-domains/simulation/particles/kits/particle-system-kit/contracts.js",
+      "sha256": "b2f884f8c65350c71ddf525f58512a1d140701064c46dcb374c6259ce4fa1ac4"
+    },
+    {
+      "path": "src/core-domains/simulation/particles/kits/particle-system-kit/index.js",
+      "sha256": "56c8809230e2e4c448dbb8561af26e2ccf9499ed2279109ff1eaf6db9b249547"
+    },
+    {
+      "path": "src/core-domains/simulation/particles/kits/particle-system-kit/kit.manifest.js",
+      "sha256": "79d11ee85b63715fd18f717677dd573b5b88b795073afa2c9f1631ac99fbf994"
+    },
+    {
+      "path": "src/core-domains/simulation/particles/subdomain.manifest.js",
+      "sha256": "a119f52479b85168398a3d4c8e906acea7e45cad79306a5ce78473b42f3cd970"
+    },
+    {
       "path": "src/core-domains/simulation/physics/adapters/articulated-motion-drive-adapter/index.js",
       "sha256": "48b3a921844ced173547221d7617db1f0e9f694958d3888c8eb014c74e6fb49a"
     },
@@ -82201,6 +82415,10 @@
     {
       "path": "src/core-domains/simulation/restored-behavior-manifests.js",
       "sha256": "ee93fe8883e93f5eaa796def73d4759e371da38fe469ae5c6d3de4a200666601"
+    },
+    {
+      "path": "src/core-domains/simulation/tests/particle-system.mjs",
+      "sha256": "5afb8d82c453922f37c0fa0cbd4dbaeadc7aa5f10a28f25f55187317b8e8ac55"
     },
     {
       "path": "src/core-domains/simulation/tests/restored-economy-operations.mjs",

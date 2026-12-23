@@ -718,6 +718,7 @@
     "./domains/simulation/operations/facility": "./src/core-domains/simulation/operations/facility/kits/facility-operations-kit/index.js",
     "./domains/simulation/operations/occupant-flow": "./src/core-domains/simulation/operations/occupant-flow/kits/occupant-flow-kit/index.js",
     "./domains/simulation/operations/transport-route": "./src/core-domains/simulation/operations/transport-route/kits/transport-route-kit/index.js",
+    "./domains/simulation/particles": "./src/core-domains/simulation/particles/kits/particle-system-kit/index.js",
     "./domains/simulation/physics": "./src/core-domains/simulation/physics/kits/physics-kit/catalog-factory.js",
     "./domains/simulation/physics/articulated": "./src/core-domains/simulation/physics/articulated-dynamics-domain/index.js",
     "./domains/simulation/physics/world-contact": "./src/core-domains/simulation/physics/world-contact/kits/world-contact-kit/index.js",

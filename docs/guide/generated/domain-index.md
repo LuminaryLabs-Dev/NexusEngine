@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1c86`
+Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -205,6 +205,7 @@ Registry SHA-256: `8bf9c89173ae2c9880cc6d40c9e15ab28ba7acbbb3b4ed58f2609d21911f1
 - `n:simulation:physics:articulated`: Own articulated body topology, joint dynamics inputs, and backend-neutral articulation state.
 - `n:simulation:motion`: Own intent-to-motion descriptors, movement modes, trajectories, velocity state, movement policies, and deterministic pose solving.
 - `n:simulation:motion:articulated`: Own target poses, joint limits, articulation motion plans, and drive requests.
+- `n:simulation:particles`: Own portable particle state, emission, fixed ticks and nested activation.
 - `n:simulation:motion:locomotion`: Own deterministic action-to-motion intent and locomotion frame calculation.
 - `n:simulation:motion:vehicle`: Own deterministic vehicle movement, boost, bounds, and impact frames.
 - `n:simulation:physics:world-contact`: Own portable world-contact resolution and correction records.
