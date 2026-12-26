@@ -1,7 +1,7 @@
+import { clamp } from "../../../../../../foundation/contract-fields.js";
 import { finite, finiteVector as vector } from "../../../../../../foundation/contract-fields.js";
 import { cloneSerializableState } from "../../../../../../foundation/serializable-state.js";
 
-const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 export function normalizeWorldContactConfig(config = {}) {
   const bounds = {

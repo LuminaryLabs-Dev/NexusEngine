@@ -1,10 +1,6 @@
+import { requireCapability } from "../../foundation/contract-fields.js";
 import { createDomainKit } from "../domain-kit.js";
 
-function requiredApi(engine, name, purpose) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`${purpose} requires public capability ${name}.`);
-  return api;
-}
 
 export function createMaterialRegistryKit(config) {
   const {
@@ -46,7 +42,7 @@ export function createMaterialRegistryKit(config) {
     doesNotOwn,
     initialState: { [collection]: {}, [order]: [], [revision]: 0 },
     createApi({ baseApi, engine }) {
-      const context = { engine, requiredApi: (name) => requiredApi(engine, name, purpose) };
+      const context = { engine, requiredApi: (name) => requireCapability(engine, name, purpose + " requires") };
       function get(recordId) {
         return baseApi.getState()[collection][String(recordId)] ?? null;
       }

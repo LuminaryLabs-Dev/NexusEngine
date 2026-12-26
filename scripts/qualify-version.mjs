@@ -32,7 +32,7 @@ function verifiedArtifact(root,receipt,requirement,commit) {
     return matches.length===1 && matches[0].acceptance===requirement.acceptance && matches[0].result==='passed';
   } catch { return false; }
 }
-function runRegression(root,commit,out) {
+function runRegression(root,commit,out,relocations) {
   clean(commit); const receipts=[];
   for (const name of ['locked-install',...commands]) {
     const args=name==='locked-install'?['ci','--ignore-scripts','--no-audit','--no-fund']:['run',name];
@@ -43,7 +43,7 @@ function runRegression(root,commit,out) {
     console.error(`${name}: ${receipts.at(-1).passed?'passed':'failed'}`);
   }
   let unchanged=true;try{clean(commit);}catch{unchanged=false;}
-  const report={sourceCommit:commit,unchanged,passed:unchanged&&receipts.every(r=>r.passed),receipts};
+  const report={sourceCommit:commit,relocations,unchanged,passed:unchanged&&receipts.every(r=>r.passed),receipts};
   writeFileSync(join(out,'regression.json'),JSON.stringify(report,null,2)+'\n');return report;
 }
 function main(){
@@ -52,8 +52,14 @@ function main(){
   const opts={};for(let i=0;i<args.length;i+=2){must(['--version','--proof','--out'].includes(args[i])&&args[i+1]&&!args[i+1].startsWith('--')&&!Object.hasOwn(opts,args[i]),'Invalid argument');opts[args[i]]=args[i+1];}
   const version=opts['--version']??'0.0.5';must(/^\d+\.\d+\.\d+$/.test(version),'Invalid version');
   const root=realpathSync(git('rev-parse','--show-toplevel').trim()); process.chdir(root);
-  const dir=`.agent/versions/${version}`, policy=json(join(dir,'qualification-policy.json'));
-  must(policy.version===version&&/^[0-9a-f]{40}$/.test(policy.baselineCommit),'Invalid baseline policy');
+  // A regression against a previous matrix can include reviewed kit moves.
+  // Release qualification always requires its own immutable version policy.
+  const changes = mode === 'regression' && version === '0.0.6'
+    ? json('docs/migrations/0.0.6-regression.json') : null;
+  if (changes) must(changes.version === version && changes.baselineVersion === '0.0.5', 'Unexpected regression baseline');
+  const baselineVersion = changes?.baselineVersion ?? version;
+  const dir='.agent/versions/'+baselineVersion, policy=json(join(dir,'qualification-policy.json'));
+  must(policy.version===baselineVersion&&/^[0-9a-f]{40}$/.test(policy.baselineCommit),'Invalid baseline policy');
   const commit=git('rev-parse','HEAD').trim();
   const readMatrix=(name)=>{const file=`${dir}/${name}`,base=git('show',`${policy.baselineCommit}:${file}`);must(git('rev-parse',`${policy.baselineCommit}:${file}`).trim()===policy.blobs[name],`Baseline identity changed: ${name}`);must(execFileSync('git',['hash-object','--stdin'],{input:Buffer.from(base),encoding:'utf8'}).trim()===policy.blobs[name],`Baseline bytes changed: ${name}`);return [lines(readFileSync(file,'utf8')),lines(base)];};
   const [master,bm]=readMatrix('master-matrix.jsonl'),[detail,bd]=readMatrix('feature-matrix.jsonl');
@@ -61,7 +67,25 @@ function main(){
   const pkg=json('package.json'), oldPkg=JSON.parse(git('show',`${policy.baselineCommit}:package.json`));
   const removedExports=Object.keys(oldPkg.exports??{}).filter(k=>!Object.hasOwn(pkg.exports??{},k));
   const changedTests=git('diff','--name-status','--no-renames',policy.baselineCommit,'--','tests/').trim().split('\n').filter(x=>/^[MD]T?\s/.test(x));
-  must(!removedExports.length,`Public exports removed: ${removedExports.join(', ')}`);
+  const relocations = changes?.relocations ?? [];
+  if (relocations.length) {
+    const before = JSON.parse(git('show',policy.baselineCommit+':docs/generated/CORE-CATALOG.json'));
+    const after = json('docs/generated/CORE-CATALOG.json');
+    for (const {kit,from,to,exports:names} of relocations) {
+      const original = before.kits.find(k=>k.id===kit);
+      const moved = after.kits.find(k=>k.id===kit);
+      must(removedExports.includes(from) && original?.source.publicSubpath === from &&
+        original.source.module === oldPkg.exports[from] && moved?.source.publicSubpath === to &&
+        pkg.exports[to] === moved.source.module && original.source.exportName === moved.source.exportName &&
+        original.apiName === moved.apiName, 'Kit relocation mismatch '+kit);
+      const actual = JSON.parse(execFileSync(process.execPath,['--input-type=module','-e',
+        "const m=await import(process.argv[1]);console.log(JSON.stringify(Object.keys(m).sort()))", pkg.name+to.slice(1)],
+        {encoding:'utf8'}));
+      must(JSON.stringify(actual)===JSON.stringify(names), 'Relocated public surface drift '+kit);
+    }
+  }
+  const unaccounted=removedExports.filter(key=>!relocations.some(move=>move.from===key));
+  must(!unaccounted.length,'Public exports removed: '+unaccounted.join(', '));
   must(!changedTests.some(s=>s.startsWith('D')), 'Baseline tests deleted; explicit scope review required');
   let out;if(opts['--out']){const dest=resolve(opts['--out']);must(!contained(root,dest)&&dest!==root,'Evidence output must be outside checkout');const parent=realpathSync(resolve(dest,'..'));must(!contained(root,parent)&&parent!==root,'Evidence output parent must be outside checkout');mkdirSync(dest);out=realpathSync(dest);must(!contained(root,out)&&out!==root,'Evidence output inside checkout');}
   const summary={version,commit,baseline:policy.baselineCommit,...inventory.totals,recorded:inventory.recorded,changedTests};
@@ -74,7 +98,7 @@ function main(){
   if(out)writeFileSync(join(out,'coverage.json'),JSON.stringify(coverage,null,2)+'\n');
   if(mode==='coverage'||mode==='evidence'){console.log(JSON.stringify(out?{...summary,qualification:evidence.counts,allQualified:evidence.allQualified}:coverage,null,2));if(mode==='evidence'&&!evidence.allQualified)process.exitCode=1;return;}
   must(out,'Regression/release requires --out with a new external evidence directory');
-  const regression=runRegression(root,commit,out);
+  const regression=runRegression(root,commit,out,relocations);
   if(mode==='regression'){if(!regression.passed)process.exitCode=1;return;}
   // Required actual gate receipts are distinct from the atomic matrix receipts. The named
   // reviewer must inspect the validator and result, not merely approve a hash.

@@ -6,7 +6,14 @@ const button = (pad,index) => !!pad?.buttons?.[index]?.pressed;
 const stick = n => Math.abs(n || 0) < .14 ? 0 : Math.max(-1, Math.min(1,n));
 const sideNames = ["left","right"];
 
-export function sampleWebXR(xrFrame, space, {frame,dt,targets,resolve} = {}) {
+// Device APIs determine poses and trigger thresholds. Interaction owns target
+// policy, activation, cancellation and contention for every device.
+function handSample(pose, grab, select, targetId) {
+  return { ...pose, tracked:true, intent:pose.intent ?? (grab ? "grab" : "select"),
+    pressed:pose.pressed ?? (grab || !!select), targetId:targetId ?? null };
+}
+
+export function sampleWebXR(xrFrame, space, {frame,dt,targets,resolve,playerId} = {}) {
   const viewer = xrFrame.getViewerPose(space);
   const hands = {left:{tracked:false}, right:{tracked:false}};
   const move = [0,0,0];
@@ -26,19 +33,19 @@ export function sampleWebXR(xrFrame, space, {frame,dt,targets,resolve} = {}) {
     if (source.hand && !(index && thumb && joints.wrist)) continue;
     const pinch = index && thumb && Math.hypot(...index.position.map((n,i) => n-thumb.position[i])) < .024;
     const grab = !!pinch || button(source.gamepad,1);
-    const hand = {...pose,tracked:true,joints,ray:ray ? poseOf(ray.transform) : null,
-      pressed:grab || button(source.gamepad,0), intent:grab ? "grab" : "select"};
-    hands[side] = {...hand,targetId:resolve?.(side,hand) ?? null};
+    const hand = handSample({...pose,joints,ray:ray ? poseOf(ray.transform) : null},grab,button(source.gamepad,0));
+    hand.targetId = resolve?.(side,hand) ?? null;
+    hands[side] = hand;
     const axes = source.gamepad?.axes;
     if (axes && side === "left") {
       move[0] = stick(axes.at(-2)); move[2] = stick(axes.at(-1));
     }
   }
-  return {frame,dt,targets,hands,move,head:viewer ? poseOf(viewer.transform) : {tracked:false}};
+  return {frame,dt,targets,hands,move,playerId,head:viewer ? poseOf(viewer.transform) : {tracked:false}};
 }
 
 // OpenXR host supplies poses already located relative to its chosen play space.
-export function sampleOpenXR({frame,dt,targets,head,hands={},move,resolve}) {
+export function sampleOpenXR({frame,dt,targets,head,hands={},move,resolve,playerId}) {
   const output = {};
   for (const side of sideNames) {
     const pose = hands[side];
@@ -47,17 +54,16 @@ export function sampleOpenXR({frame,dt,targets,head,hands={},move,resolve}) {
       continue;
     }
     const grab = pose.squeeze >= .5;
-    output[side] = {...pose, tracked:true, intent:pose.intent ?? (grab ? "grab" : "select"),
-      pressed:pose.pressed ?? (grab || !!pose.select), targetId:resolve ? resolve(side,pose) : pose.targetId ?? null};
+    output[side] = handSample(pose,grab,pose.select,resolve ? resolve(side,pose) : pose.targetId);
   }
-  return {frame,dt,targets,head:head ?? {tracked:false},hands:output,move};
+  return {frame,dt,targets,playerId,head:head ?? {tracked:false},hands:output,move};
 }
 
-export function sampleDesktop({frame,dt,keys=[],hand="right",targetId=null,grab=false,use=false,point,targets,head}={}) {
+export function sampleDesktop({frame,dt,keys=[],hand="right",targetId=null,grab=false,use=false,point,targets,head,playerId}={}) {
   const down = new Set(keys);
   const axis = (a,b) => Number(down.has(a))-Number(down.has(b));
-  return {frame,dt,targets,head,move:[axis("KeyD","KeyA"),axis("Space","ControlLeft"),axis("KeyS","KeyW")],
-    hands:{[hand]:{position:point,targetId,tracked:true,intent:grab?"grab":"select",pressed:!!(grab || use || down.has("KeyF"))}}};
+  return {frame,dt,targets,head,playerId,move:[axis("KeyD","KeyA"),axis("Space","ControlLeft"),axis("KeyS","KeyW")],
+    hands:{[hand]:handSample({position:point},!!grab,use || down.has("KeyF"),targetId)}};
 }
 
 export function sampleTouch({move=[0,0,0],contact=false,grip=false,...options}={}) {
@@ -67,7 +73,7 @@ export function sampleTouch({move=[0,0,0],contact=false,grip=false,...options}={
 export function sampleGamepad(pad, options={}) {
   if (!pad || pad.connected === false) return {frame:options.frame, dt:options.dt,hands:{},move:[0,0,0]};
   return {...sampleDesktop({...options,grab:button(pad,7),use:button(pad,2)}),
-    move:[stick(pad.axes[0]),Number(button(pad,0))-Number(button(pad,1)),stick(pad.axes[1])]};
+    move:[stick(pad.axes?.[0]),Number(button(pad,0))-Number(button(pad,1)),stick(pad.axes?.[1])]};
 }
 
 export function createSimulatedXR(frames) {

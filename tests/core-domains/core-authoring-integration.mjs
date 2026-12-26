@@ -140,7 +140,11 @@ assert.equal(run.status().state, "finished");
 assert.equal(run.status().released, true);
 assert.deepEqual(run.advance("finish"), first);
 assert.equal(e.n.authoringMesh.inspect("sequence-b").bounds.max[0], 1.5);
-assert.equal(run.snapshot().nodes.length, 0);
+assert.equal(run.snapshot().active, null);
+assert.equal(run.snapshot().receipts.length, 3);
+assert.equal(run.snapshot().state, "finished");
+assert.equal(beforeTicks.phase, "during");
+assert.equal(beforeTicks.active, "edit");
 const cancelled = e.n.authoringSequence.createExecution(definition, {
   runId: "cancel",
 });

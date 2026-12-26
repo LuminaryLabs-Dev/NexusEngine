@@ -13,14 +13,14 @@ export const PHYSICS_CONTACT_KIT_MANIFESTS = Object.freeze([
     exportName: "createContactPairKit", publicSubpath: "./domains/physics/contact/contact-pair"
   }),
   atomicKit({
-    id: "contact-point-kit", domainPath, apiName: "physicsContactPoint", requires,
+    id: "contact-point-kit", domainPath, apiName: "physicsContactPoint", requires: ["n:physics"],
     responsibility: "Compute midpoint of paired witnesses.",
     provides: ["physics:contact-point"], proofReferences,
     module: "./src/core-domains/physics/contact/kits/contact-point-kit/index.js",
     exportName: "createContactPointKit", publicSubpath: "./domains/physics/contact/contact-point"
   }),
   atomicKit({
-    id: "contact-normal-kit", domainPath, apiName: "physicsContactNormal", requires,
+    id: "contact-normal-kit", domainPath, apiName: "physicsContactNormal", requires: ["n:physics"],
     responsibility: "Normalize finite direction vectors.",
     provides: ["physics:contact-normal"], proofReferences,
     module: "./src/core-domains/physics/contact/kits/contact-normal-kit/index.js",
@@ -41,7 +41,7 @@ export const PHYSICS_CONTACT_KIT_MANIFESTS = Object.freeze([
     exportName: "createContactPersistenceKit", publicSubpath: "./domains/physics/contact/contact-persistence"
   }),
   atomicKit({
-    id: "contact-impulse-kit", domainPath, apiName: "physicsContactImpulse", requires,
+    id: "contact-impulse-kit", domainPath, apiName: "physicsContactImpulse", requires: ["n:physics"],
     responsibility: "Resolve a normal impulse vector from its scalar magnitude.",
     provides: ["physics:contact-impulse"], proofReferences,
     module: "./src/core-domains/physics/contact/kits/contact-impulse-kit/index.js",

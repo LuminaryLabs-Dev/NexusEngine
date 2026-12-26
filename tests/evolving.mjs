@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createFactoryService } from "nexusengine/domains/factory";
+import { createSequence } from "nexusengine/domains/runtime/sequence";
 test("Carry forward committed output, reject conflicting updates and reproduce", async () => {
   const spec = {
     version: "1",
@@ -20,11 +20,11 @@ test("Carry forward committed output, reject conflicting updates and reproduce",
     ],
     publish: { state: "a.state" },
   };
-  const s = createFactoryService(() => ({
+  const s = createSequence({resolve: () => ({
     ...spec,
     id: "add",
     execute: ({ state, by }) => ({ state: state + by }),
-  })).open(def);
+  })}).prepare(def);
   assert.throws(() => s.evolving(0, "unknown"));
   const a = s.evolving(1),
     pending = a.step({ by: 2 });
@@ -41,11 +41,11 @@ test("Carry forward committed output, reject conflicting updates and reproduce",
 test("Independent actor sessions retain replay identity and reject provider changes", async () => {
   let fingerprint="first";
   const ports={inputs:{n:"integer"},outputs:{n:"integer"},version:"1"};
-  const s=createFactoryService(()=>({...ports,id:"step",fingerprint,execute:async({n})=>({n:n+1})})).open({
+  const s=createSequence({resolve: ()=>({...ports,id:"step",fingerprint,execute:async({n})=>({n:n+1})})}).prepare({
     ...ports,id:"agent",steps:[{id:"job",use:"step",version:"1",bind:{n:"input.n"}}],publish:{n:"job.n"}
   });
   const peers=Array.from({length:12},()=>s.fork());
-  const runs=await Promise.all(peers.map((p,n)=>p.produce({n})));
+  const runs=await Promise.all(peers.map((p,n)=>p.run({n},{record:true})));
   for(const [n,r] of runs.entries()){
     assert.equal(r.outputs.n,n+1);
     assert.deepEqual((await s.reproduce(r.receipt)).outputs,r.outputs);

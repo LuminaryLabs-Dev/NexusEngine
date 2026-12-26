@@ -203,3 +203,22 @@ test("explicit frame IDs resume directly after suspension and restore never resu
   fresh.update(right({pressed:false}));
   assert.equal(type(fresh.update(right(grab)),"grab"),1);
 });
+
+test("a held input remains blocked across tracking loss, reconnect and a restored checkpoint", () => {
+  const {n} = createEngine({sequence:false,kits:[createXRRigKit()]});
+  const rig = n.xrRig, log = [];
+  const off = ["cancel","activate"].map(t=>n.realtime.events.subscribe("interaction."+t,
+    ({payload})=>log.push([t,payload.playerId,payload.interactorId,payload.targetId])));
+  const press = down => sampleGamepad({buttons:[{},{},{pressed:down}]},{targetId:"door",playerId:"pilot"});
+  rig.update(press(true));
+  rig.update(sampleGamepad(null));
+  rig.suspend();
+  const saved = rig.snapshot();
+  rig.restore(saved);
+  rig.update(press(true));
+  rig.update(press(false));
+  rig.update(press(true));
+  rig.update(press(false));
+  assert.deepEqual(log,[["cancel","pilot","right","door"],["activate","pilot","right","door"]]);
+  off.forEach(cancel=>cancel());
+});

@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import {
   normalizeLifecycleDeclareCommand,
@@ -11,11 +12,6 @@ import {
   resourceLifecycleContract
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render resource lifecycle requires public capability ${name}.`);
-  return api;
-}
 
 export function createResourceLifecycleKit(config = {}) {
   return createDomainKit({
@@ -41,11 +37,11 @@ export function createResourceLifecycleKit(config = {}) {
     doesNotOwn: ["provider execution", "GPU handles", "reference creation", "device allocation", "resource repair"],
     initialState: { resources: {}, resourceOrder: [], lifecycleRevision: 0 },
     createApi({ baseApi, engine }) {
-      const identities = () => requiredApi(engine, "renderResourceIdentities");
-      const references = () => requiredApi(engine, "renderResourceReferences");
-      const stateContract = () => requiredApi(engine, "renderResourceState");
-      const uploads = () => requiredApi(engine, "renderResourceUploads");
-      const releases = () => requiredApi(engine, "renderResourceReleases");
+      const identities = () => requireCapability(engine, "renderResourceIdentities", "Render resource lifecycle requires");
+      const references = () => requireCapability(engine, "renderResourceReferences", "Render resource lifecycle requires");
+      const stateContract = () => requireCapability(engine, "renderResourceState", "Render resource lifecycle requires");
+      const uploads = () => requireCapability(engine, "renderResourceUploads", "Render resource lifecycle requires");
+      const releases = () => requireCapability(engine, "renderResourceReleases", "Render resource lifecycle requires");
       function get(identityId) {
         return baseApi.getState().resources[String(identityId)] ?? null;
       }

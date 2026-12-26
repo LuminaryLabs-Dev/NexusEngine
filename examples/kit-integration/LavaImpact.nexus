@@ -1,0 +1,52 @@
+{
+  "id": "LavaImpact",
+  "version": "1.0.0",
+
+  "inputs": {
+    "position": "vector3",
+    "force": "number",
+    "temperature": "number",
+    "seed": "integer"
+  },
+
+  "steps": [
+    {
+      "id": "impact",
+      "use": "physics.impact",
+      "bind": {
+        "position": "input.position",
+        "force": "input.force"
+      }
+    },
+    {
+      "id": "fracture",
+      "use": "geometry.fracture",
+      "bind": {
+        "region": "impact.region",
+        "strength": "impact.energy",
+        "seed": "input.seed"
+      }
+    },
+    {
+      "id": "sparks",
+      "use": "particles.emit",
+      "bind": {
+        "origin": "impact.position",
+        "velocity": "impact.velocity",
+        "temperature": "input.temperature"
+      }
+    },
+    {
+      "id": "assemble",
+      "use": "scene.compose",
+      "bind": {
+        "geometry": "fracture.mesh",
+        "particles": "sparks.system"
+      }
+    }
+  ],
+
+  "outputs": {
+    "scene": "assemble.scene"
+  }
+}

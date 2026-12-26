@@ -1,10 +1,6 @@
+import { requireCapability } from "../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../domain-kit.js";
 
-function requiredApi(engine, name, purpose) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`${purpose} requires public capability ${name}.`);
-  return api;
-}
 
 export function createBufferRegistryKit(config) {
   const {
@@ -49,8 +45,8 @@ export function createBufferRegistryKit(config) {
       function validate(record) {
         return validateRecord(record, {
           engine,
-          buffers: () => requiredApi(engine, "renderBuffers", purpose),
-          layouts: () => requiredApi(engine, "renderBufferLayouts", purpose)
+          buffers: () => requireCapability(engine, "renderBuffers", purpose + " requires"),
+          layouts: () => requireCapability(engine, "renderBufferLayouts", purpose + " requires")
         });
       }
       function validateState(state) {

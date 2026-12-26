@@ -1,10 +1,6 @@
+import { requireCapability } from "../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../domain-kit.js";
 
-function requiredApi(engine, name, purpose) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`${purpose} requires public capability ${name}.`);
-  return api;
-}
 
 export function createTextureRegistryKit(config) {
   const {
@@ -49,10 +45,10 @@ export function createTextureRegistryKit(config) {
       function validate(record) {
         return validateRecord(record, {
           engine,
-          textures: () => requiredApi(engine, "renderTextures", purpose),
-          formats: () => requiredApi(engine, "renderTextureFormats", purpose),
-          depthTextures: () => requiredApi(engine, "renderDepthTextures", purpose),
-          mipmaps: () => requiredApi(engine, "renderTextureMipmaps", purpose)
+          textures: () => requireCapability(engine, "renderTextures", purpose + " requires"),
+          formats: () => requireCapability(engine, "renderTextureFormats", purpose + " requires"),
+          depthTextures: () => requireCapability(engine, "renderDepthTextures", purpose + " requires"),
+          mipmaps: () => requireCapability(engine, "renderTextureMipmaps", purpose + " requires")
         });
       }
       function validateState(state) {

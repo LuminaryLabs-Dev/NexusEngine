@@ -15,10 +15,28 @@ export {
   materialContract
 } from "./contracts.js";
 
+function illuminate(effect, target, run) {
+  const id = target.materialId ?? target.id;
+  const emissive = effect.emissive ?? target.emissive ?? run.context.emissive;
+  if (typeof id !== "string" || !id || !Array.isArray(emissive) || emissive.length !== 3 ||
+      !Array.from(emissive).every(v => Number.isFinite(v) && v >= 0))
+    throw TypeError("Expected a material target and linear RGB emission");
+  const api = run.engine.n.renderMaterialContract;
+  const previous = api.getDescriptors("appearance")[id];
+  api.setDescriptor("appearance", id, { ...previous, emissive });
+  return { kind: "emission", id, emissive };
+}
+
 export function createMaterialContractKit(config = {}) {
   return createDomainKit({
     ...config,
     manifestId: "material-contract-kit",
+    operations: [{
+      id: "material.illuminate", version: "1", effect: "emission", play: illuminate,
+      inputs: { target: "object" },
+      optionalInputs: { trigger: "object", emissive: "vector3" }, outputs: { started: "object" },
+      execute: ({ target, emissive }, run) => ({ started: illuminate({ emissive }, target, run) }),
+    }, ...(config.operations ?? [])],
     id: config.id ?? "material-contract-kit",
     domain: "render-material-contract",
     domainPath: "n:material",

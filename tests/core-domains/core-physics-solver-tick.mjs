@@ -10,7 +10,7 @@ const benchmark = process.argv.includes("--benchmark");
 const percentile = (times,q) => [...times].sort((a,b)=>a-b)[Math.ceil(q*times.length)-1];
 
 function scene(count,mixed) {
-  const engine = createEngine({tick:{atomic:true,sequenceFrameMetadata:"clock"},
+  const engine = createEngine({tick:{atomic:true},
     kits:["Contracts","Lifecycle","World","Body","Shape","Material","Collider",
       "Detection","Queries","Contact","Constraints","Surfaces","Solver"].flatMap(key =>
         p["createPhysics"+key+"Domain"](key==="Body" ? {registry:{eventState:"receipt"}} : {}))});

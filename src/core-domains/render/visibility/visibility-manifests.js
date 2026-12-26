@@ -1,7 +1,8 @@
 import { domainNode, atomicKit } from "../../manifest-input.js";
 
 const domainPath = "n:render:visibility";
-const requires = ["n:render", "render:scene-instance","render:camera-view"];
+// Visibility methods consume caller-supplied records without reading live scene or camera services.
+const requires = ["n:render"];
 const proofReferences = ["tests/core-domains/core-render-motion.mjs"];
 
 export const RENDER_VISIBILITY_KIT_MANIFESTS = Object.freeze([

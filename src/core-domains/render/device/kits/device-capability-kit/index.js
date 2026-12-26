@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import {
   deviceCapabilityContract,
@@ -8,11 +9,6 @@ import {
   normalizeDeviceCapability
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render device capability requires public capability ${name}.`);
-  return api;
-}
 
 export function createDeviceCapabilityKit(config = {}) {
   return createDomainKit({
@@ -30,8 +26,8 @@ export function createDeviceCapabilityKit(config = {}) {
     doesNotOwn: ["feature vocabulary", "limit profiles", "provider selection", "device creation", "GPU handles"],
     initialState: { capabilities: {}, order: [], capabilityRevision: 0 },
     createApi({ baseApi, engine }) {
-      const features = () => requiredApi(engine, "renderDeviceFeatures");
-      const limits = () => requiredApi(engine, "renderDeviceLimits");
+      const features = () => requireCapability(engine, "renderDeviceFeatures", "Render device capability requires");
+      const limits = () => requireCapability(engine, "renderDeviceLimits", "Render device capability requires");
       function validateReferences(capability) {
         const missing = capability.featureIds.filter((id) => !features().hasFeature(id));
         if (missing.length) throw new TypeError(`Render device capability ${capability.capabilityId} references unknown features: ${missing.join(", ")}.`);

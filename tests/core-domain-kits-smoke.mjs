@@ -27,7 +27,11 @@ assert.equal(engine.n.api("sequence").domainPath, "n:runtime:sequence");
 assert.equal(typeof engine.n.realtime.tick, "function");
 assert.equal(typeof engine.n.realtime.getWorld, "function");
 assert.equal(typeof engine.n.sequence.dispatch, "function");
-assert.equal(typeof engine.n.sequence.startNode, "function");
+for (const name of ["lint","prepare","run","reproduce","discoverOperations","subscribe"])
+  assert.equal(typeof engine.n.sequence[name], "function");
+for (const field of ["sequenceRuntime","sequenceNodeRuntime","sequenceKitRegistry"])
+  assert.equal(field in engine, false);
+assert.equal("startNode" in engine.n.sequence, false);
 
 const beforeFrame = engine.n.realtime.getClock().frame;
 engine.n.realtime.tick(1 / 30);

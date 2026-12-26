@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import { expectedResourceContentId } from "../../resource-contracts.js";
 import {
@@ -7,11 +8,6 @@ import {
   resourceIntegrityContract
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render resource integrity requires public capability ${name}.`);
-  return api;
-}
 
 export function createResourceIntegrityKit(config = {}) {
   return createDomainKit({
@@ -29,7 +25,7 @@ export function createResourceIntegrityKit(config = {}) {
     doesNotOwn: ["content fetching", "source asset storage", "byte hashing execution", "provider upload"],
     initialState: { proofs: {}, proofOrder: [], integrityRevision: 0 },
     createApi({ baseApi, engine }) {
-      const identities = () => requiredApi(engine, "renderResourceIdentities");
+      const identities = () => requireCapability(engine, "renderResourceIdentities", "Render resource integrity requires");
       function get(proofId) {
         return baseApi.getState().proofs[String(proofId)] ?? null;
       }

@@ -1,4 +1,4 @@
-import { advanceInteractors as reduceHands } from "nexusengine/domains/interaction/runtime";
+import { advanceInteractors as reduceHands, publishInteractionEvents } from "nexusengine/domains/interaction/runtime";
 import { defineDomainServiceKit } from "../../../manifest-domain-service-kit.js";
 import { quatRotateVector, quatMultiply } from "nexusengine/domains/spatial/quaternion-math";
 export * from "./adapters.js";
@@ -58,20 +58,7 @@ export function focusTarget(hits,reach=2) {
   return best?.targetId ?? null;
 }
 
-function normalizeTargets(list) {
-  const seen = new Set();
-  for (const t of list) {
-    if (!t || typeof t.id !== "string" || !t.id.trim() || seen.has(t.id) ||
-      ![1,2].includes(t.maxHolders ?? 1) || typeof (t.enabled ?? true) !== "boolean" ||
-      !Array.isArray(t.intents ?? []) || t.intents?.some(x => !["select","grab"].includes(x))) {
-      throw new TypeError("Invalid XR target");
-    }
-    seen.add(t.id);
-  }
-  return list.map(({id,enabled=true,maxHolders=1,intents=["select","grab"]})=>({id,enabled,maxHolders,intents}));
-}
-
-export function createXRRig(options={}) {
+export function createXRRig(options={}, publish) {
   const height = options.body?.height ?? 1.7;
   if (!Number.isFinite(height) || height <= 0) throw new RangeError("Invalid rig height");
   const mode = options.locomotion?.mode ?? "grounded";
@@ -84,8 +71,14 @@ export function createXRRig(options={}) {
     hands:Object.fromEntries(active.map(side => [side,{...pose({tracked:false}),velocity:zero(),heldTargetId:null,pose:"open",curls:fingerCurls("open")}])), locomotion:{mode,velocity:zero()}, tracking:options.tracking ?? "auto"
   });
   let state=defaults(), prior=null, last=null, suspended=false, disposed=false;
-  // A session or save boundary never turns a held trigger into a new press.
-  let needsRelease=new Set();
+  // Keep only Interaction's release latch across a device boundary. Rebuild
+  // the frame without hits, hover or ownership from the previous session.
+  function reconnect() {
+    prior = { frame: state.frame, interactors: active.map(id => ({
+      id, frame: state.frame, blockedUntilRelease: state.hands[id].blockedUntilRelease === true,
+    })) };
+    last = null;
+  }
   const live = () => { if (disposed) throw new Error("XR rig disposed"); };
   const snapshot = () => clone(state);
 
@@ -102,7 +95,8 @@ export function createXRRig(options={}) {
       throw new Error("Conflicting frame");
     }
     const next = snapshot();
-    const blocked = new Set(needsRelease);
+    const playerId = input.playerId ?? state.playerId ?? options.playerId;
+    if (playerId != null) next.playerId = playerId;
     next.frame=frame;
     if (input.origin) next.origin=pose(input.origin);
     const locomotion = input.mode ?? state.locomotion.mode;
@@ -140,13 +134,12 @@ export function createXRRig(options={}) {
       const targetId=enabled === false || enabled[method] === false ? null :
         (h.hits ? focusTarget(h.hits,h.reach) : h.targetId ?? null);
       const intent=previous?.heldTargetId ? previous.intent : h.intent ?? "select";
-      if (hand.tracked && !h.pressed) blocked.delete(id);
-      return {id,frame,tracked:hand.tracked,pressed:blocked.has(id) ? false : (h.pressed ?? false),targetId,intent};
+      return {id,frame,tracked:hand.tracked,pressed:h.pressed ?? false,targetId,intent};
     });
     const ids = new Set([...interactors.map(h=>h.targetId), ...Object.values(state.hands).map(h=>h.heldTargetId)]);
     ids.delete(null);
-    const targets = normalizeTargets(input.targets ?? [...ids].map(id=>({id})));
-    const group = active.length ? reduceHands(prior,{frame,interactors,targets}) : {events:[],state:{frame,interactors:[]}};
+    const targets = input.targets ?? [...ids].map(id=>({id}));
+    const group = reduceHands(prior,{frame,interactors,targets});
     for (const h of group.state.interactors) {
       const sample = input.hands?.[h.id];
       const name = h.pressed ? (sample?.pose ?? (h.intent==="grab"?"grip":"pinch")) : "open";
@@ -155,12 +148,12 @@ export function createXRRig(options={}) {
       const alpha = dt>0 && next.hands[h.id].tracked ? 1-Math.exp(-35*dt) : 1;
       const curls=goal.map((n,i)=>before[i]+(n-before[i])*alpha);
       Object.assign(next.hands[h.id],{intent:h.intent,hoverTargetId:h.hoverTargetId,heldTargetId:h.heldTargetId,
-        pressed:h.pressed,pose:name,curls});
+        pressed:h.pressed,blockedUntilRelease:h.blockedUntilRelease,pose:name,curls});
     }
-    needsRelease=blocked;
     prior=group.state;
     last=serial;
     state=next;
+    publish?.(group.events, playerId);
     return {events:group.events,state:snapshot(),duplicate:false};
   }
 
@@ -168,11 +161,9 @@ export function createXRRig(options={}) {
     live();
     if (suspended) return {events:[],state:snapshot()};
     const frame=state.frame;
-    const held=active.filter(id => state.hands[id].pressed);
     const {events}=update({head:{...state.head,tracked:false},hands:{},move:state.locomotion.velocity});
-    for (const id of held) needsRelease.add(id);
     // Synthetic session loss does not consume the host's next frame number.
-    state.frame=frame; prior=null; last=null;
+    state.frame=frame; reconnect();
     suspended=true;
     return {events,state:snapshot()};
   }
@@ -186,8 +177,14 @@ export function createXRRig(options={}) {
     next.locomotion={mode:saved.locomotion.mode,velocity:vector(saved.locomotion.velocity)};
     // Only simulation-space data survives device reconnection.
     const result=suspend();
-    state=next; prior=null; last=null; suspended=false;
-    for (const id of active) if (saved.hands?.[id]?.pressed) needsRelease.add(id);
+    if (saved.playerId != null) next.playerId = saved.playerId;
+    for (const id of active) {
+      const hand = saved.hands?.[id];
+      next.hands[id].blockedUntilRelease = Boolean(hand?.pressed || hand?.blockedUntilRelease ||
+        state.hands[id].blockedUntilRelease);
+    }
+    state=next; suspended=false;
+    reconnect();
     return {events:result.events,state:snapshot()};
   }
   return {
@@ -209,6 +206,10 @@ export function createXRRigKit(options={}) {
     id:"xr-rig-kit",domain:"xr-rig",domainPath:"n:xr:rig",parentDomainPath:"n:xr",
     apiName:"xrRig",version:"0.1.0",stability:"candidate",
     requires:[],provides:["xr:rig"],services:["rig"],
-    createApi:()=>createXRRig(options)
+    createApi:({engine, realtimeEvents})=>createXRRig(options, (events, playerId) => {
+      const interaction = engine.n.interaction;
+      if (interaction?.publishEvents) interaction.publishEvents(events, playerId);
+      else publishInteractionEvents(realtimeEvents, events, playerId);
+    })
   });
 }

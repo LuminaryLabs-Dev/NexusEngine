@@ -167,8 +167,6 @@
     "./domains/diagnostics/debug": "./src/core-domains/diagnostics/kits/debug-descriptor-kit/index.js",
     "./domains/diagnostics/debug-draw": "./src/core-domains/diagnostics/kits/debug-draw-kit.js",
     "./domains/diagnostics/runtime": "./src/core-domains/diagnostics/kits/diagnostics-kit/index.js",
-    "./domains/factory": "./src/core-domains/factory/index.js",
-    "./domains/factory/producer": "./src/core-domains/factory/kits/factory-kit/index.js",
     "./domains/harness": "./src/core-domains/harness/index.js",
     "./domains/harness/routing": "./src/core-domains/harness/routing/index.js",
     "./domains/host": "./src/core-domains/host/index.js",
@@ -687,8 +685,8 @@
     "./domains/runtime/lifecycle": "./src/core-domains/runtime/kits/runtime-lifecycle-kit/index.js",
     "./domains/runtime/persistence": "./src/core-domains/runtime/persistence/kits/persistence-kit/index.js",
     "./domains/runtime/realtime": "./src/core-domains/runtime/realtime/kits/realtime-kit/index.js",
+    "./domains/runtime/schedule": "./src/core-domains/runtime/schedule/kits/schedule-kit/index.js",
     "./domains/runtime/sequence": "./src/core-domains/runtime/sequence/kits/sequence-kit/index.js",
-    "./domains/runtime/sequence/schedule": "./src/core-domains/runtime/sequence/schedule/kits/schedule-kit/index.js",
     "./domains/runtime/startup": "./src/core-domains/runtime/startup/kits/startup-kit/index.js",
     "./domains/runtime/transaction": "./src/core-domains/runtime/transaction/kits/transaction-ledger-kit/index.js",
     "./domains/simulation": "./src/core-domains/simulation/index.js",
@@ -785,6 +783,6 @@
     "./release": "./src/release.js",
     "./runtime-kit": "./src/runtime-kit.js"
   },
-  "registryHash": "c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7",
+  "registryHash": "1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5",
   "schema": "nexusengine.package-exports/1"
 }

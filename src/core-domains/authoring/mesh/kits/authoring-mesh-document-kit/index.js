@@ -1,6 +1,7 @@
 import { authoringServiceLifecycle } from "../../../contracts/service-lifecycle.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import { rawMutation, requireFields } from "../../../contracts/value.js";
+import { fractureOperation } from "../../fracture.js";
 import { installAuthoringMeshServices } from "../../services.js";
 import { inspectGeometry, selectGeometry, validateSelection, bindSelection } from "../../inspection.js";
 import { resolveAuthoringSelection } from "../../geometry.js";
@@ -9,6 +10,7 @@ export function createAuthoringMeshDocumentKit(config = {}) {
   requireFields(config, [], "authoring-mesh-document-kit configuration");
   return createDomainKit({
     manifestId: "authoring-mesh-document-kit",
+    operations: [fractureOperation],
     id: "authoring-mesh-document-kit",
     domain: "authoring-mesh",
     domainPath: "n:authoring:mesh",

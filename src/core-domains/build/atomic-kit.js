@@ -1,3 +1,4 @@
+import { defineResource } from "../../ecs.js";
 import { createDomainKit } from "../domain-kit.js";
 
 function domainSlug(domainPath) {
@@ -15,6 +16,8 @@ export function createBuildAtomicKit(manifest, createServices, config = {}) {
     domainPath: manifest.domainPath,
     parentDomainPath: manifest.parentDomainPath ?? undefined,
     apiName: manifest.apiName,
+    // Several independent services share a subdomain and need separate ECS state.
+    resources: { State: defineResource("build." + manifest.id + ".state") },
     purpose: manifest.responsibility,
     owns: [manifest.responsibility],
     doesNotOwn: ["application runtime execution", "project source mutation"],

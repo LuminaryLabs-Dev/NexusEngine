@@ -5179,7 +5179,7 @@
     "./domains/build/toolchain/toolchain-resolution": "./src/core-domains/build/toolchain/kits/toolchain-resolution-kit/index.js",
     "./domains/build/toolchain/toolchain-source": "./src/core-domains/build/toolchain/kits/toolchain-source-kit/index.js"
   },
-  "registryHash": "c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7",
+  "registryHash": "1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5",
   "schema": "nexusengine.build-catalog/1",
   "sourceFiles": [
     {
@@ -5332,7 +5332,7 @@
     },
     {
       "path": "src/core-domains/build/atomic-kit.js",
-      "sha256": "268270fda53044368a3f173fadbb6629c490eee0471f644c5811365e5b0061d5"
+      "sha256": "7743ef1d97cf89b4a23a0cd491c8699298202db8477003023edcf7e24498f846"
     },
     {
       "path": "src/core-domains/build/classification/index.js",
@@ -6092,7 +6092,7 @@
     },
     {
       "path": "src/core-domains/build/tests/domain-tree.mjs",
-      "sha256": "8f870300a4d1540148c15acfffbb2172be0317e037f6b2acd4e3765f4ff3a6b6"
+      "sha256": "424eb71eddb0594d48ed5ba68c4ddee2fa32509c18f3a608a30cc1d73cf96592"
     },
     {
       "path": "src/core-domains/build/tests/fixtures/external-project/package-lock.json",

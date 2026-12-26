@@ -1481,7 +1481,7 @@
     {
       "sourcePath": "src/schedule-kit.js",
       "disposition": "core-restored",
-      "targetOwner": "NexusEngine manifests: n:runtime:sequence:schedule",
+      "targetOwner": "NexusEngine manifests: n:runtime:schedule",
       "requiredCoreAtoms": [
         "schedule-kit"
       ],
@@ -1499,11 +1499,11 @@
         "newAtoms": [
           {
             "kitId": "schedule-kit",
-            "domainPath": "n:runtime:sequence:schedule",
-            "packageSubpath": "nexusengine/domains/runtime/sequence/schedule",
+            "domainPath": "n:runtime:schedule",
+            "packageSubpath": "nexusengine/domains/runtime/schedule",
             "factory": "createScheduleKit",
             "engineApi": "engine.n.schedule",
-            "sourceModule": "src/core-domains/runtime/sequence/schedule/kits/schedule-kit/index.js"
+            "sourceModule": "src/core-domains/runtime/schedule/kits/schedule-kit/index.js"
           }
         ],
         "requiredAdapters": [],

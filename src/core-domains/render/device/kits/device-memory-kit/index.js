@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import {
   deviceMemoryContract,
@@ -10,11 +11,6 @@ import {
   normalizeReservationReleaseCommand
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render device memory requires public capability ${name}.`);
-  return api;
-}
 
 function usageFor(state, budgetId) {
   const reservations = Object.values(state.reservations).filter((entry) => entry.budgetId === budgetId);
@@ -54,7 +50,7 @@ export function createDeviceMemoryKit(config = {}) {
       memoryRevision: 0
     },
     createApi({ baseApi, engine }) {
-      const capabilities = () => requiredApi(engine, "renderDeviceCapabilities");
+      const capabilities = () => requireCapability(engine, "renderDeviceCapabilities", "Render device memory requires");
       function getBudget(budgetId) {
         return baseApi.getState().budgets[String(budgetId)] ?? null;
       }

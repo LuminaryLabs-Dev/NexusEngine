@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import {
   deviceLossContract,
@@ -8,11 +9,6 @@ import {
   normalizeLossSnapshot
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render device loss requires public capability ${name}.`);
-  return api;
-}
 
 export function createDeviceLossKit(config = {}) {
   return createDomainKit({
@@ -30,7 +26,7 @@ export function createDeviceLossKit(config = {}) {
     doesNotOwn: ["provider recovery", "Render recovery coordination", "device lifecycle transitions", "resource restoration"],
     initialState: { incidents: {}, order: [], activeLossId: null, lossRevision: 0 },
     createApi({ baseApi, engine }) {
-      const lifecycle = () => requiredApi(engine, "renderDeviceLifecycle");
+      const lifecycle = () => requireCapability(engine, "renderDeviceLifecycle", "Render device loss requires");
       function getIncident(lossId) {
         return baseApi.getState().incidents[String(lossId)] ?? null;
       }

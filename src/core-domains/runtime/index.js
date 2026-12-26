@@ -5,7 +5,7 @@ export { createDataKit } from "./data/kits/data-kit/index.js";
 export { createTransactionLedgerKit } from "./transaction/kits/transaction-ledger-kit/index.js";
 export { createPersistenceKit } from "./persistence/kits/persistence-kit/index.js";
 export { createSequenceKit } from "./sequence/kits/sequence-kit/index.js";
-export { createScheduleKit } from "./sequence/schedule/kits/schedule-kit/index.js";
+export { createScheduleKit } from "./schedule/kits/schedule-kit/index.js";
 export { createStartupKit } from "./startup/kits/startup-kit/index.js";
 
 import { createRuntimeLifecycleKit } from "./kits/runtime-lifecycle-kit/index.js";

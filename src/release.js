@@ -20,8 +20,7 @@ export const NEXUS_ENGINE_RELEASE = Object.freeze({
     "semantic-core-domains",
     "frozen-protokit-disposition-ledger",
     "generated-guide-and-pdf",
-    "sequence-runtime",
-    "sequence-node-runtime",
+    "operation-driven-sequence",
     "surface-contracts",
     "release-gate"
   ]),

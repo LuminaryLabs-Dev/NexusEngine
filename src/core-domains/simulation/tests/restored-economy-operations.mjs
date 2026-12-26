@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 
 import { createEngine } from "../../../engine.js";
 import { createTransactionLedgerKit } from "../../runtime/transaction/kits/transaction-ledger-kit/index.js";
-import { createScheduleKit } from "../../runtime/sequence/schedule/kits/schedule-kit/index.js";
+import { createScheduleKit } from "../../runtime/schedule/kits/schedule-kit/index.js";
 import { createSimulationKit } from "../kits/simulation-kit/index.js";
 import { createEconomyAccountKit } from "../economy/accounts/kits/economy-account-kit/index.js";
 import { createCargoManifestKit } from "../economy/cargo/kits/cargo-manifest-kit/index.js";

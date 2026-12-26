@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import {
   assertTextureSubresourceRange,
@@ -14,11 +15,6 @@ import {
   textureStreamContract
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render Texture Stream requires public capability ${name}.`);
-  return api;
-}
 
 function assertReceiptMatches(receipt, request) {
   for (const field of ["streamId", "identityId", "submissionId", "stagingBufferIdentityId", "stagingOffsetBytes", "stagingSizeBytes", "baseMipLevel", "mipLevelCount", "baseArrayLayer", "arrayLayerCount"]) {
@@ -43,12 +39,12 @@ export function createTextureStreamKit(config = {}) {
     doesNotOwn: ["network or disk transport", "source decoding", "GPU upload", "queue execution", "residency policy"],
     initialState: { streams: {}, streamOrder: [], streamRevision: 0 },
     createApi({ baseApi, engine }) {
-      const textures = () => requiredApi(engine, "renderTextures");
-      const mipmaps = () => requiredApi(engine, "renderTextureMipmaps");
-      const formats = () => requiredApi(engine, "renderTextureFormats");
-      const buffers = () => requiredApi(engine, "renderBuffers");
-      const lifecycle = () => requiredApi(engine, "renderResourceLifecycle");
-      const queues = () => requiredApi(engine, "renderDeviceQueues");
+      const textures = () => requireCapability(engine, "renderTextures", "Render Texture Stream requires");
+      const mipmaps = () => requireCapability(engine, "renderTextureMipmaps", "Render Texture Stream requires");
+      const formats = () => requireCapability(engine, "renderTextureFormats", "Render Texture Stream requires");
+      const buffers = () => requireCapability(engine, "renderBuffers", "Render Texture Stream requires");
+      const lifecycle = () => requireCapability(engine, "renderResourceLifecycle", "Render Texture Stream requires");
+      const queues = () => requireCapability(engine, "renderDeviceQueues", "Render Texture Stream requires");
 
       function get(streamId) {
         return baseApi.getState().streams[String(streamId)] ?? null;

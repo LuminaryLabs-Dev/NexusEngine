@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { createEngine } from "nexusengine";
 import { createAgentKit, createAgentDecisionKit } from "nexusengine/domains/agent";
-import { createFactoryService } from "nexusengine/domains/factory";
+import { createSequence } from "nexusengine/domains/runtime/sequence";
 import { createInferenceProviderPool } from "nexusengine/domains/inference";
 import { operationRequestHash as hash } from "../../../src/foundation/idempotency-ledger.js";
 import { createClassificationAdapter } from "../loop-host/providers/classification.mjs";
@@ -9,7 +9,7 @@ import { agentStepResolver } from "../operation/sequence.mjs";
 
 const example = new URL("../../../examples/factories/cinematic.nexus", import.meta.url);
 
-export async function runFactory({ input, storage, inside, signal, budgets }) {
+export async function runSequence({ input, storage, inside, signal, budgets }) {
   if (!input.runId?.trim()) throw Error("Factory runId required");
   const text = await readFile(input.file ? await inside(input.file) : example, "utf8");
   const modelId = process.env.NEXUS_AGENT_MODEL || "qwen/qwen4-35b-a3b";
@@ -77,7 +77,7 @@ export async function runFactory({ input, storage, inside, signal, budgets }) {
             const id = args.request.id;
             args.signal.throwIfAborted();
             if (state.calls >= maxCalls || entry.calls >= limits.maxModelCalls ||
-                state.tokens >= maxTokens || elapsed() >= timeoutMs) throw Error("Factory budget exhausted");
+                state.tokens >= maxTokens || elapsed() >= timeoutMs) throw Error("Sequence budget exhausted");
             args.request = { ...args.request, tokenBudget: Math.min(1536, maxTokens - state.tokens) };
             state.pending[id] = entry.path;
             state.calls++;
@@ -92,37 +92,37 @@ export async function runFactory({ input, storage, inside, signal, budgets }) {
           state.attempts.push({ id: result.requestId, path: entry.path, status: result.status, tokens });
           save();
           await accountUsage?.({ modelCalls: result.attempts.length, tokens }, true);
-          if (state.tokens > maxTokens || elapsed() > timeoutMs) throw Error("Factory budget exhausted");
+          if (state.tokens > maxTokens || elapsed() > timeoutMs) throw Error("Sequence budget exhausted");
         },
       };
     },
   };
   const resolve = agentStepResolver(host);
-  const factory = createFactoryService(() => undefined, {
+  const sequence = createSequence({
     resolveStep(step, producer) {
       const operation = resolve(step, producer);
-      return { ...operation, execute(values, context) {
+      if (!operation) return;
+      return { ...operation, schedule(work, context) {
         const task = queue.then(async () => {
           if (failure) throw failure;
           context.signal.throwIfAborted();
           if (signal?.aborted) throw signal.reason;
-          return operation.execute(values, context);
+          return work();
         });
         queue = task.catch(error => { failure = error; });
         return task;
       } };
     },
   });
-  const session = factory.openDocument(text);
-  const lock = hash(session.identity);
-  if (state.lock && state.lock !== lock) throw Error("Resolved factory changed. Use a new runId.");
-  state.lock = lock;
+  const session = sequence.prepare(text, { lock: state.lock, lockVersion: state.lockVersion ?? 1 });
+  state.lock = session.lock;
+  state.lockVersion = 2;
   save();
   const cancel = () => session.cancel();
   signal?.throwIfAborted();
   signal?.addEventListener("abort", cancel, { once: true });
   try {
-    const result = replayOnly ? await session.reproduce(state.receipt) : await session.produce(values);
+    const result = replayOnly ? await session.reproduce(state.receipt) : await session.run(values, { record: true });
     state.receipt = result.receipt;
     save();
     return { ...result, file, replayOnly, modelId, calls: replayOnly ? 0 : state.calls,

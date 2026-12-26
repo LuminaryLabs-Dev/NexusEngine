@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import {
   normalizeReferenceAdditionCommand,
@@ -7,11 +8,6 @@ import {
   resourceReferenceContract
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render resource references require public capability ${name}.`);
-  return api;
-}
 
 export function createResourceReferenceKit(config = {}) {
   return createDomainKit({
@@ -29,7 +25,7 @@ export function createResourceReferenceKit(config = {}) {
     doesNotOwn: ["asset references", "JavaScript object references", "GPU handles", "resource release execution"],
     initialState: { references: {}, referenceOrder: [], referenceRevision: 0 },
     createApi({ baseApi, engine }) {
-      const identities = () => requiredApi(engine, "renderResourceIdentities");
+      const identities = () => requireCapability(engine, "renderResourceIdentities", "Render resource references require");
       function get(referenceId) {
         return baseApi.getState().references[String(referenceId)] ?? null;
       }

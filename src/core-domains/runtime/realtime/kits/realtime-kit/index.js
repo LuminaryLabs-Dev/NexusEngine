@@ -1,3 +1,4 @@
+import { realtimeOperations } from "../../contracts/observations.js";
 import { defineDomainServiceKit } from "../../../../manifest-domain-service-kit.js";
 
 export const REALTIME_CORE_KIT_VERSION = "0.1.0";
@@ -8,6 +9,7 @@ function bind(method, owner) {
 
 export function createRealtimeKit(config = {}) {
   return defineDomainServiceKit({
+    operations: [...realtimeOperations(config.writableResources), ...(config.operations ?? [])],
     manifestId: "realtime-runtime-kit",
     id: config.id ?? "realtime-runtime-kit",
     domain: "realtime",
@@ -33,7 +35,7 @@ export function createRealtimeKit(config = {}) {
     requires: config.requires ?? [],
     metadata: {
       name: "Realtime Core Kit",
-      summary: "Default core domain facade for deterministic world, scheduler, clock, tick, events, resources, components, surfaces, tick context, and committed tick records.",
+      summary: "Own targeted event delivery, subscriptions and realtime access to the world, scheduler, clock, resources, queries and tick records.",
       layer: "core-domain",
       status: "stable",
       ownsLoop: true,
@@ -44,8 +46,9 @@ export function createRealtimeKit(config = {}) {
       rendererAgnosticTick: true,
       ...(config.metadata ?? {})
     },
-    createApi({ engine, world }) {
+    createApi({ engine, world, realtimeEvents }) {
       return Object.freeze({
+        events: realtimeEvents,
         tick: bind(engine.tick, engine),
         step: bind(engine.step, engine),
         getWorld() {

@@ -184,8 +184,6 @@ export * from "../../src/core-domains/diagnostics/kits/debug-descriptor-kit/inde
 export * from "../../src/core-domains/diagnostics/kits/debug-draw-kit.js";
 export * from "../../src/core-domains/diagnostics/kits/diagnostics-kit/index.js";
 export * from "../../src/core-domains/domain-manifest.js";
-export * from "../../src/core-domains/factory/index.js";
-export * from "../../src/core-domains/factory/kits/factory-kit/index.js";
 export * from "../../src/core-domains/harness/index.js";
 export * from "../../src/core-domains/harness/routing/index.js";
 export * from "../../src/core-domains/host/index.js";
@@ -703,8 +701,8 @@ export * from "../../src/core-domains/runtime/index.js";
 export * from "../../src/core-domains/runtime/kits/runtime-lifecycle-kit/index.js";
 export * from "../../src/core-domains/runtime/persistence/kits/persistence-kit/index.js";
 export * from "../../src/core-domains/runtime/realtime/kits/realtime-kit/index.js";
+export * from "../../src/core-domains/runtime/schedule/kits/schedule-kit/index.js";
 export * from "../../src/core-domains/runtime/sequence/kits/sequence-kit/index.js";
-export * from "../../src/core-domains/runtime/sequence/schedule/kits/schedule-kit/index.js";
 export * from "../../src/core-domains/runtime/startup/kits/startup-kit/index.js";
 export * from "../../src/core-domains/runtime/transaction/kits/transaction-ledger-kit/index.js";
 export * from "../../src/core-domains/simulation/adapters/facility-economy-adapter-kit/index.js";

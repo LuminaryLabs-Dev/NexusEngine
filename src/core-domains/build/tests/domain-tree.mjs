@@ -81,6 +81,7 @@ for (const requiredId of [
 }
 assert.equal(androidClosure.has("web-live-target-kit"), false);
 
+const states = new Set();
 for (const kit of buildDomainManifest.publicKits) {
   assert.equal(kit.atomic, true);
   assert.equal(kit.productNeutral, true);
@@ -90,6 +91,9 @@ for (const kit of buildDomainManifest.publicKits) {
   assert.equal(typeof module[kit.source.exportName], "function", `${kit.id} factory`);
   const executable = module[kit.source.exportName]();
   assert.equal(executable.id, kit.id);
+  const key = executable.resources.State.name;
+  assert.ok(!states.has(key), "Shared Build state for " + kit.id);
+  states.add(key);
   assert.equal(executable.metadata.domainPath, kit.domainPath);
   assert.equal(executable.metadata.buildTimeOnly, true);
   assert.equal(executable.metadata.runtimeComposition, false);

@@ -21,7 +21,7 @@ import { createEngine } from 'nexusengine';
 export {createCreativeAuthoringRunner} from './authoring-harnesses/index.mjs';
 const CREATIVE_KITS=Object.freeze({design:createAuthoringDesignKit,art:createAuthoringArtKit,interaction:createAuthoringInteractionKit,craft:createAuthoringCraftKit});
 import { createAgentKit } from 'nexusengine/domains/agent';
-import { runFactory } from './factory.mjs';
+import { runSequence } from './sequence.mjs';
 import { createProductionStorage } from './storage.mjs';
 import {createGoalProductionWorkers} from './worker.mjs';
 export {createGoalProductionWorkers} from './worker.mjs';
@@ -41,7 +41,7 @@ const object = { type: 'object', additionalProperties: true };
 export const TOOL_DEFINITIONS = [
   ['kit_status', 'Read bound revision, project state, sessions and asset readiness.', schema()],
   ['kit_discover', 'Discover current typed Authoring operations, schemas, import/export formats and build targets.', schema()],
-  ['kit_factory', 'Run or replay a workspace agent producer or the bundled cinematic.nexus.', schema({
+  ['kit_sequence', 'Run or replay a workspace agent sequence or the bundled cinematic.nexus.', schema({
     runId: string, inputs: object, file: string, basic: {type:'boolean'}, replay: {type:'boolean'}
   }, ['runId','inputs']), true],
   ['kit_recipes', 'List reusable native authoring recipes and stages.', schema()],
@@ -154,9 +154,9 @@ export async function createEngineProductionHost({ workspace, writable = false, 
           sessions: workflows.sessions(), tasks: workflows.taskIds(), receipts: receipts.size,
           diagnostics:{runtime:engine.n.runtime.operationDiagnostics(),ledger:engine.n.agent.executionDiagnostics(),receipts:receipts.diagnostics(),history:project.historyDiagnostics()},
           assets: Object.values(engine.n.asset.getSnapshot().assets).map(a => ({ id: a.id, status: engine.n.asset.getStatus(a.id) })) };
-        case 'kit_discover': return { factory: {tool:'kit_factory',example:'cinematic.nexus',agents:['basic','design','art','interaction','craft']}, engineRevision: ENGINE_REVISION, tools: project.tools(), helpers: project.helpers(), kinds: project.kinds(),
+        case 'kit_discover': return { sequence: {tool:'kit_sequence',example:'cinematic.nexus',agents:['basic','design','art','interaction','craft']}, engineRevision: ENGINE_REVISION, tools: project.tools(), helpers: project.helpers(), kinds: project.kinds(),
           imports: engine.n.authoringImport.formats(), exports: engine.n.authoringExport.formats(), targets: build.listTargets(), modelingHelp:MODELING_HELP, workflows:workflows.discover(), interactionLimits:workflows.limits, connection:{schema:"nexusengine.agent-connection/1",agentId,transport:["programmatic","mcp","cli"],receiptMode:"durable-reference",budgets:{maxInputBytes:8*1024*1024,...budgets}} };
-        case 'kit_factory': return runFactory({input, storage, inside, budgets, signal:activeSignal});
+        case 'kit_sequence': return runSequence({input, storage, inside, budgets, signal:activeSignal});
         case 'kit_recipes': return {recipes:AUTHORING_RECIPES,implementation:'nexusengine/kits/agent/production/recipes',guide:'skills/nexus-engine-kit/routes/expert-authoring.md'};
         case 'kit_inspect_geometry': return inspectGeometry(engine,input);
         case 'kit_select_geometry': return selectGeometry(engine,input);

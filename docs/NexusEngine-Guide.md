@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.5`<br>
-Core registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7`<br>
-Guide content SHA-256: `059f8312cf58c0c270fa8b7030482f7ab66016a64f77a7a3a367dd5792bdbe9a`
+Core registry SHA-256: `1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5`<br>
+Guide content SHA-256: `e98d1297e84c048c37c7060a98b43dbc1a9f8e13ac4526a310062914551c5550`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1557,7 +1557,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7`
+Registry SHA-256: `1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1650,7 +1650,6 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 - `n:compute:host:execution:cpu:native`: Own native CPU extension contracts for threads, vector execution, and synchronization.
 - `n:compute:model`: Own model descriptors, registry and capabilities.
 - `n:diagnostics`: Own renderer-neutral telemetry, health, determinism, performance, replay, and debug evidence descriptors.
-- `n:factory`: Resolve production sequences, collect typed outputs and verify replay receipts.
 - `n:harness`: Own reusable harness capability composition contracts.
 - `n:harness:routing`: Resolve model decisions to registered capabilities without executing them.
 - `n:host`: Own host capability descriptors, fallback contracts, and shared physical execution-environment ownership while keeping backend handles provider-private.
@@ -1749,13 +1748,13 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 - `n:render:execution`: Own realization-family semantics for portable Render work.
 - `n:render:execution:gpu`: Own semantics common to GPU-class rendering over Host GPU resources.
 - `n:runtime`: Own deterministic engine lifecycle, ticks, state mutation contracts, and runtime service installation.
-- `n:runtime:realtime`: Own deterministic frame context and realtime phase execution.
+- `n:runtime:realtime`: Own event delivery, targeted subscriptions, resource and query surfaces, and deterministic tick ordering.
 - `n:runtime:data`: Own schemas, snapshots, selectors, migrations, deterministic random streams, and portable data envelopes.
 - `n:runtime:transaction`: Own portable repeat-safe operation and transaction receipts.
 - `n:runtime:persistence`: Own save/load targets, save slots, recovery records, and adapter contracts.
-- `n:runtime:sequence`: Own deterministic sequence nodes, ordered execution, and frame-driven sequence state.
+- `n:runtime:sequence`: Coordinate optional typed operations, nested flow and reproducible execution.
 - `n:runtime:startup`: Own launch truth, preparation facts, continuation choice, structured failure, and readiness receipts.
-- `n:runtime:sequence:schedule`: Own deterministic elapsed-time schedules and occurrence records.
+- `n:runtime:schedule`: Own deterministic elapsed-time schedules and occurrence records.
 - `n:runtime:data:observation`: Own bounded portable committed observation history and provenance.
 - `n:simulation`: Own deterministic simulation objectives, resources, hazards, pressure, checkpoints, timers, and resolution contracts.
 - `n:simulation:physics`: Adapt legacy simulation descriptors and queries to validated Physics providers.
@@ -1807,7 +1806,7 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 - `n:world:terrain`: Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence.
 - `n:world:water-surface`: Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries.
 - `n:xr`: Normalize tracked player state and device samples for optional immersive and flat applications.
-- `n:xr:rig`: Track head, hands, body, origin and movement intent in a shared rig.
+- `n:xr:rig`: Track poses and movement, and deliver normalized input to Interaction.
 - `n:xr:hand-input-adapter`: Normalize desktop, gamepad, touch and simulated input.
 - `n:xr:webxr-hand-adapter-dsk`: Sample WebXR controllers, joints and haptic requests.
 - `n:xr:openxr-hand-adapter-dsk`: Normalize located OpenXR poses from a native host.
@@ -1818,7 +1817,7 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 
 # Core Dependency Table
 
-Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7`
+Registry SHA-256: `1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -1913,7 +1912,6 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `n:compute:host:execution:cpu:native` | `n:compute:host:execution:cpu` | - |
 | `n:compute:model` | `n:compute` | - |
 | `n:diagnostics` | - | - |
-| `n:factory` | `n:runtime:data`, `n:runtime:sequence` | - |
 | `n:harness` | - | - |
 | `n:harness:routing` | `n:harness` | - |
 | `n:host` | - | - |
@@ -2006,7 +2004,7 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `n:render:postprocess` | `n:render` | - |
 | `n:render:provider` | `n:render` | - |
 | `n:render:xr` | `n:render` | - |
-| `n:render:visibility` | `n:render`, `render:camera-view`, `render:scene-instance` | - |
+| `n:render:visibility` | `n:render` | - |
 | `n:render:pipeline` | `n:render`, `render:pass-schema` | - |
 | `n:render:batch` | `n:render` | - |
 | `n:render:execution` | `n:render` | - |
@@ -2018,7 +2016,7 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `n:runtime:persistence` | `n:runtime:data` | - |
 | `n:runtime:sequence` | `n:runtime` | - |
 | `n:runtime:startup` | `n:runtime` | `n:asset` |
-| `n:runtime:sequence:schedule` | `n:runtime:sequence` | - |
+| `n:runtime:schedule` | `n:runtime` | - |
 | `n:runtime:data:observation` | `n:runtime:data` | - |
 | `n:simulation` | `n:runtime:realtime` | - |
 | `n:simulation:physics` | `n:simulation` | - |
@@ -2083,7 +2081,7 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7`
+Registry SHA-256: `1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5`
 
 ## Domains
 
@@ -2180,7 +2178,6 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `n:compute:host:execution:cpu:native` | `n:compute:host:execution:cpu` | Own native CPU extension contracts for threads, vector execution, and synchronization. | stable-candidate |
 | `n:compute:model` | `n:compute` | Own model descriptors, registry and capabilities. | stable-candidate |
 | `n:diagnostics` | - | Own renderer-neutral telemetry, health, determinism, performance, replay, and debug evidence descriptors. | stable-candidate |
-| `n:factory` | - | Resolve production sequences, collect typed outputs and verify replay receipts. | stable-candidate |
 | `n:harness` | - | Own reusable harness capability composition contracts. | stable-candidate |
 | `n:harness:routing` | `n:harness` | Resolve model decisions to registered capabilities without executing them. | stable-candidate |
 | `n:host` | - | Own host capability descriptors, fallback contracts, and shared physical execution-environment ownership while keeping backend handles provider-private. | stable-candidate |
@@ -2279,13 +2276,13 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `n:render:execution` | `n:render` | Own realization-family semantics for portable Render work. | stable-candidate |
 | `n:render:execution:gpu` | `n:render:execution` | Own semantics common to GPU-class rendering over Host GPU resources. | stable-candidate |
 | `n:runtime` | - | Own deterministic engine lifecycle, ticks, state mutation contracts, and runtime service installation. | stable-candidate |
-| `n:runtime:realtime` | `n:runtime` | Own deterministic frame context and realtime phase execution. | stable-candidate |
+| `n:runtime:realtime` | `n:runtime` | Own event delivery, targeted subscriptions, resource and query surfaces, and deterministic tick ordering. | stable-candidate |
 | `n:runtime:data` | `n:runtime` | Own schemas, snapshots, selectors, migrations, deterministic random streams, and portable data envelopes. | stable-candidate |
 | `n:runtime:transaction` | `n:runtime` | Own portable repeat-safe operation and transaction receipts. | stable-candidate |
 | `n:runtime:persistence` | `n:runtime` | Own save/load targets, save slots, recovery records, and adapter contracts. | stable-candidate |
-| `n:runtime:sequence` | `n:runtime` | Own deterministic sequence nodes, ordered execution, and frame-driven sequence state. | stable-candidate |
+| `n:runtime:sequence` | `n:runtime` | Coordinate optional typed operations, nested flow and reproducible execution. | stable-candidate |
 | `n:runtime:startup` | `n:runtime` | Own launch truth, preparation facts, continuation choice, structured failure, and readiness receipts. | stable-candidate |
-| `n:runtime:sequence:schedule` | `n:runtime:sequence` | Own deterministic elapsed-time schedules and occurrence records. | stable-candidate |
+| `n:runtime:schedule` | `n:runtime` | Own deterministic elapsed-time schedules and occurrence records. | stable-candidate |
 | `n:runtime:data:observation` | `n:runtime:data` | Own bounded portable committed observation history and provenance. | stable-candidate |
 | `n:simulation` | - | Own deterministic simulation objectives, resources, hazards, pressure, checkpoints, timers, and resolution contracts. | stable-candidate |
 | `n:simulation:physics` | `n:simulation` | Adapt legacy simulation descriptors and queries to validated Physics providers. | stable-candidate |
@@ -2337,7 +2334,7 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `n:world:terrain` | `n:world` | Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence. | stable-candidate |
 | `n:world:water-surface` | `n:world` | Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries. | stable-candidate |
 | `n:xr` | - | Normalize tracked player state and device samples for optional immersive and flat applications. | stable-candidate |
-| `n:xr:rig` | `n:xr` | Track head, hands, body, origin and movement intent in a shared rig. | stable-candidate |
+| `n:xr:rig` | `n:xr` | Track poses and movement, and deliver normalized input to Interaction. | stable-candidate |
 | `n:xr:hand-input-adapter` | `n:xr` | Normalize desktop, gamepad, touch and simulated input. | stable-candidate |
 | `n:xr:webxr-hand-adapter-dsk` | `n:xr` | Sample WebXR controllers, joints and haptic requests. | stable-candidate |
 | `n:xr:openxr-hand-adapter-dsk` | `n:xr` | Normalize located OpenXR poses from a native host. | stable-candidate |
@@ -2474,7 +2471,6 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `diagnostics-kit` | `n:diagnostics` | `nexusengine/domains/diagnostics/runtime` | Collect serializable telemetry, runtime health, determinism, and performance evidence. |
 | `debug-descriptor-kit` | `n:diagnostics` | `nexusengine/domains/diagnostics/debug` | Record renderer-neutral rays, markers, scalars, and capture packets for diagnostics. |
 | `debug-draw-descriptor-kit` | `n:diagnostics` | `nexusengine/domains/diagnostics/debug-draw` | Create stateless renderer-neutral debug draw descriptors. |
-| `factory-kit` | `n:factory` | `nexusengine/domains/factory/producer` | Resolve production sequences, collect typed outputs and verify replay receipts. |
 | `decision-routing-kit` | `n:harness:routing` | `nexusengine/domains/harness/routing` | Validate and resolve capability route requests. |
 | `host-capability-kit` | `n:host` | `nexusengine/domains/host/capabilities` | Describe available host capabilities and select declarative fallback modes. |
 | `inference-contract-kit` | `n:inference` | `nexusengine/domains/inference/contract` | Validate neutral inference request and result envelopes. |
@@ -2926,13 +2922,13 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `render-layer-graph-kit` | `n:render:pipeline` | `nexusengine/domains/render/pipeline` | Validate renderer-neutral render layers, dependencies, and pass ordering. |
 | `render-batch-kit` | `n:render:batch` | `nexusengine/domains/render/batch` | Own portable instance batch state, capacity, cell updates and flush records. |
 | `runtime-lifecycle-kit` | `n:runtime` | `nexusengine/domains/runtime/lifecycle` | Own deterministic runtime lifecycle and Kit installation receipts. |
-| `realtime-runtime-kit` | `n:runtime:realtime` | `nexusengine/domains/runtime/realtime` | Create deterministic realtime frame context and phase execution. |
+| `realtime-runtime-kit` | `n:runtime:realtime` | `nexusengine/domains/runtime/realtime` | Deliver events and provide realtime surfaces, frame context and phase execution. |
 | `runtime-data-kit` | `n:runtime:data` | `nexusengine/domains/runtime/data` | Provide deterministic schemas, snapshots, selectors, migrations, and data envelopes. |
 | `transaction-ledger-kit` | `n:runtime:transaction` | `nexusengine/domains/runtime/transaction` | Record repeat-safe operation keys and immutable transaction receipts. |
 | `persistence-contract-kit` | `n:runtime:persistence` | `nexusengine/domains/runtime/persistence` | Describe save/load targets, slots, recovery records, and persistence adapter contracts. |
-| `runtime-sequence-kit` | `n:runtime:sequence` | `nexusengine/domains/runtime/sequence` | Install deterministic sequence node definitions and execution state. |
+| `runtime-sequence-kit` | `n:runtime:sequence` | `nexusengine/domains/runtime/sequence` | Lint and execute typed compositions with optional recording and verified replay. |
 | `runtime-startup-kit` | `n:runtime:startup` | `nexusengine/domains/runtime/startup` | Coordinate deterministic startup preparation and readiness receipts. |
-| `schedule-kit` | `n:runtime:sequence:schedule` | `nexusengine/domains/runtime/sequence/schedule` | Advance deterministic repeatable and one-shot elapsed-time schedules without losing residual time. |
+| `schedule-kit` | `n:runtime:schedule` | `nexusengine/domains/runtime/schedule` | Advance deterministic repeatable and one-shot elapsed-time schedules without losing residual time. |
 | `observation-history-kit` | `n:runtime:data:observation` | `nexusengine/domains/runtime/data/observation` | Retain bounded committed portable observations with deterministic identity and replay checks. |
 | `simulation-state-kit` | `n:simulation` | `nexusengine/domains/simulation/runtime` | Manage deterministic simulation objectives, resources, hazards, timers, and resolution receipts. |
 | `simulation-physics-contract-kit` | `n:simulation:physics` | `nexusengine/domains/simulation/physics` | Adapt simulation descriptors and queries to the canonical Physics provider contract. |
@@ -2991,7 +2987,7 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `procedural-generation-kit` | `n:world:generation` | `nexusengine/domains/world/generation` | Generate deterministic generic regions, connectors, points, graphs, and walkability from complete normalized configuration. |
 | `terrain-kit` | `n:world:terrain` | `nexusengine/domains/world/terrain` | Evaluate deterministic terrain layers and manage portable sampled terrain cells without rendering ownership. |
 | `water-surface-kit` | `n:world:water-surface` | `nexusengine/domains/world/water-surface` | Manage renderer-neutral water zones, currents, drag, wave phase, hazards, and pure queries. |
-| `xr-rig-kit` | `n:xr:rig` | `nexusengine/domains/xr/rig` | Track head, hands, body, origin and movement intent in a shared rig. |
+| `xr-rig-kit` | `n:xr:rig` | `nexusengine/domains/xr/rig` | Track poses and movement, and deliver normalized input to Interaction. |
 | `hand-input-adapter-kit` | `n:xr:hand-input-adapter` | `nexusengine/domains/xr/hand-input-adapter` | Normalize desktop, gamepad, touch and simulated input. |
 | `webxr-hand-adapter-dsk` | `n:xr:webxr-hand-adapter-dsk` | `nexusengine/domains/xr/webxr-hand-adapter-dsk` | Sample WebXR controllers, joints and haptic requests. |
 | `openxr-hand-adapter-dsk` | `n:xr:openxr-hand-adapter-dsk` | `nexusengine/domains/xr/openxr-hand-adapter-dsk` | Normalize located OpenXR poses from a native host. |
@@ -3004,12 +3000,12 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7`
+Registry SHA-256: `1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5`
 
-- Source modules: 2127
-- Manifest-proven public atoms: 649
-- Manifest-owned internal modules: 1381
-- Root contract modules: 32
+- Source modules: 2125
+- Manifest-proven public atoms: 648
+- Manifest-owned internal modules: 1379
+- Root contract modules: 33
 - Optional provider modules: 65
 - Unreviewed modules: 0
 - Violations: 0
@@ -3030,12 +3026,12 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `kits/agent/production/authoring-recipes.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/blockout-recipes.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/cli.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
-| `kits/agent/production/factory.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/index.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/inspection-comparison.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/inspection-viewer.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/manifest.js` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/receipt-mapping.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
+| `kits/agent/production/sequence.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/server.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/storage.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/visual-inspection.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
@@ -3248,7 +3244,9 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `src/core-domains/authoring/material/services.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/material/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/bevel.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/mesh/convex.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/evaluate.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/mesh/fracture.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/geometry.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/inspection.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -3670,10 +3668,6 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `src/core-domains/diagnostics/kits/diagnostics-kit/index.js` | `n:diagnostics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/domain-kit.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
 | `src/core-domains/domain-manifest.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
-| `src/core-domains/factory/domain.manifest.js` | `n:factory` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/factory/index.js` | `n:factory` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/factory/kits/factory-kit/index.js` | `n:factory` | manifest-proven-public-atom | NexusEngine Core |
-| `src/core-domains/factory/services.js` | `n:factory` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/harness/domain.manifest.js` | `n:harness` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/harness/index.js` | `n:harness` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/harness/routing/index.js` | `n:harness` | manifest-proven-public-atom | NexusEngine Core |
@@ -4795,21 +4789,20 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `src/core-domains/runtime/index.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/kits/runtime-lifecycle-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/runtime/persistence/kits/persistence-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/runtime/realtime/contracts/observations.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/realtime/contracts/surfaces.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/realtime/contracts/tick-context-scheduler.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/realtime/kits/realtime-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/runtime/schedule/index.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/schedule/kits/schedule-kit/contracts.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/schedule/kits/schedule-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/runtime/schedule/kits/schedule-kit/kit.manifest.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/schedule/kits/schedule-kit/services.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/schedule/subdomain.manifest.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/sequence/composition.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/sequence/kits/sequence-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
-| `src/core-domains/runtime/sequence/runtime/composition.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/runtime/sequence-node-kit.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/runtime/sequence-node-library.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/runtime/sequence-node-runtime.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/runtime/sequence-runtime.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/schedule/index.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/schedule/kits/schedule-kit/contracts.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/schedule/kits/schedule-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
-| `src/core-domains/runtime/sequence/schedule/kits/schedule-kit/kit.manifest.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/schedule/kits/schedule-kit/services.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/schedule/subdomain.manifest.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/sequence/operation-scope.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/sequence/recording.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/startup/core-assets-startup-bridge.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/startup/index.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/startup/kits/startup-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
@@ -5132,6 +5125,7 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `src/foundation/index.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/lifecycle-contracts.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/namespace.js` | `engine-foundation` | root-contract | NexusEngine foundation |
+| `src/foundation/nexus.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/portable-value.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/progress-timer.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/promotion-guard.js` | `engine-foundation` | root-contract | NexusEngine foundation |
@@ -5191,7 +5185,7 @@ This guide is generated from `restored-behaviors.json`. It is a hard migration: 
 | `src/request-fulfillment-kit.js` | implemented-and-proven | `request-fulfillment-kit` | `nexusengine/domains/interaction/request/fulfillment` |
 | `src/request-queue-kit.js` | implemented-and-proven | `request-queue-kit` | `nexusengine/domains/interaction/request/queue` |
 | `src/route-field-kit.js` | implemented-and-proven | `route-field-kit` | `nexusengine/domains/world/navigation/route-field` |
-| `src/schedule-kit.js` | implemented-and-proven | `schedule-kit` | `nexusengine/domains/runtime/sequence/schedule` |
+| `src/schedule-kit.js` | implemented-and-proven | `schedule-kit` | `nexusengine/domains/runtime/schedule` |
 | `src/spatial-scale-kit.js` | implemented-and-proven | `spatial-scale-kit` | `nexusengine/domains/spatial/scale` |
 | `src/terrain-kit.js` | implemented-and-proven | `terrain-kit` | `nexusengine/domains/world/terrain` |
 | `src/transfer-zone-kit.js` | implemented-and-proven | `transfer-zone-kit` | `nexusengine/domains/interaction/transfer-zone` |
@@ -5974,7 +5968,7 @@ import { createScheduleKit } from "nexusengine";
 After:
 
 ```js
-import { createScheduleKit } from "nexusengine/domains/runtime/sequence/schedule";
+import { createScheduleKit } from "nexusengine/domains/runtime/schedule";
 
 engine.n.schedule.advance({ operationId: "schedule:step:1", delta })
 ```
@@ -6389,7 +6383,7 @@ This is a hard cutover. Removed modules are not forwarded. Sources marked core-r
 | `src/route-field-kit.js` | core-restored | NexusEngine manifests: n:world:navigation:route-field | `route-field-kit` |
 | `src/scenario-driver-kit.js` | game-owned | Experiments or game repository | `n:composition`, `n:runtime:sequence`, `n:simulation` |
 | `src/scenario-duration-kit.js` | game-owned | Experiments or game repository | `n:runtime:sequence`, `n:simulation` |
-| `src/schedule-kit.js` | core-restored | NexusEngine manifests: n:runtime:sequence:schedule | `schedule-kit` |
+| `src/schedule-kit.js` | core-restored | NexusEngine manifests: n:runtime:schedule | `schedule-kit` |
 | `src/shaders.js` | external-kit | NexusEngine-Kits adapters | `n:host`, `n:render:shader`, `n:material` |
 | `src/spatial-scale-kit.js` | core-restored | NexusEngine manifests: n:spatial:scale | `spatial-scale-kit` |
 | `src/terrain-kit.js` | core-restored | NexusEngine manifests: n:world:terrain | `terrain-kit` |

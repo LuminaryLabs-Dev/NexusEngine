@@ -1,0 +1,106 @@
+{
+  "id": "Crossing",
+  "version": "1",
+  "inputs": {
+    "player": "object",
+    "bridge": "object",
+    "tunnel": "object",
+    "ledge": "object",
+    "seconds": "number"
+  },
+  "flow": "FirstFinished",
+  "definitions": [
+    {
+      "id": "Passage",
+      "version": "1",
+      "inputs": {
+        "player": "object",
+        "target": "object"
+      },
+      "flow": "Linear",
+      "steps": [
+        {
+          "id": "route",
+          "use": "interaction.watch",
+          "bind": {
+            "player": "input.player",
+            "target": "input.target"
+          }
+        },
+        {
+          "id": "take",
+          "use": "sequence.wait",
+          "bind": {
+            "handle": "route.handle"
+          }
+        }
+      ],
+      "outputs": {
+        "event": "take.result"
+      }
+    },
+    {
+      "id": "Flood",
+      "version": "1",
+      "inputs": {
+        "seconds": "number"
+      },
+      "steps": [
+        {
+          "id": "clock",
+          "use": "schedule.timer",
+          "bind": {
+            "duration": "input.seconds"
+          }
+        },
+        {
+          "id": "rising",
+          "use": "sequence.wait",
+          "bind": {
+            "handle": "clock.handle"
+          }
+        }
+      ],
+      "outputs": {
+        "event": "rising.result"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "bridge",
+      "use": "Passage",
+      "bind": {
+        "player": "input.player",
+        "target": "input.bridge"
+      }
+    },
+    {
+      "id": "tunnel",
+      "use": "Passage",
+      "bind": {
+        "player": "input.player",
+        "target": "input.tunnel"
+      }
+    },
+    {
+      "id": "ledge",
+      "use": "Passage",
+      "bind": {
+        "player": "input.player",
+        "target": "input.ledge"
+      }
+    },
+    {
+      "id": "deadline",
+      "use": "Flood",
+      "bind": {
+        "seconds": "input.seconds"
+      }
+    }
+  ],
+  "outputs": {
+    "route": "winner.id",
+    "event": "result.event"
+  }
+}

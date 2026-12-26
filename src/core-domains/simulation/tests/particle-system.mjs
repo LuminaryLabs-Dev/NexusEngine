@@ -1,10 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createEngine} from "nexusengine";
-import {createSimulationKit,createParticleSystemKit,normalizeParticleDefinition,createParticleDefinitionOperation,createParticleCompositionOperation} from "nexusengine/domains/simulation";
+import {createSimulationKit,createParticleSystemKit,normalizeParticleDefinition} from "nexusengine/domains/simulation";
 import {createProceduralSpatialDomain,createVectorMathKit,spatial} from "nexusengine/domains/spatial";
-import {createFactoryKit} from "nexusengine/domains/factory";
-import {createSequenceKit} from "nexusengine/domains/runtime/sequence";
 import {createDataKit} from "nexusengine/domains/runtime/data";
 import * as render from "nexusengine/domains/render";
 import {readFileSync} from "node:fs";
@@ -61,14 +59,12 @@ test("bad definitions, budget and unknown contact rollback",()=>{
  assert.throws(()=>p.advance({operationId:"C",contacts:["unknown"]}),/contact/);assert.deepEqual(p.getSnapshot(),s);
 });
 test("factory nested production returns reusable definition and replayable runtime instances",async()=>{
- const op=createParticleDefinitionOperation();
  const fixture=(name)=>JSON.parse(readFileSync(new URL("../../../../examples/factories/particles/"+name+".nexus",import.meta.url),"utf8"));
  const child=fixture("particle-leaf"),parent=fixture("particle-parent");
- const compose=createParticleCompositionOperation();
  const renderKits=["Contracts","Lifecycle","Device","Surface","Resource","Buffer","Geometry","Pipeline"].flatMap(key=>render["createRender"+key+"Domain"]());
- const a=engine({},[createDataKit(),createSequenceKit(),createFactoryKit({resolve:id=>[op,compose,child,parent].find(x=>x.id===id)}),...renderKits,...render.createRenderEffectsDomain()]);
- const result=await a.n.factory.open(parent.id).produce({base:{id:"impact",emitters:[{id:"flash",lifetimeTicks:1}]},child:spark,trigger:{id:"after",event:"death",emitter:"flash",delayTicks:1}});
- assert.deepEqual((await a.n.factory.reproduce(result.receipt)).outputs,result.outputs);
+ const a=engine({},[createDataKit(),...renderKits,...render.createRenderEffectsDomain()]);
+ const result=await a.n.sequence.run({...parent,definitions:[child]},{base:{id:"impact",emitters:[{id:"flash",lifetimeTicks:1}]},child:spark,trigger:{id:"after",event:"death",emitter:"flash",delayTicks:1}},{record:true});
+ assert.deepEqual((await a.n.sequence.reproduce(result.receipt)).outputs,result.outputs);
  const p=a.n.particleSystem;p.launch({operationId:"L1",definition:result.outputs.definition,origin:zero});
  p.launch({operationId:"L2",definition:result.outputs.definition,origin:[7,0,0]});
  p.advance({operationId:"T0"});p.advance({operationId:"T1"});

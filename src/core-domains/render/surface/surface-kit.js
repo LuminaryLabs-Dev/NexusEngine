@@ -1,3 +1,5 @@
+import { requireCapability } from "../../../foundation/contract-fields.js";
+import { migrateSnapshotCatalog } from "../../manifest-kit-contract.js";
 import { createDomainKit } from "../../domain-kit.js";
 import { operationRequestHash } from "../../../foundation/idempotency-ledger.js";
 import {
@@ -40,14 +42,6 @@ function normalizeInitialRecords(kitId, input) {
   return { records, recordRevisions };
 }
 
-function requiredApi(engine, apiName, method, purpose) {
-  const api = engine.n?.[apiName];
-  if (!api || (method && typeof api[method] !== "function")) {
-    const methodLabel = method ? ` with ${method}()` : "";
-    throw new Error(`${purpose} requires public capability ${apiName}${methodLabel}.`);
-  }
-  return api;
-}
 
 function optionalApi(engine, apiName, method, purpose) {
   const api = engine.n?.[apiName];
@@ -84,15 +78,15 @@ export function createSurfaceRegistryKit(kitId, config = {}) {
         let surface = null;
         let format = null;
         if (kitId !== "render-surface-kit" && kitId !== "surface-format-kit") {
-          const surfaces = requiredApi(engine, "renderSurfaces", "get", definition.label);
+          const surfaces = requireCapability(engine, "renderSurfaces", definition.label + " requires", "get");
           surface = surfaces.get(descriptor.surfaceId);
           if (!surface) throw new TypeError(`${definition.label} references unknown Render surface ${descriptor.surfaceId}.`);
         }
         if (kitId === "swapchain-surface-kit") {
-          const formats = requiredApi(engine, "renderSurfaceFormats", "get", definition.label);
+          const formats = requireCapability(engine, "renderSurfaceFormats", definition.label + " requires", "get");
           format = formats.get(descriptor.formatId);
           if (!format) throw new TypeError(`${definition.label} references unknown Surface format ${descriptor.formatId}.`);
-          const lifecycle = requiredApi(engine, "renderDeviceLifecycle", "getDevice", definition.label);
+          const lifecycle = requireCapability(engine, "renderDeviceLifecycle", definition.label + " requires", "getDevice");
           const device = lifecycle.getDevice();
           if (!device || device.deviceId !== descriptor.deviceId) {
             throw new TypeError(`${definition.label} references inactive Render device ${descriptor.deviceId}.`);
@@ -114,7 +108,7 @@ export function createSurfaceRegistryKit(kitId, config = {}) {
               }
               let format = null;
               if (dependent.kitId === "swapchain-surface-kit") {
-                const formats = requiredApi(engine, "renderSurfaceFormats", "get", "Render surface parent mutation");
+                const formats = requireCapability(engine, "renderSurfaceFormats", "Render surface parent mutation" + " requires", "get");
                 format = formats.get(descriptor.formatId);
                 if (!format) throw new TypeError(`Swapchain surface ${descriptor.id} references unknown Surface format ${descriptor.formatId}.`);
               }
@@ -124,7 +118,7 @@ export function createSurfaceRegistryKit(kitId, config = {}) {
         } else if (kitId === "surface-format-kit") {
           const swapchains = optionalApi(engine, "renderSwapchainSurfaces", "list", "Surface format parent mutation");
           if (!swapchains) return nextRecords;
-          const surfaces = requiredApi(engine, "renderSurfaces", "get", "Surface format parent mutation");
+          const surfaces = requireCapability(engine, "renderSurfaces", "Surface format parent mutation" + " requires", "get");
           for (const descriptor of swapchains.list()) {
             const format = nextRecords[descriptor.formatId]?.descriptor;
             if (!format) {
@@ -345,8 +339,9 @@ export function createSurfaceRegistryKit(kitId, config = {}) {
         replace,
         remove,
         loadSnapshot(snapshot) {
-          const normalized = normalizeSurfaceSnapshot(kitId, snapshot);
-          assertSurfaceSnapshotIdentity(kitId, normalized, baseApi.getState(), baseApi.descriptor.id);
+          const current = baseApi.getState();
+          const normalized = migrateSnapshotCatalog(normalizeSurfaceSnapshot(kitId, snapshot), current);
+          assertSurfaceSnapshotIdentity(kitId, normalized, current, baseApi.descriptor.id);
           validateProspectiveParentRecords(normalized.records);
           validateSnapshotHistory(normalized);
           for (const record of Object.values(normalized.records)) validateReferences(record.descriptor);

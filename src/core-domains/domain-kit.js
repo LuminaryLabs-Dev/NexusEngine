@@ -3,7 +3,7 @@ import { defineDomainServiceKit } from "../domain-service-kit.js";
 import { createOperationReceipt, operationRequestHash } from "../foundation/idempotency-ledger.js";
 import { cloneSerializableState } from "../foundation/serializable-state.js";
 import { sha256Integrity } from "../foundation/sha256.js";
-import { applyManifestKitContract } from "./manifest-kit-contract.js";
+import { applyManifestKitContract, migrateSnapshotCatalog } from "./manifest-kit-contract.js";
 
 const DEFAULT_EVENT_NAMES = Object.freeze([
   "configured",
@@ -46,6 +46,7 @@ function contentFingerprint(config, domain, apiName) {
     initialState: config.initialState ?? {},
     descriptors: config.descriptors ?? {},
     policies: config.policies ?? {},
+    ...(config.operations && { operations: config.operations }),
     adapters: config.adapters ?? {}
   });
   return sha256Integrity(JSON.stringify(payload));
@@ -153,7 +154,7 @@ export function createDomainKit(config = {}) {
   const domain = normalizeDomain(config.domain);
   const apiName = config.apiName ?? toCamel(domain);
   const descriptor = createDomainDescriptor(domain, { ...config, apiName });
-  const State = defineResource(`${domain.replaceAll("-", ".")}.state`);
+  const State = config.resources?.State ?? defineResource(`${domain.replaceAll("-", ".")}.state`);
   const events = normalizeEvents(domain, config.eventNames);
   const stateConfig = { ...config, domain, apiName };
 
@@ -172,6 +173,7 @@ export function createDomainKit(config = {}) {
     version: config.version ?? "0.0.4",
     resources: { State, ...(config.resources ?? {}) },
     events: { ...events, ...(config.events ?? {}) },
+    operations: config.operations,
     systems: config.systems ?? [],
     metadata: {
       purpose: config.purpose ?? `${domain} capability domain`,
@@ -184,7 +186,7 @@ export function createDomainKit(config = {}) {
       world.setResource(State, createState(stateConfig));
       config.initWorld?.({ world, State, events, descriptor, config: stateConfig });
     },
-    createApi({ engine, world }) {
+    createApi({ engine, world, realtimeEvents }) {
       const readState = () => world.getResource(State);
       const getState = () => cloneSerializableState(readState());
       const setState = (next, eventName = "updated", payload = {}) => {
@@ -277,7 +279,7 @@ export function createDomainKit(config = {}) {
         loadSnapshot(snapshot = {}) {
           if (!isObject(snapshot)) throw new TypeError(`${domain} snapshot must be an object.`);
           const baseline = createState(stateConfig);
-          const incoming = cloneSerializableState(snapshot);
+          const incoming = migrateSnapshotCatalog(cloneSerializableState(snapshot), baseline);
           for (const field of ["id", "domain"]) {
             if (Object.hasOwn(incoming, field) && incoming[field] !== baseline[field]) {
               throw new TypeError(`${domain} snapshot ${field} mismatch.`);
@@ -326,7 +328,7 @@ export function createDomainKit(config = {}) {
       };
 
       return typeof config.createApi === "function"
-        ? { ...api, ...config.createApi({ engine, world, State, events, descriptor, baseApi: api, readState, commitStream }) }
+        ? { ...api, ...config.createApi({ engine, world, realtimeEvents, State, events, descriptor, baseApi: api, readState, commitStream }) }
         : api;
     },
     install: config.install

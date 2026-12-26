@@ -1,8 +1,19 @@
 import { stableStringify } from "../foundation/stable-values.js";
+import { migrateSnapshotCatalog } from "./manifest-kit-contract.js";
 import { createDomainKit } from "./domain-kit.js";
 
 // Immutable operations keep their inputs and results outside Engine state.
-export function createPureOperationKit(manifest, methods, config = {}) {
+export function createPureOperationKit(manifest, methods, config = {}, bindings = []) {
+  // Only explicitly contracted methods enter portable documents.
+  const operations = bindings.map(({ id, version = "1", method, inputs, output, type }) => {
+    const call = methods[method], names = Object.keys(inputs);
+    if (!Object.hasOwn(methods, method) || typeof call !== "function")
+      throw TypeError("Unknown public method " + method);
+    return {
+      id, version, pure: true, inputs, outputs: { [output]: type },
+      execute: values => ({ [output]: call(...names.map(name => values[name])) }),
+    };
+  });
   const domain = manifest.id.slice(0, -4);
   const contract = Object.freeze({ id: manifest.id, responsibility: manifest.responsibility,
     methods: Object.freeze(Object.keys(methods)), deterministic: true, querySideEffects: false });
@@ -10,14 +21,16 @@ export function createPureOperationKit(manifest, methods, config = {}) {
   return createDomainKit({
     id: manifest.id, domain, apiName: manifest.apiName, domainPath: manifest.domainPath,
     parentDomainPath: manifest.parentDomainPath, requires: manifest.requires, provides: manifest.provides,
+    ...(operations.length && { operations }),
     config, purpose: manifest.responsibility,
     createApi({ baseApi }) {
       return {
         ...methods, getContract: () => contract,
         configure: rejectMutation, update: rejectMutation, setDescriptor: rejectMutation, applyCommand: rejectMutation,
         loadSnapshot(value) {
-          if (stableStringify(value) !== stableStringify(baseApi.getSnapshot())) rejectMutation();
-          return baseApi.getSnapshot();
+          const installed = baseApi.getSnapshot();
+          if (stableStringify(migrateSnapshotCatalog(value, installed)) !== stableStringify(installed)) rejectMutation();
+          return installed;
         }
       };
     }

@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
-import { createComposition } from "nexusengine/domains/runtime/sequence";
-import { parseProducerDocument } from "nexusengine/domains/factory";
+import { createSequence, parseNexusDocument } from "nexusengine/domains/runtime/sequence";
 import { runAgentLoop } from "../../../src/core-domains/agent/loop/runner.js";
 import { operationRequestHash as hash } from "../../../src/foundation/idempotency-ledger.js";
 import { createAgentOperation } from "./index.mjs";
@@ -18,13 +17,14 @@ const reviewProfile = {
 export function loadAgents() {
   return new Map([...disciplines.keys()].map(id => {
     const text = readFileSync(new URL("../agents/" + id + ".nexus", import.meta.url), "utf8");
-    return [id, parseProducerDocument(text)];
+    return [id, parseNexusDocument(text)];
   }));
 }
 
 export function agentStepResolver(host) {
   const agents = loadAgents();
   return (step, producer) => {
+    if (!Object.hasOwn(step, "agent") && !Object.hasOwn(step, "profile")) return;
     const selected = step.agent;
     if (!selected || !agents.has(selected.id) || selected.version !== agents.get(selected.id).version)
       throw Error("Unknown agent or version for " + step.id);
@@ -55,27 +55,27 @@ export function agentStepResolver(host) {
           return { result: { candidate, verdict } };
         },
       });
-      return createComposition(role, id => {
+      return createSequence({ resolve: id => {
         const provider = internal.get(id);
         if (!provider) throw Error("Unsupported role capability " + id);
         return { ...provider, id, version: "1", outputs: { result: "object" } };
-      });
+      } }).prepare(role);
     }
     composition(); // Compile all role ports before the first inference.
     return {
-      id: step.use, version: step.version, inputs, outputs, fingerprint, pure: false,
+      id: step.use, version: step.version, inputs, outputs, fingerprint, revision: hash({ composition: String(composition), reviewProfile }), pure: false,
       internalSteps: role.steps.length + 1,
       internalInvocations: maxIterations * (1 + role.steps.length),
-      async execute(state, { path, signal }) {
+      async execute(state, { path, signal, call }) {
         const key = hash({ path, fingerprint, state });
         const entry = host.slot(key, path, role.id);
         async function pass(iteration, prior, accountUsage) {
           const session = composition(async (profile, context) => {
             const op = createAgentOperation({ ...operation, profile, inputs: { context: "object" } },
               host.forPass(entry, limits, accountUsage));
-            return op.execute({ context }, { path: key + "/" + iteration + "/" + profile.id, signal });
+            return call(op, { context }, key + "/" + iteration + "/" + profile.id);
           });
-          const result = await session.run({ request: { instructions, state, prior } });
+          const result = await session.run({ request: { instructions, state, prior } }, { signal });
           return result.result;
         }
         if (role.id === "basic") return pass(1, null);

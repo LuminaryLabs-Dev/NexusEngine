@@ -1,8 +1,4 @@
-import {
-  createDefaultSequenceNodeLibrary,
-  createSequenceNodeRuntime,
-  validateSequenceNode,
-} from "nexusengine/domains/runtime/sequence";
+import { createSequence } from "nexusengine/domains/runtime/sequence";
 import {
   registerDocumentService,
 } from "../contracts/services.js";
@@ -74,73 +70,41 @@ export function createAuthoringSequenceExecution(
             "AUTHORING_OPERATION_MISSING",
             `Sequence operation ${op.id} is not installed.`,
           );
-  const library = createDefaultSequenceNodeLibrary();
-  library.register({
-    type: "authoring.operation",
-    defaultCompletionMode: "manual",
-    allowedCompletionModes: ["manual"],
-    defaultDriver: "manual",
-    allowedDrivers: ["manual"],
-    inputs: ["project request"],
-    outputs: ["project receipt"],
+  const receipts = new Map(), stepMap = new Map(), steps = [];
+  for (const phase of ["before", "during", "after"]) {
+    for (const step of c[phase]) {
+      if (step.id.startsWith("$"))
+        throw error("AUTHORING_INVALID_SEQUENCE", "Step IDs beginning with $ are reserved.");
+      const id = nodeId(runId, step.id);
+      stepMap.set(id, step);
+      steps.push({ id: "step" + steps.length, phase, use: "authoring.commit", bind: {} });
+    }
+  }
+  const keys = [...stepMap.keys()];
+  const activeKey = () => keys[Number(cursor.id?.slice(4))];
+  const requestFor = id => freeze({
+    requestId: "sequence:" + id, epoch, operations: stepMap.get(id).operations,
   });
-  const rootId = nodeId(runId, "$root"),
-    stepMap = new Map();
-  const graph = {
-    id: rootId,
-    type: "group",
-    driver: "manual",
-    completionMode: "sequence",
-    children: ["before", "during", "after"]
-      .filter((phase) => c[phase].length)
-      .map((phase) => ({
-        id: nodeId(runId, `$phase:${phase}`),
-        type: "phase",
-        driver: "manual",
-        completionMode: "sequence",
-        children: c[phase].map((step) => {
-          const id = nodeId(runId, step.id);
-          if (id === rootId || step.id.startsWith("$"))
-            throw error(
-              "AUTHORING_INVALID_SEQUENCE",
-              "Step IDs beginning with $ are reserved.",
-            );
-          stepMap.set(id, step);
-          return {
-            id,
-            type: "authoring.operation",
-            driver: "manual",
-            completionMode: "manual",
-            config: { stepId: step.id },
-          };
-        }),
-      })),
-  };
-  const validation = validateSequenceNode(graph, library);
-  if (!validation.ok)
-    throw error(
-      "AUTHORING_INVALID_SEQUENCE",
-      "Runtime rejected the authored graph.",
-      { errors: validation.errors },
-    );
-  const runtime = createSequenceNodeRuntime({
-      library,
-      disableTickFrameDispatch: true,
-      historyLimit: 2048,
-    }),
-    receipts = new Map();
-  let released = false,
-    terminal = null;
-  runtime.mount(graph, { autoStart: false });
-  runtime.start(rootId);
-  const state = () => terminal ?? runtime.getNodeState(rootId),
-    release = () => {
-      if (!released) {
-        terminal = state();
-        runtime.dispose();
-        released = true;
-      }
-    };
+  const sequence = createSequence({ resolve: id => ({
+    id, version: "1", inputs: {}, outputs: { receipt: "object" },
+    execute: () => ({ receipt: project.execute(requestFor(activeKey())) }),
+  }) });
+  const cursor = sequence.prepare({
+    id: "Project", version: "1", flow: "Linear", inputs: {}, outputs: {}, steps,
+  }).manual();
+  const state = () => cursor.state;
+  let released = false, failure;
+
+  // Diagnostics read the live cursor. Project is the sole commit authority.
+  function snapshot() {
+    const index = keys.indexOf(activeKey());
+    return canonical({
+      runId, state: state(), released, definitionHash: hash(c),
+      phase: steps[index]?.phase ?? null,
+      active: stepMap.get(activeKey())?.id ?? null,
+      receipts: [...receipts.values()], failure: failure ?? null,
+    });
+  }
   return Object.freeze({
     runId,
     definitionHash: hash(c),
@@ -153,7 +117,7 @@ export function createAuthoringSequenceExecution(
         active: released
           ? []
           : [...stepMap]
-              .filter(([id]) => runtime.getNodeState(id) === "running")
+              .filter(([id]) => activeKey() === id)
               .map(([, step]) => step.id),
         receipts: [...receipts.values()],
       });
@@ -163,17 +127,13 @@ export function createAuthoringSequenceExecution(
       if (
         !stepMap.has(id) ||
         (!receipts.has(id) &&
-          (released || runtime.getNodeState(id) !== "running"))
+          (released || activeKey() !== id))
       )
         throw error(
           "AUTHORING_SEQUENCE_TARGET",
           "Only the active step of this run can execute.",
         );
-      return freeze({
-        requestId: `sequence:${id}`,
-        epoch,
-        operations: stepMap.get(id).operations,
-      });
+      return requestFor(id);
     },
     acknowledge(stepId, receipt) {
       const id = nodeId(runId, stepId);
@@ -197,28 +157,31 @@ export function createAuthoringSequenceExecution(
           "Acknowledgement requires the actual committed Project receipt.",
         );
       receipts.set(id, recorded);
-      runtime.complete(id, { requestId: recorded.requestId });
-      if (["finished", "failed", "cancelled"].includes(state())) release();
+      cursor.acknowledge();
+      released = state() === "finished";
       return recorded;
     },
     fail(stepId, cause) {
       const id = nodeId(runId, stepId);
-      if (released || runtime.getNodeState(id) !== "running")
+      if (released || activeKey() !== id)
         throw error(
           "AUTHORING_SEQUENCE_TARGET",
           "Failure must target the active step.",
         );
-      runtime.fail(id, {
+      failure = { id, error: {
         code: cause.code ?? "AUTHORING_SEQUENCE_FAILED",
         message: cause.message,
-      });
-      release();
+      } };
+      cursor.fail(cause);
+      released = true;
       return this.status();
     },
     advance(stepId) {
-      const request = this.request(stepId);
+      this.request(stepId);
+      const prior = receipts.get(nodeId(runId, stepId));
+      if (prior) return prior;
       try {
-        return this.acknowledge(stepId, project.execute(request));
+        return this.acknowledge(stepId, cursor.execute().receipt);
       } catch (cause) {
         this.fail(stepId, cause);
         throw cause;
@@ -226,18 +189,15 @@ export function createAuthoringSequenceExecution(
     },
     cancel() {
       if (!released) {
-        runtime.cancel(rootId, { runId });
-        release();
+        cursor.cancel();
+        released = true;
       }
       return this.status();
     },
-    tick(delta = 0) {
-      runtime.tick(delta);
+    tick() {
       return this.status();
     },
-    snapshot() {
-      return canonical(runtime.snapshot());
-    },
+    snapshot,
     dispose() {
       if (!released) this.cancel();
       return this.status();

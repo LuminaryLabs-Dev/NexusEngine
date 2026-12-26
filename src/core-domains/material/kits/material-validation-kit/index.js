@@ -1,19 +1,15 @@
+import { requireCapability } from "../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../domain-kit.js";
 import { materialCompositionHash, normalizeMaterialValidation, normalizeMaterialValidationCommand } from "../../material-contracts.js";
 import { materialValidationContract, normalizeMaterialValidationSnapshot } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render Material Validation requires public capability ${name}.`);
-  return api;
-}
 
 function resolveTarget(engine, targetType, targetId) {
   if (targetType === "instance") {
-    const resolution = requiredApi(engine, "renderMaterialInstances").resolve(targetId);
+    const resolution = requireCapability(engine, "renderMaterialInstances", "Render Material Validation requires").resolve(targetId);
     return { ...resolution, shaderVariant: null, targetHash: resolution.instance.instanceHash };
   }
-  const resolution = requiredApi(engine, "renderMaterialVariants").resolve(targetId);
+  const resolution = requireCapability(engine, "renderMaterialVariants", "Render Material Validation requires").resolve(targetId);
   return { ...resolution, targetHash: resolution.variant.variantHash };
 }
 
@@ -38,7 +34,7 @@ function compositionPayload(request, resolution, compile, reflection) {
 
 function currentValidation(engine, request) {
   const resolution = resolveTarget(engine, request.targetType, request.targetId);
-  const compile = requiredApi(engine, "renderShaderCompiles").get(request.compileId);
+  const compile = requireCapability(engine, "renderShaderCompiles", "Render Material Validation requires").get(request.compileId);
   if (!compile || compile.status !== "completed") throw new TypeError(`Render Material validation ${request.validationId} requires completed Shader compile ${request.compileId}.`);
   if (compile.request.programId !== resolution.binding.programId) throw new TypeError(`Render Material validation ${request.validationId} compile targets a different Shader program.`);
   const compileFeatures = new Set(compile.request.requiredFeatureIds);
@@ -46,7 +42,7 @@ function currentValidation(engine, request) {
   if (missingFeatures.length) throw new TypeError(`Render Material validation ${request.validationId} compile is missing required features: ${missingFeatures.join(", ")}.`);
   const expectedVariantId = resolution.shaderVariant?.variantId ?? null;
   if (compile.request.variantId !== expectedVariantId) throw new TypeError(`Render Material validation ${request.validationId} compile targets a different Shader variant.`);
-  const reflection = requiredApi(engine, "renderShaderReflections").get(request.reflectionId);
+  const reflection = requireCapability(engine, "renderShaderReflections", "Render Material Validation requires").get(request.reflectionId);
   if (!reflection || reflection.compileId !== compile.request.compileId) throw new TypeError(`Render Material validation ${request.validationId} requires matching Shader reflection ${request.reflectionId}.`);
   if (reflection.programId !== resolution.binding.programId || reflection.variantId !== expectedVariantId) {
     throw new TypeError(`Render Material validation ${request.validationId} reflection targets a different Shader program or variant.`);

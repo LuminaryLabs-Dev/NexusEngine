@@ -98,3 +98,17 @@ export function normalizeError(error) {
   if (typeof error === "object") return structuredClone(error);
   return { name: "Error", message: String(error) };
 }
+
+// Only look up capabilities installed on the public namespace.
+export function requireCapability(engine, name, reason, method) {
+  const api = engine.n?.[name];
+  if (!api || (method && typeof api[method] !== "function")) {
+    const suffix = method ? ` with ${method}()` : "";
+    throw new Error(`${reason} public capability ${name}${suffix}.`);
+  }
+  return api;
+}
+
+export function clamp(value, minimum, maximum) {
+  return Math.max(minimum, Math.min(maximum, value));
+}

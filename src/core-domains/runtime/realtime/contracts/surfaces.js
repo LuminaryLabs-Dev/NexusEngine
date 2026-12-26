@@ -109,3 +109,93 @@ export function createLifecycleSurface(options = {}) {
     }
   });
 }
+
+// Native events and ECS batches share a per-host queue. Only matching fields
+// and explicitly addressed operation handles are looked up at delivery time.
+const routers = new WeakMap();
+export function eventsFor(engine) {
+  if (routers.has(engine)) return routers.get(engine);
+  const routes = new Map(), handles = new Map(), queue = [];
+  let number = 0, dispatching = false, listeners = 0;
+
+  function subscribe(type, listener, { field = null, value = null, operationId } = {}) {
+    if (typeof type !== "string" || !type || typeof listener !== "function" ||
+        (field !== null && typeof field !== "string")) throw TypeError("Invalid event subscription");
+    const fields = routes.get(type) ?? new Map(), index = fields.get(field) ?? new Map();
+    const bucket = index.get(value) ?? new Set();
+    const entry = { type, field, value, listener, operationId, active: true };
+    if (operationId) {
+      const target = handles.get(operationId) ?? new Set();
+      target.add(entry);
+      handles.set(operationId, target);
+    }
+    bucket.add(entry);
+    index.set(value, bucket);
+    fields.set(field, index);
+    routes.set(type, fields);
+    listeners++;
+    return () => {
+      if (!bucket.delete(entry)) return;
+      entry.active = false;
+      listeners--;
+      if (operationId) {
+        const target = handles.get(operationId);
+        target.delete(entry);
+        if (!target.size) handles.delete(operationId);
+      }
+      if (!bucket.size) index.delete(value);
+      if (!index.size) fields.delete(field);
+      if (!fields.size) routes.delete(type);
+    };
+  }
+
+  function dispatch(input, payload = {}, meta = {}) {
+    const record = typeof input === "string" ? { type: input } : input;
+    if (!record?.type || typeof record.type !== "string") throw TypeError("Expected an event type");
+    const event = structuredClone({
+      id: record.id ?? "event-" + ++number, type: record.type,
+      payload: record.payload ?? payload, source: record.source ?? meta.source ?? "runtime",
+      target: record.target ?? null, frame: record.frame ?? meta.frame ?? null,
+      delta: record.delta ?? meta.delta ?? null, elapsed: record.elapsed ?? meta.elapsed ?? null,
+      time: record.time ?? engine.clock?.elapsed ?? null, meta: { ...record.meta, ...meta },
+    });
+    queue.push(event);
+    if (dispatching) return event;
+    dispatching = true;
+    try {
+      for (let i = 0; i < queue.length; i++) {
+        const next = queue[i], target = next.meta.operationId;
+        const recipients = [];
+        if (target) {
+          for (const entry of handles.get(target) ?? []) {
+            if (entry.type === next.type && (entry.field === null ||
+                next.payload?.[entry.field] === entry.value)) recipients.push(entry);
+          }
+        } else {
+          for (const [field, index] of routes.get(next.type) ?? []) {
+            const bucket = index.get(field === null ? null : next.payload?.[field]);
+            if (bucket) recipients.push(...bucket);
+          }
+        }
+        for (const entry of recipients) if (entry.active) entry.listener(next);
+      }
+    } finally {
+      queue.length = 0;
+      dispatching = false;
+    }
+    return event;
+  }
+
+  function bind(surface, type, project = record => record?.payload ?? record) {
+    return surface.subscribe((batch, context) => {
+      const records = Array.isArray(batch) && surface.kind ? batch : [batch];
+      for (const record of records) {
+        const data = project(record, context);
+        if (data != null) dispatch(type, data);
+      }
+    });
+  }
+  const router = Object.freeze({ subscribe, dispatch, bind, listenerCount: () => listeners });
+  routers.set(engine, router);
+  return router;
+}

@@ -20,6 +20,8 @@ import {
   multiplyMatrix,
   identityMatrix,
 } from "../contracts/transforms.js";
+import { normalizeAuthoringMesh } from "../mesh/geometry.js";
+
 export function normalizeAuthoringAssembly(c) {
   c = canonical(c);
   requireFields(
@@ -232,6 +234,27 @@ export function evaluateAuthoringAssembly(input, { variantId = null } = {}) {
     lights: c.lights,
   };
 }
+// Keep the editable assembly schema intact. Effects reference a separate
+// render layer and never enter the Project mesh or node tables.
+export const composeSceneOperation = {
+  id: "scene.compose", version: "1", pure: true,
+  inputs: { geometry: "object", particles: "object" }, outputs: { scene: "object" },
+  execute({ geometry, particles }, { context }) {
+    const pieces = geometry.pieces ?? [{ mesh: geometry }];
+    if (!Array.isArray(pieces) || !pieces.length || !particles.definition)
+      throw TypeError("Expected mesh instances and a particle definition");
+    const meshes = {};
+    const nodes = pieces.map(({ mesh, translation = [0,0,0], scale = 1 }, i) => {
+      const id = "piece-" + i;
+      meshes[id] = normalizeAuthoringMesh(mesh);
+      return { id, name: id, meshId: id, transform: { translation, scale: [scale,scale,scale] } };
+    });
+    const assembly = normalizeAuthoringAssembly({ ...context.assembly, nodes });
+    const evaluated = evaluateAuthoringAssembly(assembly);
+    return { scene: { assembly, meshes, instances: evaluated.nodes, effects: [particles] } };
+  },
+};
+
 export function installAuthoringAssemblyServices(project) {
   const register = registerDocumentService(project, {
     kind: "assembly",

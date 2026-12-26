@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createFactoryService } from "../src/core-domains/factory/services.js";
+import { createSequence } from "nexusengine/domains/runtime/sequence";
 const ports = { state: "integer" };
 const increment = {
   id: "increment",
@@ -25,11 +25,9 @@ const def = {
   ],
   publish: { state: "bell.state" },
 };
-const engine = createFactoryService((id) =>
-  id === increment.id ? increment : null,
-);
+const engine = createSequence({ resolve: id => id === increment.id ? increment : null });
 test("document mapped output survives fork, replay and state resume", async () => {
-  const session = engine.openDocument(JSON.stringify(def)),
+  const session = engine.prepare(JSON.stringify(def)),
     run = session.evolving(0);
   const { receipt } = await run.step();
   assert.deepEqual((await session.fork().reproduce(receipt)).outputs, {
@@ -45,9 +43,9 @@ test("bad ports, versions, recursive references and executable data fail closed"
     { steps: [{ ...def.steps[0], version: "5" }] },
   ])
     assert.throws(() =>
-      engine.openDocument(JSON.stringify({ ...def, ...delta })),
+      engine.prepare(JSON.stringify({ ...def, ...delta })),
     );
   assert.throws(() =>
-    createFactoryService(() => def).openDocument(JSON.stringify(def)),
+    createSequence({ resolve: () => def }).prepare(JSON.stringify(def)),
   );
 });

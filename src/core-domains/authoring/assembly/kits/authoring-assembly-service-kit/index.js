@@ -1,11 +1,12 @@
 import { authoringServiceLifecycle } from "../../../contracts/service-lifecycle.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import { rawMutation, requireFields } from "../../../contracts/value.js";
-import { installAuthoringAssemblyServices } from "../../services.js";
+import { installAuthoringAssemblyServices, composeSceneOperation } from "../../services.js";
 export function createAuthoringAssemblyServiceKit(config = {}) {
   requireFields(config, [], "authoring-assembly-service-kit configuration");
   return createDomainKit({
     manifestId: "authoring-assembly-service-kit",
+    operations: [composeSceneOperation],
     id: "authoring-assembly-service-kit",
     domain: "authoring-assembly",
     domainPath: "n:authoring:assembly",

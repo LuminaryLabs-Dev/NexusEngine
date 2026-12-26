@@ -3,8 +3,6 @@ import {
   createScheduler
 } from "./ecs.js";
 import { installRuntimeKit } from "./runtime-kit.js";
-import { createSequenceNodeRuntime } from "./core-domains/runtime/sequence/runtime/sequence-node-runtime.js";
-import { createSequenceRuntime } from "./core-domains/runtime/sequence/runtime/sequence-runtime.js";
 import {
   createEventSurface,
   createLifecycleSurface,
@@ -27,11 +25,6 @@ function number(value, fallback) {
   return Number.isFinite(next) ? next : fallback;
 }
 
-function array(value) {
-  if (value === undefined || value === null) return [];
-  return Array.isArray(value) ? value : [value];
-}
-
 function clone(value) {
   return value === undefined ? undefined : structuredClone(value);
 }
@@ -42,7 +35,7 @@ function defaultDomainKits(options) {
   return [
     createRuntimeLifecycleKit(options.runtime ?? {}),
     createRealtimeKit(options.realtime ?? {}),
-    createSequenceKit(options.sequence ?? {})
+    ...(options.sequence === false ? [] : [createSequenceKit(options.sequence ?? {})])
   ];
 }
 
@@ -127,9 +120,6 @@ export function createEngine(options = {}) {
   const registry = { event: [], resource: [], query: [], lifecycle: [] };
   const tickOptions = options.tick && typeof options.tick === "object" ? options.tick : {};
   const maxDelta = Math.max(0, number(tickOptions.maxDelta, 1 / 15));
-  // Opt in to detached clock metadata for frame consumers that do not
-  // need a recursive copy of the entire host. Node context stays live.
-  const clockFrames = tickOptions.sequenceFrameMetadata === "clock";
   const rejectReentry = tickOptions.rejectReentry !== false;
   const tickState = {
     running: false,
@@ -340,18 +330,6 @@ export function createEngine(options = {}) {
         publishSurfaceBatch(surface, batch, journalContext);
       }
 
-      if (engine.sequenceRuntime) engine.sequenceRuntime.tick(clock.delta);
-      if (engine.sequenceNodeRuntime && engine.driveSequenceNodesWithTick !== false) {
-        engine.sequenceNodeRuntime.frame({
-          source: "engine",
-          payload: { delta: clock.delta, elapsed: clock.elapsed, frame: clock.frame },
-          frame: clock.frame,
-          delta: clock.delta,
-          elapsed: clock.elapsed,
-          meta: clockFrames ? { clock, tickContext } : { engine, world, clock, tickContext }
-        });
-      }
-
       // Let enlisted owners veto a stale draft after all systems and before
       // the atomic journal is released. Verification is synchronous and read-only.
       for (const {checkpoint, value} of checkpointValues) {
@@ -412,14 +390,6 @@ export function createEngine(options = {}) {
     kit: null,
     kits: [],
     kitBindings: {},
-    sequenceRuntime: options.sequenceRuntime ?? createSequenceRuntime(),
-    sequenceNodeRuntime: options.sequenceNodeRuntime ?? createSequenceNodeRuntime({
-      library: options.sequenceNodeLibrary,
-      kitRegistry: options.sequenceKitRegistry,
-      historyLimit: options.sequenceNodeHistoryLimit
-    }),
-    sequenceKitRegistry: { ...(options.sequenceKitRegistry ?? {}) },
-    driveSequenceNodesWithTick: options.driveSequenceNodesWithTick ?? true,
     registerSurface,
     unregisterSurface,
     eventSurface,
@@ -428,24 +398,6 @@ export function createEngine(options = {}) {
     lifecycleSurface,
     installKit(kit, kitOptions = options) {
       return installRuntimeKit(engine, kit, kitOptions);
-    },
-    dispatchSequenceEvent(eventOrType, payload = {}, meta = {}) {
-      return engine.sequenceNodeRuntime.dispatch(eventOrType, payload, meta);
-    },
-    startSequenceNode(id, payload = {}) {
-      return engine.sequenceNodeRuntime.start(id, payload);
-    },
-    mountSequenceNode(nodeOrNodes, mountOptions = {}) {
-      return engine.sequenceNodeRuntime.mount(nodeOrNodes, mountOptions);
-    },
-    registerSequenceNodeType(typeDefinition) {
-      return engine.sequenceNodeRuntime.registerType(typeDefinition);
-    },
-    bindSequenceNodeSurfaces(planOrOptions = {}) {
-      return engine.sequenceNodeRuntime.bindEngineSurfaces(planOrOptions);
-    },
-    bindSequenceNodeFrameDriver(frameOptions = {}) {
-      return engine.sequenceNodeRuntime.bindFrameDriver(frameOptions);
     },
     registerTickCheckpoint(checkpoint) {
       if (tickState.running) throw new Error("Cannot change checkpoints during a tick.");
@@ -510,20 +462,7 @@ export function createEngine(options = {}) {
 
   for (const surface of options.surfaces ?? []) registerSurface(surface);
 
-  engine.sequenceRuntime.bind(engine);
-  engine.sequenceNodeRuntime.bind(engine);
-
   for (const kit of defaultDomainKits(options)) engine.installKit(kit, options);
-
-  if (options.sequenceNodes) engine.sequenceNodeRuntime.mount(options.sequenceNodes);
-  if (options.bindSequenceNodeSurfaces) {
-    engine.sequenceNodeRuntime.bindEngineSurfaces(options.bindSequenceNodeSurfaces);
-  }
-  if (options.autoStartSequenceNodes) {
-    for (const node of array(options.sequenceNodes)) {
-      if (node?.id) engine.sequenceNodeRuntime.start(node.id);
-    }
-  }
 
   for (const kit of options.kits ?? []) engine.installKit(kit, options);
   if (options.kit) engine.installKit(options.kit, options);

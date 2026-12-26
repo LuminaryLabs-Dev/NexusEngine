@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import { createWorldRecordRegistry } from "../../record-registry.js";
 import {
@@ -17,11 +18,6 @@ import {
   physicsWorldContract
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Physics world requires public capability ${name}.`);
-  return api;
-}
 
 function normalizeSampleQuery(input = {}) {
   requireWorldObject(input, "Physics world sample query");
@@ -71,12 +67,12 @@ export function createPhysicsWorldKit(config = {}) {
       });
 
       const apis = () => ({
-        settings: requiredApi(engine, "physicsWorldSettings"),
-        gravity: requiredApi(engine, "physicsGravityField"),
-        force: requiredApi(engine, "physicsForceField"),
-        wind: requiredApi(engine, "physicsWindField"),
-        timeScale: requiredApi(engine, "physicsTimeScale"),
-        region: requiredApi(engine, "physicsSimulationRegion")
+        settings: requireCapability(engine, "physicsWorldSettings", "Physics world requires"),
+        gravity: requireCapability(engine, "physicsGravityField", "Physics world requires"),
+        force: requireCapability(engine, "physicsForceField", "Physics world requires"),
+        wind: requireCapability(engine, "physicsWindField", "Physics world requires"),
+        timeScale: requireCapability(engine, "physicsTimeScale", "Physics world requires"),
+        region: requireCapability(engine, "physicsSimulationRegion", "Physics world requires")
       });
 
       function validateReferences(world) {

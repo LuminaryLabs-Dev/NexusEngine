@@ -1,6 +1,4 @@
-function clamp(value, min, max) {
-  return Math.max(min, Math.min(max, value));
-}
+import { clamp } from "./contract-fields.js";
 
 export function createProgressTimer(config = {}) {
   const durationSeconds = Math.max(0.0001, Number(config.durationSeconds ?? config.duration ?? 1));

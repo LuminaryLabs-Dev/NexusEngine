@@ -5,5 +5,7 @@ import { lodSelection } from "../../visibility.js";
 const manifest = RENDER_VISIBILITY_KIT_MANIFESTS.find(entry => entry.id === "lod-selection-kit");
 
 export function createLodSelectionKit(config = {}) {
-  return createPureOperationKit(manifest, { evaluate: lodSelection }, config);
+  return createPureOperationKit(manifest, { evaluate: lodSelection }, config, [
+    { id: "render.lod", method: "evaluate", inputs: { range: "number", thresholds: "array" }, output: "level", type: "integer" },
+  ]);
 }

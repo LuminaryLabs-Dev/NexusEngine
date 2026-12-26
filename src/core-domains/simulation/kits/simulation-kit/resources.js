@@ -1,6 +1,4 @@
-function clamp(value, min, max) {
-  return Math.max(min, Math.min(max, value));
-}
+import { clamp } from "../../../../foundation/contract-fields.js";
 
 export function createResourceMeter(config = {}) {
   const min = Number(config.min ?? 0);

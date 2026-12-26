@@ -113,6 +113,24 @@
       "topic": "authoring",
       "lesson": "Compare registered operation IDs with validated transaction samples and verify geometric effects separately. Schema acceptance alone cannot detect ignored dimensions, reversed winding or coincident instances.",
       "source": "authoring-contracts-abfb9e19"
+    },
+    {
+      "id": "L-catalog-recovery",
+      "topic": "compatibility",
+      "lesson": "Before retiring an execution path, restore pre-upgrade snapshots in the new installation. Capture kit state both individually and after sibling kits are installed to catch catalog drift and shared state collisions.",
+      "source": "universal-006"
+    },
+    {
+      "id": "L-reexport-scope",
+      "topic": "public-api",
+      "lesson": "When moving implementation helpers into a module re-exported at the package root, name the intended root exports explicitly and verify the installed namespace against the public API freeze.",
+      "source": "sequence-cutover-006"
+    },
+    {
+      "id": "L-optional-event-consumers",
+      "topic": "event-ownership",
+      "lesson": "Exercise the same domain event with each optional consumer installed and absent. Count delivery at Realtime and at the consumer separately, including duplicate frames and reconnection with a held input.",
+      "source": "core-freeze-006"
     }
   ]
 }

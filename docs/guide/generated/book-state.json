@@ -1,8 +1,8 @@
 {
   "schema": "nexusengine.guide-book-state/1",
   "version": "0.0.5",
-  "registryHash": "c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7",
-  "contentHash": "sha256:059f8312cf58c0c270fa8b7030482f7ab66016a64f77a7a3a367dd5792bdbe9a",
+  "registryHash": "1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5",
+  "contentHash": "sha256:e98d1297e84c048c37c7060a98b43dbc1a9f8e13ac4526a310062914551c5550",
   "chapters": [
     {
       "id": "start-here",
@@ -130,7 +130,7 @@
       "source": "docs/guide/generated/domain-index.md",
       "googleDocTab": "A Domain Index",
       "generated": true,
-      "contentHash": "sha256:697f9fdd5004be643f8ec08738972714445473d66b4e68263a25e0a40b03628f"
+      "contentHash": "sha256:0248f94cb61bfa1008ff262f67eeed083e114535d265c9e0a1372393c64a2fad"
     },
     {
       "id": "dependency-table",
@@ -138,7 +138,7 @@
       "source": "docs/guide/generated/dependency-table.md",
       "googleDocTab": "B Dependencies",
       "generated": true,
-      "contentHash": "sha256:ce3d4d094dc61265e8ca7ec652010eb641f0252960306ec5651ed723d6e38c40"
+      "contentHash": "sha256:abcff804203b4e1602eb3e54b91c06f65049edba6d6f2ef8b2a270bec04c9a3c"
     },
     {
       "id": "api-reference",
@@ -146,7 +146,7 @@
       "source": "docs/generated/API-REFERENCE.md",
       "googleDocTab": "C API Reference",
       "generated": true,
-      "contentHash": "sha256:d74f98d654f1ada64c4323eb5b0cbdb3721d39ff3b1a7e026c512ca288b63232"
+      "contentHash": "sha256:2cf6e4857e8e7cdf3a30d9eb59efbcbbf238eafef63dbfafe182507b936756fb"
     },
     {
       "id": "ownership-ledger",
@@ -154,7 +154,7 @@
       "source": "docs/KIT-OWNERSHIP.md",
       "googleDocTab": "D Ownership",
       "generated": true,
-      "contentHash": "sha256:f867d135a6f0c6a23e52cad6c91da51abb1518603e6065e5d5c9e40b519c25c2"
+      "contentHash": "sha256:69812b8ff47b7fe05f1e63b2c00d292110458da3bf68f616d09214c8aca6fe33"
     },
     {
       "id": "restored-behavior-migration",
@@ -162,7 +162,7 @@
       "source": "docs/migrations/restored-behaviors.md",
       "googleDocTab": "E Restored Behaviors",
       "generated": true,
-      "contentHash": "sha256:038a1746a33efe1eb4cde881010c3ac5f4490b56d7008d9aee82082dc9966929"
+      "contentHash": "sha256:ac4bab0f48b4d0ab6dd46e62209fd037365b54dd8012acbd1fdfcb752a2a238b"
     },
     {
       "id": "root-migration-map",
@@ -170,7 +170,7 @@
       "source": "docs/migrations/root-module-dispositions.md",
       "googleDocTab": "F Migration Map",
       "generated": true,
-      "contentHash": "sha256:394f535ab23a66475804d7381da36fc98ed1d80ec8384ff271b4862f74cf161e"
+      "contentHash": "sha256:6da342ac5130b3951636729b91a0d42c2e7482bf9163cf2ea5979aa34db0db3d"
     },
     {
       "id": "extraction-summary",

@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import { assertDeviceReceiptMatches } from "../../../device/device-contracts.js";
 import { RENDER_RESOURCE_RELEASE_RECORD_SCHEMA } from "../../resource-contracts.js";
@@ -11,11 +12,6 @@ import {
   resourceReleaseContract
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render resource release requires public capability ${name}.`);
-  return api;
-}
 
 export function createResourceReleaseKit(config = {}) {
   return createDomainKit({
@@ -33,9 +29,9 @@ export function createResourceReleaseKit(config = {}) {
     doesNotOwn: ["reference ownership", "GPU release execution", "provider repair", "device release"],
     initialState: { releases: {}, releaseOrder: [], releaseRevision: 0 },
     createApi({ baseApi, engine }) {
-      const identities = () => requiredApi(engine, "renderResourceIdentities");
-      const references = () => requiredApi(engine, "renderResourceReferences");
-      const deviceLifecycle = () => requiredApi(engine, "renderDeviceLifecycle");
+      const identities = () => requireCapability(engine, "renderResourceIdentities", "Render resource release requires");
+      const references = () => requireCapability(engine, "renderResourceReferences", "Render resource release requires");
+      const deviceLifecycle = () => requireCapability(engine, "renderDeviceLifecycle", "Render resource release requires");
       function get(releaseId) {
         return baseApi.getState().releases[String(releaseId)] ?? null;
       }

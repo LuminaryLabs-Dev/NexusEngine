@@ -1,6 +1,6 @@
 # Core Dependency Table
 
-Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7`
+Registry SHA-256: `1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -95,7 +95,6 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `n:compute:host:execution:cpu:native` | `n:compute:host:execution:cpu` | - |
 | `n:compute:model` | `n:compute` | - |
 | `n:diagnostics` | - | - |
-| `n:factory` | `n:runtime:data`, `n:runtime:sequence` | - |
 | `n:harness` | - | - |
 | `n:harness:routing` | `n:harness` | - |
 | `n:host` | - | - |
@@ -188,7 +187,7 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `n:render:postprocess` | `n:render` | - |
 | `n:render:provider` | `n:render` | - |
 | `n:render:xr` | `n:render` | - |
-| `n:render:visibility` | `n:render`, `render:camera-view`, `render:scene-instance` | - |
+| `n:render:visibility` | `n:render` | - |
 | `n:render:pipeline` | `n:render`, `render:pass-schema` | - |
 | `n:render:batch` | `n:render` | - |
 | `n:render:execution` | `n:render` | - |
@@ -200,7 +199,7 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `n:runtime:persistence` | `n:runtime:data` | - |
 | `n:runtime:sequence` | `n:runtime` | - |
 | `n:runtime:startup` | `n:runtime` | `n:asset` |
-| `n:runtime:sequence:schedule` | `n:runtime:sequence` | - |
+| `n:runtime:schedule` | `n:runtime` | - |
 | `n:runtime:data:observation` | `n:runtime:data` | - |
 | `n:simulation` | `n:runtime:realtime` | - |
 | `n:simulation:physics` | `n:simulation` | - |

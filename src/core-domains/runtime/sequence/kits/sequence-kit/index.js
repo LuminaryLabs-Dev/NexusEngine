@@ -1,28 +1,39 @@
 import { defineDomainServiceKit } from "../../../../manifest-domain-service-kit.js";
 
-import { createComposition } from "../../runtime/composition.js";
-export { createComposition };
-export * from "../../runtime/sequence-node-kit.js";
-export * from "../../runtime/sequence-node-library.js";
-export * from "../../runtime/sequence-node-runtime.js";
-export * from "../../runtime/sequence-runtime.js";
+import { operationsFor } from "../../../../../foundation/nexus.js";
+import { createSequence } from "../../composition.js";
+
+export { createSequence };
+export { parseNexusDocument } from "../../../../../foundation/nexus.js";
 
 export const SEQUENCE_CORE_KIT_VERSION = "0.1.0";
-
-function bind(method, owner) {
-  return typeof method === "function" ? method.bind(owner) : undefined;
-}
-
-function appendGraph(runtime, graph) {
-  if (typeof runtime?.appendGraph === "function") {
-    return runtime.appendGraph(graph);
-  }
-  return runtime?.setGraph?.(graph);
-}
 
 export function createSequenceKit(config = {}) {
   return defineDomainServiceKit({
     manifestId: "runtime-sequence-kit",
+    operations: [
+      {
+        id: "sequence.wait", version: "1",
+        inputs: { handle: "handle" }, outputs: { result: "object" },
+        async execute({ handle }, run) { return { result: await run.wait(handle) }; },
+      },
+      ...["firstFinished", "firstSuccess"].map(mode => ({
+        id: "sequence." + mode, version: "1",
+        inputs: { first: "handle", second: "handle" },
+        outputs: { firstWon: "boolean", result: "object" },
+        async execute({ first, second }, run) {
+          const winner = await run.first([first, second], mode === "firstSuccess");
+          return { firstWon: winner.index === 0, result: winner.value };
+        },
+      })),
+      {
+        id: "sequence.select", version: "1", pure: true,
+        inputs: { condition: "boolean", ifTrue: "$T", ifFalse: "$T" },
+        outputs: { value: "$T" },
+        execute: ({ condition, ifTrue, ifFalse }) => ({ value: condition ? ifTrue : ifFalse }),
+      },
+      ...(config.operations ?? []),
+    ],
     id: config.id ?? "runtime-sequence-kit",
     domain: "sequence",
     domainPath: "n:runtime:sequence",
@@ -31,54 +42,32 @@ export function createSequenceKit(config = {}) {
     visibility: config.visibility ?? "public",
     stability: config.stability ?? "stable",
     version: config.version ?? SEQUENCE_CORE_KIT_VERSION,
-    requires: ["n:runtime:realtime", ...(config.requires ?? [])],
+    requires: ["n:runtime", ...(config.requires ?? [])],
     provides: config.provides ?? [],
-    services: config.services ?? [
-      "runtime",
-      "graph",
-      "node",
-      "event",
-      "subscription",
-      "driver"
-    ],
+    services: config.services ?? ["composition", "execution", "events", "recording", "reproduction"],
     metadata: {
       name: "Sequence Core Kit",
-      summary: "Default core domain facade for authored sequence runtime, sequence nodes, events, subscriptions, and frame driving.",
+      summary: "Validate and execute typed operations with optional recording and replay.",
       layer: "core-domain",
       status: "stable",
       ownsLoop: false,
-      snapshotPolicy: "sequence-runtime-state",
+      snapshotPolicy: "sequence-instance",
       resetPolicy: "explicit-sequence-reset",
-      descriptors: ["sequence.runtime", "sequence.node-runtime"],
+      descriptors: ["sequence.execution", "sequence.recording"],
       tags: ["core", "sequence", "orchestration", "authoring"],
       ...(config.metadata ?? {})
     },
-    createApi({ engine }) {
-      const sequenceRuntime = engine.sequenceRuntime;
-      const sequenceNodeRuntime = engine.sequenceNodeRuntime;
-
+    createApi({ engine, realtimeEvents: events }) {
+      const registry = operationsFor(engine);
       return Object.freeze({
-        createComposition,
-        getRuntime() {
-          return sequenceRuntime;
-        },
-        getNodeRuntime() {
-          return sequenceNodeRuntime;
-        },
-        tick: bind(sequenceRuntime?.tick, sequenceRuntime),
-        setGraph: bind(sequenceRuntime?.setGraph, sequenceRuntime),
-        appendGraph(graph) {
-          return appendGraph(sequenceRuntime, graph);
-        },
-        addSubscription: bind(sequenceRuntime?.addSubscription, sequenceRuntime),
-        dispatch: bind(sequenceNodeRuntime?.dispatch, sequenceNodeRuntime),
-        dispatchNodeEvent: bind(sequenceNodeRuntime?.dispatch, sequenceNodeRuntime),
-        startNode: bind(sequenceNodeRuntime?.start, sequenceNodeRuntime),
-        mountNode: bind(sequenceNodeRuntime?.mount, sequenceNodeRuntime),
-        registerNodeType: bind(sequenceNodeRuntime?.registerType, sequenceNodeRuntime),
-        bindSurfaces: bind(sequenceNodeRuntime?.bindEngineSurfaces, sequenceNodeRuntime),
-        bindFrameDriver: bind(sequenceNodeRuntime?.bindFrameDriver, sequenceNodeRuntime),
-        frame: bind(sequenceNodeRuntime?.frame, sequenceNodeRuntime)
+        ...createSequence({
+          engine, resolveStep: config.resolveStep,
+          resolve: id => config.resolve?.(id) ?? registry.resolve(id),
+        }),
+        discoverOperations: registry.discover,
+        dispatch: events.dispatch,
+        subscribe: events.subscribe,
+        bindOperationEvents: events.bind,
       });
     }
   });

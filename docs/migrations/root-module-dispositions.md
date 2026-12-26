@@ -68,7 +68,7 @@ This is a hard cutover. Removed modules are not forwarded. Sources marked core-r
 | `src/route-field-kit.js` | core-restored | NexusEngine manifests: n:world:navigation:route-field | `route-field-kit` |
 | `src/scenario-driver-kit.js` | game-owned | Experiments or game repository | `n:composition`, `n:runtime:sequence`, `n:simulation` |
 | `src/scenario-duration-kit.js` | game-owned | Experiments or game repository | `n:runtime:sequence`, `n:simulation` |
-| `src/schedule-kit.js` | core-restored | NexusEngine manifests: n:runtime:sequence:schedule | `schedule-kit` |
+| `src/schedule-kit.js` | core-restored | NexusEngine manifests: n:runtime:schedule | `schedule-kit` |
 | `src/shaders.js` | external-kit | NexusEngine-Kits adapters | `n:host`, `n:render:shader`, `n:material` |
 | `src/spatial-scale-kit.js` | core-restored | NexusEngine manifests: n:spatial:scale | `spatial-scale-kit` |
 | `src/terrain-kit.js` | core-restored | NexusEngine manifests: n:world:terrain | `terrain-kit` |

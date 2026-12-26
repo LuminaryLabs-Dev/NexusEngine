@@ -3,6 +3,21 @@ import { createDomainKit } from "../../../domain-kit.js";
 export function createRuntimeLifecycleKit(config = {}) {
   return createDomainKit({
     ...config,
+    operations: [{
+      id: "runtime.installKit", version: "1", inputs: {}, outputs: { id: "string" },
+      validateConfig({ id }) {
+        if (typeof id !== "string" || !Object.hasOwn(config.providers ?? {}, id) ||
+            typeof config.providers[id] !== "function") throw TypeError("Unavailable kit " + id);
+      },
+      execute(_, { config: { id, options }, engine }) {
+        if (!engine.kits.some(kit => kit.id === id)) {
+          const kit = config.providers[id](options ?? {});
+          if (kit.id !== id) throw TypeError("Kit identity mismatch " + id);
+          engine.installKit(kit);
+        }
+        return { id };
+      },
+    }, ...(config.operations ?? [])],
     manifestId: "runtime-lifecycle-kit",
     id: "runtime-lifecycle-kit",
     domain: "runtime",

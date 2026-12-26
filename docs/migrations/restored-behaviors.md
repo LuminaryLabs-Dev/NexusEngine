@@ -41,7 +41,7 @@ This guide is generated from `restored-behaviors.json`. It is a hard migration: 
 | `src/request-fulfillment-kit.js` | implemented-and-proven | `request-fulfillment-kit` | `nexusengine/domains/interaction/request/fulfillment` |
 | `src/request-queue-kit.js` | implemented-and-proven | `request-queue-kit` | `nexusengine/domains/interaction/request/queue` |
 | `src/route-field-kit.js` | implemented-and-proven | `route-field-kit` | `nexusengine/domains/world/navigation/route-field` |
-| `src/schedule-kit.js` | implemented-and-proven | `schedule-kit` | `nexusengine/domains/runtime/sequence/schedule` |
+| `src/schedule-kit.js` | implemented-and-proven | `schedule-kit` | `nexusengine/domains/runtime/schedule` |
 | `src/spatial-scale-kit.js` | implemented-and-proven | `spatial-scale-kit` | `nexusengine/domains/spatial/scale` |
 | `src/terrain-kit.js` | implemented-and-proven | `terrain-kit` | `nexusengine/domains/world/terrain` |
 | `src/transfer-zone-kit.js` | implemented-and-proven | `transfer-zone-kit` | `nexusengine/domains/interaction/transfer-zone` |
@@ -824,7 +824,7 @@ import { createScheduleKit } from "nexusengine";
 After:
 
 ```js
-import { createScheduleKit } from "nexusengine/domains/runtime/sequence/schedule";
+import { createScheduleKit } from "nexusengine/domains/runtime/schedule";
 
 engine.n.schedule.advance({ operationId: "schedule:step:1", delta })
 ```

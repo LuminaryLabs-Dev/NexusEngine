@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import { expectedResourceContentId } from "../../resource-contracts.js";
 import {
@@ -10,11 +11,6 @@ import {
   resourceCacheContract
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render resource cache requires public capability ${name}.`);
-  return api;
-}
 
 export function createResourceCacheKit(config = {}) {
   return createDomainKit({
@@ -32,8 +28,8 @@ export function createResourceCacheKit(config = {}) {
     doesNotOwn: ["asset content cache", "GPU handles", "storage", "resource eviction execution", "device allocation"],
     initialState: { entries: {}, entryOrder: [], accessSequence: 0, cacheRevision: 0 },
     createApi({ baseApi, engine }) {
-      const identities = () => requiredApi(engine, "renderResourceIdentities");
-      const integrity = () => requiredApi(engine, "renderResourceIntegrity");
+      const identities = () => requireCapability(engine, "renderResourceIdentities", "Render resource cache requires");
+      const integrity = () => requireCapability(engine, "renderResourceIntegrity", "Render resource cache requires");
       function get(cacheKey) {
         return baseApi.getState().entries[String(cacheKey)] ?? null;
       }

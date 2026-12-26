@@ -1,16 +1,16 @@
-import {createFactoryService,defineProducer} from "../../../src/core-domains/factory/services.js";
+import { createSequence } from "nexusengine/domains/runtime/sequence";
 import {spatial,spatialDigest} from "../../../src/core-domains/spatial/expression.js";
 
 const version = "1.0.0";
 const inputs = {seed:"integer",recipe:"object",revision:"string"};
 const outputs = {definition:"object",validation:"object"};
-const producer = defineProducer({id:"spatialProduction",version,inputs,outputs,steps:[
+const definition = {id:"spatialProduction",version,inputs,outputs,steps:[
   {id:"result",use:"assembleSpatial",version,bind:{seed:"input.seed",recipe:"input.recipe",revision:"input.revision"}}
-],publish:{definition:"result.definition",validation:"result.validation"}});
+],publish:{definition:"result.definition",validation:"result.validation"}};
 
 export function spatialFactory(revision) {
   if (typeof revision!=="string" || !revision.trim()) throw new Error("Supply a pinned engine revision");
-  const operation = {id:"assembleSpatial",version,inputs,outputs,execute(input,{random}) {
+  const operation = {id:"assembleSpatial",version,inputs,outputs,revision,execute(input,{random}) {
     if (input.revision!==revision) throw new Error("Engine revision drift");
     const {recipe,seed} = input;
     if (!Number.isInteger(seed) || seed<0 || seed>0xffffffff) throw new TypeError("Invalid production seed");
@@ -34,13 +34,13 @@ export function spatialFactory(revision) {
       dependencies:definition.dependencies,revision,seed,samples,probeHash:spatialDigest(samples)};
     return {definition,validation};
   }};
-  const registry = new Map([producer,operation].map(x=>[x.id,x]));
-  const service = createFactoryService(id=>registry.get(id)), session = service.open(producer);
+  const registry = new Map([definition,operation].map(x=>[x.id,x]));
+  const sequence = createSequence({resolve:id=>registry.get(id)}), session = sequence.prepare(definition);
   const pack = ({receipt,outputs}) => ({...outputs,receipt});
   return {
-    async manufacture(seed,recipe={}) {return pack(await session.produce({seed,recipe,revision},{force:true}));},
+    async manufacture(seed,recipe={}) {return pack(await session.run({seed,recipe,revision},{force:true,record:true}));},
     async replay(record) {
-      const fresh = pack(await service.reproduce(record.receipt));
+      const fresh = pack(await session.reproduce(record.receipt));
       if (spatialDigest(fresh)!==spatialDigest(record)) throw new Error("Spatial record drift");
       return fresh;
     }

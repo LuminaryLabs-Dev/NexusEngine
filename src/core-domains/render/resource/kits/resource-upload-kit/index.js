@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import { assertDeviceReceiptMatches } from "../../../device/device-contracts.js";
 import { RENDER_RESOURCE_UPLOAD_RECORD_SCHEMA, expectedResourceContentId } from "../../resource-contracts.js";
@@ -11,11 +12,6 @@ import {
   resourceUploadContract
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render resource upload requires public capability ${name}.`);
-  return api;
-}
 
 export function createResourceUploadKit(config = {}) {
   return createDomainKit({
@@ -33,10 +29,10 @@ export function createResourceUploadKit(config = {}) {
     doesNotOwn: ["byte decoding", "command encoding", "queue execution", "GPU allocation", "provider upload"],
     initialState: { uploads: {}, uploadOrder: [], uploadRevision: 0 },
     createApi({ baseApi, engine }) {
-      const identities = () => requiredApi(engine, "renderResourceIdentities");
-      const integrity = () => requiredApi(engine, "renderResourceIntegrity");
-      const queues = () => requiredApi(engine, "renderDeviceQueues");
-      const deviceLifecycle = () => requiredApi(engine, "renderDeviceLifecycle");
+      const identities = () => requireCapability(engine, "renderResourceIdentities", "Render resource upload requires");
+      const integrity = () => requireCapability(engine, "renderResourceIntegrity", "Render resource upload requires");
+      const queues = () => requireCapability(engine, "renderDeviceQueues", "Render resource upload requires");
+      const deviceLifecycle = () => requireCapability(engine, "renderDeviceLifecycle", "Render resource upload requires");
       function get(uploadId) {
         return baseApi.getState().uploads[String(uploadId)] ?? null;
       }

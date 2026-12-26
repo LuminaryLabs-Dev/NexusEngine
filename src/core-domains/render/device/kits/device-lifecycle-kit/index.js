@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import { assertDeviceReceiptMatches } from "../../device-contracts.js";
 import {
@@ -12,11 +13,6 @@ import {
   normalizeDeviceReleaseCompletionCommand
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render device lifecycle requires public capability ${name}.`);
-  return api;
-}
 
 function expectedPhase(state, allowed, operation) {
   if (!allowed.includes(state.phase)) throw new TypeError(`Render device lifecycle cannot ${operation} from phase ${state.phase}.`);
@@ -46,8 +42,8 @@ export function createDeviceLifecycleKit(config = {}) {
       lifecycleRevision: 0
     },
     createApi({ baseApi, engine }) {
-      const capabilities = () => requiredApi(engine, "renderDeviceCapabilities");
-      const installationApi = () => requiredApi(engine, "renderInstallation");
+      const capabilities = () => requireCapability(engine, "renderDeviceCapabilities", "Render device lifecycle requires");
+      const installationApi = () => requireCapability(engine, "renderInstallation", "Render device lifecycle requires");
       function validateInstallation(device) {
         const installation = installationApi().getInstallation();
         if (!installation) throw new TypeError("Render device acquisition requires an installed Render provider composition.");

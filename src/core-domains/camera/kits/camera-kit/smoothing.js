@@ -1,6 +1,6 @@
+import { clamp } from "../../../../foundation/contract-fields.js";
 const clone = (value) => value === undefined ? undefined : structuredClone(value);
 const finite = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
-const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 function stableId(value, fallback, label) {
   const id = String(value ?? fallback ?? "").trim();
@@ -108,7 +108,7 @@ function normalizeController(input = {}, fallbackId = null) {
   };
 }
 
-function descriptor(controller) {
+function baseDescriptor(controller) {
   return Object.freeze({
     kind: "camera-pose",
     controllerId: controller.id,
@@ -125,6 +125,17 @@ function descriptor(controller) {
 export function createCameraSmoothingService(config = {}) {
   const initialControllers = Array.isArray(config.controllers) ? config.controllers : [];
   let controllers = new Map();
+  // Dynamic offsets belong to active operations. Never feed them back into
+  // smoothing, so the base camera resumes at its current target on release.
+  const offsets = new Map();
+  function descriptor(controller) {
+    const pose = baseDescriptor(controller);
+    if (!offsets.size) return pose;
+    const position = [...pose.position];
+    for (const { id, delta } of offsets.values()) if (id === controller.id)
+      for (let i = 0; i < 3; i++) position[i] += delta[i];
+    return Object.freeze({ ...pose, position: Object.freeze(position) });
+  }
 
   function createController(options = {}) {
     const next = normalizeController(options);
@@ -208,6 +219,11 @@ export function createCameraSmoothingService(config = {}) {
   reset();
   return Object.freeze({
     createController,
+    setOffset(key, id, delta) {
+      if (delta == null) return offsets.delete(key);
+      requireController(id);
+      offsets.set(key, { id, delta: vector3(delta) });
+    },
     removeController(id) { return controllers.delete(String(id)); },
     hasController(id) { return controllers.has(String(id)); },
     listControllers() { return [...controllers.values()].sort((a, b) => a.id.localeCompare(b.id)).map(descriptor); },

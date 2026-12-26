@@ -21,7 +21,7 @@ export function peers(){
       origin:{x:10,z:20},chunkSize:4,resolution:2,layers:[w.terrainLayers.flat({height:3})]})];
 }
 export function host(){
-  return createEngine({domainKits:false,tick:{atomic:true,sequenceFrameMetadata:"clock"},kits:[...peers(),...physics()]});
+  return createEngine({domainKits:false,tick:{atomic:true},kits:[...peers(),...physics()]});
 }
 export function boot(engine) {
   const {n}=engine,providerId="core-solver";

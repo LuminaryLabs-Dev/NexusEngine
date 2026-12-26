@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7`
+Registry SHA-256: `1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -93,7 +93,6 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 - `n:compute:host:execution:cpu:native`: Own native CPU extension contracts for threads, vector execution, and synchronization.
 - `n:compute:model`: Own model descriptors, registry and capabilities.
 - `n:diagnostics`: Own renderer-neutral telemetry, health, determinism, performance, replay, and debug evidence descriptors.
-- `n:factory`: Resolve production sequences, collect typed outputs and verify replay receipts.
 - `n:harness`: Own reusable harness capability composition contracts.
 - `n:harness:routing`: Resolve model decisions to registered capabilities without executing them.
 - `n:host`: Own host capability descriptors, fallback contracts, and shared physical execution-environment ownership while keeping backend handles provider-private.
@@ -192,13 +191,13 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 - `n:render:execution`: Own realization-family semantics for portable Render work.
 - `n:render:execution:gpu`: Own semantics common to GPU-class rendering over Host GPU resources.
 - `n:runtime`: Own deterministic engine lifecycle, ticks, state mutation contracts, and runtime service installation.
-- `n:runtime:realtime`: Own deterministic frame context and realtime phase execution.
+- `n:runtime:realtime`: Own event delivery, targeted subscriptions, resource and query surfaces, and deterministic tick ordering.
 - `n:runtime:data`: Own schemas, snapshots, selectors, migrations, deterministic random streams, and portable data envelopes.
 - `n:runtime:transaction`: Own portable repeat-safe operation and transaction receipts.
 - `n:runtime:persistence`: Own save/load targets, save slots, recovery records, and adapter contracts.
-- `n:runtime:sequence`: Own deterministic sequence nodes, ordered execution, and frame-driven sequence state.
+- `n:runtime:sequence`: Coordinate optional typed operations, nested flow and reproducible execution.
 - `n:runtime:startup`: Own launch truth, preparation facts, continuation choice, structured failure, and readiness receipts.
-- `n:runtime:sequence:schedule`: Own deterministic elapsed-time schedules and occurrence records.
+- `n:runtime:schedule`: Own deterministic elapsed-time schedules and occurrence records.
 - `n:runtime:data:observation`: Own bounded portable committed observation history and provenance.
 - `n:simulation`: Own deterministic simulation objectives, resources, hazards, pressure, checkpoints, timers, and resolution contracts.
 - `n:simulation:physics`: Adapt legacy simulation descriptors and queries to validated Physics providers.
@@ -250,7 +249,7 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 - `n:world:terrain`: Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence.
 - `n:world:water-surface`: Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries.
 - `n:xr`: Normalize tracked player state and device samples for optional immersive and flat applications.
-- `n:xr:rig`: Track head, hands, body, origin and movement intent in a shared rig.
+- `n:xr:rig`: Track poses and movement, and deliver normalized input to Interaction.
 - `n:xr:hand-input-adapter`: Normalize desktop, gamepad, touch and simulated input.
 - `n:xr:webxr-hand-adapter-dsk`: Sample WebXR controllers, joints and haptic requests.
 - `n:xr:openxr-hand-adapter-dsk`: Normalize located OpenXR poses from a native host.

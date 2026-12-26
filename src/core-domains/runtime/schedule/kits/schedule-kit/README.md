@@ -3,8 +3,8 @@
 This file is generated from the Core manifest and the restoration ledger. Do not edit it directly.
 
 - Kind: `domain-service-kit`
-- Domain: `n:runtime:sequence:schedule`
-- Import: `nexusengine/domains/runtime/sequence/schedule`
+- Domain: `n:runtime:schedule`
+- Import: `nexusengine/domains/runtime/schedule`
 - Factory: `createScheduleKit`
 - Registry version: `0.0.4`
 
@@ -14,8 +14,8 @@ Advance deterministic repeatable and one-shot elapsed-time schedules without los
 
 ## Contract
 
-- Requires: `n:runtime:sequence`
-- Provides: `n:runtime:sequence:schedule`, `sequence:schedule`
+- Requires: `n:runtime`
+- Provides: `n:runtime:schedule`, `schedule:cycles`
 - Duplicate install: matching Kit ID and manifest content returns the original installed API; changed content fails before mutation.
 - State: JSON-portable snapshot/load/reset contract.
 

@@ -1,6 +1,4 @@
-function clamp(value, min, max) {
-  return Math.max(min, Math.min(max, value));
-}
+import { clamp } from "../../../../foundation/contract-fields.js";
 
 function classify(value, warningAt, failAt) {
   if (value >= failAt) return "failed";

@@ -1,10 +1,10 @@
 import { defineCoreDomainManifest } from "../domain-manifest.js";
 import { atomicKit, domainNode, manifestShell } from "../manifest-input.js";
 
-const proofReferences = ["tests/core-domains/core-xr-rig.mjs"];
+const proofReferences = ["tests/core-domains/core-xr-rig.mjs", "tests/sequence-production.mjs"];
 const forbiddenResponsibilities = ["session creation", "rendering", "collision response", "device polling loops"];
 const entries = [
-  ["xr-rig-kit", "rig", "xrRig", "createXRRigKit", "Track head, hands, body, origin and movement intent in a shared rig."],
+  ["xr-rig-kit", "rig", "xrRig", "createXRRigKit", "Track poses and movement, and deliver normalized input to Interaction."],
   ["hand-input-adapter-kit", "hand-input-adapter", "handInputAdapter", "createHandInputAdapterKit", "Normalize desktop, gamepad, touch and simulated input."],
   ["webxr-hand-adapter-dsk", "webxr-hand-adapter-dsk", "webxrHandAdapterDsk", "createWebxrHandAdapterDsk", "Sample WebXR controllers, joints and haptic requests."],
   ["openxr-hand-adapter-dsk", "openxr-hand-adapter-dsk", "openxrHandAdapterDsk", "createOpenxrHandAdapterDsk", "Normalize located OpenXR poses from a native host."],

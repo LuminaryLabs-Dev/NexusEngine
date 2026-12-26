@@ -2,12 +2,12 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7`
+Registry SHA-256: `1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5`
 
-- Source modules: 2127
-- Manifest-proven public atoms: 649
-- Manifest-owned internal modules: 1381
-- Root contract modules: 32
+- Source modules: 2125
+- Manifest-proven public atoms: 648
+- Manifest-owned internal modules: 1379
+- Root contract modules: 33
 - Optional provider modules: 65
 - Unreviewed modules: 0
 - Violations: 0
@@ -28,12 +28,12 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `kits/agent/production/authoring-recipes.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/blockout-recipes.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/cli.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
-| `kits/agent/production/factory.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/index.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/inspection-comparison.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/inspection-viewer.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/manifest.js` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/receipt-mapping.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
+| `kits/agent/production/sequence.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/server.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/storage.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
 | `kits/agent/production/visual-inspection.mjs` | `n:agent` | optional-provider-kit | NexusEngine optional Agent production host |
@@ -246,7 +246,9 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `src/core-domains/authoring/material/services.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/material/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/bevel.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/mesh/convex.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/evaluate.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/mesh/fracture.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/geometry.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/mesh/inspection.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -668,10 +670,6 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `src/core-domains/diagnostics/kits/diagnostics-kit/index.js` | `n:diagnostics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/domain-kit.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
 | `src/core-domains/domain-manifest.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
-| `src/core-domains/factory/domain.manifest.js` | `n:factory` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/factory/index.js` | `n:factory` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/factory/kits/factory-kit/index.js` | `n:factory` | manifest-proven-public-atom | NexusEngine Core |
-| `src/core-domains/factory/services.js` | `n:factory` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/harness/domain.manifest.js` | `n:harness` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/harness/index.js` | `n:harness` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/harness/routing/index.js` | `n:harness` | manifest-proven-public-atom | NexusEngine Core |
@@ -1793,21 +1791,20 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `src/core-domains/runtime/index.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/kits/runtime-lifecycle-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/runtime/persistence/kits/persistence-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/runtime/realtime/contracts/observations.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/realtime/contracts/surfaces.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/realtime/contracts/tick-context-scheduler.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/realtime/kits/realtime-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/runtime/schedule/index.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/schedule/kits/schedule-kit/contracts.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/schedule/kits/schedule-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/runtime/schedule/kits/schedule-kit/kit.manifest.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/schedule/kits/schedule-kit/services.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/schedule/subdomain.manifest.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/sequence/composition.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/sequence/kits/sequence-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
-| `src/core-domains/runtime/sequence/runtime/composition.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/runtime/sequence-node-kit.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/runtime/sequence-node-library.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/runtime/sequence-node-runtime.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/runtime/sequence-runtime.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/schedule/index.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/schedule/kits/schedule-kit/contracts.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/schedule/kits/schedule-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
-| `src/core-domains/runtime/sequence/schedule/kits/schedule-kit/kit.manifest.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/schedule/kits/schedule-kit/services.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
-| `src/core-domains/runtime/sequence/schedule/subdomain.manifest.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/sequence/operation-scope.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/runtime/sequence/recording.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/startup/core-assets-startup-bridge.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/startup/index.js` | `n:runtime` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/runtime/startup/kits/startup-kit/index.js` | `n:runtime` | manifest-proven-public-atom | NexusEngine Core |
@@ -2130,6 +2127,7 @@ Registry SHA-256: `c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7c
 | `src/foundation/index.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/lifecycle-contracts.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/namespace.js` | `engine-foundation` | root-contract | NexusEngine foundation |
+| `src/foundation/nexus.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/portable-value.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/progress-timer.js` | `engine-foundation` | root-contract | NexusEngine foundation |
 | `src/foundation/promotion-guard.js` | `engine-foundation` | root-contract | NexusEngine foundation |

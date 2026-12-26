@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import {
   normalizeShaderCacheEntry,
@@ -8,11 +9,6 @@ import {
   shaderCacheContract
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render Shader Cache requires public capability ${name}.`);
-  return api;
-}
 
 export function createShaderCacheKit(config = {}) {
   return createDomainKit({
@@ -30,10 +26,10 @@ export function createShaderCacheKit(config = {}) {
     doesNotOwn: ["artifact bytes", "GPU program handles", "resource allocation", "provider eviction execution"],
     initialState: { entries: {}, cacheOrder: [], cacheRevision: 0 },
     createApi({ baseApi, engine }) {
-      const compiles = () => requiredApi(engine, "renderShaderCompiles");
-      const reflections = () => requiredApi(engine, "renderShaderReflections");
-      const identities = () => requiredApi(engine, "renderResourceIdentities");
-      const lifecycle = () => requiredApi(engine, "renderResourceLifecycle");
+      const compiles = () => requireCapability(engine, "renderShaderCompiles", "Render Shader Cache requires");
+      const reflections = () => requireCapability(engine, "renderShaderReflections", "Render Shader Cache requires");
+      const identities = () => requireCapability(engine, "renderResourceIdentities", "Render Shader Cache requires");
+      const lifecycle = () => requireCapability(engine, "renderResourceLifecycle", "Render Shader Cache requires");
       function get(cacheId) {
         return baseApi.getState().entries[String(cacheId)] ?? null;
       }

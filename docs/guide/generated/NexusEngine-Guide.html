@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.5</strong><br>
-      Core registry SHA-256: c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7<br>
-      Guide content SHA-256: 059f8312cf58c0c270fa8b7030482f7ab66016a64f77a7a3a367dd5792bdbe9a<br><br>
+      Core registry SHA-256: 1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5<br>
+      Guide content SHA-256: e98d1297e84c048c37c7060a98b43dbc1a9f8e13ac4526a310062914551c5550<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1603,7 +1603,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7</code></p>
+<p>Registry SHA-256: <code>1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1696,7 +1696,6 @@ npm pack --dry-run --json
 <li><code>n:compute:host:execution:cpu:native</code>: Own native CPU extension contracts for threads, vector execution, and synchronization.</li>
 <li><code>n:compute:model</code>: Own model descriptors, registry and capabilities.</li>
 <li><code>n:diagnostics</code>: Own renderer-neutral telemetry, health, determinism, performance, replay, and debug evidence descriptors.</li>
-<li><code>n:factory</code>: Resolve production sequences, collect typed outputs and verify replay receipts.</li>
 <li><code>n:harness</code>: Own reusable harness capability composition contracts.</li>
 <li><code>n:harness:routing</code>: Resolve model decisions to registered capabilities without executing them.</li>
 <li><code>n:host</code>: Own host capability descriptors, fallback contracts, and shared physical execution-environment ownership while keeping backend handles provider-private.</li>
@@ -1795,13 +1794,13 @@ npm pack --dry-run --json
 <li><code>n:render:execution</code>: Own realization-family semantics for portable Render work.</li>
 <li><code>n:render:execution:gpu</code>: Own semantics common to GPU-class rendering over Host GPU resources.</li>
 <li><code>n:runtime</code>: Own deterministic engine lifecycle, ticks, state mutation contracts, and runtime service installation.</li>
-<li><code>n:runtime:realtime</code>: Own deterministic frame context and realtime phase execution.</li>
+<li><code>n:runtime:realtime</code>: Own event delivery, targeted subscriptions, resource and query surfaces, and deterministic tick ordering.</li>
 <li><code>n:runtime:data</code>: Own schemas, snapshots, selectors, migrations, deterministic random streams, and portable data envelopes.</li>
 <li><code>n:runtime:transaction</code>: Own portable repeat-safe operation and transaction receipts.</li>
 <li><code>n:runtime:persistence</code>: Own save/load targets, save slots, recovery records, and adapter contracts.</li>
-<li><code>n:runtime:sequence</code>: Own deterministic sequence nodes, ordered execution, and frame-driven sequence state.</li>
+<li><code>n:runtime:sequence</code>: Coordinate optional typed operations, nested flow and reproducible execution.</li>
 <li><code>n:runtime:startup</code>: Own launch truth, preparation facts, continuation choice, structured failure, and readiness receipts.</li>
-<li><code>n:runtime:sequence:schedule</code>: Own deterministic elapsed-time schedules and occurrence records.</li>
+<li><code>n:runtime:schedule</code>: Own deterministic elapsed-time schedules and occurrence records.</li>
 <li><code>n:runtime:data:observation</code>: Own bounded portable committed observation history and provenance.</li>
 <li><code>n:simulation</code>: Own deterministic simulation objectives, resources, hazards, pressure, checkpoints, timers, and resolution contracts.</li>
 <li><code>n:simulation:physics</code>: Adapt legacy simulation descriptors and queries to validated Physics providers.</li>
@@ -1853,7 +1852,7 @@ npm pack --dry-run --json
 <li><code>n:world:terrain</code>: Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence.</li>
 <li><code>n:world:water-surface</code>: Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries.</li>
 <li><code>n:xr</code>: Normalize tracked player state and device samples for optional immersive and flat applications.</li>
-<li><code>n:xr:rig</code>: Track head, hands, body, origin and movement intent in a shared rig.</li>
+<li><code>n:xr:rig</code>: Track poses and movement, and deliver normalized input to Interaction.</li>
 <li><code>n:xr:hand-input-adapter</code>: Normalize desktop, gamepad, touch and simulated input.</li>
 <li><code>n:xr:webxr-hand-adapter-dsk</code>: Sample WebXR controllers, joints and haptic requests.</li>
 <li><code>n:xr:openxr-hand-adapter-dsk</code>: Normalize located OpenXR poses from a native host.</li>
@@ -1864,7 +1863,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7</code></p>
+<p>Registry SHA-256: <code>1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5</code></p>
 <table>
 <thead>
 <tr>
@@ -2329,11 +2328,6 @@ npm pack --dry-run --json
 <td>-</td>
 </tr>
 <tr>
-<td><code>n:factory</code></td>
-<td><code>n:runtime:data</code>, <code>n:runtime:sequence</code></td>
-<td>-</td>
-</tr>
-<tr>
 <td><code>n:harness</code></td>
 <td>-</td>
 <td>-</td>
@@ -2795,7 +2789,7 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>n:render:visibility</code></td>
-<td><code>n:render</code>, <code>render:camera-view</code>, <code>render:scene-instance</code></td>
+<td><code>n:render</code></td>
 <td>-</td>
 </tr>
 <tr>
@@ -2854,8 +2848,8 @@ npm pack --dry-run --json
 <td><code>n:asset</code></td>
 </tr>
 <tr>
-<td><code>n:runtime:sequence:schedule</code></td>
-<td><code>n:runtime:sequence</code></td>
+<td><code>n:runtime:schedule</code></td>
+<td><code>n:runtime</code></td>
 <td>-</td>
 </tr>
 <tr>
@@ -3141,7 +3135,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7</code></p>
+<p>Registry SHA-256: <code>1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -3696,12 +3690,6 @@ npm pack --dry-run --json
 <td><code>n:diagnostics</code></td>
 <td>-</td>
 <td>Own renderer-neutral telemetry, health, determinism, performance, replay, and debug evidence descriptors.</td>
-<td>stable-candidate</td>
-</tr>
-<tr>
-<td><code>n:factory</code></td>
-<td>-</td>
-<td>Resolve production sequences, collect typed outputs and verify replay receipts.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -4295,7 +4283,7 @@ npm pack --dry-run --json
 <tr>
 <td><code>n:runtime:realtime</code></td>
 <td><code>n:runtime</code></td>
-<td>Own deterministic frame context and realtime phase execution.</td>
+<td>Own event delivery, targeted subscriptions, resource and query surfaces, and deterministic tick ordering.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -4319,7 +4307,7 @@ npm pack --dry-run --json
 <tr>
 <td><code>n:runtime:sequence</code></td>
 <td><code>n:runtime</code></td>
-<td>Own deterministic sequence nodes, ordered execution, and frame-driven sequence state.</td>
+<td>Coordinate optional typed operations, nested flow and reproducible execution.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -4329,8 +4317,8 @@ npm pack --dry-run --json
 <td>stable-candidate</td>
 </tr>
 <tr>
-<td><code>n:runtime:sequence:schedule</code></td>
-<td><code>n:runtime:sequence</code></td>
+<td><code>n:runtime:schedule</code></td>
+<td><code>n:runtime</code></td>
 <td>Own deterministic elapsed-time schedules and occurrence records.</td>
 <td>stable-candidate</td>
 </tr>
@@ -4643,7 +4631,7 @@ npm pack --dry-run --json
 <tr>
 <td><code>n:xr:rig</code></td>
 <td><code>n:xr</code></td>
-<td>Track head, hands, body, origin and movement intent in a shared rig.</td>
+<td>Track poses and movement, and deliver normalized input to Interaction.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -5442,12 +5430,6 @@ npm pack --dry-run --json
 <td><code>n:diagnostics</code></td>
 <td><code>nexusengine/domains/diagnostics/debug-draw</code></td>
 <td>Create stateless renderer-neutral debug draw descriptors.</td>
-</tr>
-<tr>
-<td><code>factory-kit</code></td>
-<td><code>n:factory</code></td>
-<td><code>nexusengine/domains/factory/producer</code></td>
-<td>Resolve production sequences, collect typed outputs and verify replay receipts.</td>
 </tr>
 <tr>
 <td><code>decision-routing-kit</code></td>
@@ -8159,7 +8141,7 @@ npm pack --dry-run --json
 <td><code>realtime-runtime-kit</code></td>
 <td><code>n:runtime:realtime</code></td>
 <td><code>nexusengine/domains/runtime/realtime</code></td>
-<td>Create deterministic realtime frame context and phase execution.</td>
+<td>Deliver events and provide realtime surfaces, frame context and phase execution.</td>
 </tr>
 <tr>
 <td><code>runtime-data-kit</code></td>
@@ -8183,7 +8165,7 @@ npm pack --dry-run --json
 <td><code>runtime-sequence-kit</code></td>
 <td><code>n:runtime:sequence</code></td>
 <td><code>nexusengine/domains/runtime/sequence</code></td>
-<td>Install deterministic sequence node definitions and execution state.</td>
+<td>Lint and execute typed compositions with optional recording and verified replay.</td>
 </tr>
 <tr>
 <td><code>runtime-startup-kit</code></td>
@@ -8193,8 +8175,8 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>schedule-kit</code></td>
-<td><code>n:runtime:sequence:schedule</code></td>
-<td><code>nexusengine/domains/runtime/sequence/schedule</code></td>
+<td><code>n:runtime:schedule</code></td>
+<td><code>nexusengine/domains/runtime/schedule</code></td>
 <td>Advance deterministic repeatable and one-shot elapsed-time schedules without losing residual time.</td>
 </tr>
 <tr>
@@ -8549,7 +8531,7 @@ npm pack --dry-run --json
 <td><code>xr-rig-kit</code></td>
 <td><code>n:xr:rig</code></td>
 <td><code>nexusengine/domains/xr/rig</code></td>
-<td>Track head, hands, body, origin and movement intent in a shared rig.</td>
+<td>Track poses and movement, and deliver normalized input to Interaction.</td>
 </tr>
 <tr>
 <td><code>hand-input-adapter-kit</code></td>
@@ -8577,12 +8559,12 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7</code></p>
+<p>Registry SHA-256: <code>1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5</code></p>
 <ul>
-<li>Source modules: 2127</li>
-<li>Manifest-proven public atoms: 649</li>
-<li>Manifest-owned internal modules: 1381</li>
-<li>Root contract modules: 32</li>
+<li>Source modules: 2125</li>
+<li>Manifest-proven public atoms: 648</li>
+<li>Manifest-owned internal modules: 1379</li>
+<li>Root contract modules: 33</li>
 <li>Optional provider modules: 65</li>
 <li>Unreviewed modules: 0</li>
 <li>Violations: 0</li>
@@ -8681,12 +8663,6 @@ npm pack --dry-run --json
 <td>NexusEngine optional Agent production host</td>
 </tr>
 <tr>
-<td><code>kits/agent/production/factory.mjs</code></td>
-<td><code>n:agent</code></td>
-<td>optional-provider-kit</td>
-<td>NexusEngine optional Agent production host</td>
-</tr>
-<tr>
 <td><code>kits/agent/production/index.mjs</code></td>
 <td><code>n:agent</code></td>
 <td>optional-provider-kit</td>
@@ -8712,6 +8688,12 @@ npm pack --dry-run --json
 </tr>
 <tr>
 <td><code>kits/agent/production/receipt-mapping.mjs</code></td>
+<td><code>n:agent</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Agent production host</td>
+</tr>
+<tr>
+<td><code>kits/agent/production/sequence.mjs</code></td>
 <td><code>n:agent</code></td>
 <td>optional-provider-kit</td>
 <td>NexusEngine optional Agent production host</td>
@@ -9989,7 +9971,19 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/authoring/mesh/convex.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/authoring/mesh/evaluate.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/mesh/fracture.js</code></td>
 <td><code>n:authoring</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -12518,30 +12512,6 @@ npm pack --dry-run --json
 <td><code>src/core-domains/domain-manifest.js</code></td>
 <td><code>n:composition</code></td>
 <td>manifest-infrastructure</td>
-<td>NexusEngine Core</td>
-</tr>
-<tr>
-<td><code>src/core-domains/factory/domain.manifest.js</code></td>
-<td><code>n:factory</code></td>
-<td>manifest-owned-internal</td>
-<td>NexusEngine Core</td>
-</tr>
-<tr>
-<td><code>src/core-domains/factory/index.js</code></td>
-<td><code>n:factory</code></td>
-<td>manifest-owned-internal</td>
-<td>NexusEngine Core</td>
-</tr>
-<tr>
-<td><code>src/core-domains/factory/kits/factory-kit/index.js</code></td>
-<td><code>n:factory</code></td>
-<td>manifest-proven-public-atom</td>
-<td>NexusEngine Core</td>
-</tr>
-<tr>
-<td><code>src/core-domains/factory/services.js</code></td>
-<td><code>n:factory</code></td>
-<td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
@@ -19271,6 +19241,12 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/runtime/realtime/contracts/observations.js</code></td>
+<td><code>n:runtime</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/runtime/realtime/contracts/surfaces.js</code></td>
 <td><code>n:runtime</code></td>
 <td>manifest-owned-internal</td>
@@ -19289,73 +19265,61 @@ npm pack --dry-run --json
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/runtime/schedule/index.js</code></td>
+<td><code>n:runtime</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/runtime/schedule/kits/schedule-kit/contracts.js</code></td>
+<td><code>n:runtime</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/runtime/schedule/kits/schedule-kit/index.js</code></td>
+<td><code>n:runtime</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/runtime/schedule/kits/schedule-kit/kit.manifest.js</code></td>
+<td><code>n:runtime</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/runtime/schedule/kits/schedule-kit/services.js</code></td>
+<td><code>n:runtime</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/runtime/schedule/subdomain.manifest.js</code></td>
+<td><code>n:runtime</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/runtime/sequence/composition.js</code></td>
+<td><code>n:runtime</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/runtime/sequence/kits/sequence-kit/index.js</code></td>
 <td><code>n:runtime</code></td>
 <td>manifest-proven-public-atom</td>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
-<td><code>src/core-domains/runtime/sequence/runtime/composition.js</code></td>
+<td><code>src/core-domains/runtime/sequence/operation-scope.js</code></td>
 <td><code>n:runtime</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
-<td><code>src/core-domains/runtime/sequence/runtime/sequence-node-kit.js</code></td>
-<td><code>n:runtime</code></td>
-<td>manifest-owned-internal</td>
-<td>NexusEngine Core</td>
-</tr>
-<tr>
-<td><code>src/core-domains/runtime/sequence/runtime/sequence-node-library.js</code></td>
-<td><code>n:runtime</code></td>
-<td>manifest-owned-internal</td>
-<td>NexusEngine Core</td>
-</tr>
-<tr>
-<td><code>src/core-domains/runtime/sequence/runtime/sequence-node-runtime.js</code></td>
-<td><code>n:runtime</code></td>
-<td>manifest-owned-internal</td>
-<td>NexusEngine Core</td>
-</tr>
-<tr>
-<td><code>src/core-domains/runtime/sequence/runtime/sequence-runtime.js</code></td>
-<td><code>n:runtime</code></td>
-<td>manifest-owned-internal</td>
-<td>NexusEngine Core</td>
-</tr>
-<tr>
-<td><code>src/core-domains/runtime/sequence/schedule/index.js</code></td>
-<td><code>n:runtime</code></td>
-<td>manifest-owned-internal</td>
-<td>NexusEngine Core</td>
-</tr>
-<tr>
-<td><code>src/core-domains/runtime/sequence/schedule/kits/schedule-kit/contracts.js</code></td>
-<td><code>n:runtime</code></td>
-<td>manifest-owned-internal</td>
-<td>NexusEngine Core</td>
-</tr>
-<tr>
-<td><code>src/core-domains/runtime/sequence/schedule/kits/schedule-kit/index.js</code></td>
-<td><code>n:runtime</code></td>
-<td>manifest-proven-public-atom</td>
-<td>NexusEngine Core</td>
-</tr>
-<tr>
-<td><code>src/core-domains/runtime/sequence/schedule/kits/schedule-kit/kit.manifest.js</code></td>
-<td><code>n:runtime</code></td>
-<td>manifest-owned-internal</td>
-<td>NexusEngine Core</td>
-</tr>
-<tr>
-<td><code>src/core-domains/runtime/sequence/schedule/kits/schedule-kit/services.js</code></td>
-<td><code>n:runtime</code></td>
-<td>manifest-owned-internal</td>
-<td>NexusEngine Core</td>
-</tr>
-<tr>
-<td><code>src/core-domains/runtime/sequence/schedule/subdomain.manifest.js</code></td>
+<td><code>src/core-domains/runtime/sequence/recording.js</code></td>
 <td><code>n:runtime</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -21293,6 +21257,12 @@ npm pack --dry-run --json
 <td>NexusEngine foundation</td>
 </tr>
 <tr>
+<td><code>src/foundation/nexus.js</code></td>
+<td><code>engine-foundation</code></td>
+<td>root-contract</td>
+<td>NexusEngine foundation</td>
+</tr>
+<tr>
 <td><code>src/foundation/portable-value.js</code></td>
 <td><code>engine-foundation</code></td>
 <td>root-contract</td>
@@ -21539,7 +21509,7 @@ npm pack --dry-run --json
 <td><code>src/schedule-kit.js</code></td>
 <td>implemented-and-proven</td>
 <td><code>schedule-kit</code></td>
-<td><code>nexusengine/domains/runtime/sequence/schedule</code></td>
+<td><code>nexusengine/domains/runtime/schedule</code></td>
 </tr>
 <tr>
 <td><code>src/spatial-scale-kit.js</code></td>
@@ -22151,7 +22121,7 @@ Historical engine APIs: <code>engine.schedule</code>.</p>
 <pre><code class="language-js">import { createScheduleKit } from &quot;nexusengine&quot;;
 </code></pre>
 <p>After:</p>
-<pre><code class="language-js">import { createScheduleKit } from &quot;nexusengine/domains/runtime/sequence/schedule&quot;;
+<pre><code class="language-js">import { createScheduleKit } from &quot;nexusengine/domains/runtime/schedule&quot;;
 
 engine.n.schedule.advance({ operationId: &quot;schedule:step:1&quot;, delta })
 </code></pre>
@@ -22823,7 +22793,7 @@ engine.n.worldContact.resolve({ operationId: &quot;contact:1&quot;, body, sample
 <tr>
 <td><code>src/schedule-kit.js</code></td>
 <td>core-restored</td>
-<td>NexusEngine manifests: n:runtime:sequence:schedule</td>
+<td>NexusEngine manifests: n:runtime:schedule</td>
 <td><code>schedule-kit</code></td>
 </tr>
 <tr>

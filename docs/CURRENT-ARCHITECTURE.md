@@ -61,6 +61,16 @@ realtime-runtime-kit
 runtime-sequence-kit
 ```
 
+Runtime owns engine installation, lifecycle and ticks. Realtime routes domain events
+and supplies subscriptions, queries and resources. Schedule owns timers and cycles.
+These capabilities operate with `createEngine({ sequence: false })`. The optional
+Sequence kit owns composition, linting, recording and replay. The existing Runtime
+subpaths stay stable. See [Universal Sequence](sequence-production.md).
+
+XR samples device poses and input. Interaction resolves targets, contention,
+activation and cancellation. Both applications and sequences can observe the
+resulting events through `engine.n.realtime.events`.
+
 It selects no concrete renderer, shader compiler, material registry, host, or
 transport. Additional Core Domains are imported from generated semantic package
 subpaths and installed explicitly.

@@ -1,0 +1,3 @@
+import { atomicKit } from "../../../../manifest-input.js";
+
+export default atomicKit({ id: "schedule-kit", responsibility: "Advance deterministic repeatable and one-shot elapsed-time schedules without losing residual time.", domainPath: "n:runtime:schedule", apiName: "schedule", requires: ["n:runtime"], provides: ["n:runtime:schedule", "schedule:cycles"], module: "./src/core-domains/runtime/schedule/kits/schedule-kit/index.js", exportName: "createScheduleKit", publicSubpath: "./domains/runtime/schedule", proofReferences: ["src/core-domains/simulation/tests/restored-economy-operations.mjs"] });

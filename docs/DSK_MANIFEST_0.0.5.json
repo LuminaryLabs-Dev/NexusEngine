@@ -5,15 +5,15 @@
   "stability": "stable-candidate",
   "generatedBy": "scripts/generate-dsk-manifest.mjs",
   "registrySchema": "nexusengine.composition-registry/3",
-  "registryHash": "sha256:c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7",
-  "compositionRegistryHash": "sha256:d9b398335cbf1dde7c930c3d25bb2b085e98ed7d393d2e2a31260c47c5a8ae6b",
+  "registryHash": "sha256:1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5",
+  "compositionRegistryHash": "sha256:2540a77cf82f485221e3be9327e718a5a060f18ae383ee9f63ffb148d6d4981a",
   "sources": [
     {
       "registryId": "nexusengine-core",
       "package": "nexusengine",
       "version": "0.0.5",
-      "sourceCommit": "builtin:c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7",
-      "integrity": "sha256:c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7",
+      "sourceCommit": "builtin:1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5",
+      "integrity": "sha256:1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5",
       "status": "available",
       "environments": [
         "browser",
@@ -2465,37 +2465,6 @@
       "requires": [],
       "provides": [
         "n:diagnostics"
-      ],
-      "settingsSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "sourceRegistryId": "nexusengine-core",
-      "metadata": {
-        "core": true
-      }
-    },
-    {
-      "id": "factory-domain",
-      "domainPath": "n:factory",
-      "parentDomainPath": null,
-      "label": "Factory",
-      "status": "stable-candidate",
-      "responsibility": "Resolve production sequences, collect typed outputs and verify replay receipts.",
-      "ownedMeaning": [
-        "Producer contracts and production receipts"
-      ],
-      "forbiddenResponsibilities": [
-        "Execution clocks",
-        "Generator implementations",
-        "Viewer controls"
-      ],
-      "requires": [
-        "n:runtime:data",
-        "n:runtime:sequence"
-      ],
-      "provides": [
-        "n:factory"
       ],
       "settingsSchema": {
         "type": "object",
@@ -5877,9 +5846,7 @@
         "physics line of sight or world state"
       ],
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "provides": [
         "n:render:visibility"
@@ -6060,10 +6027,14 @@
       "parentDomainPath": "n:runtime",
       "label": "Realtime Runtime",
       "status": "stable-candidate",
-      "responsibility": "Own deterministic frame context and realtime phase execution.",
+      "responsibility": "Own event delivery, targeted subscriptions, resource and query surfaces, and deterministic tick ordering.",
       "ownedMeaning": [
+        "event delivery",
         "frame context",
         "phase ordering",
+        "queries",
+        "resources",
+        "subscriptions",
         "tick execution"
       ],
       "forbiddenResponsibilities": [
@@ -6087,42 +6058,9 @@
       }
     },
     {
-      "id": "runtime-sequence-domain",
-      "domainPath": "n:runtime:sequence",
+      "id": "runtime-schedule-domain",
+      "domainPath": "n:runtime:schedule",
       "parentDomainPath": "n:runtime",
-      "label": "Runtime Sequence",
-      "status": "stable-candidate",
-      "responsibility": "Own deterministic sequence nodes, ordered execution, and frame-driven sequence state.",
-      "ownedMeaning": [
-        "sequence nodes",
-        "sequence ordering",
-        "sequence receipts",
-        "sequence state"
-      ],
-      "forbiddenResponsibilities": [
-        "authored story",
-        "game missions",
-        "renderer timelines"
-      ],
-      "requires": [
-        "n:runtime"
-      ],
-      "provides": [
-        "n:runtime:sequence"
-      ],
-      "settingsSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "sourceRegistryId": "nexusengine-core",
-      "metadata": {
-        "core": true
-      }
-    },
-    {
-      "id": "runtime-sequence-schedule-domain",
-      "domainPath": "n:runtime:sequence:schedule",
-      "parentDomainPath": "n:runtime:sequence",
       "label": "Runtime Schedule",
       "status": "stable-candidate",
       "responsibility": "Own deterministic elapsed-time schedules and occurrence records.",
@@ -6137,10 +6075,42 @@
         "wall-clock access"
       ],
       "requires": [
-        "n:runtime:sequence"
+        "n:runtime"
       ],
       "provides": [
-        "n:runtime:sequence:schedule"
+        "n:runtime:schedule"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
+      "id": "runtime-sequence-domain",
+      "domainPath": "n:runtime:sequence",
+      "parentDomainPath": "n:runtime",
+      "label": "Runtime Sequence",
+      "status": "stable-candidate",
+      "responsibility": "Coordinate optional typed operations, nested flow and reproducible execution.",
+      "ownedMeaning": [
+        "sequence ordering",
+        "sequence receipts",
+        "sequence state"
+      ],
+      "forbiddenResponsibilities": [
+        "authored story",
+        "game missions",
+        "renderer timelines"
+      ],
+      "requires": [
+        "n:runtime"
+      ],
+      "provides": [
+        "n:runtime:sequence"
       ],
       "settingsSchema": {
         "type": "object",
@@ -8143,7 +8113,7 @@
       "parentDomainPath": "n:xr",
       "label": "xrRig",
       "status": "stable-candidate",
-      "responsibility": "Track head, hands, body, origin and movement intent in a shared rig.",
+      "responsibility": "Track poses and movement, and deliver normalized input to Interaction.",
       "ownedMeaning": [
         "xrRig"
       ],
@@ -20265,8 +20235,7 @@
       "apiName": "physicsContactImpulse",
       "apiVisibility": "public",
       "requires": [
-        "n:physics",
-        "physics:collision-detection-result"
+        "n:physics"
       ],
       "provides": [
         "physics:contact-impulse"
@@ -20417,8 +20386,7 @@
       "apiName": "physicsContactNormal",
       "apiVisibility": "public",
       "requires": [
-        "n:physics",
-        "physics:collision-detection-result"
+        "n:physics"
       ],
       "provides": [
         "physics:contact-normal"
@@ -20646,8 +20614,7 @@
       "apiName": "physicsContactPoint",
       "apiVisibility": "public",
       "requires": [
-        "n:physics",
-        "physics:collision-detection-result"
+        "n:physics"
       ],
       "provides": [
         "physics:contact-point"
@@ -23441,9 +23408,7 @@
       "apiName": "renderDistanceCulling",
       "apiVisibility": "public",
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "provides": [
         "render:distance-culling"
@@ -24482,81 +24447,6 @@
             },
             {
               "id": "facility-operations-kit-installed-consumer",
-              "description": "Installed Domain composition fixture.",
-              "schema": null,
-              "deterministic": true
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "factory-kit",
-      "version": "0.1.0",
-      "status": "stable-candidate",
-      "kind": "domain-service-kit",
-      "responsibility": "Resolve production sequences, collect typed outputs and verify replay receipts.",
-      "domainPath": "n:factory",
-      "parentDomainPath": null,
-      "apiName": "factory",
-      "apiVisibility": "public",
-      "requires": [
-        "n:runtime:data",
-        "n:runtime:sequence"
-      ],
-      "provides": [
-        "n:factory"
-      ],
-      "composes": [],
-      "defaults": {},
-      "settingsSchema": {
-        "type": "object",
-        "additionalProperties": true
-      },
-      "source": {
-        "registryId": "nexusengine-core",
-        "subpath": "./domains/factory/producer",
-        "exportName": "createFactoryKit",
-        "environments": [
-          "browser",
-          "node",
-          "worker"
-        ],
-        "permissions": [],
-        "installable": true
-      },
-      "metadata": {
-        "core": true,
-        "determinism": "deterministic",
-        "idempotency": {
-          "key": "kit-id-and-manifest-content",
-          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
-        },
-        "reset": {
-          "supported": true,
-          "semantics": "Restore the configured baseline without duplicate state or systems."
-        },
-        "snapshot": {
-          "supported": true,
-          "schema": {
-            "type": "object",
-            "additionalProperties": true
-          }
-        },
-        "proof": {
-          "status": "proven",
-          "references": [
-            "tests/sequence-production.mjs"
-          ],
-          "consumers": [
-            {
-              "id": "factory-kit-direct-consumer",
-              "description": "Direct API contract fixture.",
-              "schema": null,
-              "deterministic": true
-            },
-            {
-              "id": "factory-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true
@@ -26043,9 +25933,7 @@
       "apiName": "renderFrustumCulling",
       "apiVisibility": "public",
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "provides": [
         "render:frustum-culling"
@@ -26696,7 +26584,8 @@
         "proof": {
           "status": "proven",
           "references": [
-            "tests/core-domains/core-xr-rig.mjs"
+            "tests/core-domains/core-xr-rig.mjs",
+            "tests/sequence-production.mjs"
           ],
           "consumers": [
             {
@@ -27259,9 +27148,7 @@
       "apiName": "renderImpostorSelection",
       "apiVisibility": "public",
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "provides": [
         "render:impostor-selection"
@@ -29219,9 +29106,7 @@
       "apiName": "renderLayerCulling",
       "apiVisibility": "public",
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "provides": [
         "render:layer-culling"
@@ -30120,9 +30005,7 @@
       "apiName": "renderLodSelection",
       "apiVisibility": "public",
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "provides": [
         "render:lod-selection"
@@ -33856,9 +33739,7 @@
       "apiName": "renderOcclusionCulling",
       "apiVisibility": "public",
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "provides": [
         "render:occlusion-culling"
@@ -34277,7 +34158,8 @@
         "proof": {
           "status": "proven",
           "references": [
-            "tests/core-domains/core-xr-rig.mjs"
+            "tests/core-domains/core-xr-rig.mjs",
+            "tests/sequence-production.mjs"
           ],
           "consumers": [
             {
@@ -38958,9 +38840,7 @@
       "apiName": "renderPortalCulling",
       "apiVisibility": "public",
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "provides": [
         "render:portal-culling"
@@ -40158,7 +40038,7 @@
       "version": "0.0.4",
       "status": "stable-candidate",
       "kind": "domain-service-kit",
-      "responsibility": "Create deterministic realtime frame context and phase execution.",
+      "responsibility": "Deliver events and provide realtime surfaces, frame context and phase execution.",
       "domainPath": "n:runtime:realtime",
       "parentDomainPath": "n:runtime",
       "apiName": "realtime",
@@ -40212,7 +40092,8 @@
           "status": "proven",
           "references": [
             "tests/domain-service-kit-smoke.mjs",
-            "tests/realtime-core-tick-contract-smoke.mjs"
+            "tests/realtime-core-tick-contract-smoke.mjs",
+            "tests/sequence-production.mjs"
           ],
           "consumers": [
             {
@@ -43532,9 +43413,7 @@
       "apiName": "renderVisibilityQuery",
       "apiVisibility": "public",
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "provides": [
         "n:render:visibility",
@@ -45172,7 +45051,8 @@
           "status": "proven",
           "references": [
             "tests/domain-service-kit-smoke.mjs",
-            "tests/realtime-core-tick-contract-smoke.mjs"
+            "tests/realtime-core-tick-contract-smoke.mjs",
+            "tests/sequence-production.mjs"
           ],
           "consumers": [
             {
@@ -45196,7 +45076,7 @@
       "version": "0.0.4",
       "status": "stable-candidate",
       "kind": "domain-service-kit",
-      "responsibility": "Install deterministic sequence node definitions and execution state.",
+      "responsibility": "Lint and execute typed compositions with optional recording and verified replay.",
       "domainPath": "n:runtime:sequence",
       "parentDomainPath": "n:runtime",
       "apiName": "sequence",
@@ -45206,8 +45086,7 @@
       ],
       "provides": [
         "n:runtime:sequence",
-        "sequence:execution",
-        "sequence:nodes"
+        "sequence:execution"
       ],
       "composes": [],
       "defaults": {},
@@ -45249,7 +45128,8 @@
           "status": "proven",
           "references": [
             "tests/sequence-node-kit-deploy-smoke.mjs",
-            "tests/sequence-node-runtime-smoke.mjs"
+            "tests/sequence-node-runtime-smoke.mjs",
+            "tests/sequence-production.mjs"
           ],
           "consumers": [
             {
@@ -46038,16 +45918,16 @@
       "status": "stable-candidate",
       "kind": "domain-service-kit",
       "responsibility": "Advance deterministic repeatable and one-shot elapsed-time schedules without losing residual time.",
-      "domainPath": "n:runtime:sequence:schedule",
-      "parentDomainPath": "n:runtime:sequence",
+      "domainPath": "n:runtime:schedule",
+      "parentDomainPath": "n:runtime",
       "apiName": "schedule",
       "apiVisibility": "public",
       "requires": [
-        "n:runtime:sequence"
+        "n:runtime"
       ],
       "provides": [
-        "n:runtime:sequence:schedule",
-        "sequence:schedule"
+        "n:runtime:schedule",
+        "schedule:cycles"
       ],
       "composes": [],
       "defaults": {},
@@ -46057,7 +45937,7 @@
       },
       "source": {
         "registryId": "nexusengine-core",
-        "subpath": "./domains/runtime/sequence/schedule",
+        "subpath": "./domains/runtime/schedule",
         "exportName": "createScheduleKit",
         "environments": [
           "browser",
@@ -55576,9 +55456,7 @@
       "apiName": "renderVisibilityCache",
       "apiVisibility": "public",
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "provides": [
         "render:visibility-cache"
@@ -56450,7 +56328,8 @@
         "proof": {
           "status": "proven",
           "references": [
-            "tests/core-domains/core-xr-rig.mjs"
+            "tests/core-domains/core-xr-rig.mjs",
+            "tests/sequence-production.mjs"
           ],
           "consumers": [
             {
@@ -57461,7 +57340,7 @@
       "version": "0.1.0",
       "status": "stable-candidate",
       "kind": "domain-service-kit",
-      "responsibility": "Track head, hands, body, origin and movement intent in a shared rig.",
+      "responsibility": "Track poses and movement, and deliver normalized input to Interaction.",
       "domainPath": "n:xr:rig",
       "parentDomainPath": "n:xr",
       "apiName": "xrRig",
@@ -57509,7 +57388,8 @@
         "proof": {
           "status": "proven",
           "references": [
-            "tests/core-domains/core-xr-rig.mjs"
+            "tests/core-domains/core-xr-rig.mjs",
+            "tests/sequence-production.mjs"
           ],
           "consumers": [
             {

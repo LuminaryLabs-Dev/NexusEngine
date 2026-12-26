@@ -165,7 +165,7 @@
     {
       "sourcePath": "src/schedule-kit.js", "sourceSha256": "5f5b0c2af888fa1db633627ce04bcf5d742357f9a4e693fc9ac644d8d7058dbc", "lineage": ["K", "S", "X"], "disposition": "core-restored", "status": "implemented-and-proven",
       "old": { "factories": ["createScheduleKit"], "helpers": [], "resources": ["ScheduleState"], "events": ["ScheduleCycle"], "engineApis": ["engine.schedule"] },
-      "newAtoms": [{ "kitId": "schedule-kit", "domainPath": "n:runtime:sequence:schedule", "packageSubpath": "nexusengine/domains/runtime/sequence/schedule", "factory": "createScheduleKit", "engineApi": "engine.n.schedule", "sourceModule": "src/core-domains/runtime/sequence/schedule/kits/schedule-kit/index.js" }],
+      "newAtoms": [{ "kitId": "schedule-kit", "domainPath": "n:runtime:schedule", "packageSubpath": "nexusengine/domains/runtime/schedule", "factory": "createScheduleKit", "engineApi": "engine.n.schedule", "sourceModule": "src/core-domains/runtime/schedule/kits/schedule-kit/index.js" }],
       "knownHistoricalDefects": ["Non-finite time scales were accepted.", "Large deltas lost cycles or residual time."],
       "configurationTransformation": "Use finite cycle intervals, firstAt, repeat, active, and time scale fields.", "snapshotTransformation": "Map elapsed time, scale, and nextAt; one-shot completion uses active false and nextAt null instead of Infinity.", "eventTransformation": "advance() returns every occurrence crossed by the delta in deterministic order.",
       "requiredAdapters": [], "proofReferences": ["src/core-domains/simulation/tests/restored-economy-operations.mjs"], "newApiExample": "engine.n.schedule.advance({ operationId: \"schedule:step:1\", delta })", "consumerMigrationStatus": "not-started-outside-restoration-wave"

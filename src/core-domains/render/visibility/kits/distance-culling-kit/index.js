@@ -5,5 +5,7 @@ import { distanceCulling } from "../../visibility.js";
 const manifest = RENDER_VISIBILITY_KIT_MANIFESTS.find(entry => entry.id === "distance-culling-kit");
 
 export function createDistanceCullingKit(config = {}) {
-  return createPureOperationKit(manifest, { evaluate: distanceCulling }, config);
+  return createPureOperationKit(manifest, { evaluate: distanceCulling }, config, [
+    { id: "render.distanceVisible", method: "evaluate", inputs: { bounds: "object", eye: "vector3", maxDistance: "number" }, output: "visible", type: "boolean" },
+  ]);
 }

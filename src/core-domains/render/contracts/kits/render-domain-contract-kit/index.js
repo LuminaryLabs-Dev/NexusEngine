@@ -7,6 +7,13 @@ export function createRenderDomainContractKit(config = {}) {
   return createDomainKit({
     ...config,
     manifestId: "render-domain-contract-kit",
+    operations: [{
+      id: "effects.play", version: "1", usesEffects: true,
+      inputs: { target: "object", effect: "object" }, outputs: { result: "object" },
+      async execute({ target, effect }, run) {
+        return { result: await run.play(effect, target) };
+      },
+    }, ...(config.operations ?? [])],
     id: config.id ?? "render-domain-contract-kit",
     domain: "render-contract",
     domainPath: "n:render",

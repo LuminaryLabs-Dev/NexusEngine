@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import {
   assertBufferRange,
@@ -14,11 +15,6 @@ import {
   normalizeBufferUpdateRequestCommand
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render Buffer Resource requires public capability ${name}.`);
-  return api;
-}
 
 function assertReceiptMatchesUpdate(receipt, update) {
   for (const field of ["updateId", "identityId", "submissionId", "contentId", "offsetBytes", "sizeBytes"]) {
@@ -57,9 +53,9 @@ export function createBufferResourceKit(config = {}) {
       updateRevision: 0
     },
     createApi({ baseApi, engine }) {
-      const identities = () => requiredApi(engine, "renderResourceIdentities");
-      const lifecycle = () => requiredApi(engine, "renderResourceLifecycle");
-      const queues = () => requiredApi(engine, "renderDeviceQueues");
+      const identities = () => requireCapability(engine, "renderResourceIdentities", "Render Buffer Resource requires");
+      const lifecycle = () => requireCapability(engine, "renderResourceLifecycle", "Render Buffer Resource requires");
+      const queues = () => requireCapability(engine, "renderDeviceQueues", "Render Buffer Resource requires");
 
       function get(identityId) {
         return baseApi.getState().buffers[String(identityId)] ?? null;

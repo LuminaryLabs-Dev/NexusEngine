@@ -1,0 +1,3 @@
+import { domainNode } from "../../manifest-input.js";
+
+export default domainNode({ id: "runtime-schedule-domain", domainPath: "n:runtime:schedule", parentDomainPath: "n:runtime", label: "Runtime Schedule", responsibility: "Own deterministic elapsed-time schedules and occurrence records.", owns: ["schedule elapsed time", "cycle state", "occurrence records"], forbiddenResponsibilities: ["authored story", "facility output", "wall-clock access"], requires: ["n:runtime"], provides: ["n:runtime:schedule", "schedule:cycles"], proofReferences: ["src/core-domains/simulation/tests/restored-economy-operations.mjs"] });

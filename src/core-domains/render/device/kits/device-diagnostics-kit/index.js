@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import { canonicalDeviceValue } from "../../device-contracts.js";
 import {
@@ -6,11 +7,6 @@ import {
   normalizeDiagnosticsSnapshot
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render device diagnostics requires public capability ${name}.`);
-  return api;
-}
 
 export function createDeviceDiagnosticsKit(config = {}) {
   return createDomainKit({
@@ -39,11 +35,11 @@ export function createDeviceDiagnosticsKit(config = {}) {
         getContract: deviceDiagnosticsContract,
         getReport(input = {}) {
           const query = normalizeDiagnosticsQuery(input);
-          const capabilities = requiredApi(engine, "renderDeviceCapabilities");
-          const memory = requiredApi(engine, "renderDeviceMemory");
-          const queues = requiredApi(engine, "renderDeviceQueues");
-          const lifecycle = requiredApi(engine, "renderDeviceLifecycle");
-          const loss = requiredApi(engine, "renderDeviceLoss");
+          const capabilities = requireCapability(engine, "renderDeviceCapabilities", "Render device diagnostics requires");
+          const memory = requireCapability(engine, "renderDeviceMemory", "Render device diagnostics requires");
+          const queues = requireCapability(engine, "renderDeviceQueues", "Render device diagnostics requires");
+          const lifecycle = requireCapability(engine, "renderDeviceLifecycle", "Render device diagnostics requires");
+          const loss = requireCapability(engine, "renderDeviceLoss", "Render device diagnostics requires");
           const capabilityRecords = query.capabilityId
             ? [capabilities.getCapability(query.capabilityId)].filter(Boolean)
             : capabilities.listCapabilities();

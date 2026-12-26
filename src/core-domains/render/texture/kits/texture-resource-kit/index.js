@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import {
   assertTextureFormatCompatibility,
@@ -10,11 +11,6 @@ import {
   textureResourceContract
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render Texture Resource requires public capability ${name}.`);
-  return api;
-}
 
 export function createTextureResourceKit(config = {}) {
   return createDomainKit({
@@ -32,9 +28,9 @@ export function createTextureResourceKit(config = {}) {
     doesNotOwn: ["source images or decoding", "Render Resource identity or lifecycle", "GPU handles", "provider allocation or upload", "material meaning", "attachment execution"],
     initialState: { textures: {}, textureOrder: [], textureRevision: 0 },
     createApi({ baseApi, engine }) {
-      const identities = () => requiredApi(engine, "renderResourceIdentities");
-      const lifecycle = () => requiredApi(engine, "renderResourceLifecycle");
-      const formats = () => requiredApi(engine, "renderTextureFormats");
+      const identities = () => requireCapability(engine, "renderResourceIdentities", "Render Texture Resource requires");
+      const lifecycle = () => requireCapability(engine, "renderResourceLifecycle", "Render Texture Resource requires");
+      const formats = () => requireCapability(engine, "renderTextureFormats", "Render Texture Resource requires");
 
       function get(identityId) {
         return baseApi.getState().textures[String(identityId)] ?? null;

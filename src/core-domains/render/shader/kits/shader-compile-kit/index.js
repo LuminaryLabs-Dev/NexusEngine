@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import { sha256Integrity } from "../../../../../foundation/sha256.js";
 import {
@@ -10,11 +11,6 @@ import {
   shaderCompileContract
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render Shader Compile requires public capability ${name}.`);
-  return api;
-}
 
 function unique(values) {
   return [...new Set(values)].sort();
@@ -47,15 +43,15 @@ export function createShaderCompileKit(config = {}) {
     doesNotOwn: ["compiler execution", "source parsing", "binary artifacts", "GPU programs", "repair policy"],
     initialState: { compiles: {}, compileOrder: [], compileRevision: 0 },
     createApi({ baseApi, engine }) {
-      const languages = () => requiredApi(engine, "renderShaderLanguages");
-      const sources = () => requiredApi(engine, "renderShaderSources");
-      const includes = () => requiredApi(engine, "renderShaderIncludes");
-      const modules = () => requiredApi(engine, "renderShaderModules");
-      const programs = () => requiredApi(engine, "renderShaderPrograms");
-      const variants = () => requiredApi(engine, "renderShaderVariants");
-      const errors = () => requiredApi(engine, "renderShaderErrors");
-      const capabilities = () => requiredApi(engine, "renderDeviceCapabilities");
-      const queues = () => requiredApi(engine, "renderDeviceQueues");
+      const languages = () => requireCapability(engine, "renderShaderLanguages", "Render Shader Compile requires");
+      const sources = () => requireCapability(engine, "renderShaderSources", "Render Shader Compile requires");
+      const includes = () => requireCapability(engine, "renderShaderIncludes", "Render Shader Compile requires");
+      const modules = () => requireCapability(engine, "renderShaderModules", "Render Shader Compile requires");
+      const programs = () => requireCapability(engine, "renderShaderPrograms", "Render Shader Compile requires");
+      const variants = () => requireCapability(engine, "renderShaderVariants", "Render Shader Compile requires");
+      const errors = () => requireCapability(engine, "renderShaderErrors", "Render Shader Compile requires");
+      const capabilities = () => requireCapability(engine, "renderDeviceCapabilities", "Render Shader Compile requires");
+      const queues = () => requireCapability(engine, "renderDeviceQueues", "Render Shader Compile requires");
 
       function get(compileId) {
         return baseApi.getState().compiles[String(compileId)] ?? null;

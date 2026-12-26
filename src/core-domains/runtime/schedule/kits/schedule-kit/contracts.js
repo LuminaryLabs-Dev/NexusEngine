@@ -1,5 +1,5 @@
-import { finite } from "../../../../../../foundation/contract-fields.js";
-import { cloneSerializableState } from "../../../../../../foundation/serializable-state.js";
+import { finite } from "../../../../../foundation/contract-fields.js";
+import { cloneSerializableState } from "../../../../../foundation/serializable-state.js";
 
 function normalizeCycle(cycle = {}, index = 0) {
   const id = String(cycle.id ?? `cycle-${index + 1}`);

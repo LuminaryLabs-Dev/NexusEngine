@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:xr`
 - Status: `stable-candidate`
-- Registry SHA-256: `7a5e8a488d40e17cc1b7372cbedcb9ced1dbd8021a640c2df7e8e8b444af2a13`
+- Registry SHA-256: `90f1972034e0f819b4f210e0a4b2848f95946e295311fbc79247677db211e9dc`
 - Public entry: `nexusengine/domains/xr`
 
 ## Responsibility
@@ -28,7 +28,7 @@ Normalize tracked player state and device samples for optional immersive and fla
 
 | Path | Responsibility |
 | --- | --- |
-| `n:xr:rig` | Track head, hands, body, origin and movement intent in a shared rig. |
+| `n:xr:rig` | Track poses and movement, and deliver normalized input to Interaction. |
 | `n:xr:hand-input-adapter` | Normalize desktop, gamepad, touch and simulated input. |
 | `n:xr:webxr-hand-adapter-dsk` | Sample WebXR controllers, joints and haptic requests. |
 | `n:xr:openxr-hand-adapter-dsk` | Normalize located OpenXR poses from a native host. |
@@ -37,7 +37,7 @@ Normalize tracked player state and device samples for optional immersive and fla
 
 | Kit | Import | Responsibility |
 | --- | --- | --- |
-| `xr-rig-kit` | `nexusengine/domains/xr/rig` | Track head, hands, body, origin and movement intent in a shared rig. |
+| `xr-rig-kit` | `nexusengine/domains/xr/rig` | Track poses and movement, and deliver normalized input to Interaction. |
 | `hand-input-adapter-kit` | `nexusengine/domains/xr/hand-input-adapter` | Normalize desktop, gamepad, touch and simulated input. |
 | `webxr-hand-adapter-dsk` | `nexusengine/domains/xr/webxr-hand-adapter-dsk` | Sample WebXR controllers, joints and haptic requests. |
 | `openxr-hand-adapter-dsk` | `nexusengine/domains/xr/openxr-hand-adapter-dsk` | Normalize located OpenXR poses from a native host. |

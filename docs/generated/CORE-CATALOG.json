@@ -8455,100 +8455,6 @@
       ]
     },
     {
-      "domainPath": "n:factory",
-      "forbiddenResponsibilities": [
-        "Execution clocks",
-        "Generator implementations",
-        "Viewer controls"
-      ],
-      "id": "factory-domain",
-      "inputs": [
-        {
-          "description": "Factory required capability.",
-          "deterministic": true,
-          "id": "n:runtime:sequence",
-          "schema": null
-        },
-        {
-          "description": "Factory required capability.",
-          "deterministic": true,
-          "id": "n:runtime:data",
-          "schema": null
-        }
-      ],
-      "label": "Factory",
-      "lifecycle": {
-        "duplicateInstall": "Return the installed Factory API without duplicate state or systems.",
-        "install": "Create one Factory state owner and public API.",
-        "replay": "Reapply equivalent Factory inputs deterministically.",
-        "reset": "Restore the configured Factory baseline.",
-        "snapshot": "Serialize Factory state and descriptors."
-      },
-      "optionalDependencies": [],
-      "outputs": [
-        {
-          "description": "Factory provided capability.",
-          "deterministic": true,
-          "id": "n:factory",
-          "schema": null
-        }
-      ],
-      "ownedMeaning": [
-        "Producer contracts and production receipts"
-      ],
-      "ownedState": [
-        {
-          "description": "Serializable Factory state and registry records.",
-          "id": "factory-domain-state",
-          "owner": "factory-domain",
-          "persistence": "snapshot",
-          "schema": {
-            "additionalProperties": true,
-            "type": "object"
-          }
-        }
-      ],
-      "parentDomainPath": null,
-      "proof": {
-        "consumers": [
-          {
-            "description": "Direct Factory contract fixture.",
-            "deterministic": true,
-            "id": "factory-domain-direct-consumer",
-            "schema": null
-          },
-          {
-            "description": "Installed Factory composition fixture.",
-            "deterministic": true,
-            "id": "factory-domain-installed-consumer",
-            "schema": null
-          }
-        ],
-        "references": [
-          "tests/sequence-production.mjs"
-        ],
-        "status": "proven"
-      },
-      "requires": [
-        "n:runtime:data",
-        "n:runtime:sequence"
-      ],
-      "responsibility": "Resolve production sequences, collect typed outputs and verify replay receipts.",
-      "settingsSchema": {
-        "additionalProperties": true,
-        "type": "object"
-      },
-      "status": "stable-candidate",
-      "systems": [
-        {
-          "description": "Install, validate, snapshot, reset, and replay Factory behavior.",
-          "deterministic": true,
-          "id": "n:factory:lifecycle",
-          "schema": null
-        }
-      ]
-    },
-    {
       "domainPath": "n:harness",
       "forbiddenResponsibilities": [
         "agent continuation",
@@ -19967,18 +19873,6 @@
           "deterministic": true,
           "id": "n:render",
           "schema": null
-        },
-        {
-          "description": "Render Visibility required capability.",
-          "deterministic": true,
-          "id": "render:scene-instance",
-          "schema": null
-        },
-        {
-          "description": "Render Visibility required capability.",
-          "deterministic": true,
-          "id": "render:camera-view",
-          "schema": null
         }
       ],
       "label": "Render Visibility",
@@ -20089,9 +19983,7 @@
         "status": "proven"
       },
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "responsibility": "Determine multi-view visibility and detail.",
       "settingsSchema": {
@@ -20641,7 +20533,8 @@
         ],
         "references": [
           "tests/domain-service-kit-smoke.mjs",
-          "tests/realtime-core-tick-contract-smoke.mjs"
+          "tests/realtime-core-tick-contract-smoke.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
@@ -20713,8 +20606,12 @@
         }
       ],
       "ownedMeaning": [
+        "event delivery",
         "frame context",
         "phase ordering",
+        "queries",
+        "resources",
+        "subscriptions",
         "tick execution"
       ],
       "ownedState": [
@@ -20747,14 +20644,15 @@
         ],
         "references": [
           "tests/domain-service-kit-smoke.mjs",
-          "tests/realtime-core-tick-contract-smoke.mjs"
+          "tests/realtime-core-tick-contract-smoke.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
       "requires": [
         "n:runtime"
       ],
-      "responsibility": "Own deterministic frame context and realtime phase execution.",
+      "responsibility": "Own event delivery, targeted subscriptions, resource and query surfaces, and deterministic tick ordering.",
       "settingsSchema": {
         "additionalProperties": true,
         "type": "object"
@@ -21130,18 +21028,11 @@
         {
           "description": "Runtime Sequence provided capability.",
           "deterministic": true,
-          "id": "sequence:nodes",
-          "schema": null
-        },
-        {
-          "description": "Runtime Sequence provided capability.",
-          "deterministic": true,
           "id": "sequence:execution",
           "schema": null
         }
       ],
       "ownedMeaning": [
-        "sequence nodes",
         "sequence ordering",
         "sequence receipts",
         "sequence state"
@@ -21176,14 +21067,15 @@
         ],
         "references": [
           "tests/sequence-node-kit-deploy-smoke.mjs",
-          "tests/sequence-node-runtime-smoke.mjs"
+          "tests/sequence-node-runtime-smoke.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
       "requires": [
         "n:runtime"
       ],
-      "responsibility": "Own deterministic sequence nodes, ordered execution, and frame-driven sequence state.",
+      "responsibility": "Coordinate optional typed operations, nested flow and reproducible execution.",
       "settingsSchema": {
         "additionalProperties": true,
         "type": "object"
@@ -21311,18 +21203,18 @@
       ]
     },
     {
-      "domainPath": "n:runtime:sequence:schedule",
+      "domainPath": "n:runtime:schedule",
       "forbiddenResponsibilities": [
         "authored story",
         "facility output",
         "wall-clock access"
       ],
-      "id": "runtime-sequence-schedule-domain",
+      "id": "runtime-schedule-domain",
       "inputs": [
         {
           "description": "Runtime Schedule required capability.",
           "deterministic": true,
-          "id": "n:runtime:sequence",
+          "id": "n:runtime",
           "schema": null
         }
       ],
@@ -21339,13 +21231,13 @@
         {
           "description": "Runtime Schedule provided capability.",
           "deterministic": true,
-          "id": "n:runtime:sequence:schedule",
+          "id": "n:runtime:schedule",
           "schema": null
         },
         {
           "description": "Runtime Schedule provided capability.",
           "deterministic": true,
-          "id": "sequence:schedule",
+          "id": "schedule:cycles",
           "schema": null
         }
       ],
@@ -21357,8 +21249,8 @@
       "ownedState": [
         {
           "description": "Serializable Runtime Schedule state and registry records.",
-          "id": "runtime-sequence-schedule-domain-state",
-          "owner": "runtime-sequence-schedule-domain",
+          "id": "runtime-schedule-domain-state",
+          "owner": "runtime-schedule-domain",
           "persistence": "snapshot",
           "schema": {
             "additionalProperties": true,
@@ -21366,19 +21258,19 @@
           }
         }
       ],
-      "parentDomainPath": "n:runtime:sequence",
+      "parentDomainPath": "n:runtime",
       "proof": {
         "consumers": [
           {
             "description": "Direct Runtime Schedule contract fixture.",
             "deterministic": true,
-            "id": "runtime-sequence-schedule-domain-direct-consumer",
+            "id": "runtime-schedule-domain-direct-consumer",
             "schema": null
           },
           {
             "description": "Installed Runtime Schedule composition fixture.",
             "deterministic": true,
-            "id": "runtime-sequence-schedule-domain-installed-consumer",
+            "id": "runtime-schedule-domain-installed-consumer",
             "schema": null
           }
         ],
@@ -21388,7 +21280,7 @@
         "status": "proven"
       },
       "requires": [
-        "n:runtime:sequence"
+        "n:runtime"
       ],
       "responsibility": "Own deterministic elapsed-time schedules and occurrence records.",
       "settingsSchema": {
@@ -21400,7 +21292,7 @@
         {
           "description": "Install, validate, snapshot, reset, and replay Runtime Schedule behavior.",
           "deterministic": true,
-          "id": "n:runtime:sequence:schedule:lifecycle",
+          "id": "n:runtime:schedule:lifecycle",
           "schema": null
         }
       ]
@@ -26352,7 +26244,8 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-xr-rig.mjs"
+          "tests/core-domains/core-xr-rig.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
@@ -26431,12 +26324,13 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-xr-rig.mjs"
+          "tests/core-domains/core-xr-rig.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
       "requires": [],
-      "responsibility": "Track head, hands, body, origin and movement intent in a shared rig.",
+      "responsibility": "Track poses and movement, and deliver normalized input to Interaction.",
       "settingsSchema": {
         "additionalProperties": true,
         "type": "object"
@@ -26510,7 +26404,8 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-xr-rig.mjs"
+          "tests/core-domains/core-xr-rig.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
@@ -26589,7 +26484,8 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-xr-rig.mjs"
+          "tests/core-domains/core-xr-rig.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
@@ -26668,7 +26564,8 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-xr-rig.mjs"
+          "tests/core-domains/core-xr-rig.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
@@ -36067,77 +35964,6 @@
       },
       "status": "stable-candidate",
       "version": "0.0.4"
-    },
-    {
-      "apiName": "factory",
-      "atomic": true,
-      "composes": [],
-      "determinism": "deterministic",
-      "domainPath": "n:factory",
-      "environments": [
-        "browser",
-        "node",
-        "worker"
-      ],
-      "id": "factory-kit",
-      "idempotency": {
-        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
-        "key": "kit-id-and-manifest-content"
-      },
-      "kind": "domain-service-kit",
-      "parentDomainPath": null,
-      "productNeutral": true,
-      "proof": {
-        "consumers": [
-          {
-            "description": "Direct API contract fixture.",
-            "deterministic": true,
-            "id": "factory-kit-direct-consumer",
-            "schema": null
-          },
-          {
-            "description": "Installed Domain composition fixture.",
-            "deterministic": true,
-            "id": "factory-kit-installed-consumer",
-            "schema": null
-          }
-        ],
-        "references": [
-          "tests/sequence-production.mjs"
-        ],
-        "status": "proven"
-      },
-      "provides": [
-        "n:factory"
-      ],
-      "requires": [
-        "n:runtime:data",
-        "n:runtime:sequence"
-      ],
-      "reset": {
-        "semantics": "Restore the configured baseline without duplicate state or systems.",
-        "supported": true
-      },
-      "responsibility": "Resolve production sequences, collect typed outputs and verify replay receipts.",
-      "schema": "nexusengine.atomic-kit-manifest/2",
-      "settingsSchema": {
-        "additionalProperties": true,
-        "type": "object"
-      },
-      "snapshot": {
-        "schema": {
-          "additionalProperties": true,
-          "type": "object"
-        },
-        "supported": true
-      },
-      "source": {
-        "exportName": "createFactoryKit",
-        "module": "./src/core-domains/factory/kits/factory-kit/index.js",
-        "publicSubpath": "./domains/factory/producer"
-      },
-      "status": "stable-candidate",
-      "version": "0.1.0"
     },
     {
       "apiName": "routing",
@@ -47963,8 +47789,7 @@
         "physics:contact-point"
       ],
       "requires": [
-        "n:physics",
-        "physics:collision-detection-result"
+        "n:physics"
       ],
       "reset": {
         "semantics": "Restore the configured baseline without duplicate state or systems.",
@@ -48035,8 +47860,7 @@
         "physics:contact-normal"
       ],
       "requires": [
-        "n:physics",
-        "physics:collision-detection-result"
+        "n:physics"
       ],
       "reset": {
         "semantics": "Restore the configured baseline without duplicate state or systems.",
@@ -48251,8 +48075,7 @@
         "physics:contact-impulse"
       ],
       "requires": [
-        "n:physics",
-        "physics:collision-detection-result"
+        "n:physics"
       ],
       "reset": {
         "semantics": "Restore the configured baseline without duplicate state or systems.",
@@ -66734,9 +66557,7 @@
         "render:render-visibility-query"
       ],
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "reset": {
         "semantics": "Restore the configured baseline without duplicate state or systems.",
@@ -66806,9 +66627,7 @@
         "render:frustum-culling"
       ],
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "reset": {
         "semantics": "Restore the configured baseline without duplicate state or systems.",
@@ -66878,9 +66697,7 @@
         "render:occlusion-culling"
       ],
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "reset": {
         "semantics": "Restore the configured baseline without duplicate state or systems.",
@@ -66950,9 +66767,7 @@
         "render:portal-culling"
       ],
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "reset": {
         "semantics": "Restore the configured baseline without duplicate state or systems.",
@@ -67022,9 +66837,7 @@
         "render:distance-culling"
       ],
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "reset": {
         "semantics": "Restore the configured baseline without duplicate state or systems.",
@@ -67094,9 +66907,7 @@
         "render:layer-culling"
       ],
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "reset": {
         "semantics": "Restore the configured baseline without duplicate state or systems.",
@@ -67166,9 +66977,7 @@
         "render:lod-selection"
       ],
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "reset": {
         "semantics": "Restore the configured baseline without duplicate state or systems.",
@@ -67238,9 +67047,7 @@
         "render:impostor-selection"
       ],
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "reset": {
         "semantics": "Restore the configured baseline without duplicate state or systems.",
@@ -67310,9 +67117,7 @@
         "render:visibility-cache"
       ],
       "requires": [
-        "n:render",
-        "render:camera-view",
-        "render:scene-instance"
+        "n:render"
       ],
       "reset": {
         "semantics": "Restore the configured baseline without duplicate state or systems.",
@@ -68651,7 +68456,8 @@
         ],
         "references": [
           "tests/domain-service-kit-smoke.mjs",
-          "tests/realtime-core-tick-contract-smoke.mjs"
+          "tests/realtime-core-tick-contract-smoke.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
@@ -68722,7 +68528,8 @@
         ],
         "references": [
           "tests/domain-service-kit-smoke.mjs",
-          "tests/realtime-core-tick-contract-smoke.mjs"
+          "tests/realtime-core-tick-contract-smoke.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
@@ -68739,7 +68546,7 @@
         "semantics": "Restore the configured baseline without duplicate state or systems.",
         "supported": true
       },
-      "responsibility": "Create deterministic realtime frame context and phase execution.",
+      "responsibility": "Deliver events and provide realtime surfaces, frame context and phase execution.",
       "schema": "nexusengine.atomic-kit-manifest/2",
       "settingsSchema": {
         "additionalProperties": true,
@@ -69016,14 +68823,14 @@
         ],
         "references": [
           "tests/sequence-node-kit-deploy-smoke.mjs",
-          "tests/sequence-node-runtime-smoke.mjs"
+          "tests/sequence-node-runtime-smoke.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
       "provides": [
         "n:runtime:sequence",
-        "sequence:execution",
-        "sequence:nodes"
+        "sequence:execution"
       ],
       "requires": [
         "n:runtime"
@@ -69032,7 +68839,7 @@
         "semantics": "Restore the configured baseline without duplicate state or systems.",
         "supported": true
       },
-      "responsibility": "Install deterministic sequence node definitions and execution state.",
+      "responsibility": "Lint and execute typed compositions with optional recording and verified replay.",
       "schema": "nexusengine.atomic-kit-manifest/2",
       "settingsSchema": {
         "additionalProperties": true,
@@ -69132,7 +68939,7 @@
       "atomic": true,
       "composes": [],
       "determinism": "deterministic",
-      "domainPath": "n:runtime:sequence:schedule",
+      "domainPath": "n:runtime:schedule",
       "environments": [
         "browser",
         "node",
@@ -69144,7 +68951,7 @@
         "key": "kit-id-and-manifest-content"
       },
       "kind": "domain-service-kit",
-      "parentDomainPath": "n:runtime:sequence",
+      "parentDomainPath": "n:runtime",
       "productNeutral": true,
       "proof": {
         "consumers": [
@@ -69167,11 +68974,11 @@
         "status": "proven"
       },
       "provides": [
-        "n:runtime:sequence:schedule",
-        "sequence:schedule"
+        "n:runtime:schedule",
+        "schedule:cycles"
       ],
       "requires": [
-        "n:runtime:sequence"
+        "n:runtime"
       ],
       "reset": {
         "semantics": "Restore the configured baseline without duplicate state or systems.",
@@ -69192,8 +68999,8 @@
       },
       "source": {
         "exportName": "createScheduleKit",
-        "module": "./src/core-domains/runtime/sequence/schedule/kits/schedule-kit/index.js",
-        "publicSubpath": "./domains/runtime/sequence/schedule"
+        "module": "./src/core-domains/runtime/schedule/kits/schedule-kit/index.js",
+        "publicSubpath": "./domains/runtime/schedule"
       },
       "status": "stable-candidate",
       "version": "0.0.4"
@@ -73365,7 +73172,8 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-xr-rig.mjs"
+          "tests/core-domains/core-xr-rig.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
@@ -73377,7 +73185,7 @@
         "semantics": "Restore the configured baseline without duplicate state or systems.",
         "supported": true
       },
-      "responsibility": "Track head, hands, body, origin and movement intent in a shared rig.",
+      "responsibility": "Track poses and movement, and deliver normalized input to Interaction.",
       "schema": "nexusengine.atomic-kit-manifest/2",
       "settingsSchema": {
         "additionalProperties": true,
@@ -73433,7 +73241,8 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-xr-rig.mjs"
+          "tests/core-domains/core-xr-rig.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
@@ -73501,7 +73310,8 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-xr-rig.mjs"
+          "tests/core-domains/core-xr-rig.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
@@ -73569,7 +73379,8 @@
           }
         ],
         "references": [
-          "tests/core-domains/core-xr-rig.mjs"
+          "tests/core-domains/core-xr-rig.mjs",
+          "tests/sequence-production.mjs"
         ],
         "status": "proven"
       },
@@ -73764,8 +73575,6 @@
     "./domains/diagnostics/debug": "./src/core-domains/diagnostics/kits/debug-descriptor-kit/index.js",
     "./domains/diagnostics/debug-draw": "./src/core-domains/diagnostics/kits/debug-draw-kit.js",
     "./domains/diagnostics/runtime": "./src/core-domains/diagnostics/kits/diagnostics-kit/index.js",
-    "./domains/factory": "./src/core-domains/factory/index.js",
-    "./domains/factory/producer": "./src/core-domains/factory/kits/factory-kit/index.js",
     "./domains/harness": "./src/core-domains/harness/index.js",
     "./domains/harness/routing": "./src/core-domains/harness/routing/index.js",
     "./domains/host": "./src/core-domains/host/index.js",
@@ -74281,8 +74090,8 @@
     "./domains/runtime/lifecycle": "./src/core-domains/runtime/kits/runtime-lifecycle-kit/index.js",
     "./domains/runtime/persistence": "./src/core-domains/runtime/persistence/kits/persistence-kit/index.js",
     "./domains/runtime/realtime": "./src/core-domains/runtime/realtime/kits/realtime-kit/index.js",
+    "./domains/runtime/schedule": "./src/core-domains/runtime/schedule/kits/schedule-kit/index.js",
     "./domains/runtime/sequence": "./src/core-domains/runtime/sequence/kits/sequence-kit/index.js",
-    "./domains/runtime/sequence/schedule": "./src/core-domains/runtime/sequence/schedule/kits/schedule-kit/index.js",
     "./domains/runtime/startup": "./src/core-domains/runtime/startup/kits/startup-kit/index.js",
     "./domains/runtime/transaction": "./src/core-domains/runtime/transaction/kits/transaction-ledger-kit/index.js",
     "./domains/simulation": "./src/core-domains/simulation/index.js",
@@ -74353,7 +74162,7 @@
     "./domains/xr/rig": "./src/core-domains/xr/kits/xr-rig-kit/index.js",
     "./domains/xr/webxr-hand-adapter-dsk": "./src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js"
   },
-  "registryHash": "c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7",
+  "registryHash": "1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -74634,7 +74443,7 @@
     },
     {
       "path": "src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/index.js",
-      "sha256": "c837de780a764c3fe703af465412e56fafbe56fc097440e31f9ae423364be643"
+      "sha256": "b5d88b0f9aec9db3a6b9143176e60a6b6bd9805c64fa28070910d61ad5f98bc4"
     },
     {
       "path": "src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/kit.manifest.js",
@@ -74646,7 +74455,7 @@
     },
     {
       "path": "src/core-domains/authoring/assembly/services.js",
-      "sha256": "9af2aa3b3bf8275db4db07bad726f85f11597492b5bb07c7727cd8060d0eadd4"
+      "sha256": "8d3aeddc250e64c2421a565398da33694bce73d64090a6797b9ed3aa8beeacf9"
     },
     {
       "path": "src/core-domains/authoring/assembly/subdomain.manifest.js",
@@ -75022,11 +74831,19 @@
     },
     {
       "path": "src/core-domains/authoring/mesh/bevel.js",
-      "sha256": "c441252a5b5dd509de70865806e8c98953bb3cefea39e8576d089345d32806c1"
+      "sha256": "243eaad1ae314e3b8e463444fc0b79fc7d5d3afa26cd4f887a311c0e10abdddc"
+    },
+    {
+      "path": "src/core-domains/authoring/mesh/convex.js",
+      "sha256": "75743cd83d32d060966310a53802e3033ed47bb4a2b3c083bac087b2b69ad902"
     },
     {
       "path": "src/core-domains/authoring/mesh/evaluate.js",
       "sha256": "a680ca8635fef32d5bfb6068d4e4bf849231bcc11fe320c430495514f8af7ac1"
+    },
+    {
+      "path": "src/core-domains/authoring/mesh/fracture.js",
+      "sha256": "f8c04d48f2e0687a7dc275fbbc190565c54563009493ac24b32e6dd09b23973d"
     },
     {
       "path": "src/core-domains/authoring/mesh/geometry.js",
@@ -75042,7 +74859,7 @@
     },
     {
       "path": "src/core-domains/authoring/mesh/kits/authoring-mesh-document-kit/index.js",
-      "sha256": "08993c27be4ffcdee09b5f27a9d87799de25bee623ac17a4d6802fa8084f27bd"
+      "sha256": "fa9ef41d1ae2eec2ca07dcbe83145e0daf7a75c3fb4a6c2d08819a8210ec3cb7"
     },
     {
       "path": "src/core-domains/authoring/mesh/kits/authoring-mesh-document-kit/kit.manifest.js",
@@ -75406,7 +75223,7 @@
     },
     {
       "path": "src/core-domains/authoring/sequence/services.js",
-      "sha256": "998a4cc4856a162e0095a918718ff968770c3f9854e67c5c694da8b834146445"
+      "sha256": "b6768a6e25b2c4086965f097ed9585dae5f96458ae8b337e43ecba3c81ddf9e4"
     },
     {
       "path": "src/core-domains/authoring/sequence/subdomain.manifest.js",
@@ -75678,7 +75495,7 @@
     },
     {
       "path": "src/core-domains/build/atomic-kit.js",
-      "sha256": "268270fda53044368a3f173fadbb6629c490eee0471f644c5811365e5b0061d5"
+      "sha256": "7743ef1d97cf89b4a23a0cd491c8699298202db8477003023edcf7e24498f846"
     },
     {
       "path": "src/core-domains/build/classification/index.js",
@@ -76438,7 +76255,7 @@
     },
     {
       "path": "src/core-domains/build/tests/domain-tree.mjs",
-      "sha256": "8f870300a4d1540148c15acfffbb2172be0317e037f6b2acd4e3765f4ff3a6b6"
+      "sha256": "424eb71eddb0594d48ed5ba68c4ddee2fa32509c18f3a608a30cc1d73cf96592"
     },
     {
       "path": "src/core-domains/build/tests/fixtures/external-project/package-lock.json",
@@ -77066,11 +76883,11 @@
     },
     {
       "path": "src/core-domains/camera/kits/camera-kit/index.js",
-      "sha256": "f614e5bf620a9db4931fb1019e3206e198b399913c937ca3abe412ba85473015"
+      "sha256": "8836560d12ac96d054b9dcd8a53f335f7bcae518fb72531b67246bdbf8b8b09a"
     },
     {
       "path": "src/core-domains/camera/kits/camera-kit/smoothing.js",
-      "sha256": "b842b5329d16a902755a518efb494de0af2f7b788e9157ff7a50fc85de9dd99a"
+      "sha256": "ffd202c5bfcd8fee477b47f9f21edb4f7cfb27be64f310741bab29a008a30d60"
     },
     {
       "path": "src/core-domains/camera/kits/framing-kit/index.js",
@@ -77238,31 +77055,15 @@
     },
     {
       "path": "src/core-domains/diagnostics/kits/diagnostics-kit/index.js",
-      "sha256": "0cd0bcfa3b3aee4fa829cd5f6d0d61548a71aaf92aa4a92bb50d263333915d5d"
+      "sha256": "533abbc0c07b2e05287168c5ded9f2d9ce6dbf32c959cd0c22e330182b3e2356"
     },
     {
       "path": "src/core-domains/domain-kit.js",
-      "sha256": "ae6a83e1577b15a17c1de8921419d6739c232f2e4a93c4f2f90a17da8f3501ab"
+      "sha256": "b25894dfea5f6b2d66183b6a8049b3289c7884e3e80bbfc5e7234f3ccc246661"
     },
     {
       "path": "src/core-domains/domain-manifest.js",
       "sha256": "32d50a9c072c80ad0e9b3ec42fc22eb5f9d7e613e7d695d63eedac4ecef0a9c6"
-    },
-    {
-      "path": "src/core-domains/factory/domain.manifest.js",
-      "sha256": "d0bfc5948871402d2b46282cf1faf1b5c2e8c7281470ac871a0689dc43989169"
-    },
-    {
-      "path": "src/core-domains/factory/index.js",
-      "sha256": "2990907dcf9c1a2a8fba113082e506b915d63f0a3f3729a34e2c366cdd2d70cd"
-    },
-    {
-      "path": "src/core-domains/factory/kits/factory-kit/index.js",
-      "sha256": "ce3a07a37871ec3176b7177f16c01608a77804edc277bfdda576200887c61996"
-    },
-    {
-      "path": "src/core-domains/factory/services.js",
-      "sha256": "c99461a07b65083bc71cd5440f393004eab374b1511aa20258c3a711f7df42cb"
     },
     {
       "path": "src/core-domains/harness/domain.manifest.js",
@@ -77466,7 +77267,7 @@
     },
     {
       "path": "src/core-domains/interaction/kits/interaction-kit/index.js",
-      "sha256": "1d6befaac6d022a373cde959789ec0b3047549000a66e58d5d305db266982f8f"
+      "sha256": "bd00112406e56de3b380091f4db7f79a45e69d4b28d243e427bd091c61aafe8a"
     },
     {
       "path": "src/core-domains/interaction/kits/interaction-kit/interactors.js",
@@ -77610,7 +77411,7 @@
     },
     {
       "path": "src/core-domains/manifest-kit-contract.js",
-      "sha256": "0c782f29fef22de8f8c1bc209ecd6669b09916401573fa1eca5e6fab20f0c216"
+      "sha256": "d0e7141335cfeede5d8d4e4301d8dd9ecd5610caef16ba6c7ccfbaab4bc1cbf0"
     },
     {
       "path": "src/core-domains/material/appearance.js",
@@ -77654,7 +77455,7 @@
     },
     {
       "path": "src/core-domains/material/kits/material-contract-kit/index.js",
-      "sha256": "a8367bf94fc84b1383d4aac389318deb7abfae7a2962f9d9821eef9a0ad8b9dd"
+      "sha256": "d3226a399dd84b267f118416cb4bb648a1e33809190bd7a0e5f9659a79937dd1"
     },
     {
       "path": "src/core-domains/material/kits/material-contract-kit/kit.manifest.js",
@@ -77694,7 +77495,7 @@
     },
     {
       "path": "src/core-domains/material/kits/material-validation-kit/index.js",
-      "sha256": "0060eb6615625859a7ef27b9a8a60d9b71198164bfb4b53b5ac067a68ba42dc3"
+      "sha256": "564b1e552f6646cb3dae639dda014a82f0cc2025cc2a9d10eb2c02a682156ef7"
     },
     {
       "path": "src/core-domains/material/kits/material-validation-kit/kit.manifest.js",
@@ -77746,7 +77547,7 @@
     },
     {
       "path": "src/core-domains/material/material-registry-kit.js",
-      "sha256": "5c55a8134ad000816a04696f2e50cb455ac3c8563cf6c1b90c817781fa83419f"
+      "sha256": "52c60718a73e9875483ac2b040995054654a312f5877ccaf6d956a499fde6db7"
     },
     {
       "path": "src/core-domains/material/procedural.js",
@@ -78070,7 +77871,7 @@
     },
     {
       "path": "src/core-domains/object/vegetation/kits/object-vegetation-kit/contracts.js",
-      "sha256": "bb4cc795596f6ab7e91218bd7efc316d773ab09f358cad9738dc51e1292f7f45"
+      "sha256": "23ab204c012a718776f49e5d98fd70bb87f90515c1df83181043a302b156e1cd"
     },
     {
       "path": "src/core-domains/object/vegetation/kits/object-vegetation-kit/index.js",
@@ -78650,7 +78451,7 @@
     },
     {
       "path": "src/core-domains/physics/contact/contact-manifests.js",
-      "sha256": "92936784f495365380fd908215fd8feff03f8e0a50b4713f6fde91802bed7b52"
+      "sha256": "7cdd4a0bdaf17be9c499dfe98efe95b2f0fcbda1d1dc61b54da5a09a4b89437a"
     },
     {
       "path": "src/core-domains/physics/contact/contacts.js",
@@ -78670,7 +78471,7 @@
     },
     {
       "path": "src/core-domains/physics/contact/kits/contact-impulse-kit/index.js",
-      "sha256": "9aa4f091caa9b263670fe93ecab08f5fe7c204134ae0e682106f2427a55bdee3"
+      "sha256": "10d7cfcffec8f8a2709e286114c840749b900cafe7d3df023646b93cf2b4f9b7"
     },
     {
       "path": "src/core-domains/physics/contact/kits/contact-manifold-kit/index.js",
@@ -78678,7 +78479,7 @@
     },
     {
       "path": "src/core-domains/physics/contact/kits/contact-normal-kit/index.js",
-      "sha256": "528e50c0b6a75bbcef8dd8695ee61addcfb06a73ecfdb5bc3d72ff7f8795724e"
+      "sha256": "8b776b15c8f4ed43418f272e7390bb10ca7f1e7cf5220307c4b0f410ac525186"
     },
     {
       "path": "src/core-domains/physics/contact/kits/contact-pair-kit/index.js",
@@ -78686,11 +78487,11 @@
     },
     {
       "path": "src/core-domains/physics/contact/kits/contact-persistence-kit/index.js",
-      "sha256": "97a990f30027898273b0f24b0c86ea4c612858cbc967d1925980706212b0455a"
+      "sha256": "61d6618e266de88393516397f59990a948354223bb116873837fc13dc2a429fc"
     },
     {
       "path": "src/core-domains/physics/contact/kits/contact-point-kit/index.js",
-      "sha256": "bcf0d963de5bcac70f67dc00494528d1e1c5927a1e90e8e0f7f72da2dd9cb1ca"
+      "sha256": "bc116056b90a2331617c687ec57ae3d3881d4dc5bb6453d6e629c8aace479b6f"
     },
     {
       "path": "src/core-domains/physics/contact/kits/contact-stay-kit/index.js",
@@ -79770,7 +79571,7 @@
     },
     {
       "path": "src/core-domains/physics/world/kits/physics-world-kit/index.js",
-      "sha256": "c97e442349b1730c7103a298ca403c4698ec02fbe27a66725ffcefb4cdb92771"
+      "sha256": "c45d5bbd8e6d74f04b2c67af4cb15a55834e5acc69095e7238b4c595909f190d"
     },
     {
       "path": "src/core-domains/physics/world/kits/physics-world-kit/kit.manifest.js",
@@ -79942,7 +79743,7 @@
     },
     {
       "path": "src/core-domains/pure-operation-kit.js",
-      "sha256": "e3334656ac7e3ed5e939bfff322deb24c7341122db94ed63bfdc2edd390aff06"
+      "sha256": "42e7d3aac651de15548a13883fac8d11ede2d32b7ae3518ad79044c877dafc54"
     },
     {
       "path": "src/core-domains/render/animation/animation-manifests.js",
@@ -80058,7 +79859,7 @@
     },
     {
       "path": "src/core-domains/render/buffer/buffer-registry-kit.js",
-      "sha256": "859bf9cc139533af7e431fc6c12450cbc2f004f4e73c3114ce1c2d60ce219647"
+      "sha256": "64c2f305e3a0bcd738d63f09d695a40177ae21a42961871692bdaea8020e53c8"
     },
     {
       "path": "src/core-domains/render/buffer/index.js",
@@ -80082,7 +79883,7 @@
     },
     {
       "path": "src/core-domains/render/buffer/kits/buffer-resource-kit/index.js",
-      "sha256": "a8c66e99a970ed859493fa16ae41abcc23e39a81ff2b4c365acc2aa6d640e89e"
+      "sha256": "eacc6ea3e08c36620f4ce62a372a68751d501a07d5f985b6d64f037db3ed4e3d"
     },
     {
       "path": "src/core-domains/render/buffer/kits/buffer-resource-kit/kit.manifest.js",
@@ -80214,7 +80015,7 @@
     },
     {
       "path": "src/core-domains/render/contracts/kits/render-domain-contract-kit/index.js",
-      "sha256": "d86d580b2fba43a69d80bc86afd31d8be9fe6c3544bb8ea85425ebd8523463f9"
+      "sha256": "3c6f8c19eb17674d7cb4c8f980719f05a4a54a5302a27b925c7eddab2700b58a"
     },
     {
       "path": "src/core-domains/render/contracts/kits/render-domain-contract-kit/kit.manifest.js",
@@ -80322,7 +80123,7 @@
     },
     {
       "path": "src/core-domains/render/device/kits/device-capability-kit/index.js",
-      "sha256": "a95412f9d761ad0717cb49c46e6725109333ac6bc68fb23797fac0d970142121"
+      "sha256": "561b74abceede85fe0a6c6089718c1fbce6fc880277729c07c5d640f0acacf78"
     },
     {
       "path": "src/core-domains/render/device/kits/device-capability-kit/kit.manifest.js",
@@ -80334,7 +80135,7 @@
     },
     {
       "path": "src/core-domains/render/device/kits/device-diagnostics-kit/index.js",
-      "sha256": "7db8cd4c988606c0af223becd3f7f71b00f01acbcc0d053f1b4c2a69cd8a937e"
+      "sha256": "88cc6529bd02866754549ea996c98ed2d5a3fa4b30874bef037db387d30245e9"
     },
     {
       "path": "src/core-domains/render/device/kits/device-diagnostics-kit/kit.manifest.js",
@@ -80358,7 +80159,7 @@
     },
     {
       "path": "src/core-domains/render/device/kits/device-lifecycle-kit/index.js",
-      "sha256": "1f4ccb79f3d18d0ffde4591d375879cf53195a62a8ae715dd831fd2628e8477d"
+      "sha256": "465661605f1dfc29b3d4638419bcf6dc75ed63823513c787b9f1bd06e5a6dd5f"
     },
     {
       "path": "src/core-domains/render/device/kits/device-lifecycle-kit/kit.manifest.js",
@@ -80382,7 +80183,7 @@
     },
     {
       "path": "src/core-domains/render/device/kits/device-loss-kit/index.js",
-      "sha256": "bedaa3d64b5a2e24d044433e1ad7a13f30671ef0230f4f53e82a79d7d206dbe1"
+      "sha256": "31b1fa8764742283c521a7d642a5572dd6833bfae53dc9a8c32ef2902c798964"
     },
     {
       "path": "src/core-domains/render/device/kits/device-loss-kit/kit.manifest.js",
@@ -80394,7 +80195,7 @@
     },
     {
       "path": "src/core-domains/render/device/kits/device-memory-kit/index.js",
-      "sha256": "658f81f3beca185fd7c184b3644fc7918fe65af4d21ed1fce6d10fc0734e0308"
+      "sha256": "6c77c5f5f217d2452a811c8051008b1ca53b3b7591f5723abfa1e8126da1b4d9"
     },
     {
       "path": "src/core-domains/render/device/kits/device-memory-kit/kit.manifest.js",
@@ -80406,7 +80207,7 @@
     },
     {
       "path": "src/core-domains/render/device/kits/device-queue-kit/index.js",
-      "sha256": "c41b07a26127a08f38a77e2ecd17c6605fdefa7183fb8a2e7e1b5387fcbc268b"
+      "sha256": "5aca1cb25b8c25ed7b8fa5ca1dc55f9862d7ff719435aa28e0e70c6271f8298c"
     },
     {
       "path": "src/core-domains/render/device/kits/device-queue-kit/kit.manifest.js",
@@ -81026,7 +80827,7 @@
     },
     {
       "path": "src/core-domains/render/resource/kits/resource-budget-kit/index.js",
-      "sha256": "afc042c85ac91cf3c0a81028d7ebf7021f83846f4a5cb6dee364b7a4585f5b10"
+      "sha256": "a29a7342131bf7198694e2536c908c474d50d1f050b24d67c0e661cd772e1053"
     },
     {
       "path": "src/core-domains/render/resource/kits/resource-budget-kit/kit.manifest.js",
@@ -81038,7 +80839,7 @@
     },
     {
       "path": "src/core-domains/render/resource/kits/resource-cache-kit/index.js",
-      "sha256": "d23b6467f2e2da55ba840f53354af57fb800d90942f4343306131b7d58e9e5c6"
+      "sha256": "ac7fa855af1a982cd80c779bf56c95473f50ddf7c0633b90acb5c38f64d702ca"
     },
     {
       "path": "src/core-domains/render/resource/kits/resource-cache-kit/kit.manifest.js",
@@ -81062,7 +80863,7 @@
     },
     {
       "path": "src/core-domains/render/resource/kits/resource-integrity-kit/index.js",
-      "sha256": "fe1e7e5e54ef294fd586aa40d64a6d9de99535c34476c44dee59bee9cbda5cd3"
+      "sha256": "dc937c129419f2e911f98dbe1054dc6c398446c2469e9bed493e8c3d75eb426c"
     },
     {
       "path": "src/core-domains/render/resource/kits/resource-integrity-kit/kit.manifest.js",
@@ -81074,7 +80875,7 @@
     },
     {
       "path": "src/core-domains/render/resource/kits/resource-lifecycle-kit/index.js",
-      "sha256": "e8c005846662c29607a5dbb5125bd38afc471a4d9c36127d23e259f74bb9e810"
+      "sha256": "5436ab2ac311d3b7c7f7f4c2cad21d0b75526c2b483436c1ace4ed2216833ec9"
     },
     {
       "path": "src/core-domains/render/resource/kits/resource-lifecycle-kit/kit.manifest.js",
@@ -81086,7 +80887,7 @@
     },
     {
       "path": "src/core-domains/render/resource/kits/resource-reference-kit/index.js",
-      "sha256": "72651c9db168fc434882582aa2dd6b35cf08e5693f1f203c6dc49052adb672f7"
+      "sha256": "31abfc8da4c66f7b81685070fe7be179c1a544d7e45b88d3d0ae6c5c6700029c"
     },
     {
       "path": "src/core-domains/render/resource/kits/resource-reference-kit/kit.manifest.js",
@@ -81098,7 +80899,7 @@
     },
     {
       "path": "src/core-domains/render/resource/kits/resource-release-kit/index.js",
-      "sha256": "cce5af2b519311ed71e880ec9e0f9cf98268e9a98d95b7f7e95fb5ddb934d48f"
+      "sha256": "3d877784554327911e2743df1729d2cb8d317751fa1062ae02b12040bb7e22f4"
     },
     {
       "path": "src/core-domains/render/resource/kits/resource-release-kit/kit.manifest.js",
@@ -81122,7 +80923,7 @@
     },
     {
       "path": "src/core-domains/render/resource/kits/resource-upload-kit/index.js",
-      "sha256": "1e4ae3de920cd8890406d756c2d260a0823c884035dea7c8857c79da95c717f6"
+      "sha256": "2d7773cb5582118c87f477f0cb4f1e7f8faeee53e3b0e5ce0fd0c02cdd780700"
     },
     {
       "path": "src/core-domains/render/resource/kits/resource-upload-kit/kit.manifest.js",
@@ -81206,7 +81007,7 @@
     },
     {
       "path": "src/core-domains/render/shader/kits/shader-cache-kit/index.js",
-      "sha256": "e72c6f34c3f55046ea7ec9fb51e53ad46df09f125203f8b5b8f2549b92602c59"
+      "sha256": "97dd9f122c39ca49e8b8125797246adf35eac3db9d7b178607cb6d9d31eaf412"
     },
     {
       "path": "src/core-domains/render/shader/kits/shader-cache-kit/kit.manifest.js",
@@ -81218,7 +81019,7 @@
     },
     {
       "path": "src/core-domains/render/shader/kits/shader-compile-kit/index.js",
-      "sha256": "4cbab3c70077c4afcf7b4b083ca3e68aaf851d0f4abb3c114cfc1913f26d9192"
+      "sha256": "0a72b979e3354617dd987e55d43aed0a70d49235c4dac27da7c610e515e08240"
     },
     {
       "path": "src/core-domains/render/shader/kits/shader-compile-kit/kit.manifest.js",
@@ -81482,7 +81283,7 @@
     },
     {
       "path": "src/core-domains/render/surface/surface-kit.js",
-      "sha256": "83d905bac3d4c490a1f57b8810bb829fe1bca1b7d7ce95627cdc752c658da38f"
+      "sha256": "c8059c7d833dab7429fb5f981092c889c5393e0f8be2ca2763842a34a480fed2"
     },
     {
       "path": "src/core-domains/render/surface/surface-manifests.js",
@@ -81594,7 +81395,7 @@
     },
     {
       "path": "src/core-domains/render/texture/kits/texture-residency-kit/index.js",
-      "sha256": "4338af58cfed71f405738e97620d9ba3713a7507c5b4d541135f226c9662d54c"
+      "sha256": "b829958d90718cd181030aefa3b0aa00f26ea711190dd1260f8aedfa1da28088"
     },
     {
       "path": "src/core-domains/render/texture/kits/texture-residency-kit/kit.manifest.js",
@@ -81606,7 +81407,7 @@
     },
     {
       "path": "src/core-domains/render/texture/kits/texture-resource-kit/index.js",
-      "sha256": "93137c2993ee9b5ea724da4ce574fa21db1f70503f44417bdec027b5a2e0f49f"
+      "sha256": "e4a378d0f452a58b69e8fb7fb2227c0fa9b21298dbf844f4be61bd8a7d010618"
     },
     {
       "path": "src/core-domains/render/texture/kits/texture-resource-kit/kit.manifest.js",
@@ -81618,7 +81419,7 @@
     },
     {
       "path": "src/core-domains/render/texture/kits/texture-stream-kit/index.js",
-      "sha256": "98aad5d5b37f9e28e620a8f5e0b04ec3acd9312a19c959a9febfd9928af3d968"
+      "sha256": "71da3a54b94530dd1eedd21ddd321d0b2ff563b04445f09ff257d20a79b3d8fe"
     },
     {
       "path": "src/core-domains/render/texture/kits/texture-stream-kit/kit.manifest.js",
@@ -81638,7 +81439,7 @@
     },
     {
       "path": "src/core-domains/render/texture/texture-registry-kit.js",
-      "sha256": "ca1831f3ab2059304c8c557e5865a5640bd6d2049d10c057e93fab8020f04af1"
+      "sha256": "bafb2eaa4c6a4913cb2c609b082b17c13b89e0d3fdfa4f025139e636eda7793b"
     },
     {
       "path": "src/core-domains/render/visibility/index.js",
@@ -81646,7 +81447,7 @@
     },
     {
       "path": "src/core-domains/render/visibility/kits/distance-culling-kit/index.js",
-      "sha256": "902112b5e631b8bdf6ed897968803738e52284416160399797d5dbba2840ed63"
+      "sha256": "b8788f873e8496ea78ec81aef8f137e0df318167758895039da6cedc465db2df"
     },
     {
       "path": "src/core-domains/render/visibility/kits/frustum-culling-kit/index.js",
@@ -81658,11 +81459,11 @@
     },
     {
       "path": "src/core-domains/render/visibility/kits/layer-culling-kit/index.js",
-      "sha256": "545b2e05ee83c6f270142e30b6748a200387b3a2df25fdbeb988c6889b9811c8"
+      "sha256": "be73484f16ea395afa4c3c3fcb4fa38e4aa4f4841b024b45741d803cdddea2c7"
     },
     {
       "path": "src/core-domains/render/visibility/kits/lod-selection-kit/index.js",
-      "sha256": "f604bdaf88d2ee3a6823bf20be4bcdd66f5da36554ac0665cde7ec9f1b88db84"
+      "sha256": "3cafa7cee860980e886357f416004fe80d2d3273b662202677848c7f0a13ed31"
     },
     {
       "path": "src/core-domains/render/visibility/kits/occlusion-culling-kit/index.js",
@@ -81682,7 +81483,7 @@
     },
     {
       "path": "src/core-domains/render/visibility/visibility-manifests.js",
-      "sha256": "3008576f6f7777890e37707208ceaa3abd1dfc28fb77e2574f3ba71007c849fb"
+      "sha256": "371ca9e45f5fba0d5a7da13b3355b5c4c1487248291886a29d9cdfed3d5af8db"
     },
     {
       "path": "src/core-domains/render/visibility/visibility.js",
@@ -81786,23 +81587,27 @@
     },
     {
       "path": "src/core-domains/runtime/domain.manifest.js",
-      "sha256": "5fce5b73dcdf4fcce4ee5f7c10ba9018f5ac865e4462b7543173a483e2f5110d"
+      "sha256": "c530f6fc75b070d4333635fdf8cc6edd9f80188c946032d7a6c77f0f452949dd"
     },
     {
       "path": "src/core-domains/runtime/index.js",
-      "sha256": "2fd84b1f402a1d3df49e657dcb0bfcb4f4317eec214c2c5ee0a885326e94a153"
+      "sha256": "32b26fc0f8dc553573c6b879c068e648956233a442d8e2e08c34ceb2e99c97a9"
     },
     {
       "path": "src/core-domains/runtime/kits/runtime-lifecycle-kit/index.js",
-      "sha256": "3c16763c9ec6b81703757b7d2b2be86aec2074a194fd49781270ed1d70d1e9ba"
+      "sha256": "20c10080cbfdb7b9c9db150f259574c810f6598d68b1abe2646e0c2e3d1ce4c4"
     },
     {
       "path": "src/core-domains/runtime/persistence/kits/persistence-kit/index.js",
       "sha256": "2cb98696b034ce1c5b1e3146f5f5ab5d70fb81b964c7dd3208d640563abcf2b0"
     },
     {
+      "path": "src/core-domains/runtime/realtime/contracts/observations.js",
+      "sha256": "135fbd301ac20793b165776081e738e806bf202308f6a56ab702944463befe8a"
+    },
+    {
       "path": "src/core-domains/runtime/realtime/contracts/surfaces.js",
-      "sha256": "9d845b4581049861625311622af8eab032aacbdcb4c4164934be278153b82e3d"
+      "sha256": "d2e9024c031c415984b50f50b279013d65b8e2d9d44b3eb584ed3fbf53ed04e3"
     },
     {
       "path": "src/core-domains/runtime/realtime/contracts/tick-context-scheduler.js",
@@ -81810,55 +81615,47 @@
     },
     {
       "path": "src/core-domains/runtime/realtime/kits/realtime-kit/index.js",
-      "sha256": "0cda44b96646deb5fdf14bac4f3a68c5c3403b341197a20d645d2c39ccfc55a5"
+      "sha256": "58002d5756bee6c7746adefbf474a6a25f5b04a0c77cfa90b78143b57e6e316f"
     },
     {
-      "path": "src/core-domains/runtime/sequence/kits/sequence-kit/index.js",
-      "sha256": "430e07aae4ff347623cf37700332a47c394b6eaf739dc226d528b4d6eb566b04"
-    },
-    {
-      "path": "src/core-domains/runtime/sequence/runtime/composition.js",
-      "sha256": "b38877b4ad69fe257b1e19b7cbab7811e2a7a998c493df7938c6e1c7337dcc01"
-    },
-    {
-      "path": "src/core-domains/runtime/sequence/runtime/sequence-node-kit.js",
-      "sha256": "254019bb6164752d012a1e102ab52014cbb3813e86409bdd8b488c724aaaf0da"
-    },
-    {
-      "path": "src/core-domains/runtime/sequence/runtime/sequence-node-library.js",
-      "sha256": "1d4edf5a7da704f651ea6979a85f298a662f5216ffb04884275632b34bc13c47"
-    },
-    {
-      "path": "src/core-domains/runtime/sequence/runtime/sequence-node-runtime.js",
-      "sha256": "6287f3a1838fcc43e8a15779cef26c82810e15348591a1266d68cfeb5e0316d5"
-    },
-    {
-      "path": "src/core-domains/runtime/sequence/runtime/sequence-runtime.js",
-      "sha256": "555ac9168d0fef7eddeb785ccdbdeca21de2f352dc097fa19d7bbdf18cfe5dc8"
-    },
-    {
-      "path": "src/core-domains/runtime/sequence/schedule/index.js",
+      "path": "src/core-domains/runtime/schedule/index.js",
       "sha256": "9f23ebeb4468c06f1e0c326ae8aca834667c876738532e72d9508de18a5c982d"
     },
     {
-      "path": "src/core-domains/runtime/sequence/schedule/kits/schedule-kit/contracts.js",
-      "sha256": "699a30053cd57c4eeee8b538df1214cbf8b3a4804ded98254f826df9186d0025"
+      "path": "src/core-domains/runtime/schedule/kits/schedule-kit/contracts.js",
+      "sha256": "07c50b8afa65336852b8223da098d2de8dac42a8f39d7de0e5e7fff5e34eca97"
     },
     {
-      "path": "src/core-domains/runtime/sequence/schedule/kits/schedule-kit/index.js",
-      "sha256": "17716b316bb438672abebb08e5ff7ef63631a2f290bdb0487a06abe2427cd0d3"
+      "path": "src/core-domains/runtime/schedule/kits/schedule-kit/index.js",
+      "sha256": "b79f6e64eedb85c41482dc776dc3a0bfb2a7f85be737342a70635099e2d7d8b0"
     },
     {
-      "path": "src/core-domains/runtime/sequence/schedule/kits/schedule-kit/kit.manifest.js",
-      "sha256": "dc8a4370294a6a76dd4089919944124e5200502ce25ccecd43126433ff8909c9"
+      "path": "src/core-domains/runtime/schedule/kits/schedule-kit/kit.manifest.js",
+      "sha256": "e4c6eb0cab01b3efe4ec3291237ab3c8dd3774f9af562ecce092c98811fa4b06"
     },
     {
-      "path": "src/core-domains/runtime/sequence/schedule/kits/schedule-kit/services.js",
-      "sha256": "60ea0a5096351b47832d89797449e9842ed386ebce7cd1fbc8e3316790269373"
+      "path": "src/core-domains/runtime/schedule/kits/schedule-kit/services.js",
+      "sha256": "bb0850e1e3ca54a96748808dd37e17b35af2e20706f8585c37eb3dac4dd6fd9e"
     },
     {
-      "path": "src/core-domains/runtime/sequence/schedule/subdomain.manifest.js",
-      "sha256": "8632f4f0046f4b511b6c146ad7f58b45e52ee5d94bd78f99a1b7b7409b5a9a6f"
+      "path": "src/core-domains/runtime/schedule/subdomain.manifest.js",
+      "sha256": "5579ebccbc4876b31b7e3ce4d750ce287732500f3d080ab87ac7ab95ea80b71b"
+    },
+    {
+      "path": "src/core-domains/runtime/sequence/composition.js",
+      "sha256": "45954e4c9bd3467a8f99e5293d4122ab5f9ced5f2870ee2e9650a078a022a516"
+    },
+    {
+      "path": "src/core-domains/runtime/sequence/kits/sequence-kit/index.js",
+      "sha256": "f39bcc2ef3ff81e216a94a313796c1b1eee775d8d0fa020272b3e97f54f115e5"
+    },
+    {
+      "path": "src/core-domains/runtime/sequence/operation-scope.js",
+      "sha256": "5c922cf64b28fc32d5cf2a1e13fe32398bd894acd1b95b74777fc03923fbb6c9"
+    },
+    {
+      "path": "src/core-domains/runtime/sequence/recording.js",
+      "sha256": "bb89b696ca14f0daf3ba3011e469988ee299ab19df6c735ffa5111f6b21a32c4"
     },
     {
       "path": "src/core-domains/runtime/startup/core-assets-startup-bridge.js",
@@ -82086,7 +81883,7 @@
     },
     {
       "path": "src/core-domains/simulation/kits/simulation-kit/pressure.js",
-      "sha256": "0bca4fc9c41db9e1c70d4034ee862a6d6c35be1f0ea07513def423b38e3542f0"
+      "sha256": "48833cd9c3e6267eaad7b88679d2e04a9eeee34c7aef7129314fd0c02654ad74"
     },
     {
       "path": "src/core-domains/simulation/kits/simulation-kit/resolution.js",
@@ -82094,7 +81891,7 @@
     },
     {
       "path": "src/core-domains/simulation/kits/simulation-kit/resources.js",
-      "sha256": "3495ccfbe08933a47ff30519cfb9ff6bf6474340314c21d78ffbf86a673b1bcd"
+      "sha256": "f25e377b59f0eef158f1a8ba92cf69f79d34ec800bbf2a99e09fdc82cb4a696f"
     },
     {
       "path": "src/core-domains/simulation/kits/simulation-kit/services.js",
@@ -82262,7 +82059,7 @@
     },
     {
       "path": "src/core-domains/simulation/particles/kits/particle-system-kit/index.js",
-      "sha256": "56c8809230e2e4c448dbb8561af26e2ccf9499ed2279109ff1eaf6db9b249547"
+      "sha256": "a52dab14b7ae6684b35b330fba704add2af9c1487fbfafa10b2c0ad4e3c82554"
     },
     {
       "path": "src/core-domains/simulation/particles/kits/particle-system-kit/kit.manifest.js",
@@ -82306,11 +82103,11 @@
     },
     {
       "path": "src/core-domains/simulation/physics/world-contact/kits/world-contact-kit/contracts.js",
-      "sha256": "fe0f11d9eda968227ed18b07b3dccef4edb69d64787f44dd4f37bb7e66b6a0f1"
+      "sha256": "603b9b7e18de34ec8730a0d140cd14838a5d13238253e0e79859a57896805791"
     },
     {
       "path": "src/core-domains/simulation/physics/world-contact/kits/world-contact-kit/index.js",
-      "sha256": "48be685a6d352ca99146f506e712d1c36d582dd1c5b2a891f5227b67bce267c7"
+      "sha256": "6793eac6df69d4bf38c2b4bd3d61bb7f6c901e42c26be87f8e7ebda758234d37"
     },
     {
       "path": "src/core-domains/simulation/physics/world-contact/kits/world-contact-kit/kit.manifest.js",
@@ -82318,7 +82115,7 @@
     },
     {
       "path": "src/core-domains/simulation/physics/world-contact/kits/world-contact-kit/services.js",
-      "sha256": "b830a6c8dff8febb91c0e8235d9850d0b9ade2b53d4ad3a6e29141ce11dd82c9"
+      "sha256": "79a2aba27bc430e0db7ed32fbfafdab6459a785efc12e5e203abec3b6c83bf36"
     },
     {
       "path": "src/core-domains/simulation/physics/world-contact/subdomain.manifest.js",
@@ -82418,11 +82215,11 @@
     },
     {
       "path": "src/core-domains/simulation/tests/particle-system.mjs",
-      "sha256": "5afb8d82c453922f37c0fa0cbd4dbaeadc7aa5f10a28f25f55187317b8e8ac55"
+      "sha256": "fdf024aa00cac0fbb376e863139e40432214b3dd5c31a0cc54fe27ab894eea1e"
     },
     {
       "path": "src/core-domains/simulation/tests/restored-economy-operations.mjs",
-      "sha256": "8b464c108c732519902150df0223c42a31dc7b243bf6ef991bb77e7ef956b25a"
+      "sha256": "be095bd5ef1583dc769ecb5832e217e1397050a7f82bfac04f28ac63a1c06ea6"
     },
     {
       "path": "src/core-domains/simulation/tests/restored-integration-adapters.mjs",
@@ -83118,7 +82915,7 @@
     },
     {
       "path": "src/core-domains/xr/domain.manifest.js",
-      "sha256": "46b3b3e0972f6b95698687ebe055253041520d391275e1f4d8e6ddb2eeadd97d"
+      "sha256": "350e36cad590668d480bed343654156ce49a0b077b8ddeea31349ddf82738f68"
     },
     {
       "path": "src/core-domains/xr/index.js",
@@ -83138,11 +82935,11 @@
     },
     {
       "path": "src/core-domains/xr/kits/xr-rig-kit/adapters.js",
-      "sha256": "f6539edad6461f4a504fcf248eec153731fc8a20ffe497a9e5deaf2a6df3c1c1"
+      "sha256": "39b959fc63294b6ac74b57c8070173d06adea3c724b5d224299fa067e658cc87"
     },
     {
       "path": "src/core-domains/xr/kits/xr-rig-kit/index.js",
-      "sha256": "4afb1544319fda1d7cdcdf44fa2e8a41ebcfb941a540182ca21fdfe58df47b74"
+      "sha256": "a39c5a6e9a64b867a73c37363899d4edcf0e052a0c5d4a0470c1cd185dffb441"
     },
     {
       "path": "src/domain-api.js",
@@ -83154,7 +82951,7 @@
     },
     {
       "path": "src/domain-service-kit.js",
-      "sha256": "e8a140f3c772da54f06bb2fa023c27b7733bfdaca5887ce5ad02134664e63537"
+      "sha256": "67be54636ef7bced381eba77b91868bd49760889e8f65782c1af33529a696c35"
     },
     {
       "path": "src/ecs.js",
@@ -83162,7 +82959,7 @@
     },
     {
       "path": "src/engine.js",
-      "sha256": "785bc73b472661eea894e3c1654f16e9dabb3f359dc960d9f4db2ea827e81bcd"
+      "sha256": "06838c30a5e1ba1e4a43464e5c12f59d82df5d30d3880333f98a9ec7a6b3e453"
     },
     {
       "path": "src/foundation/completion-ledger.js",
@@ -83170,7 +82967,7 @@
     },
     {
       "path": "src/foundation/contract-fields.js",
-      "sha256": "793867009b1bebc68a861202fa206822695558fb0e35ab28d178a8c933180b60"
+      "sha256": "412010ed76b57a45a9e3a5518179679e58872af1ab2974b312072ffb40708133"
     },
     {
       "path": "src/foundation/deterministic-replay.js",
@@ -83193,12 +82990,16 @@
       "sha256": "45e0fb603c3fa7c4e5c42a0c2843115518b2ce8ba63831191738adf016729d5e"
     },
     {
+      "path": "src/foundation/nexus.js",
+      "sha256": "3470a79eea9e14ef1de9c2b4d8cae16311fef8cfe3fc1b4b6ab9fe90cfa10a1b"
+    },
+    {
       "path": "src/foundation/portable-value.js",
       "sha256": "2617e6ae1446056573738072f0a6a43f11bcdd21fd7bb044a36f4a0abd015f34"
     },
     {
       "path": "src/foundation/progress-timer.js",
-      "sha256": "b3253ad9100c4073a15dd0c6c9cc417604ee66ca071d64961c4c86e94eb43b4f"
+      "sha256": "f76906b6a26b7547a648e52aaf21aa2b45b103173952efbd2579cacbacd8c6f3"
     },
     {
       "path": "src/foundation/promotion-guard.js",
@@ -83226,15 +83027,15 @@
     },
     {
       "path": "src/index.js",
-      "sha256": "ed2192d6e02cdb02aee7d54f3a853a35b0c58ec0a576e6b6d8cf13c0144d6ab5"
+      "sha256": "9de2cf0b21c4322cd8b396aa62554df103fe3dbb4f09e832a82ea1563f7d8884"
     },
     {
       "path": "src/release.js",
-      "sha256": "a2e495c3f364040adfa0e8b60f49a1767142d7afaa0f3bb5c483567c19fb5e5f"
+      "sha256": "8af9dc8f895586406ebc0c22ef53473d94f6df23af61d4f654b8e08ea49b2314"
     },
     {
       "path": "src/runtime-kit.js",
-      "sha256": "a5126162f7b9b2a21de9f4b70f267abbcf79f83538257a5edff86b4f6ec3e543"
+      "sha256": "0ac4f0eb5988e5cb3190242f13f1f8aa74f5443aa501f96561440abf4190a0d2"
     }
   ]
 }

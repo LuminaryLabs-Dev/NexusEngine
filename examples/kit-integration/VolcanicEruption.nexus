@@ -1,0 +1,88 @@
+{
+  "id": "VolcanicEruption",
+  "version": "1.0.0",
+
+  "inputs": {
+    "player": "object",
+    "crater": "object",
+    "valve": "object",
+    "shakeDuration": "number",
+    "escapeWindow": "number",
+    "steamEffect": "object",
+    "eruptionEffect": "object"
+  },
+
+  "steps": [
+    {
+      "id": "entry",
+      "use": "interaction.waitForEnter",
+      "bind": {
+        "entity": "input.player",
+        "zone": "input.crater"
+      }
+    },
+    {
+      "id": "shake",
+      "use": "camera.shake",
+      "bind": {
+        "trigger": "entry.event",
+        "duration": "input.shakeDuration"
+      }
+    },
+    {
+      "id": "cracks",
+      "use": "material.illuminate",
+      "bind": {
+        "target": "input.crater",
+        "trigger": "shake.completed"
+      }
+    },
+    {
+      "id": "valve",
+      "use": "interaction.watch",
+      "bind": {
+        "target": "input.valve",
+        "player": "input.player",
+        "start": "cracks.started"
+      }
+    },
+    {
+      "id": "deadline",
+      "use": "schedule.timer",
+      "bind": {
+        "duration": "input.escapeWindow",
+        "start": "cracks.started"
+      }
+    },
+    {
+      "id": "decision",
+      "use": "sequence.firstFinished",
+      "bind": {
+        "first": "valve.handle",
+        "second": "deadline.handle"
+      }
+    },
+    {
+      "id": "outcome",
+      "use": "sequence.select",
+      "bind": {
+        "condition": "decision.firstWon",
+        "ifTrue": "input.steamEffect",
+        "ifFalse": "input.eruptionEffect"
+      }
+    },
+    {
+      "id": "play",
+      "use": "effects.play",
+      "bind": {
+        "target": "input.crater",
+        "effect": "outcome.value"
+      }
+    }
+  ],
+
+  "outputs": {
+    "prevented": "decision.firstWon",
+    "effect": "play.result"
+  }
+}

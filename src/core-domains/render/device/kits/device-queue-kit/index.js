@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import { assertDeviceReceiptMatches } from "../../device-contracts.js";
 import {
@@ -12,11 +13,6 @@ import {
   normalizeSubmissionCompletionCommand
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render device queue requires public capability ${name}.`);
-  return api;
-}
 
 export function createDeviceQueueKit(config = {}) {
   return createDomainKit({
@@ -40,7 +36,7 @@ export function createDeviceQueueKit(config = {}) {
       queueRevision: 0
     },
     createApi({ baseApi, engine }) {
-      const capabilities = () => requiredApi(engine, "renderDeviceCapabilities");
+      const capabilities = () => requireCapability(engine, "renderDeviceCapabilities", "Render device queue requires");
       function getQueue(queueId) {
         return baseApi.getState().queues[String(queueId)] ?? null;
       }

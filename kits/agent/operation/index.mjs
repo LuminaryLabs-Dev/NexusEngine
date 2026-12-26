@@ -2,7 +2,7 @@ import { createDecisionRequest, validateDecisionJudgment } from "nexusengine/dom
 import { createClassificationInferenceRequest, executeInference } from "nexusengine/domains/inference";
 import { operationRequestHash } from "../../../src/foundation/idempotency-ledger.js";
 
-// Register the returned capability with the ordinary Factory resolver.
+// Register the returned capability with the Sequence resolver.
 export function createAgentOperation(definition, host) {
   const { id, version, inputs, profile, revision = 1 } = structuredClone(definition);
   const { decision, binding, modelId, replayOnly = false, inference, onInference } = host;

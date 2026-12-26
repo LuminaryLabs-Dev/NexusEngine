@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import {
   assertTextureSubresourceRange,
@@ -13,11 +14,6 @@ import {
   textureResidencyContract
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render Texture Residency requires public capability ${name}.`);
-  return api;
-}
 
 function subresourceKey(entry) {
   return `${entry.mipLevel}:${entry.arrayLayer}`;
@@ -39,9 +35,9 @@ export function createTextureResidencyKit(config = {}) {
     doesNotOwn: ["whole-resource residency", "memory budgets", "provider allocation", "transport", "GPU eviction"],
     initialState: { residencies: {}, residencyOrder: [], residencyRevision: 0 },
     createApi({ baseApi, engine }) {
-      const textures = () => requiredApi(engine, "renderTextures");
-      const streams = () => requiredApi(engine, "renderTextureStreams");
-      const lifecycle = () => requiredApi(engine, "renderResourceLifecycle");
+      const textures = () => requireCapability(engine, "renderTextures", "Render Texture Residency requires");
+      const streams = () => requireCapability(engine, "renderTextureStreams", "Render Texture Residency requires");
+      const lifecycle = () => requireCapability(engine, "renderResourceLifecycle", "Render Texture Residency requires");
 
       function get(identityId) {
         return baseApi.getState().residencies[String(identityId)] ?? null;

@@ -41,3 +41,21 @@ export function applyManifestKitContract(config = {}) {
     }
   };
 }
+
+// A catalog edit changes the global stamp even for unchanged state schemas.
+// Only migrate known 0.0.6 baselines. Callers still validate the full record.
+const priorCatalogs = new Set([
+  "sha256:5dc23fcbd3a8aff885b83a5dc9ad757622c761f7f6fa7d2294101ab598890e12",
+  "sha256:de4ec28f8e7137e7bf9fdbc91835a9eb7b0f24caeefba733a8ea6a97777dccf9",
+  "sha256:c2706e9353f3f3045d25d486c045be78823088f3f280c71b7463a77acca7cbb7",
+  "sha256:522a5e5462e92680224ba9936da4a8dc3405dc175a2d39e50911121520f7318a",
+]);
+
+export function migrateSnapshotCatalog(value, installed) {
+  if (!priorCatalogs.has(value?.metadata?.manifestFingerprint) ||
+      value.id !== installed.id || value.version !== installed.version ||
+      value.domain !== installed.domain ||
+      installed.metadata?.manifestFingerprint !== "sha256:" + CORE_REGISTRY_SHA256)
+    return value;
+  return { ...value, metadata: { ...value.metadata, manifestFingerprint: installed.metadata.manifestFingerprint } };
+}

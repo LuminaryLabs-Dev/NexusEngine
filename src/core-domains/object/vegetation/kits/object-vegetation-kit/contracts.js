@@ -1,3 +1,4 @@
+import { clamp } from "../../../../../foundation/contract-fields.js";
 import { stringifyWithViews as stableStringify, hashText } from "../../../../../foundation/stable-values.js";
 export const NEXUS_VEGETATION_SPECIES_SCHEMA = "nexus-vegetation-species/1";
 export const NEXUS_VEGETATION_INSTANCE_SCHEMA = "nexus-vegetation-instance/1";
@@ -25,9 +26,6 @@ function finite(value, fallback = 0, label = "value") {
   return next;
 }
 
-function clamp(value, minimum, maximum) {
-  return Math.max(minimum, Math.min(maximum, value));
-}
 
 function vector(value, length, fallback, label) {
   const source = Array.isArray(value) ? value : fallback;

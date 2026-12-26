@@ -1,3 +1,4 @@
+import { requireCapability } from "../../../../../foundation/contract-fields.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import {
   normalizeResourceBudget,
@@ -10,11 +11,6 @@ import {
   resourceBudgetContract
 } from "./contracts.js";
 
-function requiredApi(engine, name) {
-  const api = engine.n?.[name];
-  if (!api) throw new Error(`Render resource budget requires public capability ${name}.`);
-  return api;
-}
 
 export function createResourceBudgetKit(config = {}) {
   return createDomainKit({
@@ -32,8 +28,8 @@ export function createResourceBudgetKit(config = {}) {
     doesNotOwn: ["device capacity", "device reservations", "GPU allocation", "eviction execution"],
     initialState: { budgets: {}, budgetOrder: [], claims: {}, claimOrder: [], budgetRevision: 0 },
     createApi({ baseApi, engine }) {
-      const identities = () => requiredApi(engine, "renderResourceIdentities");
-      const memory = () => requiredApi(engine, "renderDeviceMemory");
+      const identities = () => requireCapability(engine, "renderResourceIdentities", "Render resource budget requires");
+      const memory = () => requireCapability(engine, "renderDeviceMemory", "Render resource budget requires");
       function getBudget(budgetId) {
         return baseApi.getState().budgets[String(budgetId)] ?? null;
       }
