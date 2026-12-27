@@ -80,3 +80,4 @@ export function createAuthoringDomain(config = {}) {
 }
 
 export { inspectGeometry, selectGeometry, validateSelection, bindSelection, MODELING_HELP } from "./mesh/inspection.js";
+export { transformPoint, transformMatrix, multiplyMatrix } from "./contracts/transforms.js";

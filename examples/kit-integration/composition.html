@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus · Composition preview</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%2385ecdb' stroke-width='5' fill='none' d='M6 29V6l20 20V3'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081325;color:#e3f4ff;font:15px/1.4 system-ui} canvas{position:fixed;inset:0;z-index:-1}
+header,footer{position:fixed;display:flex;align-items:center;gap:16px;left:5%;right:5%;max-width:960px;margin:auto}
+header{top:5%;border-bottom:1px solid #607885;padding-bottom:16px;justify-content:space-between}
+footer{bottom:5%}select,button{font:inherit;color:inherit;background:#102535;border:1px solid #597887;padding:.4em .7em;border-radius:4px}
+input{accent-color:#6fe5d2;min-width:30px;flex:1}output{font:14px monospace}strong{letter-spacing:.14em;color:#85ecdb}
+</style>
+<script type="importmap">__IMPORTS__</script>
+<header><strong>NEXUS</strong><select aria-label="Composition"><option>WaterSplash</option><option>EclipseDial</option><option>Volcano</option><option>VolcanicIsland</option><option>StarterPerch</option><option>LavaImpact</option><option>VolcanicEruption</option><option>Crossing</option></select></header>
+<nav aria-label="Actions"></nav>
+<aside role="status" aria-live="polite"></aside>
+<style>
+nav,aside{position:fixed;left:5%;right:5%;max-width:960px;margin:auto}
+nav{top:17%;display:flex;gap:.45rem;flex-wrap:wrap}
+button{cursor:pointer}button:hover,button:focus-visible{border-color:#85ecdb}
+aside{bottom:15%;line-height:1.5;text-shadow:0 1px 4px #031321;pointer-events:none}
+aside:not(:empty){background:linear-gradient(90deg,#061423e0,transparent);padding:.45em .65em;border-left:2px solid #85ecdb}
+@media(max-width:560px){header,footer{gap:8px}select{max-width:62%}footer button{padding:.4em}nav{top:16%}footer output{font-size:12px}}
+
+canvas{touch-action:none}
+@media(max-width:580px){header,footer{gap:8px}body{font-size:13px}strong{letter-spacing:.04em}}
+</style>
+<footer><button>Play</button><input type="range" aria-label="Frame" min="1" max="84"><output>Loading…</output><button id="restart">Reset</button></footer>
+<script type="module" data-source="__SOURCE__" src="/examples/kit-integration/composition.mjs"></script>
+</html>

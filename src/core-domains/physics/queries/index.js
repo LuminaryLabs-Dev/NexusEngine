@@ -42,4 +42,4 @@ export function createPhysicsQueriesDomain(config = {}) {
 }
 
 // Stateless queries for read-only consumers such as camera and movement probes.
-export { groundQuery, multiRaycast, sweepQuery, visibilityQuery } from "./queries.js";
+export { groundQuery, multiRaycast, sweepQuery, sweepMovingQuery, visibilityQuery } from "./queries.js";

@@ -62,7 +62,7 @@ export async function encodeFBX(packet,{signal}={}){
  for(const n of included)for(const animationId of n.animationIds){const a=packet.animations.find(a=>a.id===animationId);for(const clip of a.clips){
    const stack=fresh(),layer=fresh();objects.push(N('AnimationStack',[L(stack),S(`${n.name}/${clip.name}\x00\x01AnimStack`),S('')],[N('Properties70',[],[p70('LocalStart','KTime',[0]),p70('LocalStop','KTime',[Math.round(clip.duration*TIME)]),p70('ReferenceStart','KTime',[0]),p70('ReferenceStop','KTime',[Math.round(clip.duration*TIME)])])]));
    objects.push(N('AnimationLayer',[L(layer),S('BaseLayer\x00\x01AnimLayer'),S('')],[]));connect(layer,stack);
-   for(const track of clip.tracks){const cn=fresh(),weight=track.property==='weight',target=weight?shapeInstances.get(n.id)?.get(track.target):boneInstances.get(n.id)?.get(track.target);if(target===undefined)throw fail('AUTHORING_FBX_ANIMATION','Missing animation target.');
+   for(const track of clip.tracks){const cn=fresh(),weight=track.property==='weight',target=weight?shapeInstances.get(n.id)?.get(track.target):a.nodeTracks?models.get(track.target):boneInstances.get(n.id)?.get(track.target);if(target===undefined)throw fail('AUTHORING_FBX_ANIMATION','Missing animation target.');
      const attr=weight?'DeformPercent':{translation:'T',rotation:'R',scale:'S'}[track.property],axes=weight?['DeformPercent']:['X','Y','Z'];
      const samples=sampleTrack(track);if(samples.baked)warnings.push(issue('FBX_ANIMATION_BAKED','Track converted to bounded sampled FBX curves.','warning',{track:track.id,sampleCount:samples.times.length}));
      objects.push(N('AnimationCurveNode',[L(cn),S(`${attr}\x00\x01AnimCurveNode`),S('')],[N('Properties70',[],axes.map((axis,i)=>p70(`d|${axis}`,'Number',[samples.values[0][i]])))]));connect(cn,layer);connect(cn,target,weight?'DeformPercent':`Lcl ${{translation:'Translation',rotation:'Rotation',scale:'Scaling'}[track.property]}`);
@@ -86,7 +86,14 @@ function sampleTrack(track){
  const baked=track.interpolation==='CUBICSPLINE'||(track.property==='rotation'&&track.interpolation!=='STEP');
  let times=track.keys.map(k=>k.time);if(baked){const duration=times.at(-1)-times[0],count=Math.ceil(duration*120);if(count>100000)throw fail('AUTHORING_FBX_ANIMATION_BUDGET','Sampled track exceeds 100k keys.');times=[...new Set([...times,...Array.from({length:count+1},(_,i)=>Math.min(times.at(-1),times[0]+i/120))])].sort((a,b)=>a-b);}
  const values=times.map(t=>convert(sampleAuthoringTrack(track,t)));
- if(track.property==='rotation')for(let i=1;i<values.length;i++)for(let a=0;a<3;a++){while(values[i][a]-values[i-1][a]>180)values[i][a]-=360;while(values[i][a]-values[i-1][a]<-180)values[i][a]+=360;}
+ // Select the closest equivalent XYZ Euler representation at pitch crossings.
+ if(track.property==='rotation')for(let i=1;i<values.length;i++){
+   const prior=values[i-1], [x,y,z]=values[i];
+   const unwrap=v=>v.map((angle,a)=>angle+360*Math.round((prior[a]-angle)/360));
+   const cost=v=>v.reduce((sum,n,a)=>sum+(n-prior[a])**2,0);
+   const regular=unwrap([x,y,z]), alternate=unwrap([x+180,180-y,z+180]);
+   values[i]=cost(regular)<=cost(alternate)?regular:alternate;
+ }
  // Check interval quarter points against the source. Fail rather than quietly accepting a poor bake.
  if(baked)for(let i=0;i+1<times.length;i++)for(const u of [.25,.5,.75]){const expected=sampleAuthoringTrack(track,times[i]+(times[i+1]-times[i])*u),v=values[i].map((n,a)=>n+(values[i+1][a]-n)*u);
   let difference;if(track.property==='rotation'){const q=eulerToQuat(v),dot=Math.abs(q.reduce((n,x,a)=>n+x*expected[a],0));difference=2*Math.acos(Math.min(1,dot));if(difference>Math.PI/1800)throw fail('AUTHORING_FBX_ANIMATION_TOLERANCE','Rotation bake exceeds 0.1 degrees.');}

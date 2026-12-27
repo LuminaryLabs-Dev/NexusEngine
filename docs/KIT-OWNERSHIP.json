@@ -3,9 +3,9 @@
   "counts": {
     "manifestOwnedInternalModules": 1379,
     "manifestProvenPublicAtoms": 648,
-    "optionalProviderModules": 65,
-    "rootContractModules": 33,
-    "sourceModules": 2125,
+    "optionalProviderModules": 71,
+    "rootContractModules": 35,
+    "sourceModules": 2133,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -1066,6 +1066,24 @@
     },
     {
       "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Configured scene runtime Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/configured-scene-runtime-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/simulation/configured-scene-runtime-kit/browser/particle-compute.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createParticleComputeProvider"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
       "currentConsumers": [
         "./kits/simulation/configured-scene-runtime/browser"
       ],
@@ -1086,6 +1104,24 @@
         "gameMessage",
         "mountFeedback",
         "mountGame"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Configured scene runtime Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/configured-scene-runtime-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/simulation/configured-scene-runtime-kit/browser/scene.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createSceneView"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -1156,6 +1192,24 @@
     },
     {
       "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Configured scene runtime Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/configured-scene-runtime-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/simulation/configured-scene-runtime-kit/documents.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "readBundle"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
       "currentConsumers": [
         "./kits/simulation/configured-scene-runtime/export"
       ],
@@ -1197,6 +1251,7 @@
         "connectScene",
         "createSceneRuntime",
         "installConfiguredSceneRuntime",
+        "openNexus",
         "platformOffset",
         "sceneRuntimeManifest"
       ],
@@ -1217,6 +1272,60 @@
       "proof": null,
       "publicExports": [
         "sceneRuntimeManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Configured scene runtime Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/configured-scene-runtime-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/simulation/configured-scene-runtime-kit/mount.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "mountScene"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Configured scene runtime Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/configured-scene-runtime-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/simulation/configured-scene-runtime-kit/open.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "openNexus"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Configured scene runtime Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/configured-scene-runtime-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/simulation/configured-scene-runtime-kit/owners.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "owners"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -2974,6 +3083,7 @@
         "installAuthoringAnimationServices",
         "normalizeAuthoringAnimation",
         "normalizeAuthoringShape",
+        "normalizeClip",
         "retargetAuthoringClip",
         "sampleAuthoringArrangement",
         "sampleAuthoringClip",
@@ -3168,7 +3278,10 @@
         "status": "proven"
       },
       "publicExports": [
-        "createAuthoringAssemblyServiceKit"
+        "createAuthoringAssemblyServiceKit",
+        "prepareMeshSurface",
+        "sampleMeshSurface",
+        "transformPoint"
       ],
       "responsibility": "Own assembly source operations.",
       "reviewStatus": "manifest-proven-public-atom"
@@ -3203,6 +3316,8 @@
       "proof": null,
       "publicExports": [
         "authoringRandom",
+        "prepareMeshSurface",
+        "sampleMeshSurface",
         "scatterAuthoringInstances"
       ],
       "responsibility": null,
@@ -5103,8 +5218,11 @@
         "createAuthoringUVServiceKit",
         "createAuthoringWorkspaceServiceKit",
         "inspectGeometry",
+        "multiplyMatrix",
         "reviewAuthoringAgentEvidence",
         "selectGeometry",
+        "transformMatrix",
+        "transformPoint",
         "validateSelection"
       ],
       "responsibility": null,
@@ -5384,7 +5502,8 @@
         "status": "proven"
       },
       "publicExports": [
-        "createAuthoringMaterialServiceKit"
+        "createAuthoringMaterialServiceKit",
+        "normalizeAuthoringMaterial"
       ],
       "responsibility": "Own material source operations.",
       "reviewStatus": "manifest-proven-public-atom"
@@ -7412,7 +7531,8 @@
       "publicExports": [
         "installAuthoringPublishingServices",
         "normalizeAuthoringPublishing",
-        "prepareAuthoringDelivery"
+        "prepareAuthoringDelivery",
+        "prepareSceneDelivery"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -14060,7 +14180,8 @@
       "proof": null,
       "publicExports": [
         "CAMERA_PROJECTIONS",
-        "DEFAULT_CAMERA_FRAMING_POLICY"
+        "DEFAULT_CAMERA_FRAMING_POLICY",
+        "describeSceneCamera"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -16059,6 +16180,24 @@
       "owner": "n:composition",
       "ownershipBasis": "catalog-infrastructure",
       "packageEntrypoints": [],
+      "path": "src/core-domains/document-operations.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "documentMethods"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-infrastructure"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:composition",
+      "ownershipBasis": "catalog-infrastructure",
+      "packageEntrypoints": [],
       "path": "src/core-domains/domain-kit.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -17186,7 +17325,8 @@
       "proof": null,
       "publicExports": [
         "createInputBindings",
-        "resolveInputBinding"
+        "resolveInputBinding",
+        "sceneInputBindings"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -17911,7 +18051,8 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "createLightingDescriptor"
+        "createLightingDescriptor",
+        "describeSceneLights"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -30999,6 +31140,7 @@
         "groundQuery",
         "multiRaycast",
         "physicsQueriesSubdomainManifest",
+        "sweepMovingQuery",
         "sweepQuery",
         "visibilityQuery"
       ],
@@ -31530,6 +31672,7 @@
         "queryFilter",
         "raycast",
         "shapecast",
+        "sweepMovingQuery",
         "sweepQuery",
         "visibilityQuery"
       ],
@@ -40009,7 +40152,9 @@
         "effectGraph",
         "fogRender",
         "foliageRender",
+        "particleAppearance",
         "particleRender",
+        "particleShapes",
         "terrainRender",
         "trailRender",
         "volumetricRender",
@@ -40048,6 +40193,7 @@
         "createVolumetricRenderKit",
         "createWaterRenderKit",
         "effectGraph",
+        "particleShapes",
         "renderEffectsSubdomainManifest"
       ],
       "responsibility": null,
@@ -53343,9 +53489,11 @@
       "proof": null,
       "publicExports": [
         "createParticleState",
+        "frameOf",
         "launchEffect",
         "normalizeParticleConfig",
         "normalizeParticleDefinition",
+        "sampleParticles",
         "stepParticles",
         "validateParticleState"
       ],
@@ -58898,6 +59046,25 @@
       "owner": "engine-foundation",
       "ownershipBasis": "minimal-root-contract",
       "packageEntrypoints": [],
+      "path": "src/foundation/keyframes.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "linearValues",
+        "trackSegment"
+      ],
+      "responsibility": null,
+      "reviewStatus": "root-contract"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine foundation",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "engine-foundation",
+      "ownershipBasis": "minimal-root-contract",
+      "packageEntrypoints": [],
       "path": "src/foundation/lifecycle-contracts.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -58952,10 +59119,12 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "accepts",
         "check",
         "isOperationId",
         "isPortType",
         "isTypeParameter",
+        "linkNexusDocument",
         "operationFingerprint",
         "operationsFor",
         "parseNexusDocument",
@@ -59215,7 +59384,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5",
+  "registrySha256": "c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

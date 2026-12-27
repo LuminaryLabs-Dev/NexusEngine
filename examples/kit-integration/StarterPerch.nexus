@@ -1,0 +1,456 @@
+{
+  "id": "StarterPerch",
+  "version": "1",
+  "inputs": {
+    "player": "object"
+  },
+  "flow": "Linear",
+  "defaults": {
+    "player": {
+      "id": "explorer"
+    }
+  },
+  "steps": [
+    {
+      "id": "arrive",
+      "use": "interaction.waitForEnter",
+      "bind": {
+        "zone": {
+          "value": {
+            "id": "lookout"
+          }
+        },
+        "entity": "input.player"
+      }
+    },
+    {
+      "id": "inspect",
+      "use": "interaction.watch",
+      "bind": {
+        "target": {
+          "value": {
+            "id": "telescope"
+          }
+        },
+        "player": "input.player"
+      }
+    },
+    {
+      "id": "examined",
+      "use": "sequence.wait",
+      "bind": {
+        "handle": "inspect.handle"
+      }
+    },
+    {
+      "id": "reveal",
+      "use": "realtime.emit",
+      "bind": {
+        "type": {
+          "value": "story.reveal"
+        },
+        "payload": {
+          "value": {
+            "text": "Through the salt-streaked glass, a distant lighthouse answers."
+          }
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "arrival": "arrive.event",
+    "inspection": "examined.result"
+  },
+  "definitions": [
+    {
+      "id": "Perch",
+      "version": "1",
+      "inputs": {},
+      "steps": [
+        {
+          "id": "slab",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "box",
+                "width": 7,
+                "height": 0.24,
+                "depth": 3.8
+              }
+            }
+          }
+        },
+        {
+          "id": "disc",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "cylinder",
+                "height": 0.04,
+                "radius": 1.24,
+                "segments": 48
+              }
+            }
+          }
+        },
+        {
+          "id": "body",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "cylinder",
+                "height": 0.76,
+                "radius": 0.26,
+                "segments": 32
+              }
+            }
+          }
+        },
+        {
+          "id": "tripod",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "cylinder",
+                "height": 1.22,
+                "radius": 0.048,
+                "segments": 18
+              }
+            }
+          }
+        },
+        {
+          "id": "barrel",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "cylinder",
+                "height": 1,
+                "radius": 0.18,
+                "segments": 24
+              }
+            }
+          }
+        },
+        {
+          "id": "rim",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "cylinder",
+                "height": 0.12,
+                "radius": 0.225,
+                "segments": 24
+              }
+            }
+          }
+        },
+        {
+          "id": "lens",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "cylinder",
+                "height": 0.035,
+                "radius": 0.168,
+                "segments": 24
+              }
+            }
+          }
+        },
+        {
+          "id": "slate",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.075,
+                  0.13,
+                  0.22,
+                  1
+                ],
+                "metallic": 0.1,
+                "roughness": 0.26
+              }
+            }
+          }
+        },
+        {
+          "id": "copper",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.82,
+                  0.33,
+                  0.05,
+                  1
+                ],
+                "metallic": 0.78,
+                "roughness": 0.26
+              }
+            }
+          }
+        },
+        {
+          "id": "zone",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.065,
+                  0.36,
+                  0.42,
+                  1
+                ],
+                "metallic": 0.1,
+                "roughness": 0.26
+              }
+            }
+          }
+        },
+        {
+          "id": "enamel",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.1,
+                  0.7,
+                  0.74,
+                  1
+                ],
+                "metallic": 0.1,
+                "roughness": 0.26
+              }
+            }
+          }
+        },
+        {
+          "id": "glass",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.22,
+                  0.84,
+                  1,
+                  1
+                ],
+                "metallic": 0.1,
+                "roughness": 0.26
+              }
+            }
+          }
+        },
+        {
+          "id": "build",
+          "use": "scene.compose",
+          "bind": {
+            "nodes": {
+              "value": [
+                {
+                  "id": "dock",
+                  "name": "dock",
+                  "meshId": "slab",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      -0.12,
+                      0
+                    ]
+                  }
+                },
+                {
+                  "id": "lookout",
+                  "name": "lookout",
+                  "meshId": "disc",
+                  "materials": [
+                    "zone"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.55,
+                      0.015,
+                      0
+                    ]
+                  }
+                },
+                {
+                  "id": "explorer",
+                  "name": "explorer",
+                  "meshId": "body",
+                  "materials": [
+                    "enamel"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.3,
+                      0.42,
+                      0
+                    ]
+                  }
+                },
+                {
+                  "id": "mount",
+                  "name": "mount",
+                  "meshId": "tripod",
+                  "materials": [
+                    "copper"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.9,
+                      0.61,
+                      0
+                    ]
+                  }
+                },
+                {
+                  "id": "telescope",
+                  "name": "telescope",
+                  "meshId": "barrel",
+                  "materials": [
+                    "copper"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.9,
+                      1.23,
+                      0
+                    ],
+                    "rotation": [
+                      0.58,
+                      0,
+                      -0.39,
+                      0.715
+                    ]
+                  }
+                },
+                {
+                  "id": "bezel",
+                  "name": "bezel",
+                  "meshId": "rim",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.17,
+                      1.24,
+                      0.4
+                    ],
+                    "rotation": [
+                      0.58,
+                      0,
+                      -0.39,
+                      0.715
+                    ]
+                  }
+                },
+                {
+                  "id": "objective",
+                  "name": "objective",
+                  "meshId": "lens",
+                  "materials": [
+                    "glass"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.21,
+                      1.24,
+                      0.46
+                    ],
+                    "rotation": [
+                      0.58,
+                      0,
+                      -0.39,
+                      0.715
+                    ]
+                  }
+                }
+              ]
+            },
+            "components": {
+              "value": {
+                "explorer": {
+                  "player": true,
+                  "speed": 3.6,
+                  "collider": {
+                    "type": "sphere",
+                    "radius": 0.26
+                  }
+                },
+                "lookout": {
+                  "sensor": {
+                    "type": "sphere",
+                    "radius": 1.25
+                  }
+                },
+                "telescope": {
+                  "interactive": true,
+                  "range": 1.7
+                }
+              }
+            },
+            "meshes": {
+              "fields": {
+                "slab": "slab.mesh",
+                "disc": "disc.mesh",
+                "body": "body.mesh",
+                "tripod": "tripod.mesh",
+                "barrel": "barrel.mesh",
+                "rim": "rim.mesh",
+                "lens": "lens.mesh"
+              }
+            },
+            "materials": {
+              "fields": {
+                "slate": "slate.material",
+                "copper": "copper.material",
+                "zone": "zone.material",
+                "enamel": "enamel.material",
+                "glass": "glass.material"
+              }
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "scene": "build.scene"
+      }
+    }
+  ],
+  "display": "Perch",
+  "playback": {
+    "bounds": 3.3,
+    "instructions": "Move onto the teal circle with the arrow keys or drag. Press E or select the telescope.",
+    "radius": 2.6,
+    "view": [
+      0.16,
+      0.75,
+      1.15
+    ],
+    "events": [
+      {
+        "type": "story.reveal",
+        "messageField": "text"
+      }
+    ]
+  }
+}

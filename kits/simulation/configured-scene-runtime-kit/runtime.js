@@ -47,7 +47,7 @@ export function createSceneRuntime(
     elapsed: 0,
     position: playerId ? [...geometry[playerId].position] : null,
     collected: [],
-    secondsLeft: settings.seconds,
+    secondsLeft: settings.seconds ?? null,
   };
   const config = {
     "action-locomotion-kit": {
@@ -90,7 +90,10 @@ export function createSceneRuntime(
     .filter((k) => factories[k.registryId])
     .map((k) => factories[k.registryId](config[k.registryId] ?? {}));
   const engine = suppliedEngine ?? createEngine({ kits });
-  if (suppliedEngine) for (const kit of kits) engine.installKit(kit);
+  if (suppliedEngine) for (const kit of kits) {
+    if (data.native && engine.kits.some(current => current.id === kit.id)) continue;
+    engine.installKit(kit);
+  }
   connectScene(engine, data, geometry);
   let delta = 0,
     input = { x: 0, y: 0 },
@@ -161,7 +164,7 @@ export function createSceneRuntime(
             state.events = [];
             frame++;
             state.elapsed += delta;
-            state.secondsLeft = Math.max(
+            if (settings.seconds != null) state.secondsLeft = Math.max(
               0,
               Math.ceil(settings.seconds - state.elapsed),
             );

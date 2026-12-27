@@ -1,4 +1,4 @@
-export { effectGraph } from "./effects.js";
+export { effectGraph, particleShapes } from "./effects.js";
 import { createParticleRenderKit } from "./kits/particle-render-kit/index.js";
 import { createTrailRenderKit } from "./kits/trail-render-kit/index.js";
 import { createDecalRenderKit } from "./kits/decal-render-kit/index.js";

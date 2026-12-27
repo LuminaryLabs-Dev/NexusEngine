@@ -11,6 +11,16 @@ export const installExportCapability=({engine})=>({inspect({packet,format,provid
 export const installExportValidation=({engine})=>({validate({bytes,resources,format,providerId,signal}){return engine.n.authoringExportRegistry.get(format,providerId).validate(asBytes(bytes),{resources,signal});}});
 export const installExportReceipt=ctx=>createAuthoringLedger(ctx.kitId,10000,ctx);
 export function installExport({project,engine}){
+ async function encode(input) {
+    const packet=prepare(input),format=input.format??'glb',provider=engine.n.authoringExportRegistry.get(format,input.providerId),inspection=provider.inspect(packet);if(inspection.errors)throw fail('AUTHORING_EXPORT_UNSUPPORTED','Export compatibility check failed.',{inspection});
+    input.onProgress?.({stage:'encode',format});const raw=await provider.encode(packet,{signal:input.signal});abort(input.signal);
+    const bytes=asBytes(raw.bytes).slice(),resources=resourcesOf(raw.resources);if(digest(bytes)!==raw.hash)throw fail('AUTHORING_EXPORT_HASH','Provider hash differs from encoded bytes.');
+    input.onProgress?.({stage:'validate',format});const validation=await provider.validate(bytes,{resources,signal:input.signal});if(!validation||!Number.isInteger(validation.errors)||validation.errors!==0)throw fail('AUTHORING_EXPORT_INVALID','Encoded artifact failed native validation.',{validation});
+    const fingerprint={packet:packet.hash,provider:provider.id,format,target:input.target??null,outputHash:raw.hash},requestId=input.requestId??'export-'+digest(jsonBytes(fingerprint)).slice(7);
+    const baseReceipt=record({schema:'nexusengine.authoring-export-receipt/2',requestId,format,provider:provider.id,profile:provider.profile,sourcePacket:packet.hash,source:packet.source,outputHash:raw.hash,byteLength:bytes.length,warnings:[...packet.warnings,...inspection.issues.filter(i=>i.severity==='warning'),...(raw.warnings??[])],validation});
+    const artifact={format,fileName:raw.fileName,bytes,resources,hash:raw.hash,validation,receipt:baseReceipt};
+    return {artifact,requestId,fingerprint};
+ }
  function prepare(input){
    const packet=input.packet??engine.n.authoringPublishing.prepare({assemblyId:input.assemblyId??'scene',...(input.profile??{})});
    const {hash:claimed,...body}=packet;
@@ -22,15 +32,21 @@ export function installExport({project,engine}){
  return {
   formats:()=>engine.n.authoringExportRegistry.list(),registerProvider:p=>engine.n.authoringExportRegistry.register(p),
   inspect(input){const packet=prepare(input);return engine.n.authoringExportCapability.inspect({packet,format:input.format??'glb',providerId:input.providerId});},
+  async exportScene(scene,format="glb",options={}) {
+    requireFields(options,["profile","providerId","signal","onProgress"],"scene export");
+    abort(options.signal);
+    const packet=engine.n.authoringPublishing.prepareScene(scene,options.profile);
+    const {artifact}=await encode({...options,packet,format});
+    const omitted=[];
+    if(scene.effects?.length)omitted.push("live particle simulation");
+    if(Object.keys(scene.components??{}).length)omitted.push("runtime components");
+    return {...artifact,omitted};
+  },
   async export(input){
     requireFields(input,['requestId','packet','assemblyId','format','profile','providerId','target','signal','onProgress'],'export request');abort(input.signal);
-    const packet=prepare(input),format=input.format??'glb',provider=engine.n.authoringExportRegistry.get(format,input.providerId),inspection=provider.inspect(packet);if(inspection.errors)throw fail('AUTHORING_EXPORT_UNSUPPORTED','Export compatibility check failed.',{inspection});
-    assertPacketCurrent(packet);const context=project.context();input.onProgress?.({stage:'encode',format});const raw=await provider.encode(packet,{signal:input.signal});abort(input.signal);
-    const bytes=asBytes(raw.bytes).slice(),resources=resourcesOf(raw.resources);if(digest(bytes)!==raw.hash)throw fail('AUTHORING_EXPORT_HASH','Provider hash differs from encoded bytes.');
-    input.onProgress?.({stage:'validate',format});const validation=await provider.validate(bytes,{resources,signal:input.signal});if(!validation||!Number.isInteger(validation.errors)||validation.errors!==0)throw fail('AUTHORING_EXPORT_INVALID','Encoded artifact failed native validation.',{validation});
-    const fingerprint={packet:packet.hash,provider:provider.id,format,target:input.target??null,outputHash:raw.hash},requestId=input.requestId??'export-'+digest(jsonBytes(fingerprint)).slice(7);
-    const baseReceipt=record({schema:'nexusengine.authoring-export-receipt/2',requestId,format,provider:provider.id,profile:provider.profile,sourcePacket:packet.hash,source:packet.source,outputHash:raw.hash,byteLength:bytes.length,warnings:[...packet.warnings,...inspection.issues.filter(i=>i.severity==='warning'),...(raw.warnings??[])],validation});
-    const artifact={format,fileName:raw.fileName,bytes,resources,hash:raw.hash,validation,receipt:baseReceipt};
+    const packet=prepare(input);assertPacketCurrent(packet);const context=project.context();
+    const {artifact,requestId,fingerprint}=await encode(input);
+    const baseReceipt=artifact.receipt;
     // A durable success receipt is recorded only after the protected publication succeeds.
     assertPacketCurrent(packet);abort(input.signal);
     const receipt=await engine.n.authoringExportReceipt.run(requestId,fingerprint,()=>project.withSourceGuard(context,async()=>{

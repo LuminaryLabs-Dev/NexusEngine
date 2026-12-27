@@ -58,7 +58,46 @@ async function confirmPlan(plan) {
   }
 }
 
+async function openDocument(argv) {
+  const [path,...flags]=argv;
+  if(!path||path==="--help") {
+    console.log("nexusengine open <file.nexus> [--headless] [--ticks count] [--out file.glb|file.fbx]");
+    return;
+  }
+  let out,ticks=0,headless=false;
+  for(let i=0;i<flags.length;i++) {
+    if(flags[i]==="--out")out=flags[++i]??"";
+    else if(flags[i]==="--ticks")ticks=Number(flags[++i]);
+    else if(flags[i]==="--headless"||flags[i]==="--json")headless=true;
+    else throw Error("Unknown open option "+flags[i]);
+  }
+  if(!Number.isSafeInteger(ticks)||ticks<0||ticks>10000)throw RangeError("Invalid tick count");
+  if(out!==undefined&&!/\.(glb|fbx)$/i.test(out))throw Error("Expected a GLB or FBX destination");
+  if(!headless&&!ticks&&!out) {
+    const {serveNexus}=await import("../examples/kit-integration/serve.mjs");
+    return serveNexus({source:path});
+  }
+  const {createEngine}=await import("nexusengine");
+  const session=await createEngine().open(path);
+  try {
+    for(let i=0;i<ticks;i++) {
+      session.step();
+      await new Promise(resolve=>setImmediate(resolve));
+    }
+    const result={id:session.document.id,lock:session.prepared.lock,outputs:Object.keys(session.outputs),
+      instances:session.scene?.instances.length??0,ticks,particles:session.frame?.particles?.particles.length??0};
+    if(out) {
+      const artifact=await session.export(out.split(".").pop().toLowerCase());
+      if(Object.keys(artifact.resources).length)throw Error("Use the export API to save companion resources.");
+      await (await import("node:fs/promises")).writeFile(out,artifact.bytes,{flag:"wx"});
+      Object.assign(result,{out,hash:artifact.hash,omitted:artifact.omitted});
+    }
+    console.log(JSON.stringify(result));
+  } finally {session.dispose();}
+}
+
 async function main() {
+  if(process.argv[2]==="open")return openDocument(process.argv.slice(3));
   if (process.argv[2] === "agent") {
     const { runAgentCli } = await import("../src/adapters/node/agent-cli.js");
     await runAgentCli(process.argv.slice(3));

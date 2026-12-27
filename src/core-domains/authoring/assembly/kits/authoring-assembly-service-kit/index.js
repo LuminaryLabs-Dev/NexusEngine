@@ -42,3 +42,5 @@ export function createAuthoringAssemblyServiceKit(config = {}) {
     },
   });
 }
+export { prepareMeshSurface, sampleMeshSurface } from "../../scatter.js";
+export { transformPoint } from "../../../contracts/transforms.js";

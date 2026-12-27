@@ -13,6 +13,19 @@ export function createSequenceKit(config = {}) {
     manifestId: "runtime-sequence-kit",
     operations: [
       {
+        id:"sequence.read", version:"1", pure:true,
+        inputs:{source:"data",path:"array"}, outputs:{value:"data"},
+        execute({source,path}) {
+          if(path.length>32)throw RangeError("Reference depth exceeded");
+          for (const key of path) {
+            if((typeof key!=="string" && !Number.isSafeInteger(key)) || !source ||
+               typeof source!=="object" || !Object.hasOwn(source,key))throw TypeError("Missing field "+key);
+            source=source[key];
+          }
+          return {value:source};
+        },
+      },
+      {
         id: "sequence.wait", version: "1",
         inputs: { handle: "handle" }, outputs: { result: "object" },
         async execute({ handle }, run) { return { result: await run.wait(handle) }; },
@@ -65,6 +78,7 @@ export function createSequenceKit(config = {}) {
           resolve: id => config.resolve?.(id) ?? registry.resolve(id),
         }),
         discoverOperations: registry.discover,
+        discoverTypes: registry.types,
         dispatch: events.dispatch,
         subscribe: events.subscribe,
         bindOperationEvents: events.bind,

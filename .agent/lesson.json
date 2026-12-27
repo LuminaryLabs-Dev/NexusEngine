@@ -131,6 +131,24 @@
       "topic": "event-ownership",
       "lesson": "Exercise the same domain event with each optional consumer installed and absent. Count delivery at Realtime and at the consumer separately, including duplicate frames and reconnection with a held input.",
       "source": "core-freeze-006"
+    },
+    {
+      "id": "L-registration-coverage",
+      "topic": "operation-coverage",
+      "lesson": "Check each declared document binding against both the installed public API and the operation owner. Domain Kit and Domain Service Kit constructors meet at the manifest contract.",
+      "source": "universal-007"
+    },
+    {
+      "id": "L-live-document-proof",
+      "topic": "composition",
+      "lesson": "Exercise the public opener with a fresh host and inspect a paused viewport after resize. A prepared Sequence with preinstalled dependencies misses sensor discovery and visible canvas loss.",
+      "source": "native-007"
+    },
+    {
+      "id": "L-sampling-dispatch",
+      "topic": "simulation",
+      "lesson": "Bind requested particle compute before the first Sequence operation and verify actual dispatch counts as well as output parity. Mount-only setup silently lets offline sampling compare CPU results against themselves.",
+      "source": "closure-007"
     }
   ]
 }

@@ -29,3 +29,24 @@ Content, balance and scene references belong in game repositories. Studio is an 
 Validation and provenance: `.agent/runs/2026-10-24-drift-runtime/`. Source was extracted from Studio 0.6.0 commit `1a3bf8a77afa312537c5ff1b5c48ff2ecf22db1f` with owner authorization, then migrated to public Engine APIs, independent browser hosting and serializable runtime coordination. Scene rendering excludes editor Orbit/Transform controls.
 
 For continuous play, settings.compactFrameReceipts = true reserves the consecutive move-N and contact-N command IDs for scene ticks. Only the latest consecutive receipt is retained for each stream. Use scene snapshots for rewind. Leave this off for full command history. Other IDs retain normal idempotency.
+
+## Linked instances
+
+Save a node hierarchy through savePrefab(root). The returned identity can
+be passed to instantiate(id, overrides). Overrides are indexed by source node
+ID. Mesh, animation and material identities are shared. editNode stores local
+overrides and updatePrefab(id, changes, sourceId) propagates source edits across
+scenes in one Project transaction. Nested instances retain their source links.
+Use setInstanceActive(id, false) to suspend presentation and gameplay bindings,
+true to resume and disposeInstance(id) to remove the placement. A snapshot or
+undo restores links and independently overridden values. Keep player control
+and camera ownership in the destination scene.
+
+## Native documents
+
+Use engine.open(source) for construction, input, fixed-step updates and
+presentation. The CLI supplies the same player for all integration examples.
+See [composition and playback](../../../docs/sequence-production.md#declarative-playback)
+for the document, local companion and host override rules. View state and
+physics events come from the mounted session. Browser and terminal hosts only
+adapt devices, clocks and presentation.

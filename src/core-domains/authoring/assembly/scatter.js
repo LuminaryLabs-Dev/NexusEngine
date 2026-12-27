@@ -86,47 +86,8 @@ export function scatterAuthoringInstances(assembly, get, parameters) {
       "AUTHORING_UNSUPPORTED_SCATTER",
       "Surface requires positive uniform scale; apply its scale before scattering.",
     );
-  const mesh = get(source.meshId).content,
-    evaluated = evaluateAuthoringMesh(mesh),
-    mask = p.densityAttribute
-      ? mesh.attributes.find((a) => a.id === p.densityAttribute)
-      : null;
-  if (
-    p.densityAttribute &&
-    (!mask || mask.domain !== "vertex" || mask.arity !== 1)
-  )
-    throw error(
-      "AUTHORING_INVALID_SCATTER",
-      "Density needs a scalar vertex attribute.",
-    );
-  if (mask)
-    for (const value of Object.values(mask.values))
-      requireNumber(value[0], "density", 0, 1);
-  const triangles = [];
-  let area = 0;
-  for (let i = 0; i < evaluated.positions.length; i += 9) {
-    const points = [0, 3, 6].map((j) =>
-        vadd(
-          transform.translation,
-          quatRotate(
-            transform.rotation,
-            vmul(evaluated.positions.slice(i + j, i + j + 3), s),
-          ),
-        ),
-      ),
-      cross = vcross(vsub(points[1], points[0]), vsub(points[2], points[0])),
-      normal = vunit(cross);
-    if (normal[1] < normalYMin) continue;
-    area += Math.hypot(...cross) / 2;
-    triangles.push({
-      points,
-      normal,
-      area,
-      source: evaluated.sourceVertices.slice(i / 3, i / 3 + 3),
-    });
-  }
-  if (!triangles.length || area <= 0)
-    throw error("AUTHORING_EMPTY_SCATTER_SURFACE", "No eligible surface area.");
+  const surface=prepareMeshSurface(get(source.meshId).content,p,transform);
+  const {area}=surface;
   const random = authoringRandom(p.seed ?? 0),
     nodes = [],
     grid = new Map(),
@@ -147,33 +108,10 @@ export function scatterAuthoringInstances(assembly, get, parameters) {
   let attempts = 0;
   while (nodes.length < count && attempts < Math.min(count * 200, 1000000)) {
     attempts++;
-    const select = random() * area;
-    let lo = 0,
-      hi = triangles.length - 1;
-    while (lo < hi) {
-      const mid = (lo + hi) >> 1;
-      if (triangles[mid].area < select) lo = mid + 1;
-      else hi = mid;
-    }
-    const triangle = triangles[lo],
-      u = Math.sqrt(random()),
-      v = random(),
-      weights = [1 - u, u * (1 - v), u * v];
-    if (mask) {
-      const density = weights.reduce(
-        (n, w, i) => n + w * (mask.values[triangle.source[i]]?.[0] ?? 0),
-        0,
-      );
-      if (random() > Math.max(0, Math.min(1, density))) continue;
-    }
-    const point = vadd(
-        weights.reduce(
-          (sum, w, i) => vadd(sum, vmul(triangle.points[i], w)),
-          [0, 0, 0],
-        ),
-        vmul(triangle.normal, offset),
-      ),
-      cell = cells(point);
+    const result=sampleMeshSurface(surface,random);
+    if(!result)continue;
+    const {point,triangle}=result, cell = cells(point);
+
     let crowded = false;
     if (minimum > 0)
       for (let x = -1; x <= 1; x++)
@@ -225,4 +163,80 @@ export function scatterAuthoringInstances(assembly, get, parameters) {
     surfaceArea: area,
     algorithm: "area-weighted-mulberry32-spatial-grid/1",
   };
+}
+
+export function prepareMeshSurface(mesh,p={},transform=normalizeTransform({})) {
+  const s=transform.scale[0],normalYMin=requireNumber(p.normalYMin??-1,"normal Y threshold",-1,1);
+  const offset=requireNumber(p.offset??0,"surface offset",-1e6,1e6);
+  const evaluated = evaluateAuthoringMesh(mesh),
+    mask = p.densityAttribute
+      ? mesh.attributes.find((a) => a.id === p.densityAttribute)
+      : null;
+  if (
+    p.densityAttribute &&
+    (!mask || mask.domain !== "vertex" || mask.arity !== 1)
+  )
+    throw error(
+      "AUTHORING_INVALID_SCATTER",
+      "Density needs a scalar vertex attribute.",
+    );
+  if (mask)
+    for (const value of Object.values(mask.values))
+      requireNumber(value[0], "density", 0, 1);
+  const triangles = [];
+  let area = 0;
+  for (let i = 0; i < evaluated.positions.length; i += 9) {
+    const points = [0, 3, 6].map((j) =>
+        vadd(
+          transform.translation,
+          quatRotate(
+            transform.rotation,
+            vmul(evaluated.positions.slice(i + j, i + j + 3), s),
+          ),
+        ),
+      ),
+      cross = vcross(vsub(points[1], points[0]), vsub(points[2], points[0])),
+      normal = vunit(cross);
+    if (normal[1] < normalYMin) continue;
+    area += Math.hypot(...cross) / 2;
+    triangles.push({
+      points,
+      normal,
+      area,
+      source: evaluated.sourceVertices.slice(i / 3, i / 3 + 3),
+    });
+  }
+  if (!triangles.length || area <= 0)
+    throw error("AUTHORING_EMPTY_SCATTER_SURFACE", "No eligible surface area.");
+  return {area,triangles,mask,offset};
+}
+
+export function sampleMeshSurface({area,triangles,mask,offset},random) {
+    const select = random() * area;
+    let lo = 0,
+      hi = triangles.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (triangles[mid].area < select) lo = mid + 1;
+      else hi = mid;
+    }
+    const triangle = triangles[lo],
+      u = Math.sqrt(random()),
+      v = random(),
+      weights = [1 - u, u * (1 - v), u * v];
+    if (mask) {
+      const density = weights.reduce(
+        (n, w, i) => n + w * (mask.values[triangle.source[i]]?.[0] ?? 0),
+        0,
+      );
+      if (random() > Math.max(0, Math.min(1, density))) return null;
+    }
+    const point = vadd(
+        weights.reduce(
+          (sum, w, i) => vadd(sum, vmul(triangle.points[i], w)),
+          [0, 0, 0],
+        ),
+        vmul(triangle.normal, offset),
+      );
+    return {point,triangle};
 }

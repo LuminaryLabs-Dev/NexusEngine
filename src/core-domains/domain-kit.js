@@ -34,7 +34,7 @@ function stableFingerprintValue(value, stack = new WeakSet()) {
 function contentFingerprint(config, domain, apiName) {
   const payload = stableFingerprintValue({
     manifestFingerprint: config.metadata?.manifestFingerprint ?? null,
-    ...(config.eventState === "receipt" ? { eventState: "receipt" } : {}),
+    ...(config.eventState && { eventState: config.eventState }),
     id: config.id ?? `n-${domain}-kit`,
     domain,
     domainPath: config.domainPath ?? `n:${domain}`,
@@ -46,6 +46,7 @@ function contentFingerprint(config, domain, apiName) {
     initialState: config.initialState ?? {},
     descriptors: config.descriptors ?? {},
     policies: config.policies ?? {},
+    ...(config.dataTypes && { dataTypes: config.dataTypes }),
     ...(config.operations && { operations: config.operations }),
     adapters: config.adapters ?? {}
   });
@@ -173,6 +174,7 @@ export function createDomainKit(config = {}) {
     version: config.version ?? "0.0.4",
     resources: { State, ...(config.resources ?? {}) },
     events: { ...events, ...(config.events ?? {}) },
+    dataTypes: config.dataTypes,
     operations: config.operations,
     systems: config.systems ?? [],
     metadata: {
@@ -195,23 +197,25 @@ export function createDomainKit(config = {}) {
         if (current.sequence === portable.sequence && JSON.stringify(current) === JSON.stringify(portable)) return getState();
         world.setResource(State, portable);
         const event = events[toPascal(eventName)] ?? events.Updated;
-        if (event) world.emit(event, config.eventState === "delta" ? { domain, sequence: portable.sequence, ...clone(payload) } : { domain, state: clone(portable), ...clone(payload) });
+        if (event) world.emit(event, { domain, state: clone(portable), ...clone(payload) });
         return clone(portable);
       };
 
       // Internal streaming path for Kits owning a validated, detached patch.
       // References to unchanged records are read-only across ECS checkpoints.
       // No caller or event listener receives a reference to the new state.
-      const commitStream = (previous, patch, receipt) => {
+      const commitStream = (previous, patch, receipt, eventName = "updated") => {
         if (previous !== readState()) throw new Error("Stale domain stream.");
-        if (config.eventState !== "receipt") {
+        if (config.eventState !== "receipt" && config.eventState !== "delta") {
           api.update(patch);
           return;
         }
         const sequence = Number(previous.sequence) + 1;
         if (!Number.isSafeInteger(sequence)) throw new RangeError("Invalid stream sequence.");
-        world.setResource(State, { ...previous, ...patch, sequence, lastEvent: "updated" });
-        world.emit(events.Updated, { domain, sequence, receipt: clone(receipt) });
+        const event = events[toPascal(eventName)];
+        if (!event) throw new TypeError("Unknown stream event " + eventName);
+        world.setResource(State, { ...previous, ...patch, sequence, lastEvent: eventName });
+        world.emit(event, { domain, sequence, receipt: clone(receipt) });
       };
 
       const applyCommand = (command, execute) => {

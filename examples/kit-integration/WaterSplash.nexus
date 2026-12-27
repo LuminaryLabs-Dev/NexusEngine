@@ -1,0 +1,971 @@
+{
+  "id": "WaterSplash",
+  "version": "1",
+  "inputs": {
+    "origin": "vector3",
+    "ticks": "integer",
+    "config": "object"
+  },
+  "defaults": {
+    "origin": [
+      0,
+      1.8,
+      0
+    ],
+    "ticks": 84,
+    "config": {
+      "seed": 218,
+      "tickSeconds": 0.016666666666666666
+    }
+  },
+  "steps": [
+    {
+      "id": "parent",
+      "use": "particle-definition",
+      "bind": {
+        "definition": {
+          "value": {
+            "id": "Water",
+            "emitters": [
+              {
+                "id": "drop",
+                "count": 1,
+                "lifetimeTicks": 66,
+                "velocity": {
+                  "min": [
+                    0,
+                    -6.5,
+                    0
+                  ],
+                  "max": [
+                    0,
+                    -6.5,
+                    0
+                  ]
+                },
+                "acceleration": [
+                  0,
+                  -10,
+                  0
+                ],
+                "collision": {
+                  "colliders": [
+                    {
+                      "id": "pool",
+                      "shape": {
+                        "id": "water",
+                        "type": "box",
+                        "halfExtents": [
+                          6,
+                          0.05,
+                          6
+                        ]
+                      },
+                      "pose": {
+                        "position": [
+                          0,
+                          -0.05,
+                          0
+                        ]
+                      }
+                    }
+                  ],
+                  "radius": 0.036,
+                  "friction": 0.34,
+                  "bounce": 0.26,
+                  "kill": true
+                },
+                "style": {
+                  "size": 0.114,
+                  "color": [
+                    [
+                      0,
+                      [
+                        0.9,
+                        1,
+                        1
+                      ]
+                    ],
+                    [
+                      0.35,
+                      [
+                        0.28,
+                        0.86,
+                        1
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.04,
+                        0.42,
+                        0.94
+                      ]
+                    ]
+                  ],
+                  "stretch": 0.17,
+                  "mesh": "droplet",
+                  "trail": 6,
+                  "width": 0.024,
+                  "billboard": false
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "impact",
+      "use": "particle-compose",
+      "bind": {
+        "base": "parent.definition",
+        "child": {
+          "value": {
+            "id": "Spray",
+            "emitters": [
+              {
+                "id": "jets",
+                "layer": 1,
+                "count": 85,
+                "lifetimeTicks": 63,
+                "velocity": {
+                  "min": [
+                    -3.4,
+                    1.2,
+                    -3.4
+                  ],
+                  "max": [
+                    3.4,
+                    5.9,
+                    3.4
+                  ]
+                },
+                "acceleration": [
+                  0,
+                  -11,
+                  0
+                ],
+                "wind": [
+                  0.39,
+                  0,
+                  0
+                ],
+                "drag": 0.008,
+                "neighbors": {
+                  "radius": 0.16,
+                  "strength": -1.9,
+                  "limit": 16
+                },
+                "collision": {
+                  "colliders": [
+                    {
+                      "id": "pool",
+                      "shape": {
+                        "id": "water",
+                        "type": "box",
+                        "halfExtents": [
+                          6,
+                          0.05,
+                          6
+                        ]
+                      },
+                      "pose": {
+                        "position": [
+                          0,
+                          -0.05,
+                          0
+                        ]
+                      }
+                    }
+                  ],
+                  "radius": 0.036,
+                  "friction": 0.34,
+                  "bounce": 0.26,
+                  "kill": false
+                },
+                "style": {
+                  "mesh": "droplet",
+                  "size": [
+                    [
+                      0,
+                      0.033
+                    ],
+                    [
+                      0.5,
+                      0.021
+                    ],
+                    [
+                      1,
+                      0.003
+                    ]
+                  ],
+                  "color": [
+                    [
+                      0,
+                      [
+                        0.16,
+                        0.7,
+                        0.91
+                      ]
+                    ],
+                    [
+                      0.45,
+                      [
+                        0.13,
+                        0.53,
+                        0.75
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.08,
+                        0.36,
+                        0.8
+                      ]
+                    ]
+                  ],
+                  "stretch": 0.32,
+                  "opacity": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      0.6,
+                      0.96
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "trail": 4,
+                  "width": 0.008,
+                  "billboard": false,
+                  "parameters": {
+                    "roughness": [
+                      [
+                        0,
+                        0.08
+                      ],
+                      [
+                        1,
+                        0.45
+                      ]
+                    ]
+                  }
+                }
+              },
+              {
+                "id": "mist",
+                "count": 20,
+                "layer": 2,
+                "lifetimeTicks": 43,
+                "velocity": {
+                  "min": [
+                    -2,
+                    0.7,
+                    -2
+                  ],
+                  "max": [
+                    2,
+                    2,
+                    2
+                  ]
+                },
+                "drag": 0.042,
+                "style": {
+                  "texture": "vapor",
+                  "size": [
+                    [
+                      0,
+                      0.17
+                    ],
+                    [
+                      0.45,
+                      0.48
+                    ],
+                    [
+                      1,
+                      0.75
+                    ]
+                  ],
+                  "opacity": [
+                    [
+                      0,
+                      0.39
+                    ],
+                    [
+                      0.45,
+                      0.25
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "color": [
+                    0.57,
+                    0.93,
+                    1
+                  ],
+                  "blend": "add",
+                  "sheet": {
+                    "columns": 4,
+                    "rows": 4
+                  },
+                  "spin": 1.5
+                }
+              },
+              {
+                "id": "crest",
+                "layer": 1,
+                "count": 21,
+                "lifetimeTicks": 32,
+                "velocity": {
+                  "min": [
+                    -2.6,
+                    2.4,
+                    -2.6
+                  ],
+                  "max": [
+                    2.6,
+                    6.3,
+                    2.6
+                  ]
+                },
+                "acceleration": [
+                  0,
+                  -13,
+                  0
+                ],
+                "drag": 0.014,
+                "style": {
+                  "mesh": "droplet",
+                  "size": [
+                    [
+                      0,
+                      0.055
+                    ],
+                    [
+                      0.35,
+                      0.039
+                    ],
+                    [
+                      1,
+                      0.004
+                    ]
+                  ],
+                  "color": [
+                    [
+                      0,
+                      [
+                        0.026,
+                        0.46,
+                        0.68
+                      ]
+                    ],
+                    [
+                      0.28,
+                      [
+                        0.09,
+                        0.78,
+                        0.88
+                      ]
+                    ],
+                    [
+                      0.71,
+                      [
+                        0.11,
+                        0.46,
+                        0.81
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.017,
+                        0.2,
+                        0.41
+                      ]
+                    ]
+                  ],
+                  "opacity": [
+                    [
+                      0,
+                      0.98
+                    ],
+                    [
+                      0.51,
+                      0.77
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "trail": 14,
+                  "width": [
+                    [
+                      0,
+                      0.18
+                    ],
+                    [
+                      0.38,
+                      0.145
+                    ],
+                    [
+                      0.74,
+                      0.039
+                    ],
+                    [
+                      1,
+                      0.001
+                    ]
+                  ],
+                  "stretch": 0.27,
+                  "billboard": false
+                }
+              },
+              {
+                "id": "punch",
+                "count": 11,
+                "bursts": 2,
+                "intervalTicks": 3,
+                "layer": 1,
+                "lifetimeTicks": 34,
+                "velocity": {
+                  "min": [
+                    -0.95,
+                    4,
+                    -0.95
+                  ],
+                  "max": [
+                    0.95,
+                    6.6,
+                    0.95
+                  ]
+                },
+                "acceleration": [
+                  0,
+                  -13.2,
+                  0
+                ],
+                "style": {
+                  "mesh": "droplet",
+                  "size": [
+                    [
+                      0,
+                      0.043
+                    ],
+                    [
+                      0.29,
+                      0.055
+                    ],
+                    [
+                      1,
+                      0.01
+                    ]
+                  ],
+                  "color": [
+                    [
+                      0,
+                      [
+                        0.026,
+                        0.46,
+                        0.68
+                      ]
+                    ],
+                    [
+                      0.28,
+                      [
+                        0.09,
+                        0.78,
+                        0.88
+                      ]
+                    ],
+                    [
+                      0.71,
+                      [
+                        0.11,
+                        0.46,
+                        0.81
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.017,
+                        0.2,
+                        0.41
+                      ]
+                    ]
+                  ],
+                  "opacity": [
+                    [
+                      0,
+                      0.91
+                    ],
+                    [
+                      0.6,
+                      0.8
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "trail": 16,
+                  "width": [
+                    [
+                      0,
+                      0.135
+                    ],
+                    [
+                      0.35,
+                      0.085
+                    ],
+                    [
+                      1,
+                      0.002
+                    ]
+                  ],
+                  "stretch": 0.3,
+                  "billboard": false
+                }
+              },
+              {
+                "id": "ring1",
+                "startTick": 0,
+                "lifetimeTicks": 55,
+                "count": 1,
+                "layer": 0,
+                "style": {
+                  "mesh": "torus",
+                  "size": [
+                    [
+                      0,
+                      0.1
+                    ],
+                    [
+                      0.36,
+                      1.612
+                    ],
+                    [
+                      1,
+                      2.48
+                    ]
+                  ],
+                  "opacity": [
+                    [
+                      0,
+                      0.52
+                    ],
+                    [
+                      0.4,
+                      0.4
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "color": [
+                    [
+                      0,
+                      [
+                        0.026,
+                        0.46,
+                        0.68
+                      ]
+                    ],
+                    [
+                      0.28,
+                      [
+                        0.09,
+                        0.78,
+                        0.88
+                      ]
+                    ],
+                    [
+                      0.71,
+                      [
+                        0.11,
+                        0.46,
+                        0.81
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.017,
+                        0.2,
+                        0.41
+                      ]
+                    ]
+                  ],
+                  "billboard": false
+                }
+              },
+              {
+                "id": "ring2",
+                "startTick": 6,
+                "lifetimeTicks": 38,
+                "count": 1,
+                "layer": 0,
+                "style": {
+                  "mesh": "torus",
+                  "size": [
+                    [
+                      0,
+                      0.1
+                    ],
+                    [
+                      0.36,
+                      1.118
+                    ],
+                    [
+                      1,
+                      1.72
+                    ]
+                  ],
+                  "opacity": [
+                    [
+                      0,
+                      0.52
+                    ],
+                    [
+                      0.4,
+                      0.4
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "color": [
+                    [
+                      0,
+                      [
+                        0.026,
+                        0.46,
+                        0.68
+                      ]
+                    ],
+                    [
+                      0.28,
+                      [
+                        0.09,
+                        0.78,
+                        0.88
+                      ]
+                    ],
+                    [
+                      0.71,
+                      [
+                        0.11,
+                        0.46,
+                        0.81
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.017,
+                        0.2,
+                        0.41
+                      ]
+                    ]
+                  ],
+                  "billboard": false
+                }
+              }
+            ],
+            "children": [
+              {
+                "id": "rebound",
+                "event": "contact",
+                "emitter": "jets",
+                "maxActivations": 14,
+                "delayTicks": 1,
+                "definition": {
+                  "id": "Patter",
+                  "emitters": [
+                    {
+                      "id": "ring1",
+                      "startTick": 0,
+                      "lifetimeTicks": 15,
+                      "count": 1,
+                      "layer": 0,
+                      "style": {
+                        "mesh": "torus",
+                        "size": [
+                          [
+                            0,
+                            0.1
+                          ],
+                          [
+                            0.36,
+                            0.18200000000000002
+                          ],
+                          [
+                            1,
+                            0.28
+                          ]
+                        ],
+                        "opacity": [
+                          [
+                            0,
+                            0.52
+                          ],
+                          [
+                            0.4,
+                            0.4
+                          ],
+                          [
+                            1,
+                            0
+                          ]
+                        ],
+                        "color": [
+                          [
+                            0,
+                            [
+                              0.026,
+                              0.46,
+                              0.68
+                            ]
+                          ],
+                          [
+                            0.28,
+                            [
+                              0.09,
+                              0.78,
+                              0.88
+                            ]
+                          ],
+                          [
+                            0.71,
+                            [
+                              0.11,
+                              0.46,
+                              0.81
+                            ]
+                          ],
+                          [
+                            1,
+                            [
+                              0.017,
+                              0.2,
+                              0.41
+                            ]
+                          ]
+                        ],
+                        "billboard": false
+                      }
+                    },
+                    {
+                      "id": "flick",
+                      "count": 3,
+                      "lifetimeTicks": 11,
+                      "velocity": {
+                        "min": [
+                          -0.9,
+                          0.8,
+                          -0.9
+                        ],
+                        "max": [
+                          0.9,
+                          1.6,
+                          0.9
+                        ]
+                      },
+                      "acceleration": [
+                        0,
+                        -11,
+                        0
+                      ],
+                      "style": {
+                        "mesh": "droplet",
+                        "size": [
+                          [
+                            0,
+                            0.017
+                          ],
+                          [
+                            1,
+                            0
+                          ]
+                        ],
+                        "color": [
+                          [
+                            0,
+                            [
+                              0.026,
+                              0.46,
+                              0.68
+                            ]
+                          ],
+                          [
+                            0.28,
+                            [
+                              0.09,
+                              0.78,
+                              0.88
+                            ]
+                          ],
+                          [
+                            0.71,
+                            [
+                              0.11,
+                              0.46,
+                              0.81
+                            ]
+                          ],
+                          [
+                            1,
+                            [
+                              0.017,
+                              0.2,
+                              0.41
+                            ]
+                          ]
+                        ],
+                        "stretch": 0.26
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "trigger": {
+          "value": {
+            "id": "impact",
+            "event": "contact",
+            "emitter": "drop",
+            "maxActivations": 1,
+            "delayTicks": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "bake",
+      "use": "particles.sample",
+      "bind": {
+        "definition": "impact.definition",
+        "origin": "input.origin",
+        "ticks": "input.ticks",
+        "config": "input.config"
+      }
+    },
+    {
+      "id": "pool",
+      "use": "geometry.primitive",
+      "bind": {
+        "parameters": {
+          "value": {
+            "type": "cylinder",
+            "radius": 6.1,
+            "height": 0.14,
+            "segments": 64
+          }
+        }
+      }
+    },
+    {
+      "id": "water",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {
+          "value": {
+            "baseColor": [
+              0.004,
+              0.047,
+              0.091,
+              1
+            ],
+            "metallic": 0.27,
+            "roughness": 0.5
+          }
+        }
+      }
+    },
+    {
+      "id": "assembly",
+      "use": "scene.compose",
+      "bind": {
+        "meshes": {
+          "fields": {
+            "pool": "pool.mesh"
+          }
+        },
+        "materials": {
+          "fields": {
+            "water": "water.material"
+          }
+        },
+        "nodes": {
+          "value": [
+            {
+              "id": "surface",
+              "name": "surface",
+              "meshId": "pool",
+              "materials": [
+                "water"
+              ],
+              "transform": {
+                "translation": [
+                  0,
+                  -0.07,
+                  0
+                ]
+              }
+            }
+          ]
+        },
+        "effects": {
+          "items": [
+            {
+              "fields": {
+                "kind": {
+                  "value": "particles"
+                },
+                "origin": "input.origin",
+                "definition": "impact.definition"
+              }
+            }
+          ]
+        },
+        "components": {
+          "value": {
+            "surface": {
+              "onActivate": {
+                "effect": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "definition": "impact.definition",
+    "frames": "bake.frames",
+    "events": "bake.events",
+    "scene": "assembly.scene"
+  },
+  "playback": {
+    "particleInput": "config",
+    "radius": 1.81,
+    "center": [
+      0,
+      0.75,
+      0
+    ]
+  }
+}

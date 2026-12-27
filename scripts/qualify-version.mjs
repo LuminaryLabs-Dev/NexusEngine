@@ -2,6 +2,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, realpathSync, statSync } from 'node:fs';
 import { resolve, relative, isAbsolute, join } from 'node:path';
+import { reconcileConstraints } from "./physics/constraint-review.mjs";
 import { inspectInventory, evaluateEvidence } from './qualification-inventory.mjs';
 
 function runCli() {
@@ -54,8 +55,20 @@ function main(){
   const root=realpathSync(git('rev-parse','--show-toplevel').trim()); process.chdir(root);
   // A regression against a previous matrix can include reviewed kit moves.
   // Release qualification always requires its own immutable version policy.
-  const changes = mode === 'regression' && version === '0.0.6'
-    ? json('docs/migrations/0.0.6-regression.json') : null;
+  const changes = mode === 'regression' && ['0.0.6','0.0.7'].includes(version)
+    ? json('docs/migrations/'+version+'-regression.json') : null;
+  if(changes && version==='0.0.7'){
+    must(changes.parentCommit==='a671e5427b605448f72f4fadd4411ea7d4c13abf','Unexpected 0.0.6 source');
+    git('merge-base','--is-ancestor',changes.parentCommit,'HEAD');
+    const old=JSON.parse(git('show',changes.parentCommit+':package.json'));
+    const current=json('package.json');
+    for(const [id,path] of Object.entries(old.exports))must(JSON.stringify(path)===JSON.stringify(current.exports[id]),'Public path changed '+id);
+    const prior=JSON.parse(git('show',changes.parentCommit+':docs/generated/CORE-CATALOG.json'));
+    const installed=new Map(json('docs/generated/CORE-CATALOG.json').kits.map(k=>[k.id,k]));
+    for(const kit of prior.kits)must(installed.get(kit.id)?.apiName===kit.apiName,'Core kit lost '+kit.id);
+    for(const file of git('ls-tree','-r','--name-only',changes.parentCommit).split('\n').filter(x=>x.endsWith('.nexus')))
+      must(readFileSync(file,'utf8')===git('show',changes.parentCommit+':'+file),'Historical composition changed '+file);
+  }
   if (changes) must(changes.version === version && changes.baselineVersion === '0.0.5', 'Unexpected regression baseline');
   const baselineVersion = changes?.baselineVersion ?? version;
   const dir='.agent/versions/'+baselineVersion, policy=json(join(dir,'qualification-policy.json'));
@@ -93,7 +106,11 @@ function main(){
   if(mode==='dependencies'){console.log(JSON.stringify({...summary,waves:inventory.waves},null,2));return;}
   let receipts=[],proof=null,proofRoot=null;
   if(opts['--proof']){clean(commit);const path=realpathSync(resolve(opts['--proof']));must(!contained(root,path),'Proof must be external to checkout');proofRoot=realpathSync(resolve(path,'..'));proof=json(path);must(proof.sourceCommit===commit&&Array.isArray(proof.receipts),'Invalid proof bundle or stale commit');receipts=proof.receipts;}
-  const evidence=evaluateEvidence(inventory,receipts,commit,(r,req)=>verifiedArtifact(proofRoot,r,req,commit));
+  // Candidate-scoped reconciliation is separate from the historical matrix.
+  // Regression remains available with no external proof and preserves all holds.
+  const candidate=changes && version==="0.0.7" && proof
+    ? reconcileConstraints(inventory,proof,proofRoot,commit,verifiedArtifact) : inventory;
+  const evidence=evaluateEvidence(candidate,receipts,commit,(r,req)=>verifiedArtifact(proofRoot,r,req,commit));
   const coverage={...summary,qualification:evidence.counts,allQualified:evidence.allQualified,passes:inventory.passes,packages:inventory.packages,requirements:evidence.rows};
   if(out)writeFileSync(join(out,'coverage.json'),JSON.stringify(coverage,null,2)+'\n');
   if(mode==='coverage'||mode==='evidence'){console.log(JSON.stringify(out?{...summary,qualification:evidence.counts,allQualified:evidence.allQualified}:coverage,null,2));if(mode==='evidence'&&!evidence.allQualified)process.exitCode=1;return;}

@@ -7,7 +7,7 @@ import { triangulateAuthoringPolygon } from '../../../mesh/geometry.js';
 import { fail, issue, resource, abort } from '../../../contracts/io.js';
 const name=n=>String(n.props[1]??n.name).split('\x00')[0].replace(/^[^:]+::/,'');
 const TIME=46186158000;
-export async function decodeFBX(bytes,{resources={},signal}={}){
+export async function decodeFBX(bytes,{resources={},signal,nodeTracks=false}={}){
  abort(signal);const tree=await decodeFBXTree(bytes),objects=tree.nodes.find(n=>n.name==='Objects'),links=children(tree.nodes.find(n=>n.name==='Connections'),'C').map(n=>n.props),byId=new Map();
  if(!objects)throw fail('AUTHORING_FBX','Objects section missing.');
  for(const o of objects.children){const id=o.props[0];if(!Number.isSafeInteger(id)||byId.has(id))throw fail('AUTHORING_FBX','Invalid or duplicate object ID.');byId.set(id,o);}
@@ -80,13 +80,14 @@ export async function decodeFBX(bytes,{resources={},signal}={}){
  }
  for(const stack of objects.children.filter(x=>x.name==='AnimationStack')){
   const layers=linked(stack.props[0],'AnimationLayer');if(layers.length!==1)throw fail('AUTHORING_FBX_ANIMATION','Exactly one baked animation layer per stack is required.');const curveNodes=linked(layers[0].object.props[0],'AnimationCurveNode');let claimed=0;
-  for(const node of scene.nodes.filter(n=>n.rigId||n.shapeId)){const tracks=[];
-   for(const {object:cn}of curveNodes){const destinations=links.filter(l=>l[0]==='OP'&&l[1]===cn.props[0]);if(destinations.length!==1)throw fail('AUTHORING_FBX_ANIMATION','Curve-node target is ambiguous.');const dest=destinations[0],bone=jointMaps.get(node.id)?.get(dest[2]),morph=morphMaps.get(node.id)?.get(dest[2]);if(!bone&&!morph)continue;claimed++;
+  for(const node of scene.nodes.filter(n=>nodeTracks||n.rigId||n.shapeId)){const tracks=[];
+   for(const {object:cn}of curveNodes){const destinations=links.filter(l=>l[0]==='OP'&&l[1]===cn.props[0]);if(destinations.length!==1)throw fail('AUTHORING_FBX_ANIMATION','Curve-node target is ambiguous.');const dest=destinations[0],bone=jointMaps.get(node.id)?.get(dest[2]),morph=morphMaps.get(node.id)?.get(dest[2]);const object=nodeTracks&&node.id===`n${dest[2]}`&&![...jointMaps.values()].some(map=>map.has(dest[2]));
+    if(!bone&&!morph&&!object)continue;claimed++;
     const property=morph?'weight':{'Lcl Translation':'translation','Lcl Rotation':'rotation','Lcl Scaling':'scale'}[dest[3]];if(!property)throw fail('AUTHORING_FBX_ANIMATION','Unsupported animated property.');
     const curves=linked(cn.props[0],'AnimationCurve').map(({object,relationship})=>({axis:relationship?.split('|').at(-1),times:value(object,'KeyTime',[]).map(t=>t/TIME),values:value(object,'KeyValueFloat',[]),flags:value(object,'KeyAttrFlags',[])})),times=curves[0]?.times??[];
     if(!times.length||curves.some(c=>c.values.length!==times.length||JSON.stringify(c.times)!==JSON.stringify(times)))throw fail('AUTHORING_FBX_ANIMATION','Baked curves must use the same timeline.');
     const step=curves.every(c=>c.flags.every(f=>(f&2)!==0));if(!step&&curves.some(c=>c.flags.some(f=>(f&4)===0)))throw fail('AUTHORING_FBX_ANIMATION','Unbaked cubic FBX curves require an explicit conversion profile.');
-    const defaults=properties(cn),keys=times.map((time,k)=>{const raw=(morph?['DeformPercent']:['X','Y','Z']).map(axis=>curves.find(c=>c.axis===axis)?.values[k]??defaults[`d|${axis}`]??(property==='scale'?1:0));return {time,value:morph?[raw[0]/100]:property==='rotation'?eulerToQuat(raw):raw};});tracks.push({id:`track${cn.props[0]}`,target:morph??bone,property,interpolation:step?'STEP':'LINEAR',keys});
+    const defaults=properties(cn),keys=times.map((time,k)=>{const raw=(morph?['DeformPercent']:['X','Y','Z']).map(axis=>curves.find(c=>c.axis===axis)?.values[k]??defaults[`d|${axis}`]??(property==='scale'?1:0));return {time,value:morph?[raw[0]/100]:property==='rotation'?eulerToQuat(raw):raw};});tracks.push({id:`track${cn.props[0]}`,target:morph??bone??node.id,property,interpolation:step?'STEP':'LINEAR',keys});
    }
    if(tracks.length){const id=`animation${stack.props[0]}-${node.id}`;scene.animations.push({id,rigId:node.rigId??null,shapeId:node.shapeId??null,clips:[{id:`clip${stack.props[0]}`,name:name(stack),duration:Math.max(...tracks.flatMap(t=>t.keys.map(k=>k.time))),tracks}]});node.animationIds.push(id);}
   }

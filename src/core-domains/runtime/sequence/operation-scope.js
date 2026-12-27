@@ -87,11 +87,11 @@ export function createOperationScope(engine, signal, context, saved, trace) {
   }
 
   // Kit resources belong to one execution path. Only the executor calls the kit.
-  function resources(base, status) {
+  function resources(base, status, settings=context) {
     const { path, signal: branch } = base;
     let local;
     const execution = {
-      ...base, engine, get context() { return local ??= copy(context); }, operationId: instance + "/" + path,
+      ...base, engine, get context() { return local ??= copy(settings); }, operationId: instance + "/" + path,
       watch: subscribe => start(path, subscribe, status, branch),
       watchEvent(type, accept, route) {
         return execution.watch((complete, fail) => {

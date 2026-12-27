@@ -29,8 +29,29 @@ export function isOperationId(id) {
       part !== "prototype" && !Object.hasOwn(Object.prototype, part));
 }
 
-const types = new Set(["number", "integer", "string", "boolean", "array", "object", "vector3", "handle"]);
-export const isPortType = type => types.has(type);
+const finiteTuple = (v,n) => Array.isArray(v) && v.length === n && v.every(Number.isFinite);
+const record = v => v !== null && typeof v === "object" && !Array.isArray(v);
+const identified = v => record(v) && typeof v.id === "string" && v.id.length > 0;
+const builtins = new Map(Object.entries({
+  number: Number.isFinite, integer: Number.isSafeInteger, string: v=>typeof v==="string",
+  boolean: v=>typeof v==="boolean", array: Array.isArray, object: record,
+  vector2: v=>finiteTuple(v,2), vector3: v=>finiteTuple(v,3), vector4: v=>finiteTuple(v,4),
+  rotation: v=>finiteTuple(v,4) && v.some(x=>x!==0),
+  color: v=>finiteTuple(v,3)||finiteTuple(v,4), handle: identified,
+  transform: v=>record(v) && ["translation","scale","rotation"].every(k=>v[k]===undefined||finiteTuple(v[k],k==="rotation"?4:3)),
+  objectRef: identified, entityRef: identified, assetRef: identified, documentRef: identified,
+  mesh: v=>record(v)&&Array.isArray(v.vertices)&&Array.isArray(v.faces),
+  geometry: v=>record(v)&&(Array.isArray(v.vertices)||Array.isArray(v.pieces)),
+  material: record, simulation: identified, curve: v=>Array.isArray(v)&&v.length>0&&v.every(pair=>Array.isArray(pair)&&Number.isFinite(pair[0])),
+  data: v=>v!==undefined && typeof v!=="function" && typeof v!=="symbol" && (typeof v!=="number"||Number.isFinite(v))
+}));
+export const isPortType = (type, registry) => builtins.has(type) || registry?.type(type) !== undefined;
+export function accepts(actual, expected) {
+  if (actual===expected || expected==="data" || actual==="data") return true;
+  if (expected==="object") return ["mesh","geometry","material","transform","objectRef","entityRef","assetRef","documentRef","simulation"].includes(actual);
+  if (expected==="array") return ["vector2","vector3","vector4","color","rotation","curve"].includes(actual);
+  return expected==="number" && actual==="integer";
+}
 export const isTypeParameter = type => typeof type === "string" && /^\$[A-Za-z]\w*$/.test(type);
 
 export const check = (ok, message) => {
@@ -43,7 +64,7 @@ export const portName = (id) =>
       !Object.hasOwn(Object.prototype, id),
     "Invalid identifier " + id,
   );
-export function ports(schema, values) {
+export function ports(schema, values, registry) {
   check(
     values && typeof values === "object" && !Array.isArray(values),
     "Expected port object",
@@ -53,22 +74,7 @@ export function ports(schema, values) {
   for (const [key, type] of Object.entries(schema)) {
     const value = values[key];
     check(
-      Object.hasOwn(values, key) &&
-        (type === "vector3"
-          ? Array.isArray(value) && value.length === 3 && [...value].every(Number.isFinite)
-          : type === "handle"
-          ? typeof value?.id === "string" && value.id.length > 0
-          : type === "array"
-          ? Array.isArray(value)
-          : type === "number"
-            ? Number.isFinite(value)
-            : type === "integer"
-              ? Number.isSafeInteger(value)
-              : type === "object"
-                ? value !== null &&
-                  typeof value === "object" &&
-                  !Array.isArray(value)
-                : typeof value === type),
+      Object.hasOwn(values, key) && (builtins.get(type) ?? registry?.type(type)?.validate)?.(value),
       "Invalid " + type + " input or output " + key,
     );
   }
@@ -98,7 +104,7 @@ export function operationFingerprint(op) {
   });
 }
 
-function validatePorts(op) {
+function validatePorts(op, registry) {
   for (const key of Object.keys(op.optionalInputs ?? {}))
     if (Object.hasOwn(op.inputs, key)) throw TypeError("Repeated port " + key);
   const parameters = new Set(Object.values(op.inputs).filter(isTypeParameter));
@@ -106,7 +112,7 @@ function validatePorts(op) {
     if (typeof schema !== "object" || Array.isArray(schema))
       throw TypeError("Invalid operation schema " + op.id);
     for (const [name, type] of Object.entries(schema))
-      if (!isOperationId(name) || name.includes(".") || !(isPortType(type) || parameters.has(type)))
+      if (!isOperationId(name) || name.includes(".") || !(isPortType(type, registry) || parameters.has(type)))
         throw TypeError("Invalid operation port " + op.id + "." + name);
   }
 }
@@ -116,17 +122,29 @@ const registries = new WeakMap();
 export function operationsFor(engine) {
   if (registries.has(engine)) return registries.get(engine);
   const providers = new Map();
-  const effects = new Map();
+  const effects = new Map(), registered = new Map();
   const api = Object.freeze({
     // Stage all registrations before the installer mutates the world.
+    type: name => registered.get(name),
+    types: () => [...builtins.keys(), ...registered.keys()],
     prepare(kit, kitFingerprint) {
+      const additions = new Map();
+      for (const type of kit.dataTypes ?? []) {
+        if (!isOperationId(type?.id) || !type.id.includes(".") || typeof type.validate !== "function" ||
+            typeof type.version !== "string" || !type.version || additions.has(type.id) || registered.has(type.id))
+          throw TypeError("Invalid or duplicate data type " + type?.id);
+        additions.set(type.id,Object.freeze({...type, owner:kit.id, lock:operationRequestHash({
+          kitFingerprint, id:type.id, version:type.version, validate:Function.prototype.toString.call(type.validate)
+        })}));
+      }
+      const available = {type:name=>additions.get(name) ?? registered.get(name)};
       const staged = new Map(), players = new Map();
       for (const op of kit.operations ?? []) {
         if (!isOperationId(op.id) || typeof op.version !== "string" || !op.version ||
             typeof op.execute !== "function" || !op.inputs || !op.outputs ||
             providers.has(op.id) || staged.has(op.id))
           throw TypeError("Invalid or duplicate operation " + op.id);
-        validatePorts(op);
+        validatePorts(op, available);
         if (op.effect !== undefined) {
           if (!isOperationId(op.effect) || typeof op.play !== "function" ||
               players.has(op.effect) || effects.has(op.effect))
@@ -141,6 +159,7 @@ export function operationsFor(engine) {
         }));
       }
       return () => {
+        for (const [id, type] of additions) registered.set(id,type);
         for (const [id, op] of staged) providers.set(id, op);
         for (const [kind, play] of players) effects.set(kind, play);
       };
@@ -154,8 +173,8 @@ export function operationsFor(engine) {
         .sort((a, b) => a.effect < b.effect ? -1 : 1);
       return { ...op, players };
     },
-    discover: () => Array.from(providers.values(), ({ id, version, owner, inputs, optionalInputs, outputs, effect }) =>
-      ({ id, version, owner, inputs: { ...inputs }, ...(Object.keys(optionalInputs).length && { optionalInputs: { ...optionalInputs } }), outputs: { ...outputs }, ...(effect && {effect}) })),
+    discover: () => Array.from(providers.values(), ({ id, version, owner, inputs, optionalInputs, outputs, effect, contract }) =>
+      ({ id, version, owner, ...(contract && {contract:structuredClone(contract)}), inputs: { ...inputs }, ...(Object.keys(optionalInputs).length && { optionalInputs: { ...optionalInputs } }), outputs: { ...outputs }, ...(effect && {effect}) })),
     play(effect, target, context) {
       const kind = effect.kind ?? (effect.emitters ? "particles" : undefined);
       const player = effects.get(kind);
@@ -165,4 +184,86 @@ export function operationsFor(engine) {
   });
   registries.set(engine, api);
   return api;
+}
+
+// Resolve only data supplied by the host. Storage providers and file access
+// stay outside the compiler, even for transitive references.
+export function linkNexusDocument(source, options, engine) {
+  const cache = new Map(), active = new Set();
+  let count = 0, size = 0;
+  function load(kind, entry) {
+    const ref = entry?.ref;
+    check(typeof ref === "string" && ref.length && ref.length <= 512, "Invalid " + kind + " reference");
+    const key = kind + ":" + ref;
+    if (!cache.has(key)) {
+      const table = kind === "document" ? options.documents : options.assets;
+      const supplied = table instanceof Map ? table.get(ref) : table && Object.hasOwn(table,ref) ? table[ref] : undefined;
+      const reader = kind === "document" ? options.resolveDocument : options.resolveAsset;
+      const value = supplied ?? reader?.(ref) ?? engine?.n.asset?.getValue(ref);
+      check(value != null && !value.then, "Missing or unloaded " + key);
+      const parsed = kind === "document" ? parseNexusDocument(value) : structuredClone(value);
+      cache.set(key,parsed);
+    }
+    const data = cache.get(key);
+    size += JSON.stringify(data).length;
+    check(size <= 16000000 && ++count <= 1024,"Linked data budget exceeded");
+    const hash = operationRequestHash(data);
+    check(entry.hash === undefined || entry.hash===hash,"Changed " + key);
+    return {data,hash};
+  }
+  function visit(doc,depth) {
+    check(depth<32,"Reference nesting limit reached");
+    check(Array.isArray(doc.definitions??[]) && Array.isArray(doc.imports??[]),"Expected definitions and imports");
+    const linked = {...doc};
+    if(doc.definitions) linked.definitions=doc.definitions.map(item=>visit(item,depth+1));
+    if(doc.imports) {
+      linked.imports=doc.imports.map(entry=>{
+        const {data,hash}=load("document",entry);
+        check(!active.has(entry.ref),"Circular document reference " + entry.ref);
+        active.add(entry.ref);
+        const bundle=visit(data,depth+1);
+        active.delete(entry.ref);
+        const member=entry.name ? bundle.definitions?.find(x=>x.id===entry.name) : bundle;
+        check(member && (entry.version===undefined || entry.version===member.version),"Missing or incompatible definition " + entry.ref);
+        const id=entry.as??member.id;
+        check(isOperationId(id),"Invalid definition name");
+        const definition={...member,id};
+        // A named export retains access to its sibling definitions.
+        if (entry.name) definition.definitions=[...(member.definitions??[]),...bundle.definitions.filter(x=>x!==member)];
+        (linked.definitions??=[]).push(definition);
+        return {...entry,hash};
+      });
+    }
+    if (doc.context!==undefined) check(record(doc.context),"Expected a data context");
+    if (doc.assets) {
+      const values=new Map();
+      linked.assets=Object.fromEntries(Object.entries(doc.assets).map(([id,entry])=>{
+        portName(id);
+        const {data,hash}=load("asset",entry);
+        if(entry.version!==undefined) check(data.version===entry.version,"Incompatible asset "+entry.ref);
+        values.set(id,data);
+        return [id,{...entry,hash}];
+      }));
+      const inject=b=>{
+        if(!record(b)) return b;
+        if(Object.hasOwn(b,"asset")){
+          check(values.has(b.asset)&&Object.keys(b).length===1,"Unknown asset "+b.asset);
+          return {value:values.get(b.asset)};
+        }
+        if(Array.isArray(b.items))return {items:b.items.map(inject)};
+        return b.fields ? {fields:map(b.fields)} : b;
+      };
+      const map=bindings=>Object.fromEntries(Object.entries(bindings).map(([k,b])=>[k,inject(b)]));
+      // The same pinned asset may supply a whole input or a configuration
+      // value. Literal values stay opaque. Never interpret the asset itself.
+      for(const field of ["defaults","context"]) if(doc[field])
+        linked[field]=Object.fromEntries(Object.entries(doc[field]).map(([key,value])=>{
+          const ref=record(value) && Object.keys(value).length===1 && typeof value.asset==="string";
+          return [key, ref && values.has(value.asset) ? structuredClone(values.get(value.asset)) : value];
+        }));
+      linked.steps=doc.steps.map(s=>s.bind?{...s,bind:map(s.bind)}:s);
+    }
+    return linked;
+  }
+  return visit(structuredClone(source),0);
 }

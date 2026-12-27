@@ -1,3 +1,4 @@
+import { normalizeAuthoringMaterial } from "../material/services.js";
 import { evaluateAuthoringImage } from "../paint/image.js";
 import { createObjectDescriptor } from "nexusengine/domains/object";
 import { createAssetDescriptor } from "nexusengine/domains/asset/registry";
@@ -383,6 +384,36 @@ export function prepareAuthoringDelivery(project, input) {
   packet.hash = hash(packet);
   return freeze(packet);
 }
+// Present an immutable scene as a dependency closure to the same evaluator
+// used for editable projects. No project writes or synthetic edit receipts.
+export function prepareSceneDelivery(scene,profile={}) {
+  const documents=new Map(), assembly=structuredClone(scene.assembly);
+  function add(id,kind,content,dependencies=[]) {
+    documents.set(id,{id,kind,content,revision:1,hash:hash(content),dependencies});
+  }
+  for(const [id,mesh] of Object.entries(scene.meshes)) add("mesh-"+id,"mesh",mesh);
+  for(const [id,m] of Object.entries(scene.materials??{}))add("material-"+id,"material",normalizeAuthoringMaterial(m));
+  for(const node of assembly.nodes) {
+    if(node.meshId)node.meshId="mesh-"+node.meshId;
+    node.materials=node.materials.map(id=>"material-"+id);
+  }
+  for(const [id,clip] of Object.entries(scene.animations??{})) {
+    const targets=clip.tracks.map(t=>assembly.nodes.find(n=>n.id===t.target));
+    if(!targets.length || targets.some(node=>!node))throw Error("Missing animation target in "+id);
+    const key="motion-"+id;
+    targets[0].animationIds.push(key);
+    add(key,"animation",{nodeTracks:true,clips:[clip]});
+  }
+  add("scene","assembly",assembly,assemblyReferences(assembly));
+  return prepareAuthoringDelivery({
+    context:()=>({projectId:"scene",epoch:1}),
+    getDocument(id) {
+      if(!documents.has(id))throw Error("Missing scene resource "+id);
+      return documents.get(id);
+    }
+  },{...profile,assemblyId:"scene"});
+}
+
 export function installAuthoringPublishingServices(project) {
   registerDocumentService(project, {
     kind: "publishing",
@@ -393,6 +424,7 @@ export function installAuthoringPublishingServices(project) {
   const cache = new Map();
   return {
     normalize: normalizeAuthoringPublishing,
+    prepareScene: prepareSceneDelivery,
     prepare(input) {
       const profile =
         typeof input === "string" ? project.getDocument(input).content : input;

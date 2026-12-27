@@ -25,7 +25,7 @@ export function decompose(m){
  const result=normalizeTransform({translation:m.slice(12,15),rotation:q,scale:s}),test=transformMatrix(result);
  if(test.some((n,i)=>Math.abs(n-m[i])>1e-6*Math.max(1,Math.abs(m[i]))))throw fail('AUTHORING_IMPORT_TRANSFORM','Sheared transforms require explicit baking; no silent approximation.');return result;
 }
-export async function decodeGLB(input,{resources={},signal}={}){
+export async function decodeGLB(input,{resources={},signal,nodeTracks=false}={}){
  abort(signal);const {gltf:g,binary}=parseGLB(input),warnings=[];
  const supported=new Set(['KHR_lights_punctual']);for(const name of g.extensionsRequired??[])if(!supported.has(name))throw fail('AUTHORING_GLTF_EXTENSION',`Required extension ${name} is unsupported.`);
  const buffers=(g.buffers??[]).map((b,i)=>{const data=b.uri?resource(b.uri,resources):i===0?binary:null;if(!data||!Number.isSafeInteger(b.byteLength)||b.byteLength<0||data.length<b.byteLength)throw fail('AUTHORING_GLTF_BUFFER','Missing/truncated buffer.');return data;});
@@ -102,9 +102,11 @@ export async function decodeGLB(input,{resources={},signal}={}){
  }
  for(let ai=0;ai<(g.animations??[]).length;ai++){
   const animation=g.animations[ai],claimed=new Set();
-  for(const node of scene.nodes.filter(n=>n.meshId&&(n.rigId||n.shapeId))){const rig=scene.rigs.find(r=>r.id===node.rigId),shape=scene.shapes.find(s=>s.id===node.shapeId),tracks=[];
-   for(let ci=0;ci<animation.channels.length;ci++){const c=animation.channels[ci],target=`j${c.target.node}`,isWeight=c.target.path==='weights'&&node.id===`n${c.target.node}`;
-    if(!isWeight&&!rig?.bones.some(b=>b.id===target))continue;claimed.add(ci);const sampler=animation.samplers[c.sampler],times=accessor(sampler.input),values=accessor(sampler.output),interpolation=sampler.interpolation??'LINEAR',factor=interpolation==='CUBICSPLINE'?3:1;
+  for(const node of scene.nodes.filter(n=>nodeTracks||n.meshId&&(n.rigId||n.shapeId))){const rig=scene.rigs.find(r=>r.id===node.rigId),shape=scene.shapes.find(s=>s.id===node.shapeId),tracks=[];
+   for(let ci=0;ci<animation.channels.length;ci++){const c=animation.channels[ci],bone=`j${c.target.node}`,object=`n${c.target.node}`,
+    isNode=nodeTracks&&object===node.id&&["rotation","translation","scale"].includes(c.target.path)&&
+      !scene.rigs.some(r=>r.bones.some(b=>b.id===bone)),target=isNode?object:bone,isWeight=c.target.path==='weights'&&node.id===`n${c.target.node}`;
+    if(!isNode&&!isWeight&&!rig?.bones.some(b=>b.id===target))continue;claimed.add(ci);const sampler=animation.samplers[c.sampler],times=accessor(sampler.input),values=accessor(sampler.output),interpolation=sampler.interpolation??'LINEAR',factor=interpolation==='CUBICSPLINE'?3:1;
     if(isWeight){const width=shape?.keys.length??0;if(!width||values.length!==times.length*width*factor)throw fail('AUTHORING_GLTF_ANIMATION','Morph sampler width mismatch.');
      for(let k=0;k<width;k++){const keys=times.map((time,j)=>{const base=j*width*factor;return {time,value:[values[base+(factor===3?width:0)+k]],...(factor===3?{inTangent:[values[base+k]],outTangent:[values[base+width*2+k]]}:{})};});tracks.push({id:`c${ci}-${k}`,target:shape.keys[k].id,property:'weight',interpolation,keys});}}
     else{const width=c.target.path==='rotation'?4:3;if(values.length!==times.length*width*factor)throw fail('AUTHORING_GLTF_ANIMATION','TRS sampler width mismatch.');tracks.push({id:`c${ci}`,target,property:c.target.path,interpolation,keys:times.map((time,j)=>{const base=j*width*factor;return {time,value:values.slice(base+(factor===3?width:0),base+(factor===3?width*2:width)),...(factor===3?{inTangent:values.slice(base,base+width),outTangent:values.slice(base+width*2,base+width*3)}:{})};})});}

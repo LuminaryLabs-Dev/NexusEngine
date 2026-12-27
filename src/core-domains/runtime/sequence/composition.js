@@ -1,5 +1,5 @@
 import { eventsFor } from "../realtime/contracts/surfaces.js";
-import { parseNexusDocument, operationFingerprint, check, portName as name, ports, isOperationId, isPortType, isTypeParameter } from "../../../foundation/nexus.js";
+import { accepts, operationsFor, linkNexusDocument, parseNexusDocument, operationFingerprint, check, portName as name, ports, isOperationId, isPortType, isTypeParameter } from "../../../foundation/nexus.js";
 import { createOperationScope } from "./operation-scope.js";
 import {
   createScheduleState,
@@ -44,7 +44,7 @@ function compilePlan(def, resolve, stack, budget, location) {
     for (const [key, type] of entries(schema)) {
       name(key);
       check(
-        isPortType(type) || (typeof def.execute === "function" && isTypeParameter(type)),
+        isPortType(type,budget.registry) || (typeof def.execute === "function" && isTypeParameter(type)),
         "Unsupported port " + type,
       );
     }
@@ -54,6 +54,19 @@ function compilePlan(def, resolve, stack, budget, location) {
     ...(def.fingerprint != null && { declaredFingerprint: structuredClone(def.fingerprint) }),
     ...(def.owner && {owner: def.owner}),
   };
+  const typeLocks = {};
+  for (const type of [...Object.values(def.inputs),...Object.values(def.outputs)]) {
+    const stamp = budget.registry?.type(type)?.lock;
+    if (stamp) typeLocks[type] = stamp;
+  }
+  if(Object.keys(typeLocks).length) identity.types=typeLocks;
+  if(def.defaults!==undefined) {
+    check(def.defaults && typeof def.defaults==="object"&&!Array.isArray(def.defaults),"Expected input defaults");
+    for(const [key,value] of entries(def.defaults)) {
+      check(Object.hasOwn(def.inputs,key),"Unknown default "+key);
+      ports({[key]:def.inputs[key]},{[key]:value},budget.registry);
+    }
+  }
   if (typeof def.execute === "function") {
     identity.fingerprint = operationFingerprint(def);
     return { def, identity, cost: 1 + (def.internalInvocations ?? 0) };
@@ -114,6 +127,10 @@ function compilePlan(def, resolve, stack, budget, location) {
     );
     if (op.validateConfig) op.validateConfig(structuredClone(step.config ?? {}));
     else check(step.config === undefined, "Operation does not declare configuration " + step.use);
+    if(op.defaults) step.bind = {
+      ...Object.fromEntries(entries(op.defaults).map(([key,value])=>[key,{value}])),
+      ...step.bind,
+    };
     const plan = compile(op, lookup, [...stack, def.id], budget);
     types.set(step.id, plan.def.outputs);
     const repeat = step.repeat ?? 1;
@@ -141,11 +158,14 @@ function compilePlan(def, resolve, stack, budget, location) {
       at(row.step, key);
       check(!resolving.has(id), "Cyclic type bindings " + id);
       resolving.add(id);
-      const [source, port] = String(row.step.bind?.[key]).split(".");
+      const bound = row.step.bind?.[key];
+      const [source, port] = String(bound).split(".");
       specialize(source);
       at(row.step, key);
-      const type = types.get(source)?.[port];
-      check(isPortType(type), "Unresolved type for " + id + "." + key);
+      const type = bound && typeof bound==="object" ?
+        bound.items || Array.isArray(bound.value) ? "array" : bound.fields ? "object" : typeof bound.value :
+        types.get(source)?.[port];
+      check(isPortType(type,budget.registry), "Unresolved type for " + id + "." + key);
       for (const schema of [op.inputs, op.outputs])
         for (const name of Object.keys(schema)) if (schema[name] === parameter) schema[name] = type;
       resolving.delete(id);
@@ -176,9 +196,26 @@ function compilePlan(def, resolve, stack, budget, location) {
       bindings && typeof bindings === "object" && !Array.isArray(bindings) && different === undefined,
       "Wrong port count or unknown binding " + different,
     );
-    for (const [key, type] of entries(schema)) {
-      location.binding = key;
-      const ref = bindings[key];
+    for (const [key,type] of entries(schema)) bind(bindings[key],type,key);
+    function bind(ref,type,key,depth=0) {
+      location.binding=key;
+      check(depth<=32,"Binding nesting limit");
+      if(ref && typeof ref==="object" && !Array.isArray(ref) && Object.keys(ref).length===1) {
+        if(Object.hasOwn(ref,"value")) {
+          if(type!=="data")ports({[key]:type},{[key]:ref.value},budget.registry);
+          return;
+        }
+        if(Array.isArray(ref.items)&&["array","data","vector3","vector4","vector2","rotation","color","curve"].includes(type)) {
+          for(const item of ref.items) bind(item,"data",key,depth+1);
+          return;
+        }
+        if(ref.fields && typeof ref.fields==="object"&&!Array.isArray(ref.fields) &&
+          !["string","boolean","number","integer","array","handle"].includes(type)) {
+          for(const item of Object.values(ref.fields))bind(item,"data",key,depth+1);
+          return;
+        }
+        check(false,"Invalid binding "+key);
+      }
       check(
         typeof ref === "string" && ref.split(".").length === 2,
         "Invalid binding " + key,
@@ -187,14 +224,14 @@ function compilePlan(def, resolve, stack, budget, location) {
       check(
         types.has(source) &&
           Object.hasOwn(types.get(source), port) &&
-          types.get(source)[port] === type,
+          accepts(types.get(source)[port],type),
         "Incompatible binding " + ref + " to " + key,
       );
       if (branching) {
         check(pending.get(source)?.phase !== "during", "Bind the selected result instead of a branch");
         if (["result", "winner"].includes(source)) {
           for (const row of branches) deps.add(row.step.id);
-          continue;
+          return;
         }
       }
       if (source !== "input") deps.add(source);
@@ -271,14 +308,26 @@ function compilePlan(def, resolve, stack, budget, location) {
 // Both detached hosts and the installed kit use this API. Only the host
 // supplies executable providers. Documents never supply a resolver.
 export function createSequence({ resolve = () => undefined, resolveStep, engine } = {}) {
-  function plan(source, { context = {} } = {}) {
+  const registry=engine ? operationsFor(engine) : undefined;
+  function plan(source, options = {}) {
+    let context=options.context;
     const raw = isOperationId(source) ? resolve(source) : source;
     if (!raw) throw TypeError("Unavailable sequence " + source);
     const definition = parseNexusDocument(raw);
-    const root = compile(definition, resolve, [], { remaining: 1024, resolveStep });
-    context = structuredClone(context);
+    const linked=linkNexusDocument(definition,options,engine);
+    const root = compile(linked, resolve, [], { remaining: 1024, resolveStep, registry });
+    // A host may override just one domain parameter. Lists are values, never
+    // merged by index. Explicit operation inputs still have final precedence.
+    const scoped={...linked.context};
+    for(const [key,value] of entries(context??{})){
+      const base=scoped[key], record=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+      Object.defineProperty(scoped,key,{enumerable:true,configurable:true,writable:true,
+        value:record(base)&&record(value)?{...base,...value}:value});
+    }
+    context=structuredClone(scoped);
     if (Object.keys(context).length) root.identity.context = context;
-    return { root, source: definition, identity: root.identity, context };
+    return { root, source: definition, identity: root.identity, context, registry,
+      migrations:options.migrations??[] };
   }
   function prepare(source, options) {
     const compiled = plan(source, options);
@@ -288,7 +337,7 @@ export function createSequence({ resolve = () => undefined, resolveStep, engine 
       check(options.lock === fingerprint(expected), "Resolved sequence changed. Use a new runId.");
     }
     const resolveCurrent = () => {
-      const next = plan(pinned, { context: compiled.context });
+      const next = plan(pinned, { ...options,context: compiled.context });
       check(canonical(next.identity) === canonical(compiled.identity), "Sequence identity changed");
       return next;
     };
@@ -299,7 +348,7 @@ export function createSequence({ resolve = () => undefined, resolveStep, engine 
     lint(source, options) {
       try {
         const { root, identity } = plan(source, options);
-        if (options?.inputs !== undefined) ports(root.def.inputs, options.inputs);
+        if (options?.inputs !== undefined) ports(root.def.inputs, {...root.def.defaults,...options.inputs},registry);
         return { ok: true, diagnostics: [], identity: structuredClone(identity), invocations: root.cost };
       } catch (error) {
         return { ok: false, diagnostics: [{ ...error.location, message: error.message ?? String(error) }] };
@@ -311,14 +360,14 @@ export function createSequence({ resolve = () => undefined, resolveStep, engine 
     async reproduce(record, options = {}) {
       const body = readReceipt(record);
       const session = prepare(options.definition ?? body.definition ?? body.id,
-        { context: options.context ?? body.context });
-      return replay(session, record, body);
+        { ...options, context: options.context ?? body.context });
+      return replay(session, record, body,options.migrations);
     },
   });
 }
 
 function createInstance(compiled, engine, resolveCurrent) {
-  const { root, source: definition, context } = compiled;
+  const { root, source: definition, context,registry } = compiled;
   let scope, runningInput, manualCancel;
   const listeners = new Set();
   function notify(status, path) {
@@ -358,9 +407,9 @@ function createInstance(compiled, engine, resolveCurrent) {
     });
   }
   // Synchronous Project commits and asynchronous kit work enter through this same call.
-  function invoke(operation, values, path, signal, tick, config) {
+  function invoke(operation, values, path, signal, tick, config, settings=context) {
     signal.throwIfAborted();
-    ports(operation.inputs, values);
+    ports(operation.inputs, values,registry);
     const owner = scope, history = trace;
     const status = action => {
       history.push({path, operation: operation.id, action});
@@ -369,7 +418,7 @@ function createInstance(compiled, engine, resolveCurrent) {
     const restore = owner.outputs.has(path);
     const finish = output => {
       signal.throwIfAborted();
-      const value = structuredClone(ports(operation.outputs, output));
+      const value = structuredClone(ports(operation.outputs, output,registry));
       if (operation.owner && !restore) {
         if (!Object.values(operation.outputs).includes("handle")) owner.outputs.set(path, value);
         if (!owner.owns(path)) status("completed");
@@ -387,8 +436,8 @@ function createInstance(compiled, engine, resolveCurrent) {
     const run = owner.resources({
       signal, path, tick, config: structuredClone(config ?? {}),
       random: createSeededRandom(path + ":" + (values.seed ?? "")),
-      call: (child, inputs, key) => invoke(child, inputs, key, signal, tick),
-    }, status);
+      call: (child, inputs, key) => invoke(child, inputs, key, signal, tick, undefined, settings),
+    }, status, settings);
     if (operation.owner) { status("started"); status("running"); }
     try {
       const work = () => {
@@ -479,7 +528,7 @@ function createInstance(compiled, engine, resolveCurrent) {
       while (paused && !branch.aborted) await new Promise(resolve => waiters.push(resolve));
       branch.throwIfAborted();
     }
-    async function execute(plan, input, path, branch, config) {
+    async function execute(plan, input, path, branch, config, settings=context) {
       const { def, waves } = plan;
       remaining -= 1 + (def.internalInvocations ?? 0);
       check(remaining >= 0, "Execution limit reached");
@@ -488,13 +537,19 @@ function createInstance(compiled, engine, resolveCurrent) {
         const key = def.pure && canonical(input), prior = cache.get(path);
         const reuse = !force && def.pure === true && prior?.key === key;
         trace.push({ path, action: reuse ? "reuse" : "execute" });
-        const value = reuse ? prior.value : await invoke(def, input, path, branch, tick, config);
+        const value = reuse ? prior.value : await invoke(def, input, path, branch, tick, config, settings);
         await gate(branch);
         if (def.pure === true) staged.set(path, { key, value });
         return value;
       }
-      const data = new Map([["input", ports(def.inputs, input)]]);
+      if (plan!==root && def.context) settings={...settings,...def.context};
+      const data = new Map([["input", ports(def.inputs, def.defaults ? {...def.defaults,...input} : input,registry)]]);
       function read(ref) {
+        if (typeof ref!=="string") {
+          if (ref.items) return ref.items.map(read);
+          if (ref.fields) return map(ref.fields);
+          return structuredClone(ref.value);
+        }
         const [source, port] = ref.split(".");
         return data.get(source)[port];
       }
@@ -507,7 +562,7 @@ function createInstance(compiled, engine, resolveCurrent) {
           trace.push({ path: id, action: "skip" });
         } else {
           for (let i = 0; i < repeat; i++)
-            output = await execute(plan, map(step.bind), id + "#" + i, child, step.config);
+            output = await execute(plan, map(step.bind), id + "#" + i, child, step.config, settings);
         }
         await gate(child);
         return [step.id, output];
@@ -556,7 +611,7 @@ function createInstance(compiled, engine, resolveCurrent) {
         }
         if (step && path === root.def.id && wave !== waves.at(-1)) paused = true;
       }
-      return ports(def.outputs, map(def.publish));
+      return ports(def.outputs, map(def.publish),registry);
     }
     try {
       const input = runningInput = structuredClone(values);
@@ -604,7 +659,7 @@ function createInstance(compiled, engine, resolveCurrent) {
     async reproduce(receipt) {
       const body = readReceipt(receipt);
       resolveCurrent();
-      return replay(api, receipt, body);
+      return replay(api, receipt, body,compiled.migrations);
     },
     get lock() { return fingerprint(root.identity); },
     operationId(step, iteration = 0) {
@@ -623,7 +678,7 @@ function createInstance(compiled, engine, resolveCurrent) {
     restore(record) {
       const legacy = record?.schema === "nexus.operation-run/1";
       check(engine && !active && (legacy || record?.schema === "nexus.operation-run/2") &&
-        matchesLock(root.identity, record.lock, legacy) &&
+        matchesLock(root.identity, record.lock, legacy,compiled.migrations) &&
         Number.isSafeInteger(record.serial) && record.serial > 0, "Incompatible operation snapshot");
       resolveCurrent();
       const { inputs, operations } = structuredClone(record);

@@ -152,6 +152,39 @@ export function createComputeKit(config = {}) {
         return clone(descriptor);
       }
 
+      function execute(id, input, context, sync) {
+          if (!runtime.provider) throw new Error("Core Compute cannot execute without a provider.");
+          const state = getState();
+          const graph = state.descriptors.graphs[String(id)];
+          if (!graph) throw new RangeError(`Unknown compute graph: ${id}.`);
+          const request = createComputeExecutionRequest({
+            graph,
+            executionOrder: graph.executionOrder,
+            buffers: state.descriptors.buffers,
+            kernels: state.descriptors.kernels,
+            input,
+            context
+          });
+          const provider=runtime.provider;
+          const finish=value=>{
+            const result=normalizeComputeExecutionResult(value,request,provider.id);
+          const next = {
+            ...getState(),
+            sequence: Number(getState().sequence ?? 0) + 1,
+            lastExecution: result
+          };
+          setState(next, ComputeGraphExecuted, { result });
+          return clone(result);
+          };
+          if(sync) {
+            if (provider.synchronous !== true) throw Error("Expected a synchronous Compute provider.");
+            const value=provider.executeGraph(request);
+            if(value?.then)throw Error("Provider returned asynchronous work inside a tick.");
+            return finish(value);
+          }
+          return Promise.resolve(provider.executeGraph(request)).then(finish);
+      }
+
       const api = {
         getState: () => clone(getState()),
         getSnapshot: () => clone(getState()),
@@ -231,30 +264,10 @@ export function createComputeKit(config = {}) {
           };
         },
         async executeGraph(id, input = {}, context = {}) {
-          if (!runtime.provider) throw new Error("Core Compute cannot execute without a provider.");
-          const state = getState();
-          const graph = state.descriptors.graphs[String(id)];
-          if (!graph) throw new RangeError(`Unknown compute graph: ${id}.`);
-          const request = createComputeExecutionRequest({
-            graph,
-            executionOrder: graph.executionOrder,
-            buffers: state.descriptors.buffers,
-            kernels: state.descriptors.kernels,
-            input,
-            context
-          });
-          const result = normalizeComputeExecutionResult(
-            await runtime.provider.executeGraph(request),
-            request,
-            runtime.provider.id
-          );
-          const next = {
-            ...state,
-            sequence: Number(state.sequence ?? 0) + 1,
-            lastExecution: result
-          };
-          setState(next, ComputeGraphExecuted, { result });
-          return clone(result);
+          return execute(id,input,context,false);
+        },
+        executeGraphSync(id, input = {}, context = {}) {
+          return execute(id,input,context,true);
         },
         loadSnapshot(snapshot = {}) {
           const next = validateSnapshot(snapshot);

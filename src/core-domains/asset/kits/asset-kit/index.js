@@ -101,6 +101,14 @@ function validateSnapshot(snapshot = {}, config = {}) {
 
 export function createAssetRegistryKit(config = {}) {
   return defineDomainServiceKit({
+    operations:[{
+      id:"asset.load",version:"1",inputs:{asset:"assetRef"},outputs:{receipt:"object"},
+      async execute({asset},run) {
+        const api=run.engine.n.asset;
+        const receipt=await api.request(asset.id,{signal:run.signal});
+        return {receipt};
+      }
+    }],
     manifestId: "asset-registry-kit",
     id: config.id ?? "asset-registry-kit",
     domain: "asset",

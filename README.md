@@ -1,5 +1,10 @@
 # NexusEngine
 
+On the 0.0.7 branch, run `node bin/nexusengine.mjs open examples/kit-integration/VolcanicEruption.nexus`
+and open the local address. See [native compositions](docs/sequence-production.md#integrated-references)
+for the other seven examples and the JavaScript API.
+
+
 ![NexusEngine runtime composition](docs/assets/brand/social-card.png)
 
 NexusEngine is the reusable deterministic Core runtime and isolated build system

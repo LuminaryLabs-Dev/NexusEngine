@@ -44,21 +44,33 @@ export function readReceipt(record) {
   return body;
 }
 
-export function matchesLock(identity, lock, legacy) {
-  if (!legacy) return fingerprint(identity) === lock;
+// Only host-supplied pairs of exact reviewed locks can admit a prior build.
+// Never take migration authority from an authored document or its receipt.
+export function matchesLock(identity, lock, legacy, migrations=[]) {
+  if (!legacy) {
+    const current=fingerprint(identity);
+    return current===lock || migrations.some(m=>m.from===lock && m.to===current);
+  }
   const old = priorIdentity(identity);
   if (oldDigest(old) === lock) return true;
   return old.definition && old.definition.kind === undefined &&
     oldDigest({ ...old, definition: { ...old.definition, kind: "producer" } }) === lock;
 }
 
-export async function replay(session, record, body = readReceipt(record)) {
+export async function replay(session, record, body = readReceipt(record), migrations=[]) {
   const identity = session.identity;
   const legacy = body.schema !== schema;
+  const migrated=!legacy && fingerprint(identity)!==body.lock;
+  const expected=migrated?{...identity,children:body.dependencies}:identity;
+  if(migrated){
+    // Rebuild the old identity using the original resolved dependencies.
+    expected.fingerprint=fingerprint({definition:identity.definition,dependencies:body.dependencies.map(d=>d.fingerprint)});
+    if(fingerprint(expected)!==body.lock)throw Error("Incompatible migration identity");
+  }
   if (body.id !== identity.id || body.version !== identity.version ||
-      !matchesLock(identity, body.lock, legacy) ||
+      !matchesLock(identity, body.lock, legacy, migrations) ||
       (body.schema !== historical && canonical(body.dependencies) !==
-        canonical((legacy ? priorIdentity(identity) : identity).children)))
+        canonical((legacy ? priorIdentity(identity) : expected).children)))
     throw Error("Incompatible execution receipt (dependency or context drift)");
   const result = await session.run(body.inputs, { force: true, record: true });
   const actual = legacy ? oldDigest(result.outputs) : result.receipt.output;

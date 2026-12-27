@@ -1,3 +1,4 @@
+import { trackSegment, linearValues } from "../../../foundation/keyframes.js";
 import { components } from "../geometry/transforms.js";
 import { terrainGeometry } from "../geometry/geometry.js";
 import { renderGraph } from "../pipeline/execution.js";
@@ -18,6 +19,31 @@ function mix(a,b,t) {
   vec(b);
   amount(t,1);
   return Array.from(vec(a),(x,i)=>x*(1-t)+b[i]*t);
+}
+// Pure presentation projection. Simulation owns all positions and velocities.
+export function particleAppearance(p, tickSeconds=1/60) {
+  const age=amount(p.ageTicks / p.lifetimeTicks,1), t=p.ageTicks*amount(tickSeconds);
+  const sample=(value,fallback)=>{
+    if (!Array.isArray(value?.[0])) return value??fallback;
+    const {a,b,u}=trackSegment(value.map(([time,value])=>({time,value})),age);
+    return linearValues(a.value,b.value,u);
+  };
+  const s=p.style??{}, size=sample(s.size,1), sheet=s.sheet, frameCount=sheet?sheet.columns*sheet.rows:1;
+  const frame=Math.floor(age*frameCount*(sheet?.cycles??1))%frameCount;
+  let trail=null;
+  if(p.history?.length>1) {
+    // Orient the ribbon across the local path, including vertical jets.
+    const [x,,z]=p.velocity, speed=Math.hypot(x,z), width=sample(s.width,size)*.5;
+    const axis=speed?[z*width/speed,0,-x*width/speed]:[width,0,0];
+    trail=trailRender(p.history,axis);
+  }
+  return {id:p.id,layer:p.layer,age,position:p.position,velocity:p.velocity,size,
+    length:size*(1+sample(s.stretch,0)*Math.hypot(...p.velocity)),
+    color:sample(s.color,[1,1,1]),opacity:sample(s.opacity,1),rotation:sample(s.rotation,0)+(s.spin??0)*t,
+    billboard:s.billboard??!s.mesh,texture:s.texture??null,mesh:s.mesh??null,material:s.material??null,
+    blend:s.blend??"normal",trail,frame,
+    uv:sheet?[(frame%sheet.columns)/sheet.columns,Math.floor(frame/sheet.columns)/sheet.rows,1/sheet.columns,1/sheet.rows]:[0,0,1,1],
+    parameters:Object.fromEntries(Object.entries(s.parameters??{}).map(([key,value])=>[key,sample(value,0)]))};
 }
 export function particleRender(particles,time,acceleration=[0,0,0]) {
   const live = [];
@@ -97,4 +123,22 @@ export function effectGraph(target,effects) {
   const graph = {attachments:[target],passes};
   renderGraph(graph);
   return graph;
+}
+
+// Particle shapes are portable render descriptions, independent of a GPU provider.
+export function particleShapes(overrides={}) {
+  const shapes={
+    droplet:{kind:"lathe",points:[[0,-1],[.22,-.7],[.66,-.26],[.88,.14],[.86,.5],[.62,.8],[0,1]],segments:12},
+    torus:{kind:"torus",minorRadius:.009,segments:96},
+    octahedron:{kind:"octahedron"},
+    ...overrides
+  };
+  for(const d of Object.values(shapes)){
+    if(!["lathe","torus","octahedron","sphere"].includes(d?.kind) ||
+       (d.segments!=null&&(!Number.isSafeInteger(d.segments)||d.segments<3||d.segments>256)) ||
+       (d.kind==="lathe"&&(!Array.isArray(d.points)||d.points.length<2||d.points.length>256||
+         !d.points.every(v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)))))
+      throw TypeError("Invalid particle shape");
+  }
+  return shapes;
 }

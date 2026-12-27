@@ -168,9 +168,56 @@ test("cancellation releases even a noncooperative provider", async () => {
 
 import { readFileSync } from "node:fs";
 import { defineRuntimeKit } from "nexusengine";
-import {
-  createReferenceEngine, impactInputs, impactSettings, eruptionInputs, enterCrater, activateValve,
-} from "../examples/kit-integration/scenario.mjs";
+import { createAuthoringDomain } from "nexusengine/domains/authoring";
+import * as interaction from "nexusengine/domains/interaction";
+import { createSimulationKit, createParticleSystemKit, createWorldContactKit } from "nexusengine/domains/simulation";
+import { createSimulationPhysicsContractKit } from "nexusengine/domains/simulation/physics";
+import { createProceduralSpatialDomain, createVectorMathKit } from "nexusengine/domains/spatial";
+import { createCameraKit } from "nexusengine/domains/camera";
+import { createLightingDescriptorKit } from "nexusengine/domains/lighting";
+import * as render from "nexusengine/domains/render";
+import { createMaterialContractKit } from "nexusengine/domains/material";
+import * as physics from "nexusengine/domains/physics";
+
+// Explicit installation is intentional here. This suite also exercises direct
+// JavaScript, disabled Sequence, manual commits and duplicate kit installation.
+function createReferenceEngine({ sequence } = {}) {
+  const entry = interaction.interactionDomainManifest.publicKits.find(kit => kit.id === "interaction-kit");
+  return createEngine({ sequence, kits: [
+    createDataKit(), createScheduleKit({ frameReceiptPrefix: "clock-" }),
+    ...createAuthoringDomain(), ...["Contracts","Lifecycle","Device","Surface","Resource","Buffer","Geometry","Pipeline","Effects"]
+      .flatMap(name=>render["createRender"+name+"Domain"]()), createLightingDescriptorKit(), createMaterialContractKit(),
+    ...physics.createPhysicsContractsDomain(), ...physics.createPhysicsBodyDomain(),
+    ...physics.createPhysicsShapeDomain(), ...physics.createPhysicsMaterialDomain(),
+    ...physics.createPhysicsColliderDomain(), ...physics.createPhysicsDetectionDomain(),
+    ...physics.createPhysicsContactDomain(), createSimulationKit(),
+    createSimulationPhysicsContractKit(), createWorldContactKit(),
+    ...createProceduralSpatialDomain(), createVectorMathKit(),
+    createParticleSystemKit({ seed: 218, tickSeconds: 1/30, maxParticles: 1200 }),
+    interaction[entry.source.exportName](), createCameraKit({ smoothing: { controllers: [{ id: "main" }] } }),
+  ] });
+}
+
+const profile = id => JSON.parse(readFileSync(new URL("../examples/kit-integration/"+id+".play.json",import.meta.url),"utf8"));
+const impactInputs=profile("LavaImpact").defaults;
+const impactSettings=()=>profile("LavaImpact").context;
+const eruptionInputs=()=>profile("VolcanicEruption").defaults;
+// The host supplies spatial samples. Physics owns contact detection and transitions.
+function enterCrater(n, { player, crater }) {
+  const pair = { proxyAId: "a", proxyBId: "b", colliderAId: player.id, colliderBId: crater.id };
+  const hit = physics.detectNarrowPhase({
+    shapeA: { id: "a", type: "sphere", radius: 0.35 }, poseA: { position: [0,0,1.6] },
+    shapeB: { id: "b", type: "sphere", radius: 2 }, poseB: { position: crater.position },
+  });
+  const contact = n.physicsContactManifold.build(pair, [hit], true);
+  n.interaction.routeContacts(n.physicsContactPersistence.diff([], [contact]));
+}
+
+function activateValve(n, { player, valve }, frame) {
+  const action = { id: player.id, targetId: valve.id, intent: "select" };
+  n.interaction.stepInteractor({ ...action, frame, pressed: true });
+  n.interaction.stepInteractor({ ...action, frame: frame + 1, pressed: false });
+}
 
 const reference = file => readFileSync(new URL("../examples/kit-integration/" + file + ".nexus", import.meta.url), "utf8");
 const settle = () => new Promise(resolve => setImmediate(resolve));
@@ -730,4 +777,250 @@ test("reproduction rejects changed code with identical IDs, versions and outputs
   const opaque = make(original.bind(null));
   await assert.rejects(opaque.run(seq,{x:1},{record:true}),/opaque operation/);
   assert.equal(calls,before+1);
+});
+
+test("shared data, defaults, transitive imports and assets resolve before any command",async()=>{
+  const {n}=createReferenceEngine(), s=n.sequence;
+  const documents={"Volcano.nexus":reference("Volcano")};
+  const doc=JSON.parse(reference("VolcanicIsland"));
+  const {outputs,receipt}=await s.run(doc,{}, {documents,record:true});
+  const scene=outputs.scene;
+  assert.deepEqual(Object.values(scene.components).map(c=>c.interval),[30,10,90]);
+  assert.equal(scene.effects.length,3);
+  assert.equal(scene.instances.filter(x=>x.meshId==="cone").length,3);
+  const {imports,...inline}=doc;
+  inline.definitions=[JSON.parse(documents["Volcano.nexus"])];
+  assert.deepEqual(await s.run(inline),outputs);
+  assert.deepEqual((await s.reproduce(receipt,{documents})).outputs,outputs);
+  assert.equal(s.lint(doc).ok,false);
+  assert.equal(s.lint(doc,{documents:{"Volcano.nexus":doc}}).ok,false);
+  const changed={"Volcano.nexus":{...inline.definitions[0],defaults:{...inline.definitions[0].defaults,intensity:10}}};
+  await assert.rejects(s.reproduce(receipt,{documents:changed}));
+  const asset={id:"Floor",version:"1",inputs:{},assets:{stone:{ref:"tile"}},
+    steps:[{id:"shape",use:"geometry.primitive",bind:{parameters:{asset:"stone"}}}],
+    outputs:{shape:"shape.mesh"}};
+  const options={assets:{tile:{type:"box",size:1}},record:true};
+  const floor=await s.run(asset,{},options);
+  assert.equal(floor.outputs.shape.vertices.length,8);
+  assert.deepEqual((await s.reproduce(floor.receipt,options)).outputs,floor.outputs);
+  await assert.rejects(s.reproduce(floor.receipt,{assets:{tile:{type:"box",size:2}}}));
+  const dial=await s.run(reference("EclipseDial"),{}, {record:true});
+  const pair=await s.run({id:"Pair",version:"1",inputs:{},definitions:[JSON.parse(reference("EclipseDial"))],
+    steps:[{id:"source",use:"EclipseDial",bind:{}},{id:"layout",use:"scene.compose",bind:{instances:{
+      items:["port","starboard"].map(id=>({fields:{id:{value:id},scene:"source.scene"}}))}}}],outputs:{scene:"layout.scene"}});
+  assert.deepEqual(Object.values(pair.scene.animations).map(clip=>clip.tracks[0].target),["port/pivot","starboard/pivot"]);
+  assert.equal(Object.keys(pair.scene.meshes).length,Object.keys(dial.outputs.scene.meshes).length);
+  assert.equal(dial.outputs.scene.effects.length,0);
+  assert.equal(dial.outputs.scene.instances.length,43);
+  assert.deepEqual((await s.reproduce(dial.receipt)).outputs,dial.outputs);
+  assert.notDeepEqual((await s.run(reference("EclipseDial"),{time:1})).pose,dial.outputs.pose);
+});
+
+test("every installed Authoring command has a public Project transaction route", async()=>{
+  const {n}=createReferenceEngine(),p=n.authoringProject;
+  const names=new Set(n.sequence.discoverOperations().map(x=>x.id));
+  for(const command of p.tools())assert(names.has("authoring."+command.id),command.id);
+  const doc={id:"Construct",version:"1",inputs:{},steps:[{id:"mesh",use:"authoring.mesh.primitive",
+    bind:{args:{value:{id:"floor",parameters:{type:"box",size:2}}}}}],outputs:{receipt:"mesh.receipt"}};
+  const {receipt}=await n.sequence.run(doc);
+  assert.equal(p.getDocument("floor").content.vertices.length,8);
+  assert.equal(p.getReceipt(receipt.requestId).requestId,receipt.requestId);
+  const count=p.historySummary().undo;
+  await assert.rejects(n.sequence.run(doc));
+  assert.equal(p.historySummary().undo,count);
+  p.undo({requestId:"drop",epoch:p.context().epoch});
+  assert.equal(p.listDocuments().some(x=>x.id==="floor"),false);
+  p.redo({requestId:"restore",epoch:p.context().epoch});
+  assert.equal(p.getDocument("floor").content.vertices.length,8);
+});
+
+test("authored travel and inspection resolve once and a named prefab action binds independently",async()=>{
+  const {n}=createReferenceEngine(), events=[];
+  const off=n.realtime.events.subscribe("story.reveal",e=>events.push(e));
+  const flush=()=>new Promise(done=>setTimeout(done,0));
+  const story=n.sequence.run(reference("StarterPerch"));
+  await flush();
+  n.realtime.events.dispatch("physics.sensor.enter",{pair:{colliderAId:"explorer",colliderBId:"lookout"}});
+  await flush();
+  n.realtime.events.dispatch("interaction.activate",{playerId:"explorer",targetId:"telescope"});
+  await story;
+  assert.equal(events.length,1);off();
+  const documents={"Volcano.nexus":reference("Volcano")};
+  const {effect}=await n.sequence.run(documents["Volcano.nexus"]);
+  const doc={id:"Trigger",version:"1",inputs:{},imports:[{ref:"Volcano.nexus",name:"Erupt"}],
+    steps:[{id:"act",use:"Erupt",bind:{player:{value:{id:"pilot"}},target:{value:{id:"lever"}},effect:{value:effect}}}],
+    outputs:{result:"act.result"}};
+  const pending=n.sequence.run(doc,{}, {documents});
+  await flush();
+  n.realtime.events.dispatch("interaction.activate",{playerId:"pilot",targetId:"lever"});
+  assert.equal((await pending).result.kind,"particles");
+  assert(n.particleSystem.hasWork());
+});
+
+const nativeFile=name=>new URL("../examples/kit-integration/"+name+".nexus",import.meta.url);
+test("open resolves a native bundle before replacing a running scene",async()=>{
+  const host=createEngine();
+  const live=await host.open(nativeFile("VolcanicIsland"),{record:true});
+  assert.equal(live.scene.effects.length,3);
+  assert.deepEqual((await live.prepared.reproduce(live.receipt)).outputs,live.outputs);
+  const intervals=[];
+  const off=live.engine.n.realtime.events.subscribe("scene.interval",e=>intervals.push(e.payload.id));
+  for(let tick=0;tick<31;tick++)live.step();
+  assert.equal(intervals.filter(x=>x==="east/rock").length,3);
+  assert.equal(intervals.filter(x=>x==="west/rock").length,1);
+  assert(live.frame.particles.particles.length>0);off();
+  await assert.rejects(host.open({id:"Bad",version:"1",inputs:{},steps:[{id:"bad",use:"unknown.operation"}]}));
+  assert.equal(live.disposed,false);
+  const dial=await host.open(nativeFile("EclipseDial"));
+  assert(live.disposed);assert.throws(()=>live.step());
+  dial.step();const rotation=dial.frame.transforms.pivot.rotation;
+  assert(dial.activate("pointer"));dial.step();
+  assert.deepEqual(dial.frame.transforms.pivot.rotation,rotation);
+  dial.dispose();dial.dispose();
+  await assert.rejects(createEngine({sequence:false}).open(nativeFile("EclipseDial")),/Sequence/);
+});
+
+test("native water bakes, runs live, suspends and restores the same seeded particles",async()=>{
+  const live=await createEngine().open(nativeFile("WaterSplash"));
+  for(let i=0;i<20;i++) {
+    live.step();
+    assert.deepEqual(live.frame.particles,live.outputs.frames[i]);
+  }
+  const checkpoint=live.getSnapshot();
+  live.pause();live.step();assert.equal(live.frame.tick,20);live.resume();
+  live.step();const next=live.frame.particles;
+  await live.loadSnapshot(checkpoint);live.step();assert.deepEqual(live.frame.particles,next);
+  await live.reset();live.step();assert.deepEqual(live.frame.particles,live.outputs.frames[0]);
+  live.dispose();
+});
+
+test("a requested compute provider runs during unmounted particle sampling",async()=>{
+  let dispatched = 0;
+  const computeProvider = {
+    id:"sampling-dispatch", synchronous:true,
+    executeGraph({graph}) {
+      assert.equal(graph.id,"particle-integrate");
+      dispatched++;
+      throw Error("Sampling device unavailable");
+    }
+  };
+  // Do not silently return CPU frames after an explicit device request.
+  await assert.rejects(createEngine().open(nativeFile("WaterSplash"),{mount:false,computeProvider}));
+  assert.equal(dispatched,1);
+});
+
+test("native scene exports use installed providers and disclose exclusions",async()=>{
+  const live=await createEngine().open(nativeFile("EclipseDial"));
+  for(const format of ["glb","fbx"]) {
+    const result=await live.export(format);
+    assert.equal(result.validation.errors,0);
+    assert(result.bytes.length>1000);
+    assert(result.omitted.includes("runtime components"));
+  }
+  live.dispose();
+});
+
+test("native movement and target activation advance a waiting composition",async()=>{
+  const live=await createEngine().open(nativeFile("StarterPerch"));
+  const flush=()=>new Promise(done=>setImmediate(done)),seen=[];
+  const off=live.engine.n.realtime.events.subscribe("story.reveal",event=>seen.push(event.payload.text));
+  await flush();
+  assert.equal(live.activate("telescope"),false);
+  for(let i=0;i<61;i++)live.step(1/60,{x:1,y:0});
+  await flush();assert.equal(live.activate("telescope"),true);await flush();
+  assert.equal(seen.length,1);await live.completion;
+  live.activate("telescope");await flush();assert.equal(seen.length,1);off();live.dispose();
+});
+
+async function advanceLive(session,count,input) {
+  for(let i=0;i<count;i++){session.step(1/60,input);await settle();}
+}
+
+test("native reference entry points open without preinstallation or host inputs",async()=>{
+  for(const name of ["WaterSplash","Volcano","VolcanicIsland","EclipseDial","StarterPerch","LavaImpact","Crossing","VolcanicEruption"]) {
+    const live=await createEngine().open(nativeFile(name));
+    try {
+      await settle();await advanceLive(live,2);
+      assert.equal(live.frame.tick,2,name);
+      assert(live.scene.instances.some(node=>node.included&&node.meshId),name);
+      assert.equal(live.document.id,name);
+    }finally{live.dispose();}
+  }
+});
+
+test("portable context, scoped overrides, data-only defaults, prefab and operation replay",async()=>{
+  const engine=createEngine();
+  const live=await engine.open(nativeFile("LavaImpact"),{record:true,context:{geometry:{fragments:5}}});
+  assert.equal(live.scene.instances.length,5);
+  assert.deepEqual((await live.prepared.reproduce(live.receipt)).outputs,live.outputs);
+  live.step();assert.equal(live.frame.particles.particles.length,85);
+  const definition=live.document;
+  const standalone=await engine.open(definition);
+  assert.equal(standalone.scene.instances.length,17);
+  const parent={id:"Nested",version:"1",inputs:{},imports:[{ref:"asset.nexus",as:"Rock"}],
+    steps:[{id:"make",use:"Rock"},{id:"group",use:"scene.compose",bind:{instances:{items:[
+      {fields:{id:{value:"piece"},scene:"make.scene",transform:{value:{translation:[3,0,0]}}}}
+    ]}}}],outputs:{scene:"group.scene"}};
+  const copy=await engine.open(parent,{documents:{"asset.nexus":definition},record:true});
+  assert.equal(copy.scene.instances.length,18);
+  assert.deepEqual((await copy.prepared.reproduce(copy.receipt)).outputs,copy.outputs);
+  const linked=structuredClone(definition);
+  linked.assets={settings:{ref:"shape.json"}};
+  linked.context.geometry={asset:"settings"};
+  const scene=await engine.open(linked,{assets:{"shape.json":{...definition.context.geometry,fragments:3}}});
+  assert.equal(scene.scene.instances.length,3);
+  await assert.rejects(engine.open(nativeFile("LavaImpact"),{presentation:{id:"Other",version:"1"}}),/Incompatible/);
+  assert(!scene.disposed);
+  scene.dispose();
+});
+
+test("Crossing uses shared target selection, event timing, cancel and reset",async()=>{
+  const story=await createEngine().open(nativeFile("Crossing"),{inputs:{seconds:.25}});
+  try {
+    for(const [id,route] of [["plank1","bridge"],["arch2","tunnel"],["step0","ledge"]]) {
+      await settle();
+      assert(story.activate(id));await settle();
+      assert.equal((await story.completion).route,route);
+      assert.equal(story.message,story.document.playback.result.cases[route]);
+      assert.equal(story.engine.n.schedule.pendingTimers(),0);
+      await story.reset();
+    }
+    await settle();await advanceLive(story,18);
+    assert.equal((await story.completion).route,"deadline");
+    await story.reset();await settle();
+    story.cancel();await assert.rejects(story.completion,{name:"AbortError"});
+    assert(!story.activate("bridge"));
+    assert.equal(story.engine.n.schedule.pendingTimers(),0);
+    assert.equal(story.message,"Crossing cancelled.");
+  } finally {story.dispose();}
+});
+
+test("mounted player, valve, restored deadline and native particle contact share one clock",async()=>{
+  const live=await createEngine().open(nativeFile("VolcanicEruption"),{inputs:{shakeDuration:.25,escapeWindow:.75}});
+  const {n}=live.engine;
+  let hits=0,secondary=0;
+  const off=n.realtime.events.subscribe("particles.contact",()=>hits++);
+  try {
+    await settle();await advanceLive(live,27,{x:1});
+    await advanceLive(live,18);
+    assert(n.renderMaterialContract.getDescriptors("appearance").crater);
+    assert.equal(n.schedule.pendingTimers(),1);
+    const deadline=live.getSnapshot();
+    live.activate("valve");await settle();
+    assert.equal((await live.completion).prevented,true);
+    assert.match(live.message,/Steam/);
+    await live.loadSnapshot(deadline);await settle();
+    await advanceLive(live,48);
+    assert.equal((await live.completion).prevented,false);
+    assert.equal(n.schedule.pendingTimers(),0);
+    for(let i=0;i<100;i++){
+      live.step();
+      if(live.frame.particles.particles.some(p=>p.emitterId==="fleck"))secondary++;
+    }
+    assert(hits>0&&secondary>0,"Expected contact feedback and secondary emission");
+    await live.reset();await settle();
+    assert.equal(live.frame.tick,0);
+    assert(!n.renderMaterialContract.getDescriptors("appearance").crater);
+    assert.equal(live.message,live.document.playback.instructions);
+  } finally {off();live.dispose();}
 });

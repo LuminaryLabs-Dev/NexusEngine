@@ -238,20 +238,79 @@ export function evaluateAuthoringAssembly(input, { variantId = null } = {}) {
 // render layer and never enter the Project mesh or node tables.
 export const composeSceneOperation = {
   id: "scene.compose", version: "1", pure: true,
-  inputs: { geometry: "object", particles: "object" }, outputs: { scene: "object" },
-  execute({ geometry, particles }, { context }) {
-    const pieces = geometry.pieces ?? [{ mesh: geometry }];
-    if (!Array.isArray(pieces) || !pieces.length || !particles.definition)
-      throw TypeError("Expected mesh instances and a particle definition");
-    const meshes = {};
-    const nodes = pieces.map(({ mesh, translation = [0,0,0], scale = 1 }, i) => {
-      const id = "piece-" + i;
-      meshes[id] = normalizeAuthoringMesh(mesh);
-      return { id, name: id, meshId: id, transform: { translation, scale: [scale,scale,scale] } };
-    });
-    const assembly = normalizeAuthoringAssembly({ ...context.assembly, nodes });
-    const evaluated = evaluateAuthoringAssembly(assembly);
-    return { scene: { assembly, meshes, instances: evaluated.nodes, effects: [particles] } };
+  inputs: {}, optionalInputs: {
+    geometry:"object", particles:"object", nodes:"array", instances:"array",
+    meshes:"object", materials:"object", effects:"array", lights:"array",
+    components:"object", cameras:"array", animations:"object",
+  }, outputs: { scene: "object" },
+  execute(input, {context}) {
+    const {geometry,particles}=input;
+    const nodes=[...(input.nodes??[])], effects=[...(input.effects??[])];
+    const lights=[...(input.lights??context.assembly?.lights??[])];
+    const cameras=[...(input.cameras??context.assembly?.cameras??[])];
+    const components={...input.components}, meshes={},materials={},animations={};
+    function mergeAsset(table,id,value) {
+      requireText(id,"asset id");
+      if (Object.hasOwn(table,id) && JSON.stringify(canonical(table[id]))!==JSON.stringify(canonical(value)))
+        throw TypeError("Conflicting shared asset "+id);
+      Object.defineProperty(table,id,{value,enumerable:true,configurable:true});
+    }
+    function merge(source, instance) {
+      for (const [id,mesh] of Object.entries(source.meshes??{})) mergeAsset(meshes,id,normalizeAuthoringMesh(mesh));
+      for (const [id,v] of Object.entries(source.materials??{})) mergeAsset(materials,id,v);
+      for (const [id,clip] of Object.entries(source.animations??{})) {
+        if(!instance)mergeAsset(animations,id,clip);
+        else mergeAsset(animations,instance(id),{...clip,id:instance(clip.id),
+          tracks:clip.tracks.map(t=>({...t,target:instance(t.target)}))});
+      }
+    }
+    merge(input);
+    if(geometry) {
+      const pieces=geometry.pieces??[{mesh:geometry}];
+      if(!Array.isArray(pieces)||!pieces.length)throw TypeError("Expected mesh instances");
+      pieces.forEach(({mesh,translation=[0,0,0],scale=1},i)=>{
+        const id="piece-"+i;
+        mergeAsset(meshes,id,normalizeAuthoringMesh(mesh));
+        nodes.push({id,name:id,meshId:id,transform:{translation,scale:[scale,scale,scale]}});
+      });
+    }
+    if(particles) {
+      if(!particles.definition) throw TypeError("Expected a particle definition");
+      effects.push(particles);
+    }
+    for (const {id,scene,transform,parent=null,overrides={},active=true} of input.instances??[]) {
+      requireText(id,"instance id");
+      const child=normalizeAuthoringAssembly(scene.assembly);
+      const ids=new Set(child.nodes.map(n=>n.id));
+      const key=name=>id+"/"+name;
+      for(const name of Object.keys(overrides)) if(!ids.has(name))throw TypeError("Unknown instance override "+name);
+      merge(scene,key);
+      nodes.push({id,name:id,parent,transform:transform??{},visible:active});
+      for(const n of child.nodes) {
+        const patch=overrides[n.id]??{};
+        requireFields(patch,["name","transform","visible","materials","components","meshId"],"instance override");
+        const {components:extra,...changes}=patch;
+        const source=scene.components?.[n.id];
+        if(extra||source) components[key(n.id)]={...source,...extra};
+        nodes.push({...n,...changes,id:key(n.id),parent:n.parent?key(n.parent):id,transform:{...n.transform,...changes.transform}});
+      }
+      for(const [target,list] of [[lights,child.lights],[cameras,child.cameras]])
+        for(const item of list)target.push({...item,id:key(item.id),nodeId:key(item.nodeId)});
+      for(const effect of scene.effects??[])effects.push({...effect,nodeId:effect.nodeId?key(effect.nodeId):id});
+    }
+    const assembly=normalizeAuthoringAssembly({...context.assembly,nodes,lights,cameras});
+    const known=new Set(nodes.map(n=>n.id));
+    for(const id of [...Object.keys(components),...effects.map(e=>e.nodeId).filter(Boolean)])
+      if(!known.has(id))throw TypeError("Missing scene node "+id);
+    for (const node of assembly.nodes) {
+      if(node.meshId && !Object.hasOwn(meshes,node.meshId)) throw TypeError("Missing mesh "+node.meshId);
+      for(const material of node.materials)
+        if(!Object.hasOwn(materials,material)) throw TypeError("Missing material "+material);
+    }
+    const scene={assembly,meshes,instances:evaluateAuthoringAssembly(assembly).nodes,effects};
+    for (const [key,value] of Object.entries({components,materials,animations}))
+      if(Object.keys(value).length)scene[key]=value;
+    return {scene};
   },
 };
 

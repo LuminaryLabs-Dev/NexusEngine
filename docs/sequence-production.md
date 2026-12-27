@@ -309,18 +309,18 @@ behavior groups.
 
 ## Integrated references
 
-Run `node examples/kit-integration/serve.mjs` with the package dependencies
-installed, and open the printed loopback URL. Preview the impact, then enter
-the crater. Open the valve while the countdown is active or let it expire.
-Reset to try the other outcome.
+Use `nexusengine open examples/kit-integration/LavaImpact.nexus` for a single
+file or `node examples/kit-integration/serve.mjs` for the eight-scene selector.
+The shared player accepts pointer, touch, keyboard and gamepad input. Press R to
+restart or Escape to cancel. Crossing also accepts terminal input through
+`node examples/kit-integration/adventure.mjs`.
 
-- LavaImpact uses Sequence with `{context: impactSettings()}`. The World Contact
-  operation projects a supplied position and force. Supply measured energy
-  or constant force and travel distance, normal, radius and effective mass
-  or a supplied ejection velocity. The ground contact metric alone cannot
-  establish physical work. Particle generation returns portable data. Use effects.play to start playback.
-  Scene composition retains the editable assembly and mesh sources separately
-  from the effect layer. The application launches that record for playback.
+- LavaImpact supplies the closed source solid, material, particle system and
+  physical settings as data. World Contact converts travel and force into work,
+  and the mesh service uses the seeded impact region. Playback consumes the
+  generated effect layer independently of recording and export.
+- Crossing defines its three named targets, timer and route outcomes in data.
+  Pick a path, press 1, 2 or 3, or let the flood timer expire.
 - Fracture supports closed, convex, outward-wound solids before attribute
   authoring. Inputs are in the same local space. The impact center lies inside
   or on the surface. The profile supports up to 24 fragments and 64 planes
@@ -333,3 +333,173 @@ Reset to try the other outcome.
   descriptors. Renderers consume these values. Effect players dispatch by
   kind to installed kits. The particle result signals successful launch.
   Playback advances on the host's fixed simulation ticks.
+
+## Native composition in 0.0.7
+
+Start with a single scene and a local `definitions` array. Move a definition to a
+separate file when it needs an independent version or a second consumer. A
+prefab is an ordinary composition called by one or more steps. Keep assets by
+identity, place instances with their own transforms and bind values at the call
+site. Recording a deterministic run makes this same document a factory.
+
+Use `discoverTypes()` and `discoverOperations()` on the installed Sequence kit.
+The full reference installation is indexed in docs/generated/NEXUS-OPERATIONS.json.
+A method name there maps to a document operation or a reason it remains in the
+host. Install only the kits a project needs. The host supplies storage, providers
+and permissions. Documents contain data. They cannot supply JavaScript methods.
+
+### Inputs and references
+
+An ordinary string binding like `input.size` or `mesh.result` reads a port.
+Wrap literal strings and other constants in `{"value": ...}`. Compose an array
+with `{"items": [bindings...]}` and a record with `{"fields": {"a": binding}}`.
+Use `sequence.read` for a checked path through a result. Declare typed inputs
+and optional `defaults` at each level. A supplied value overrides that port.
+Kits can declare versioned namespaced dataTypes with a validation function.
+The compiler includes their identity in its lock. The public calculation and
+selected service bindings accept an ordered `args` array and return `value`.
+Named operations keep their dedicated ports. The owning API checks the schema
+and argument ranges. Opaque provider operations remain in the host.
+
+Declare `imports: [{ref:"Volcano.nexus", version:"1"}]` to expose its root
+definition, or add `name` for a local definition and `as` for an alias. Use
+project-wide symbolic keys. Resolve the entire graph before invoking any step.
+Pass loaded values as `documents` and `assets` maps to lint, prepare, run or
+reproduce. Synchronous resolver callbacks and installed Asset values are also
+supported. Load remote data through the trusted Asset provider first. A local
+`assets: {clay:{ref:"surface/clay"}}` declaration can feed a port with
+`{asset:"clay"}`. Pin the optional hash to require exact content. Documents,
+referenced assets and operation implementations are locked transitively.
+An earlier release lock stays strict by default. For reviewed changes a host
+may supply an explicit migrations array of exact {from,to} lock pairs to prepare
+or reproduce. Compare source, resolved inputs, provider versions and expected
+outputs on the preserved build first. Receipt integrity and output checks
+remain mandatory. Never read these pairs from project data.
+
+### Editable content
+
+Use `authoring.<command ID>` with an args record for one command. Use
+`authoring.commit` with an operations array for one atomic edit. Use a stable
+requestId and epoch for durable edits. Project controls preview, validation,
+revision conflicts, undo and redo. Direct kit calls and Sequence share the
+same writers. Resolve live state and mutations separately from pure generation.
+Use `scene.compose` with nodes, meshes, materials, effects, lights, cameras,
+animations, components or child instances. A child has id, scene and optional
+transform, parent and overrides keyed by local node ID. Assets sharing an ID
+must agree. A static scene has no mandatory effect. The Configured Scene
+Project can save a hierarchy, instantiate it, edit a linked template with
+updatePrefab, suspend or resume with setInstanceActive and disposeInstance.
+Exported assemblies contain the evaluated hierarchy for older consumers.
+
+### Examples
+
+Run `node examples/kit-integration/serve.mjs` and visit
+`/examples/kit-integration/composition.html`. EclipseDial samples a rotating
+needle. WaterSplash bakes a physical impact. Volcano assembles a nested vent
+and exposes the Erupt interaction. VolcanicIsland shares it across three
+placements. StarterPerch listens for travel and inspection before publishing
+a narrative cue. Select VolcanicEruption to play the crater sequence.
+
+### Declarative playback
+
+Use inline defaults, context, definitions, display and playback for a portable
+single file. Context declares domain parameters for operations. The host can
+override individual parameters in each domain. Explicit step bindings take
+precedence. Repeated calls can use the same defaults or supply independent
+overrides. Asset bindings can supply whole defaults and domain settings. The
+linker checks their versions and hashes and records resolved dependencies.
+
+The three original integration documents have immutable source bytes. When
+opening a local file, the optional Name.play.json companion has matching id
+and version. It supplies only defaults, context, definitions, display, playback,
+imports and assets. Keep this file with the document. Inline values take
+precedence. The loopback host serves the combined document. With raw JSON or
+a remote URL, pass the profile as the presentation option or include its data
+inline. Use `presentation: false` for the original bare sequence.
+
+An optional display names the reusable definition which constructs the view.
+Same-named inputs are shared with the running sequence. Override displayInputs
+separately. The shared player forwards user actions to the mounted session.
+Components support target proxies, range checks, labeled controls, onEnter and
+onActivate actions. An action can emit an effect, control animation, run a
+nested sequence, or present a message. Event bindings may filter by match
+and map payload fields to sequence inputs through bind. The result output name
+selects one of the authored cases. Inspect session.message or await
+session.completion. Cancellation releases outstanding watches. Reset starts a
+fresh run. The terminal adapter and browser use the same clock and results.
+
+Playback can declare particles, camera, lights, material, shapes, textures,
+bindings, instructions, events and result. Lighting describes scene lights.
+Camera controls framing. Render consumes the current mesh and particle state.
+The particle system resolves acceleration fields, wind and world sweeps, then
+triggers child emissions from measured contacts. VolcanicEruption provides a
+working example. No runtime shader, resolver or callback is loaded from data.
+
+### Open and play
+
+Use `nexusengine open path/to/scene.nexus` to start the loopback viewer. Open
+the printed URL. The browser host requires the Three peer. Use
+`nexusengine open path/to/scene.nexus --headless --ticks 60` for a bounded
+simulation or add `--out scene.glb` or `--out scene.fbx` for authored geometry,
+PBR materials, hierarchy and supported tracks. Existing destinations are protected.
+Runtime components and live particle systems stay in the Nexus document.
+Inspect the omitted list and the native provider report for each export.
+
+```js
+import { createEngine } from "nexusengine";
+const host = createEngine();
+const play = await host.open("scene.nexus", {record:true});
+play.step(1/60, {x:1,y:0});
+const saved = play.getSnapshot();
+play.pause();
+await play.loadSnapshot(saved);
+play.resume();
+const imageState = play.frame;
+play.dispose();
+```
+
+Use a URL in the browser. A JSON object or JSON text can supply the root in
+either host. Files resolve relative to the root bundle, with local realpath
+containment and same-origin URL restrictions. Maps and host loaders can supply
+logical assets and documents. Use JSON data for file assets. A host retains
+control of installed custom kits, permissions, compute and resource providers.
+The generated manifest lookup resolves only known operation owners. Opening
+uses a fresh engine for each session. Retrieve installed services on
+`play.engine.n`. Pass per-kit `config` or a fresh list of host `kits` to open.
+Use `replace:false` to keep an independent session or `mount:false` to build
+without mounting. A replacement only disposes the previous session after
+construction. The session owns its subscriptions and clock. Call `step` once per
+simulation frame with up to 50 ms of elapsed time. Do not tick its engine again.
+
+A scene output can include `components` keyed by instance ID. A player binding
+uses configured locomotion. A sensor describes its shape. Set `interactive` and
+an optional `range` in world units for selectable nodes. Use `onActivate` with
+an effect index, an animation command (toggle or restart) or a named local
+sequence and its inputs. The Interaction service publishes the action. Schedule
+handles timers and repeating intervals in fixed particle ticks. A root with
+`display` names a local scene builder. Its gameplay flow runs in the background.
+Observe `completion` for its result. Snapshot waiting operations only where
+the kit provides restoration. Finish transient activation actions before saving.
+Use `prepared.reproduce(receipt)` to check the recorded build against resolved
+dependencies. Interactive input after construction belongs to the live session.
+
+### Particle simulation
+
+The default path uses seeded CPU integration. An emitter can bind a mesh as
+`surface.mesh`, optionally filtering by normalYMin and a vertex densityAttribute.
+Use normalSpeed for initial velocity. Launch with an anchor to follow its
+world transform at each birth. Existing particles retain world positions.
+Enable `collision.world` to query mounted colliders in addition to local ones.
+Use Physics query filters, velocity in units per second and a per-tick
+`worlds` table for offline evaluation. Relative sweeps handle translating
+colliders. Child triggers can inherit velocity and add contact normal speed.
+
+Neighbors are private by default. Give two emitters the same group and
+reciprocal layer and mask bits to interact across launches. Tune pressure,
+restDensity, cohesion and surfaceTension independently. These are bounded
+local particle forces. They do not model a continuous fluid volume.
+
+The optional browser compute provider uses WebGL2 transform feedback for
+velocity and position integration. Use `?compute=gpu` in the viewer. The CPU
+keeps emission, collision, event order and lifetime ownership. GPU arithmetic
+uses single precision. Compare on a tolerance and retain CPU for exact replay.

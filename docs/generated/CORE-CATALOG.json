@@ -74162,7 +74162,7 @@
     "./domains/xr/rig": "./src/core-domains/xr/kits/xr-rig-kit/index.js",
     "./domains/xr/webxr-hand-adapter-dsk": "./src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js"
   },
-  "registryHash": "1a595ea63876751c937044dc8335c1b36aba6e1b1bc93209312cde9ad46827b5",
+  "registryHash": "c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -74371,7 +74371,7 @@
     },
     {
       "path": "src/core-domains/asset/kits/asset-kit/index.js",
-      "sha256": "908e7af420448b1c4b6fa9d541802ac83d014fb23e05349de11c0aa68885bb20"
+      "sha256": "d93488a30cdff48205817ff7b7a1007f3a1dac7c6b20b9e1523d242245021f71"
     },
     {
       "path": "src/core-domains/asset/kits/asset-kit/provider.js",
@@ -74403,7 +74403,7 @@
     },
     {
       "path": "src/core-domains/authoring/animation/kits/authoring-animation-service-kit/index.js",
-      "sha256": "cbd5309d6eb5af4e69c67a548f0f1ee3ed6072ba2aa4d0e6b14b42cf7febee4f"
+      "sha256": "1e84c2d0df32b3679815e7d364752068b90a5d0227b05c5fb0761d5b27989679"
     },
     {
       "path": "src/core-domains/authoring/animation/kits/authoring-animation-service-kit/kit.manifest.js",
@@ -74411,7 +74411,7 @@
     },
     {
       "path": "src/core-domains/authoring/animation/services.js",
-      "sha256": "5b7e00484bf9a33ec505093dc778e32ac5f4d03c1c5753abe6f7ad4581037c99"
+      "sha256": "0bb0b2535fda2396934fb5d2a2a6902bf0e74fb5fbe9b329815cb5c52590f3c9"
     },
     {
       "path": "src/core-domains/authoring/animation/subdomain.manifest.js",
@@ -74443,7 +74443,7 @@
     },
     {
       "path": "src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/index.js",
-      "sha256": "b5d88b0f9aec9db3a6b9143176e60a6b6bd9805c64fa28070910d61ad5f98bc4"
+      "sha256": "ccfc50eddd7af98fdfdaa9756920b05548a8b46185beb9b3bddb91138438ac83"
     },
     {
       "path": "src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/kit.manifest.js",
@@ -74451,11 +74451,11 @@
     },
     {
       "path": "src/core-domains/authoring/assembly/scatter.js",
-      "sha256": "e235beb40a475bebcb0b1c038275eac2b1a246bbdf2b7ff304cdfcdcb3e09196"
+      "sha256": "43468c8121ec28cc4dc5ebbd7fd676fe63b7700266dce0d456b2f5b3ec8a2040"
     },
     {
       "path": "src/core-domains/authoring/assembly/services.js",
-      "sha256": "8d3aeddc250e64c2421a565398da33694bce73d64090a6797b9ed3aa8beeacf9"
+      "sha256": "2d99dbeb4556f719423cf3fdecb509d3d022374fb28b51d569a6285d4ff84a18"
     },
     {
       "path": "src/core-domains/authoring/assembly/subdomain.manifest.js",
@@ -74727,7 +74727,7 @@
     },
     {
       "path": "src/core-domains/authoring/importing/providers/fbx/decode.js",
-      "sha256": "2e767cc301a4a00e93226c1c9d9e7365fdbb5b5bb9a712a6f30ddacb5335157a"
+      "sha256": "b2489028d6cace6ae13e7c9c6cfd1da00c109aff320a59991c521a8203fe4e81"
     },
     {
       "path": "src/core-domains/authoring/importing/providers/fbx/index.js",
@@ -74739,7 +74739,7 @@
     },
     {
       "path": "src/core-domains/authoring/importing/providers/glb/decode.js",
-      "sha256": "404341ccbd1c6abaf99f97b27ed121d32d96bc410d980e88e0b89facdd529e38"
+      "sha256": "681d28d889c8932958f7949f7b5e9a243071aa1b3474aaf0a91d1db4c76b742d"
     },
     {
       "path": "src/core-domains/authoring/importing/providers/glb/index.js",
@@ -74775,7 +74775,7 @@
     },
     {
       "path": "src/core-domains/authoring/index.js",
-      "sha256": "1409b912e15d8876ad441668d26e5578db1b7d7c19a357140360ef33c2fb4a0c"
+      "sha256": "ccea64411d5c0c2f04e4044410ee91cc5f4e1208c7da42079cff6c3519545e17"
     },
     {
       "path": "src/core-domains/authoring/interaction/index.js",
@@ -74815,7 +74815,7 @@
     },
     {
       "path": "src/core-domains/authoring/material/kits/authoring-material-service-kit/index.js",
-      "sha256": "3d993313f32a942e2c64d023062d0bd8c7c7fd2c3494c71700fbcc091735ffa2"
+      "sha256": "fbcc9f9ca9795095befda346783f9209e06ea7489799b75727e08cc312f12c57"
     },
     {
       "path": "src/core-domains/authoring/material/kits/authoring-material-service-kit/kit.manifest.js",
@@ -74859,7 +74859,7 @@
     },
     {
       "path": "src/core-domains/authoring/mesh/kits/authoring-mesh-document-kit/index.js",
-      "sha256": "fa9ef41d1ae2eec2ca07dcbe83145e0daf7a75c3fb4a6c2d08819a8210ec3cb7"
+      "sha256": "0c9e326421d639590cb3af45474fb5f942c7756733296af223bdf8aa46ccdca9"
     },
     {
       "path": "src/core-domains/authoring/mesh/kits/authoring-mesh-document-kit/kit.manifest.js",
@@ -75035,7 +75035,7 @@
     },
     {
       "path": "src/core-domains/authoring/project/kits/authoring-project-document-kit/index.js",
-      "sha256": "35ab06d35e70fe3baf7d44774e3382c92b9634b6a4221a931cee781b1155f2db"
+      "sha256": "c9d788df76bf34eb6fec28a40c361fb267a987da4363c75bd177f250a323df55"
     },
     {
       "path": "src/core-domains/authoring/project/kits/authoring-project-document-kit/kit.manifest.js",
@@ -75115,19 +75115,19 @@
     },
     {
       "path": "src/core-domains/authoring/publishing/export/providers/fbx/encode.js",
-      "sha256": "e3de96daa69cb648b3b7511782b1f9db76f68c0b2a437ac8f3852c8e69d6810e"
+      "sha256": "923668c0d7df7033e8a8ce00e942795b3e33bd6183668fc3eb558c1785d8fc75"
     },
     {
       "path": "src/core-domains/authoring/publishing/export/providers/fbx/index.js",
-      "sha256": "99191872616940ff8230c784f53a0308a21a2dfc0544532636af7d00bcd0e8b2"
+      "sha256": "5ceef4ac9d328c113df12d7f27ed7d81d635ab9be84d550c486c1d28db31a76b"
     },
     {
       "path": "src/core-domains/authoring/publishing/export/providers/glb/encode.js",
-      "sha256": "ab84953c5ccb80500cf1db4bee1a4ee9cc3b55498abbeb0d6108540af641b2b1"
+      "sha256": "3a3d395da02059a369ef62bb0065895da8a6fae0dc764820d6caef589e99f156"
     },
     {
       "path": "src/core-domains/authoring/publishing/export/providers/glb/index.js",
-      "sha256": "e4b3d9f947caaf7521b078616e965a59aaa4d3995416d0b50e9db094ebb41fe7"
+      "sha256": "6827fcbb821587427fb774f69ed5cf78a4374932868c612cfcc30af0dd521df4"
     },
     {
       "path": "src/core-domains/authoring/publishing/export/providers/usdz/encode.js",
@@ -75143,7 +75143,7 @@
     },
     {
       "path": "src/core-domains/authoring/publishing/export/services.js",
-      "sha256": "0a76ab5c633a9a4b3864ea01dc8821bdde6c5485e0164c08f10c8e4b27562a33"
+      "sha256": "ede93661b903e9ffd7ea825fd0c0b87ab43336233d34541d3f9713a1e7dc6345"
     },
     {
       "path": "src/core-domains/authoring/publishing/export/subdomain.manifest.js",
@@ -75163,7 +75163,7 @@
     },
     {
       "path": "src/core-domains/authoring/publishing/services.js",
-      "sha256": "c7c2ddedf14759811e7f8a1677c3bc5a82d5eec097f35da419354773774eaf64"
+      "sha256": "f60ccba69f4ed19d468c86901a3006f123d2cc3ceaaf7c50675f2d44ff0105f2"
     },
     {
       "path": "src/core-domains/authoring/publishing/subdomain.manifest.js",
@@ -76751,7 +76751,7 @@
     },
     {
       "path": "src/core-domains/camera/contracts.js",
-      "sha256": "9ed251ff210c206c6489e9f459f6bca1737304bbffb50092f59b2830f3325c89"
+      "sha256": "49e9676ce1fc4e581a471a363623b35f4304a33f7d12345081d5b9f28745f30a"
     },
     {
       "path": "src/core-domains/camera/domain.manifest.js",
@@ -77011,7 +77011,7 @@
     },
     {
       "path": "src/core-domains/compute/kits/compute-kit/index.js",
-      "sha256": "e6c062cae4005eec48e7c97a699142816285ed527db458b411c9a3eeeca12074"
+      "sha256": "f6513b0b41d5c65cbd7cf586bf3364c16bd1500d65b66713e95a4759b6ab13df"
     },
     {
       "path": "src/core-domains/compute/kits/compute-kit/provider.js",
@@ -77058,8 +77058,12 @@
       "sha256": "533abbc0c07b2e05287168c5ded9f2d9ce6dbf32c959cd0c22e330182b3e2356"
     },
     {
+      "path": "src/core-domains/document-operations.js",
+      "sha256": "6668593a84fd74ef2377dbadae0532f4f91cc22fcdfc604dae33ef45a1054369"
+    },
+    {
       "path": "src/core-domains/domain-kit.js",
-      "sha256": "b25894dfea5f6b2d66183b6a8049b3289c7884e3e80bbfc5e7234f3ccc246661"
+      "sha256": "c4a3f97f866e66aeaa32f0089b3ec1512d476f8d432623f4927a9a2bc7c7066a"
     },
     {
       "path": "src/core-domains/domain-manifest.js",
@@ -77243,7 +77247,7 @@
     },
     {
       "path": "src/core-domains/interaction/input/kits/input-kit/bindings.js",
-      "sha256": "a7a12c466a40cb19ced158bac9fa4b09acf87e9c85f7dd3ec2073f03ab8b1f01"
+      "sha256": "b6e81c1d22afde2411423845ef7fc450df5b407ccd95386863386be895d45339"
     },
     {
       "path": "src/core-domains/interaction/input/kits/input-kit/contexts.js",
@@ -77375,7 +77379,7 @@
     },
     {
       "path": "src/core-domains/lighting/descriptors.js",
-      "sha256": "45329b645faa036daf35cd089e58dbf3bb179dd1400ae77728a4b126a9a1ff11"
+      "sha256": "e26ac06c03cd8e05307670098e957c55f2bbb8d1144f1f0313f9942bcd2f09b6"
     },
     {
       "path": "src/core-domains/lighting/domain.manifest.js",
@@ -77387,7 +77391,7 @@
     },
     {
       "path": "src/core-domains/lighting/kits/lighting-descriptor-kit/index.js",
-      "sha256": "a4c1d110a380e3e923c9780e547b3a03dace1594356987d9e02378817c2cd85e"
+      "sha256": "0a080e1b8372f47fec4df25af5a169038cb67e7210f46ec5b5050df552b80688"
     },
     {
       "path": "src/core-domains/lighting/reflection/adapters.js",
@@ -77411,7 +77415,7 @@
     },
     {
       "path": "src/core-domains/manifest-kit-contract.js",
-      "sha256": "d0e7141335cfeede5d8d4e4301d8dd9ecd5610caef16ba6c7ccfbaab4bc1cbf0"
+      "sha256": "763846b3b2e40c4665b864bac992b137ac2886fa9aec2b1393f77993ebd2782f"
     },
     {
       "path": "src/core-domains/material/appearance.js",
@@ -79183,7 +79187,7 @@
     },
     {
       "path": "src/core-domains/physics/queries/index.js",
-      "sha256": "ed241e9f9f40ff8e01ff9e3fb301d876180ccfb7d004f0a0985253359d55764e"
+      "sha256": "fd568a84929e4983182ce6f618eaf099e254b4b577f32163742495779a8c67d0"
     },
     {
       "path": "src/core-domains/physics/queries/kits/closest-point-query-kit/index.js",
@@ -79235,7 +79239,7 @@
     },
     {
       "path": "src/core-domains/physics/queries/queries.js",
-      "sha256": "1362a2ad1306b55bf109c20d61c6948251394b1982eb4b0e0225e378cf35dbc6"
+      "sha256": "aa06c51d8c4329cecdb9dae2fa010bec0443fec575f635ca7b02858a4875ce5e"
     },
     {
       "path": "src/core-domains/physics/recovery/index.js",
@@ -79743,7 +79747,7 @@
     },
     {
       "path": "src/core-domains/pure-operation-kit.js",
-      "sha256": "42e7d3aac651de15548a13883fac8d11ede2d32b7ae3518ad79044c877dafc54"
+      "sha256": "cf8d8a70eec1f988d2d66788035ed493fb1db417454733c02e6647d078192964"
     },
     {
       "path": "src/core-domains/render/animation/animation-manifests.js",
@@ -80295,11 +80299,11 @@
     },
     {
       "path": "src/core-domains/render/effects/effects.js",
-      "sha256": "608370ed437a0c1a5962861262bb4eaf73ebd866c370169562a6bae3ddb23561"
+      "sha256": "688cf5e2b6b63d4e5daa0b83df26ce00cc0adf6b411030ad97a98c7c52927c8b"
     },
     {
       "path": "src/core-domains/render/effects/index.js",
-      "sha256": "d5e8d449fed9da7e8a09847b85f5f9c030225397ee4404f80155e546e7b76946"
+      "sha256": "4eec7bc3bf6fcb7751b6930b430048f2f103d70c3b87038183eff2641a43a496"
     },
     {
       "path": "src/core-domains/render/effects/kits/billboard-render-kit/index.js",
@@ -80323,7 +80327,7 @@
     },
     {
       "path": "src/core-domains/render/effects/kits/particle-render-kit/index.js",
-      "sha256": "fd583ca642a7862d51bd82163066fca40175c4a00833feca79064356d56319d1"
+      "sha256": "42f9a06dd0cdf6074ddbabcea6cb4c7cc959d27b3648e180a1687cd36a119b0f"
     },
     {
       "path": "src/core-domains/render/effects/kits/terrain-render-kit/index.js",
@@ -81643,19 +81647,19 @@
     },
     {
       "path": "src/core-domains/runtime/sequence/composition.js",
-      "sha256": "45954e4c9bd3467a8f99e5293d4122ab5f9ced5f2870ee2e9650a078a022a516"
+      "sha256": "20b945cf2cb124b410f5b6793bfeaa1aaffffae3da1ef9318e16bef4367f0a9e"
     },
     {
       "path": "src/core-domains/runtime/sequence/kits/sequence-kit/index.js",
-      "sha256": "f39bcc2ef3ff81e216a94a313796c1b1eee775d8d0fa020272b3e97f54f115e5"
+      "sha256": "53c192298f82e8284d37def5ba93886250980ca7658a11fb2e9f2ab927f2813e"
     },
     {
       "path": "src/core-domains/runtime/sequence/operation-scope.js",
-      "sha256": "5c922cf64b28fc32d5cf2a1e13fe32398bd894acd1b95b74777fc03923fbb6c9"
+      "sha256": "0e519d36d8297477ccc025b72a24ec801a7894770400cec7896a2392aa2e513c"
     },
     {
       "path": "src/core-domains/runtime/sequence/recording.js",
-      "sha256": "bb89b696ca14f0daf3ba3011e469988ee299ab19df6c735ffa5111f6b21a32c4"
+      "sha256": "7db49ad10481793b9c9c386d9d8a382a532e5520da921a9f944723b12c02fd3e"
     },
     {
       "path": "src/core-domains/runtime/startup/core-assets-startup-bridge.js",
@@ -82055,11 +82059,11 @@
     },
     {
       "path": "src/core-domains/simulation/particles/kits/particle-system-kit/contracts.js",
-      "sha256": "b2f884f8c65350c71ddf525f58512a1d140701064c46dcb374c6259ce4fa1ac4"
+      "sha256": "34dc528fddd4ce6bcf00ece4fea9c133f312d06aadd546801f86a12372521ae4"
     },
     {
       "path": "src/core-domains/simulation/particles/kits/particle-system-kit/index.js",
-      "sha256": "a52dab14b7ae6684b35b330fba704add2af9c1487fbfafa10b2c0ad4e3c82554"
+      "sha256": "c4c1e5c9a67f23c4ff569525bb6993bfec08b6a4a93ac3ca49119dbff7b37a68"
     },
     {
       "path": "src/core-domains/simulation/particles/kits/particle-system-kit/kit.manifest.js",
@@ -82215,7 +82219,7 @@
     },
     {
       "path": "src/core-domains/simulation/tests/particle-system.mjs",
-      "sha256": "fdf024aa00cac0fbb376e863139e40432214b3dd5c31a0cc54fe27ab894eea1e"
+      "sha256": "516cff0a85695e4803285cbcf6d35971344d48e9254c793713b5237814f90b53"
     },
     {
       "path": "src/core-domains/simulation/tests/restored-economy-operations.mjs",
@@ -82959,7 +82963,7 @@
     },
     {
       "path": "src/engine.js",
-      "sha256": "06838c30a5e1ba1e4a43464e5c12f59d82df5d30d3880333f98a9ec7a6b3e453"
+      "sha256": "9fbbf203f5dde431e70749035c3ca98bbb6acd08abadc62db2b833a5e19e40c3"
     },
     {
       "path": "src/foundation/completion-ledger.js",
@@ -82982,6 +82986,10 @@
       "sha256": "2ac5b7255c7c716b5e244437f942c958cfeead76ff42d3eff6f824b1960ca9b3"
     },
     {
+      "path": "src/foundation/keyframes.js",
+      "sha256": "dfbc96af1bb0c838374f30dcd56330402bdd6dc7905bb6ccfe6f300c1e4cfeec"
+    },
+    {
       "path": "src/foundation/lifecycle-contracts.js",
       "sha256": "948c90780d83e98a6bf1bfd4f31ba19a3e42817dd49c710d303cb2fbef99d012"
     },
@@ -82991,7 +82999,7 @@
     },
     {
       "path": "src/foundation/nexus.js",
-      "sha256": "3470a79eea9e14ef1de9c2b4d8cae16311fef8cfe3fc1b4b6ab9fe90cfa10a1b"
+      "sha256": "f958310eb7113cf3b623e2a604fce2ac2e4d660a30d152016e0c60a35fb7de6b"
     },
     {
       "path": "src/foundation/portable-value.js",
@@ -83035,7 +83043,7 @@
     },
     {
       "path": "src/runtime-kit.js",
-      "sha256": "0ac4f0eb5988e5cb3190242f13f1f8aa74f5443aa501f96561440abf4190a0d2"
+      "sha256": "beb21c8a8be0fe07b3bbf5bb90026b843ee27e04059218b79d3dd6e6aaa01d39"
     }
   ]
 }

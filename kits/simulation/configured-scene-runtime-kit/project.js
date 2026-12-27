@@ -212,11 +212,23 @@ export class SceneProject {
           }
         }
         for (const p of c.prefabs) {
-          if (!p?.node?.meshId || get(p.node.meshId).kind !== "mesh")
-            throw Error("Reusable object mesh is missing.");
-          for (const id of p.node.materials)
-            if (get(id).kind !== "material")
-              throw Error("Reusable object material is missing.");
+          if (!p.node || !p.id || !p.node.id) throw Error("Invalid reusable object.");
+          for (const n of [p.node,...p.children??[]]) {
+            if(n.meshId && get(n.meshId)?.kind!=="mesh")throw Error("Reusable object mesh is missing.");
+            for(const id of n.materials) if(get(id)?.kind!=="material")throw Error("Reusable object material is missing.");
+          }
+        }
+        const definitions=new Map(c.prefabs.map(p=>[p.id,p]));
+        if(definitions.size!==c.prefabs.length)throw Error("Duplicate reusable object.");
+        for(const p of c.prefabs) for(const link of Object.values(p.references??{})) {
+          if(!definitions.has(link.prefabId))throw Error("Unknown nested prefab.");
+        }
+        for(const [scene,links] of Object.entries(c.links??{})){
+          if(!c.scenes.some(s=>s.id===scene))throw Error("Missing instance scene.");
+          const ids=new Set(get(scene).content.nodes.map(n=>n.id));
+          for(const [id,link] of Object.entries(links)) {
+            if(!ids.has(id)||!definitions.has(link.prefabId))throw Error("Dangling prefab link.");
+          }
         }
       },
     });
@@ -425,9 +437,16 @@ export class SceneProject {
     const scene = clone(this.project.getDocument(this.sceneId).content),
       node = scene.nodes.find((n) => n.id === id);
     if (!node) throw Error("Select an object.");
-    Object.assign(node, changes);
+    Object.assign(node, {...changes,...(changes.transform?{transform:{...node.transform,...changes.transform}}:{})});
     const m = clone(this.meta);
     if (binding) m.bindings[this.sceneId][id] = binding;
+    const link=m.links?.[this.sceneId]?.[id];
+    if(link) {
+      if("id" in changes) throw Error("Linked identities cannot be replaced.");
+      const patch=link.overrides;
+      Object.assign(patch,{...changes,...(changes.transform?{transform:{...patch.transform,...changes.transform}}:{})});
+      if(binding)link.binding=clone(binding);
+    }
     const ops = [this.assemblyOperation(scene), this.metaOperation(m)];
     this.execute(ops);
     this.checkBindings();
@@ -531,6 +550,9 @@ export class SceneProject {
     return node.id;
   }
   removeNode(id) {
+    const link=this.meta.links?.[this.sceneId]?.[id];
+    if(link?.root===id)return this.disposeInstance(id);
+    if(link)throw Error("Remove the complete linked instance.");
     const scene = clone(this.project.getDocument(this.sceneId).content);
     if (scene.nodes.some((n) => n.parent === id))
       throw Error("Move children out of this object before removing it.");
@@ -542,39 +564,115 @@ export class SceneProject {
     this.execute([this.assemblyOperation(scene), this.metaOperation(m)]);
   }
   savePrefab(id) {
-    const node = clone(this.nodes().find((n) => n.id === id));
-    if (!node || !node.meshId)
-      throw Error("Choose a mesh object to save as reusable.");
-    if (this.nodes().some((n) => n.parent === id))
-      throw Error("Reusable objects currently support leaf objects.");
-    this.updateMeta((m) =>
-      m.prefabs.push({
-        id: uid("prefab"),
-        name: node.name,
-        node: { ...node, parent: null },
-        binding: {
-          ...newBinding(),
-          ...m.bindings[this.sceneId][id],
-          player: false,
-          identity: false,
-          playerId: "",
-          characterId: "",
-          camera: false,
-        },
-      }),
-    );
+    const scene=this.project.getDocument(this.sceneId).content;
+    const node=scene.nodes.find(n=>n.id===id);
+    if(!node)throw Error("Select a prefab root.");
+    const ids=new Set([id]);
+    const childrenByParent=new Map();
+    for(const n of scene.nodes) {
+      if(!childrenByParent.has(n.parent))childrenByParent.set(n.parent,[]);
+      childrenByParent.get(n.parent).push(n);
+    }
+    for(const key of ids)for(const child of childrenByParent.get(key)??[])ids.add(child.id);
+    const prefabId=uid("prefab");
+    this.updateMeta(m=>{
+      const bindings={},references={};
+      for(const key of ids) {
+        const binding=m.bindings[this.sceneId][key];
+        if(binding) bindings[key]={...newBinding(),...binding,player:false,identity:false,playerId:"",characterId:"",camera:false};
+        const link=m.links?.[this.sceneId]?.[key];
+        if(link)references[key]=link;
+      }
+      const selected=item=>ids.has(item.nodeId);
+      m.prefabs.push({id:prefabId,name:node.name,node:{...node,parent:null},
+        children:scene.nodes.filter(n=>n.id!==id && ids.has(n.id)),
+        bindings,binding:bindings[id]??newBinding(),references,
+        lights:scene.lights.filter(selected),cameras:scene.cameras.filter(selected)});
+    });
+    return prefabId;
   }
-  instantiate(prefabId) {
-    const prefab = this.meta.prefabs.find((p) => p.id === prefabId);
-    if (!prefab) throw Error("Reusable object not found.");
-    const scene = clone(this.project.getDocument(this.sceneId).content),
-      m = clone(this.meta),
-      node = { ...clone(prefab.node), id: uid("instance") };
-    node.transform.translation[0] += 1;
-    scene.nodes.push(node);
-    m.bindings[this.sceneId][node.id] = clone(prefab.binding);
-    this.execute([this.assemblyOperation(scene), this.metaOperation(m)]);
-    return node.id;
+  instantiate(prefabId, overrides={}) {
+    const m=clone(this.meta), prefab=m.prefabs.find(p=>p.id===prefabId);
+    if(!prefab)throw Error("Reusable object not found.");
+    const scene=clone(this.project.getDocument(this.sceneId).content);
+    const members=[prefab.node,...prefab.children??[]];
+    const ids=new Map(members.map(n=>[n.id,uid("instance")]));
+    const root=ids.get(prefab.node.id);
+    for(const key of Object.keys(overrides))if(!ids.has(key))throw Error("Unknown override "+key);
+    const links=((m.links??={})[this.sceneId]??={});
+    for(const n of members){
+      const id=ids.get(n.id), change=clone(overrides[n.id]??{});
+      if("id" in change||"parent" in change)throw Error("Invalid prefab override.");
+      if(n===prefab.node && !change.transform?.translation){
+        const t=[...n.transform.translation];t[0]+=1;
+        change.transform={...change.transform,translation:t};
+      }
+      const link=links[id]={prefabId,source:n.id,root,overrides:change};
+      const {node,binding}=this.resolveInstance(m,link);
+      scene.nodes.push({...node,id,parent:n.parent?ids.get(n.parent):null});
+      if(binding)m.bindings[this.sceneId][id]=binding;
+    }
+    for(const kind of ["lights","cameras"])for(const item of prefab[kind]??[])
+      scene[kind].push({...item,id:uid(kind),nodeId:ids.get(item.nodeId)});
+    this.execute([this.assemblyOperation(scene),this.metaOperation(m)]);
+    return root;
+  }
+  resolveInstance(m,link,chain=new Set()){
+    const p=m.prefabs.find(p=>p.id===link.prefabId);
+    if(!p||chain.has(p.id)||chain.size>=32) throw Error("Invalid recursive prefab.");
+    chain.add(p.id);
+    const n=[p.node,...p.children??[]].find(n=>n.id===link.source);
+    if(!n)throw Error("Missing prefab member.");
+    const base=p.references?.[n.id]?this.resolveInstance(m,p.references[n.id],chain):
+      {node:n,binding:p.bindings?.[n.id]??(n===p.node && n.meshId?p.binding:null)};
+    const patch=link.overrides;
+    return {node:{...base.node,...patch,transform:{...base.node.transform,...patch.transform}},
+      binding:link.binding??base.binding};
+  }
+  updatePrefab(prefabId,changes,sourceId){
+    const m=clone(this.meta),p=m.prefabs.find(item=>item.id===prefabId);
+    if(!p || "id" in changes || "parent" in changes)throw Error("Invalid prefab edit.");
+    const member=[p.node,...p.children??[]].find(n=>n.id===(sourceId??p.node.id));
+    if(!member) throw Error("Unknown prefab node.");
+    const target=p.references?.[member.id]?.overrides??member;
+    Object.assign(target,{...changes,...(changes.transform?{transform:{...target.transform,...changes.transform}}:{})});
+    const ops=[];
+    for(const [sceneId,links] of Object.entries(m.links??{})){
+      const scene=clone(this.project.getDocument(sceneId).content);
+      for(const n of scene.nodes)if(links[n.id]){
+        const {node,binding}=this.resolveInstance(m,links[n.id]);
+        Object.assign(n,{...node,id:n.id,parent:links[n.id].overrides.parent??n.parent});
+        if(links[links[n.id].root].active===false)n.visible=false;
+        else if(binding)m.bindings[sceneId][n.id]=binding;
+      }
+      ops.push(this.assemblyOperation(scene,sceneId));
+    }
+    this.execute([...ops,this.metaOperation(m)]);
+  }
+  setInstanceActive(id,active) {
+    if(typeof active!=="boolean" || this.meta.links?.[this.sceneId]?.[id]?.root!==id)throw Error("Expected prefab root.");
+    const m=clone(this.meta),scene=clone(this.project.getDocument(this.sceneId).content);
+    const links=m.links[this.sceneId];
+    if((links[id].active??true)===active)return;
+    links[id].active=active;
+    for(const n of scene.nodes)if(links[n.id]?.root===id) {
+      const {node,binding}=this.resolveInstance(m,links[n.id]);
+      n.visible=active && node.visible;
+      if(active&&binding)m.bindings[this.sceneId][n.id]=binding;
+      else delete m.bindings[this.sceneId][n.id];
+    }
+    this.execute([this.assemblyOperation(scene),this.metaOperation(m)]);
+  }
+  disposeInstance(root) {
+    const m=clone(this.meta), links=m.links?.[this.sceneId];
+    if(links?.[root]?.root!==root)throw Error("Unknown prefab instance.");
+    const scene=clone(this.project.getDocument(this.sceneId).content);
+    const ids=new Set(Object.keys(links).filter(id=>links[id].root===root));
+    scene.nodes=scene.nodes.filter(n=>!ids.has(n.id));
+    for(const kind of ["lights","cameras"]) scene[kind]=scene[kind].filter(n=>!ids.has(n.nodeId));
+    for(const variant of scene.variants)variant.visibleNodes=variant.visibleNodes.filter(id=>!ids.has(id));
+    for(const id of ids){delete m.bindings[this.sceneId][id];delete links[id];}
+    this.execute([this.assemblyOperation(scene),this.metaOperation(m)]);
   }
   addScene(name) {
     if (!name?.trim()) throw Error("Name the scene.");

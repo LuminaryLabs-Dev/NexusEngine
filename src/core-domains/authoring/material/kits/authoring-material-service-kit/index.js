@@ -1,10 +1,12 @@
 import { authoringServiceLifecycle } from "../../../contracts/service-lifecycle.js";
 import { createDomainKit } from "../../../../domain-kit.js";
 import { rawMutation, requireFields } from "../../../contracts/value.js";
-import { installAuthoringMaterialServices } from "../../services.js";
+import { installAuthoringMaterialServices,normalizeAuthoringMaterial } from "../../services.js";
 export function createAuthoringMaterialServiceKit(config = {}) {
   requireFields(config, [], "authoring-material-service-kit configuration");
   return createDomainKit({
+    operations:[{id:"material.describe", version:"1",pure:true,inputs:{parameters:"object"},outputs:{material:"material"},
+      execute:({parameters})=>({material:normalizeAuthoringMaterial(parameters)})}],
     manifestId: "authoring-material-service-kit",
     id: "authoring-material-service-kit",
     domain: "authoring-material",
@@ -34,3 +36,5 @@ export function createAuthoringMaterialServiceKit(config = {}) {
     },
   });
 }
+
+export { normalizeAuthoringMaterial };

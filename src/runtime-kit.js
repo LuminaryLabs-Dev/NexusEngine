@@ -56,6 +56,7 @@ export function defineRuntimeKit(config = {}) {
     systems: (config.systems ?? []).map(normalizeSystemEntry),
     shaders: config.shaders ?? [],
     materials: config.materials ?? [],
+    ...(config.dataTypes && {dataTypes:Object.freeze([...config.dataTypes])}),
     ...(config.operations && { operations: Object.freeze([...config.operations]) }),
     requires: normalizeTokenList(config.requires, "requires", config.id ?? "runtime-kit"),
     provides: normalizeTokenList(config.provides, "provides", config.id ?? "runtime-kit"),
@@ -136,7 +137,7 @@ export function installRuntimeKit(engine, kit, options = {}) {
     throw new TypeError(`Runtime kit ${kit.id} is already installed with different content.`);
   }
 
-  const registerOperations = kit.operations && operationsFor(engine).prepare(kit, kitFingerprint(kit));
+  const registerOperations = (kit.operations || kit.dataTypes) && operationsFor(engine).prepare(kit, kitFingerprint(kit));
   if (kit.metadata?.kind === "domain-service-kit") {
     if (!engine.domainServiceKits || typeof engine.domainServiceKits !== "object") {
       engine.domainServiceKits = {};

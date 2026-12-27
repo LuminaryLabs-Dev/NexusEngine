@@ -1,0 +1,972 @@
+{
+  "id": "VolcanicIsland",
+  "version": "1",
+  "inputs": {},
+  "imports": [
+    {
+      "ref": "Volcano.nexus",
+      "version": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "west",
+      "use": "Volcano",
+      "bind": {
+        "temperature": {
+          "value": 900
+        },
+        "intensity": {
+          "value": 3
+        },
+        "interval": {
+          "value": 30
+        }
+      }
+    },
+    {
+      "id": "east",
+      "use": "Volcano",
+      "bind": {
+        "temperature": {
+          "value": 1200
+        },
+        "intensity": {
+          "value": 8
+        },
+        "interval": {
+          "value": 10
+        }
+      }
+    },
+    {
+      "id": "south",
+      "use": "Volcano",
+      "bind": {
+        "temperature": {
+          "value": 650
+        },
+        "intensity": {
+          "value": 1
+        },
+        "interval": {
+          "value": 90
+        }
+      }
+    },
+    {
+      "id": "islet",
+      "use": "geometry.primitive",
+      "bind": {
+        "parameters": {
+          "value": {
+            "type": "cylinder",
+            "radius": 4.25,
+            "height": 0.48,
+            "topRadius": 3.8,
+            "segments": 17
+          }
+        }
+      }
+    },
+    {
+      "id": "obsidian",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {
+          "value": {
+            "baseColor": [
+              0.032,
+              0.093,
+              0.098,
+              1
+            ],
+            "metallic": 0.1,
+            "roughness": 0.74
+          }
+        }
+      }
+    },
+    {
+      "id": "outcrop",
+      "use": "geometry.primitive",
+      "bind": {
+        "parameters": {
+          "value": {
+            "type": "sphere",
+            "radius": 1,
+            "rings": 4,
+            "segments": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "shelf",
+      "use": "geometry.primitive",
+      "bind": {
+        "parameters": {
+          "value": {
+            "type": "cylinder",
+            "radius": 4.65,
+            "topRadius": 4.26,
+            "height": 0.32,
+            "segments": 23
+          }
+        }
+      }
+    },
+    {
+      "id": "shale",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {
+          "value": {
+            "baseColor": [
+              0.023,
+              0.025,
+              0.052,
+              1
+            ],
+            "metallic": 0.04,
+            "roughness": 0.81,
+            "emissive": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "reef",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {
+          "value": {
+            "baseColor": [
+              0.006,
+              0.248,
+              0.326,
+              1
+            ],
+            "metallic": 0.04,
+            "roughness": 0.81,
+            "emissive": [
+              0,
+              0.025,
+              0.034
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "assembly",
+      "use": "scene.compose",
+      "bind": {
+        "meshes": {
+          "fields": {
+            "islet": "islet.mesh",
+            "outcrop": "outcrop.mesh",
+            "shelf": "shelf.mesh"
+          }
+        },
+        "materials": {
+          "fields": {
+            "obsidian": "obsidian.material",
+            "shale": "shale.material",
+            "reef": "reef.material"
+          }
+        },
+        "nodes": {
+          "value": [
+            {
+              "id": "island",
+              "name": "island",
+              "meshId": "islet",
+              "materials": [
+                "obsidian"
+              ],
+              "transform": {
+                "translation": [
+                  0,
+                  -0.24,
+                  0
+                ]
+              }
+            },
+            {
+              "id": "atoll",
+              "name": "atoll",
+              "meshId": "shelf",
+              "materials": [
+                "reef"
+              ],
+              "transform": {
+                "translation": [
+                  0,
+                  -0.58,
+                  0
+                ]
+              }
+            },
+            {
+              "id": "crag0",
+              "name": "crag0",
+              "meshId": "outcrop",
+              "materials": [
+                "shale"
+              ],
+              "transform": {
+                "translation": [
+                  0.0,
+                  -0.17,
+                  3.65729
+                ],
+                "scale": [
+                  0.43601,
+                  0.24347,
+                  0.37157
+                ],
+                "rotation": [
+                  0.14449,
+                  0.0,
+                  -0.0,
+                  0.98951
+                ]
+              }
+            },
+            {
+              "id": "crag1",
+              "name": "crag1",
+              "meshId": "outcrop",
+              "materials": [
+                "shale"
+              ],
+              "transform": {
+                "translation": [
+                  0.8533,
+                  -0.17,
+                  3.46196
+                ],
+                "scale": [
+                  0.42502,
+                  0.39178,
+                  0.50577
+                ],
+                "rotation": [
+                  0.14344,
+                  0.11927,
+                  -0.01742,
+                  0.98229
+                ]
+              }
+            },
+            {
+              "id": "crag2",
+              "name": "crag2",
+              "meshId": "outcrop",
+              "materials": [
+                "shale"
+              ],
+              "transform": {
+                "translation": [
+                  1.71063,
+                  -0.17,
+                  3.25933
+                ],
+                "scale": [
+                  0.72027,
+                  0.28072,
+                  0.3337
+                ],
+                "rotation": [
+                  0.14029,
+                  0.2368,
+                  -0.03458,
+                  0.96075
+                ]
+              }
+            },
+            {
+              "id": "crag3",
+              "name": "crag3",
+              "meshId": "outcrop",
+              "materials": [
+                "obsidian"
+              ],
+              "transform": {
+                "translation": [
+                  2.557,
+                  -0.17,
+                  2.88626
+                ],
+                "scale": [
+                  0.68137,
+                  0.26332,
+                  0.37379
+                ],
+                "rotation": [
+                  0.1351,
+                  0.35088,
+                  -0.05124,
+                  0.9252
+                ]
+              }
+            },
+            {
+              "id": "crag4",
+              "name": "crag4",
+              "meshId": "outcrop",
+              "materials": [
+                "obsidian"
+              ],
+              "transform": {
+                "translation": [
+                  2.9191,
+                  -0.17,
+                  2.01491
+                ],
+                "scale": [
+                  0.37899,
+                  0.5257,
+                  0.39464
+                ],
+                "rotation": [
+                  0.12794,
+                  0.45985,
+                  -0.06715,
+                  0.87616
+                ]
+              }
+            },
+            {
+              "id": "crag5",
+              "name": "crag5",
+              "meshId": "outcrop",
+              "materials": [
+                "obsidian"
+              ],
+              "transform": {
+                "translation": [
+                  3.47399,
+                  -0.17,
+                  1.31751
+                ],
+                "scale": [
+                  0.69605,
+                  0.36389,
+                  0.56726
+                ],
+                "rotation": [
+                  0.11891,
+                  0.5621,
+                  -0.08208,
+                  0.81435
+                ]
+              }
+            },
+            {
+              "id": "crag6",
+              "name": "crag6",
+              "meshId": "outcrop",
+              "materials": [
+                "shale"
+              ],
+              "transform": {
+                "translation": [
+                  3.53161,
+                  -0.17,
+                  0.42882
+                ],
+                "scale": [
+                  0.30668,
+                  0.2955,
+                  0.58876
+                ],
+                "rotation": [
+                  0.10815,
+                  0.65616,
+                  -0.09582,
+                  0.74066
+                ]
+              }
+            },
+            {
+              "id": "crag7",
+              "name": "crag7",
+              "meshId": "outcrop",
+              "materials": [
+                "obsidian"
+              ],
+              "transform": {
+                "translation": [
+                  3.76258,
+                  -0.17,
+                  -0.45686
+                ],
+                "scale": [
+                  0.39092,
+                  0.50159,
+                  0.58303
+                ],
+                "rotation": [
+                  0.09582,
+                  0.74066,
+                  -0.10815,
+                  0.65616
+                ]
+              }
+            },
+            {
+              "id": "crag8",
+              "name": "crag8",
+              "meshId": "outcrop",
+              "materials": [
+                "obsidian"
+              ],
+              "transform": {
+                "translation": [
+                  3.32711,
+                  -0.17,
+                  -1.26181
+                ],
+                "scale": [
+                  0.51407,
+                  0.40241,
+                  0.53774
+                ],
+                "rotation": [
+                  0.08208,
+                  0.81435,
+                  -0.11891,
+                  0.5621
+                ]
+              }
+            },
+            {
+              "id": "crag9",
+              "name": "crag9",
+              "meshId": "outcrop",
+              "materials": [
+                "obsidian"
+              ],
+              "transform": {
+                "translation": [
+                  3.06796,
+                  -0.17,
+                  -2.11766
+                ],
+                "scale": [
+                  0.28579,
+                  0.45208,
+                  0.3993
+                ],
+                "rotation": [
+                  0.06715,
+                  0.87616,
+                  -0.12794,
+                  0.45985
+                ]
+              }
+            },
+            {
+              "id": "crag10",
+              "name": "crag10",
+              "meshId": "outcrop",
+              "materials": [
+                "obsidian"
+              ],
+              "transform": {
+                "translation": [
+                  2.39323,
+                  -0.17,
+                  -2.7014
+                ],
+                "scale": [
+                  0.43683,
+                  0.53407,
+                  0.42327
+                ],
+                "rotation": [
+                  0.05124,
+                  0.9252,
+                  -0.1351,
+                  0.35088
+                ]
+              }
+            },
+            {
+              "id": "crag11",
+              "name": "crag11",
+              "meshId": "outcrop",
+              "materials": [
+                "shale"
+              ],
+              "transform": {
+                "translation": [
+                  1.70602,
+                  -0.17,
+                  -3.25055
+                ],
+                "scale": [
+                  0.463,
+                  0.27161,
+                  0.43291
+                ],
+                "rotation": [
+                  0.03458,
+                  0.96075,
+                  -0.14029,
+                  0.2368
+                ]
+              }
+            },
+            {
+              "id": "crag12",
+              "name": "crag12",
+              "meshId": "outcrop",
+              "materials": [
+                "obsidian"
+              ],
+              "transform": {
+                "translation": [
+                  0.92023,
+                  -0.17,
+                  -3.73352
+                ],
+                "scale": [
+                  0.68509,
+                  0.33292,
+                  0.39073
+                ],
+                "rotation": [
+                  0.01742,
+                  0.98229,
+                  -0.14344,
+                  0.11927
+                ]
+              }
+            },
+            {
+              "id": "crag13",
+              "name": "crag13",
+              "meshId": "outcrop",
+              "materials": [
+                "shale"
+              ],
+              "transform": {
+                "translation": [
+                  -0.0,
+                  -0.17,
+                  -3.83177
+                ],
+                "scale": [
+                  0.43115,
+                  0.49941,
+                  0.51228
+                ],
+                "rotation": [
+                  -0.0,
+                  0.98951,
+                  -0.14449,
+                  -0.0
+                ]
+              }
+            },
+            {
+              "id": "crag14",
+              "name": "crag14",
+              "meshId": "outcrop",
+              "materials": [
+                "obsidian"
+              ],
+              "transform": {
+                "translation": [
+                  -0.8562,
+                  -0.17,
+                  -3.47374
+                ],
+                "scale": [
+                  0.39331,
+                  0.30644,
+                  0.4827
+                ],
+                "rotation": [
+                  -0.01742,
+                  0.98229,
+                  -0.14344,
+                  -0.11927
+                ]
+              }
+            },
+            {
+              "id": "crag15",
+              "name": "crag15",
+              "meshId": "outcrop",
+              "materials": [
+                "shale"
+              ],
+              "transform": {
+                "translation": [
+                  -1.64471,
+                  -0.17,
+                  -3.13374
+                ],
+                "scale": [
+                  0.63093,
+                  0.2992,
+                  0.56566
+                ],
+                "rotation": [
+                  -0.03458,
+                  0.96075,
+                  -0.14029,
+                  -0.2368
+                ]
+              }
+            },
+            {
+              "id": "crag16",
+              "name": "crag16",
+              "meshId": "outcrop",
+              "materials": [
+                "shale"
+              ],
+              "transform": {
+                "translation": [
+                  -2.43161,
+                  -0.17,
+                  -2.74472
+                ],
+                "scale": [
+                  0.40807,
+                  0.32861,
+                  0.4971
+                ],
+                "rotation": [
+                  -0.05124,
+                  0.9252,
+                  -0.1351,
+                  -0.35088
+                ]
+              }
+            },
+            {
+              "id": "crag17",
+              "name": "crag17",
+              "meshId": "outcrop",
+              "materials": [
+                "shale"
+              ],
+              "transform": {
+                "translation": [
+                  -3.16117,
+                  -0.17,
+                  -2.182
+                ],
+                "scale": [
+                  0.56726,
+                  0.31271,
+                  0.56043
+                ],
+                "rotation": [
+                  -0.06715,
+                  0.87616,
+                  -0.12794,
+                  -0.45985
+                ]
+              }
+            },
+            {
+              "id": "crag18",
+              "name": "crag18",
+              "meshId": "outcrop",
+              "materials": [
+                "obsidian"
+              ],
+              "transform": {
+                "translation": [
+                  -3.40902,
+                  -0.17,
+                  -1.29287
+                ],
+                "scale": [
+                  0.64181,
+                  0.30205,
+                  0.46662
+                ],
+                "rotation": [
+                  -0.08208,
+                  0.81435,
+                  -0.11891,
+                  -0.5621
+                ]
+              }
+            },
+            {
+              "id": "crag19",
+              "name": "crag19",
+              "meshId": "outcrop",
+              "materials": [
+                "obsidian"
+              ],
+              "transform": {
+                "translation": [
+                  -3.54682,
+                  -0.17,
+                  -0.43066
+                ],
+                "scale": [
+                  0.55547,
+                  0.39332,
+                  0.39658
+                ],
+                "rotation": [
+                  -0.09582,
+                  0.74066,
+                  -0.10815,
+                  -0.65616
+                ]
+              }
+            },
+            {
+              "id": "crag20",
+              "name": "crag20",
+              "meshId": "outcrop",
+              "materials": [
+                "shale"
+              ],
+              "transform": {
+                "translation": [
+                  -3.82703,
+                  -0.17,
+                  0.46469
+                ],
+                "scale": [
+                  0.52854,
+                  0.35459,
+                  0.48296
+                ],
+                "rotation": [
+                  -0.10815,
+                  0.65616,
+                  -0.09582,
+                  -0.74066
+                ]
+              }
+            },
+            {
+              "id": "crag21",
+              "name": "crag21",
+              "meshId": "outcrop",
+              "materials": [
+                "shale"
+              ],
+              "transform": {
+                "translation": [
+                  -3.37057,
+                  -0.17,
+                  1.27829
+                ],
+                "scale": [
+                  0.3208,
+                  0.52459,
+                  0.38092
+                ],
+                "rotation": [
+                  -0.11891,
+                  0.5621,
+                  -0.08208,
+                  -0.81435
+                ]
+              }
+            },
+            {
+              "id": "crag22",
+              "name": "crag22",
+              "meshId": "outcrop",
+              "materials": [
+                "shale"
+              ],
+              "transform": {
+                "translation": [
+                  -3.04311,
+                  -0.17,
+                  2.10051
+                ],
+                "scale": [
+                  0.25465,
+                  0.24295,
+                  0.40226
+                ],
+                "rotation": [
+                  -0.12794,
+                  0.45985,
+                  -0.06715,
+                  -0.87616
+                ]
+              }
+            },
+            {
+              "id": "crag23",
+              "name": "crag23",
+              "meshId": "outcrop",
+              "materials": [
+                "obsidian"
+              ],
+              "transform": {
+                "translation": [
+                  -2.35234,
+                  -0.17,
+                  2.65524
+                ],
+                "scale": [
+                  0.29948,
+                  0.29817,
+                  0.51513
+                ],
+                "rotation": [
+                  -0.1351,
+                  0.35088,
+                  -0.05124,
+                  -0.9252
+                ]
+              }
+            },
+            {
+              "id": "crag24",
+              "name": "crag24",
+              "meshId": "outcrop",
+              "materials": [
+                "shale"
+              ],
+              "transform": {
+                "translation": [
+                  -1.63602,
+                  -0.17,
+                  3.11718
+                ],
+                "scale": [
+                  0.4033,
+                  0.42971,
+                  0.50605
+                ],
+                "rotation": [
+                  -0.14029,
+                  0.2368,
+                  -0.03458,
+                  -0.96075
+                ]
+              }
+            },
+            {
+              "id": "crag25",
+              "name": "crag25",
+              "meshId": "outcrop",
+              "materials": [
+                "obsidian"
+              ],
+              "transform": {
+                "translation": [
+                  -0.90953,
+                  -0.17,
+                  3.69012
+                ],
+                "scale": [
+                  0.32383,
+                  0.30739,
+                  0.59863
+                ],
+                "rotation": [
+                  -0.14344,
+                  0.11927,
+                  -0.01742,
+                  -0.98229
+                ]
+              }
+            }
+          ]
+        },
+        "instances": {
+          "items": [
+            {
+              "fields": {
+                "id": {
+                  "value": "west"
+                },
+                "scene": "west.scene",
+                "transform": {
+                  "value": {
+                    "translation": [
+                      -2,
+                      0,
+                      0.35
+                    ],
+                    "scale": [
+                      0.78,
+                      0.78,
+                      0.78
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "fields": {
+                "id": {
+                  "value": "east"
+                },
+                "scene": "east.scene",
+                "transform": {
+                  "value": {
+                    "translation": [
+                      1.2,
+                      0,
+                      -1.17
+                    ],
+                    "scale": [
+                      1.35,
+                      1.35,
+                      1.35
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "fields": {
+                "id": {
+                  "value": "south"
+                },
+                "scene": "south.scene",
+                "transform": {
+                  "value": {
+                    "translation": [
+                      0.6,
+                      0,
+                      1.24
+                    ],
+                    "scale": [
+                      0.44,
+                      0.44,
+                      0.44
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "scene": "assembly.scene"
+  },
+  "playback": {
+    "ticks": 144
+  }
+}

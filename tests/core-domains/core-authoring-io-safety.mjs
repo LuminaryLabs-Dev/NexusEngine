@@ -257,3 +257,29 @@ test('scene projects exceed former aggregate ceilings without rewriting unchange
  const composition=p.project.getDocument('composition-'+main),bad=structuredClone(composition.content);bad.nodes[0].registryId='missing-kit';assert.throws(()=>p.execute([{id:'domain-composition.set',args:{id:composition.id,expectedRevision:composition.revision,content:bad}}]),{code:'AUTHORING_INVALID_COMPOSITION'});
  const restored=new SceneProject();await restored.load(p.snapshot());assert.equal(restored.nodes(main).length,900);assert.equal(restored.meta.scenes.length,40);assert.equal(restored.meta.prefabs.length,120);
 });
+
+test("linked prefabs preserve nested references, independent overrides, history and activation",async()=>{
+  const {SceneProject}=await import("../../kits/simulation/configured-scene-runtime-kit/project.js");
+  const p=new SceneProject();p.create("Links");
+  const root=p.addObject("empty"),leaf=p.addObject("box");
+  p.editNode(leaf,{parent:root});
+  const inner=p.savePrefab(root),placed=p.instantiate(inner);
+  const group=p.addObject("empty");
+  p.editNode(placed,{parent:group});
+  const outer=p.savePrefab(group),copy=p.instantiate(outer);
+  const first=p.nodes().find(n=>n.parent===placed);
+  p.editNode(first.id,{name:"Only this one"});
+  p.updatePrefab(inner,{name:"Shared edit"},leaf);
+  assert.equal(p.nodes().find(n=>n.id===first.id).name,"Only this one");
+  assert(p.nodes().find(n=>n.name==="Shared edit"));
+  const before=p.nodes().length;
+  p.setInstanceActive(copy,false);
+  assert.equal(p.nodes().find(n=>n.id===copy).visible,false);
+  const restored=new SceneProject();await restored.load(p.snapshot());
+  restored.setInstanceActive(copy,true);
+  assert.equal(restored.nodes().find(n=>n.id===copy).visible,true);
+  restored.disposeInstance(copy);
+  assert.equal(restored.nodes().length,before-3);
+  restored.project.undo({requestId:"bring-back",epoch:restored.project.context().epoch});
+  assert.equal(restored.nodes().length,before);
+});

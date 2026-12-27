@@ -1,3 +1,4 @@
+import { trackSegment, linearValues } from "../../../foundation/keyframes.js";
 import {
   registerDocumentService,
   reference,
@@ -25,7 +26,7 @@ import { evaluateAuthoringRig } from "../rig/services.js";
 import { meshTopologyHash } from "../skin/services.js";
 const width = (property) =>
   property === "rotation" ? 4 : property === "weight" ? 1 : 3;
-function normalizeClip(clip) {
+export function normalizeClip(clip) {
   requireFields(clip, ["id", "name", "duration", "tracks", "bake"], "clip");
   requireText(clip.id, "clip ID");
   requireText(clip.name, "clip name");
@@ -158,22 +159,12 @@ export function normalizeAuthoringAnimation(c) {
 export function sampleAuthoringTrack(t, time) {
   if (time <= t.keys[0].time) return [...t.keys[0].value];
   if (time >= t.keys.at(-1).time) return [...t.keys.at(-1).value];
-  let lo = 0,
-    hi = t.keys.length - 1;
-  while (hi - lo > 1) {
-    const mid = (lo + hi) >> 1;
-    if (t.keys[mid].time > time) hi = mid;
-    else lo = mid;
-  }
-  const a = t.keys[lo],
-    b = t.keys[hi],
-    dt = b.time - a.time,
-    u = (time - a.time) / dt;
+  const {a,b,dt,u}=trackSegment(t.keys,time);
   if (t.interpolation === "STEP") return [...a.value];
   if (t.interpolation === "LINEAR")
     return t.property === "rotation"
       ? quatSlerp(a.value, b.value, u)
-      : a.value.map((n, i) => n * (1 - u) + b.value[i] * u);
+      : linearValues(a.value,b.value,u);
   const u2 = u * u,
     u3 = u2 * u,
     value = a.value.map(

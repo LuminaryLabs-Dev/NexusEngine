@@ -250,3 +250,27 @@ function segment({origin,end,filter,surface}) {
 export function sweepQuery(scene,request) { return shapecast(scene,{...segment(request),shape:request.shape}); }
 export function visibilityQuery(scene,request) { return !raycast(scene,segment(request)); }
 export function groundQuery(scene,request) { return raycast(scene,{...request,direction:[0,-1,0]}); }
+
+// Sweep in each translating collider's frame, then compare normalized hit
+// times. A relative distance alone cannot order targets at different speeds.
+export function sweepMovingQuery(scene,request,delta,elapsed=0) {
+  nonnegative(delta);nonnegative(elapsed);
+  const candidates=queryFilter(scene,request.filter);
+  const velocities=new Map(scene.map(c=>[c.id,c.velocity??[0,0,0]]));
+  let first=null;
+  for(const collider of candidates) {
+    const velocity=vector(velocities.get(collider.id),"Collider velocity");
+    const displacement=scaleVector(velocity,delta);
+    const end=subtractVector(request.end,displacement);
+    const target={...collider,pose:{...collider.pose,position:addVector(collider.pose.position,scaleVector(velocity,elapsed))}};
+    const hit=sweepQuery([target],{...request,filter:undefined,end});
+    if(!hit)continue;
+    const length=Math.hypot(...subtractVector(end,request.origin)), fraction=length ? hit.distance/length : 0;
+    if(first && fraction>=first.fraction)continue;
+    const offset=scaleVector(displacement,fraction);
+    first={...hit,point:addVector(hit.point,offset),fraction,velocity,
+      distance:fraction*Math.hypot(...subtractVector(request.end,request.origin))};
+    if(hit.surfacePoint)first.surfacePoint=addVector(hit.surfacePoint,offset);
+  }
+  return first;
+}

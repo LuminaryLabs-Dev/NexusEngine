@@ -1,0 +1,1324 @@
+{
+  "id": "EclipseDial",
+  "version": "1",
+  "inputs": {
+    "time": "number"
+  },
+  "defaults": {
+    "time": 0
+  },
+  "steps": [
+    {
+      "id": "motion",
+      "use": "animation.sample",
+      "bind": {
+        "clip": {
+          "value": {
+            "id": "orbit",
+            "name": "Orbit",
+            "duration": 4,
+            "tracks": [
+              {
+                "id": "needle",
+                "target": "pivot",
+                "property": "rotation",
+                "interpolation": "LINEAR",
+                "keys": [
+                  {
+                    "time": 0,
+                    "value": [
+                      0,
+                      0.0,
+                      0,
+                      1.0
+                    ]
+                  },
+                  {
+                    "time": 1,
+                    "value": [
+                      0,
+                      0.707107,
+                      0,
+                      0.707107
+                    ]
+                  },
+                  {
+                    "time": 2,
+                    "value": [
+                      0,
+                      1.0,
+                      0,
+                      0.0
+                    ]
+                  },
+                  {
+                    "time": 3,
+                    "value": [
+                      0,
+                      0.707107,
+                      0,
+                      -0.707107
+                    ]
+                  },
+                  {
+                    "time": 4,
+                    "value": [
+                      0,
+                      0.0,
+                      0,
+                      -1.0
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "time": "input.time"
+      }
+    },
+    {
+      "id": "case",
+      "use": "geometry.primitive",
+      "bind": {
+        "parameters": {
+          "value": {
+            "type": "cylinder",
+            "radius": 1,
+            "height": 0.24,
+            "segments": 64
+          }
+        }
+      }
+    },
+    {
+      "id": "rim",
+      "use": "geometry.primitive",
+      "bind": {
+        "parameters": {
+          "value": {
+            "type": "torus",
+            "radius": 0.915,
+            "minorRadius": 0.061,
+            "segments": 64,
+            "rings": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "face",
+      "use": "geometry.primitive",
+      "bind": {
+        "parameters": {
+          "value": {
+            "type": "cylinder",
+            "radius": 0.87,
+            "height": 0.05,
+            "segments": 64
+          }
+        }
+      }
+    },
+    {
+      "id": "dial",
+      "use": "geometry.primitive",
+      "bind": {
+        "parameters": {
+          "value": {
+            "type": "torus",
+            "radius": 0.61,
+            "minorRadius": 0.012,
+            "segments": 64,
+            "rings": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "tick",
+      "use": "geometry.primitive",
+      "bind": {
+        "parameters": {
+          "value": {
+            "type": "box",
+            "width": 0.019,
+            "height": 0.026,
+            "depth": 0.109
+          }
+        }
+      }
+    },
+    {
+      "id": "needle",
+      "use": "geometry.primitive",
+      "bind": {
+        "parameters": {
+          "value": {
+            "type": "box",
+            "width": 0.041,
+            "height": 0.036,
+            "depth": 1.08
+          }
+        }
+      }
+    },
+    {
+      "id": "pin",
+      "use": "geometry.primitive",
+      "bind": {
+        "parameters": {
+          "value": {
+            "type": "sphere",
+            "radius": 0.093,
+            "rings": 8,
+            "segments": 16
+          }
+        }
+      }
+    },
+    {
+      "id": "gold",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {
+          "value": {
+            "baseColor": [
+              0.84,
+              0.44,
+              0.13,
+              1
+            ],
+            "metallic": 0.76,
+            "roughness": 0.28
+          }
+        }
+      }
+    },
+    {
+      "id": "enamel",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {
+          "value": {
+            "baseColor": [
+              0.009,
+              0.039,
+              0.067,
+              1
+            ],
+            "metallic": 0.35,
+            "roughness": 0.36
+          }
+        }
+      }
+    },
+    {
+      "id": "mint",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {
+          "value": {
+            "baseColor": [
+              0.21,
+              0.91,
+              0.83,
+              1
+            ],
+            "metallic": 0.21,
+            "roughness": 0.24
+          }
+        }
+      }
+    },
+    {
+      "id": "assembly",
+      "use": "scene.compose",
+      "bind": {
+        "meshes": {
+          "fields": {
+            "case": "case.mesh",
+            "rim": "rim.mesh",
+            "face": "face.mesh",
+            "dial": "dial.mesh",
+            "tick": "tick.mesh",
+            "needle": "needle.mesh",
+            "pin": "pin.mesh"
+          }
+        },
+        "materials": {
+          "fields": {
+            "gold": "gold.material",
+            "enamel": "enamel.material",
+            "mint": "mint.material"
+          }
+        },
+        "nodes": {
+          "value": [
+            {
+              "id": "case",
+              "name": "case",
+              "meshId": "case",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "id": "rim",
+              "name": "rim",
+              "meshId": "rim",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  0,
+                  0.14,
+                  0
+                ]
+              }
+            },
+            {
+              "id": "face",
+              "name": "face",
+              "meshId": "face",
+              "materials": [
+                "enamel"
+              ],
+              "transform": {
+                "translation": [
+                  0,
+                  0.125,
+                  0
+                ]
+              }
+            },
+            {
+              "id": "dial",
+              "name": "dial",
+              "meshId": "dial",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  0,
+                  0.15,
+                  0
+                ]
+              }
+            },
+            {
+              "id": "mark0",
+              "name": "mark0",
+              "meshId": "tick",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  0.0,
+                  0.158,
+                  0.75
+                ],
+                "rotation": [
+                  0,
+                  0.0,
+                  0,
+                  1.0
+                ],
+                "scale": [
+                  1.65,
+                  1,
+                  1.35
+                ]
+              }
+            },
+            {
+              "id": "mark1",
+              "name": "mark1",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  0.130236,
+                  0.158,
+                  0.738606
+                ],
+                "rotation": [
+                  0,
+                  0.087156,
+                  0,
+                  0.996195
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark2",
+              "name": "mark2",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  0.256515,
+                  0.158,
+                  0.704769
+                ],
+                "rotation": [
+                  0,
+                  0.173648,
+                  0,
+                  0.984808
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark3",
+              "name": "mark3",
+              "meshId": "tick",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  0.375,
+                  0.158,
+                  0.649519
+                ],
+                "rotation": [
+                  0,
+                  0.258819,
+                  0,
+                  0.965926
+                ],
+                "scale": [
+                  1.65,
+                  1,
+                  1.35
+                ]
+              }
+            },
+            {
+              "id": "mark4",
+              "name": "mark4",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  0.482091,
+                  0.158,
+                  0.574533
+                ],
+                "rotation": [
+                  0,
+                  0.34202,
+                  0,
+                  0.939693
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark5",
+              "name": "mark5",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  0.574533,
+                  0.158,
+                  0.482091
+                ],
+                "rotation": [
+                  0,
+                  0.422618,
+                  0,
+                  0.906308
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark6",
+              "name": "mark6",
+              "meshId": "tick",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  0.649519,
+                  0.158,
+                  0.375
+                ],
+                "rotation": [
+                  0,
+                  0.5,
+                  0,
+                  0.866025
+                ],
+                "scale": [
+                  1.65,
+                  1,
+                  1.35
+                ]
+              }
+            },
+            {
+              "id": "mark7",
+              "name": "mark7",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  0.704769,
+                  0.158,
+                  0.256515
+                ],
+                "rotation": [
+                  0,
+                  0.573576,
+                  0,
+                  0.819152
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark8",
+              "name": "mark8",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  0.738606,
+                  0.158,
+                  0.130236
+                ],
+                "rotation": [
+                  0,
+                  0.642788,
+                  0,
+                  0.766044
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark9",
+              "name": "mark9",
+              "meshId": "tick",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  0.75,
+                  0.158,
+                  0.0
+                ],
+                "rotation": [
+                  0,
+                  0.707107,
+                  0,
+                  0.707107
+                ],
+                "scale": [
+                  1.65,
+                  1,
+                  1.35
+                ]
+              }
+            },
+            {
+              "id": "mark10",
+              "name": "mark10",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  0.738606,
+                  0.158,
+                  -0.130236
+                ],
+                "rotation": [
+                  0,
+                  0.766044,
+                  0,
+                  0.642788
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark11",
+              "name": "mark11",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  0.704769,
+                  0.158,
+                  -0.256515
+                ],
+                "rotation": [
+                  0,
+                  0.819152,
+                  0,
+                  0.573576
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark12",
+              "name": "mark12",
+              "meshId": "tick",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  0.649519,
+                  0.158,
+                  -0.375
+                ],
+                "rotation": [
+                  0,
+                  0.866025,
+                  0,
+                  0.5
+                ],
+                "scale": [
+                  1.65,
+                  1,
+                  1.35
+                ]
+              }
+            },
+            {
+              "id": "mark13",
+              "name": "mark13",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  0.574533,
+                  0.158,
+                  -0.482091
+                ],
+                "rotation": [
+                  0,
+                  0.906308,
+                  0,
+                  0.422618
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark14",
+              "name": "mark14",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  0.482091,
+                  0.158,
+                  -0.574533
+                ],
+                "rotation": [
+                  0,
+                  0.939693,
+                  0,
+                  0.34202
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark15",
+              "name": "mark15",
+              "meshId": "tick",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  0.375,
+                  0.158,
+                  -0.649519
+                ],
+                "rotation": [
+                  0,
+                  0.965926,
+                  0,
+                  0.258819
+                ],
+                "scale": [
+                  1.65,
+                  1,
+                  1.35
+                ]
+              }
+            },
+            {
+              "id": "mark16",
+              "name": "mark16",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  0.256515,
+                  0.158,
+                  -0.704769
+                ],
+                "rotation": [
+                  0,
+                  0.984808,
+                  0,
+                  0.173648
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark17",
+              "name": "mark17",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  0.130236,
+                  0.158,
+                  -0.738606
+                ],
+                "rotation": [
+                  0,
+                  0.996195,
+                  0,
+                  0.087156
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark18",
+              "name": "mark18",
+              "meshId": "tick",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  0.0,
+                  0.158,
+                  -0.75
+                ],
+                "rotation": [
+                  0,
+                  1.0,
+                  0,
+                  0.0
+                ],
+                "scale": [
+                  1.65,
+                  1,
+                  1.35
+                ]
+              }
+            },
+            {
+              "id": "mark19",
+              "name": "mark19",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  -0.130236,
+                  0.158,
+                  -0.738606
+                ],
+                "rotation": [
+                  0,
+                  0.996195,
+                  0,
+                  -0.087156
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark20",
+              "name": "mark20",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  -0.256515,
+                  0.158,
+                  -0.704769
+                ],
+                "rotation": [
+                  0,
+                  0.984808,
+                  0,
+                  -0.173648
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark21",
+              "name": "mark21",
+              "meshId": "tick",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  -0.375,
+                  0.158,
+                  -0.649519
+                ],
+                "rotation": [
+                  0,
+                  0.965926,
+                  0,
+                  -0.258819
+                ],
+                "scale": [
+                  1.65,
+                  1,
+                  1.35
+                ]
+              }
+            },
+            {
+              "id": "mark22",
+              "name": "mark22",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  -0.482091,
+                  0.158,
+                  -0.574533
+                ],
+                "rotation": [
+                  0,
+                  0.939693,
+                  0,
+                  -0.34202
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark23",
+              "name": "mark23",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  -0.574533,
+                  0.158,
+                  -0.482091
+                ],
+                "rotation": [
+                  0,
+                  0.906308,
+                  0,
+                  -0.422618
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark24",
+              "name": "mark24",
+              "meshId": "tick",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  -0.649519,
+                  0.158,
+                  -0.375
+                ],
+                "rotation": [
+                  0,
+                  0.866025,
+                  0,
+                  -0.5
+                ],
+                "scale": [
+                  1.65,
+                  1,
+                  1.35
+                ]
+              }
+            },
+            {
+              "id": "mark25",
+              "name": "mark25",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  -0.704769,
+                  0.158,
+                  -0.256515
+                ],
+                "rotation": [
+                  0,
+                  0.819152,
+                  0,
+                  -0.573576
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark26",
+              "name": "mark26",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  -0.738606,
+                  0.158,
+                  -0.130236
+                ],
+                "rotation": [
+                  0,
+                  0.766044,
+                  0,
+                  -0.642788
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark27",
+              "name": "mark27",
+              "meshId": "tick",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  -0.75,
+                  0.158,
+                  -0.0
+                ],
+                "rotation": [
+                  0,
+                  0.707107,
+                  0,
+                  -0.707107
+                ],
+                "scale": [
+                  1.65,
+                  1,
+                  1.35
+                ]
+              }
+            },
+            {
+              "id": "mark28",
+              "name": "mark28",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  -0.738606,
+                  0.158,
+                  0.130236
+                ],
+                "rotation": [
+                  0,
+                  0.642788,
+                  0,
+                  -0.766044
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark29",
+              "name": "mark29",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  -0.704769,
+                  0.158,
+                  0.256515
+                ],
+                "rotation": [
+                  0,
+                  0.573576,
+                  0,
+                  -0.819152
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark30",
+              "name": "mark30",
+              "meshId": "tick",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  -0.649519,
+                  0.158,
+                  0.375
+                ],
+                "rotation": [
+                  0,
+                  0.5,
+                  0,
+                  -0.866025
+                ],
+                "scale": [
+                  1.65,
+                  1,
+                  1.35
+                ]
+              }
+            },
+            {
+              "id": "mark31",
+              "name": "mark31",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  -0.574533,
+                  0.158,
+                  0.482091
+                ],
+                "rotation": [
+                  0,
+                  0.422618,
+                  0,
+                  -0.906308
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark32",
+              "name": "mark32",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  -0.482091,
+                  0.158,
+                  0.574533
+                ],
+                "rotation": [
+                  0,
+                  0.34202,
+                  0,
+                  -0.939693
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark33",
+              "name": "mark33",
+              "meshId": "tick",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  -0.375,
+                  0.158,
+                  0.649519
+                ],
+                "rotation": [
+                  0,
+                  0.258819,
+                  0,
+                  -0.965926
+                ],
+                "scale": [
+                  1.65,
+                  1,
+                  1.35
+                ]
+              }
+            },
+            {
+              "id": "mark34",
+              "name": "mark34",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  -0.256515,
+                  0.158,
+                  0.704769
+                ],
+                "rotation": [
+                  0,
+                  0.173648,
+                  0,
+                  -0.984808
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "mark35",
+              "name": "mark35",
+              "meshId": "tick",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  -0.130236,
+                  0.158,
+                  0.738606
+                ],
+                "rotation": [
+                  0,
+                  0.087156,
+                  0,
+                  -0.996195
+                ],
+                "scale": [
+                  1,
+                  1,
+                  0.6
+                ]
+              }
+            },
+            {
+              "id": "pivot",
+              "name": "Pivot"
+            },
+            {
+              "id": "pointer",
+              "name": "pointer",
+              "meshId": "needle",
+              "materials": [
+                "gold"
+              ],
+              "transform": {
+                "translation": [
+                  0,
+                  0.206,
+                  -0.257
+                ]
+              },
+              "parent": "pivot"
+            },
+            {
+              "id": "axis",
+              "name": "axis",
+              "meshId": "pin",
+              "materials": [
+                "mint"
+              ],
+              "transform": {
+                "translation": [
+                  0,
+                  0.224,
+                  0
+                ]
+              }
+            }
+          ]
+        },
+        "animations": {
+          "fields": {
+            "orbit": "motion.clip"
+          }
+        },
+        "components": {
+          "value": {
+            "pointer": {
+              "onActivate": {
+                "animation": "toggle"
+              }
+            },
+            "axis": {
+              "onActivate": {
+                "animation": "restart"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "scene": "assembly.scene",
+    "pose": "motion.pose"
+  },
+  "playback": {
+    "view": [
+      0.27,
+      1.6,
+      0.94
+    ]
+  }
+}

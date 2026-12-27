@@ -14,6 +14,16 @@ export function createPureOperationKit(manifest, methods, config = {}, bindings 
       execute: values => ({ [output]: call(...names.map(name => values[name])) }),
     };
   });
+  // The immutable contract already lists the complete callable math surface.
+  // Keep named bindings in preference to an equivalent positional call.
+  for (const [method,call] of Object.entries(methods)) {
+    if (typeof call !== "function" || bindings.some(binding=>binding.method===method)) continue;
+    operations.push({
+      id: manifest.apiName+"."+method, version:"1", pure:true,
+      inputs:{args:"array"}, outputs:{value:"data"}, revision: Function.prototype.toString.call(call),
+      execute:({args})=>({value:call(...args) ?? null}),
+    });
+  }
   const domain = manifest.id.slice(0, -4);
   const contract = Object.freeze({ id: manifest.id, responsibility: manifest.responsibility,
     methods: Object.freeze(Object.keys(methods)), deterministic: true, querySideEffects: false });

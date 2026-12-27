@@ -1,0 +1,19 @@
+{
+  "version": "0.0.7",
+  "baselineVersion": "0.0.5",
+  "relocations": [
+    {
+      "kit": "schedule-kit",
+      "from": "./domains/runtime/sequence/schedule",
+      "to": "./domains/runtime/schedule",
+      "exports": [
+        "advanceSchedule",
+        "createScheduleKit",
+        "createScheduleState",
+        "default",
+        "normalizeScheduleConfig"
+      ]
+    }
+  ],
+  "parentCommit": "a671e5427b605448f72f4fadd4411ea7d4c13abf"
+}

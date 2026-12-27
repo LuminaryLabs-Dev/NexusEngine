@@ -396,6 +396,11 @@ export function createEngine(options = {}) {
     resourceSurface,
     querySurface,
     lifecycleSurface,
+    async open(source, settings = {}) {
+      if (!engine.n.sequence) throw Error("Opening a Nexus document requires the optional Sequence kit.");
+      const { openNexus } = await import("nexusengine/kits/simulation/configured-scene-runtime");
+      return openNexus(engine, source, settings);
+    },
     installKit(kit, kitOptions = options) {
       return installRuntimeKit(engine, kit, kitOptions);
     },
