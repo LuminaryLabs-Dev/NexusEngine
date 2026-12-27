@@ -181,7 +181,9 @@ export function installRuntimeKit(engine, kit, options = {}) {
   }
 
   if (typeof kit.install === "function") {
-    kit.install({ engine, world: engine.world, kit, options, realtimeEvents: eventsFor(engine) });
+    kit.install({ engine, world: engine.world, kit, options,
+      get realtimeEvents() { return eventsFor(engine); }
+    });
   }
   registerOperations?.();
 

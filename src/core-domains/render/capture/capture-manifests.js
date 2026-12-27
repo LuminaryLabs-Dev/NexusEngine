@@ -4,42 +4,42 @@ const requires = ["n:render"];
 const proofReferences = ["tests/core-domains/core-render-flight.mjs"];
 export const RENDER_CAPTURE_KIT_MANIFESTS = Object.freeze([
   atomicKit({
-    id: "render-capture-kit", domainPath, apiName: "renderCapture", requires,
+    stateless: true, id: "render-capture-kit", domainPath, apiName: "renderCapture",
     responsibility: "Evaluate render capture for portable RGBA frame extraction.",
     provides: ["n:render:capture", "render:render-capture"], proofReferences,
     module: "./src/core-domains/render/capture/kits/render-capture-kit/index.js", exportName: "createRenderCaptureKit",
     publicSubpath: "./domains/render/capture/render-capture"
   }),
   atomicKit({
-    id: "screenshot-kit", domainPath, apiName: "renderScreenshot", requires,
+    stateless: true, id: "screenshot-kit", domainPath, apiName: "renderScreenshot",
     responsibility: "Evaluate screenshot for portable RGBA frame extraction.",
     provides: ["render:screenshot"], proofReferences,
     module: "./src/core-domains/render/capture/kits/screenshot-kit/index.js", exportName: "createScreenshotKit",
     publicSubpath: "./domains/render/capture/screenshot"
   }),
   atomicKit({
-    id: "video-frame-kit", domainPath, apiName: "renderVideoFrame", requires,
+    stateless: true, id: "video-frame-kit", domainPath, apiName: "renderVideoFrame",
     responsibility: "Evaluate video frame for portable RGBA frame extraction.",
     provides: ["render:video-frame"], proofReferences,
     module: "./src/core-domains/render/capture/kits/video-frame-kit/index.js", exportName: "createVideoFrameKit",
     publicSubpath: "./domains/render/capture/video-frame"
   }),
   atomicKit({
-    id: "multi-view-capture-kit", domainPath, apiName: "renderMultiViewCapture", requires,
+    stateless: true, id: "multi-view-capture-kit", domainPath, apiName: "renderMultiViewCapture",
     responsibility: "Evaluate multi view capture for portable RGBA frame extraction.",
     provides: ["render:multi-view-capture"], proofReferences,
     module: "./src/core-domains/render/capture/kits/multi-view-capture-kit/index.js", exportName: "createMultiViewCaptureKit",
     publicSubpath: "./domains/render/capture/multi-view-capture"
   }),
   atomicKit({
-    id: "render-readback-kit", domainPath, apiName: "renderReadback", requires,
+    stateless: true, id: "render-readback-kit", domainPath, apiName: "renderReadback",
     responsibility: "Evaluate render readback for portable RGBA frame extraction.",
     provides: ["render:render-readback"], proofReferences,
     module: "./src/core-domains/render/capture/kits/render-readback-kit/index.js", exportName: "createRenderReadbackKit",
     publicSubpath: "./domains/render/capture/render-readback"
   }),
   atomicKit({
-    id: "capture-integrity-kit", domainPath, apiName: "renderCaptureIntegrity", requires,
+    stateless: true, id: "capture-integrity-kit", domainPath, apiName: "renderCaptureIntegrity",
     responsibility: "Evaluate capture integrity for portable RGBA frame extraction.",
     provides: ["render:capture-integrity"], proofReferences,
     module: "./src/core-domains/render/capture/kits/capture-integrity-kit/index.js", exportName: "createCaptureIntegrityKit",

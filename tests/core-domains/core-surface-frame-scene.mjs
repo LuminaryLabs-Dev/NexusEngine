@@ -20,13 +20,11 @@ const manifests = [...p.PHYSICS_SURFACES_KIT_MANIFESTS,...r.RENDER_FRAME_KIT_MAN
 assert.equal(manifests.length,32);
 for (const manifest of manifests) {
   const entry = await import("nexusengine"+manifest.source.publicSubpath.slice(1));
-  const api = n[manifest.apiName], before = api.getSnapshot();
+  const api = n[manifest.apiName];
   engine.installKit(entry[manifest.source.exportName]());
   assert.equal(n[manifest.apiName],api);
-  assert.throws(()=>api.update({}));
-  api.reset();
-  api.loadSnapshot(before);
-  assert.deepEqual(api.getSnapshot(),before);
+  assert.ok(Object.isFrozen(api));
+  for (const key of ["reset","loadSnapshot","getSnapshot","update"])assert.equal(key in api,false);
 }
 
 const ground = [{id:"floor",shape:{type:"box",id:"box",halfExtents:[3,1,3]}}];

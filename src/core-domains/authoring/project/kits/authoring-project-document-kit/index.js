@@ -16,7 +16,7 @@ export function createAuthoringProjectDocumentKit(config = {}) {
   const request = {requestId:"string",epoch:"integer"};
   return createDomainKit({
     operations:[{
-      id:"authoring.commit", version:"1", inputs:{operations:"array"}, optionalInputs:request,
+      id:"authoring.commit", method:"execute", version:"1", inputs:{operations:"array"}, optionalInputs:request,
       outputs:{receipt:"object"},
       execute:({operations, requestId, epoch}, run)=>commit(run.engine.n.authoringProject,operations,requestId??run.operationId,epoch),
     }],

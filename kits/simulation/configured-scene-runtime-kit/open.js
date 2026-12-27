@@ -1,4 +1,5 @@
 import { createEngine, CORE_DOMAIN_CATALOG } from "nexusengine";
+import { nexusInputs } from "nexusengine/domains/runtime/sequence";
 import { readBundle } from "./documents.js";
 import { owners } from "./owners.js";
 import { mountScene } from "./mount.js";
@@ -25,15 +26,21 @@ function installation(engine, options) {
       await install(providers.get(token));
     }
     const factory = (await import(new URL("../../../"+item.source.module,import.meta.url)))[item.source.exportName];
-    const defaults = id==="world-state-kit" ? {childDomains:false}
-      : id==="camera-descriptor-kit" ? {smoothing:{controllers:[{id:"main"}]}} : {};
-    const kit = factory({...defaults,...options.config?.[id]});
+    const kit = factory(nexusInputs(item.defaults,options.config?.[id]));
     engine.installKit(kit);
     for (const name of kit.provides ?? []) capabilities.add(name);
     present.add(id);
     deps.delete(id);
   }
-  return install;
+  async function activate(role, values) {
+    const kits = [...manifests.values()].filter(kit=>kit.activation?.includes(role));
+    if (!kits.length) throw Error("No installed capability for " + role);
+    for (const kit of kits) {
+      if (values) options.config[kit.id]=nexusInputs(values,options.config[kit.id]);
+      await install(kit.id);
+    }
+  }
+  return {install,activate};
 }
 
 export async function openNexus(host, source, options = {}) {
@@ -42,39 +49,33 @@ export async function openNexus(host, source, options = {}) {
   // explicitly supply additional host capabilities and per-kit configuration.
   const engine = createEngine({kits:options.kits ?? host.kits.filter(k=>!manifests.has(k.id))});
   const {n} = engine;
-  const settings = {...document.defaults,...options.inputs};
+  const settings = nexusInputs(document.defaults,options.inputs);
   const playback = document.playback ?? {};
   // Authored playback supplies data only. Kit factories and callbacks stay
   // host-owned and the host can override individual playback parameters.
   const particleSettings = {...playback.particles,...(playback.particleInput ? settings[playback.particleInput] : {})};
-  const install = installation(engine,{...options,config:{
-    ...(settings.player?.id ? {"xr-rig-kit":{playerId:settings.player.id}} : {}),...options.config,
-    "particle-system-kit":{...particleSettings,...options.config?.["particle-system-kit"]}
-  }});
-  if([...uses].some(use=>use.startsWith("authoring."))) {
-    // Project publishes its commands when each document service registers.
-    const {createAuthoringDomain}=await import("nexusengine/domains/authoring");
-    for(const kit of createAuthoringDomain())await install(kit.id);
-  }
+  const {install,activate} = installation(engine,{config:{...options.config}});
+  const needsParticles = [...uses].some(name=>name==="effects.play" ||
+    manifests.get(owners.get(name))?.activation?.includes("particles"));
+  if (needsParticles) await activate("particles",particleSettings);
   const supplied = new Set(n.sequence.discoverOperations().map(op=>op.id));
   for (const use of uses) {
     if (supplied.has(use)) continue;
     const owner = owners.get(use);
     if (owner) await install(owner);
   }
-  if (uses.has("effects.play")) await install("particle-system-kit");
   // Sampling may execute while constructing the scene, even without a mount.
   // Effects discovered on the assembled scene can also install particles later.
   async function bindCompute() {
     if (!options.computeProvider) return;
-    await install("compute-graph-kit");
+    await activate("compute");
     n.compute.setProvider(options.computeProvider);
     n.particleSystem.useCompute();
   }
   if (n.particleSystem) await bindCompute();
   const links = {documents,assets,context:options.context};
   const inputs = options.inputs ?? {};
-  const prepared = n.sequence.prepare(document,{...links,lock:options.lock});
+  const prepared = n.sequence.prepare(document,{...links,inputs,lock:options.lock});
   // The compiler already checked imported versions, aliases and data hashes.
   // Use its resolved members and avoid loading an import a second time.
   function member(id) {
@@ -90,11 +91,7 @@ export async function openNexus(host, source, options = {}) {
   const display = document.display && member(document.display);
   if (document.display && !display) throw Error("Missing display definition " + document.display);
   const running = !!display || options.background || document.playback?.background;
-  if (running) {
-    const check = n.sequence.lint(document,{...links,inputs});
-    if (!check.ok) throw Error(check.diagnostics[0].message);
-  }
-  const build = display ? n.sequence.prepare(display,{...links,context:options.context??document.context}) : running ? null : prepared;
+  const build = display ? n.sequence.prepare(display,{...links,context:nexusInputs(document.context,options.context,true)}) : running ? null : prepared;
   const displayInputs=display && Object.fromEntries(Object.keys(display.inputs??{})
     .filter(key=>Object.hasOwn(settings,key)).map(key=>[key,settings[key]]));
   const result = build ? await build.run(display ? {...displayInputs,...options.displayInputs} : inputs,{record:options.record}) : {};
@@ -133,22 +130,21 @@ export async function openNexus(host, source, options = {}) {
   }
   const live = options.mount !== false && (scene || running);
   if (live) {
-    await install("schedule-kit");
+    await activate("clock");
     if (Object.keys(scene?.animations ?? {}).length) await install(owners.get("animation.sample"));
     if (scene?.effects?.length || n.particleSystem) {
       if (!n.particleSystem) {
-        await install("particle-system-kit");
+        await activate("particles", particleSettings);
         await bindCompute();
       }
-      await install("particle-render-kit");
+      await activate("particleView");
     }
     if (Object.values(scene?.components ?? {}).some(c=>c.sensor)) {
-      await install(owners.get("physics.transitions"));
-      await install("sensor-enter-kit");
-      await install(CORE_DOMAIN_CATALOG.kits.find(k=>k.apiName==="physicsContactManifold").id);
+      await activate("sensors");
     }
   }
-  if(live && (options.xr || document.playback?.xr))await install("xr-rig-kit");
+  if(live && (options.xr || playback.xr)) await activate("tracking",settings.player?.id ? {playerId:settings.player.id} : {});
+  if(options.computeProvider && !n.particleSystem) throw Error("Requested particle compute without a particle system");
   const playbackSession = live ? mountScene({engine,document,scene,actions,targets,options}) : null;
   let disposed = false, completion, generation = 0;
   const start = saved => {

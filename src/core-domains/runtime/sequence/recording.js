@@ -61,6 +61,8 @@ export async function replay(session, record, body = readReceipt(record), migrat
   const identity = session.identity;
   const legacy = body.schema !== schema;
   const migrated=!legacy && fingerprint(identity)!==body.lock;
+  if (migrated && !matchesLock(identity,body.lock,false,migrations))
+    throw Error("Incompatible execution receipt (dependency or context drift)");
   const expected=migrated?{...identity,children:body.dependencies}:identity;
   if(migrated){
     // Rebuild the old identity using the original resolved dependencies.
@@ -68,7 +70,7 @@ export async function replay(session, record, body = readReceipt(record), migrat
     if(fingerprint(expected)!==body.lock)throw Error("Incompatible migration identity");
   }
   if (body.id !== identity.id || body.version !== identity.version ||
-      !matchesLock(identity, body.lock, legacy, migrations) ||
+      (legacy && !matchesLock(identity,body.lock,true,migrations)) ||
       (body.schema !== historical && canonical(body.dependencies) !==
         canonical((legacy ? priorIdentity(identity) : expected).children)))
     throw Error("Incompatible execution receipt (dependency or context drift)");

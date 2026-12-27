@@ -8,7 +8,7 @@ import { PNG } from "pngjs";
 
 const root = process.cwd();
 const pdfPath = path.join(root, "docs", "NexusEngine-Guide.pdf");
-const tempRoot = path.join(root, "tmp", "pdfs", "nexusengine-guide-check");
+const tempRoot = path.join(root, "tmp", "pdfs", "nexusengine-guide-check-"+process.pid);
 
 function run(command, args, options = {}) {
   const result = spawnSync(command, args, {

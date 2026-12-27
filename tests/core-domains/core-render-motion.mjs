@@ -16,13 +16,12 @@ const manifests = [...r.RENDER_ANIMATION_KIT_MANIFESTS,...r.RENDER_EFFECTS_KIT_M
 assert.equal(manifests.length,27);
 for (const manifest of manifests) {
   const entry = await import("nexusengine"+manifest.source.publicSubpath.slice(1));
-  const api = n[manifest.apiName], before = api.getSnapshot();
+  const api = n[manifest.apiName];
   engine.installKit(entry[manifest.source.exportName]());
   assert.equal(n[manifest.apiName],api);
-  assert.throws(()=>api.update({}));
-  api.reset();
-  api.loadSnapshot(before);
-  assert.deepEqual(api.getSnapshot(),before);
+  assert.ok(Object.isFrozen(api));
+  for (const name of ["update","applyCommand","getSnapshot","loadSnapshot","reset"])
+    assert.equal(name in api,false);
 }
 
 const identity = [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];

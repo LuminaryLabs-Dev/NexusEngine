@@ -2,7 +2,7 @@
 const node = (id, ...args) => ({ id, tool: 'node', args });
 const npm = (id, script) => ({ id, tool: 'npm', args: ['run', script] });
 const test = (name, path) => node(name, path);
-const gate = (id, reason) => ({ id, blocked: reason });
+const gate = (id, gates) => ({...node(id,"scripts/check-release-inventory.mjs","--gates",gates),evidence:true});
 const cd = 'tests/core-domains/';
 const ck = 'tests/core-kits/';
 export const suites = Object.freeze({
@@ -17,7 +17,7 @@ export const suites = Object.freeze({
     npm('historical-release-regression', 'test:release'), npm('boundaries', 'boundaries:check'),
     npm('documentation', 'docs:check'), npm('guide-examples', 'guide:examples'),
     { id: 'package-dry-run', tool: 'npm', args: ['pack', '--dry-run', '--json'] },
-    node('master-projection', '.agent/versions/0.0.5/tools/generate-master-matrix.mjs', '--check'),
+    node('responsibility-inventory', 'scripts/check-release-inventory.mjs'),
     node('local-validation-self-test', '--test', 'tests/local-validation-runner.mjs'),
   ],
   physics: [
@@ -49,12 +49,12 @@ export const suites = Object.freeze({
   build: [npm('quickjs-build', 'test:build:quickjs'), npm('openxr-source-build', 'test:build:openxr'), npm('host-native-build', 'test:build:host-native')],
   'android-xr': [{...npm('android-xr-native-package', 'test:build:android-xr'), platforms: ['linux','darwin','win32']}],
   pcvr: [{...npm('pcvr-native-package','test:build:pcvr'), platforms:['win32']}],
-  performance: [npm('scene-benchmark','benchmark:scene'), npm('graphics-benchmark','benchmark:graphics'), gate('performance-acceptance','Representative provider-bound Physics, Render and combined workload qualification has not yet been implemented.')],
-  providers: [{...node('external-physics-runtime','scripts/validate-external-kits.mjs'), externalKits:true, providerSuite:'physics'}, test('physics-provider-contract', ck+'core-physics-provider-smoke.mjs'), gate('provider-acceptance','All nine concrete provider proofs must be implemented and executed; a portable contract smoke does not substitute for them.')],
-  consumer: [node('clean-package-consumer','scripts/validate-clean-consumer.mjs'), gate('open-above-acceptance','Exact The Open Above and provider checkout, clean integration and actual browser/gameplay evidence are still required.')],
+  performance: [npm('scene-benchmark','benchmark:scene'), npm('graphics-benchmark','benchmark:graphics'), gate('performance-acceptance','representative-performance')],
+  providers: [{...node('external-physics-runtime','scripts/validate-external-kits.mjs'), externalKits:true, providerSuite:'physics'}, test('physics-provider-contract', ck+'core-physics-provider-smoke.mjs'), gate('provider-acceptance','actual-physics-providers,actual-render-providers')],
+  consumer: [node('clean-package-consumer','scripts/validate-clean-consumer.mjs'), gate('open-above-acceptance','the-open-above')],
   security: [node('sanitizer-regression','tests/publish-history-sanitizer.mjs'), { id: 'publish-safety', tool:'node', args:['scripts/sanitize-publish-history.mjs','--mode','scan'], security:true }],
   inventory: [node('inventory-graph','scripts/check-release-inventory.mjs')],
-  'release-gates': [node('all-required-actions','scripts/check-release-inventory.mjs','--require-complete'), gate('native-and-cross-host-proof','Exact-candidate native device and independently verified cross-host evidence integration is pending.')]
+  'release-gates': [{...node('all-required-actions','scripts/check-release-inventory.mjs','--require-complete'),evidence:true}, gate('native-and-cross-host-proof','native-and-cross-host,hosted-checks,particle-parity')]
 });
 export const groups = Object.freeze({
   ...Object.fromEntries(Object.keys(suites).map(k=>[k,[k]])),

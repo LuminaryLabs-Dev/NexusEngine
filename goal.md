@@ -1,10 +1,11 @@
-# Active Goal
+# Active goal
 
-The canonical NexusEngine `0.0.5` goal, matrices, checklist, delivery queue,
-readiness state, and event history are stored under:
+Qualify the Nexus Engine 0.0.7 universal composition cutover on its candidate branch.
+Preserve all public service capabilities and external pins. Keep one Sequence
+executor and one registration and binding contract. Reconcile the engine,
+packaged examples, native measurements, providers, devices and external consumer
+evidence against the same candidate before approval.
 
-`.agent/versions/0.0.5/`
-
-Start with `.agent/versions/0.0.5/README.md`. The current package is
-Physics Constraints. Follow the current package and gate status in
-`.agent/versions/0.0.5/readiness.json`. Work on `0.0.5` and keep `main` unchanged.
+Use the [candidate policy](.agent/versions/0.0.7/qualification-policy.json)
+and [qualification instructions](docs/LOCAL-VALIDATION.md). Historical release
+records remain archived under their original version.

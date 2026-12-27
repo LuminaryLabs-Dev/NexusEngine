@@ -5,64 +5,56 @@ const proofReferences = ["tests/core-domains/core-physics-qualification-public.m
 
 export const PHYSICS_DIAGNOSTICS_KIT_MANIFESTS = Object.freeze([
   atomicKit({
-    id: "physics-body-report-kit", domainPath, apiName: "physicsBodyReport",
-    requires: ["n:physics", "physics:body-registry"], provides: ["n:physics:diagnostics", "physics:body-report"],
+    stateless: true, id: "physics-body-report-kit", domainPath, apiName: "physicsBodyReport", provides: ["n:physics:diagnostics", "physics:body-report"],
     responsibility: "Expose filtered, detached body counts, status, revisions and motion summaries.",
     proofReferences: [...proofReferences, "tests/core-domains/core-physics-diagnostics.mjs"],
     module: "./src/core-domains/physics/diagnostics/kits/physics-body-report-kit/index.js", exportName: "createPhysicsBodyReportKit",
     publicSubpath: "./domains/physics/diagnostics/physics-body-report"
   }),
   atomicKit({
-    id: "physics-contact-report-kit", domainPath, apiName: "physicsContactReport",
-    requires: ["n:physics", "physics:contact-persistence"], provides: ["physics:contact-report"],
+    stateless: true, id: "physics-contact-report-kit", domainPath, apiName: "physicsContactReport", provides: ["physics:contact-report"],
     responsibility: "Summarize active manifolds, sensors and contact transitions per tick.",
     proofReferences: [...proofReferences, "tests/core-domains/core-physics-diagnostics.mjs"],
     module: "./src/core-domains/physics/diagnostics/kits/physics-contact-report-kit/index.js", exportName: "createPhysicsContactReportKit",
     publicSubpath: "./domains/physics/diagnostics/physics-contact-report"
   }),
   atomicKit({
-    id: "physics-query-report-kit", domainPath, apiName: "physicsQueryReport",
-    requires: ["n:physics", "physics:ground-query"], provides: ["physics:query-report"],
+    stateless: true, id: "physics-query-report-kit", domainPath, apiName: "physicsQueryReport", provides: ["physics:query-report"],
     responsibility: "Report filtered hits, misses, unsupported shapes and cost without changing queries.",
     proofReferences: [...proofReferences, "tests/core-domains/core-physics-diagnostics.mjs"],
     module: "./src/core-domains/physics/diagnostics/kits/physics-query-report-kit/index.js", exportName: "createPhysicsQueryReportKit",
     publicSubpath: "./domains/physics/diagnostics/physics-query-report"
   }),
   atomicKit({
-    id: "physics-capability-report-kit", domainPath, apiName: "physicsCapabilityReport",
-    requires: ["n:physics", "physics:provider-contract"], provides: ["physics:capability-report"],
+    stateless: true, id: "physics-capability-report-kit", domainPath, apiName: "physicsCapabilityReport", provides: ["physics:capability-report"],
     responsibility: "Describe available, selected and missing capabilities with their origins.",
     proofReferences: [...proofReferences, "tests/core-domains/core-physics-diagnostics.mjs"],
     module: "./src/core-domains/physics/diagnostics/kits/physics-capability-report-kit/index.js", exportName: "createPhysicsCapabilityReportKit",
     publicSubpath: "./domains/physics/diagnostics/physics-capability-report"
   }),
   atomicKit({
-    id: "physics-debug-descriptor-kit", domainPath, apiName: "physicsDebugDescriptor",
-    requires: ["n:physics", "physics:body-report"], provides: ["physics:debug-descriptor"],
+    stateless: true, id: "physics-debug-descriptor-kit", domainPath, apiName: "physicsDebugDescriptor", provides: ["physics:debug-descriptor"],
     responsibility: "Emit bounded portable debug primitives for poses, proxies and constraints.",
     proofReferences: [...proofReferences, "tests/core-domains/core-physics-diagnostics.mjs"],
     module: "./src/core-domains/physics/diagnostics/kits/physics-debug-descriptor-kit/index.js", exportName: "createPhysicsDebugDescriptorKit",
     publicSubpath: "./domains/physics/diagnostics/physics-debug-descriptor"
   }),
   atomicKit({
-    id: "physics-error-report-kit", domainPath, apiName: "physicsErrorReport",
-    requires: ["n:physics"], provides: ["physics:error-report"],
+    stateless: true, id: "physics-error-report-kit", domainPath, apiName: "physicsErrorReport", provides: ["physics:error-report"],
     responsibility: "Expose bounded structured errors with provenance and recovery status.",
     proofReferences: [...proofReferences, "tests/core-domains/core-physics-diagnostics.mjs"],
     module: "./src/core-domains/physics/diagnostics/kits/physics-error-report-kit/index.js", exportName: "createPhysicsErrorReportKit",
     publicSubpath: "./domains/physics/diagnostics/physics-error-report"
   }),
   atomicKit({
-    id: "physics-performance-kit", domainPath, apiName: "physicsPerformance",
-    requires: ["n:physics"], provides: ["physics:performance"],
+    stateless: true, id: "physics-performance-kit", domainPath, apiName: "physicsPerformance", provides: ["physics:performance"],
     responsibility: "Measure complete host latency, worker queue time, transfer, allocation and phase costs.",
     proofReferences: [...proofReferences, "tests/core-domains/core-physics-execution-benchmark.mjs"],
     module: "./src/core-domains/physics/diagnostics/kits/physics-performance-kit/index.js", exportName: "createPhysicsPerformanceKit",
     publicSubpath: "./domains/physics/diagnostics/physics-performance"
   }),
   atomicKit({
-    id: "physics-step-report-kit", domainPath, apiName: "physicsStepReport",
-    requires: ["n:physics", "physics:step"], provides: ["physics:step-report"],
+    stateless: true, id: "physics-step-report-kit", domainPath, apiName: "physicsStepReport", provides: ["physics:step-report"],
     responsibility: "Join tick identity, solver results, island costs, break counts and commit status.",
     proofReferences: [...proofReferences, "tests/core-domains/core-physics-diagnostics.mjs"],
     module: "./src/core-domains/physics/diagnostics/kits/physics-step-report-kit/index.js", exportName: "createPhysicsStepReportKit",

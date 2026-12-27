@@ -248,7 +248,13 @@ function normalizePublicEntries(value, label, allowedPaths) {
   }));
 }
 
-function normalizeAtomicKit(input, allowedPaths) {
+function normalizeAtomicKit(input, allowedPaths, capabilities) {
+  const { stateless = input.stateless ?? false, methods, defaults, activation } = capabilities;
+  const contract = {};
+  if (activation) contract.activation = Object.freeze([...activation]);
+  if (defaults) contract.defaults = Object.freeze(clone(defaults));
+  if (methods) contract.methods = Object.freeze(Object.fromEntries(Object.entries(methods)
+    .map(([name, fields]) => [name, Object.freeze(clone(fields))])));
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     throw new TypeError("Core atomic Kit must be an object.");
   }
@@ -272,24 +278,26 @@ function normalizeAtomicKit(input, allowedPaths) {
     status: text(input.status, `Core atomic Kit ${id} status`),
     kind: text(input.kind, `Core atomic Kit ${id} kind`),
     responsibility: text(input.responsibility, `Core atomic Kit ${id} responsibility`),
+    ...contract,
+    ...(stateless && {stateless: true}),
     atomic: true,
     productNeutral: true,
     determinism: text(input.determinism, `Core atomic Kit ${id} determinism`),
     domainPath: ownerPath,
     parentDomainPath: input.parentDomainPath == null ? null : domainPath(input.parentDomainPath, `Core atomic Kit ${id} parentDomainPath`),
     apiName: input.apiName == null ? null : text(input.apiName, `Core atomic Kit ${id} apiName`),
-    requires: uniqueTextList(has(input, "requires", `Core atomic Kit ${id}`), `Core atomic Kit ${id}.requires`),
+    requires: stateless ? Object.freeze([]) : uniqueTextList(has(input, "requires", `Core atomic Kit ${id}`), `Core atomic Kit ${id}.requires`),
     provides: uniqueTextList(has(input, "provides", `Core atomic Kit ${id}`), `Core atomic Kit ${id}.provides`, { allowEmpty: false }),
     composes: uniqueTextList(has(input, "composes", `Core atomic Kit ${id}`), `Core atomic Kit ${id}.composes`),
     idempotency: Object.freeze({
       key: text(idempotency.key, `Core atomic Kit ${id}.idempotency.key`),
       duplicateInstall: text(idempotency.duplicateInstall, `Core atomic Kit ${id}.idempotency.duplicateInstall`)
     }),
-    reset: Object.freeze({
+    reset: stateless ? Object.freeze({supported:false, semantics:"No owned state"}) : Object.freeze({
       supported: Boolean(reset.supported),
       semantics: text(reset.semantics, `Core atomic Kit ${id}.reset.semantics`)
     }),
-    snapshot: Object.freeze({
+    snapshot: stateless ? Object.freeze({supported:false}) : Object.freeze({
       supported: Boolean(snapshot.supported),
       schema: jsonSchema(snapshot.schema, `Core atomic Kit ${id}.snapshot.schema`)
     }),
@@ -304,7 +312,7 @@ function normalizeAtomicKit(input, allowedPaths) {
   });
 }
 
-export function defineCoreDomainManifest(input = {}) {
+export function defineCoreDomainManifest(input = {}, capabilities = {}) {
   const root = normalizeDomainNode(input, "Core domain");
   const subdomains = asList(has(input, "subdomains", "Core domain")).map((entry, index) =>
     normalizeDomainNode(entry, `Core subdomain[${index}]`, root.identity.domainPath)
@@ -315,7 +323,7 @@ export function defineCoreDomainManifest(input = {}) {
       throw new TypeError(`Core subdomain ${subdomain.identity.domainPath} has undeclared parent ${subdomain.identity.parentDomainPath}.`);
     }
   }
-  const publicKits = asList(has(input, "publicKits", "Core domain")).map((entry) => normalizeAtomicKit(entry, allowedPaths));
+  const publicKits = asList(has(input, "publicKits", "Core domain")).map((entry) => normalizeAtomicKit(entry, allowedPaths, capabilities[entry.id] ?? {}));
   const kitIds = new Set();
   const publicSubpaths = new Set();
   for (const kit of publicKits) {
@@ -324,6 +332,8 @@ export function defineCoreDomainManifest(input = {}) {
     kitIds.add(kit.id);
     publicSubpaths.add(kit.source.publicSubpath);
   }
+  for (const id of Object.keys(capabilities))
+    if (!kitIds.has(id)) throw TypeError("Undeclared kit in domain contract " + id);
   return Object.freeze({
     schema: CORE_DOMAIN_MANIFEST_SCHEMA,
     ...root.identity,

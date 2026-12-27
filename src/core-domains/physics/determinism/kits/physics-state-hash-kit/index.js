@@ -1,9 +1,7 @@
-import { createPureOperationKit } from "../../../../pure-operation-kit.js";
+import { defineCalculation } from "../../../../pure-operation-kit.js";
 import { PHYSICS_DETERMINISM_KIT_MANIFESTS } from "../../determinism-manifests.js";
 import { stateHash } from "../../state.js";
 
 const manifest = PHYSICS_DETERMINISM_KIT_MANIFESTS.find(entry => entry.id === "physics-state-hash-kit");
 
-export function createPhysicsStateHashKit(config = {}) {
-  return createPureOperationKit(manifest, { stateHash }, config);
-}
+export const createPhysicsStateHashKit = defineCalculation(manifest, { stateHash });

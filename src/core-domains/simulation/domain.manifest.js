@@ -36,6 +36,45 @@ export const simulationDomainManifest = defineCoreDomainManifest(manifestShell({
     { id: "articulated-motion-drive-adapter", domainPath: "n:simulation:physics:articulated", responsibility: "Translate Motion articulation plans into Physics drive requests.", source: { module: "./src/core-domains/simulation/physics/adapters/articulated-motion-drive-adapter/index.js" }, environments: ["browser", "node", "worker"], proofReferences: physicsProof },
     ...RESTORED_SIMULATION_ADAPTER_KITS.map((kit) => ({ id: kit.id, domainPath: kit.domainPath, responsibility: kit.responsibility, source: { module: kit.source.module }, environments: kit.environments, proofReferences: kit.proof.references }))
   ]
-}));
+}), {
+  "action-locomotion-kit": { methods: { getFrame: [], getIntent: [], step: ["command?"] } },
+  "articulated-motion-drive-adapter-kit": { methods: { blendPhysicalPose: ["input?"], drive: ["input?"], poseToMotorRequests: ["input?"] } },
+  "articulated-motion-kit": { methods: { evaluatePose: ["input?"], getDiagnostics: [], getFrame: [], getPose: ["id"], getRig: ["id"], solve: ["input?"] } },
+  "articulated-physics-kit": { methods: { getArticulation: ["id"], getDiagnostics: [], getFrame: [] } },
+  "cargo-manifest-kit": { methods: { advance: ["command?"], availableItems: [], deposit: ["command?"], nearestAvailable: ["point", "radius"], pickUp: ["command?"] } },
+  "economy-account-kit": { methods: { canAfford: ["account?", "amount?"], listLedger: [], transact: ["command?"] } },
+  "facility-economy-adapter-kit": { methods: { apply: ["command?"] } },
+  "facility-operations-kit": { methods: { add: ["command?"], advance: ["command?"], setStatus: ["command?"] } },
+  "hazard-field-kit": { methods: { advance: ["command?"], checkCircle: ["circle"], setBounds: ["command?"] } },
+  "lifecycle-economy-adapter-kit": { methods: { apply: ["command?"] } },
+  "lifecycle-facility-adapter-kit": { methods: { apply: ["command?"] } },
+  "lifecycle-progression-kit": { methods: { add: ["command?"], advance: ["command?"], start: ["command?"] } },
+  "locomotion-contact-response-adapter-kit": { methods: { correct: ["input?"] } },
+  "motion-contract-kit": { methods: {
+    clearIntent: ["id"],
+    commitMotionFrame: ["input?"],
+    createRootMotionRequest: ["input?"],
+    getIntent: ["id"],
+    getMotionFrame: [],
+    getMotionHistory: [],
+    getMovementMode: ["id"],
+    getTrajectory: ["id"],
+    listMovementModes: [],
+    submitIntent: ["input?"],
+    submitTrajectory: ["input?"],
+    validateFrame: ["value"],
+    validateIntent: ["value"],
+  } },
+  "occupant-flow-kit": { methods: { advance: ["command?"], serve: ["command?"], spawn: ["command?"] } },
+  "particle-system-kit": { activation: ["particles"], methods: { hasWork: [] } },
+  "pursuit-pressure-kit": { methods: { adjust: ["command?"], advance: ["command?"], recover: ["command?"], setDistance: ["command?"] } },
+  "simulation-physics-contract-kit": { methods: { getFrame: [] } },
+  "soft-respawn-kit": { methods: { getSubject: ["subjectId"], recover: ["command?"] } },
+  "transport-route-kit": { methods: { advance: ["command?"], call: ["command?"] } },
+  "two-bone-ik-kit": { methods: { clampTargetToReach: ["root", "target", "maxLength", "minLength?"], projectPoleDirection: ["forward", "pole?"], solveTwoBoneIK: ["input"] } },
+  "vehicle-dynamics-kit": { methods: { getFrame: [], setBounds: ["command?"], step: ["command?"] } },
+  "vehicle-water-response-adapter-kit": { methods: { respond: ["input?"] } },
+  "world-contact-kit": { methods: { getContact: [], getCorrection: [], resolve: ["command?"] } },
+});
 
 export default simulationDomainManifest;

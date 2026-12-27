@@ -1,4 +1,4 @@
-// Read-only, version-neutral checks. The existing matrices remain authoritative.
+// Preserve archived matrix semantics only when inspecting a historical version.
 export function inspectInventory(master, detail, baseMaster, baseDetail, expected) {
   const need = (ok, message) => { if (!ok) throw new Error(message); };
   const states = ['completed', 'in_progress', 'pending', 'blocked'];
@@ -101,11 +101,126 @@ export function evaluateEvidence(inventory, receipts, commit, verifyArtifact) {
       else if (receipt.result === 'blocked') { state='blocked'; reason='Reported blocker'; }
       else if (receipt.result === 'failed') { state='failed'; reason='Reported failure'; }
       else if (receipt.result !== 'passed' || !receipt.validator || !receipt.reviewer || !verifyArtifact(receipt,r)) { state='failed'; reason='Invalid or unverified evidence'; }
-      else if (r.recorded !== 'completed') reason='Recorded requirement has not been reconciled';
+      else if (!inventory.current && r.recorded !== 'completed') reason='Recorded requirement has not been reconciled';
+      else if (r.native && r.recorded !== "completed") reason="Missing independently reviewed native measurements";
       else { state='qualified'; reason='Current scoped receipt verified; review remains responsible for semantic truth'; }
     }
     return {...r,state,reason};
   });
   const counts=Object.fromEntries(['qualified','pending','failed','blocked'].map(s=>[s,rows.filter(r=>r.state===s).length]));
   return {counts,rows,allQualified:counts.qualified===inventory.totals.actions};
+}
+
+// A responsibility may cover many kits. Membership remains explicit, so a
+// membership change invalidates the prior scope even for unchanged tests.
+export function responsibilityInventory(policy, catalog, operations, pkg, migration) {
+  const requirements = new Map(), dispositions = new Map(), packages = new Map();
+  const byKit = new Map(catalog.kits.map(k=>[k.id,k]));
+  const surfaces = new Map(operations.kits.map(k=>[k.id,k]));
+  const requireScope = (ok,reason) => { if (!ok) throw Error(reason); };
+  requireScope(pkg.version===policy.version && byKit.size===catalog.kits.length &&
+    byKit.size>=policy.minimum.kits && surfaces.size===byKit.size &&
+    new Set(operations.operations.map(op=>op.id)).size>=policy.minimum.operations &&
+    Object.keys(pkg.exports).length>=policy.minimum.exports,"Candidate catalog lost capabilities");
+  function scope(id,acceptance) {
+    if(!requirements.has(id)) requirements.set(id,{id,acceptance,members:[],recorded:"defined",dependencies:[]});
+    return requirements.get(id);
+  }
+  const contract=scope("core.contracts","Manifest ownership, dependency integrity, safe installation and public API parity");
+  const docs=scope("core.documentation","Generated guide, API, operation catalog, exports and migration parity");
+  const packageCheck=scope("core.package","Clean installation, export resolution and byte parity for the candidate package");
+  function include(row,id) {row.members.push(id);return row;}
+  // Shared proof can cover many services. The manifest is authoritative for
+  // the state each service owns. No runtime method names are required here.
+  function expect(row, kit, checks) {
+    (row.checks ??= {})[kit.id] = checks;
+  }
+  function assign(id,row,reason) {
+    requireScope(id && row && !dispositions.has(id),"Missing or duplicated disposition "+id);
+    dispositions.set(id,{id,requirement:row.id,reason});
+  }
+  for(const kit of byKit.values()) {
+    const api=surfaces.get(kit.id), name=kit.domainPath.split(":")[1];
+    requireScope(api?.api===kit.apiName && pkg.exports[kit.source.publicSubpath]===kit.source.module,
+      "Missing service or public path "+kit.id);
+    if(!packages.has(name)) packages.set(name,{id:name,kits:[],operations:[]});
+    const group=packages.get(name);
+    group.kits.push(kit.id);
+    group.operations.push(...api.operations);
+    const behavior=include(scope(name+".behavior","Verify direct service behavior, failure handling and isolated configuration"),kit.id);
+    const lifecycle=include(kit.stateless
+      ? scope("core.calculations","Verify repeatable calculations with no mutable world resources, ledger, events or restoration")
+      : scope(name+".lifecycle","Verify actual service lifetime, state recovery, cleanup and reset where owned"),kit.id);
+    const composition=include(scope(name+(api.operations.length?".composition":".integration"),
+      api.operations.length?"Verify named bindings, public operations and cross-domain composition":"Verify service dependencies and host authority boundaries"),kit.id);
+    expect(behavior,kit,["direct","failure","isolation"]);
+    if(!kit.stateless) {
+      const checks=["cleanup"];
+      if(kit.snapshot?.supported) checks.push("restore");
+      if(kit.reset?.supported) checks.push("reset");
+      expect(lifecycle,kit,checks);
+    }
+    expect(composition,kit,api.operations.length
+      ? ["bindings","composition","invalidBinding"] : ["dependencies","authority"]);
+    for(const row of [contract,docs,packageCheck]) include(row,kit.id);
+    const owner={C:contract,I:behavior,L:lifecycle,P:behavior,G:composition,D:docs,R:packageCheck};
+    for(const [gate,ids] of Object.entries(migration.byKit[kit.id]??{})) for(const id of ids){
+      if(Object.hasOwn(policy.nativeConstraints,id)) {
+        const native=scope(id,policy.nativeConstraints[id]);
+        native.native=true; native.recorded="blocked";
+        assign(id,include(native,kit.id),"Retain independent native constraint measurement");
+      } else assign(id,owner[gate],gate==="L" && kit.stateless?"Replace synthetic state tests with immutability proof":"Consolidate by current owner and responsibility");
+    }
+  }
+  for(const [kit,rows] of Object.entries(migration.byKit)){
+    if(byKit.has(kit))continue;
+    if(kit==="render-golden-output-kit") {
+      const row=scope("render.golden","Compare rendered output with the approved reference and document tolerance");
+      for(const id of Object.values(rows).flat()) assign(id,row,"Review an approved visual reference independently of renderer parity");
+      continue;
+    }
+    const family=Object.keys(migration.providerOwners).find(prefix=>kit.startsWith(prefix+"-"));
+    const gate=migration.providerOwners[family];
+    const deferred=gate==="release-approval";
+    requireScope(family && policy.releaseGates.includes(gate) && (deferred
+      ? !!policy.scopeExclusions[family] : !!policy.providers[gate]),"Unmapped prior owner "+kit);
+    for(const id of Object.values(rows).flat()) {
+      requireScope(!dispositions.has(id),"Duplicate provider obligation "+id);
+      dispositions.set(id,{id,stage:deferred?"scope-review":"qualification",kit,
+        requirements:["release:"+gate],reason:deferred ? policy.scopeExclusions[family]
+          : "Measure the supported provider directly in its owning release gate."});
+    }
+  }
+  // Old aggregate checks must not duplicate their evidence or require a push
+  // before qualifying the local candidate. Keep the original descriptions.
+  const grouped=new Map();
+  for(const group of migration.consolidations) for(const id of group.ids) {
+    requireScope(Object.hasOwn(migration.additional,id) && !grouped.has(id),"Invalid migration "+id);
+    grouped.set(id,group);
+  }
+  for(const [id,acceptance] of Object.entries(migration.additional)){
+    if(!grouped.has(id)) assign(id,scope(id,acceptance),"Retain independent cross-domain acceptance");
+  }
+  const targets=[...requirements.keys(),...policy.releaseGates.map(id=>"release:"+id),
+    "promotion:main","post-release:readback","post-release:consumer"];
+  for(const {stage,target,reason,ids} of migration.consolidations) {
+    const covered=new Set();
+    for(const pattern of target){
+      const match=pattern==="*" ? [...requirements.keys()] : targets.filter(key=>
+        pattern.startsWith("*") ? key.endsWith(pattern.slice(1)) :
+        pattern.endsWith("*") ? key.startsWith(pattern.slice(0,-1)) : key===pattern);
+      requireScope(match.length,"Missing migration target "+pattern);
+      for(const key of match) covered.add(key);
+    }
+    for(const id of ids) {
+      requireScope(covered.size && !dispositions.has(id) && reason && stage,"Missing disposition "+id);
+      dispositions.set(id,{id,stage,requirements:[...covered],reason});
+    }
+  }
+  requireScope(dispositions.size===policy.inherited && Object.keys(policy.nativeConstraints).every(id=>requirements.get(id)?.native),
+    "Incomplete historical disposition");
+  return {current:true,totals:{kits:byKit.size,operations:operations.operations.length,packages:packages.size,
+    actions:requirements.size,inherited:dispositions.size},recorded:{implementation:"catalogued",evidence:"candidate receipts required"},
+    requirements:[...requirements.values()],dispositions:[...dispositions.values()],packages:[...packages.values()],
+    waves:[catalog.kits.map(kit=>({id:kit.id,requires:kit.requires,provides:kit.provides}))]};
 }

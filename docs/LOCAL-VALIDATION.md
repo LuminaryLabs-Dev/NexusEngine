@@ -1,9 +1,9 @@
 # Local qualification and hosted-validation cutover (development candidate)
 
-This is a candidate replacement for hosted validation, not evidence that the
-replacement, engine release or native providers have passed. Keep the existing
-hosted requirements and workflows until the exact-source replacement proof is
-complete. No command here pushes, publishes, or deploys a release.
+The 0.0.7 branch has no GitHub Actions workflows. Its release policy still
+requires hosted results for the Engine tests, object shapes, Android XR
+and PCVR packages. Local reports remain useful for development. They cannot
+satisfy that gate without a separate policy decision.
 
 ## Source and prerequisites
 
@@ -104,28 +104,118 @@ and Rapier 0.19.0 (the former offline job's pins). These archives are host-speci
 retain the generated lock, exact tool versions and hashes. A source-only receipt
 cannot qualify the dependency recovery requirement.
 
-## Cutover and release boundary
+## Candidate qualification
 
-The 13 inspected workflows contain no Pages deployment. Before removal, prove
-portable workflow parity, exact native Android and PCVR package receipts and
-full offline recovery against the same candidate. Inspect current branch
-protection/rulesets and required checks. Keep historical runs and existing refs.
-The former one-time promotion/reconciliation jobs must not be copied as new
-validation logic: their fixed 17/67 projection and expected Constraints
-catalog failure are historical. Retain strict catalog, generated-drift,
-backend-boundary and behavioral tests instead.
+Run `npm run validate:inventory` to map the pinned historical actions onto
+current responsibilities. The current version comes from the package. The
+historical matrix remains readable by selecting its version explicitly.
 
-After the authorized cutover, the release policy must require reproducible
-local or approved external evidence against the exact candidate; the hosted
-requirements may be removed only when the replacement is verified. Do not
-lower the publish-safety gate. Revalidate the changed source and introduced
-history before integrating the cutover commit.
+On a clean checkout, supply an isolated Kits checkout at an exact commit.
+The native constraint run uses the reviewed Bullet 3.25 archive, a C++ compiler
+and CMake. Set `NEXUS_BULLET_ARCHIVE` and `NEXUSENGINE_VALIDATION_EVIDENCE` to
+external paths. The physics command emits the native readback and its receipts.
 
-The candidate regression runner alone cannot qualify 0.0.5.
-Full release acceptance still needs all 67 work packages, all
-3,268 atomic actions, 461 Kit rows, actual provider/device and consumer proof,
-representative empirical benchmarks, generated documentation, and exact
-approval. The current runner deliberately fails closed on missing full provider,
-consumer, performance and cross-host acceptance integrations. Implement those
-proof paths before treating the release command as a completed qualification
-system. No blocked result may be promoted by editing the matrix or policy.
+```sh
+node scripts/validate-external-kits.mjs "$KITS_ROOT" "$KITS_COMMIT" physics
+npm run qualify:regression -- --version 0.0.7 --proof "$PROOF" --out "$NEW_REGRESSION_DIR"
+npm run qualify:release -- --version 0.0.7 --proof "$PROOF" --out "$NEW_RELEASE_DIR"
+```
+
+Give the local validation runner a candidate bundle through
+`NEXUSENGINE_RELEASE_PROOF`. Its JSON includes `sourceCommit`, `receipts` and
+`releaseGates`. Each row declares the ID, acceptance, source commit, result,
+validator, reviewer, relative artifact and SHA-256. Shared artifacts must
+enumerate every covered ID, acceptance, result and exact kit membership.
+Each capture requires a relative filename, hash, source commit, host and result.
+The [reviewer](../scripts/release-evidence.mjs) defines measured workloads,
+concrete providers, The Open Above, hardware, hosted runs and CPU/GPU proof.
+
+### Freeze and test review
+
+Use the existing release receipt format for `source-freeze` and
+`test-change-review`. Each artifact includes a `decision` with a relative
+`capture` path and its `sha256`. The captured JSON identifies the `gate`,
+`sourceCommit`, `baselineCommit` and `version`. Review the clean, full Git
+checkout. Keep captures and package archives outside it.
+
+- For a freeze, record the Git `tree`, explicit `approved: true`, the actual
+  `approvedBy` and `package` with the reviewed .tgz capture path and SHA-256.
+  The checker compares the archive with a fresh npm pack dry run. Use the same
+  npm version and file modes as the candidate build.
+- For a test review, use the exact `changedTests` list from
+  `npm run qualify:coverage -- --version 0.0.7`. Include root and domain suites.
+  Record the same `reviewer` as the receipt and one row in `changes` per entry.
+  Each row includes the exact `change` string, `coverageRetained: true` and a
+  `reason` identifying the retained assertions or equivalent replacement.
+  A missing review, duplicate, unresolved change or deleted test blocks release.
+- A reviewer must read the changes and confirm the decisions. A passing
+  receipt check cannot grant approval. Requalify after any source change.
+
+The proposed desktop performance budget uses at least 120 measured samples per
+workload, p95 at most 33.34 ms (one thirtieth of a second) and at most 64 MiB
+retained growth after warmup. Physics, rendering and combined workloads must
+identify the real provider and device. Maximum particle component error is
+0.0001. Missing evidence remains open. Simulated input cannot qualify hardware.
+Publication requires separate approval after the complete review.
+
+### Reviewing services for 0.0.7
+
+Use the inventory's `checks` by kit ID. Direct behavior, failure handling and
+configuration isolation require observed results. A successful install or a
+prepared binding does not prove execution. Stateful kits need cleanup plus
+the reset and restoration behavior they declare. Exercise their public API,
+including domain-specific recovery. Pure calculations use repeatability and
+immutability checks. Keep platform devices, callbacks and persistent data
+under the owning service's control.
+
+A reviewed report may back several receipts. Include the exact source, validator,
+actual execution marker and requirement rows described above. Use `files` to
+list unique raw captures with their SHA-256 digests. Each entry in `services`
+identifies a kit, its result and the captures for each observed assertion. For
+example, the following portion records behavior and recovery separately.
+
+```json
+{
+  "id": "example-kit",
+  "result": "passed",
+  "checks": {
+    "direct": ["service.log"],
+    "failure": ["service.log"],
+    "isolation": ["two-instances.log"],
+    "cleanup": ["lifetime.log"],
+    "reset": ["lifetime.log"],
+    "restore": ["lifetime.log"]
+  }
+}
+```
+
+Reuse captures only where the corresponding assertions ran. Inspect each
+assertion and leave incomplete groups open. For composition, report bindings,
+composition and invalidBinding. For service integration, report dependencies
+and authority. The feature decision comes from the complete reviewed inventory.
+Run `npm run qualify:self-test` to exercise the reviewer.
+
+### Provider and consumer scope
+
+The [candidate policy](../.agent/versions/0.0.7/qualification-policy.json) names
+the checks expected for each provider under its release gate. The migration
+ledger maps old kit labels to those gates. Never count a scope exclusion as
+a successful implementation. Keep the six native constraint traces separate
+from projected behavior. Each provider row needs a measured capture, version,
+positive operation count, native execution, checks and either the external Kits
+commit or the digest of its actual artifact. Use the same device identities
+for OpenXR frame and interaction checks. Exercise Android XR and PCVR on
+separate physical hosts. Package builds alone cannot prove tracking.
+
+The consumer receipt records the exact isolated engine package digest, consumer
+commit, dependency lock digest and actual external Kits commit when used.
+Review motion, restart, replay, duplicate application, disconnection, public
+API usage, player-visible output and the browser console. Use focused domain
+evidence for behavior outside the game. A rendered comparison requires two
+captures, approval of the reference, a metric, a tolerance and a measured
+difference. Browser parity alone cannot approve an image.
+
+Run the [Camel browser suite](../src/core-domains/camel/runtime/wasm/README.md)
+with WebKit and Firefox on the candidate. Preserve the original failure and
+report Node, native and real browser outcomes separately. Final release review
+requires explicit approval of the exact source and its scope exclusions.

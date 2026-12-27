@@ -1,3 +1,8 @@
+import {execFileSync} from "node:child_process";
+import {dirname,resolve} from "node:path";
+import {realpathSync} from "node:fs";
+import {responsibilityInventory} from "./qualification-inventory.mjs";
+import {reviewReleaseGate} from "./release-evidence.mjs";
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,8 +22,44 @@ export function checkInventory(master,detail,{requireComplete=false}={}) {
   return output;
 }
 if(process.argv[1]?.endsWith('check-release-inventory.mjs')){
-  const base='.agent/versions/0.0.5';const read=name=>readFileSync(join(base,name),'utf8').trim().split('\n').map(JSON.parse);
-  const result=checkInventory(read('master-matrix.jsonl'),read('feature-matrix.jsonl'),{requireComplete:process.argv.includes('--require-complete')});
-  const out=process.env.NEXUSENGINE_VALIDATION_EVIDENCE;if(out)writeFileSync(join(out,'inventory-graph.json'),JSON.stringify(result,null,2)+'\n');
-  const {masterGraph,detailGraph,...summary}=result;console.log(JSON.stringify(summary,null,2));
+  const json=file=>JSON.parse(readFileSync(file,"utf8"));
+  const pkg=json("package.json");
+  const option=key=>process.argv.includes(key) ? process.argv[process.argv.indexOf(key)+1] : undefined;
+  const version=option("--version")??pkg.version;
+  assert.match(version,/^\d+\.\d+\.\d+$/);
+  const base=".agent/versions/"+version, policy=json(join(base,"qualification-policy.json"));
+  const requireComplete=process.argv.includes("--require-complete");
+  const out=process.env.NEXUSENGINE_VALIDATION_EVIDENCE;
+  if(policy.scope!=="domain-responsibilities") {
+    const read=name=>readFileSync(join(base,name),"utf8").trim().split("\n").map(JSON.parse);
+    const result=checkInventory(read("master-matrix.jsonl"),read("feature-matrix.jsonl"),{requireComplete});
+    if(out)writeFileSync(join(out,"inventory-graph.json"),JSON.stringify(result,null,2)+"\n");
+    const {masterGraph,detailGraph,...summary}=result;console.log(JSON.stringify(summary,null,2));
+  } else {
+    const inventory=responsibilityInventory(policy,json("docs/generated/CORE-CATALOG.json"),
+      json("docs/generated/NEXUS-OPERATIONS.json"),pkg,json(policy.migration));
+    if(out)writeFileSync(join(out,"inventory-graph.json"),JSON.stringify(inventory,null,2)+"\n");
+    console.log(inventory.totals);
+    const gates=requireComplete ? policy.releaseGates : option("--gates")?.split(",")??[];
+    const file=process.env.NEXUSENGINE_RELEASE_PROOF;
+    if((gates.length || requireComplete) && !file) {
+      console.error("Missing candidate evidence for "+(gates.join(", ")||"complete qualification"));
+      process.exitCode=2;
+    } else if(file && (gates.length || requireComplete)) {
+      const path=realpathSync(resolve(file)), proof=json(path);
+      const commit=execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();
+      assert.equal(proof.sourceCommit,commit);
+      const supplied=(proof.releaseGates??[]).map(row=>row.id);
+      assert.equal(new Set(supplied).size,supplied.length,"Duplicate release gate");
+      assert.ok(supplied.every(id=>policy.releaseGates.includes(id)),"Unknown release gate");
+      for(const id of gates){
+        assert.ok(policy.releaseGates.includes(id),"Unknown release gate "+id);
+        const rows=(proof.releaseGates??[]).filter(row=>row.id===id);
+        if(!rows.length){console.error("Missing measured proof for "+id);process.exitCode=2;continue;}
+        assert.equal(rows.length,1);assert.equal(rows[0].acceptance,id);
+        reviewReleaseGate(dirname(path),rows[0],policy,commit);
+      }
+      if(requireComplete)execFileSync(process.execPath,["scripts/qualify-version.mjs","evidence","--version",version,"--proof",path],{stdio:"inherit"});
+    }
+  }
 }

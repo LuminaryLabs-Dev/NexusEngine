@@ -120,7 +120,7 @@ export async function measureNativeConstraints({createEngine,physics,provider,cr
     const entry=fixed?"physicsConstraintBreak":"physics"+type.split("-").map(s=>s[0].toUpperCase()+s.slice(1)).join("")+"Constraint";
     const data=fixed?joint.breakPolicy:joint;
     const doc={id:"Joint",version:"1",inputs:{},steps:[{id:"normalize",use:entry+".normalize",
-      bind:{args:{value:[data]}}}],outputs:{descriptor:"normalize.value"}};
+      bind:{input:{value:data}}}],outputs:{descriptor:"normalize.value"}};
     const recorded=await n.sequence.run(doc,{}, {record:true});
     assert.deepEqual(recorded.outputs.descriptor,n[entry].normalize(data));
     assert.deepEqual((await n.sequence.reproduce(recorded.receipt)).outputs,recorded.outputs);

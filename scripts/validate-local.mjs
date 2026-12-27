@@ -72,7 +72,7 @@ function execStep(root, reportDir, step, base, index, timeoutMs, kits) {
   let child;
   try {child=spawnSync(command.command,command.args,{cwd:root,stdio:['ignore',fd,fd],env:{...process.env,TMPDIR:scratch,TEMP:scratch,TMP:scratch,NEXUSENGINE_HOME:join(reportDir,'native-state'),NEXUSENGINE_VALIDATION_EVIDENCE:reportDir},timeout:timeoutMs,windowsHide:true});}
   finally {closeSync(fd);}
-  const status=child.error?.code==='ETIMEDOUT'?'failed':child.error?'blocked':child.status===0?'passed':'failed';
+  const status=child.error?.code==='ETIMEDOUT'?'failed':child.error?'blocked':child.status===0?'passed':step.evidence&&child.status===2?'blocked':'failed';
   return {...result,status,argv:[step.tool,...args],exitCode:child.status,signal:child.signal??null,reason:child.error?.code??(child.signal?`terminated by ${child.signal}`:null),elapsedMs:Number(process.hrtime.bigint()-started)/1e6,endedAt:stamp(),log:filename,logSha256:sha256(readFileSync(log))};
 }
 export function runValidation({root=process.cwd(),group='default',reportDir,baseRef,kitsRoot=process.env.NEXUSENGINE_VALIDATION_KITS_ROOT,kitsSha=process.env.NEXUSENGINE_VALIDATION_KITS_SHA,install=false,steps=selectSteps(group),timeoutMs=45*60*1000}={}) {

@@ -3,7 +3,7 @@
   "id": "nexusengine-guide",
   "title": "NexusEngine Guide",
   "subtitle": "Core architecture, composition, integration, and migration reference",
-  "version": "0.0.5",
+  "version": "0.0.7",
   "chapters": [
     {
       "id": "start-here",

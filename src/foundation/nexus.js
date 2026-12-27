@@ -159,6 +159,16 @@ export function operationsFor(engine) {
         }));
       }
       return () => {
+        // Services are installed after preflight. Pin the actual implementation
+        // before publishing any port, including operations with identical output.
+        for (const [id, op] of staged) {
+          if (!op.service) continue;
+          const service = engine.n[op.service], call = service?.[op.method];
+          if (!service || !Object.hasOwn(service,op.method) || typeof call !== "function")
+            throw TypeError("Missing installed service method " + id);
+          const revision = operationRequestHash([op.revision, Function.prototype.toString.call(call)]);
+          staged.set(id, Object.freeze({...op, revision}));
+        }
         for (const [id, type] of additions) registered.set(id,type);
         for (const [id, op] of staged) providers.set(id, op);
         for (const [kind, play] of players) effects.set(kind, play);
@@ -173,8 +183,8 @@ export function operationsFor(engine) {
         .sort((a, b) => a.effect < b.effect ? -1 : 1);
       return { ...op, players };
     },
-    discover: () => Array.from(providers.values(), ({ id, version, owner, inputs, optionalInputs, outputs, effect, contract }) =>
-      ({ id, version, owner, ...(contract && {contract:structuredClone(contract)}), inputs: { ...inputs }, ...(Object.keys(optionalInputs).length && { optionalInputs: { ...optionalInputs } }), outputs: { ...outputs }, ...(effect && {effect}) })),
+    discover: () => Array.from(providers.values(), ({ id, version, owner, inputs, optionalInputs, outputs, effect, contract, method }) =>
+      ({ id, version, owner, ...(method && {method}), ...(contract && {contract:structuredClone(contract)}), inputs: { ...inputs }, ...(Object.keys(optionalInputs).length && { optionalInputs: { ...optionalInputs } }), outputs: { ...outputs }, ...(effect && {effect}) })),
     play(effect, target, context) {
       const kind = effect.kind ?? (effect.emitters ? "particles" : undefined);
       const player = effects.get(kind);
@@ -184,6 +194,55 @@ export function operationsFor(engine) {
   });
   registries.set(engine, api);
   return api;
+}
+
+// Precedence is local to each input. Records in a domain context can override
+// individual fields. Arrays and explicit port values are always atomic.
+export function nexusInputs(defaults, supplied, mergeDomains = false) {
+  if (supplied !== undefined) check(record(supplied), "Expected port object");
+  const values = {...defaults, ...supplied};
+  if (mergeDomains) for (const [key,value] of Object.entries(supplied ?? {})) {
+    if (record(defaults?.[key]) && record(value)) values[key] = {...defaults[key], ...value};
+  }
+  return values;
+}
+
+// Bind a value tree in one pass. The compiler supplies a type lookup and the
+// executor supplies a value lookup. Both walk exactly the same references.
+export function nexusBinding(ref, lookup, type = "data", key = "input", registry, depth = 0) {
+  check(depth <= 32, "Binding nesting limit");
+  if (record(ref) && Object.keys(ref).length === 1) {
+    if (Object.hasOwn(ref,"value")) {
+      if (type !== "data" || registry) ports({[key]:type},{[key]:ref.value},registry);
+      return structuredClone(ref.value);
+    }
+    const child = item => nexusBinding(item,lookup,"data",key,registry,depth+1);
+    if (Array.isArray(ref.items) && accepts(type,"array")) return ref.items.map(child);
+    if (record(ref.fields) && !["string","boolean","number","integer","array","handle"].includes(type))
+      return Object.fromEntries(Object.entries(ref.fields).map(([field,value])=>[field,child(value)]));
+  }
+  check(typeof ref === "string" && ref.split(".").length===2,"Invalid binding " + key);
+  const [source,port] = ref.split(".");
+  return lookup(source,port,type,key);
+}
+
+export function resolveNexusBindings(bindings, sources, defaults) {
+  const lookup = (source,port) => {
+    const row = sources.get(source);
+    check(row != null && Object.hasOwn(row,port), "Unavailable binding " + source + "." + port);
+    return row[port];
+  };
+  const read = (ref,key) => nexusBinding(ref,lookup,"data",key);
+  const values = Object.fromEntries(Object.entries(bindings ?? {}).map(([key,ref])=>[key,read(ref,key)]));
+  return nexusInputs(defaults,values);
+}
+
+export function nexusReference(kind, ref, options, engine) {
+  check(typeof ref === "string" && ref.length && ref.length <= 512, "Invalid " + kind + " reference");
+  const table = kind === "document" ? options.documents : options.assets;
+  const reader = kind === "document" ? options.resolveDocument : options.resolveAsset;
+  const supplied = table instanceof Map ? table.get(ref) : table && Object.hasOwn(table,ref) ? table[ref] : undefined;
+  return supplied ?? reader?.(ref) ?? engine?.n.asset?.getValue(ref);
 }
 
 // Resolve only data supplied by the host. Storage providers and file access
@@ -196,10 +255,7 @@ export function linkNexusDocument(source, options, engine) {
     check(typeof ref === "string" && ref.length && ref.length <= 512, "Invalid " + kind + " reference");
     const key = kind + ":" + ref;
     if (!cache.has(key)) {
-      const table = kind === "document" ? options.documents : options.assets;
-      const supplied = table instanceof Map ? table.get(ref) : table && Object.hasOwn(table,ref) ? table[ref] : undefined;
-      const reader = kind === "document" ? options.resolveDocument : options.resolveAsset;
-      const value = supplied ?? reader?.(ref) ?? engine?.n.asset?.getValue(ref);
+      const value = nexusReference(kind,ref,options,engine);
       check(value != null && !value.then, "Missing or unloaded " + key);
       const parsed = kind === "document" ? parseNexusDocument(value) : structuredClone(value);
       cache.set(key,parsed);

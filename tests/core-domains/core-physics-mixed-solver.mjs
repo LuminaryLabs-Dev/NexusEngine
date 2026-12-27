@@ -72,9 +72,10 @@ for (const {id,apiName,source,requires,provides,domainPath} of entries) {
   const factory = (await import("nexusengine"+source.publicSubpath.slice(1)))[source.exportName];
   assert.equal(factory,p[source.exportName]);
   const empty = createEngine({kits:[]});
-  assert.throws(()=>empty.installKit(factory()),/missing token/i);
-  assert.equal(empty.n[apiName],undefined);
-  const api = n[apiName], other = peer.n[apiName], snapshot = api.getSnapshot();
+  empty.installKit(factory());
+  const api = n[apiName], other = peer.n[apiName];
+  assert.deepEqual(factory().requires,[]);
+  assert.ok(Object.isFrozen(api));
   assert.notEqual(api,other);
   assert.equal(api.getContract().id,id);
   for (let i=0;i<2;i++) {
@@ -86,13 +87,10 @@ for (const {id,apiName,source,requires,provides,domainPath} of entries) {
   check(result);
   assert.throws(()=>api.solve(...bad));
   assert.deepEqual(args,pristine);
-  assert.throws(()=>api.loadSnapshot({...snapshot,id:"foreign"}));
-  assert.deepEqual(api.getSnapshot(),snapshot);
-  api.reset();
-  other.loadSnapshot(snapshot);
+  assert.deepEqual(empty.n[apiName].solve(...pristine),result);
   assert.deepEqual(other.solve(...pristine),result);
   assert.deepEqual(api.solve(...args),result);
-  assert.deepEqual(other.getSnapshot(),snapshot);
+  assert.equal(other.getSnapshot,undefined);
   console.log("Public factory, lifecycle, discovery, direct proof and rejection passed",id);
 }
 assert.equal(n.physicsSolverIteration.solve(1024),1024);

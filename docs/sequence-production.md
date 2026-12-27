@@ -239,7 +239,7 @@ retry it. Use replay:true with the original inputs and model for offline replay.
 Changed instructions, documents, selection, provider or versions require a new
 runId. Output includes fields, trace, receipt, journal file, usage and role summary.
 
-## Installed operations on 0.0.6
+## Installed operations
 
 Supply an `operations` array to a runtime or domain service kit. The installer
 stages each unique ID before installing the kit, then publishes the operations
@@ -299,13 +299,11 @@ as deterministic operations.
 
 ## Regression scope
 
-On a clean 0.0.6 candidate use
-`npm run qualify:regression -- --version 0.0.6 --out /absolute/path/to/new-report`.
-The previous release matrix remains pinned. The Schedule import moved to
-`nexusengine/domains/runtime/schedule`. Regression requires the same kit ID,
-constructor, API name and module exports. Release checks keep their own
-versioned policy. The historical test filenames still identify their original
-behavior groups.
+On a clean candidate run
+`npm run qualify:regression -- --version 0.0.7 --out /absolute/path/to/new-report`.
+The version policy pins the implementation before migration. Compare public paths,
+service owners, all document operations and migrated content with that source.
+See [local qualification](LOCAL-VALIDATION.md) for the separate release review.
 
 ## Integrated references
 
@@ -356,10 +354,12 @@ with `{"items": [bindings...]}` and a record with `{"fields": {"a": binding}}`.
 Use `sequence.read` for a checked path through a result. Declare typed inputs
 and optional `defaults` at each level. A supplied value overrides that port.
 Kits can declare versioned namespaced dataTypes with a validation function.
-The compiler includes their identity in its lock. The public calculation and
-selected service bindings accept an ordered `args` array and return `value`.
-Named operations keep their dedicated ports. The owning API checks the schema
-and argument ranges. Opaque provider operations remain in the host.
+The compiler includes their identity in its lock. Use named inputs from
+[operation discovery](generated/NEXUS-OPERATIONS.json). Bind a literal with
+`{"value": 2}`, a shared input with `"input.energy"` or an earlier result
+with `"light.value"`. Event actions use `"event.targetId"` and the same
+record and array bindings. Independent overrides affect only the chosen input.
+JavaScript services retain their original call signatures. Provider access stays on the host.
 
 Declare `imports: [{ref:"Volcano.nexus", version:"1"}]` to expose its root
 definition, or add `name` for a local definition and `as` for an alias. Use
@@ -409,13 +409,11 @@ precedence. Repeated calls can use the same defaults or supply independent
 overrides. Asset bindings can supply whole defaults and domain settings. The
 linker checks their versions and hashes and records resolved dependencies.
 
-The three original integration documents have immutable source bytes. When
-opening a local file, the optional Name.play.json companion has matching id
-and version. It supplies only defaults, context, definitions, display, playback,
-imports and assets. Keep this file with the document. Inline values take
-precedence. The loopback host serves the combined document. With raw JSON or
-a remote URL, pass the profile as the presentation option or include its data
-inline. Use `presentation: false` for the original bare sequence.
+All eight integrated examples can open from file or URL without a companion.
+For previous projects, migrate presentation data explicitly with
+`node scripts/migrate-nexus-document.mjs old.nexus old.play.json > new.nexus`.
+The second argument is optional. An application may also pass an explicit
+`presentation` option. Inline fields take precedence over supplied presentation.
 
 An optional display names the reusable definition which constructs the view.
 Same-named inputs are shared with the running sequence. Override displayInputs

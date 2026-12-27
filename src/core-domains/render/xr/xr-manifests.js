@@ -4,49 +4,49 @@ const requires = ["n:render"];
 const proofReferences = ["tests/core-domains/core-render-flight.mjs"];
 export const RENDER_XR_KIT_MANIFESTS = Object.freeze([
   atomicKit({
-    id: "xr-render-device-kit", domainPath, apiName: "renderXrRenderDevice", requires,
+    stateless: true, id: "xr-render-device-kit", domainPath, apiName: "renderXrRenderDevice",
     responsibility: "Evaluate xr render device for portable XR frame and swapchain contracts.",
     provides: ["n:render:xr", "render:xr-render-device"], proofReferences,
     module: "./src/core-domains/render/xr/kits/xr-render-device-kit/index.js", exportName: "createXrRenderDeviceKit",
     publicSubpath: "./domains/render/xr/xr-render-device"
   }),
   atomicKit({
-    id: "xr-view-kit", domainPath, apiName: "renderXrView", requires,
+    stateless: true, id: "xr-view-kit", domainPath, apiName: "renderXrView",
     responsibility: "Evaluate xr view for portable XR frame and swapchain contracts.",
     provides: ["render:xr-view"], proofReferences,
     module: "./src/core-domains/render/xr/kits/xr-view-kit/index.js", exportName: "createXrViewKit",
     publicSubpath: "./domains/render/xr/xr-view"
   }),
   atomicKit({
-    id: "xr-swapchain-kit", domainPath, apiName: "renderXrSwapchain", requires,
+    stateless: true, id: "xr-swapchain-kit", domainPath, apiName: "renderXrSwapchain",
     responsibility: "Evaluate xr swapchain for portable XR frame and swapchain contracts.",
     provides: ["render:xr-swapchain"], proofReferences,
     module: "./src/core-domains/render/xr/kits/xr-swapchain-kit/index.js", exportName: "createXrSwapchainKit",
     publicSubpath: "./domains/render/xr/xr-swapchain"
   }),
   atomicKit({
-    id: "xr-frame-timing-kit", domainPath, apiName: "renderXrFrameTiming", requires,
+    stateless: true, id: "xr-frame-timing-kit", domainPath, apiName: "renderXrFrameTiming",
     responsibility: "Evaluate xr frame timing for portable XR frame and swapchain contracts.",
     provides: ["render:xr-frame-timing"], proofReferences,
     module: "./src/core-domains/render/xr/kits/xr-frame-timing-kit/index.js", exportName: "createXrFrameTimingKit",
     publicSubpath: "./domains/render/xr/xr-frame-timing"
   }),
   atomicKit({
-    id: "xr-compositor-kit", domainPath, apiName: "renderXrCompositor", requires,
+    stateless: true, id: "xr-compositor-kit", domainPath, apiName: "renderXrCompositor",
     responsibility: "Evaluate xr compositor for portable XR frame and swapchain contracts.",
     provides: ["render:xr-compositor"], proofReferences,
     module: "./src/core-domains/render/xr/kits/xr-compositor-kit/index.js", exportName: "createXrCompositorKit",
     publicSubpath: "./domains/render/xr/xr-compositor"
   }),
   atomicKit({
-    id: "xr-foveation-kit", domainPath, apiName: "renderXrFoveation", requires,
+    stateless: true, id: "xr-foveation-kit", domainPath, apiName: "renderXrFoveation",
     responsibility: "Evaluate xr foveation for portable XR frame and swapchain contracts.",
     provides: ["render:xr-foveation"], proofReferences,
     module: "./src/core-domains/render/xr/kits/xr-foveation-kit/index.js", exportName: "createXrFoveationKit",
     publicSubpath: "./domains/render/xr/xr-foveation"
   }),
   atomicKit({
-    id: "xr-multiview-kit", domainPath, apiName: "renderXrMultiview", requires,
+    stateless: true, id: "xr-multiview-kit", domainPath, apiName: "renderXrMultiview",
     responsibility: "Evaluate xr multiview for portable XR frame and swapchain contracts.",
     provides: ["render:xr-multiview"], proofReferences,
     module: "./src/core-domains/render/xr/kits/xr-multiview-kit/index.js", exportName: "createXrMultiviewKit",

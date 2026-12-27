@@ -66,5 +66,18 @@ export const lightingDomainManifest = defineCoreDomainManifest(manifestShell({
       ]
     })
   ]
-}));
+}), {
+  "lighting-descriptor-kit": { methods: { getDescriptors: ["type"], removeDescriptor: ["type", "id"], setDescriptor: ["type", "id", "descriptorValue?"] } },
+  "reflection-descriptor-kit": { methods: {
+    createDescriptor: ["config?"],
+    createPolicy: ["config?"],
+    getActivePolicy: [],
+    getLastFrameReceipt: [],
+    getLastNegotiation: [],
+    getLastResult: [],
+    getReflection: ["reflectionId"],
+    getRevisions: [],
+    listReflections: [],
+  } },
+});
 export default lightingDomainManifest;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NexusEngine Guide 0.0.5</title>
+  <title>NexusEngine Guide 0.0.7</title>
   <style>
     @page { size: Letter; margin: 0.65in 0.68in; }
     :root { --ink: #172027; --muted: #59656d; --line: #ccd4d8; --soft: #f3f6f6; --teal: #176f73; --rust: #9b432c; }
@@ -52,9 +52,9 @@
       <div class="subtitle">Core architecture, composition, integration, and migration reference</div>
     </div>
     <div class="metadata">
-      <strong>Version 0.0.5</strong><br>
-      Core registry SHA-256: c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3<br>
-      Guide content SHA-256: b3764029d6dc520f9a6c27b3d10615e106012016f5383c5921f94fd6dee845ad<br><br>
+      <strong>Version 0.0.7</strong><br>
+      Core registry SHA-256: b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726<br>
+      Guide content SHA-256: 724c3c019fc3c5e1b68115bb56d58efdb59fd50ca2d45d75bb7969827984a532<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -988,6 +988,23 @@ if (!validation.ok) throw new Error(&quot;Composition is invalid&quot;);
 economies, objectives, or tuning. Applications provide that data themselves.</p>
 <h2>Apply</h2>
 <p>Apply requires the exact reviewed plan ID and explicit authorization. The controller resolves the same metadata, rejects drift, applies through the host, persists a receipt, and returns the original receipt on replay.</p>
+<h2>Named inputs in 0.0.7</h2>
+<p>A document and a JavaScript definition use the same Sequence compiler. Inspect
+<code>engine.n.sequence.discoverOperations()</code> for required ports, optional ports and
+outputs. A calculation can also run through its direct JavaScript service with
+Sequence omitted. The light below shares its intensity with any other step
+bound to the same input. A caller may override the default without changing the document.</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;Lamp&quot;, &quot;version&quot;: &quot;1&quot;, &quot;inputs&quot;: {&quot;energy&quot;: &quot;number&quot;},
+  &quot;defaults&quot;: {&quot;energy&quot;: 2},
+  &quot;steps&quot;: [{&quot;id&quot;: &quot;light&quot;, &quot;use&quot;: &quot;renderAmbientLight.evaluate&quot;,
+    &quot;bind&quot;: {&quot;intensity&quot;: &quot;input.energy&quot;, &quot;color&quot;: {&quot;value&quot;: &quot;#ff9900&quot;}}}],
+  &quot;outputs&quot;: {&quot;radiance&quot;: &quot;light.value&quot;}
+}
+</code></pre>
+<p>Use <code>event.targetId</code> in a scene action to supply the current interaction target.
+The same binding syntax supports nested fields and items. Sequence owns data and
+flow. Realtime delivers events, Schedule owns time and the installed kits own behavior.</p>
 
     </article>
 
@@ -1592,9 +1609,13 @@ npm run docs:check
 npm pack --dry-run --json
 </code></pre>
 <p>Consumer repositories must install the exact packed or committed Engine source. Local symlinks and sibling private imports invalidate clean-consumer proof.</p>
-<h2>Human Approval</h2>
-<p>After every local and hosted gate passes, present the repository identity, previous numeric branch, derived next version, exact default-branch SHA, checks, and warnings. Approval applies only to that tuple.</p>
-<p>Immediately before branch creation, refetch the remote and confirm the default branch still points to the approved SHA. Create the immutable numeric branch with a non-force exact-SHA push, then read the remote ref back and compare it byte for byte.</p>
+<h2>Candidate approval</h2>
+<p>The 0.0.7 policy derives checks from the catalog and assigns each historical
+action a current owner. Pure calculations prove immutability. Stateful services
+retain lifecycle proof. Keep hardware captures, cross-host results, hosted checks
+and installed consumer evidence tied to the same source commit. Check release
+readiness separately from regression. Freeze or promote only the exact
+candidate approved by the maintainer.</p>
 <h2>Outside This Guide Build</h2>
 <p>This documentation build does not push, publish, archive ProtoKits, mutate Google Drive, create a GitHub Release, publish npm, or create the numeric version branch. Each action has its own approval gate.</p>
 
@@ -1603,7 +1624,7 @@ npm pack --dry-run --json
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3</code></p>
+<p>Registry SHA-256: <code>b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1863,7 +1884,7 @@ npm pack --dry-run --json
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3</code></p>
+<p>Registry SHA-256: <code>b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726</code></p>
 <table>
 <thead>
 <tr>
@@ -3135,7 +3156,7 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3</code></p>
+<p>Registry SHA-256: <code>b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -8559,12 +8580,12 @@ npm pack --dry-run --json
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3</code></p>
+<p>Registry SHA-256: <code>b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726</code></p>
 <ul>
-<li>Source modules: 2133</li>
+<li>Source modules: 2132</li>
 <li>Manifest-proven public atoms: 648</li>
 <li>Manifest-owned internal modules: 1379</li>
-<li>Root contract modules: 35</li>
+<li>Root contract modules: 34</li>
 <li>Optional provider modules: 71</li>
 <li>Unreviewed modules: 0</li>
 <li>Violations: 0</li>
@@ -12536,12 +12557,6 @@ npm pack --dry-run --json
 <td><code>src/core-domains/diagnostics/kits/diagnostics-kit/index.js</code></td>
 <td><code>n:diagnostics</code></td>
 <td>manifest-proven-public-atom</td>
-<td>NexusEngine Core</td>
-</tr>
-<tr>
-<td><code>src/core-domains/document-operations.js</code></td>
-<td><code>n:composition</code></td>
-<td>manifest-infrastructure</td>
 <td>NexusEngine Core</td>
 </tr>
 <tr>

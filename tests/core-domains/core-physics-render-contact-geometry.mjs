@@ -18,14 +18,10 @@ assert.equal(manifests.length, 21);
 for (const manifest of manifests) {
   const entry = await import("nexusengine" + manifest.source.publicSubpath.slice(1));
   const api = n[manifest.apiName];
-  const before = api.getSnapshot();
   engine.installKit(entry[manifest.source.exportName]());
   assert.equal(n[manifest.apiName], api);
-  assert.throws(() => api.update({ sequence: 12 }));
-  assert.throws(() => api.loadSnapshot({ ...before, id: "foreign" }));
-  api.reset();
-  api.loadSnapshot(before);
-  assert.deepEqual(api.getSnapshot(), before);
+  assert.ok(Object.isFrozen(api));
+  for (const key of ["reset","loadSnapshot","getSnapshot","update"])assert.equal(key in api,false);
 }
 const pair = { proxyAId:"a", proxyBId:"b", colliderAId:"ca", colliderBId:"cb" };
 const hit = physics.detectNarrowPhase({

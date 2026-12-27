@@ -80,12 +80,11 @@ export function reviewTraces({cases,provider}){
 export function writeConstraintProof(workspace,report,source) {
   const {engineSha:sourceCommit,kitsSha,enginePackageSha256,native}=report;
   const artifact="native-constraints.json", path=join(workspace,artifact);
-  const inventory=readFileSync(join(source,".agent/versions/0.0.5/feature-matrix.jsonl"),"utf8")
-    .trim().split("\n").map(JSON.parse);
+  const version = JSON.parse(readFileSync(join(source,"package.json"),"utf8")).version;
+  const {nativeConstraints} = JSON.parse(readFileSync(join(source,".agent/versions",version,"qualification-policy.json"),"utf8"));
   const requirements=gates.map(id=>{
-    const req=inventory.find(r=>r.id===id);
-    assert(req&&req.checklistCode==="G"&&req.parentGroup==="n:physics/constraints");
-    return {id,acceptance:req.acceptance,result:"passed"};
+    assert(nativeConstraints[id]);
+    return {id,acceptance:nativeConstraints[id],result:"passed"};
   });
   const data=JSON.parse(readFileSync(join(workspace,"native-readback.json"),"utf8"));
   const metrics=reviewTraces(data);

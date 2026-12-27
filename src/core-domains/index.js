@@ -1,4 +1,5 @@
 export * from "./domain-manifest.js";
+export { recoverCalculationConfig } from "./manifest-kit-contract.js";
 export * from "./catalog.js";
 export * from "./actor/index.js";
 export * from "./agent/index.js";

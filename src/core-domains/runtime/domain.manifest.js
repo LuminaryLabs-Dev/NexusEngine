@@ -46,6 +46,13 @@ export const runtimeDomainManifest = defineCoreDomainManifest(manifestShell({
     scheduleKit,
     observationKit
   ]
-}));
+}), {
+  "observation-history-kit": { methods: { getFrame: ["identity"], list: ["input?"] } },
+  "realtime-runtime-kit": { methods: { getClock: [], getSurfaceCounts: [] } },
+  "runtime-lifecycle-kit": { methods: { getStatus: [] } },
+  "runtime-startup-kit": { methods: { getDescriptor: [] } },
+  "schedule-kit": { activation: ["clock"], methods: { pendingTimers: [] } },
+  "transaction-ledger-kit": { methods: { get: ["ledgerId", "operationId"], has: ["ledgerId", "operationId"], list: ["ledgerId"] } },
+});
 
 export default runtimeDomainManifest;

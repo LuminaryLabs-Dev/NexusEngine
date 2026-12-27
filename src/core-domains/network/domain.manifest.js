@@ -23,6 +23,9 @@ export const networkDomainManifest = defineCoreDomainManifest(manifestShell({
     atomicKit({ id: "multiplayer-tick-sync-kit", responsibility: "Map explicit remote timing samples onto deterministic local ticks.", domainPath: "n:network:multiplayer:tick-sync", apiName: "multiplayerTickSync", requires: ["n:network:multiplayer"], provides: ["n:network:multiplayer:tick-sync", "multiplayer:tick-sync"], module: "./src/core-domains/network/multiplayer/tick-sync/kits/multiplayer-tick-sync-kit/index.js", exportName: "createMultiplayerTickSyncKit", publicSubpath: "./domains/network/multiplayer/tick-sync", proofReferences: proof }),
     atomicKit({ id: "multiplayer-replication-kit", responsibility: "Create sequence-numbered input and snapshot envelopes and reject stale packets.", domainPath: "n:network:multiplayer:replication", apiName: "multiplayerReplication", requires: ["n:network:multiplayer"], provides: ["n:network:multiplayer:replication", "multiplayer:replication"], module: "./src/core-domains/network/multiplayer/replication/kits/multiplayer-replication-kit/index.js", exportName: "createMultiplayerReplicationKit", publicSubpath: "./domains/network/multiplayer/replication", proofReferences: proof })
   ]
-}));
+}), {
+  "multiplayer-session-kit": { methods: { createSessionRecord: ["input?"], transitionSession: ["record", "phase", "patch?"] } },
+  "multiplayer-tick-sync-kit": { methods: { createTickSyncRecord: ["input?"], remoteTickToLocalTick: ["record", "remoteTick"] } },
+});
 
 export default networkDomainManifest;

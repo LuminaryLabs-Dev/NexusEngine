@@ -2,9 +2,9 @@
 
 Core architecture, composition, integration, and migration reference
 
-Version: `0.0.5`<br>
-Core registry SHA-256: `c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3`<br>
-Guide content SHA-256: `b3764029d6dc520f9a6c27b3d10615e106012016f5383c5921f94fd6dee845ad`
+Version: `0.0.7`<br>
+Core registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726`<br>
+Guide content SHA-256: `724c3c019fc3c5e1b68115bb56d58efdb59fd50ca2d45d75bb7969827984a532`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -926,6 +926,28 @@ economies, objectives, or tuning. Applications provide that data themselves.
 
 Apply requires the exact reviewed plan ID and explicit authorization. The controller resolves the same metadata, rejects drift, applies through the host, persists a receipt, and returns the original receipt on replay.
 
+## Named inputs in 0.0.7
+
+A document and a JavaScript definition use the same Sequence compiler. Inspect
+`engine.n.sequence.discoverOperations()` for required ports, optional ports and
+outputs. A calculation can also run through its direct JavaScript service with
+Sequence omitted. The light below shares its intensity with any other step
+bound to the same input. A caller may override the default without changing the document.
+
+```json
+{
+  "id": "Lamp", "version": "1", "inputs": {"energy": "number"},
+  "defaults": {"energy": 2},
+  "steps": [{"id": "light", "use": "renderAmbientLight.evaluate",
+    "bind": {"intensity": "input.energy", "color": {"value": "#ff9900"}}}],
+  "outputs": {"radiance": "light.value"}
+}
+```
+
+Use `event.targetId` in a scene action to supply the current interaction target.
+The same binding syntax supports nested fields and items. Sequence owns data and
+flow. Realtime delivers events, Schedule owns time and the installed kits own behavior.
+
 ---
 
 <a id="mcp"></a>
@@ -1541,11 +1563,14 @@ npm pack --dry-run --json
 
 Consumer repositories must install the exact packed or committed Engine source. Local symlinks and sibling private imports invalidate clean-consumer proof.
 
-## Human Approval
+## Candidate approval
 
-After every local and hosted gate passes, present the repository identity, previous numeric branch, derived next version, exact default-branch SHA, checks, and warnings. Approval applies only to that tuple.
-
-Immediately before branch creation, refetch the remote and confirm the default branch still points to the approved SHA. Create the immutable numeric branch with a non-force exact-SHA push, then read the remote ref back and compare it byte for byte.
+The 0.0.7 policy derives checks from the catalog and assigns each historical
+action a current owner. Pure calculations prove immutability. Stateful services
+retain lifecycle proof. Keep hardware captures, cross-host results, hosted checks
+and installed consumer evidence tied to the same source commit. Check release
+readiness separately from regression. Freeze or promote only the exact
+candidate approved by the maintainer.
 
 ## Outside This Guide Build
 
@@ -1557,7 +1582,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3`
+Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1817,7 +1842,7 @@ Registry SHA-256: `c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f
 
 # Core Dependency Table
 
-Registry SHA-256: `c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3`
+Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -2081,7 +2106,7 @@ Registry SHA-256: `c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3`
+Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726`
 
 ## Domains
 
@@ -3000,12 +3025,12 @@ Registry SHA-256: `c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3`
+Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726`
 
-- Source modules: 2133
+- Source modules: 2132
 - Manifest-proven public atoms: 648
 - Manifest-owned internal modules: 1379
-- Root contract modules: 35
+- Root contract modules: 34
 - Optional provider modules: 71
 - Unreviewed modules: 0
 - Violations: 0
@@ -3672,7 +3697,6 @@ Registry SHA-256: `c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f
 | `src/core-domains/diagnostics/kits/debug-descriptor-kit/index.js` | `n:diagnostics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/diagnostics/kits/debug-draw-kit.js` | `n:diagnostics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/diagnostics/kits/diagnostics-kit/index.js` | `n:diagnostics` | manifest-proven-public-atom | NexusEngine Core |
-| `src/core-domains/document-operations.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
 | `src/core-domains/domain-kit.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
 | `src/core-domains/domain-manifest.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
 | `src/core-domains/harness/domain.manifest.js` | `n:harness` | manifest-owned-internal | NexusEngine Core |

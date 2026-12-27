@@ -268,6 +268,8 @@ export function stepParticles(state,contacts,math,paused=[],world={},integrate) 
     batch.push({p,i,e,acceleration});
   }
   const accelerated=integrate && batch.length ? integrate(batch,dt) : null;
+  if(integrate && batch.length && (!Array.isArray(accelerated)||accelerated.length!==batch.length))
+    throw Error("Particle provider returned an incomplete batch");
   for(let index=0;index<batch.length;index++) {
     const {p,i,e,acceleration}=batch[index];
     p.velocity=vec(accelerated?accelerated[index].velocity:scale(add(p.velocity,scale(acceleration,dt)),1-e.drag),"updated velocity");

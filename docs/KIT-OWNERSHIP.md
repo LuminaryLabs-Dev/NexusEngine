@@ -2,12 +2,12 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3`
+Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726`
 
-- Source modules: 2133
+- Source modules: 2132
 - Manifest-proven public atoms: 648
 - Manifest-owned internal modules: 1379
-- Root contract modules: 35
+- Root contract modules: 34
 - Optional provider modules: 71
 - Unreviewed modules: 0
 - Violations: 0
@@ -674,7 +674,6 @@ Registry SHA-256: `c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f
 | `src/core-domains/diagnostics/kits/debug-descriptor-kit/index.js` | `n:diagnostics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/diagnostics/kits/debug-draw-kit.js` | `n:diagnostics` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/diagnostics/kits/diagnostics-kit/index.js` | `n:diagnostics` | manifest-proven-public-atom | NexusEngine Core |
-| `src/core-domains/document-operations.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
 | `src/core-domains/domain-kit.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
 | `src/core-domains/domain-manifest.js` | `n:composition` | manifest-infrastructure | NexusEngine Core |
 | `src/core-domains/harness/domain.manifest.js` | `n:harness` | manifest-owned-internal | NexusEngine Core |

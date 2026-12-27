@@ -12,13 +12,12 @@ const manifests = [...r.RENDER_PIPELINE_KIT_MANIFESTS,...r.RENDER_LIGHTING_KIT_M
 assert.equal(manifests.length,28);
 for (const manifest of manifests) {
   const entry = await import("nexusengine"+manifest.source.publicSubpath.slice(1));
-  const api = n[manifest.apiName], before = api.getSnapshot();
+  const api = n[manifest.apiName];
   engine.installKit(entry[manifest.source.exportName]());
   assert.equal(n[manifest.apiName],api);
-  assert.throws(()=>api.update({}));
-  api.reset();
-  api.loadSnapshot(before);
-  assert.deepEqual(api.getSnapshot(),before);
+  assert.ok(Object.isFrozen(api));
+  for (const name of ["update","applyCommand","getSnapshot","loadSnapshot","reset"])
+    assert.equal(name in api,false);
 }
 
 const sun = createLightingDescriptor({id:"sun",direction:[0,-1,0],castsShadow:true});
@@ -91,3 +90,27 @@ assert.equal(n.renderPipelineState.compile().depth.func,"less");
 for (const [name,bad] of [["DepthState",{func:"bad"}],["StencilState",{reference:256}],
   ["RasterState",{frontFace:"reverse"}],["BlendState",{mode:"bad"}],["CullingState",{face:true}],
   ["PolygonOffset",{units:Infinity}]]) assert.throws(()=>n["render"+name].compile(bad));
+
+// A single pure light can be installed without the renderer or any mutable store.
+{
+  const manifest = manifests.find(m=>m.apiName==="renderAmbientLight");
+  const factory = (await import("nexusengine"+manifest.source.publicSubpath.slice(1)))[manifest.source.exportName];
+  const kit = factory(), engine = createEngine({kits:[kit]});
+  assert.deepEqual(kit.requires,[]);
+  assert.deepEqual(kit.resources,{});
+  const {sequence,renderAmbientLight}=engine.n;
+  const light={id:"Light",version:"1",inputs:{energy:"number"},defaults:{energy:2},
+    steps:["left","right"].map(id=>({id,use:"renderAmbientLight.evaluate",bind:{intensity:"input.energy"}})),
+    outputs:{a:"left.value",b:"right.value"}};
+  const result=await sequence.run(light);
+  assert.deepEqual(result.a,renderAmbientLight.evaluate({intensity:2}));
+  assert.deepEqual(result.a,result.b);
+  light.steps[1].bind.intensity={value:0};
+  const recorded=await sequence.run(light,{energy:3},{record:true});
+  assert.deepEqual(recorded.outputs,{a:[3,3,3],b:[0,0,0]});
+  assert.deepEqual((await sequence.reproduce(recorded.receipt)).outputs,recorded.outputs);
+  light.steps[1].bind.intensity={value:"bad"};
+  assert.equal(sequence.lint(light).ok,false);
+  light.steps[1].bind={args:{value:[{}]}};
+  assert.equal(sequence.lint(light).ok,false);
+}

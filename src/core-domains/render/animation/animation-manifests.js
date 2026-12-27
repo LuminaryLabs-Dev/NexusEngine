@@ -6,56 +6,56 @@ const proofReferences = ["tests/core-domains/core-render-motion.mjs"];
 
 export const RENDER_ANIMATION_KIT_MANIFESTS = Object.freeze([
   atomicKit({
-    id: "animation-render-state-kit", domainPath, apiName: "renderAnimationRenderState", requires,
+    stateless: true, id: "animation-render-state-kit", domainPath, apiName: "renderAnimationRenderState",
     responsibility: "Evaluate visible poses at the current sample time.",
     provides: ["n:render:animation", "render:animation-render-state"], proofReferences,
     module: "./src/core-domains/render/animation/kits/animation-render-state-kit/index.js",
     exportName: "createAnimationRenderStateKit", publicSubpath: "./domains/render/animation/animation-render-state"
   }),
   atomicKit({
-    id: "pose-upload-kit", domainPath, apiName: "renderPoseUpload", requires,
+    stateless: true, id: "pose-upload-kit", domainPath, apiName: "renderPoseUpload",
     responsibility: "Encode affine pose matrices for upload.",
     provides: ["render:pose-upload"], proofReferences,
     module: "./src/core-domains/render/animation/kits/pose-upload-kit/index.js",
     exportName: "createPoseUploadKit", publicSubpath: "./domains/render/animation/pose-upload"
   }),
   atomicKit({
-    id: "skinning-render-kit", domainPath, apiName: "renderSkinningRender", requires,
+    stateless: true, id: "skinning-render-kit", domainPath, apiName: "renderSkinningRender",
     responsibility: "Apply weighted affine skinning.",
     provides: ["render:skinning-render"], proofReferences,
     module: "./src/core-domains/render/animation/kits/skinning-render-kit/index.js",
     exportName: "createSkinningRenderKit", publicSubpath: "./domains/render/animation/skinning-render"
   }),
   atomicKit({
-    id: "skeletal-buffer-kit", domainPath, apiName: "renderSkeletalBuffer", requires,
+    stateless: true, id: "skeletal-buffer-kit", domainPath, apiName: "renderSkeletalBuffer",
     responsibility: "Build joint palettes from world and inverse bind transforms.",
     provides: ["render:skeletal-buffer"], proofReferences,
     module: "./src/core-domains/render/animation/kits/skeletal-buffer-kit/index.js",
     exportName: "createSkeletalBufferKit", publicSubpath: "./domains/render/animation/skeletal-buffer"
   }),
   atomicKit({
-    id: "morph-render-kit", domainPath, apiName: "renderMorphRender", requires,
+    stateless: true, id: "morph-render-kit", domainPath, apiName: "renderMorphRender",
     responsibility: "Apply a stack of morph targets.",
     provides: ["render:morph-render"], proofReferences,
     module: "./src/core-domains/render/animation/kits/morph-render-kit/index.js",
     exportName: "createMorphRenderKit", publicSubpath: "./domains/render/animation/morph-render"
   }),
   atomicKit({
-    id: "blend-render-kit", domainPath, apiName: "renderBlendRender", requires,
+    stateless: true, id: "blend-render-kit", domainPath, apiName: "renderBlendRender",
     responsibility: "Blend corresponding vertex positions.",
     provides: ["render:blend-render"], proofReferences,
     module: "./src/core-domains/render/animation/kits/blend-render-kit/index.js",
     exportName: "createBlendRenderKit", publicSubpath: "./domains/render/animation/blend-render"
   }),
   atomicKit({
-    id: "gpu-animation-kit", domainPath, apiName: "renderGpuAnimation", requires,
+    stateless: true, id: "gpu-animation-kit", domainPath, apiName: "renderGpuAnimation",
     responsibility: "Prepare normalized GPU joint and weight attributes.",
     provides: ["render:gpu-animation"], proofReferences,
     module: "./src/core-domains/render/animation/kits/gpu-animation-kit/index.js",
     exportName: "createGpuAnimationKit", publicSubpath: "./domains/render/animation/gpu-animation"
   }),
   atomicKit({
-    id: "animation-culling-kit", domainPath, apiName: "renderAnimationCulling", requires,
+    stateless: true, id: "animation-culling-kit", domainPath, apiName: "renderAnimationCulling",
     responsibility: "Decide animation work from view visibility.",
     provides: ["render:animation-culling"], proofReferences,
     module: "./src/core-domains/render/animation/kits/animation-culling-kit/index.js",

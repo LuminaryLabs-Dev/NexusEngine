@@ -9,5 +9,7 @@ export const inferenceDomainManifest=defineCoreDomainManifest(manifestShell({
  atomicKit({id:"inference-contract-kit",domainPath:"n:inference",apiName:"inference",responsibility:"Validate neutral inference request and result envelopes.",provides:["n:inference"],module:"./src/core-domains/inference/contract/index.js",exportName:"createInferenceContractKit",publicSubpath:"./domains/inference/contract",proofReferences:proof}),
  atomicKit({id:"inference-provider-pool-kit",domainPath:"n:inference:provider",apiName:"inferenceProvider",responsibility:"Register inference endpoints and reserve bounded instance capacity.",requires:["n:inference"],provides:["n:inference:provider"],module:"./src/core-domains/inference/provider/index.js",exportName:"createInferenceProviderPoolKit",publicSubpath:"./domains/inference/provider",proofReferences:proof})
  ]
-}));
+}), {
+  "inference-contract-kit": { methods: { normalizeDecisionResponse: ["value"] } },
+});
 export default inferenceDomainManifest;

@@ -16,6 +16,17 @@ export const interactionDomainManifest = defineCoreDomainManifest(manifestShell(
     ...RESTORED_INTERACTION_ADAPTER_KITS
   ],
   adapters: RESTORED_INTERACTION_ADAPTER_KITS.map((kit) => ({ id: kit.id, domainPath: kit.domainPath, responsibility: kit.responsibility, source: { module: kit.source.module }, environments: kit.environments, proofReferences: kit.proof.references }))
-}));
+}), {
+  "assistance-target-kit": { methods: { advance: ["command?"], attach: ["command"], complete: ["command"], nearest: ["point"], stabilize: ["command"] } },
+  "environmental-affordance-kit": { methods: { activate: ["command?"], nearby: ["point", "radius"] } },
+  "input-contract-kit": { methods: { getDescriptors: ["type"], removeDescriptor: ["type", "id"], setDescriptor: ["type", "id", "descriptorValue?"] } },
+  "interaction-kit": { methods: { routeContacts: ["transitions"], stepInteractor: ["request"], stepInteractors: ["request"] } },
+  "occupant-request-adapter-kit": { methods: { apply: ["command?"] } },
+  "request-economy-adapter-kit": { methods: { apply: ["command?"] } },
+  "request-fulfillment-kit": { methods: { advance: ["command?"], complete: ["command?"], create: ["command?"], nearestOpen: ["point", "radius"] } },
+  "request-queue-kit": { methods: { add: ["command?"], advance: ["command?"], fulfill: ["command?"], listOpen: [] } },
+  "transfer-zone-kit": { methods: { advance: ["command?"], begin: ["command?"], transfer: ["command?"], zonesAt: ["point"] } },
+  "transport-request-adapter-kit": { methods: { apply: ["command?"] } },
+});
 
 export default interactionDomainManifest;

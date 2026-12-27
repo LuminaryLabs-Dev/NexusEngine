@@ -1,5 +1,5 @@
 import { eventsFor } from "../realtime/contracts/surfaces.js";
-import { accepts, operationsFor, linkNexusDocument, parseNexusDocument, operationFingerprint, check, portName as name, ports, isOperationId, isPortType, isTypeParameter } from "../../../foundation/nexus.js";
+import { nexusInputs, nexusBinding, resolveNexusBindings, accepts, operationsFor, linkNexusDocument, parseNexusDocument, operationFingerprint, check, portName as name, ports, isOperationId, isPortType, isTypeParameter } from "../../../foundation/nexus.js";
 import { createOperationScope } from "./operation-scope.js";
 import {
   createScheduleState,
@@ -117,7 +117,7 @@ function compilePlan(def, resolve, stack, budget, location) {
       ? {
           ...provider,
           inputs: { ...provider.inputs, ...Object.fromEntries(entries(provider.optionalInputs ?? {})
-            .filter(([key]) => Object.hasOwn(step.bind ?? {}, key))) },
+            .filter(([key]) => Object.hasOwn(step.bind ?? {}, key) || Object.hasOwn(provider.defaults??{},key))) },
           outputs: { ...provider.outputs },
         }
       : structuredClone(provider);
@@ -196,31 +196,12 @@ function compilePlan(def, resolve, stack, budget, location) {
       bindings && typeof bindings === "object" && !Array.isArray(bindings) && different === undefined,
       "Wrong port count or unknown binding " + different,
     );
-    for (const [key,type] of entries(schema)) bind(bindings[key],type,key);
-    function bind(ref,type,key,depth=0) {
+    for (const [key,type] of entries(schema)) {
       location.binding=key;
-      check(depth<=32,"Binding nesting limit");
-      if(ref && typeof ref==="object" && !Array.isArray(ref) && Object.keys(ref).length===1) {
-        if(Object.hasOwn(ref,"value")) {
-          if(type!=="data")ports({[key]:type},{[key]:ref.value},budget.registry);
-          return;
-        }
-        if(Array.isArray(ref.items)&&["array","data","vector3","vector4","vector2","rotation","color","curve"].includes(type)) {
-          for(const item of ref.items) bind(item,"data",key,depth+1);
-          return;
-        }
-        if(ref.fields && typeof ref.fields==="object"&&!Array.isArray(ref.fields) &&
-          !["string","boolean","number","integer","array","handle"].includes(type)) {
-          for(const item of Object.values(ref.fields))bind(item,"data",key,depth+1);
-          return;
-        }
-        check(false,"Invalid binding "+key);
-      }
-      check(
-        typeof ref === "string" && ref.split(".").length === 2,
-        "Invalid binding " + key,
-      );
-      const [source, port] = ref.split(".");
+      nexusBinding(bindings[key], reference, type, key, budget.registry);
+    }
+    function reference(source,port,type,key) {
+      const ref = source+"."+port;
       check(
         types.has(source) &&
           Object.hasOwn(types.get(source), port) &&
@@ -318,19 +299,15 @@ export function createSequence({ resolve = () => undefined, resolveStep, engine 
     const root = compile(linked, resolve, [], { remaining: 1024, resolveStep, registry });
     // A host may override just one domain parameter. Lists are values, never
     // merged by index. Explicit operation inputs still have final precedence.
-    const scoped={...linked.context};
-    for(const [key,value] of entries(context??{})){
-      const base=scoped[key], record=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
-      Object.defineProperty(scoped,key,{enumerable:true,configurable:true,writable:true,
-        value:record(base)&&record(value)?{...base,...value}:value});
-    }
-    context=structuredClone(scoped);
+    context=structuredClone(nexusInputs(linked.context,context,true));
     if (Object.keys(context).length) root.identity.context = context;
     return { root, source: definition, identity: root.identity, context, registry,
       migrations:options.migrations??[] };
   }
   function prepare(source, options) {
     const compiled = plan(source, options);
+    if (options?.inputs !== undefined)
+      ports(compiled.root.def.inputs,nexusInputs(compiled.root.def.defaults,options.inputs),registry);
     const pinned = isOperationId(source) ? source : compiled.source;
     if (options?.lock !== undefined) {
       const expected = options.lockVersion === 1 ? priorIdentity(compiled.identity) : compiled.identity;
@@ -348,7 +325,7 @@ export function createSequence({ resolve = () => undefined, resolveStep, engine 
     lint(source, options) {
       try {
         const { root, identity } = plan(source, options);
-        if (options?.inputs !== undefined) ports(root.def.inputs, {...root.def.defaults,...options.inputs},registry);
+        if (options?.inputs !== undefined) ports(root.def.inputs, nexusInputs(root.def.defaults,options.inputs),registry);
         return { ok: true, diagnostics: [], identity: structuredClone(identity), invocations: root.cost };
       } catch (error) {
         return { ok: false, diagnostics: [{ ...error.location, message: error.message ?? String(error) }] };
@@ -542,18 +519,10 @@ function createInstance(compiled, engine, resolveCurrent) {
         if (def.pure === true) staged.set(path, { key, value });
         return value;
       }
-      if (plan!==root && def.context) settings={...settings,...def.context};
-      const data = new Map([["input", ports(def.inputs, def.defaults ? {...def.defaults,...input} : input,registry)]]);
-      function read(ref) {
-        if (typeof ref!=="string") {
-          if (ref.items) return ref.items.map(read);
-          if (ref.fields) return map(ref.fields);
-          return structuredClone(ref.value);
-        }
-        const [source, port] = ref.split(".");
-        return data.get(source)[port];
-      }
-      const map = bindings => Object.fromEntries(entries(bindings ?? {}).map(([k, v]) => [k, read(v)]));
+      if (plan!==root && def.context) settings=nexusInputs(settings,def.context,true);
+      const data = new Map([["input", ports(def.inputs,nexusInputs(def.defaults,input),registry)]]);
+      const map = bindings => resolveNexusBindings(bindings,data);
+      const read = value => map({value}).value;
       async function perform({ plan, step, repeat }, child) {
         const id = path + "/" + step.id;
         let output;

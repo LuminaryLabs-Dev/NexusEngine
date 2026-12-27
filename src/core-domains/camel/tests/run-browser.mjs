@@ -30,7 +30,8 @@ try {
   await page.goto(origin);
   const result = await page.evaluate(async () => (await import('/src/core-domains/camel/tests/browser-suite.js')).runBrowserSuite());
   // Validate the shipped example using its public-import map and actual engine operations.
-  await page.goto(`${origin}/src/core-domains/camel/examples/browser.html`);
+  // Loading the unbundled Engine graph is separate from the 15s input deadline.
+  await page.goto(`${origin}/src/core-domains/camel/examples/browser.html`, {timeout: 60000});
   await page.click('#start');
   await page.click('#input');
   await page.waitForFunction(() => document.querySelector('#output').textContent.includes('run-1-1'));

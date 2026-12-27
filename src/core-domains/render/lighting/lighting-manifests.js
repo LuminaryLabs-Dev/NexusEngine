@@ -6,84 +6,84 @@ const proofReferences = ["tests/core-domains/core-render-execution.mjs"];
 
 export const RENDER_LIGHTING_KIT_MANIFESTS = Object.freeze([
   atomicKit({
-    id: "light-binding-kit", domainPath, apiName: "renderLightBinding", requires,
+    stateless: true, id: "light-binding-kit", domainPath, apiName: "renderLightBinding",
     responsibility: "Bind diffuse Material parameters to a light set.",
     provides: ["n:render:lighting", "render:light-binding"], proofReferences,
     module: "./src/core-domains/render/lighting/kits/light-binding-kit/index.js",
     exportName: "createLightBindingKit", publicSubpath: "./domains/render/lighting/light-binding"
   }),
   atomicKit({
-    id: "directional-light-kit", domainPath, apiName: "renderDirectionalLight", requires,
+    stateless: true, id: "directional-light-kit", domainPath, apiName: "renderDirectionalLight",
     responsibility: "Sample directional irradiance.",
     provides: ["render:directional-light"], proofReferences,
     module: "./src/core-domains/render/lighting/kits/directional-light-kit/index.js",
     exportName: "createDirectionalLightKit", publicSubpath: "./domains/render/lighting/directional-light"
   }),
   atomicKit({
-    id: "point-light-kit", domainPath, apiName: "renderPointLight", requires,
+    stateless: true, id: "point-light-kit", domainPath, apiName: "renderPointLight",
     responsibility: "Sample range-limited point lighting.",
     provides: ["render:point-light"], proofReferences,
     module: "./src/core-domains/render/lighting/kits/point-light-kit/index.js",
     exportName: "createPointLightKit", publicSubpath: "./domains/render/lighting/point-light"
   }),
   atomicKit({
-    id: "spot-light-kit", domainPath, apiName: "renderSpotLight", requires,
+    stateless: true, id: "spot-light-kit", domainPath, apiName: "renderSpotLight",
     responsibility: "Sample conical spot lighting.",
     provides: ["render:spot-light"], proofReferences,
     module: "./src/core-domains/render/lighting/kits/spot-light-kit/index.js",
     exportName: "createSpotLightKit", publicSubpath: "./domains/render/lighting/spot-light"
   }),
   atomicKit({
-    id: "area-light-kit", domainPath, apiName: "renderAreaLight", requires,
+    stateless: true, id: "area-light-kit", domainPath, apiName: "renderAreaLight",
     responsibility: "Integrate rectangular emitters by quadrature.",
     provides: ["render:area-light"], proofReferences,
     module: "./src/core-domains/render/lighting/kits/area-light-kit/index.js",
     exportName: "createAreaLightKit", publicSubpath: "./domains/render/lighting/area-light"
   }),
   atomicKit({
-    id: "ambient-light-kit", domainPath, apiName: "renderAmbientLight", requires,
+    stateless: true, id: "ambient-light-kit", domainPath, apiName: "renderAmbientLight",
     responsibility: "Sample ambient irradiance.",
     provides: ["render:ambient-light"], proofReferences,
     module: "./src/core-domains/render/lighting/kits/ambient-light-kit/index.js",
     exportName: "createAmbientLightKit", publicSubpath: "./domains/render/lighting/ambient-light"
   }),
   atomicKit({
-    id: "light-cluster-kit", domainPath, apiName: "renderLightCluster", requires,
+    stateless: true, id: "light-cluster-kit", domainPath, apiName: "renderLightCluster",
     responsibility: "Partition finite lights across cluster volumes.",
     provides: ["render:light-cluster"], proofReferences,
     module: "./src/core-domains/render/lighting/kits/light-cluster-kit/index.js",
     exportName: "createLightClusterKit", publicSubpath: "./domains/render/lighting/light-cluster"
   }),
   atomicKit({
-    id: "shadow-caster-kit", domainPath, apiName: "renderShadowCaster", requires,
+    stateless: true, id: "shadow-caster-kit", domainPath, apiName: "renderShadowCaster",
     responsibility: "Select eligible shadow casters.",
     provides: ["render:shadow-caster"], proofReferences,
     module: "./src/core-domains/render/lighting/kits/shadow-caster-kit/index.js",
     exportName: "createShadowCasterKit", publicSubpath: "./domains/render/lighting/shadow-caster"
   }),
   atomicKit({
-    id: "shadow-map-kit", domainPath, apiName: "renderShadowMap", requires,
+    stateless: true, id: "shadow-map-kit", domainPath, apiName: "renderShadowMap",
     responsibility: "Compare receiver depth with a shadow texel.",
     provides: ["render:shadow-map"], proofReferences,
     module: "./src/core-domains/render/lighting/kits/shadow-map-kit/index.js",
     exportName: "createShadowMapKit", publicSubpath: "./domains/render/lighting/shadow-map"
   }),
   atomicKit({
-    id: "cascaded-shadow-kit", domainPath, apiName: "renderCascadedShadow", requires,
+    stateless: true, id: "cascaded-shadow-kit", domainPath, apiName: "renderCascadedShadow",
     responsibility: "Select a depth cascade.",
     provides: ["render:cascaded-shadow"], proofReferences,
     module: "./src/core-domains/render/lighting/kits/cascaded-shadow-kit/index.js",
     exportName: "createCascadedShadowKit", publicSubpath: "./domains/render/lighting/cascaded-shadow"
   }),
   atomicKit({
-    id: "contact-shadow-kit", domainPath, apiName: "renderContactShadow", requires,
+    stateless: true, id: "contact-shadow-kit", domainPath, apiName: "renderContactShadow",
     responsibility: "Evaluate contact visibility along a depth trace.",
     provides: ["render:contact-shadow"], proofReferences,
     module: "./src/core-domains/render/lighting/kits/contact-shadow-kit/index.js",
     exportName: "createContactShadowKit", publicSubpath: "./domains/render/lighting/contact-shadow"
   }),
   atomicKit({
-    id: "light-culling-kit", domainPath, apiName: "renderLightCulling", requires,
+    stateless: true, id: "light-culling-kit", domainPath, apiName: "renderLightCulling",
     responsibility: "Cull lights against bounding spheres.",
     provides: ["render:light-culling"], proofReferences,
     module: "./src/core-domains/render/lighting/kits/light-culling-kit/index.js",

@@ -33,8 +33,17 @@ for (const record of CORE_DOMAIN_CATALOG.kits) {
     provides: sortedUnique(record.provides)
   }, `${record.id} executable contract must equal its manifest.`);
 
-  assert.equal(kit.metadata.execution.snapshot, "required", `${record.id} must require snapshots.`);
-  assert.equal(kit.metadata.execution.reset, "required", `${record.id} must require reset.`);
+  for (const key of ["snapshot","reset"]) {
+    const expected = record.stateless ? "none" : "required";
+    assert.equal(kit.metadata.execution[key], expected, record.id + " lifecycle");
+    assert.equal(record[key].supported, !record.stateless);
+  }
+  if (record.stateless) {
+    assert.equal(kit.metadata.execution.serializableState,false);
+    assert.deepEqual(kit.resources,{});
+    assert.deepEqual(kit.events,{});
+    assert.equal(kit.initWorld,undefined);
+  }
   assert.deepEqual(
     [...kit.metadata.manifestEnvironments].sort(),
     [...record.environments].sort(),

@@ -155,35 +155,38 @@ export function createDomainKit(config = {}) {
   const domain = normalizeDomain(config.domain);
   const apiName = config.apiName ?? toCamel(domain);
   const descriptor = createDomainDescriptor(domain, { ...config, apiName });
+  const common = {
+    id: descriptor.id, domain, apiName, domainPath: config.domainPath,
+    parentDomainPath: config.parentDomainPath, apiPath: config.apiPath,
+    visibility: config.visibility ?? config.apiVisibility,
+    requires: config.requires, provides: config.provides, stability: descriptor.stability,
+    version: descriptor.version, dataTypes: config.dataTypes, operations: config.operations,
+    metadata: {
+      purpose: config.purpose ?? domain + " capability domain", capabilityDomain: true,
+      descriptor, ...cloneSerializableObject(config.metadata ?? {}),
+      contentFingerprint: contentFingerprint(config, domain, apiName)
+    }
+  };
+  if (config.stateless) {
+    const settings = cloneSerializableObject(config.config);
+    return defineDomainServiceKit({
+      ...common, stateless: true,
+      createApi({engine}) {
+        const baseApi = {descriptor, getConfig: () => clone(settings)};
+        return Object.freeze({...baseApi, ...config.createApi({engine, descriptor, baseApi})});
+      }
+    });
+  }
   const State = config.resources?.State ?? defineResource(`${domain.replaceAll("-", ".")}.state`);
   const events = normalizeEvents(domain, config.eventNames);
   const stateConfig = { ...config, domain, apiName };
 
   return defineDomainServiceKit({
-    id: config.id ?? `n-${domain}-kit`,
-    domain,
-    domainPath: config.domainPath,
-    parentDomainPath: config.parentDomainPath,
-    apiPath: config.apiPath,
-    visibility: config.visibility ?? config.apiVisibility,
-    apiName,
+    ...common,
     services: ["state", "descriptors", "config", ...(config.services ?? [])],
-    requires: config.requires ?? [],
-    provides: config.provides ?? [],
-    stability: config.stability ?? "stable-candidate",
-    version: config.version ?? "0.0.4",
     resources: { State, ...(config.resources ?? {}) },
     events: { ...events, ...(config.events ?? {}) },
-    dataTypes: config.dataTypes,
-    operations: config.operations,
     systems: config.systems ?? [],
-    metadata: {
-      purpose: config.purpose ?? `${domain} capability domain`,
-      capabilityDomain: true,
-      descriptor,
-      ...cloneSerializableObject(config.metadata ?? {}),
-      contentFingerprint: contentFingerprint(config, domain, apiName)
-    },
     initWorld({ world }) {
       world.setResource(State, createState(stateConfig));
       config.initWorld?.({ world, State, events, descriptor, config: stateConfig });

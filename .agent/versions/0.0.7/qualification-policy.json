@@ -1,0 +1,121 @@
+{
+  "version": "0.0.7",
+  "baselineCommit": "ca2a2584b3d173b245a11101ecf7abd0c8fd968b",
+  "scope": "domain-responsibilities",
+  "migration": "docs/migrations/0.0.7-responsibilities.json",
+  "inherited": 3268,
+  "nativeConstraints": {
+    "goal-kit-n-physics-constraints-cone-twist-constraint-kit-g": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+    "goal-kit-n-physics-constraints-spring-constraint-kit-g": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+    "goal-kit-n-physics-constraints-limit-constraint-kit-g": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+    "goal-kit-n-physics-constraints-motor-constraint-kit-g": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+    "goal-kit-n-physics-constraints-drive-constraint-kit-g": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence.",
+    "goal-kit-n-physics-constraints-constraint-break-kit-g": "Prove composition, provider, and dependency behavior. The result is independently inspectable and linked to evidence."
+  },
+  "minimum": {
+    "kits": 648,
+    "operations": 1490,
+    "exports": 782
+  },
+  "providers": {
+    "actual-physics-providers": {
+      "rapier": [
+        "collision",
+        "solver",
+        "query",
+        "replay",
+        "restart",
+        "failure",
+        "cleanup"
+      ],
+      "bullet": [
+        "cone-twist",
+        "spring",
+        "limit",
+        "motor",
+        "drive",
+        "break",
+        "cleanup"
+      ]
+    },
+    "actual-render-providers": {
+      "three-webgl2": [
+        "resource",
+        "shader",
+        "material",
+        "pipeline",
+        "lighting",
+        "scene",
+        "frame",
+        "capture",
+        "resize",
+        "recovery",
+        "failure",
+        "cleanup"
+      ],
+      "headless": [
+        "resource",
+        "shader",
+        "frame",
+        "capture",
+        "failure",
+        "cleanup"
+      ]
+    },
+    "native-and-cross-host": {
+      "android-xr": [
+        "openxr",
+        "tracking",
+        "input",
+        "swapchain",
+        "frame",
+        "suspend",
+        "restored",
+        "released"
+      ],
+      "pcvr": [
+        "openxr",
+        "tracking",
+        "input",
+        "swapchain",
+        "frame",
+        "suspend",
+        "restored",
+        "released"
+      ]
+    }
+  },
+  "releaseGates": [
+    "source-freeze",
+    "actual-physics-providers",
+    "actual-render-providers",
+    "composition-and-mcp",
+    "clean-package-consumer",
+    "the-open-above",
+    "documentation",
+    "hosted-checks",
+    "sensitive-data-scan",
+    "clean-candidate-history",
+    "test-change-review",
+    "release-approval",
+    "representative-performance",
+    "native-and-cross-host",
+    "rollback",
+    "particle-parity"
+  ],
+  "hosted": [
+    "NexusEngine Tests",
+    "Validate Core Object Shape",
+    "Build Android XR Package",
+    "Build PCVR Package"
+  ],
+  "performance": {
+    "frames": 120,
+    "p95Ms": 33.333333333333336,
+    "retainedBytes": 67108864
+  },
+  "particleTolerance": 0.0001,
+  "scopeExclusions": {
+    "physx": "No PhysX implementation in the pinned external kit package. Exclude this provider claim only on explicit release approval."
+  }
+}

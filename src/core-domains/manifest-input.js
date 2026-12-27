@@ -40,7 +40,7 @@ export function domainNode({ id, domainPath, parentDomainPath = null, label, res
   };
 }
 
-export function atomicKit({ id, responsibility, domainPath, apiName, requires = [], provides, module, exportName, publicSubpath, proofReferences = [], proofStatus = "proven", version = "0.0.4", status = "stable-candidate", kind = "domain-service-kit", environments = ["browser", "node", "worker"] }) {
+export function atomicKit({ id, stateless = false, responsibility, domainPath, apiName, requires = [], provides, module, exportName, publicSubpath, proofReferences = [], proofStatus = "proven", version = "0.0.4", status = "stable-candidate", kind = "domain-service-kit", environments = ["browser", "node", "worker"] }) {
   if (!["proven", "pending", "rejected"].includes(proofStatus)) {
     throw new TypeError(`${id} proofStatus must be proven, pending, or rejected.`);
   }
@@ -59,6 +59,7 @@ export function atomicKit({ id, responsibility, domainPath, apiName, requires = 
     domainPath,
     parentDomainPath: domainPath.includes(":", 2) ? domainPath.slice(0, domainPath.lastIndexOf(":")) : null,
     apiName,
+    ...(stateless && { stateless }),
     requires,
     provides,
     composes: [],
@@ -66,8 +67,8 @@ export function atomicKit({ id, responsibility, domainPath, apiName, requires = 
       key: "kit-id-and-manifest-content",
       duplicateInstall: "Return the installed API for matching content; reject changed content for the same id."
     },
-    reset: { supported: true, semantics: "Restore the configured baseline without duplicate state or systems." },
-    snapshot: { supported: true, schema: objectSchema },
+    reset: stateless ? {supported:false,semantics:"No owned state"} : { supported: true, semantics: "Restore the configured baseline without duplicate state or systems." },
+    snapshot: stateless ? {supported:false} : { supported: true, schema: objectSchema },
     environments,
     settingsSchema: objectSchema,
     source: { module, exportName, publicSubpath },

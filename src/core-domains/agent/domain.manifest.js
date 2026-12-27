@@ -27,6 +27,12 @@ export const agentDomainManifest = defineCoreDomainManifest(manifestShell({
     atomicKit({id:"agent-graph-kit",responsibility:"Maintain bounded typed graphs with atomic patches, traversal and replay.",domainPath:"n:agent:graph",apiName:"agentGraph",requires:["n:agent"],provides:["n:agent:graph"],module:"./src/core-domains/agent/graph/index.js",exportName:"createAgentGraphKit",publicSubpath:"./domains/agent/graph",proofReferences:proof}),
     atomicKit({id:"agent-goal-kit",responsibility:"Interpret Agent graphs as evidence-bound conditional goals.",domainPath:"n:agent:goal",apiName:"agentGoal",requires:["n:agent:graph"],provides:["n:agent:goal"],module:"./src/core-domains/agent/goal/index.js",exportName:"createAgentGoalKit",publicSubpath:"./domains/agent/goal",proofReferences:proof}),
     atomicKit({id:"agent-goal-loop-kit",responsibility:"Optionally follow goal graphs through existing model-neutral loop ports.",domainPath:"n:agent:loop",apiName:"agentGoalLoop",requires:["n:agent:goal"],provides:["agent:goal-loop"],module:"./src/core-domains/agent/loop/kits/goal-graph-loop-kit/index.js",exportName:"createAgentGoalLoopKit",publicSubpath:"./domains/agent/loop/goal-graph",proofReferences:proof}),atomicKit({id:"agent-decision-kit",responsibility:"Validate and retain versioned typed judgments bound to Agent proposals and evidence.",domainPath:"n:agent:decision",apiName:"decision",requires:["n:agent"],provides:["n:agent:decision"],module:"./src/core-domains/agent/decision/index.js",exportName:"createAgentDecisionKit",publicSubpath:"./domains/agent/decision",proofReferences:proof}),atomicKit({ id: "agent-cycle-kit", responsibility: "Record observations, action proposals, decision cycles, and execution receipts.", domainPath: "n:agent", apiName: "agent", provides: ["n:agent", "agent:observation", "agent:proposal", "agent:execution-receipt"], module: "./src/core-domains/agent/kits/agent-kit/index.js", exportName: "createAgentKit", publicSubpath: "./domains/agent/cycle", proofReferences: proof })]
-}));
+}), {
+  "agent-cycle-kit": { methods: { executionDiagnostics: [], getActionProposals: [], getAgents: [], observe: ["agentId", "observation?"] } },
+  "agent-decision-kit": { methods: { read: ["id"], validateJudgment: ["request", "input?"] } },
+  "agent-goal-kit": { methods: { map: ["id", "options?"] } },
+  "agent-graph-kit": { methods: { apply: ["id", "patch"], create: ["input"], read: ["id"], traverse: ["id", "start", "options?"] } },
+  "agent-worker-kit": { methods: { create: ["input"], read: ["id"], transition: ["id", "status", "options?"] } },
+});
 
 export default agentDomainManifest;

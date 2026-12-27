@@ -288,5 +288,16 @@ export const materialDomainManifest = defineCoreDomainManifest(manifestShell({
       ]
     })
   ]
-}));
+}), {
+  "material-binding-kit": { methods: { get: ["recordId"], has: ["recordId"], list: [], normalize: ["input?"], register: ["command?"] } },
+  "material-cache-kit": { methods: { get: ["recordId"], has: ["recordId"], list: [], normalize: ["input?"], register: ["command?"] } },
+  "material-contract-kit": { methods: { listBindingKinds: [], listParameterTypes: [], listTextureViewTypes: [] } },
+  "material-descriptor-kit": { methods: { getDescriptors: ["type"], removeDescriptor: ["type", "id"], setDescriptor: ["type", "id", "descriptorValue?"] } },
+  "material-instance-kit": { methods: { get: ["recordId"], has: ["recordId"], list: [], normalize: ["input?"], register: ["command?"], resolve: ["instanceId"], resolveSelection: ["selection?"] } },
+  "material-parameter-kit": { methods: { get: ["recordId"], has: ["recordId"], list: [], normalize: ["input?"], register: ["command?"] } },
+  "material-validation-kit": { methods: { get: ["validationId"], list: [], normalize: ["input?"], validate: ["command?"] } },
+  "material-variant-kit": { methods: { get: ["recordId"], has: ["recordId"], list: [], normalize: ["input?"], register: ["command?"], resolve: ["materialVariantId"] } },
+  "sampler-binding-kit": { methods: { get: ["recordId"], has: ["recordId"], list: [], normalize: ["input?"], register: ["command?"] } },
+  "texture-binding-kit": { methods: { get: ["recordId"], has: ["recordId"], list: [], normalize: ["input?"], register: ["command?"] } },
+});
 export default materialDomainManifest;

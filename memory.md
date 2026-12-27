@@ -223,15 +223,10 @@ blindly reverse-imported.
 
 ## Branch Policy
 
-- `origin/0.0.4` is the frozen released snapshot and must not move.
-- `main` is the mutable default development line for the `0.0.5` candidate.
-- After the exact approved release commit passes every Engine, provider,
-  consumer, documentation, and hosted gate on `main`, create immutable numeric
-  branch `origin/0.0.5` at the same SHA after separate exact-SHA approval.
-- After that freeze, `main` remains available for progress toward `0.0.6` and
-  The Open Above continuously validates its exact lock-resolved SHA.
-- Historical numeric branches are immutable. No force update, repair merge,
-  deletion, or automatic publication is allowed.
+- Develop the 0.0.7 candidate on its existing branch. Preserve main and previous version branches.
+- Keep direct services independent of Sequence. Domain manifests own named ports. Calculation kits only own configuration.
+- The active qualification policy derives scope from the current catalog. Retain archived matrices as history.
+- Freeze, push and publication require separate authorization against an exact qualified candidate.
 
 ## Rendering ownership migration (2026-10-18)
 

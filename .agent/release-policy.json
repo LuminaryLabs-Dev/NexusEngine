@@ -5,6 +5,12 @@
   "versionBranchPattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
   "increment": "patch",
   "immutableVersionBranches": true,
+  "candidate": {
+    "branch": "0.0.7",
+    "policy": ".agent/versions/0.0.7/qualification-policy.json",
+    "frozen": false,
+    "promotionRequiresApproval": true
+  },
   "versionSources": [
     {
       "path": "package.json",

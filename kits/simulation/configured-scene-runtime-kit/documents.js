@@ -1,4 +1,4 @@
-import { parseNexusDocument } from "nexusengine/domains/runtime/sequence";
+import { parseNexusDocument, nexusReference } from "nexusengine/domains/runtime/sequence";
 
 const limit = 16_000_000;
 function relative(ref) {
@@ -27,16 +27,8 @@ async function locationReader(source) {
   }
   const fs = await import("node:fs/promises"), path = await import("node:path");
   const root = await fs.realpath(source), directory = path.dirname(root);
-  return async (ref, companion = false) => {
-    // Only a local root may opt into a sibling presentation. Resolve the
-    // real path under exactly the same directory boundary as linked assets.
-    if (companion) {
-      if (!root.endsWith(".nexus")) return null;
-      const adjacent = root.slice(0,-6)+".play.json";
-      try { ref = await fs.realpath(adjacent); }
-      catch (error) { if (error.code==="ENOENT") return null; throw error; }
-    }
-    const name = companion ? ref : ref == null ? root : await fs.realpath(path.resolve(directory, relative(ref)));
+  return async ref => {
+    const name = ref == null ? root : await fs.realpath(path.resolve(directory, relative(ref)));
     if (path.relative(directory, name).split(path.sep)[0] === "..") throw Error("Reference outside document directory");
     const stat = await fs.stat(name);
     if (!stat.isFile() || stat.size > limit) throw Error("Invalid resource " + name);
@@ -65,9 +57,7 @@ export async function readBundle(source, options, host) {
   const read = source instanceof URL || (typeof source === "string" && !source.trimStart().startsWith("{"))
     ? await locationReader(source) : null;
   const root = parseNexusDocument(read ? await read(null) : source);
-  const local = read && !(source instanceof URL && /^https?:$/.test(source.protocol));
-  const profile = options.presentation ?? (local ? JSON.parse(await read(null,true)) : null);
-  const document = withPresentation(root, profile);
+  const document = withPresentation(root, options.presentation);
   const documents = new Map(), assets = new Map(), uses = new Set(), pending = new Set();
   let count = 0, bytes = 0;
   async function resolve(entry, isDoc) {
@@ -76,11 +66,8 @@ export async function readBundle(source, options, host) {
     const table = isDoc ? documents : assets;
     if (pending.has(ref) && isDoc) throw Error("Circular document reference " + ref);
     if (table.has(ref)) return;
-    const values = isDoc ? options.documents : options.assets;
-    const loader = isDoc ? options.resolveDocument : options.resolveAsset;
-    let data = (values instanceof Map ? values.get(ref) : values && Object.hasOwn(values,ref) ? values[ref] : undefined)
-      ?? await loader?.(ref) ?? host.n.asset?.getValue(ref);
-    if (data == null && read) data = JSON.parse(await read(ref));
+    let data = await nexusReference(isDoc?"document":"asset",ref,options,host);
+    if (data == null && read) data = isDoc ? await read(ref) : JSON.parse(await read(ref));
     if (data == null) throw Error("Missing " + (isDoc ? "document " : "asset ") + ref);
     const value = isDoc ? parseNexusDocument(data) : structuredClone(data);
     if ((bytes += JSON.stringify(value).length) > limit || ++count > 1024) throw Error("Linked data budget exceeded");

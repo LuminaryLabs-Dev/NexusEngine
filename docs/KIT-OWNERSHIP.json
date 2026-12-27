@@ -4,8 +4,8 @@
     "manifestOwnedInternalModules": 1379,
     "manifestProvenPublicAtoms": 648,
     "optionalProviderModules": 71,
-    "rootContractModules": 35,
-    "sourceModules": 2133,
+    "rootContractModules": 34,
+    "sourceModules": 2132,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -16180,24 +16180,6 @@
       "owner": "n:composition",
       "ownershipBasis": "catalog-infrastructure",
       "packageEntrypoints": [],
-      "path": "src/core-domains/document-operations.js",
-      "productOrGenreSpecific": null,
-      "proof": null,
-      "publicExports": [
-        "documentMethods"
-      ],
-      "responsibility": null,
-      "reviewStatus": "manifest-infrastructure"
-    },
-    {
-      "atomic": null,
-      "currentConsumers": [],
-      "destination": "NexusEngine Core",
-      "fullyReusable": null,
-      "idempotency": null,
-      "owner": "n:composition",
-      "ownershipBasis": "catalog-infrastructure",
-      "packageEntrypoints": [],
       "path": "src/core-domains/domain-kit.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -16445,7 +16427,8 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "*"
+        "*",
+        "recoverCalculationConfig"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-infrastructure"
@@ -18293,7 +18276,8 @@
       "publicExports": [
         "applyManifestKitContract",
         "getManifestKitContract",
-        "migrateSnapshotCatalog"
+        "migrateSnapshotCatalog",
+        "recoverCalculationConfig"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-infrastructure"
@@ -35764,7 +35748,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "createPureOperationKit"
+        "defineCalculation"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-infrastructure"
@@ -51072,7 +51056,10 @@
         "SEQUENCE_CORE_KIT_VERSION",
         "createSequence",
         "createSequenceKit",
-        "parseNexusDocument"
+        "nexusInputs",
+        "nexusReference",
+        "parseNexusDocument",
+        "resolveNexusBindings"
       ],
       "responsibility": "Lint and execute typed compositions with optional recording and verified replay.",
       "reviewStatus": "manifest-proven-public-atom"
@@ -59125,11 +59112,15 @@
         "isPortType",
         "isTypeParameter",
         "linkNexusDocument",
+        "nexusBinding",
+        "nexusInputs",
+        "nexusReference",
         "operationFingerprint",
         "operationsFor",
         "parseNexusDocument",
         "portName",
-        "ports"
+        "ports",
+        "resolveNexusBindings"
       ],
       "responsibility": null,
       "reviewStatus": "root-contract"
@@ -59384,7 +59375,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3",
+  "registrySha256": "b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

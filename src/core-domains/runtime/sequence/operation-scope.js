@@ -52,13 +52,18 @@ export function createOperationScope(engine, signal, context, saved, trace) {
     branch.throwIfAborted();
     if (handles.has(id)) throw Error("An operation can own only one pending handle");
     let subscription;
+    function cleanup() {
+      const resource = subscription;
+      subscription = undefined;
+      resource?.cancel?.();
+    }
     const item = { listeners: new Set() };
     function finish(state, value, error) {
       if (item.terminal) return;
       item.terminal = { order: ++order, status: state, value };
       branch.removeEventListener("abort", stop);
       item.error = error;
-      try { subscription?.cancel?.(); }
+      try { cleanup(); }
       catch (e) { item.error = e; item.terminal.status = "failed"; }
       status(item.terminal.status);
       for (const listener of [...item.listeners]) listener(item);
@@ -77,7 +82,7 @@ export function createOperationScope(engine, signal, context, saved, trace) {
         if (branch !== signal) branch.addEventListener("abort", stop, { once: true });
         subscription = subscribe(value => finish("completed", value),
           error => finish("failed", null, error), prior?.state);
-        if (item.terminal) subscription?.cancel?.();
+        if (item.terminal) cleanup();
       } catch (error) {
         finish("failed", null, error);
         throw error;

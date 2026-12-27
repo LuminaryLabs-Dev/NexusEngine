@@ -12,14 +12,22 @@ function error(e){output.value="Unavailable";status.textContent=e.message;consol
 async function main(){
   const source=new URL(custom||"./"+select.value+".nexus",location.href);
   const computeProvider=query.get("compute")==="gpu"?createParticleComputeProvider():null;
-  const session=await createEngine().open(source,{computeProvider,onError:error});
+  if (query.get("compute")==="gpu" && !computeProvider) throw Error("Requested GPU particle provider unavailable");
+  let session,view;
+  try {
+    session=await createEngine().open(source,{computeProvider,onError:error});
+    if(session.scene)view=createSceneView(session);
+  } catch(e) {
+    session?.dispose();
+    computeProvider?.dispose();
+    throw e;
+  }
   const {document:doc,engine:{n},scene}=session;
   if(custom)select.replaceWith(Object.assign(document.createElement("b"),{textContent:doc.id}));
   if(!scene){
     status.textContent=doc.id+" · "+Object.keys(session.outputs).join(", ");
-    output.value="Ready";play.disabled=slider.disabled=true;return;
+    output.value="Ready";play.disabled=slider.disabled=true;session.dispose();return;
   }
-  const view=createSceneView(session);
   const dt=Math.min(.05,n.particleSystem?.tickSeconds??1/60);
   const size=doc.playback?.ticks??session.outputs.frames?.length??Math.round((Object.values(scene.animations??{})[0]?.duration??2)/dt);
   const interactive=!!(n.sceneRuntime.playerId||doc.display||doc.playback?.background),keys=new Set();

@@ -53,6 +53,9 @@ export const computeDomainManifest = defineCoreDomainManifest(manifestShell({
     { id:"worker-compute-provider", domainPath:"n:compute:host:execution:cpu:javascript", responsibility:"Execute portable Compute requests off the main thread through a Worker message contract.", source:{ module:"./src/core-domains/compute/host/execution/cpu/javascript/index.js", exportName:"createWorkerComputeProvider" }, environments:["browser","worker"], proofReferences:proof },
     { id:"wasm-compute-provider", domainPath:"n:compute:host:execution:cpu:wasm", responsibility:"Execute portable Compute nodes through WebAssembly exports with optional SIMD/thread capabilities.", source:{ module:"./src/core-domains/compute/host/execution/cpu/wasm/index.js", exportName:"createWasmComputeProvider" }, environments:["browser","node","worker"], proofReferences:proof }
   ]
-}));
+}), {
+  "compute-graph-kit": { activation: ["compute"], methods: { getExecutionPlan: ["id"], getGraph: ["id"], getKernel: ["id"], listGraphs: [], listKernels: [] } },
+  "model-registry-kit": { methods: { getModels: [] } },
+});
 
 export default computeDomainManifest;

@@ -64,6 +64,3153 @@
       "outputs": {
         "event": "rising.result"
       }
+    },
+    {
+      "id": "River",
+      "version": "1",
+      "steps": [
+        {
+          "id": "block",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "box",
+                "width": 1,
+                "height": 1,
+                "depth": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "post",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "cylinder",
+                "radius": 0.5,
+                "height": 1,
+                "segments": 16
+              }
+            }
+          }
+        },
+        {
+          "id": "gem",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "sphere",
+                "radius": 0.5,
+                "segments": 16,
+                "rings": 8
+              }
+            }
+          }
+        },
+        {
+          "id": "hexagon",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "cylinder",
+                "radius": 0.5,
+                "height": 1,
+                "segments": 7
+              }
+            }
+          }
+        },
+        {
+          "id": "ring",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "torus",
+                "radius": 0.45,
+                "minorRadius": 0.05,
+                "rings": 8,
+                "segments": 36
+              }
+            }
+          }
+        },
+        {
+          "id": "stone",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.075,
+                  0.101,
+                  0.16,
+                  1
+                ],
+                "metallic": 0.1,
+                "roughness": 0.62,
+                "emissive": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "slate",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.13,
+                  0.18,
+                  0.24,
+                  1
+                ],
+                "metallic": 0.1,
+                "roughness": 0.62,
+                "emissive": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.8,
+                  0.34,
+                  0.047,
+                  1
+                ],
+                "metallic": 0.73,
+                "roughness": 0.28,
+                "emissive": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "steel",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.26,
+                  0.34,
+                  0.45,
+                  1
+                ],
+                "metallic": 0.83,
+                "roughness": 0.27,
+                "emissive": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "ice",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.016,
+                  0.74,
+                  0.73,
+                  1
+                ],
+                "metallic": 0.24,
+                "roughness": 0.32,
+                "emissive": [
+                  0.02,
+                  0.35,
+                  0.38
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "amber",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  1,
+                  0.32,
+                  0.016,
+                  1
+                ],
+                "metallic": 0.12,
+                "roughness": 0.37,
+                "emissive": [
+                  1,
+                  0.19,
+                  0.001
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "dark",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.013,
+                  0.022,
+                  0.048,
+                  1
+                ],
+                "metallic": 0.1,
+                "roughness": 0.62,
+                "emissive": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "water",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.01,
+                  0.21,
+                  0.29,
+                  1
+                ],
+                "metallic": 0.43,
+                "roughness": 0.21,
+                "emissive": [
+                  0,
+                  0.045,
+                  0.07
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "moss",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.12,
+                  0.34,
+                  0.27,
+                  1
+                ],
+                "metallic": 0.1,
+                "roughness": 0.62,
+                "emissive": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "wood",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.45,
+                  0.22,
+                  0.08,
+                  1
+                ],
+                "metallic": 0.1,
+                "roughness": 0.62,
+                "emissive": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "clay",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.34,
+                  0.19,
+                  0.085,
+                  1
+                ],
+                "metallic": 0.1,
+                "roughness": 0.62,
+                "emissive": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "build",
+          "use": "scene.compose",
+          "bind": {
+            "nodes": {
+              "value": [
+                {
+                  "id": "water",
+                  "name": "water",
+                  "meshId": "block",
+                  "materials": [
+                    "water"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      -0.35,
+                      0
+                    ],
+                    "scale": [
+                      10.4,
+                      0.16,
+                      5.8
+                    ]
+                  }
+                },
+                {
+                  "id": "foam0",
+                  "name": "foam0",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      4.88,
+                      -0.256,
+                      0.0
+                    ],
+                    "scale": [
+                      0.1,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam1",
+                  "name": "foam1",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      4.469,
+                      -0.256,
+                      1.2210369789762339
+                    ],
+                    "scale": [
+                      0.3687058461929109,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam2",
+                  "name": "foam2",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      4.058,
+                      -0.256,
+                      0.29427667493319837
+                    ],
+                    "scale": [
+                      0.5195610438654634,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam3",
+                  "name": "foam3",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      3.6470000000000002,
+                      -0.256,
+                      -1.1501146703968923
+                    ],
+                    "scale": [
+                      0.4864026005473945,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam4",
+                  "name": "foam4",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      3.2359999999999998,
+                      -0.256,
+                      -0.5714606806789215
+                    ],
+                    "scale": [
+                      0.2837733485005468,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam5",
+                  "name": "foam5",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.825,
+                      -0.256,
+                      1.0123894811841518
+                    ],
+                    "scale": [
+                      0.19945633933286938,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam6",
+                  "name": "foam6",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.414,
+                      -0.256,
+                      0.8154521530010855
+                    ],
+                    "scale": [
+                      0.43906585940326415,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam7",
+                  "name": "foam7",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.003,
+                      -0.256,
+                      -0.8158609957377275
+                    ],
+                    "scale": [
+                      0.5299658073227808,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam8",
+                  "name": "foam8",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.592,
+                      -0.256,
+                      -1.0120791718115119
+                    ],
+                    "scale": [
+                      0.4322887296490745,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam9",
+                  "name": "foam9",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.181,
+                      -0.256,
+                      0.5719443096930902
+                    ],
+                    "scale": [
+                      0.18887443471722504,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam10",
+                  "name": "foam10",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.7700000000000005,
+                      -0.256,
+                      1.14992091829536
+                    ],
+                    "scale": [
+                      0.29351895172566556,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam11",
+                  "name": "foam11",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.359,
+                      -0.256,
+                      -0.2948069992769782
+                    ],
+                    "scale": [
+                      0.49103761629340825,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam12",
+                  "name": "foam12",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.0519999999999996,
+                      -0.256,
+                      -1.2209710379788787
+                    ],
+                    "scale": [
+                      0.5170526186633869,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam13",
+                  "name": "foam13",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.4630000000000001,
+                      -0.256,
+                      0.0005462164893704455
+                    ],
+                    "scale": [
+                      0.3601541404635836,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam14",
+                  "name": "foam14",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.8739999999999997,
+                      -0.256,
+                      1.2211026791781658
+                    ],
+                    "scale": [
+                      0.11084432701177402,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam15",
+                  "name": "foam15",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -1.2850000000000001,
+                      -0.256,
+                      0.2937462925563868
+                    ],
+                    "scale": [
+                      0.3770866234204736,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam16",
+                  "name": "foam16",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -1.6959999999999997,
+                      -0.256,
+                      -1.1503081956892829
+                    ],
+                    "scale": [
+                      0.5218025789285914,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam17",
+                  "name": "foam17",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.1069999999999993,
+                      -0.256,
+                      -0.5709769389694628
+                    ],
+                    "scale": [
+                      0.48152178732981366,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam18",
+                  "name": "foam18",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.518,
+                      -0.256,
+                      1.0126995909078378
+                    ],
+                    "scale": [
+                      0.27391084382513026,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam19",
+                  "name": "foam19",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.9289999999999994,
+                      -0.256,
+                      0.8150431494526482
+                    ],
+                    "scale": [
+                      0.20997497802663706,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam20",
+                  "name": "foam20",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3.339999999999999,
+                      -0.256,
+                      -0.81626967758195
+                    ],
+                    "scale": [
+                      0.4456273034171969,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam21",
+                  "name": "foam21",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3.7510000000000003,
+                      -0.256,
+                      -1.0117686628511142
+                    ],
+                    "scale": [
+                      0.5296922985313014,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam22",
+                  "name": "foam22",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -4.162,
+                      -0.256,
+                      0.5724278259165952
+                    ],
+                    "scale": [
+                      0.42530022520573363,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "foam23",
+                  "name": "foam23",
+                  "meshId": "block",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -4.5729999999999995,
+                      -0.256,
+                      1.1497269394228946
+                    ],
+                    "scale": [
+                      0.17823599551483232,
+                      0.011,
+                      0.019
+                    ]
+                  }
+                },
+                {
+                  "id": "far0",
+                  "name": "far0",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -4.54,
+                      -0.13999999999999999,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.26,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  }
+                },
+                {
+                  "id": "grassfar0",
+                  "name": "grassfar0",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -4.54,
+                      0.5,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  }
+                },
+                {
+                  "id": "far1",
+                  "name": "far1",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3.71,
+                      -0.2120439665610902,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.1159120668778195,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.295520207,
+                      0.0,
+                      0.955336489
+                    ]
+                  }
+                },
+                {
+                  "id": "grassfar1",
+                  "name": "grassfar1",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3.71,
+                      0.35591206687781957,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.295520207,
+                      0.0,
+                      0.955336489
+                    ]
+                  }
+                },
+                {
+                  "id": "far2",
+                  "name": "far2",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.88,
+                      -0.2798806343056327,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      0.9802387313887346,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.564642473,
+                      0.0,
+                      0.825335615
+                    ]
+                  }
+                },
+                {
+                  "id": "grassfar2",
+                  "name": "grassfar2",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.88,
+                      0.22023873138873457,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.564642473,
+                      0.0,
+                      0.825335615
+                    ]
+                  }
+                },
+                {
+                  "id": "far3",
+                  "name": "far3",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.0500000000000003,
+                      -0.2038750711592387,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.1322498576815225,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.78332691,
+                      0.0,
+                      0.621609968
+                    ]
+                  }
+                },
+                {
+                  "id": "grassfar3",
+                  "name": "grassfar3",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.0500000000000003,
+                      0.3722498576815226,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.78332691,
+                      0.0,
+                      0.621609968
+                    ]
+                  }
+                },
+                {
+                  "id": "far4",
+                  "name": "far4",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -1.2200000000000002,
+                      -0.1404770556869265,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.259045888626147,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.932039086,
+                      0.0,
+                      0.362357754
+                    ]
+                  }
+                },
+                {
+                  "id": "grassfar4",
+                  "name": "grassfar4",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -1.2200000000000002,
+                      0.49904588862614696,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.932039086,
+                      0.0,
+                      0.362357754
+                    ]
+                  }
+                },
+                {
+                  "id": "far5",
+                  "name": "far5",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.39000000000000057,
+                      -0.22018500236660293,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.099629995266794,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.997494987,
+                      0.0,
+                      0.070737202
+                    ]
+                  }
+                },
+                {
+                  "id": "grassfar5",
+                  "name": "grassfar5",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.39000000000000057,
+                      0.3396299952667941,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.997494987,
+                      0.0,
+                      0.070737202
+                    ]
+                  }
+                },
+                {
+                  "id": "far6",
+                  "name": "far6",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.4399999999999995,
+                      -0.2789281499055889,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      0.9821437001888222,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.973847631,
+                      0.0,
+                      -0.227202095
+                    ]
+                  }
+                },
+                {
+                  "id": "grassfar6",
+                  "name": "grassfar6",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.4399999999999995,
+                      0.22214370018882226,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.973847631,
+                      0.0,
+                      -0.227202095
+                    ]
+                  }
+                },
+                {
+                  "id": "far7",
+                  "name": "far7",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.2699999999999996,
+                      -0.19578965953268734,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.1484206809346253,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.863209367,
+                      0.0,
+                      -0.504846105
+                    ]
+                  }
+                },
+                {
+                  "id": "grassfar7",
+                  "name": "grassfar7",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.2699999999999996,
+                      0.3884206809346253,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.863209367,
+                      0.0,
+                      -0.504846105
+                    ]
+                  }
+                },
+                {
+                  "id": "far8",
+                  "name": "far8",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.0999999999999996,
+                      -0.14190172040117952,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.256196559197641,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.675463181,
+                      0.0,
+                      -0.737393716
+                    ]
+                  }
+                },
+                {
+                  "id": "grassfar8",
+                  "name": "grassfar8",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.0999999999999996,
+                      0.49619655919764094,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.675463181,
+                      0.0,
+                      -0.737393716
+                    ]
+                  }
+                },
+                {
+                  "id": "far9",
+                  "name": "far9",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.9299999999999997,
+                      -0.2281872149349629,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.0836255701300743,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.42737988,
+                      0.0,
+                      -0.904072142
+                    ]
+                  }
+                },
+                {
+                  "id": "grassfar9",
+                  "name": "grassfar9",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.9299999999999997,
+                      0.32362557013007415,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.42737988,
+                      0.0,
+                      -0.904072142
+                    ]
+                  }
+                },
+                {
+                  "id": "far10",
+                  "name": "far10",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      3.759999999999999,
+                      -0.27703616362263694,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      0.9859276727547261,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.141120008,
+                      0.0,
+                      -0.989992497
+                    ]
+                  }
+                },
+                {
+                  "id": "grassfar10",
+                  "name": "grassfar10",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      3.759999999999999,
+                      0.22592767275472614,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.141120008,
+                      0.0,
+                      -0.989992497
+                    ]
+                  }
+                },
+                {
+                  "id": "far11",
+                  "name": "far11",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      4.589999999999999,
+                      -0.18789793715565295,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.1642041256886941,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.157745694,
+                      0.0,
+                      -0.98747977
+                    ]
+                  }
+                },
+                {
+                  "id": "grassfar11",
+                  "name": "grassfar11",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      4.589999999999999,
+                      0.40420412568869407,
+                      -2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.157745694,
+                      0.0,
+                      -0.98747977
+                    ]
+                  }
+                },
+                {
+                  "id": "near0",
+                  "name": "near0",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -4.54,
+                      -0.13999999999999999,
+                      2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.26,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  }
+                },
+                {
+                  "id": "grassnear0",
+                  "name": "grassnear0",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -4.54,
+                      0.5,
+                      2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  }
+                },
+                {
+                  "id": "near1",
+                  "name": "near1",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3.71,
+                      -0.2120439665610902,
+                      2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.1159120668778195,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.295520207,
+                      0.0,
+                      0.955336489
+                    ]
+                  }
+                },
+                {
+                  "id": "grassnear1",
+                  "name": "grassnear1",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3.71,
+                      0.35591206687781957,
+                      2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.295520207,
+                      0.0,
+                      0.955336489
+                    ]
+                  }
+                },
+                {
+                  "id": "near2",
+                  "name": "near2",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.88,
+                      -0.2798806343056327,
+                      2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      0.9802387313887346,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.564642473,
+                      0.0,
+                      0.825335615
+                    ]
+                  }
+                },
+                {
+                  "id": "grassnear2",
+                  "name": "grassnear2",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.88,
+                      0.22023873138873457,
+                      2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.564642473,
+                      0.0,
+                      0.825335615
+                    ]
+                  }
+                },
+                {
+                  "id": "near3",
+                  "name": "near3",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.0500000000000003,
+                      -0.2038750711592387,
+                      2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.1322498576815225,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.78332691,
+                      0.0,
+                      0.621609968
+                    ]
+                  }
+                },
+                {
+                  "id": "grassnear3",
+                  "name": "grassnear3",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.0500000000000003,
+                      0.3722498576815226,
+                      2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.78332691,
+                      0.0,
+                      0.621609968
+                    ]
+                  }
+                },
+                {
+                  "id": "near4",
+                  "name": "near4",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -1.2200000000000002,
+                      -0.1404770556869265,
+                      2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.259045888626147,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.932039086,
+                      0.0,
+                      0.362357754
+                    ]
+                  }
+                },
+                {
+                  "id": "grassnear4",
+                  "name": "grassnear4",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -1.2200000000000002,
+                      0.49904588862614696,
+                      2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.932039086,
+                      0.0,
+                      0.362357754
+                    ]
+                  }
+                },
+                {
+                  "id": "near5",
+                  "name": "near5",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.39000000000000057,
+                      -0.22018500236660293,
+                      2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.099629995266794,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.997494987,
+                      0.0,
+                      0.070737202
+                    ]
+                  }
+                },
+                {
+                  "id": "grassnear5",
+                  "name": "grassnear5",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.39000000000000057,
+                      0.3396299952667941,
+                      2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.997494987,
+                      0.0,
+                      0.070737202
+                    ]
+                  }
+                },
+                {
+                  "id": "near6",
+                  "name": "near6",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.4399999999999995,
+                      -0.2789281499055889,
+                      2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      0.9821437001888222,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.973847631,
+                      0.0,
+                      -0.227202095
+                    ]
+                  }
+                },
+                {
+                  "id": "grassnear6",
+                  "name": "grassnear6",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.4399999999999995,
+                      0.22214370018882226,
+                      2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.973847631,
+                      0.0,
+                      -0.227202095
+                    ]
+                  }
+                },
+                {
+                  "id": "near7",
+                  "name": "near7",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.2699999999999996,
+                      -0.19578965953268734,
+                      2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.1484206809346253,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.863209367,
+                      0.0,
+                      -0.504846105
+                    ]
+                  }
+                },
+                {
+                  "id": "grassnear7",
+                  "name": "grassnear7",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.2699999999999996,
+                      0.3884206809346253,
+                      2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.863209367,
+                      0.0,
+                      -0.504846105
+                    ]
+                  }
+                },
+                {
+                  "id": "near8",
+                  "name": "near8",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.0999999999999996,
+                      -0.14190172040117952,
+                      2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.256196559197641,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.675463181,
+                      0.0,
+                      -0.737393716
+                    ]
+                  }
+                },
+                {
+                  "id": "grassnear8",
+                  "name": "grassnear8",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.0999999999999996,
+                      0.49619655919764094,
+                      2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.675463181,
+                      0.0,
+                      -0.737393716
+                    ]
+                  }
+                },
+                {
+                  "id": "near9",
+                  "name": "near9",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.9299999999999997,
+                      -0.2281872149349629,
+                      2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.0836255701300743,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.42737988,
+                      0.0,
+                      -0.904072142
+                    ]
+                  }
+                },
+                {
+                  "id": "grassnear9",
+                  "name": "grassnear9",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.9299999999999997,
+                      0.32362557013007415,
+                      2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.42737988,
+                      0.0,
+                      -0.904072142
+                    ]
+                  }
+                },
+                {
+                  "id": "near10",
+                  "name": "near10",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      3.759999999999999,
+                      -0.27703616362263694,
+                      2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      0.9859276727547261,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.141120008,
+                      0.0,
+                      -0.989992497
+                    ]
+                  }
+                },
+                {
+                  "id": "grassnear10",
+                  "name": "grassnear10",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      3.759999999999999,
+                      0.22592767275472614,
+                      2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.141120008,
+                      0.0,
+                      -0.989992497
+                    ]
+                  }
+                },
+                {
+                  "id": "near11",
+                  "name": "near11",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      4.589999999999999,
+                      -0.18789793715565295,
+                      2.46
+                    ],
+                    "scale": [
+                      1.32,
+                      1.1642041256886941,
+                      1.85
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.157745694,
+                      0.0,
+                      -0.98747977
+                    ]
+                  }
+                },
+                {
+                  "id": "grassnear11",
+                  "name": "grassnear11",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "moss"
+                  ],
+                  "transform": {
+                    "translation": [
+                      4.589999999999999,
+                      0.40420412568869407,
+                      2.46
+                    ],
+                    "scale": [
+                      1.28,
+                      0.12,
+                      1.81
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.157745694,
+                      0.0,
+                      -0.98747977
+                    ]
+                  }
+                },
+                {
+                  "id": "bridge",
+                  "name": "bridge",
+                  "meshId": "block",
+                  "materials": [
+                    "clay"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0.43,
+                      0
+                    ],
+                    "scale": [
+                      1.18,
+                      0.1,
+                      4.56
+                    ]
+                  }
+                },
+                {
+                  "id": "plank0",
+                  "name": "plank0",
+                  "meshId": "block",
+                  "materials": [
+                    "gold"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0.52,
+                      -2.0
+                    ],
+                    "scale": [
+                      1.32,
+                      0.094,
+                      0.395
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  }
+                },
+                {
+                  "id": "plank1",
+                  "name": "plank1",
+                  "meshId": "block",
+                  "materials": [
+                    "wood"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0.52,
+                      -1.55
+                    ],
+                    "scale": [
+                      1.32,
+                      0.094,
+                      0.395
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.016828625,
+                      0.0,
+                      0.999858389
+                    ]
+                  }
+                },
+                {
+                  "id": "plank2",
+                  "name": "plank2",
+                  "meshId": "block",
+                  "materials": [
+                    "wood"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0.52,
+                      -1.1
+                    ],
+                    "scale": [
+                      1.32,
+                      0.094,
+                      0.395
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.018184946,
+                      0.0,
+                      0.99983464
+                    ]
+                  }
+                },
+                {
+                  "id": "plank3",
+                  "name": "plank3",
+                  "meshId": "block",
+                  "materials": [
+                    "gold"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0.52,
+                      -0.6499999999999999
+                    ],
+                    "scale": [
+                      1.32,
+                      0.094,
+                      0.395
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.002822396,
+                      0.0,
+                      0.999996017
+                    ]
+                  }
+                },
+                {
+                  "id": "plank4",
+                  "name": "plank4",
+                  "meshId": "block",
+                  "materials": [
+                    "wood"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0.52,
+                      -0.19999999999999996
+                    ],
+                    "scale": [
+                      1.32,
+                      0.094,
+                      0.395
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.015135472,
+                      0.0,
+                      0.999885452
+                    ]
+                  }
+                },
+                {
+                  "id": "plank5",
+                  "name": "plank5",
+                  "meshId": "block",
+                  "materials": [
+                    "wood"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0.52,
+                      0.25
+                    ],
+                    "scale": [
+                      1.32,
+                      0.094,
+                      0.395
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.01917731,
+                      0.0,
+                      0.999816098
+                    ]
+                  }
+                },
+                {
+                  "id": "plank6",
+                  "name": "plank6",
+                  "meshId": "block",
+                  "materials": [
+                    "gold"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0.52,
+                      0.7000000000000002
+                    ],
+                    "scale": [
+                      1.32,
+                      0.094,
+                      0.395
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.005588281,
+                      0.0,
+                      0.999984385
+                    ]
+                  }
+                },
+                {
+                  "id": "plank7",
+                  "name": "plank7",
+                  "meshId": "block",
+                  "materials": [
+                    "wood"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0.52,
+                      1.15
+                    ],
+                    "scale": [
+                      1.32,
+                      0.094,
+                      0.395
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.013139354,
+                      0.0,
+                      0.999913675
+                    ]
+                  }
+                },
+                {
+                  "id": "plank8",
+                  "name": "plank8",
+                  "meshId": "block",
+                  "materials": [
+                    "wood"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0.52,
+                      1.6
+                    ],
+                    "scale": [
+                      1.32,
+                      0.094,
+                      0.395
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.019785874,
+                      0.0,
+                      0.99980424
+                    ]
+                  }
+                },
+                {
+                  "id": "plank9",
+                  "name": "plank9",
+                  "meshId": "block",
+                  "materials": [
+                    "gold"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0.52,
+                      2.05
+                    ],
+                    "scale": [
+                      1.32,
+                      0.094,
+                      0.395
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.008242276,
+                      0.0,
+                      0.999966032
+                    ]
+                  }
+                },
+                {
+                  "id": "post0b",
+                  "name": "post0b",
+                  "meshId": "post",
+                  "materials": [
+                    "wood"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.64,
+                      0.68,
+                      -2.05
+                    ],
+                    "scale": [
+                      0.1,
+                      0.64,
+                      0.1
+                    ]
+                  }
+                },
+                {
+                  "id": "post1b",
+                  "name": "post1b",
+                  "meshId": "post",
+                  "materials": [
+                    "wood"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.64,
+                      0.68,
+                      -0.6899999999999997
+                    ],
+                    "scale": [
+                      0.1,
+                      0.64,
+                      0.1
+                    ]
+                  }
+                },
+                {
+                  "id": "post2b",
+                  "name": "post2b",
+                  "meshId": "post",
+                  "materials": [
+                    "wood"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.64,
+                      0.68,
+                      0.6700000000000004
+                    ],
+                    "scale": [
+                      0.1,
+                      0.64,
+                      0.1
+                    ]
+                  }
+                },
+                {
+                  "id": "post3b",
+                  "name": "post3b",
+                  "meshId": "post",
+                  "materials": [
+                    "wood"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.64,
+                      0.68,
+                      2.0300000000000002
+                    ],
+                    "scale": [
+                      0.1,
+                      0.64,
+                      0.1
+                    ]
+                  }
+                },
+                {
+                  "id": "rail0",
+                  "name": "rail0",
+                  "meshId": "block",
+                  "materials": [
+                    "gold"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.64,
+                      0.92,
+                      0
+                    ],
+                    "scale": [
+                      0.05,
+                      0.06,
+                      4.28
+                    ]
+                  }
+                },
+                {
+                  "id": "post0",
+                  "name": "post0",
+                  "meshId": "post",
+                  "materials": [
+                    "wood"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.64,
+                      0.68,
+                      -2.05
+                    ],
+                    "scale": [
+                      0.1,
+                      0.64,
+                      0.1
+                    ]
+                  }
+                },
+                {
+                  "id": "post1",
+                  "name": "post1",
+                  "meshId": "post",
+                  "materials": [
+                    "wood"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.64,
+                      0.68,
+                      -0.6899999999999997
+                    ],
+                    "scale": [
+                      0.1,
+                      0.64,
+                      0.1
+                    ]
+                  }
+                },
+                {
+                  "id": "post2",
+                  "name": "post2",
+                  "meshId": "post",
+                  "materials": [
+                    "wood"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.64,
+                      0.68,
+                      0.6700000000000004
+                    ],
+                    "scale": [
+                      0.1,
+                      0.64,
+                      0.1
+                    ]
+                  }
+                },
+                {
+                  "id": "post3",
+                  "name": "post3",
+                  "meshId": "post",
+                  "materials": [
+                    "wood"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.64,
+                      0.68,
+                      2.0300000000000002
+                    ],
+                    "scale": [
+                      0.1,
+                      0.64,
+                      0.1
+                    ]
+                  }
+                },
+                {
+                  "id": "rail2",
+                  "name": "rail2",
+                  "meshId": "block",
+                  "materials": [
+                    "gold"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.64,
+                      0.92,
+                      0
+                    ],
+                    "scale": [
+                      0.05,
+                      0.06,
+                      4.28
+                    ]
+                  }
+                },
+                {
+                  "id": "tunnel",
+                  "name": "tunnel",
+                  "meshId": "block",
+                  "materials": [
+                    "dark"
+                  ],
+                  "transform": {
+                    "translation": [
+                      3.15,
+                      0.39,
+                      0
+                    ],
+                    "scale": [
+                      1.57,
+                      0.24,
+                      4.3
+                    ]
+                  }
+                },
+                {
+                  "id": "arch0",
+                  "name": "arch0",
+                  "meshId": "block",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      3.9299999999999997,
+                      0.5,
+                      0
+                    ],
+                    "scale": [
+                      0.43,
+                      0.35,
+                      3.06
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  }
+                },
+                {
+                  "id": "arch1",
+                  "name": "arch1",
+                  "meshId": "block",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      3.8706260353588036,
+                      0.836761420481279,
+                      0
+                    ],
+                    "scale": [
+                      0.43,
+                      0.35,
+                      3.06
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.195090322,
+                      0.98078528
+                    ]
+                  }
+                },
+                {
+                  "id": "arch2",
+                  "name": "arch2",
+                  "meshId": "block",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      3.701543289325507,
+                      1.1222539674441618,
+                      0
+                    ],
+                    "scale": [
+                      0.43,
+                      0.35,
+                      3.06
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.382683432,
+                      0.923879533
+                    ]
+                  }
+                },
+                {
+                  "id": "arch3",
+                  "name": "arch3",
+                  "meshId": "block",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      3.44849307724477,
+                      1.3130139886099323,
+                      0
+                    ],
+                    "scale": [
+                      0.43,
+                      0.35,
+                      3.06
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.555570233,
+                      0.831469612
+                    ]
+                  }
+                },
+                {
+                  "id": "arch4",
+                  "name": "arch4",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      3.15,
+                      1.38,
+                      0
+                    ],
+                    "scale": [
+                      0.43,
+                      0.35,
+                      3.06
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.707106781,
+                      0.707106781
+                    ]
+                  }
+                },
+                {
+                  "id": "arch5",
+                  "name": "arch5",
+                  "meshId": "block",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.85150692275523,
+                      1.3130139886099323,
+                      0
+                    ],
+                    "scale": [
+                      0.43,
+                      0.35,
+                      3.06
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.831469612,
+                      0.555570233
+                    ]
+                  }
+                },
+                {
+                  "id": "arch6",
+                  "name": "arch6",
+                  "meshId": "block",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.598456710674493,
+                      1.1222539674441618,
+                      0
+                    ],
+                    "scale": [
+                      0.43,
+                      0.35,
+                      3.06
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.923879533,
+                      0.382683432
+                    ]
+                  }
+                },
+                {
+                  "id": "arch7",
+                  "name": "arch7",
+                  "meshId": "block",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.4293739646411963,
+                      0.8367614204812791,
+                      0
+                    ],
+                    "scale": [
+                      0.43,
+                      0.35,
+                      3.06
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.98078528,
+                      0.195090322
+                    ]
+                  }
+                },
+                {
+                  "id": "arch8",
+                  "name": "arch8",
+                  "meshId": "block",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.37,
+                      0.5000000000000001,
+                      0
+                    ],
+                    "scale": [
+                      0.43,
+                      0.35,
+                      3.06
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  }
+                },
+                {
+                  "id": "ledge",
+                  "name": "ledge",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "stone"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3.16,
+                      0.24,
+                      0
+                    ],
+                    "scale": [
+                      1.45,
+                      0.31,
+                      1.74
+                    ]
+                  }
+                },
+                {
+                  "id": "step0",
+                  "name": "step0",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3.16,
+                      0.14,
+                      -1.48
+                    ],
+                    "scale": [
+                      0.86,
+                      0.39,
+                      0.77
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  }
+                },
+                {
+                  "id": "step1",
+                  "name": "step1",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "stone"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.873899865165315,
+                      0.18200000000000002,
+                      -0.87
+                    ],
+                    "scale": [
+                      0.86,
+                      0.39,
+                      0.77
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.159318207,
+                      0.0,
+                      0.987227283
+                    ]
+                  }
+                },
+                {
+                  "id": "step2",
+                  "name": "step2",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.850838874879268,
+                      0.22400000000000003,
+                      -0.26
+                    ],
+                    "scale": [
+                      0.86,
+                      0.39,
+                      0.77
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.314566561,
+                      0.0,
+                      0.949235418
+                    ]
+                  }
+                },
+                {
+                  "id": "step3",
+                  "name": "step3",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "stone"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3.112019197259645,
+                      0.266,
+                      0.3500000000000001
+                    ],
+                    "scale": [
+                      0.86,
+                      0.39,
+                      0.77
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.461779176,
+                      0.0,
+                      0.886994923
+                    ]
+                  }
+                },
+                {
+                  "id": "step4",
+                  "name": "step4",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3.4173128484046957,
+                      0.30800000000000005,
+                      0.96
+                    ],
+                    "scale": [
+                      0.86,
+                      0.39,
+                      0.77
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.597195441,
+                      0.0,
+                      0.802095758
+                    ]
+                  }
+                },
+                {
+                  "id": "step5",
+                  "name": "step5",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "stone"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3.4860342533854674,
+                      0.35000000000000003,
+                      1.5699999999999998
+                    ],
+                    "scale": [
+                      0.86,
+                      0.39,
+                      0.77
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.717356091,
+                      0.0,
+                      0.696706709
+                    ]
+                  }
+                }
+              ]
+            },
+            "components": {
+              "value": {
+                "bridge": {
+                  "interactive": true,
+                  "label": "1  Bridge"
+                },
+                "plank0": {
+                  "target": "bridge"
+                },
+                "plank1": {
+                  "target": "bridge"
+                },
+                "plank2": {
+                  "target": "bridge"
+                },
+                "plank3": {
+                  "target": "bridge"
+                },
+                "plank4": {
+                  "target": "bridge"
+                },
+                "plank5": {
+                  "target": "bridge"
+                },
+                "plank6": {
+                  "target": "bridge"
+                },
+                "plank7": {
+                  "target": "bridge"
+                },
+                "plank8": {
+                  "target": "bridge"
+                },
+                "plank9": {
+                  "target": "bridge"
+                },
+                "tunnel": {
+                  "interactive": true,
+                  "label": "2  Tunnel"
+                },
+                "ledge": {
+                  "interactive": true,
+                  "label": "3  Ledge"
+                },
+                "post0b": {
+                  "target": "bridge"
+                },
+                "post1b": {
+                  "target": "bridge"
+                },
+                "post2b": {
+                  "target": "bridge"
+                },
+                "post3b": {
+                  "target": "bridge"
+                },
+                "rail0": {
+                  "target": "bridge"
+                },
+                "post0": {
+                  "target": "bridge"
+                },
+                "post1": {
+                  "target": "bridge"
+                },
+                "post2": {
+                  "target": "bridge"
+                },
+                "post3": {
+                  "target": "bridge"
+                },
+                "rail2": {
+                  "target": "bridge"
+                },
+                "arch0": {
+                  "target": "tunnel"
+                },
+                "arch1": {
+                  "target": "tunnel"
+                },
+                "arch2": {
+                  "target": "tunnel"
+                },
+                "arch3": {
+                  "target": "tunnel"
+                },
+                "arch4": {
+                  "target": "tunnel"
+                },
+                "arch5": {
+                  "target": "tunnel"
+                },
+                "arch6": {
+                  "target": "tunnel"
+                },
+                "arch7": {
+                  "target": "tunnel"
+                },
+                "arch8": {
+                  "target": "tunnel"
+                },
+                "step0": {
+                  "target": "ledge"
+                },
+                "step1": {
+                  "target": "ledge"
+                },
+                "step2": {
+                  "target": "ledge"
+                },
+                "step3": {
+                  "target": "ledge"
+                },
+                "step4": {
+                  "target": "ledge"
+                },
+                "step5": {
+                  "target": "ledge"
+                }
+              }
+            },
+            "materials": {
+              "fields": {
+                "stone": "stone.material",
+                "slate": "slate.material",
+                "gold": "gold.material",
+                "steel": "steel.material",
+                "ice": "ice.material",
+                "amber": "amber.material",
+                "dark": "dark.material",
+                "water": "water.material",
+                "moss": "moss.material",
+                "wood": "wood.material",
+                "clay": "clay.material"
+              }
+            },
+            "meshes": {
+              "fields": {
+                "block": "block.mesh",
+                "post": "post.mesh",
+                "gem": "gem.mesh",
+                "hexagon": "hexagon.mesh",
+                "ring": "ring.mesh"
+              }
+            }
+          }
+        }
+      ],
+      "inputs": {},
+      "outputs": {
+        "scene": "build.scene"
+      }
     }
   ],
   "steps": [
@@ -102,5 +3249,54 @@
   "outputs": {
     "route": "winner.id",
     "event": "result.event"
+  },
+  "defaults": {
+    "bridge": {
+      "id": "bridge"
+    },
+    "tunnel": {
+      "id": "tunnel"
+    },
+    "ledge": {
+      "id": "ledge"
+    },
+    "player": {
+      "id": "scout"
+    },
+    "seconds": 20
+  },
+  "display": "River",
+  "playback": {
+    "camera": {
+      "view": [
+        0.11,
+        1.26,
+        1.35
+      ],
+      "radius": 4.48,
+      "center": [
+        0,
+        0.32,
+        0
+      ]
+    },
+    "instructions": "The river is rising. Choose a crossing within 20 seconds.",
+    "bindings": {
+      "targets": {
+        "Digit1": "bridge",
+        "Digit2": "tunnel",
+        "Digit3": "ledge"
+      }
+    },
+    "cancelMessage": "Crossing cancelled.",
+    "result": {
+      "output": "route",
+      "cases": {
+        "bridge": "You pull the last villager across. The bridge gives way behind you.",
+        "tunnel": "You find a hidden landing. A ferryman takes you to the far bank.",
+        "ledge": "The ledge crumbles. Your rope catches you, but the village is cut off.",
+        "deadline": "The water rises above the bridge. The crossing is lost."
+      }
+    }
   }
 }

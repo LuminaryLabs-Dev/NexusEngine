@@ -17,6 +17,32 @@ export const actorDomainManifest = defineCoreDomainManifest(manifestShell({
     atomicKit({ id: "character-registry-kit", responsibility: "Register and resolve active embodied character descriptors.", domainPath: "n:actor:character", apiName: "character", requires: ["n:actor", "n:actor:creature"], provides: ["n:actor:character", "character:descriptor", "character:registry", "character:resolution"], module: "./src/core-domains/actor/character/kits/character-kit/index.js", exportName: "createCharacterKit", publicSubpath: "./domains/actor/character", proofReferences: proof }),
     atomicKit({ id: "player-authority-kit", responsibility: "Track player identity, possession, control authority, and spawn generations.", domainPath: "n:actor:player", apiName: "player", requires: ["n:actor:character"], provides: ["n:actor:player", "player:identity", "player:possession", "player:control-authority"], module: "./src/core-domains/actor/player/kits/player-kit/index.js", exportName: "createPlayerKit", publicSubpath: "./domains/actor/player", proofReferences: proof })
   ]
-}));
+}), {
+  "actor-registry-kit": { methods: { get: ["id"], has: ["id"], list: [], register: ["input?"], remove: ["id"] } },
+  "character-registry-kit": { methods: {
+    create: ["input?"],
+    get: ["id"],
+    has: ["id"],
+    list: [],
+    remove: ["id"],
+    replace: ["input?"],
+    setBindings: ["id", "bindings?"],
+    setPose: ["id", "poseId"],
+    setStatus: ["id", "status"],
+    validate: ["value"],
+  } },
+  "creature-registry-kit": { methods: { get: ["id"], has: ["id"], list: [], register: ["input?"], remove: ["id"], replace: ["input?"], validate: ["value"] } },
+  "player-authority-kit": { methods: {
+    disableControl: ["id"],
+    enableControl: ["id"],
+    get: ["id"],
+    getControlledCharacter: ["id"],
+    has: ["id"],
+    list: [],
+    possess: ["id", "characterId"],
+    register: ["input?"],
+    validate: ["value"],
+  } },
+});
 
 export default actorDomainManifest;

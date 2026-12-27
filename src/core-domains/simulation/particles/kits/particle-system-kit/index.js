@@ -96,17 +96,17 @@ function particleKernel(compute) {
 }
 
 const controls=[
-  {id:"particles.sample",version:"1",inputs:{definition:"object",ticks:"integer"},
+  {id:"particles.sample",method:"sample",version:"1",inputs:{definition:"object",ticks:"integer"},
     optionalInputs:{origin:"vector3",config:"object",stride:"integer",contacts:"object",worlds:"object"},
     outputs:{frames:"array",events:"array"},pure:true,
     execute:(args,run)=>run.engine.n.particleSystem.sample(args)},
-  {id:"particles.launch",version:"1",inputs:{definition:"object"},optionalInputs:{origin:"vector3",anchor:"string"},outputs:{instanceId:"string"},
+  {id:"particles.launch",method:"launch",version:"1",inputs:{definition:"object"},optionalInputs:{origin:"vector3",anchor:"string"},outputs:{instanceId:"string"},
     execute:(args,run)=>run.engine.n.particleSystem.launch({...args,operationId:run.operationId}).result},
-  {id:"particles.control",version:"1",inputs:{action:"string"},optionalInputs:{instanceId:"string"},outputs:{tick:"integer"},
+  {id:"particles.control",method:"control",version:"1",inputs:{action:"string"},optionalInputs:{instanceId:"string"},outputs:{tick:"integer"},
     execute:(args,run)=>run.engine.n.particleSystem.control({...args,operationId:run.operationId}).result},
-  {id:"particles.frame",version:"1",inputs:{},outputs:{frame:"object"},
+  {id:"particles.frame",method:"frame",version:"1",inputs:{},outputs:{frame:"object"},
     execute:(_,run)=>({frame:run.engine.n.particleSystem.frame()})},
-  {id:"particles.advance",version:"1",inputs:{},optionalInputs:{contacts:"array"},outputs:{tick:"integer",live:"integer",events:"array"},
+  {id:"particles.advance",method:"advance",version:"1",inputs:{},optionalInputs:{contacts:"array"},outputs:{tick:"integer",live:"integer",events:"array"},
     execute:(args,run)=>run.engine.n.particleSystem.advance({...args,operationId:run.operationId}).result}
 ];
 export function createParticleSystemKit(config={}) {

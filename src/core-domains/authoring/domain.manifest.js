@@ -133,5 +133,6 @@ export default defineCoreDomainManifest(
       meshManifest,
       editingManifest,
     ],
-  }),
-);
+  }), {
+  "authoring-project-document-kit": { methods: { context: [], dependents: ["id"], getDocument: ["id"], getReceipt: ["id"], historySummary: [], listDocuments: ["kind"] } },
+});

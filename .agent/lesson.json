@@ -149,6 +149,12 @@
       "topic": "simulation",
       "lesson": "Bind requested particle compute before the first Sequence operation and verify actual dispatch counts as well as output parity. Mount-only setup silently lets offline sampling compare CPU results against themselves.",
       "source": "closure-007"
+    },
+    {
+      "id": "L-domain-evidence",
+      "topic": "qualification",
+      "lesson": "Map historical provider labels to actual implementations. Reuse test captures only for observed assertions, and derive recovery checks from declared state ownership.",
+      "source": "release-007"
     }
   ]
 }

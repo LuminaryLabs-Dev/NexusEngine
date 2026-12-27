@@ -36,12 +36,12 @@ export function createParticleComputeProvider(canvas = document.createElement("c
   const renderer=gl.getParameter(info?.UNMASKED_RENDERER_WEBGL??gl.RENDERER);
   gl.useProgram(program);
   gl.enable(gl.RASTERIZER_DISCARD);
-  let executions=0;
+  let executions=0,disposed=false;
   return {
     id:"webgl2-particle-integration",synchronous:true,renderer,
     get executions(){return executions;},
     executeGraph({graph,input:{data,delta}}) {
-      if(graph.id!=="particle-integrate"||!(data instanceof Float32Array)||data.length%10||data.length>1_000_000||
+      if(disposed||graph.id!=="particle-integrate"||!(data instanceof Float32Array)||data.length%10||data.length>1_000_000||
           !Number.isFinite(delta)||gl.isContextLost())throw Error("Invalid particle compute request or unavailable graphics context");
       const count=data.length/10,values=new Float32Array(count*6);
       gl.bindBuffer(gl.ARRAY_BUFFER,input);
@@ -64,6 +64,6 @@ export function createParticleComputeProvider(canvas = document.createElement("c
       executions++;
       return {outputs:{data:values},metadata:{renderer,count}};
     },
-    dispose(){gl.deleteBuffer(input);gl.deleteBuffer(output);gl.deleteProgram(program);}
+    dispose(){if(disposed)return;disposed=true;gl.disable(gl.RASTERIZER_DISCARD);gl.useProgram(null);gl.deleteBuffer(input);gl.deleteBuffer(output);gl.deleteProgram(program);}
   };
 }

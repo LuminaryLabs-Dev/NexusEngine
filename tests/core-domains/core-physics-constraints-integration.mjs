@@ -18,6 +18,12 @@ for (const manifest of PHYSICS_CONSTRAINT_KIT_MANIFESTS) {
     assert.equal(api.normalize(descriptor(type)).type, type);
     assert.equal(api.inspect({}).valid, false);
   }
+  if (manifest.id !== "constraint-registry-kit") {
+    assert.ok(Object.isFrozen(api));
+    for(const key of ["getState","getSnapshot","loadSnapshot","reset","update","configure","applyCommand"])
+      assert.equal(key in api,false);
+    continue;
+  }
   const before = api.getSnapshot();
   for (const mutation of ["update", "applyCommand", "configure", "setDescriptor"]) {
     assert.throws(() => api[mutation]({ sequence: -1 }, () => ({ patch: {} })), /raw mutation/);

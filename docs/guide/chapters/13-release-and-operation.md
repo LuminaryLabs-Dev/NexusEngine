@@ -25,11 +25,14 @@ npm pack --dry-run --json
 
 Consumer repositories must install the exact packed or committed Engine source. Local symlinks and sibling private imports invalidate clean-consumer proof.
 
-## Human Approval
+## Candidate approval
 
-After every local and hosted gate passes, present the repository identity, previous numeric branch, derived next version, exact default-branch SHA, checks, and warnings. Approval applies only to that tuple.
-
-Immediately before branch creation, refetch the remote and confirm the default branch still points to the approved SHA. Create the immutable numeric branch with a non-force exact-SHA push, then read the remote ref back and compare it byte for byte.
+The 0.0.7 policy derives checks from the catalog and assigns each historical
+action a current owner. Pure calculations prove immutability. Stateful services
+retain lifecycle proof. Keep hardware captures, cross-host results, hosted checks
+and installed consumer evidence tied to the same source commit. Check release
+readiness separately from regression. Freeze or promote only the exact
+candidate approved by the maintainer.
 
 ## Outside This Guide Build
 

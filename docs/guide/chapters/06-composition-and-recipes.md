@@ -55,3 +55,25 @@ economies, objectives, or tuning. Applications provide that data themselves.
 ## Apply
 
 Apply requires the exact reviewed plan ID and explicit authorization. The controller resolves the same metadata, rejects drift, applies through the host, persists a receipt, and returns the original receipt on replay.
+
+## Named inputs in 0.0.7
+
+A document and a JavaScript definition use the same Sequence compiler. Inspect
+`engine.n.sequence.discoverOperations()` for required ports, optional ports and
+outputs. A calculation can also run through its direct JavaScript service with
+Sequence omitted. The light below shares its intensity with any other step
+bound to the same input. A caller may override the default without changing the document.
+
+```json
+{
+  "id": "Lamp", "version": "1", "inputs": {"energy": "number"},
+  "defaults": {"energy": 2},
+  "steps": [{"id": "light", "use": "renderAmbientLight.evaluate",
+    "bind": {"intensity": "input.energy", "color": {"value": "#ff9900"}}}],
+  "outputs": {"radiance": "light.value"}
+}
+```
+
+Use `event.targetId` in a scene action to supply the current interaction target.
+The same binding syntax supports nested fields and items. Sequence owns data and
+flow. Realtime delivers events, Schedule owns time and the installed kits own behavior.

@@ -32,11 +32,6 @@ const server = createServer(async (req, res) => {
     const mime = types[extname(file)];
     if (!mime || (!outside && !["src","kits","examples/kit-integration"].some(dir => file.startsWith(resolve(root,dir) + sep))))
       return res.writeHead(404).end();
-    if (extname(file)===".nexus") {
-      const {readBundle}=await import("../../kits/simulation/configured-scene-runtime-kit/documents.js");
-      const bundle=await readBundle(file,{},{n:{}});
-      return res.writeHead(200,{"Content-Type":mime,"Cache-Control":"no-store"}).end(JSON.stringify(bundle.document));
-    }
     let data = await readFile(file);
     if (extname(file) === ".html") data = data.toString().replace("__IMPORTS__",JSON.stringify({ imports })).replace("__SOURCE__",source?"/bundle/document.nexus":"");
     res.writeHead(200, { "Content-Type": mime, "Cache-Control": "no-cache" }).end(data);

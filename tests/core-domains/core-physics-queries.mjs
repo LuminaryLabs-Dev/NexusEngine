@@ -7,13 +7,12 @@ const n = engine.n;
 assert.equal(p.PHYSICS_QUERIES_KIT_MANIFESTS.length,11);
 for (const manifest of p.PHYSICS_QUERIES_KIT_MANIFESTS) {
   const entry = await import("nexusengine"+manifest.source.publicSubpath.slice(1));
-  const api = n[manifest.apiName], before = api.getSnapshot();
+  const api = n[manifest.apiName];
   engine.installKit(entry[manifest.source.exportName]());
   assert.equal(n[manifest.apiName],api);
   assert.throws(()=>api.query(null,{}));
-  api.reset();
-  api.loadSnapshot(before);
-  assert.deepEqual(api.getSnapshot(),before);
+  assert.ok(Object.isFrozen(api));
+  for (const key of ["reset","loadSnapshot","getSnapshot","update"])assert.equal(key in api,false);
 }
 const origin = [0,0,0], end = [10000,0,0];
 const shape = {type:"sphere",id:"circle",radius:1};
@@ -129,30 +128,24 @@ for (const m of manifests) {
   assert.equal(m.domainPath,"n:physics:queries");
   assert.equal(m.parentDomainPath,"n:physics");
   assert.ok(m.provides.includes("physics:"+id.slice(0,-4)));
-  assert.deepEqual(m.requires,["n:physics","physics:narrow-phase","physics:collider-registry"]);
+  assert.deepEqual(m.requires,[]);
   const {explanation} = await discover("kit_explain",{id});
   for (const token of m.requires) assert.ok(explanation.dependencies.some(d=>d.token===token),token);
   const factory = (await import("nexusengine"+source.publicSubpath.slice(1)))[source.exportName];
   assert.equal(factory,p[source.exportName]);
-  assert.throws(()=>createEngine({kits:[factory()]}),/missing token/);
+  assert.ok(createEngine({kits:[factory()]}).n[name]);
   const fresh = createEngine({kits:["Contracts","Body","Shape","Material","Collider","Detection"]
     .flatMap(key=>p["createPhysics"+key+"Domain"]()).concat(factory())});
   const api = fresh.n[name];
-  const before = api.getSnapshot(), saved = structuredClone(request);
+  const saved = structuredClone(request);
   assert.equal(api.getContract().id,id);
   assert.deepEqual(project(api.query(scene,request)),expected);
   assert.deepEqual(project(api.query([],request)),empty);
   assert.throws(()=>api.query([ball,ball],request),/Duplicate/);
   assert.throws(()=>api.query(scene,name==="physicsQueryFilter"?{includeSensors:1}:{...request,filter:{includeSensors:1}}),/boolean/);
-  assert.throws(()=>api.loadSnapshot({...before,version:"corrupt"}));
-  assert.throws(()=>api.applyCommand({}));
-  assert.deepEqual(api.getSnapshot(),before);
+  assert.ok(Object.isFrozen(api));
   assert.throws(()=>fresh.installKit(factory({probe:"changed"})),/different content/);
-  for (let pass=0;pass<2;pass++) {
-    api.reset();
-    api.loadSnapshot(JSON.parse(JSON.stringify(before)));
-    assert.deepEqual(api.getSnapshot(),before);
-  }
+  for(let pass=0;pass<2;pass++)assert.deepEqual(project(api.query(scene,request)),expected);
   fresh.installKit(factory());
   assert.equal(fresh.n[name],api);
   assert.deepEqual(api.query([...scene].reverse(),request),n[name].query(scene,request));
@@ -201,9 +194,9 @@ const positioned=scene.map(o=>({...o,pose:{position:[mid.x,mid.y,mid.z]}}));
 for (const {id,apiName,provides} of manifests) {
   const [request,expected,,project=x=>x]=cases[apiName];
   assert.deepEqual(project(installed.n[apiName].query(positioned,request)),expected);
-  for(const dep of ["narrow-phase-kit","collider-registry-kit"]) {
-    assert.ok(receipt.installOrder.indexOf(dep)>=0&&receipt.installOrder.indexOf(dep)<receipt.installOrder.indexOf(id));
-  }
+  assert.ok(receipt.installOrder.includes(id));
+  assert.ok(!receipt.installOrder.includes("narrow-phase-kit"));
+  assert.ok(!receipt.installOrder.includes("collider-registry-kit"));
   for(const token of provides) assert.ok(composition.registry.findProviders(token).some(k=>k.id===id));
   const node={kind:"kit",registryId:id,id:"query",parentNodeId:"root"};
   const root={kind:"domain",registryId:"physics-queries-domain",id:"root"};

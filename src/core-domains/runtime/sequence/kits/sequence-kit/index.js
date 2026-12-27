@@ -4,7 +4,7 @@ import { operationsFor } from "../../../../../foundation/nexus.js";
 import { createSequence } from "../../composition.js";
 
 export { createSequence };
-export { parseNexusDocument } from "../../../../../foundation/nexus.js";
+export { parseNexusDocument, resolveNexusBindings, nexusInputs, nexusReference } from "../../../../../foundation/nexus.js";
 
 export const SEQUENCE_CORE_KIT_VERSION = "0.1.0";
 

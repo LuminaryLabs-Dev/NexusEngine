@@ -10,12 +10,11 @@ for(const name of names) {
   for(const m of r["RENDER_"+name.toUpperCase()+"_KIT_MANIFESTS"]) {
     const entry=await import("nexusengine"+m.source.publicSubpath.slice(1));
     assert.equal(entry[m.source.exportName]().id,m.id);
-    const api=n[m.apiName],snapshot=api.getSnapshot();
+    const api=n[m.apiName];
     assert.equal(typeof api.evaluate,"function");
-    assert.throws(()=>api.update({}));
-    api.reset();
-    api.loadSnapshot(snapshot);
-    assert.deepEqual(api.getSnapshot(),snapshot);
+    assert.ok(Object.isFrozen(api));
+  for (const name of ["update","applyCommand","getSnapshot","loadSnapshot","reset"])
+    assert.equal(name in api,false);
   }
 }
 const matrix=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];

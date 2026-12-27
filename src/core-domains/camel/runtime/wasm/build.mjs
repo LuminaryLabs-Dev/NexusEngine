@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 const directory = fileURLToPath(new URL('.', import.meta.url));
 const artifact = resolve(directory, '../artifacts/camel-browser.wasm');
+const asyncified = resolve(directory, 'target/camel-asyncified.wasm');
 const cargo = process.env.CARGO ?? 'cargo';
 const rustc = process.env.RUSTC ?? 'rustc';
 const wasmOpt = process.env.WASM_OPT ?? resolve(directory, 'node_modules/.bin/wasm-opt');
@@ -19,7 +20,10 @@ const buildFlags = `${flags} --remap-path-prefix=${registry}=cargo-registry --re
 if (process.env.RUSTFLAGS && process.env.RUSTFLAGS !== flags) throw new Error('Unexpected RUSTFLAGS would change the pinned artifact');
 run(cargo, ['build', '--locked', '--release', '--target', 'wasm32-unknown-unknown', '--manifest-path', 'Cargo.toml'], {stdio: 'inherit', env: {...process.env, RUSTFLAGS: buildFlags}});
 mkdirSync(resolve(directory, '../artifacts'), {recursive: true});
-run(wasmOpt, ['target/wasm32-unknown-unknown/release/nexus_camel_wasm.wasm', '--asyncify', '--pass-arg=asyncify-imports@camel.host_request', '--enable-bulk-memory', '--strip-debug', '-o', artifact], {stdio: 'inherit'});
+run(wasmOpt, ['target/wasm32-unknown-unknown/release/nexus_camel_wasm.wasm', '--asyncify', '--pass-arg=asyncify-imports@camel.host_request', '--enable-bulk-memory', '--strip-debug', '-o', asyncified], {stdio: 'inherit'});
+// Asyncify introduces many temporary locals. Reuse their slots after rewriting
+// so nested calls fit on a WebKit worker stack, including during rewind.
+run(wasmOpt, [asyncified, '--enable-bulk-memory', '-Oz', '--coalesce-locals', '-o', artifact], {stdio: 'inherit'});
 const bytes = readFileSync(artifact);
 const manifest = {schema: 'nexusengine.camel-wasm-artifact/1', sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, upstreamCommit: 'e7b770737516558652d38642583c6db184fd3fd4', rust: '1.90.0', binaryen: '123.0.0', target: 'wasm32-unknown-unknown'};
 writeFileSync(resolve(directory, '../artifacts/browser-integrity.json'), JSON.stringify(manifest, null, 2) + '\n');

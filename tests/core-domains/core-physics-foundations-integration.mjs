@@ -31,6 +31,16 @@ for(const [group,entries,count] of [
     for(const token of requires) assert.ok(explanation.dependencies.some(d=>d.token===token),token);
     const factory=(await import("nexusengine"+source.publicSubpath.slice(1)))[source.exportName];
     assert.equal(factory,p[source.exportName]);
+    if (!factory().metadata.execution.serializableState) {
+      assert.deepEqual(requires,[]);
+      const api=createEngine({kits:[factory()]}).n[apiName];
+      assert.ok(Object.isFrozen(api) && !api.getSnapshot);
+      const installed=host.n[apiName];
+      host.installKit(factory());
+      assert.equal(host.n[apiName],installed);
+      assert.deepEqual(api.getContract(),host.n[apiName].getContract());
+      continue;
+    }
     assert.throws(()=>createEngine({kits:[factory()]}),/missing token/i);
     const api=host.n[apiName], snapshot=api.getSnapshot();
     host.installKit(factory());

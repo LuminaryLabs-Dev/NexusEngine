@@ -1,4 +1,5 @@
 import test from "node:test";
+import {recoverCalculationConfig} from "nexusengine/domains";
 import assert from "node:assert/strict";
 import { createSequence } from "nexusengine/domains/runtime/sequence";
 const base = {
@@ -198,7 +199,7 @@ function createReferenceEngine({ sequence } = {}) {
   ] });
 }
 
-const profile = id => JSON.parse(readFileSync(new URL("../examples/kit-integration/"+id+".play.json",import.meta.url),"utf8"));
+const profile = id => JSON.parse(readFileSync(new URL("../examples/kit-integration/"+id+".nexus",import.meta.url),"utf8"));
 const impactInputs=profile("LavaImpact").defaults;
 const impactSettings=()=>profile("LavaImpact").context;
 const eruptionInputs=()=>profile("VolcanicEruption").defaults;
@@ -290,7 +291,12 @@ test("LavaImpact replays a locked scene, varies seeds, and accepts a native grou
   await assert.rejects(stronger.reproduce(product.receipt));
   assert.equal((await stronger.run(impactInputs, { record: true })).outputs.scene.instances.length, 1);
   delete context.impact.distance;
-  await assert.rejects(n.sequence.prepare(doc, { context }).run(impactInputs, { record: true }), /energy/);
+  // An omitted override inherits the document value. Remove the authored
+  // value as well to exercise the missing-energy rejection.
+  assert.equal((await n.sequence.run(doc,impactInputs,{context})).scene.instances.length,1);
+  const incomplete=JSON.parse(doc);
+  delete incomplete.context.impact.distance;
+  await assert.rejects(n.sequence.prepare(incomplete,{context}).run(impactInputs,{record:true}),/energy/);
   const event = { operationId: "landing", body: {
     position: { x: 0, y: 1, z: 0 }, velocity: { x: 0, y: -10, z: 0 },
   } };
@@ -548,14 +554,14 @@ test("desktop, touch, gamepad, WebXR and OpenXR reach the same activation with a
 test("the previous catalog restores exact kit state, with identity and content checks intact", () => {
   const {n} = createReferenceEngine();
   const api = n.physicsContactNormal;
-  const current = api.getSnapshot(), previous = structuredClone(current);
+  const {id,version,domain,metadata}=api.descriptor;
+  const previous=structuredClone({id,domain,version,config:api.getConfig(),adapters:[],descriptors:{},
+    policies:{},metadata,sequence:0,lastEvent:null});
   previous.metadata.manifestFingerprint = "sha256:522a5e5462e92680224ba9936da4a8dc3405dc175a2d39e50911121520f7318a";
-  assert.deepEqual(api.loadSnapshot(previous), current);
-  assert.throws(() => api.loadSnapshot({...previous, id:"other"}));
-  assert.throws(() => api.loadSnapshot({...previous, sequence:10}));
-  previous.metadata.manifestFingerprint = "unknown";
-  assert.throws(() => api.loadSnapshot(previous));
-  assert.deepEqual(api.getSnapshot(), current);
+  assert.deepEqual(recoverCalculationConfig(previous,api),api.getConfig());
+  for (const patch of [{id:"other"},{sequence:10},{config:{invalid:true}},{metadata:{manifestFingerprint:"unknown"}}])
+    assert.throws(()=>recoverCalculationConfig({...previous,...patch},api));
+  assert.equal(api.getSnapshot,undefined);
 });
 
 test("a failed race branch releases its resources before the next success", async () => {

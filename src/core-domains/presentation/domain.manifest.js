@@ -46,6 +46,21 @@ export const presentationDomainManifest = defineCoreDomainManifest(manifestShell
     atomicKit({ id: "capture-contract-kit", responsibility: "Manage observation requests, view sets, framing, capture jobs, progress, and result contracts.", domainPath: "n:presentation:capture", apiName: "capture", requires: ["n:presentation"], provides: ["n:presentation:capture", "capture:request", "capture:result", "capture:provider-contract"], module: "./src/core-domains/presentation/capture/kits/capture-kit/index.js", exportName: "createCaptureKit", publicSubpath: "./domains/presentation/capture", proofReferences: captureProof }),
     atomicKit({ id: "sky-descriptor-kit", responsibility: "Create generic sky, horizon, atmosphere, cloud, and celestial descriptors.", domainPath: "n:presentation:sky", apiName: "sky", requires: ["n:presentation"], provides: ["n:presentation:sky", "sky:descriptor", "sky:atmosphere"], module: "./src/core-domains/presentation/sky/kits/sky-kit/index.js", exportName: "createSkyDescriptorKit", publicSubpath: "./domains/presentation/sky", proofReferences: skyProof }),
   ],
-}));
+}), {
+  "animation-descriptor-kit": { methods: { getDescriptors: ["type"], removeDescriptor: ["type", "id"], setDescriptor: ["type", "id", "descriptorValue?"] } },
+  "audio-descriptor-kit": { methods: { getDescriptors: ["type"], removeDescriptor: ["type", "id"], setDescriptor: ["type", "id", "descriptorValue?"] } },
+  "presentation-output-kit": { methods: { getDescriptor: [], setSurface: ["surface?"] } },
+  "presentation-registry-kit": { methods: { getGraph: [] } },
+  "rig-transform-kit": { methods: {
+    createHumanoidJointSet: [],
+    createHumanoidLimbSet: [],
+    createJointDescriptor: ["name", "localPosition?", "radius?"],
+    createLimbDescriptor: ["name", "startJoint", "endJoint", "radius?"],
+    describeSegment: ["start", "end", "radius?"],
+  } },
+  "sky-descriptor-kit": { methods: { compose: ["parts?", "options?"], getActivePreset: [], getComposition: [], getPreset: ["id"], getRenderDescriptor: [], listPresets: [], setPreset: ["id"] } },
+  "ui-descriptor-kit": { methods: { getDescriptors: ["type"], removeDescriptor: ["type", "id"], setDescriptor: ["type", "id", "descriptorValue?"], setSpatialPanel: ["input"] } },
+  "ui-scale-kit": { methods: { getDescriptor: [], setViewport: ["viewportInput?"] } },
+});
 
 export default presentationDomainManifest;

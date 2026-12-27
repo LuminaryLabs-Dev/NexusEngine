@@ -351,5 +351,22 @@ export const cameraDomainManifest = defineCoreDomainManifest(manifestShell({
       ]
     })
   ]
-}));
+}), {
+  "camera-binding-kit": { methods: { getRecord: [], inspect: ["input"], normalizeRecord: ["input"], setRecord: ["command?"] } },
+  "camera-control-math-kit": { methods: { clampOrbitYaw: ["offset?", "maxOrbitYaw?"], preserveOrbitForCameraYaw: ["rootYaw", "cameraYaw", "maxOrbitYaw?"] } },
+  "camera-descriptor-kit": { defaults: { smoothing: { controllers: [{"id": "main"}] } }, methods: {
+    getDescriptors: ["type"],
+    removeDescriptor: ["type", "id"],
+    setDescriptor: ["type", "id", "descriptorValue?"],
+  } },
+  "camera-framing-kit": { methods: { get: ["id"], has: ["id"], list: [] } },
+  "camera-jitter-kit": { methods: { getRecord: [], inspect: ["input"], normalizeRecord: ["input"], setRecord: ["command?"] } },
+  "camera-projection-kit": { methods: { getRecord: [], inspect: ["input"], normalizeRecord: ["input"], setRecord: ["command?"] } },
+  "camera-reprojection-kit": { methods: { getRecord: [], inspect: ["input"], normalizeRecord: ["input"], setRecord: ["command?"] } },
+  "camera-view-kit": { methods: { getRecord: [], inspect: ["input"], normalizeRecord: ["input"], setRecord: ["command?"] } },
+  "camera-viewport-kit": { methods: { getRecord: [], inspect: ["input"], normalizeRecord: ["input"], setRecord: ["command?"] } },
+  "multiview-camera-kit": { methods: { getRecord: [], inspect: ["input"], normalizeRecord: ["input"], setRecord: ["command?"] } },
+  "stereo-camera-kit": { methods: { getRecord: [], inspect: ["input"], normalizeRecord: ["input"], setRecord: ["command?"] } },
+  "third-person-camera-kit": { methods: { getDescriptor: [] } },
+});
 export default cameraDomainManifest;

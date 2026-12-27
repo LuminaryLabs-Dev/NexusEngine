@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.7 (Candidate)
+
+- Reduce Camel browser worker stack usage after Asyncify. Exercise nested continuations in WebKit and Firefox.
+- Review service behavior against kit-owned state contracts and group provider measurements by domain.
+- Domain manifests declare named operation inputs. Stateless calculations install without a mutable state resource.
+- Sequence uses one binding walker for inputs, earlier outputs and runtime event payloads. The eight examples carry their own presentation settings.
+- Explicit particle compute requests fail when unavailable. CPU simulation and GPU integration continue to share collision and emission behavior.
+- Release checks map inherited actions onto current responsibilities and require candidate-specific evidence. See [migration and release](RELEASE_0.0.7.md).
+
 ## 0.0.5 (Unreleased)
 
 - Aligned package metadata, runtime version and release documentation with the 0.0.5 development branch.

@@ -174,11 +174,11 @@ function buildMetadata(config, domain, id, apiName) {
     execution: Object.freeze({
       mode: "linear",
       asyncReady: config.asyncReady !== false,
-      serializableState: config.serializableState !== false,
+      serializableState: !config.stateless && config.serializableState !== false,
       inputs: Object.freeze([...(config.inputs ?? sourceMetadata.execution?.inputs ?? [])]),
       outputs: Object.freeze([...(config.outputs ?? sourceMetadata.execution?.outputs ?? [])]),
-      snapshot: config.snapshot ?? sourceMetadata.execution?.snapshot ?? "required",
-      reset: config.reset ?? sourceMetadata.execution?.reset ?? "required"
+      snapshot: config.stateless ? "none" : config.snapshot ?? sourceMetadata.execution?.snapshot ?? "required",
+      reset: config.stateless ? "none" : config.reset ?? sourceMetadata.execution?.reset ?? "required"
     })
   };
 }

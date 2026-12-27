@@ -6,70 +6,70 @@ const proofReferences = ["tests/core-domains/core-render-motion.mjs"];
 
 export const RENDER_EFFECTS_KIT_MANIFESTS = Object.freeze([
   atomicKit({
-    id: "particle-render-kit", domainPath, apiName: "renderParticleRender", requires,
+    stateless: true, id: "particle-render-kit", domainPath, apiName: "renderParticleRender",
     responsibility: "Evaluate live particle positions.",
     provides: ["n:render:effects", "render:particle-render"], proofReferences,
     module: "./src/core-domains/render/effects/kits/particle-render-kit/index.js",
     exportName: "createParticleRenderKit", publicSubpath: "./domains/render/effects/particle-render"
   }),
   atomicKit({
-    id: "trail-render-kit", domainPath, apiName: "renderTrailRender", requires,
+    stateless: true, id: "trail-render-kit", domainPath, apiName: "renderTrailRender",
     responsibility: "Build an indexed trail ribbon.",
     provides: ["render:trail-render"], proofReferences,
     module: "./src/core-domains/render/effects/kits/trail-render-kit/index.js",
     exportName: "createTrailRenderKit", publicSubpath: "./domains/render/effects/trail-render"
   }),
   atomicKit({
-    id: "decal-render-kit", domainPath, apiName: "renderDecalRender", requires,
+    stateless: true, id: "decal-render-kit", domainPath, apiName: "renderDecalRender",
     responsibility: "Project a decal inside local bounds.",
     provides: ["render:decal-render"], proofReferences,
     module: "./src/core-domains/render/effects/kits/decal-render-kit/index.js",
     exportName: "createDecalRenderKit", publicSubpath: "./domains/render/effects/decal-render"
   }),
   atomicKit({
-    id: "billboard-render-kit", domainPath, apiName: "renderBillboardRender", requires,
+    stateless: true, id: "billboard-render-kit", domainPath, apiName: "renderBillboardRender",
     responsibility: "Construct a camera-facing quad.",
     provides: ["render:billboard-render"], proofReferences,
     module: "./src/core-domains/render/effects/kits/billboard-render-kit/index.js",
     exportName: "createBillboardRenderKit", publicSubpath: "./domains/render/effects/billboard-render"
   }),
   atomicKit({
-    id: "foliage-render-kit", domainPath, apiName: "renderFoliageRender", requires,
+    stateless: true, id: "foliage-render-kit", domainPath, apiName: "renderFoliageRender",
     responsibility: "Displace foliage with a weighted wind phase.",
     provides: ["render:foliage-render"], proofReferences,
     module: "./src/core-domains/render/effects/kits/foliage-render-kit/index.js",
     exportName: "createFoliageRenderKit", publicSubpath: "./domains/render/effects/foliage-render"
   }),
   atomicKit({
-    id: "volumetric-render-kit", domainPath, apiName: "renderVolumetricRender", requires,
+    stateless: true, id: "volumetric-render-kit", domainPath, apiName: "renderVolumetricRender",
     responsibility: "Integrate volume transmittance.",
     provides: ["render:volumetric-render"], proofReferences,
     module: "./src/core-domains/render/effects/kits/volumetric-render-kit/index.js",
     exportName: "createVolumetricRenderKit", publicSubpath: "./domains/render/effects/volumetric-render"
   }),
   atomicKit({
-    id: "fog-render-kit", domainPath, apiName: "renderFogRender", requires,
+    stateless: true, id: "fog-render-kit", domainPath, apiName: "renderFogRender",
     responsibility: "Mix fog by optical depth.",
     provides: ["render:fog-render"], proofReferences,
     module: "./src/core-domains/render/effects/kits/fog-render-kit/index.js",
     exportName: "createFogRenderKit", publicSubpath: "./domains/render/effects/fog-render"
   }),
   atomicKit({
-    id: "cloud-render-kit", domainPath, apiName: "renderCloudRender", requires,
+    stateless: true, id: "cloud-render-kit", domainPath, apiName: "renderCloudRender",
     responsibility: "Composite cloud density layers.",
     provides: ["render:cloud-render"], proofReferences,
     module: "./src/core-domains/render/effects/kits/cloud-render-kit/index.js",
     exportName: "createCloudRenderKit", publicSubpath: "./domains/render/effects/cloud-render"
   }),
   atomicKit({
-    id: "water-render-kit", domainPath, apiName: "renderWaterRender", requires,
+    stateless: true, id: "water-render-kit", domainPath, apiName: "renderWaterRender",
     responsibility: "Shade a water surface with Fresnel reflection.",
     provides: ["render:water-render"], proofReferences,
     module: "./src/core-domains/render/effects/kits/water-render-kit/index.js",
     exportName: "createWaterRenderKit", publicSubpath: "./domains/render/effects/water-render"
   }),
   atomicKit({
-    id: "terrain-render-kit", domainPath, apiName: "renderTerrainRender", requires,
+    stateless: true, id: "terrain-render-kit", domainPath, apiName: "renderTerrainRender",
     responsibility: "Build terrain geometry with vertex slope attributes.",
     provides: ["render:terrain-render"], proofReferences,
     module: "./src/core-domains/render/effects/kits/terrain-render-kit/index.js",

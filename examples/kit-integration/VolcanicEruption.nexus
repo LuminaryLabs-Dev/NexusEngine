@@ -1,7 +1,6 @@
 {
   "id": "VolcanicEruption",
   "version": "1.0.0",
-
   "inputs": {
     "player": "object",
     "crater": "object",
@@ -11,7 +10,6 @@
     "steamEffect": "object",
     "eruptionEffect": "object"
   },
-
   "steps": [
     {
       "id": "entry",
@@ -80,9 +78,1784 @@
       }
     }
   ],
-
   "outputs": {
     "prevented": "decision.firstWon",
     "effect": "play.result"
+  },
+  "defaults": {
+    "player": {
+      "id": "player"
+    },
+    "crater": {
+      "id": "crater",
+      "position": [
+        0,
+        0.14,
+        0
+      ],
+      "emissive": [
+        1,
+        0.14,
+        0.015
+      ]
+    },
+    "valve": {
+      "id": "valve"
+    },
+    "shakeDuration": 1.25,
+    "escapeWindow": 5,
+    "steamEffect": {
+      "kind": "particles",
+      "definition": {
+        "id": "steam",
+        "emitters": [
+          {
+            "id": "mist",
+            "count": 8,
+            "lifetimeTicks": 70,
+            "layer": 2,
+            "velocity": {
+              "min": [
+                -0.55,
+                1.4,
+                -0.55
+              ],
+              "max": [
+                0.55,
+                2.4,
+                0.55
+              ]
+            },
+            "acceleration": [
+              0.22,
+              0,
+              0
+            ],
+            "style": {
+              "texture": "steam",
+              "size": [
+                [
+                  0,
+                  0.19
+                ],
+                [
+                  1,
+                  1.08
+                ]
+              ],
+              "opacity": [
+                [
+                  0,
+                  0.64
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "color": [
+                0.53,
+                0.93,
+                1
+              ],
+              "spin": 0.63
+            },
+            "bursts": 24,
+            "intervalTicks": 2,
+            "position": {
+              "min": [
+                -0.8,
+                0,
+                -0.8
+              ],
+              "max": [
+                0.8,
+                0,
+                0.8
+              ]
+            }
+          }
+        ],
+        "children": []
+      }
+    },
+    "eruptionEffect": {
+      "kind": "particles",
+      "definition": {
+        "id": "ejecta",
+        "emitters": [
+          {
+            "id": "lava",
+            "count": 18,
+            "lifetimeTicks": 92,
+            "layer": 2,
+            "velocity": {
+              "min": [
+                -3.6,
+                3.2,
+                -3.6
+              ],
+              "max": [
+                3.6,
+                8.4,
+                3.6
+              ]
+            },
+            "acceleration": [
+              0,
+              -9.8,
+              0
+            ],
+            "style": {
+              "mesh": "octahedron",
+              "color": [
+                [
+                  0,
+                  [
+                    1,
+                    0.85,
+                    0.19
+                  ]
+                ],
+                [
+                  0.5,
+                  [
+                    1,
+                    0.12,
+                    0.006
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0.16,
+                    0.018,
+                    0.004
+                  ]
+                ]
+              ],
+              "size": [
+                [
+                  0,
+                  0.106
+                ],
+                [
+                  0.61,
+                  0.069
+                ],
+                [
+                  1,
+                  0.012
+                ]
+              ],
+              "stretch": 0.065,
+              "parameters": {
+                "emissiveIntensity": 1.6
+              },
+              "trail": 4,
+              "width": 0.023
+            },
+            "bursts": 20,
+            "intervalTicks": 3,
+            "wind": [
+              0.06,
+              0,
+              0
+            ],
+            "collision": {
+              "world": true,
+              "bounce": 0.29,
+              "friction": 0.28,
+              "radius": 0.022
+            }
+          }
+        ],
+        "children": [
+          {
+            "id": "scatter",
+            "event": "contact",
+            "emitter": "lava",
+            "normalSpeed": 0.55,
+            "inheritVelocity": 0.14,
+            "maxActivations": 44,
+            "definition": {
+              "id": "spatter",
+              "emitters": [
+                {
+                  "id": "fleck",
+                  "count": 4,
+                  "lifetimeTicks": 16,
+                  "layer": 2,
+                  "velocity": {
+                    "min": [
+                      -0.63,
+                      0.2,
+                      -0.68
+                    ],
+                    "max": [
+                      0.63,
+                      1.1,
+                      0.68
+                    ]
+                  },
+                  "acceleration": [
+                    0,
+                    -3,
+                    0
+                  ],
+                  "style": {
+                    "mesh": "octahedron",
+                    "color": [
+                      [
+                        0,
+                        [
+                          1,
+                          0.85,
+                          0.19
+                        ]
+                      ],
+                      [
+                        0.5,
+                        [
+                          1,
+                          0.12,
+                          0.006
+                        ]
+                      ],
+                      [
+                        1,
+                        [
+                          0.16,
+                          0.018,
+                          0.004
+                        ]
+                      ]
+                    ],
+                    "size": 0.032,
+                    "stretch": 0.065,
+                    "parameters": {
+                      "emissiveIntensity": 1.6
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": "Caldera",
+  "definitions": [
+    {
+      "id": "Caldera",
+      "version": "1",
+      "steps": [
+        {
+          "id": "block",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "box",
+                "width": 1,
+                "height": 1,
+                "depth": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "post",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "cylinder",
+                "radius": 0.5,
+                "height": 1,
+                "segments": 16
+              }
+            }
+          }
+        },
+        {
+          "id": "gem",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "sphere",
+                "radius": 0.5,
+                "segments": 16,
+                "rings": 8
+              }
+            }
+          }
+        },
+        {
+          "id": "hexagon",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "cylinder",
+                "radius": 0.5,
+                "height": 1,
+                "segments": 7
+              }
+            }
+          }
+        },
+        {
+          "id": "ring",
+          "use": "geometry.primitive",
+          "bind": {
+            "parameters": {
+              "value": {
+                "type": "torus",
+                "radius": 0.45,
+                "minorRadius": 0.05,
+                "rings": 8,
+                "segments": 36
+              }
+            }
+          }
+        },
+        {
+          "id": "stone",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.075,
+                  0.101,
+                  0.16,
+                  1
+                ],
+                "metallic": 0.1,
+                "roughness": 0.62,
+                "emissive": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "slate",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.13,
+                  0.18,
+                  0.24,
+                  1
+                ],
+                "metallic": 0.1,
+                "roughness": 0.62,
+                "emissive": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.8,
+                  0.34,
+                  0.047,
+                  1
+                ],
+                "metallic": 0.73,
+                "roughness": 0.28,
+                "emissive": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "steel",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.26,
+                  0.34,
+                  0.45,
+                  1
+                ],
+                "metallic": 0.83,
+                "roughness": 0.27,
+                "emissive": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "ice",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.016,
+                  0.74,
+                  0.73,
+                  1
+                ],
+                "metallic": 0.24,
+                "roughness": 0.32,
+                "emissive": [
+                  0.02,
+                  0.35,
+                  0.38
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "amber",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  1,
+                  0.32,
+                  0.016,
+                  1
+                ],
+                "metallic": 0.12,
+                "roughness": 0.37,
+                "emissive": [
+                  1,
+                  0.19,
+                  0.001
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "dark",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.013,
+                  0.022,
+                  0.048,
+                  1
+                ],
+                "metallic": 0.1,
+                "roughness": 0.62,
+                "emissive": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "magma",
+          "use": "material.describe",
+          "bind": {
+            "parameters": {
+              "value": {
+                "baseColor": [
+                  0.55,
+                  0.056,
+                  0.013,
+                  1
+                ],
+                "metallic": 0.13,
+                "roughness": 0.38,
+                "emissive": [
+                  0.43,
+                  0.023,
+                  0.001
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "build",
+          "use": "scene.compose",
+          "bind": {
+            "nodes": {
+              "value": [
+                {
+                  "id": "bed",
+                  "name": "bed",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "stone"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      -0.34,
+                      0
+                    ],
+                    "scale": [
+                      9.2,
+                      0.65,
+                      6.4
+                    ]
+                  }
+                },
+                {
+                  "id": "crater",
+                  "name": "crater",
+                  "meshId": "post",
+                  "materials": [
+                    "magma"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0.015,
+                      0
+                    ],
+                    "scale": [
+                      2.55,
+                      0.12,
+                      2.55
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt0",
+                  "name": "basalt0",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.42,
+                      0.053,
+                      0.0
+                    ],
+                    "scale": [
+                      0.68,
+                      0.24,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.0,
+                      0.0,
+                      1.0
+                    ]
+                  }
+                },
+                {
+                  "id": "flow0",
+                  "name": "flow0",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.69,
+                      0.025,
+                      0.0
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.0,
+                      0.0,
+                      1.0
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt1",
+                  "name": "basalt1",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "dark"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.297234549852493,
+                      0.053,
+                      0.5775660331676362
+                    ],
+                    "scale": [
+                      0.68,
+                      0.321,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.207911691,
+                      0.0,
+                      0.978147601
+                    ]
+                  }
+                },
+                {
+                  "id": "flow1",
+                  "name": "flow1",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.5438918234159955,
+                      0.025,
+                      0.6873849267981023
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.207911691,
+                      0.0,
+                      0.978147601
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt2",
+                  "name": "basalt2",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "dark"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.9501654610295787,
+                      0.053,
+                      1.0552656521778998
+                    ],
+                    "scale": [
+                      0.68,
+                      0.402,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.406736643,
+                      0.0,
+                      0.913545458
+                    ]
+                  }
+                },
+                {
+                  "id": "flow2",
+                  "name": "flow2",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.1308307247464704,
+                      0.025,
+                      1.2559147550567962
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.406736643,
+                      0.0,
+                      0.913545458
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt3",
+                  "name": "basalt3",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.43880413201242535,
+                      0.053,
+                      1.350500253139118
+                    ],
+                    "scale": [
+                      0.68,
+                      0.24,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.587785252,
+                      0.0,
+                      0.809016994
+                    ]
+                  }
+                },
+                {
+                  "id": "flow3",
+                  "name": "flow3",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.5222387204936612,
+                      0.025,
+                      1.6072855125388095
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.587785252,
+                      0.0,
+                      0.809016994
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt4",
+                  "name": "basalt4",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "dark"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.14843041784006772,
+                      0.053,
+                      1.412221091422948
+                    ],
+                    "scale": [
+                      0.68,
+                      0.321,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.743144825,
+                      0.0,
+                      0.669130606
+                    ]
+                  }
+                },
+                {
+                  "id": "flow4",
+                  "name": "flow4",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.17665310292233413,
+                      0.025,
+                      1.680742003172382
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.743144825,
+                      0.0,
+                      0.669130606
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt5",
+                  "name": "basalt5",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "dark"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.7099999999999997,
+                      0.053,
+                      1.2297560733739028
+                    ],
+                    "scale": [
+                      0.68,
+                      0.402,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.866025404,
+                      0.0,
+                      0.5
+                    ]
+                  }
+                },
+                {
+                  "id": "flow5",
+                  "name": "flow5",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.8449999999999996,
+                      0.025,
+                      1.4635829323957015
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.866025404,
+                      0.0,
+                      0.5
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt6",
+                  "name": "basalt6",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -1.1488041320124251,
+                      0.053,
+                      0.8346550582553119
+                    ],
+                    "scale": [
+                      0.68,
+                      0.24,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.951056516,
+                      0.0,
+                      0.309016994
+                    ]
+                  }
+                },
+                {
+                  "id": "flow6",
+                  "name": "flow6",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -1.367238720493661,
+                      0.025,
+                      0.9933570763742797
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.951056516,
+                      0.0,
+                      0.309016994
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt7",
+                  "name": "basalt7",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "dark"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -1.388969593042004,
+                      0.053,
+                      0.29523460096121823
+                    ],
+                    "scale": [
+                      0.68,
+                      0.321,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.994521895,
+                      0.0,
+                      0.104528463
+                    ]
+                  }
+                },
+                {
+                  "id": "flow7",
+                  "name": "flow7",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -1.6530694452401316,
+                      0.025,
+                      0.35137075748201324
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.994521895,
+                      0.0,
+                      0.104528463
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt8",
+                  "name": "basalt8",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "dark"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -1.388969593042004,
+                      0.053,
+                      -0.29523460096121784
+                    ],
+                    "scale": [
+                      0.68,
+                      0.402,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.994521895,
+                      0.0,
+                      -0.104528463
+                    ]
+                  }
+                },
+                {
+                  "id": "flow8",
+                  "name": "flow8",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -1.6530694452401316,
+                      0.025,
+                      -0.3513707574820128
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.994521895,
+                      0.0,
+                      -0.104528463
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt9",
+                  "name": "basalt9",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -1.1488041320124254,
+                      0.053,
+                      -0.8346550582553116
+                    ],
+                    "scale": [
+                      0.68,
+                      0.24,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.951056516,
+                      0.0,
+                      -0.309016994
+                    ]
+                  }
+                },
+                {
+                  "id": "flow9",
+                  "name": "flow9",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -1.3672387204936611,
+                      0.025,
+                      -0.9933570763742794
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.951056516,
+                      0.0,
+                      -0.309016994
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt10",
+                  "name": "basalt10",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "dark"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.7100000000000006,
+                      0.053,
+                      -1.2297560733739024
+                    ],
+                    "scale": [
+                      0.68,
+                      0.321,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.866025404,
+                      0.0,
+                      -0.5
+                    ]
+                  }
+                },
+                {
+                  "id": "flow10",
+                  "name": "flow10",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.8450000000000008,
+                      0.025,
+                      -1.4635829323957008
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.866025404,
+                      0.0,
+                      -0.5
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt11",
+                  "name": "basalt11",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "dark"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.148430417840069,
+                      0.053,
+                      -1.412221091422948
+                    ],
+                    "scale": [
+                      0.68,
+                      0.402,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.743144825,
+                      0.0,
+                      -0.669130606
+                    ]
+                  }
+                },
+                {
+                  "id": "flow11",
+                  "name": "flow11",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -0.17665310292233566,
+                      0.025,
+                      -1.6807420031723819
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.743144825,
+                      0.0,
+                      -0.669130606
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt12",
+                  "name": "basalt12",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "slate"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.438804132012425,
+                      0.053,
+                      -1.3505002531391181
+                    ],
+                    "scale": [
+                      0.68,
+                      0.24,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.587785252,
+                      0.0,
+                      -0.809016994
+                    ]
+                  }
+                },
+                {
+                  "id": "flow12",
+                  "name": "flow12",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.5222387204936608,
+                      0.025,
+                      -1.6072855125388097
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.587785252,
+                      0.0,
+                      -0.809016994
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt13",
+                  "name": "basalt13",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "dark"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.950165461029579,
+                      0.053,
+                      -1.0552656521778994
+                    ],
+                    "scale": [
+                      0.68,
+                      0.321,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.406736643,
+                      0.0,
+                      -0.913545458
+                    ]
+                  }
+                },
+                {
+                  "id": "flow13",
+                  "name": "flow13",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.1308307247464708,
+                      0.025,
+                      -1.255914755056796
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.406736643,
+                      0.0,
+                      -0.913545458
+                    ]
+                  }
+                },
+                {
+                  "id": "basalt14",
+                  "name": "basalt14",
+                  "meshId": "hexagon",
+                  "materials": [
+                    "dark"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.297234549852493,
+                      0.053,
+                      -0.5775660331676362
+                    ],
+                    "scale": [
+                      0.68,
+                      0.402,
+                      0.64
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.207911691,
+                      0.0,
+                      -0.978147601
+                    ]
+                  }
+                },
+                {
+                  "id": "flow14",
+                  "name": "flow14",
+                  "meshId": "block",
+                  "materials": [
+                    "amber"
+                  ],
+                  "transform": {
+                    "translation": [
+                      1.5438918234159955,
+                      0.025,
+                      -0.6873849267981023
+                    ],
+                    "scale": [
+                      1.6,
+                      0.045,
+                      0.035
+                    ],
+                    "rotation": [
+                      0.0,
+                      -0.207911691,
+                      0.0,
+                      -0.978147601
+                    ]
+                  }
+                },
+                {
+                  "id": "grate0",
+                  "name": "grate0",
+                  "meshId": "block",
+                  "materials": [
+                    "steel"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3.69,
+                      0.046,
+                      0
+                    ],
+                    "scale": [
+                      0.255,
+                      0.07,
+                      1.4
+                    ]
+                  }
+                },
+                {
+                  "id": "grate1",
+                  "name": "grate1",
+                  "meshId": "block",
+                  "materials": [
+                    "steel"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3.37,
+                      0.046,
+                      0
+                    ],
+                    "scale": [
+                      0.255,
+                      0.07,
+                      1.4
+                    ]
+                  }
+                },
+                {
+                  "id": "grate2",
+                  "name": "grate2",
+                  "meshId": "block",
+                  "materials": [
+                    "steel"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3.05,
+                      0.046,
+                      0
+                    ],
+                    "scale": [
+                      0.255,
+                      0.07,
+                      1.4
+                    ]
+                  }
+                },
+                {
+                  "id": "grate3",
+                  "name": "grate3",
+                  "meshId": "block",
+                  "materials": [
+                    "steel"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.73,
+                      0.046,
+                      0
+                    ],
+                    "scale": [
+                      0.255,
+                      0.07,
+                      1.4
+                    ]
+                  }
+                },
+                {
+                  "id": "grate4",
+                  "name": "grate4",
+                  "meshId": "block",
+                  "materials": [
+                    "steel"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.41,
+                      0.046,
+                      0
+                    ],
+                    "scale": [
+                      0.255,
+                      0.07,
+                      1.4
+                    ]
+                  }
+                },
+                {
+                  "id": "grate5",
+                  "name": "grate5",
+                  "meshId": "block",
+                  "materials": [
+                    "steel"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -2.09,
+                      0.046,
+                      0
+                    ],
+                    "scale": [
+                      0.255,
+                      0.07,
+                      1.4
+                    ]
+                  }
+                },
+                {
+                  "id": "player",
+                  "name": "player",
+                  "meshId": "post",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      -3,
+                      0.41,
+                      0
+                    ],
+                    "scale": [
+                      0.46,
+                      0.68,
+                      0.46
+                    ]
+                  }
+                },
+                {
+                  "id": "helmet",
+                  "name": "helmet",
+                  "meshId": "gem",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0.46,
+                      0
+                    ],
+                    "scale": [
+                      1.19,
+                      0.85,
+                      1.19
+                    ]
+                  },
+                  "parent": "player"
+                },
+                {
+                  "id": "visor",
+                  "name": "visor",
+                  "meshId": "gem",
+                  "materials": [
+                    "dark"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0.3,
+                      0.5,
+                      0.32
+                    ],
+                    "scale": [
+                      0.76,
+                      0.34,
+                      0.65
+                    ]
+                  },
+                  "parent": "player"
+                },
+                {
+                  "id": "pipe",
+                  "name": "pipe",
+                  "meshId": "post",
+                  "materials": [
+                    "gold"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.4,
+                      0.42,
+                      0
+                    ],
+                    "scale": [
+                      0.26,
+                      0.92,
+                      0.26
+                    ]
+                  }
+                },
+                {
+                  "id": "valve",
+                  "name": "valve",
+                  "meshId": "ring",
+                  "materials": [
+                    "ice"
+                  ],
+                  "transform": {
+                    "translation": [
+                      2.4,
+                      1.02,
+                      0
+                    ],
+                    "scale": [
+                      1.18,
+                      1.18,
+                      1.18
+                    ],
+                    "rotation": [
+                      0.552199382,
+                      0.0,
+                      0.0,
+                      0.833712086
+                    ]
+                  }
+                },
+                {
+                  "id": "spoke0",
+                  "name": "spoke0",
+                  "meshId": "block",
+                  "materials": [
+                    "gold"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      0.94,
+                      0.07,
+                      0.064
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  "parent": "valve"
+                },
+                {
+                  "id": "spoke1",
+                  "name": "spoke1",
+                  "meshId": "block",
+                  "materials": [
+                    "gold"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      0.94,
+                      0.07,
+                      0.064
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.5,
+                      0.0,
+                      0.866025404
+                    ]
+                  },
+                  "parent": "valve"
+                },
+                {
+                  "id": "spoke2",
+                  "name": "spoke2",
+                  "meshId": "block",
+                  "materials": [
+                    "gold"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      0.94,
+                      0.07,
+                      0.064
+                    ],
+                    "rotation": [
+                      0.0,
+                      0.866025404,
+                      0.0,
+                      0.5
+                    ]
+                  },
+                  "parent": "valve"
+                },
+                {
+                  "id": "hub",
+                  "name": "hub",
+                  "meshId": "post",
+                  "materials": [
+                    "steel"
+                  ],
+                  "transform": {
+                    "translation": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "scale": [
+                      0.27,
+                      0.18,
+                      0.27
+                    ]
+                  },
+                  "parent": "valve"
+                }
+              ]
+            },
+            "components": {
+              "value": {
+                "bed": {
+                  "collider": {
+                    "type": "box",
+                    "halfExtents": [
+                      0.48,
+                      0.5,
+                      0.46
+                    ]
+                  }
+                },
+                "crater": {
+                  "sensor": {
+                    "type": "sphere",
+                    "radius": 1.48
+                  },
+                  "onEnter": {
+                    "message": "Pressure rising. Open the valve when the ground stops shaking."
+                  }
+                },
+                "player": {
+                  "player": true,
+                  "speed": 3.6,
+                  "collider": {
+                    "type": "sphere",
+                    "radius": 0.23
+                  }
+                },
+                "valve": {
+                  "interactive": true,
+                  "label": "Open valve · E"
+                }
+              }
+            },
+            "materials": {
+              "fields": {
+                "stone": "stone.material",
+                "slate": "slate.material",
+                "gold": "gold.material",
+                "steel": "steel.material",
+                "ice": "ice.material",
+                "amber": "amber.material",
+                "dark": "dark.material",
+                "magma": "magma.material"
+              }
+            },
+            "meshes": {
+              "fields": {
+                "block": "block.mesh",
+                "post": "post.mesh",
+                "gem": "gem.mesh",
+                "hexagon": "hexagon.mesh",
+                "ring": "ring.mesh"
+              }
+            }
+          }
+        }
+      ],
+      "inputs": {},
+      "outputs": {
+        "scene": "build.scene"
+      }
+    }
+  ],
+  "playback": {
+    "bounds": 3.8,
+    "camera": {
+      "view": [
+        0.08,
+        0.9,
+        1.2
+      ],
+      "radius": 3.59,
+      "center": [
+        0,
+        0.92,
+        0
+      ]
+    },
+    "instructions": "Move right into the crater with D or →, or drag. Open the valve after the tremor.",
+    "particles": {
+      "seed": 218,
+      "tickSeconds": 0.016666666666666666,
+      "maxParticles": 1200
+    },
+    "result": {
+      "output": "prevented",
+      "cases": {
+        "true": "Valve opened. Steam escapes and the island is safe.",
+        "false": "The vent ruptured. Press R to try again."
+      }
+    }
   }
 }

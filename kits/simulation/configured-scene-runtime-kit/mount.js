@@ -1,3 +1,4 @@
+import { resolveNexusBindings } from "nexusengine/domains/runtime/sequence";
 import { describeSceneLights } from "nexusengine/domains/lighting";
 import { describeSceneCamera } from "nexusengine/domains/camera";
 import { normalizeAuthoringMaterial } from "nexusengine/domains/authoring/material";
@@ -99,10 +100,9 @@ export function mountScene({engine, document, scene, actions, targets, options})
     if(command.animation==="restart"){animationTime=0;playing=true;}
     if(command.animation==="toggle")playing=!playing;
     if(command.sequence){
+      const args=resolveNexusBindings(command.bind,new Map([["event",payload],["input",command.inputs]]),command.inputs);
       const operation=actions.get(command.sequence).fork();
       pending.add(operation);
-      const args={...command.inputs};
-      for(const [name,key] of Object.entries(command.bind??{})) args[name]=payload?.[key];
       operation.run(args).then(out=>{
         if(pending.has(operation))options.onResult?.(out,id);
       },err=>{

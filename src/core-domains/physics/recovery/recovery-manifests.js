@@ -5,40 +5,35 @@ const proofReferences = ["tests/core-domains/core-physics-qualification-public.m
 
 export const PHYSICS_RECOVERY_KIT_MANIFESTS = Object.freeze([
   atomicKit({
-    id: "contact-recovery-kit", domainPath, apiName: "physicsContactRecovery",
-    requires: ["n:physics", "physics:contact-persistence"], provides: ["n:physics:recovery", "physics:contact-recovery"],
+    stateless: true, id: "contact-recovery-kit", domainPath, apiName: "physicsContactRecovery", provides: ["n:physics:recovery", "physics:contact-recovery"],
     responsibility: "Reconstruct or invalidate manifolds and proxies after restore, detach or relocation.",
     proofReferences: [...proofReferences, "tests/core-domains/core-physics-recovery.mjs"],
     module: "./src/core-domains/physics/recovery/kits/contact-recovery-kit/index.js", exportName: "createContactRecoveryKit",
     publicSubpath: "./domains/physics/recovery/contact-recovery"
   }),
   atomicKit({
-    id: "invalid-state-detection-kit", domainPath, apiName: "physicsInvalidStateDetection",
-    requires: ["n:physics", "physics:body-registry"], provides: ["physics:invalid-state-detection"],
+    stateless: true, id: "invalid-state-detection-kit", domainPath, apiName: "physicsInvalidStateDetection", provides: ["physics:invalid-state-detection"],
     responsibility: "Validate finite state, pose, topology, receipt consistency and convergence before commit.",
     proofReferences: [...proofReferences, "tests/core-domains/core-physics-recovery.mjs"],
     module: "./src/core-domains/physics/recovery/kits/invalid-state-detection-kit/index.js", exportName: "createInvalidStateDetectionKit",
     publicSubpath: "./domains/physics/recovery/invalid-state-detection"
   }),
   atomicKit({
-    id: "kill-boundary-kit", domainPath, apiName: "physicsKillBoundary",
-    requires: ["n:physics"], provides: ["physics:kill-boundary"],
+    stateless: true, id: "kill-boundary-kit", domainPath, apiName: "physicsKillBoundary", provides: ["physics:kill-boundary"],
     responsibility: "Report configured physical bounds crossings without choosing game rules.",
     proofReferences: [...proofReferences, "tests/core-domains/core-physics-recovery.mjs"],
     module: "./src/core-domains/physics/recovery/kits/kill-boundary-kit/index.js", exportName: "createKillBoundaryKit",
     publicSubpath: "./domains/physics/recovery/kill-boundary"
   }),
   atomicKit({
-    id: "physics-failure-receipt-kit", domainPath, apiName: "physicsFailureReceipt",
-    requires: ["n:physics"], provides: ["physics:failure-receipt"],
+    stateless: true, id: "physics-failure-receipt-kit", domainPath, apiName: "physicsFailureReceipt", provides: ["physics:failure-receipt"],
     responsibility: "Return a bounded structured failure with tick, cause, ownership and restoration status.",
     proofReferences: [...proofReferences, "tests/core-domains/core-physics-recovery.mjs"],
     module: "./src/core-domains/physics/recovery/kits/physics-failure-receipt-kit/index.js", exportName: "createPhysicsFailureReceiptKit",
     publicSubpath: "./domains/physics/recovery/physics-failure-receipt"
   }),
   atomicKit({
-    id: "soft-respawn-contract-kit", domainPath, apiName: "physicsSoftRespawnContract",
-    requires: ["n:physics", "physics:body-registry"], provides: ["physics:soft-respawn-contract"],
+    stateless: true, id: "soft-respawn-contract-kit", domainPath, apiName: "physicsSoftRespawnContract", provides: ["physics:soft-respawn-contract"],
     responsibility: "Offer a portable recovery request to the existing Simulation recovery service.",
     proofReferences: [...proofReferences, "tests/core-domains/core-physics-recovery.mjs"],
     module: "./src/core-domains/physics/recovery/kits/soft-respawn-contract-kit/index.js", exportName: "createSoftRespawnContractKit",

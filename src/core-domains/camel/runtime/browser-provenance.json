@@ -16,14 +16,14 @@
   },
   "artifact": {
     "schema": "nexusengine.camel-wasm-artifact/1",
-    "sha256": "0fba715a298d006548c109def880e1dedb0add5e002fc763ba55f4209ad6361f",
-    "bytes": 1577530,
+    "sha256": "cd9f5198d7ce722db9fb631b33805cebd47c3291b16c510a623043660bd9a668",
+    "bytes": 897923,
     "upstreamCommit": "e7b770737516558652d38642583c6db184fd3fd4",
     "rust": "1.90.0",
     "binaryen": "123.0.0",
     "target": "wasm32-unknown-unknown"
   },
-  "buildSourceHash": "0b84d6367aba627a09e728b5217de4ab94860563bda860c092c75ea619017eb2",
+  "buildSourceHash": "364f9a68ca7b55c9bed30cc8c7e2bfd8c3217ec1f1e8e08da015d11cc881d55c",
   "buildInputs": [
     {
       "path": "runtime/upstream/packages/camel-library-manager/Cargo.toml",
@@ -139,7 +139,7 @@
     },
     {
       "path": "runtime/wasm/build.mjs",
-      "sha256": "bf053e42cfc1ee11ab94adc12ec608bc89a8f61a0d0eba26c8edffef80e64851"
+      "sha256": "f9f80293c4c9062e2d44b833c82bf77923f20441524e576c21e02ac5e036cad4"
     },
     {
       "path": "runtime/wasm/package-lock.json",
@@ -204,8 +204,21 @@
     }
   ],
   "rebuildNotes": {
-    "sameCheckoutRepeat": "identical SHA256 on repeated pinned builds",
+    "sameCheckoutRepeat": "Original build evidence applies to the preserved input. Repeat the final pass from that input for the shipped browser artifact.",
     "differentCheckoutPath": "Byte-for-byte reproducibility not claimed; Rust/Cargo crate identity and function layout may vary despite path remapping. Verify any rebuilt artifact and update its integrity record after testing."
   },
-  "nativeArtifact": "Existing darwin-arm64.node and integrity.json preserved without changes"
+  "nativeArtifact": "Existing darwin-arm64.node and integrity.json preserved without changes",
+  "postprocess": {
+    "input": {
+      "schema": "nexusengine.camel-wasm-artifact/1",
+      "sha256": "0fba715a298d006548c109def880e1dedb0add5e002fc763ba55f4209ad6361f",
+      "bytes": 1577530,
+      "upstreamCommit": "e7b770737516558652d38642583c6db184fd3fd4",
+      "rust": "1.90.0",
+      "binaryen": "123.0.0",
+      "target": "wasm32-unknown-unknown"
+    },
+    "pass": "wasm-opt --enable-bulk-memory -Oz --coalesce-locals",
+    "source": "Preserved asyncified module from the pinned release baseline. Only the final Binaryen pass was rerun."
+  }
 }

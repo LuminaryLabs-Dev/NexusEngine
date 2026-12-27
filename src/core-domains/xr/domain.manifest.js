@@ -28,6 +28,8 @@ export const xrDomainManifest = defineCoreDomainManifest(manifestShell({
     provides: ["xr:" + key], module: "./src/core-domains/xr/kits/" + id + "/index.js",
     exportName, publicSubpath: "./domains/xr/" + key, proofReferences
   }))
-}));
+}), {
+  "xr-rig-kit": { activation: ["tracking"], methods: { recenter: ["origin"], resume: [], snapshot: [], suspend: [], worldPose: ["local"] } },
+});
 
 export default xrDomainManifest;

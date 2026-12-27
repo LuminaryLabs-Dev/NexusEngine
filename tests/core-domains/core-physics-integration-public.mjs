@@ -16,16 +16,11 @@ for (const name of ["Integration","Execution","Determinism","Recovery","Articula
     assert.deepEqual([...kit.requires].sort(),[...manifest.requires].sort());
     assert.equal(service.getContract().id,manifest.id);
     for (const method of service.getContract().methods) assert.equal(typeof service[method],"function");
-    const snapshot=service.getSnapshot();
-    service.loadSnapshot(snapshot);
-    assert.throws(()=>service.update({bogus:true}));
-    assert.throws(()=>createEngine({domainKits:false,kits:[factory()]}),/missing token/);
-    for (const token of manifest.requires) {
-      const providers=engine.kits.filter(k=>k.provides?.includes(token));
-      assert(providers.length,token);
-      const reduced=engine.kits.map(k=>({...k,provides:k.provides?.filter(x=>x!==token)}));
-      assert.throws(()=>createEngine({domainKits:false,kits:reduced}),error=>error.message.includes(token));
-    }
+    assert.equal(service.getSnapshot,undefined);
+    assert.equal(service.update,undefined);
+    assert.deepEqual(kit.requires,[]);
+    const isolated=createEngine({domainKits:false,kits:[factory()]});
+    assert.deepEqual(isolated.n[manifest.apiName].getContract(),service.getContract());
     engine.installKit(factory());
   }
 }

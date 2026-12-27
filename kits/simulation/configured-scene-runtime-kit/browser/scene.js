@@ -93,6 +93,37 @@ function texture(name,sheet){
   return clouds.get(key);
 }
 
+// Keep the unchanged prefix. A trail can appear between two particles, so
+// reuse the displaced suffix by kind in its original order for this draw.
+const displaced={mesh:[],sprite:[],trail:[]};
+function detachAfter(count){
+  while(layer.children.length>count){
+    const item=layer.children.at(-1);
+    layer.remove(item);
+    displaced[item.userData.kind].push(item);
+  }
+}
+function releaseUnused(){
+  for(const items of Object.values(displaced)){
+    for(const item of items){
+      item.material.map?.dispose();
+      item.material.dispose();
+      if(item.userData.kind==="trail")item.geometry.dispose();
+    }
+    items.length=0;
+  }
+}
+function particleView(index,kind) {
+  const current=layer.children[index];
+  if(current?.userData.kind===kind)return current;
+  if(current)detachAfter(index);
+  const item=displaced[kind].pop()??(kind==="sprite"?new T.Sprite(new T.SpriteMaterial({transparent:true,depthWrite:false})):
+    kind==="trail"?new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({side:T.DoubleSide,transparent:true,depthWrite:false})):
+    new T.Mesh(shape,new T.MeshStandardMaterial({transparent:true})));
+  item.userData.kind=kind;
+  layer.add(item);
+  return item;
+}
 function draw(){
   const current=session.frame;
   for(const [id,t] of Object.entries(current.transforms)){
@@ -124,38 +155,57 @@ function draw(){
   const shake=n.camera.smoothing.hasController(settings.controller) && n.camera.smoothing.getDescriptor(settings.controller);
   if(shake?.position)camera.position.add(eye.fromArray(shake.position));
   world.updateMatrixWorld();
-  for(const m of [...layer.children]){
-    m.material.map?.dispose();m.material.dispose();if(m.userData.transient)m.geometry.dispose();layer.remove(m);
-  }
+  let index=0;
   for(const p of current.particles?.particles??[]){
-    const a=n.renderParticleRender.appearance(p,dt),color=new T.Color().fromArray(a.color);
-    const map=a.texture?texture(a.texture,p.style?.sheet).clone():null;
-    if(map){map.offset.fromArray(a.uv);map.repeat.fromArray(a.uv,2);map.needsUpdate=true;}
-    const authored=materials.get(a.material);
-    if(authored)color.multiply(authored.color);
-    const settings={color,transparent:true,opacity:a.opacity,depthWrite:!a.billboard,
-      blending:a.blend==="add"?T.AdditiveBlending:a.blend==="multiply"?T.MultiplyBlending:T.NormalBlending};
-    const m=a.billboard ? new T.Sprite(new T.SpriteMaterial({...settings,map,rotation:a.rotation})) :
-      new T.Mesh(geometry.get(a.mesh)??shapes.get(a.mesh)??shape,new T.MeshStandardMaterial({...settings,roughness:a.parameters.roughness??authored?.roughness??.25,metalness:a.parameters.metallic??authored?.metalness??0,emissive:authored?.emissive??color,emissiveIntensity:a.parameters.emissiveIntensity??.16}));
+    const a=n.renderParticleRender.appearance(p,dt),authored=materials.get(a.material);
+    const m=particleView(index++,a.billboard?"sprite":"mesh"),mat=m.material;
+    mat.color.fromArray(a.color);
+    if(authored)mat.color.multiply(authored.color);
+    mat.opacity=a.opacity;
+    mat.blending=a.blend==="add"?T.AdditiveBlending:a.blend==="multiply"?T.MultiplyBlending:T.NormalBlending;
     m.position.fromArray(a.position).applyMatrix4(world.matrixWorld);
     m.scale.set(a.size,a.length,a.size);
-    if(!a.billboard){
+    if(a.billboard){
+      const source=a.texture?texture(a.texture,p.style?.sheet):null;
+      if((m.userData.source??null)!==source){
+        mat.map?.dispose();
+        mat.map=source?.clone()??null;
+        m.userData.source=source;
+        mat.needsUpdate=true;
+      }
+      if(mat.map){mat.map.offset.fromArray(a.uv);mat.map.repeat.fromArray(a.uv,2);}
+      mat.rotation=a.rotation;
+    }else{
+      m.geometry=geometry.get(a.mesh)??shapes.get(a.mesh)??shape;
+      mat.roughness=a.parameters.roughness??authored?.roughness??.25;
+      mat.metalness=a.parameters.metallic??authored?.metalness??0;
+      mat.emissive.copy(authored?.emissive??mat.color);
+      mat.emissiveIntensity=a.parameters.emissiveIntensity??.16;
+      m.quaternion.identity();
       velocity.fromArray(a.velocity);
       if(velocity.lengthSq()>0)m.quaternion.setFromUnitVectors(up,velocity.transformDirection(world.matrixWorld));
       m.rotateY(a.rotation);
     }
-    layer.add(m);
     if(a.trail){
-      const strip=new T.BufferGeometry();
-      strip.setAttribute("position",new T.Float32BufferAttribute(a.trail.positions,3));
-      strip.setIndex(a.trail.indices);
-      const ribbon=new T.Mesh(strip,new T.MeshBasicMaterial({color,side:T.DoubleSide,transparent:true,
-        depthWrite:false,opacity:a.opacity*.56,blending:settings.blending}));
-      ribbon.applyMatrix4(world.matrixWorld);
-      ribbon.userData.transient=true;
-      layer.add(ribbon);
+      const ribbon=particleView(index++,"trail"),{positions,indices}=a.trail;
+      const buffer=ribbon.geometry.getAttribute("position");
+      if(buffer?.array.length===positions.length){
+        buffer.array.set(positions);
+        buffer.needsUpdate=true;
+        ribbon.geometry.boundingSphere=null;
+      }else{
+        if(buffer){ribbon.geometry.dispose();ribbon.geometry=new T.BufferGeometry();}
+        ribbon.geometry.setAttribute("position",new T.Float32BufferAttribute(positions,3));
+        ribbon.geometry.setIndex(indices);
+      }
+      ribbon.material.color.copy(mat.color);
+      ribbon.material.opacity=a.opacity*.56;
+      ribbon.material.blending=mat.blending;
+      world.matrixWorld.decompose(ribbon.position,ribbon.quaternion,ribbon.scale);
     }
   }
+  detachAfter(index);
+  releaseUnused();
   renderer.render(world,camera);
 
 }
@@ -170,11 +220,23 @@ function pick(x,y){
     }
   }
 }
-return {draw,pick,canvas:renderer.domElement,dispose(){
-  removeEventListener("resize",resize);
+// Release the old renderer's disposal listeners before Three.js creates
+// fresh WebGL state. The CPU scene and simulation stay live across loss.
+function releaseResources(){
+  releaseUnused();
   const resources=new Set([...geometry.values(),...materials.values(),...clouds.values(),...shapes.values(),shape,fallback]);
   world.traverse(o=>{if(o.geometry)resources.add(o.geometry);if(o.material)resources.add(o.material);if(o.material?.map)resources.add(o.material.map);});
   for(const resource of resources)resource.dispose();
-  renderer.dispose();renderer.domElement.remove();
+}
+const canvas=renderer.domElement;
+canvas.addEventListener("webglcontextlost",releaseResources);
+canvas.addEventListener("webglcontextrestored",draw);
+return {draw,pick,canvas,dispose(){
+  removeEventListener("resize",resize);
+  canvas.removeEventListener("webglcontextlost",releaseResources);
+  canvas.removeEventListener("webglcontextrestored",draw);
+  releaseResources();
+  layer.clear();
+  renderer.dispose();canvas.remove();
 }};
 }

@@ -109,16 +109,16 @@ ownership ledger, API reference, guide indexes, and MCP records derive from
 those manifests. There is no transitional Core Kit source tree or hardcoded
 Core catalog.
 
-## 0.0.5 Development
+## 0.0.7 candidate
+
+[Release scope](RELEASE_0.0.7.md) covers domain-owned operations, optional
+Sequence, self-contained documents, particle compute and provider qualification.
+Direct JavaScript services remain available. Consult the
+[operation catalog](docs/generated/NEXUS-OPERATIONS.json) for each installed input.
 
 The [first Physics runtime slice](docs/PHYSICS-FIRST-SLICE.md) connects existing
-Core state owners to an external executable provider and Three.js view. It
-adds bounded Body/Step commits and optional transactional tick checkpoints.
-Development stays on `main` with no numeric 0.0.5 branch. Package version and
-full release readiness are not advanced by this partial milestone.
-
-
-The `0.0.5` work establishes `n:physics` and `n:render` as canonical Core
+Core state owners to an external executable provider and Three.js view.
+The engine uses `n:physics` and `n:render` as canonical Core
 domains. Physics currently owns strict portable contracts plus explicit
 installation, startup, step, shutdown, reset, and snapshot lifecycle atoms.
 It also owns physical material identity, friction, restitution, SI density,
@@ -322,14 +322,14 @@ See [Operations](docs/OPERATIONS.md) for expected evidence.
 
 ## Project Status
 
-- Package metadata version: `0.0.5`
+- Package metadata version: `0.0.7`
 - Runtime: ESM on Node.js 18 or later
 - API status: release candidate under active proof
 - License: MIT
 - Publication: no npm publication, Git tag, GitHub Release, deployment, or
-  immutable `0.0.5` branch is implied by local validation
+  immutable `0.0.7` branch is implied by local validation
 
-See [CHANGELOG.md](CHANGELOG.md), [RELEASE_0.0.5.md](RELEASE_0.0.5.md), and
+See [CHANGELOG.md](CHANGELOG.md), [RELEASE_0.0.7.md](RELEASE_0.0.7.md), and
 [Security](SECURITY.md) for current boundaries.
 
 Native and hybrid host builds: [Build host guide](docs/BUILD-NATIVE-HOST.md).
