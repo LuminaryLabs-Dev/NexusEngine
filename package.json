@@ -802,6 +802,7 @@
     "qualify:self-test": "node --test tests/qualification-inventory.mjs",
     "validate": "node scripts/validate-local.mjs --group default",
     "validate:core": "node scripts/validate-local.mjs --group core",
+    "validate:object-shape": "node scripts/validate-local.mjs --group object-shape",
     "validate:physics": "node scripts/validate-local.mjs --group physics",
     "validate:render": "node scripts/validate-local.mjs --group render",
     "validate:providers": "node scripts/validate-local.mjs --group providers",

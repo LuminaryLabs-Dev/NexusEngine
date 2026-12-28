@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "bop-it.release-branch-policy/1",
+  "schemaVersion": "bop-it-02.release-branch-policy/1",
   "remote": "origin",
   "defaultBranch": "auto",
   "versionBranchPattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
@@ -98,12 +98,12 @@
       "name": "Prove package contents",
       "argv": ["npm", "pack", "--dry-run", "--json"],
       "cwd": "."
+    },
+    {
+      "name": "Verify local Engine, object shape, Android XR and Windows PCVR reports",
+      "argv": ["node", "scripts/check-release-inventory.mjs", "--gates", "local-checks"],
+      "cwd": "."
     }
   ],
-  "requiredHostedChecks": [
-    "NexusEngine Tests",
-    "Validate Core Object Shape",
-    "Build Android XR Package",
-    "Build PCVR Package"
-  ]
+  "requiredHostedChecks": []
 }

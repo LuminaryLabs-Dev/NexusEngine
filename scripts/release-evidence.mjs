@@ -1,15 +1,16 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, realpathSync, statSync } from "node:fs";
-import { resolve, isAbsolute, relative, sep } from "node:path";
+import { dirname, join, resolve, isAbsolute, relative, sep } from "node:path";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
+import { installedSteps, selectSteps } from "./local-validation-plan.mjs";
 
-function evidenceFile(root, file, sha256) {
+function evidenceFile(root, file, sha256, {allowEmpty=false}={}) {
   assert.ok(typeof file==="string" && !isAbsolute(file));
   const path=realpathSync(resolve(root,file)), rel=relative(realpathSync(root),path);
   assert.ok(rel && !isAbsolute(rel) && rel.split(sep)[0]!==".." && statSync(path).isFile());
   const bytes=readFileSync(path);
-  assert.ok(bytes.length>0);
+  assert.ok(allowEmpty || bytes.length>0);
   assert.equal(createHash("sha256").update(bytes).digest("hex"),sha256);
   return bytes;
 }
@@ -119,6 +120,56 @@ function reviewSource(root, receipt, proof, policy, commit) {
 }
 
 
+// Reports can come from separate machines. Verify their bytes and the exact
+// local runner plan before accepting any result for the selected commit.
+export function reviewLocalReport(root, {group,capture,sha256}, commit) {
+  const report=JSON.parse(evidenceFile(root,capture,sha256));
+  const directory=dirname(capture);
+  assert.equal(report.schema,"nexusengine.local-validation/1");
+  assert.equal(report.group,group);
+  assert.equal(report.verdict,"passed",group+" did not pass");
+  assert.equal(report.sourceUnchanged,true);
+  assert.equal(report.source.commit,commit);
+  assert.ok(!report.simulated && report.environment?.platform,"Missing real host");
+  assert.equal(report.source.tree,git("rev-parse",commit+"^{tree}").trim());
+  const lock=createHash("sha256").update(git("show",commit+":package-lock.json")).digest("hex");
+  assert.equal(report.source.lockSha256,lock);
+  assert.equal(report.source.status,"");
+  assert.deepEqual(report.after,report.source);
+  const plan=installedSteps(selectSteps(group));
+  assert.equal(report.checks.length,plan.length,"Incomplete "+group+" report");
+  for (const [index,step] of plan.entries()) {
+    const check=report.checks[index];
+    assert.equal(check.id,step.id);
+    assert.equal(check.suite,step.suite);
+    assert.deepEqual(check.argv,[step.tool,...step.args]);
+    assert.equal(check.browser,step.browser);
+    assert.equal(check.status,"passed");
+    assert.equal(check.exitCode,0);
+    assert.ok(!check.simulated && !check.reason);
+    assert.equal(check.signal,null);
+    assert.equal(check.log,String(index).padStart(3,"0")+"-"+step.id+".log");
+    // A successful Git diff can have no output.
+    evidenceFile(root,join(directory,check.log),check.logSha256,{allowEmpty:true});
+    if (step.platforms) assert.ok(step.platforms.includes(report.environment.platform),"Wrong build host");
+    if (step.nativeTarget) {
+      const proof=check.nativeProof;
+      assert.equal(proof.capture,"native-state/ci-evidence/"+step.nativeTarget+".json");
+      const native=JSON.parse(evidenceFile(root,join(directory,proof.capture),proof.sha256));
+      assert.equal(native.schema,"nexusengine.native-package-ci-proof/1");
+      assert.equal(native.target,step.nativeTarget);
+      assert.equal(native.executionMode,"native");
+      assert.equal(native.packageValidation.ok,true);
+      assert.equal(native.packageValidation.status,"package-proven");
+      assert.equal(native.packageValidation.hardware,false);
+      assert.equal(native.projectImmutability.ok,true);
+      assert.equal(native.repeatedApply.noOp,true);
+      assert.match(native.artifactHash,/^sha256:[0-9a-f]{64}$/);
+    }
+  }
+  return true;
+}
+
 // Structured checks supplement source-pinned, reviewed requirement receipts.
 // Each measurement links its original raw capture, never a historical status.
 export function reviewReleaseGate(root,receipt,policy,commit) {
@@ -200,12 +251,13 @@ export function reviewReleaseGate(root,receipt,policy,commit) {
       assert.equal(proof.approval.approved,true);
       assert.deepEqual(proof.approval.scopeExclusions,policy.scopeExclusions);
       break;
-    case "hosted-checks":
-      for(const run of unique(proof.workflows,"name",policy.hosted)){
-        recorded(run);
-        assert.match(run.url,/^https:\/\/github\.com\/LuminaryLabs-Dev\/NexusEngine\/actions\/runs\/[0-9]+/i);
-      }
+    case "local-checks": {
+      requireCleanCandidate(commit);
+      const reports=unique(proof.reports,"group",policy.localChecks);
+      assert.ok(reports.length>0 && reports.length===policy.localChecks.length);
+      for (const report of reports) reviewLocalReport(root,report,commit);
       break;
+    }
     case "particle-parity":
       recorded(proof.comparison);
       assert.ok(proof.comparison.dispatches>0 && proof.comparison.samples>0 &&

@@ -93,7 +93,7 @@
     "clean-package-consumer",
     "the-open-above",
     "documentation",
-    "hosted-checks",
+    "local-checks",
     "sensitive-data-scan",
     "clean-candidate-history",
     "test-change-review",
@@ -103,12 +103,7 @@
     "rollback",
     "particle-parity"
   ],
-  "hosted": [
-    "NexusEngine Tests",
-    "Validate Core Object Shape",
-    "Build Android XR Package",
-    "Build PCVR Package"
-  ],
+  "localChecks": ["core", "object-shape", "android-xr", "pcvr"],
   "performance": {
     "frames": 120,
     "p95Ms": 33.333333333333336,

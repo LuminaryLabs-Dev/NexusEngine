@@ -4,7 +4,7 @@ Core architecture, composition, integration, and migration reference
 
 Version: `0.0.7`<br>
 Core registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726`<br>
-Guide content SHA-256: `724c3c019fc3c5e1b68115bb56d58efdb59fd50ca2d45d75bb7969827984a532`
+Guide content SHA-256: `3ea6ac41ba3f90b6abb59eab1337cff0ff0375af5ff413439cb01330ca933748`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1567,7 +1567,7 @@ Consumer repositories must install the exact packed or committed Engine source. 
 
 The 0.0.7 policy derives checks from the catalog and assigns each historical
 action a current owner. Pure calculations prove immutability. Stateful services
-retain lifecycle proof. Keep hardware captures, cross-host results, hosted checks
+retain lifecycle proof. Keep hardware captures, cross-host results, local checks
 and installed consumer evidence tied to the same source commit. Check release
 readiness separately from regression. Freeze or promote only the exact
 candidate approved by the maintainer.

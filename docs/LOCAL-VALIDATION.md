@@ -1,17 +1,15 @@
-# Local qualification and hosted-validation cutover (development candidate)
+# Local qualification for Nexus Engine 0.0.7
 
-The 0.0.7 branch has no GitHub Actions workflows. Its release policy still
-requires hosted results for the Engine tests, object shapes, Android XR
-and PCVR packages. Local reports remain useful for development. They cannot
-satisfy that gate without a separate policy decision.
+Four local reports are required for the same clean commit. The Engine verifies
+them together. Windows PCVR and Android XR can use different build machines.
+Headset evidence and release approval remain separate requirements.
 
 ## Source and prerequisites
 
 Use a complete, clean Git checkout, with a locally committed candidate based on
 the approved main commit. Record the baseline and candidate SHAs. Reject dirty,
 shallow, skip-worktree and assume-unchanged checkouts. Use the package lock and
-Node/npm versions required by the source; Node 24 was used by the general hosted
-suite. Install pinned Chromium and required system libraries, Poppler tools,
+Node/npm versions required by the source. Install browser system libraries, Poppler tools,
 and supported native build toolchains. The runner never accepts licenses or
 provisions native SDKs automatically. Keep evidence outside all repositories.
 
@@ -23,7 +21,7 @@ npm run validate:inventory
 npm run validate:security -- --base origin/main
 ```
 
-Run the full portable/hosted-replacement suite with a clean, separate Kits
+Run the full portable suite with a clean, separate Kits
 checkout at its reviewed commit. Replace the placeholders with actual values.
 The equivalent host inputs are `NEXUSENGINE_VALIDATION_KITS_ROOT` and `NEXUSENGINE_VALIDATION_KITS_SHA`. An evidence directory can be specified with `--report-dir` (must be a new
 external directory with an existing parent). Without it, a unique temporary
@@ -31,13 +29,42 @@ external directory is created; copy the results to durable evidence storage.
 
 ```sh
 npm run validate:workflow-parity -- --install --base origin/main --kits-root <kits-checkout> --kits-sha <kits-commit>
-npm run validate:android-xr -- --install
-npm run validate:pcvr -- --install
+```
+
+## Four required reports
+
+Create an empty folder outside the repository. Run each command in a clean
+checkout of the same commit with the committed lockfile bytes. Each output
+directory must be new. Copy complete report directories from other hosts.
+
+```sh
+npm run validate:core -- --install --report-dir <reports>/core
+npm run validate:object-shape -- --install --report-dir <reports>/object-shape
+npm run validate:android-xr -- --install --report-dir <reports>/android-xr
+npm run validate:pcvr -- --install --report-dir <reports>/pcvr
+node scripts/check-release-inventory.mjs --local-reports <reports>
+```
+
+Core checks the generated records, qualification policy, tests, docs and
+package contents. It exercises Camel in Node, WebKit and Firefox. Object shape
+covers mesh inputs and outputs, visual capture and skinned geometry. Both XR
+builds require native package validation, project integrity and a repeat build
+that reuses the artifact.
+
+The final command checks the source, host, command list, exit codes, logs and
+native proof files. A missing or failed report blocks acceptance. Review the
+reports, then include the returned `reports` array in the `local-checks`
+review artifact described below. Place the proof bundle at the report root
+so relative capture paths resolve. Run the branch check with
+`NEXUSENGINE_RELEASE_PROOF` set to this bundle.
+
+```sh
+node scripts/check-release-inventory.mjs --gates local-checks
 ```
 
 The PCVR proof requires Windows. Android requires the actual SDK/NDK, Gradle,
 JDK, Rust and target capabilities selected by the strict-native Build plan.
-Former hosted reference versions: JDK 17, Gradle 8.10.2, Android platform 35,
+Reference toolchains include JDK 17, Gradle 8.10.2, Android platform 35,
 build-tools 34.0.0, CMake 3.22.1, NDK 27.0.12077973, Rust 1.85.0 and
 `aarch64-linux-android`. PCVR used Rust 1.85.0 with Windows MSVC. Verify the
 current plan rather than assuming these historical pins are sufficient. Package
@@ -49,6 +76,7 @@ proof is not execution on a physical headset.
 | --- | --- |
 | `npm run validate` | Core, Physics, Render, integration, inventory and security; supply baseline and Kits inputs |
 | `npm run validate:core` | Catalog, manifest contracts, ownership, legacy regressions, full smoke, docs, package dry run |
+| `npm run validate:object-shape` | Mesh inputs and outputs, visual capture and skinned geometry |
 | `npm run validate:physics` | Existing portable Physics suites, Constraints and five-package public/boundary proofs |
 | `npm run validate:render` | Render contracts, GPU ownership, provider mock-device checks and graphics runtime/browser |
 | `npm run validate:integration` | Compute, authoring, domain integration and object-shape tests |
@@ -60,9 +88,9 @@ proof is not execution on a physical headset.
 | `npm run validate:performance` | Existing scene and graphics benchmarks; full empirical acceptance pending |
 | `npm run validate:security` | Sanitizer regressions and full tree/introduced-history scan |
 | `npm run validate:inventory` | Canonical matrix IDs, dependencies, cycles, counts and graph export |
-| `npm run validate:workflow-parity` | Candidate replacement for existing hosted checks; additional native and offline receipts required |
+| `npm run validate:workflow-parity` | Portable checks with a locked install and baseline comparison |
 | `npm run validate:offline` | Exact source archives, Git bundle and optional dependency recovery |
-| `npm run validate:release` | All groups and fail-closed final release gates; requires `--install`, baseline and Kits identity |
+| `npm run validate:release` | Review local reports from each host and run final release checks with `--install`, baseline and Kits identity |
 
 Every runner receipt records the source commit/tree and lock hash, environment,
 commands, elapsed times, exit codes, logs and log SHA-256. Missing inputs are
@@ -128,7 +156,7 @@ validator, reviewer, relative artifact and SHA-256. Shared artifacts must
 enumerate every covered ID, acceptance, result and exact kit membership.
 Each capture requires a relative filename, hash, source commit, host and result.
 The [reviewer](../scripts/release-evidence.mjs) defines measured workloads,
-concrete providers, The Open Above, hardware, hosted runs and CPU/GPU proof.
+concrete providers, The Open Above, hardware, local reports and CPU/GPU proof.
 
 ### Freeze and test review
 

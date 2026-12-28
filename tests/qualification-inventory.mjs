@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { inspectInventory,evaluateEvidence,responsibilityInventory } from '../scripts/qualification-inventory.mjs';
 
+import { installedSteps, selectSteps } from '../scripts/local-validation-plan.mjs';
 import { changedTestFiles, reviewServiceEvidence, reviewReleaseGate, reviewVisualComparison } from '../scripts/release-evidence.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from "node:child_process";
@@ -71,6 +72,7 @@ test('release decisions bind the exact source, package and every changed test', 
     '-c','commit.gpgsign=false','-c','core.hooksPath='+join(root,'no-hooks'),...args],{cwd:repo,encoding:'utf8'}).trim();
   const version='0.0.7';
   writeFileSync(join(repo,'package.json'),JSON.stringify({name:'fixture',version}));
+  writeFileSync(join(repo,'package-lock.json'),'{}');
   mkdirSync(join(repo,'tests'));
   writeFileSync(join(repo,'tests','existing.mjs'),'initial');
   git('init','-q');git('add','.');git('commit','-qm','base');
@@ -108,11 +110,75 @@ test('release decisions bind the exact source, package and every changed test', 
     for(const invalid of [{approved:false},{approvedBy:''},{tree:baselineCommit},{sourceCommit:baselineCommit},
       {version:'0.0.6'},{package:other},
       {package:{capture,sha256:'0'.repeat(64)}}])assert.throws(()=>review('source-freeze',{...freeze,...invalid}));
+    verifyLocalCheckFixtures({root,save,sourceCommit,tree,reviewer,validator});
     writeFileSync('uncommitted','unreviewed');
     assert.throws(()=>review('source-freeze',freeze),/dirty/);
   } finally {process.chdir(original);}
 });
 
+
+// Synthetic fixtures exercise the evidence contract only. Never use them as release evidence.
+function verifyLocalCheckFixtures({root,save,sourceCommit,tree,reviewer,validator}) {
+  const id='local-checks', row={id,result:'passed',acceptance:id};
+  const policy={localChecks:['core','object-shape','android-xr','pcvr']};
+  const source={commit:sourceCommit,tree,status:'',lockSha256:createHash('sha256').update('{}').digest('hex')};
+  function report(group,alter=()=>{}) {
+    const checks=installedSteps(selectSteps(group)).map((step,i)=>{
+      const log=String(i).padStart(3,'0')+'-'+step.id+'.log';
+      const {sha256:logSha256}=save(group+'/'+log,{group,step:step.id});
+      const item={id:step.id,suite:step.suite,browser:step.browser,argv:[step.tool,...step.args],
+        status:'passed',exitCode:0,signal:null,log,logSha256};
+      if(step.nativeTarget) {
+        const capture='native-state/ci-evidence/'+group+'.json';
+        const {sha256}=save(group+'/'+capture,{schema:'nexusengine.native-package-ci-proof/1',
+          target:group,executionMode:'native',packageValidation:{ok:true,status:'package-proven',hardware:false},
+          projectImmutability:{ok:true},repeatedApply:{noOp:true},artifactHash:'sha256:'+'a'.repeat(64)});
+        item.nativeProof={capture,sha256};
+      }
+      return item;
+    });
+    const value={schema:'nexusengine.local-validation/1',group,checks,source:{...source},after:{...source},
+      environment:{platform:group==='pcvr'?'win32':'darwin'},sourceUnchanged:true,verdict:'passed'};
+    alter(value);
+    return {group,...save(group+'/validation.json',value)};
+  }
+  function review(reports) {
+    const {capture:artifact,sha256}=save('local-review.json',{sourceCommit,validator,
+      execution:'actual',requirements:[row],reports});
+    return reviewReleaseGate(root,{...row,sourceCommit,validator,reviewer,artifact,sha256},policy,sourceCommit);
+  }
+  const reports=policy.localChecks.map(group=>{
+    mkdirSync(join(root,group,'native-state','ci-evidence'),{recursive:true});
+    return report(group);
+  });
+  assert.ok(review(reports));
+  assert.throws(()=>review(reports.slice(1)));
+  assert.throws(()=>review([...reports,reports[0]]));
+  const wrongHost=report('pcvr',r=>{r.environment.platform='darwin';});
+  assert.throws(()=>review([...reports.slice(0,3),wrongHost]),/Wrong build host/);
+  reports[3]=report('pcvr');
+  for(const alter of [
+    r=>{r.source.commit='0'.repeat(40);},r=>{r.source.lockSha256='0'.repeat(64);},
+    r=>{r.after.status='M file';},r=>{r.sourceUnchanged=false;},r=>{r.simulated=true;},
+    r=>{r.checks.pop();},r=>{r.checks[0].status='skipped';},r=>{r.checks[0].exitCode=1;},
+    r=>{r.checks[0].argv=['node','unrelated.mjs'];},r=>{r.checks[0].logSha256='0'.repeat(64);},
+    r=>{r.checks.find(x=>x.browser==='firefox').browser='webkit';}
+  ]) assert.throws(()=>review([report('core',alter),...reports.slice(1)]));
+  reports[0]=report('core');
+  assert.ok(review(reports));
+  save('pcvr/native-state/ci-evidence/pcvr.json',{executionMode:'simulated'});
+  assert.throws(()=>review(reports));
+}
+
+test('the candidate policy requires all four local reports',()=>{
+  const repository=JSON.parse(readFileSync('.agent/release-policy.json','utf8'));
+  const policy=JSON.parse(readFileSync(repository.candidate.policy,'utf8'));
+  assert.deepEqual(repository.requiredHostedChecks,[]);
+  assert.ok(repository.checks.some(x=>x.argv.includes('local-checks')));
+  assert.deepEqual(policy.localChecks,['core','object-shape','android-xr','pcvr']);
+  assert.ok(policy.releaseGates.includes('local-checks'));
+  assert.ok(policy.releaseGates.includes('native-and-cross-host'));
+});
 
 test('provider ownership is independent of platform ordering and rejects simulated work', t=>{
   const {root,save}=evidenceFolder(t);

@@ -2,7 +2,8 @@ import {execFileSync} from "node:child_process";
 import {dirname,resolve} from "node:path";
 import {realpathSync} from "node:fs";
 import {responsibilityInventory} from "./qualification-inventory.mjs";
-import {reviewReleaseGate} from "./release-evidence.mjs";
+import {createHash} from "node:crypto";
+import {requireCleanCandidate,reviewLocalReport,reviewReleaseGate} from "./release-evidence.mjs";
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -41,6 +42,27 @@ if(process.argv[1]?.endsWith('check-release-inventory.mjs')){
     if(out)writeFileSync(join(out,"inventory-graph.json"),JSON.stringify(inventory,null,2)+"\n");
     console.log(inventory.totals);
     const gates=requireComplete ? policy.releaseGates : option("--gates")?.split(",")??[];
+    if(process.argv.includes("--local-reports")) {
+      // Preflight the report folder without granting a release decision.
+      const root=realpathSync(resolve(option("--local-reports")));
+      const commit=execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();
+      requireCleanCandidate(commit);
+      const reports=[];
+      for(const group of policy.localChecks) {
+        const capture=group+"/validation.json";
+        try {
+          const sha256=createHash("sha256").update(readFileSync(join(root,capture))).digest("hex");
+          const entry={group,capture,sha256};
+          reviewLocalReport(root,entry,commit);
+          reports.push(entry);
+          console.log(group+" passed");
+        } catch(error) {
+          console.error(group+" unavailable or invalid: "+error.message);
+          process.exitCode=2;
+        }
+      }
+      if(!process.exitCode) console.log(JSON.stringify({sourceCommit:commit,reports},null,2));
+    }
     const file=process.env.NEXUSENGINE_RELEASE_PROOF;
     if((gates.length || requireComplete) && !file) {
       console.error("Missing candidate evidence for "+(gates.join(", ")||"complete qualification"));

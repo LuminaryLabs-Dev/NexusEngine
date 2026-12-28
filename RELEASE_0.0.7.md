@@ -30,7 +30,7 @@ definitions may still be referenced.
 
 The [candidate policy](.agent/versions/0.0.7/qualification-policy.json) sets scope.
 See [validation](docs/LOCAL-VALIDATION.md) and [Sequence](docs/sequence-production.md).
-Missing native, device, hosted or consumer results hold release. Promotion requires
+Missing local checks, native builds, device tests or consumer results hold release. Promotion requires
 separate approval for the exact qualified source. No dependency pin changes are required.
 
 Freeze approval binds the exact source tree and package. Review changed

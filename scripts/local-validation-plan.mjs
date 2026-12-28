@@ -5,9 +5,14 @@ const test = (name, path) => node(name, path);
 const gate = (id, gates) => ({...node(id,"scripts/check-release-inventory.mjs","--gates",gates),evidence:true});
 const cd = 'tests/core-domains/';
 const ck = 'tests/core-kits/';
+const objectShape = ['object-shape-domain','capture-shape-visual','object-shape-skinned-qualification']
+  .map(name=>test(name, cd+'core-'+name+'-smoke.mjs'));
+const camel = 'src/core-domains/camel/tests';
 export const suites = Object.freeze({
+  'object-shape': objectShape,
   core: [
     node('pdf-proof-tools','scripts/validate-local-semantics.mjs','preflight'),
+    npm('qualification-review','qualify:self-test'),
     npm('core-catalog', 'core:check'), npm('manifest-execution', 'core:contracts'),
     npm('ownership-generate', 'ownership:generate'), npm('ownership-check', 'ownership:check'),
     npm('protokits', 'protokits:check'), npm('migrations', 'migrations:check'),
@@ -18,6 +23,8 @@ export const suites = Object.freeze({
     npm('documentation', 'docs:check'), npm('guide-examples', 'guide:examples'),
     { id: 'package-dry-run', tool: 'npm', args: ['pack', '--dry-run', '--json'] },
     node('responsibility-inventory', 'scripts/check-release-inventory.mjs'),
+    node('camel-node', camel+'/run-node-bridge.mjs'),
+    ...['webkit','firefox'].map(browser=>({...node('camel-'+browser,camel+'/run-browser.mjs'),browser})),
     node('local-validation-self-test', '--test', 'tests/local-validation-runner.mjs'),
   ],
   physics: [
@@ -44,23 +51,24 @@ export const suites = Object.freeze({
     test('agent-composition', ck+'core-agent-loop-composition-smoke.mjs'),
     node('authoring-harnesses', '--test', ...['harness-contracts','harness-safety','creative-harnesses','creative-install'].map(n=>cd+'core-authoring-'+n+'.mjs'), ck+'core-authoring-creative-loops.mjs'),
     npm('authoring-generated', 'authoring:check'), npm('authoring-consolidation', 'test:authoring:consolidation'),
-    ...['object-shape-domain','capture-shape-visual','object-shape-skinned-qualification'].map(n=>test(n, cd+'core-'+n+'-smoke.mjs')),
+    ...objectShape,
   ],
   build: [npm('quickjs-build', 'test:build:quickjs'), npm('openxr-source-build', 'test:build:openxr'), npm('host-native-build', 'test:build:host-native')],
-  'android-xr': [{...npm('android-xr-native-package', 'test:build:android-xr'), platforms: ['linux','darwin','win32']}],
-  pcvr: [{...npm('pcvr-native-package','test:build:pcvr'), platforms:['win32']}],
+  'android-xr': [{...npm('android-xr-native-package', 'test:build:android-xr'), nativeTarget:'android-xr', platforms: ['linux','darwin','win32']}],
+  pcvr: [{...npm('pcvr-native-package','test:build:pcvr'), nativeTarget:'pcvr', platforms:['win32']}],
   performance: [npm('scene-benchmark','benchmark:scene'), npm('graphics-benchmark','benchmark:graphics'), gate('performance-acceptance','representative-performance')],
   providers: [{...node('external-physics-runtime','scripts/validate-external-kits.mjs'), externalKits:true, providerSuite:'physics'}, test('physics-provider-contract', ck+'core-physics-provider-smoke.mjs'), gate('provider-acceptance','actual-physics-providers,actual-render-providers')],
   consumer: [node('clean-package-consumer','scripts/validate-clean-consumer.mjs'), gate('open-above-acceptance','the-open-above')],
   security: [node('sanitizer-regression','tests/publish-history-sanitizer.mjs'), { id: 'publish-safety', tool:'node', args:['scripts/sanitize-publish-history.mjs','--mode','scan'], security:true }],
   inventory: [node('inventory-graph','scripts/check-release-inventory.mjs')],
-  'release-gates': [{...node('all-required-actions','scripts/check-release-inventory.mjs','--require-complete'),evidence:true}, gate('native-and-cross-host-proof','native-and-cross-host,hosted-checks,particle-parity')]
+  'release-gates': [{...node('all-required-actions','scripts/check-release-inventory.mjs','--require-complete'),evidence:true}, gate('native-and-cross-host-proof','native-and-cross-host,local-checks,particle-parity')]
 });
 export const groups = Object.freeze({
   ...Object.fromEntries(Object.keys(suites).map(k=>[k,[k]])),
   default: ['core','physics','render','integration','inventory','security'],
   'workflow-parity': ['core','physics','render','integration','inventory','security'],
-  release: ['core','physics','render','integration','inventory','security','build','android-xr','pcvr','performance','providers','consumer','release-gates']
+  // Native packages are built on their own hosts and verified together at release.
+  release: ['core','physics','render','integration','inventory','security','build','performance','providers','consumer','release-gates']
 });
 export function selectSteps(group, groupMap=groups, suiteMap=suites) {
   if (!Object.hasOwn(groupMap,group)) throw new Error(`Unknown validation group: ${group}`);
@@ -69,4 +77,20 @@ export function selectSteps(group, groupMap=groups, suiteMap=suites) {
     if (!Object.hasOwn(suiteMap,suite)) throw new Error(`Unknown suite ${suite}`);
     return suiteMap[suite].filter(step=>{ if(ids.has(step.id)) return false; ids.add(step.id); return true; }).map(step=>({...step,suite}));
   });
+}
+
+// Use the same setup and command order for execution and evidence review.
+export function installedSteps(steps) {
+  const setup = (id,...args) => ({id,suite:'setup',tool:'npm',args});
+  const ci = ['ci','--ignore-scripts','--no-audit','--no-fund'];
+  const browsers = ['exec','--offline','--','playwright','install'];
+  const plan = [setup('locked-install',...ci)];
+  if (steps.some(step=>step.suite==='core' || step.suite==='render')) {
+    plan.push(setup('pinned-browser-install',...browsers,'chromium'));
+  }
+  if (steps.some(step=>step.browser)) {
+    plan.push(setup('camel-install','--prefix',camel,...ci),
+      setup('camel-browsers','--prefix',camel,...browsers,'webkit','firefox'));
+  }
+  return [...plan,...steps];
 }

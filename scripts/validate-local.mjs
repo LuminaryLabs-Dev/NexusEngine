@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, openSy
 import { tmpdir, platform, arch, release, cpus, totalmem } from 'node:os';
 import { resolve, relative, isAbsolute, join, dirname, basename, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { selectSteps } from './local-validation-plan.mjs';
+import { installedSteps, selectSteps } from './local-validation-plan.mjs';
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const git = (root,...args) => execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024}).trim();
 const stamp = () => new Date().toISOString();
@@ -69,10 +69,21 @@ function execStep(root, reportDir, step, base, index, timeoutMs, kits) {
   const log=join(reportDir,filename); const fd=openSync(log,'wx');
   const scratch=join(reportDir,'scratch',step.id);mkdirSync(scratch,{recursive:true});
   const started=process.hrtime.bigint();
+  const env={...process.env,TMPDIR:scratch,TEMP:scratch,TMP:scratch,
+    NEXUSENGINE_HOME:join(reportDir,'native-state'),NEXUSENGINE_VALIDATION_EVIDENCE:reportDir};
+  if(step.browser) {
+    env.CAMEL_BROWSER=step.browser;
+    delete env.CAMEL_BROWSER_EXECUTABLE;
+    result.browser=step.browser;
+  }
   let child;
-  try {child=spawnSync(command.command,command.args,{cwd:root,stdio:['ignore',fd,fd],env:{...process.env,TMPDIR:scratch,TEMP:scratch,TMP:scratch,NEXUSENGINE_HOME:join(reportDir,'native-state'),NEXUSENGINE_VALIDATION_EVIDENCE:reportDir},timeout:timeoutMs,windowsHide:true});}
+  try {child=spawnSync(command.command,command.args,{cwd:root,stdio:['ignore',fd,fd],env,timeout:timeoutMs,windowsHide:true});}
   finally {closeSync(fd);}
   const status=child.error?.code==='ETIMEDOUT'?'failed':child.error?'blocked':child.status===0?'passed':step.evidence&&child.status===2?'blocked':'failed';
+  if(status==='passed' && step.nativeTarget) {
+    const capture='native-state/ci-evidence/'+step.nativeTarget+'.json';
+    result.nativeProof={capture,sha256:sha256(readFileSync(join(reportDir,capture)))};
+  }
   return {...result,status,argv:[step.tool,...args],exitCode:child.status,signal:child.signal??null,reason:child.error?.code??(child.signal?`terminated by ${child.signal}`:null),elapsedMs:Number(process.hrtime.bigint()-started)/1e6,endedAt:stamp(),log:filename,logSha256:sha256(readFileSync(log))};
 }
 export function runValidation({root=process.cwd(),group='default',reportDir,baseRef,kitsRoot=process.env.NEXUSENGINE_VALIDATION_KITS_ROOT,kitsSha=process.env.NEXUSENGINE_VALIDATION_KITS_SHA,install=false,steps=selectSteps(group),timeoutMs=45*60*1000}={}) {
@@ -90,9 +101,9 @@ export function runValidation({root=process.cwd(),group='default',reportDir,base
       git(root,'merge-base','--is-ancestor',report.base,report.source.commit);
     }
     if(['release','workflow-parity'].includes(group)&&(!install||!report.base)) throw new Error('Release and workflow parity validation require --install and --base.');
-    const setup=install?[{id:'locked-install',suite:'setup',tool:'npm',args:['ci','--ignore-scripts','--no-audit','--no-fund']},{id:'pinned-browser-install',suite:'setup',tool:'npm',args:['exec','--offline','--','playwright','install','chromium']}]:[];
+    const plan=install ? installedSteps(steps) : steps;
     let setupFailed=false;
-    for(const [index,step] of [...setup,...steps].entries()) {
+    for(const [index,step] of plan.entries()) {
       const r=setupFailed?{id:step.id,suite:step.suite,status:'skipped',reason:'Dependency setup did not pass.'}:execStep(root,out,step,report.base,index,timeoutMs,{root:kitsRoot,sha:kitsSha});
       report.checks.push(r); if(step.suite==='setup'&&r.status!=='passed') setupFailed=true;
       save();

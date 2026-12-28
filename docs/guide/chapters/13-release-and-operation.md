@@ -29,7 +29,7 @@ Consumer repositories must install the exact packed or committed Engine source. 
 
 The 0.0.7 policy derives checks from the catalog and assigns each historical
 action a current owner. Pure calculations prove immutability. Stateful services
-retain lifecycle proof. Keep hardware captures, cross-host results, hosted checks
+retain lifecycle proof. Keep hardware captures, cross-host results, local checks
 and installed consumer evidence tied to the same source commit. Check release
 readiness separately from regression. Freeze or promote only the exact
 candidate approved by the maintainer.

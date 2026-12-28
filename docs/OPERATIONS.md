@@ -42,7 +42,7 @@ observations, blockers, and the next action in the active run folder.
 
 ## Install and Validate
 
-The proposed hosted-to-local cutover commands are documented in [Local validation](LOCAL-VALIDATION.md). Until their exact-source replacement proofs pass, keep the existing hosted gates. Use the lockfile and avoid lifecycle scripts during documentation validation:
+Follow [Local validation](LOCAL-VALIDATION.md) for the four required reports. Use the lockfile and disable lifecycle scripts when checking documentation.
 
 ```bash
 npm ci --ignore-scripts --no-audit --no-fund
@@ -97,7 +97,7 @@ suite is necessary evidence but is not proof that a release exists.
 
 - The 0.0.5 development candidate has no publication approval from local checks.
 - Android XR and PCVR are package-proven for this release only after their
-  applicable exact-candidate package proof passes; hosted checks remain required until the validated cutover. Runtime and headset proof remain separate.
+  local package builds pass on the exact candidate. Verify the runtime on each headset separately.
 - No incident-response procedure, support channel, or release timetable is
   documented.
 - The MCP SDK is optional and only required when a Node host connects the
