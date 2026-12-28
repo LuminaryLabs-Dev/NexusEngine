@@ -102,9 +102,16 @@ export function runValidation({root=process.cwd(),group='default',reportDir,base
     }
     if(['release','workflow-parity'].includes(group)&&(!install||!report.base)) throw new Error('Release and workflow parity validation require --install and --base.');
     const plan=install ? installedSteps(steps) : steps;
+    const isolated=join(out,'scratch','browser-source');
+    if(plan.some(step=>step.isolated)) {
+      // The clean index matches the recorded commit. Never install nested dependencies in src.
+      mkdirSync(isolated,{recursive:true});
+      git(root,'checkout-index','--all','--prefix='+isolated.split(sep).join('/')+'/');
+    }
     let setupFailed=false;
     for(const [index,step] of plan.entries()) {
-      const r=setupFailed?{id:step.id,suite:step.suite,status:'skipped',reason:'Dependency setup did not pass.'}:execStep(root,out,step,report.base,index,timeoutMs,{root:kitsRoot,sha:kitsSha});
+      const cwd=step.isolated ? isolated : root;
+      const r=setupFailed?{id:step.id,suite:step.suite,status:'skipped',reason:'Dependency setup did not pass.'}:execStep(cwd,out,step,report.base,index,timeoutMs,{root:kitsRoot,sha:kitsSha});
       report.checks.push(r); if(step.suite==='setup'&&r.status!=='passed') setupFailed=true;
       save();
     }

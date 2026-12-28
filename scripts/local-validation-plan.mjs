@@ -89,8 +89,9 @@ export function installedSteps(steps) {
     plan.push(setup('pinned-browser-install',...browsers,'chromium'));
   }
   if (steps.some(step=>step.browser)) {
-    plan.push(setup('camel-install','--prefix',camel,...ci),
-      setup('camel-browsers','--prefix',camel,...browsers,'webkit','firefox'));
+    // Camel has its own lockfile under src. Keep its installed packages out of source scans.
+    plan.push({...setup('camel-install','--prefix',camel,...ci),isolated:true},
+      {...setup('camel-browsers','--prefix',camel,...browsers,'webkit','firefox'),isolated:true});
   }
-  return [...plan,...steps];
+  return [...plan,...steps.map(step=>step.browser ? {...step,isolated:true} : step)];
 }

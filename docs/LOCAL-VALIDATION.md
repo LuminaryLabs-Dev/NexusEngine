@@ -46,10 +46,12 @@ node scripts/check-release-inventory.mjs --local-reports <reports>
 ```
 
 Core checks the generated records, qualification policy, tests, docs and
-package contents. It exercises Camel in Node, WebKit and Firefox. Object shape
-covers mesh inputs and outputs, visual capture and skinned geometry. Both XR
-builds require native package validation, project integrity and a repeat build
-that reuses the artifact.
+package contents. It exercises Camel in Node, WebKit and Firefox. With
+`--install`, the browser tests use a copy of the clean Git index in the
+report scratch directory. This keeps Playwright dependencies out of engine
+source scans. Object shape covers mesh inputs and outputs, visual capture
+and skinned geometry. Both XR builds require native package validation,
+project integrity and a repeat build that reuses the artifact.
 
 The final command checks the source, host, command list, exit codes, logs and
 native proof files. A missing or failed report blocks acceptance. Review the

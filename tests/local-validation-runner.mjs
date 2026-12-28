@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { runValidation } from '../scripts/validate-local.mjs';
-import { selectSteps } from '../scripts/local-validation-plan.mjs';
+import { installedSteps, selectSteps } from '../scripts/local-validation-plan.mjs';
 import { validateExternalKits } from '../scripts/validate-external-kits.mjs';
 import { prepareOffline } from '../scripts/prepare-offline-validation.mjs';
 import { checkInventory } from '../scripts/check-release-inventory.mjs';
@@ -21,6 +21,13 @@ test('security requires explicit validated baseline and rejects option-shaped in
 test('release requires locked install and a valid base',t=>{const f=fixture(t);const {report}=f.run([],{group:'release'});assert.equal(report.verdict,'blocked');assert.match(report.error,/--install and --base/);});
 test('timeout is failure, not a passing or skipped process',t=>{const f=fixture(t);const {report}=f.run([step('timeout','setInterval(()=>{},1000)')],{timeoutMs:100});assert.equal(report.verdict,'failed');assert.equal(report.checks[0].reason,'ETIMEDOUT');});
 test('evidence cannot be written inside checkout',t=>{const f=fixture(t);assert.throws(()=>runValidation({root:f.root,steps:[],reportDir:join(f.root,'evidence')}),/outside/);assert.equal(existsSync(join(f.root,'evidence')),false);});
+test('locked Core setup isolates browser dependencies and runs the browser checks from the same copy',()=>{
+  const steps=selectSteps('core');
+  const plan=installedSteps(steps);
+  assert.deepEqual(plan.filter(step=>step.isolated).map(step=>step.id),
+    ['camel-install','camel-browsers','camel-webkit','camel-firefox']);
+  assert.ok(steps.every(step=>!step.isolated));
+});
 test('group selection is explicit, includes existing protected checks, deduplicates IDs and fails closed on unfinished gates',()=>{const all=selectSteps('release');assert.equal(new Set(all.map(x=>x.id)).size,all.length);for(const id of ['full-smoke','historical-release-regression','authoring-harnesses','gpu-unified-frame','object-shape-skinned-qualification','camel-node','camel-webkit','camel-firefox','qualification-review','publish-safety','all-required-actions'])assert.ok(all.some(x=>x.id===id),id);for(const id of ['provider-acceptance','open-above-acceptance','performance-acceptance','native-and-cross-host-proof'])assert.ok(all.some(x=>x.id===id&&x.evidence&&x.tool==="node"&&!x.blocked),id);assert.throws(()=>selectSteps('not-a-group'),/Unknown/);});
 test('release verifies packages collected on different hosts and reuses the object shape checks',()=>{
   const release=selectSteps('release');
