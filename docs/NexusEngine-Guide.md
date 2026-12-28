@@ -2,9 +2,9 @@
 
 Core architecture, composition, integration, and migration reference
 
-Version: `0.0.7`<br>
-Core registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726`<br>
-Guide content SHA-256: `3ea6ac41ba3f90b6abb59eab1337cff0ff0375af5ff413439cb01330ca933748`
+Version: `0.0.8`<br>
+Core registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36`<br>
+Guide content SHA-256: `79a6d195021ea41fbc9fbafe516362a79abc60b394f92c3c100dd78dcace14ee`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -948,6 +948,81 @@ Use `event.targetId` in a scene action to supply the current interaction target.
 The same binding syntax supports nested fields and items. Sequence owns data and
 flow. Realtime delivers events, Schedule owns time and the installed kits own behavior.
 
+## Portable projects in 0.0.8
+
+Run Build against a directory with a package.json and a repository-relative
+`nexusengineBuild.document`. Include every referenced file in the selected
+project. Imported documents and JSON assets resolve from the root document
+directory. The installed Sequence compiler resolves contracts, defaults, nested
+bindings, ordering, dependencies and versions before target selection.
+
+```js
+import { createBuildDomain } from "nexusengine/domains/build";
+const build = createBuildDomain();
+const plan = await build.plan({
+  project: "examples/portable",
+  targets: ["web-static", "host-native"],
+  profile: "native-preferred",
+  options: { document: "Sandbox.nexus" }
+});
+if (plan.targets.every(target => target.status === "ready")) {
+  const receipt = await build.apply(plan.id, plan.id);
+  console.log(receipt.targets.map(t => t.destination));
+}
+```
+
+The project also contains Adventure.nexus and Exploration.nexus. Open the web
+output over HTTP on localhost. Use the arrows to move or set power, G to pick up
+or place the beacon and Space to act. Save and Restore persist the local run.
+Browser VR and AR require an available session provider and user activation.
+
+### Execution boundaries
+
+- Web builds bundle the installed factories selected by the document. Explicit
+  `browserModules` entries can include additional public domain exports for
+  presentation. An authored browser entry can call `globalThis.nexus.run(inputs)`
+  or `open(options)`. Without a script entry the browser opens the session and
+  emits `nexus-ready`. The player owns rendering and device permissions.
+- A host build using `compatible` runs JavaScript. With `native-preferred`,
+  eligible documents compile to Rust and the Node host serializes calls to the
+  binary. Pass JSON overrides as the argument after `app/nexus-start.mjs`.
+  Use `strict-native` to generate the standalone `nexus-native` program. Pass
+  scalar overrides as `key=value` arguments. Use the JavaScript runtime for
+  structured input overrides, live subscriptions, asynchronous operations and
+  recording. Native code supports finite numbers, structured constants, arrays,
+  selections, field reads and selected vector and transform math in Linear and
+  All compositions. Every native application input needs a default. Each call
+  returns the published values. The application owns state between calls.
+- Browser, native host and XR presentation differ. Native host proofs run the
+  document and print JSON. The optional `xr.inputs` map selects pressed, x, y,
+  z or dt for authored scalar inputs. The `xr.position` output supplies a
+  point in metres for stereo projection. The OpenXR provider requires OpenGL
+  on Windows or OpenGL ES on Android. Pass `--ar` or the Android `ar` boolean
+  for an advertised non-opaque blend mode. Opaque-only runtimes require
+  the FB passthrough extension for AR. Android plane raycasts and placement
+  require the trackables and raycast extensions and device permission. Native session validation
+  without a headset is limited to package and contract checks.
+- `nexus-dependencies.json` records document identity, local file hashes, kit
+  and operation contracts, execution choice, packages and toolchain. Inspect
+  `analysis.document.native.reason` on a fallback. Operation support in the
+  inventory describes potential lowering. The complete linked plan determines
+  target eligibility. Provider capabilities remain subject to availability.
+
+### Streaming and tracking
+
+Use `createAssetResidency` from `nexusengine/domains/asset` with a loader,
+release callback and bounded concurrency. Pass `terrainRequests` from the
+terrain domain to `transition`. A transition publishes a complete ordered set
+after every requested load succeeds. Cancellation retains the previous set
+and releases late arrivals. Pass the supplied signal to worker submissions.
+Call `dispose` to release all remaining assets.
+
+The XR rig exports `startWebXR` and `createXRSession`. The host supplies a rig,
+an XR provider, layer factory, GL context and per-view renderer. Hit tests, world anchors, haptics and
+CPU depth are independent features. Use `environmentOccludes` to compare a
+view-space distance with an available depth sample. Anchor handles belong to
+the session. Treat unavailable tracking as a temporary loss of location.
+
 ---
 
 <a id="mcp"></a>
@@ -1565,7 +1640,7 @@ Consumer repositories must install the exact packed or committed Engine source. 
 
 ## Candidate approval
 
-The 0.0.7 policy derives checks from the catalog and assigns each historical
+The 0.0.8 policy derives checks from the catalog and assigns each historical
 action a current owner. Pure calculations prove immutability. Stateful services
 retain lifecycle proof. Keep hardware captures, cross-host results, local checks
 and installed consumer evidence tied to the same source commit. Check release
@@ -1582,7 +1657,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726`
+Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1842,7 +1917,7 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 
 # Core Dependency Table
 
-Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726`
+Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -2106,7 +2181,7 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726`
+Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36`
 
 ## Domains
 
@@ -3025,13 +3100,13 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726`
+Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36`
 
-- Source modules: 2132
+- Source modules: 2145
 - Manifest-proven public atoms: 648
-- Manifest-owned internal modules: 1379
+- Manifest-owned internal modules: 1389
 - Root contract modules: 34
-- Optional provider modules: 71
+- Optional provider modules: 74
 - Unreviewed modules: 0
 - Violations: 0
 
@@ -3080,11 +3155,14 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `kits/render/graphics-language-kit/provider.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/runtime/artifacts/nexusgl.mjs` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/runtime/loader.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/scene.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/session.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/spatial/index.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/spatial/languages.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/spatial/material.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/spatial/webgl.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/views.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/webgl.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/simulation/configured-scene-runtime-kit/asset-library.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/feedback.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/particle-compute.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
@@ -3161,6 +3239,7 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/asset/kits/asset-kit/descriptors.js` | `n:asset` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/asset/kits/asset-kit/index.js` | `n:asset` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/asset/kits/asset-kit/provider.js` | `n:asset` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/asset/kits/asset-kit/residency.js` | `n:asset` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/agent/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/authoring/agent/kits/authoring-agent-kit/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/agent/kits/authoring-agent-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -3411,6 +3490,7 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/analysis/kits/javascript-ast-kit/functions.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -3443,6 +3523,7 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/build/classification/kits/fallback-selection-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/classification/kits/portability-classifier-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/classification/kits/portability-classifier-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/classification/kits/portability-classifier-kit/operations.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/classification/kits/portability-classifier-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/classification/subdomain.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -3458,6 +3539,8 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/build/compile/kits/runtime-abi-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/compile/kits/runtime-abi-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/runtime-abi-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/document.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/functions.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -3522,6 +3605,7 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/build/source/kits/module-graph-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/source/kits/module-graph-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/source/kits/module-graph-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/source/kits/project-source-kit/bundle.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/source/kits/project-source-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/source/kits/project-source-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/source/kits/project-source-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -3541,9 +3625,11 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/build/target/android-xr/subdomain.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/kits/host-native-target-kit/bindings.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/host-native/kits/host-native-target-kit/bridge.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/kits/host-native-target-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/target/host-native/kits/host-native-target-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/kits/host-native-target-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/host-native/kits/host-native-target-kit/viewer.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/subdomain.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/kits/target-registry-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
@@ -3559,6 +3645,7 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/build/target/openxr/kits/openxr-render-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/openxr/kits/openxr-runtime-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/target/openxr/kits/openxr-runtime-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/openxr/kits/openxr-runtime-kit/scene.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/openxr/kits/openxr-runtime-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/openxr/subdomain.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/pcvr/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -5144,6 +5231,7 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js` | `n:xr` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/xr/kits/xr-rig-kit/adapters.js` | `n:xr` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/xr/kits/xr-rig-kit/index.js` | `n:xr` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/xr/kits/xr-rig-kit/session.js` | `n:xr` | manifest-owned-internal | NexusEngine Core |
 | `src/domain-api.js` | `engine-root` | root-contract | NexusEngine minimal root |
 | `src/domain-path.js` | `engine-root` | root-contract | NexusEngine minimal root |
 | `src/domain-service-kit.js` | `engine-root` | root-contract | NexusEngine minimal root |

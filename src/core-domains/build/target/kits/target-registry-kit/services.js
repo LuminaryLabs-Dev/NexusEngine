@@ -1,5 +1,5 @@
 import {
-  BUILD_TARGET_PROVIDER_SCHEMA,
+  BUILD_TARGET_PROVIDER_SCHEMA, contentIntegrity,
   clone,
   requirePlainObject,
   requireText,
@@ -15,6 +15,14 @@ export function defineBuildTargetProvider(input = {}) {
   return Object.freeze({
     schema: BUILD_TARGET_PROVIDER_SCHEMA,
     id,
+    implementation:contentIntegrity([input.plan,input.execute,input.validate].map(fn=>fn?.toString()??"").join("\n")),
+    bindings:Object.freeze((input.bindings??[]).map(port=>{
+      if(!port.version||port.contract!==port.capability+"/"+port.version||
+        !Array.isArray(port.requires)||!port.requires.every(s=>typeof s==="string"&&s))
+        throw TypeError("Invalid provider contract on "+id);
+      return Object.freeze({...port,capability:requireText(port.capability,"capability"),
+        provider:requireText(port.provider,"provider"),requires:Object.freeze([...port.requires])});
+    })),
     label: requireText(input.label ?? id, `Build target ${id} label`),
     environments: Object.freeze(sortedUnique(input.environments ?? [])),
     capabilities: Object.freeze(sortedUnique(input.capabilities ?? [])),
@@ -43,6 +51,7 @@ export function createTargetRegistryService(config = {}) {
       schema: provider.schema,
       id: provider.id,
       label: provider.label,
+      bindings: provider.bindings, implementation:provider.implementation,
       environments: provider.environments,
       capabilities: provider.capabilities,
       sourceRecords: provider.sourceRecords
@@ -64,3 +73,20 @@ export function createTargetRegistryService(config = {}) {
 }
 
 export default createTargetRegistryService;
+
+// Contracts belong to the target that actually links or hosts the implementation.
+export function binding(capability, provider, requires=[], required=false) {
+  return {capability,provider,requires,required,version:"1",contract:capability+"/1"};
+}
+export const browserBindings = [
+  binding("runtime:browser","esm"),binding("runtime:rust","WebAssembly",["runtime:browser"]),
+  ...["document","navigator","storage","window"].map(key=>binding("browser:"+key,"browser",["runtime:browser"])),
+  binding("graphics:draw","WebGL",["runtime:browser"]),
+  binding("xr:session","WebXR",["browser:navigator","graphics:draw"]),
+  binding("audio:playback","WebAudio",["runtime:browser"])
+];
+export function xrBindings(graphics) {
+  return [binding("runtime:rust","rustc"),binding("runtime:quickjs-ng","quickjs-ng"),
+    binding("graphics:draw",graphics),binding("xr:session","OpenXR",["graphics:draw"],true),
+    binding("xr:input","OpenXR",["xr:session"],true)];
+}

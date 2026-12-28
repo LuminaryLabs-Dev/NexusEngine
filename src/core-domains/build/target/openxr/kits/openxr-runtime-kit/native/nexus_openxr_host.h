@@ -15,10 +15,13 @@ typedef struct NexusOpenXrCore {
     XrSpace local_space;
     XrSessionState session_state;
     uint64_t frame_index;
+    XrEnvironmentBlendMode blend;
+    int ar, joints, planes, passthrough, depth;
 } NexusOpenXrCore;
 
 typedef struct NexusOpenXrInput {
     XrActionSet action_set;
+    XrSpace hands[2];
     XrAction left_pose;
     XrAction right_pose;
     XrAction select_action;
@@ -29,6 +32,7 @@ typedef struct NexusOpenXrFrame {
     XrFrameState state;
     XrView views[2];
     uint32_t view_count;
+    XrBool32 tracked;
     XrSwapchain swapchains[2];
     uint32_t image_indices[2];
 } NexusOpenXrFrame;
@@ -44,6 +48,7 @@ void nexus_openxr_shutdown(NexusOpenXrCore *core);
 
 int nexus_openxr_input_contract_validate(void);
 XrResult nexus_openxr_create_actions(NexusOpenXrCore *core, NexusOpenXrInput *input);
+XrResult nexus_openxr_bind_actions(NexusOpenXrCore *, NexusOpenXrInput *);
 XrResult nexus_openxr_attach_actions(NexusOpenXrCore *core, NexusOpenXrInput *input);
 XrResult nexus_openxr_sync_actions(NexusOpenXrCore *core, NexusOpenXrInput *input);
 XrResult nexus_openxr_read_select(NexusOpenXrCore *core, NexusOpenXrInput *input, XrBool32 *selected);

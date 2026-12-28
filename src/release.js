@@ -1,4 +1,4 @@
-export const NEXUS_ENGINE_VERSION = "0.0.7";
+export const NEXUS_ENGINE_VERSION = "0.0.8";
 export const NEXUS_ENGINE_STABILITY = "stable-candidate";
 export const NEXUS_ENGINE_RELEASE_BRANCH = NEXUS_ENGINE_VERSION;
 
@@ -35,5 +35,5 @@ export const NEXUS_ENGINE_RELEASE = Object.freeze({
     "domain-catalog",
     "semantic-domain-subpaths"
   ]),
-  notes: "0.0.7 is a development candidate undergoing qualification. Runtime adapters and product Kits resolve outside NexusEngine; native Build success remains proof gated."
+  notes: "0.0.8 is a development candidate undergoing qualification. Runtime adapters and product Kits resolve outside NexusEngine; native Build success remains proof gated."
 });

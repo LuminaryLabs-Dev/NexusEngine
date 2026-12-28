@@ -145,6 +145,8 @@ export function quatFromBasis(right, up, forward) {
   return quatNormalize(q);
 }
 
+/** @typedef {{x:number, y:number, z:number, w:number}} XYZW */
+/** @param {XYZW} a @param {XYZW} b @returns {number} */
 export function quatDot(a, b) {
   return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
 }

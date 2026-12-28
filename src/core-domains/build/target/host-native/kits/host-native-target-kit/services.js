@@ -1,5 +1,5 @@
 import {
-  mkdir,
+  mkdir, cp,
   readFile,
   writeFile,
   realpath,
@@ -11,7 +11,7 @@ import {
   stableJson,
   assertInside,
 } from "../../../../contracts.js";
-import { defineBuildTargetProvider } from "../../../kits/target-registry-kit/services.js";
+import { defineBuildTargetProvider, binding } from "../../../kits/target-registry-kit/services.js";
 import { nativeBindings, moduleFacade } from "./bindings.js";
 
 function rustToolchain(config) {
@@ -69,6 +69,7 @@ export function createHostNativeTargetProvider(config = {}) {
     id: "host-native",
     label: "Native host contract proof",
     environments: ["node-build", "local-host"],
+    bindings: [binding("graphics:draw","NexusGL"),binding("runtime:rust","rustc"),binding("runtime:node","libnode"), binding("node:*","libnode",["runtime:node"]),binding("network:fetch","libnode",["runtime:node"]),binding("network:websocket","libnode",["runtime:node"])],
     capabilities: ["rust", "embedded-node", "host-proof-only"],
     async plan(context) {
       const requirements = [...context.executionResolution.requirements];
@@ -93,7 +94,7 @@ export function createHostNativeTargetProvider(config = {}) {
           message: error.message,
         });
       }
-      const entry =
+      const entry = context.bundle ? "nexus-start.mjs" :
         context.targetEntry ??
         JSON.parse(
           context.projectSource.files
@@ -106,6 +107,8 @@ export function createHostNativeTargetProvider(config = {}) {
           ?.bytes.toString() ?? "{}",
       );
       const assets = packageJson.nexusengineBuild?.assets ?? [];
+      if(context.bundle && !context.targetEntry && context.moduleGraph.modules.length)
+        requirements.push({code:"unbound-javascript-entry",message:"Declare a host entry or isolate browser sources with include."});
       const nativeEntry = packageJson.nexusengineBuild?.nativeEntry ?? null;
       if (
         !nativeOnly &&
@@ -118,7 +121,7 @@ export function createHostNativeTargetProvider(config = {}) {
           message:
             "Bundle or transpile TypeScript/JSX before selecting the Node host.",
         });
-      if (nativeOnly) {
+      if (nativeOnly && !context.bundle) {
         const definition = context.rustLowering.exports.find(
           (record) =>
             record.modulePath === entry && record.name === nativeEntry?.export,
@@ -145,8 +148,8 @@ export function createHostNativeTargetProvider(config = {}) {
       )
         requirements.push({ code: "invalid-runtime-assets" });
       if (
-        !entry ||
-        !context.moduleGraph.modules.some((module) => module.path === entry)
+        !context.bundle && (!entry ||
+        !context.moduleGraph.modules.some((module) => module.path === entry))
       )
         requirements.push({ code: "explicit-module-entry-required" });
       requirements.push(
@@ -166,12 +169,6 @@ export function createHostNativeTargetProvider(config = {}) {
               code: "non-source-runtime-resource-unproven",
               path: edge.resolved,
             });
-      if (
-        context.rustLowering.exports.some(
-          (record) => record.parameters.length > 8,
-        )
-      )
-        requirements.push({ code: "native-contract-arity-unsupported" });
       return {
         status: requirements.length ? "blocked" : "ready",
         requirements,
@@ -217,31 +214,56 @@ export function createHostNativeTargetProvider(config = {}) {
           throw new Error(`${command}: ${result.error ?? result.stderr}`);
         return result;
       };
+      const compiledDocument=context.bundle?.native && (nativeOnly || context.request.profile==="native-preferred");
+      if(context.bundle?.manifest.graphics){
+        const data=JSON.parse(context.bundle.data).document.graphics;
+        const source="const sceneData=JSON.parse("+JSON.stringify(JSON.stringify(data))+"),compiled="+!!compiledDocument+";\n"+
+          await readFile(new URL("./viewer.js",import.meta.url),"utf8");
+        const viewer=await config.webModuleLinker.nodeLauncher(context.bundle,source);
+        await writeFile(path.join(stage,"nexus-view.mjs"),viewer,{flag:"wx"});
+        const artifacts=new URL("../../../../../../../kits/render/graphics-language-kit/runtime/artifacts/",import.meta.url);
+        await cp(artifacts,path.join(stage,"artifacts"),{recursive:true});
+      }
+      if (compiledDocument) {
+        const source=await readFile(new URL("../../../../compile/kits/rust-lowering-kit/values.rs",import.meta.url),"utf8");
+        await writeFile(path.join(stage,"document.rs"),source+"\n"+context.bundle.native);
+        await run("rustc",["--edition=2021","-O","document.rs","-o","nexus-native"]);
+        if(nativeOnly){
+          const execution=await run(path.join(stage,"nexus-native"),[],{timeoutMs:15000});
+          await writeFile(path.join(stage,"execution.json"),JSON.stringify(execution,null,2)+"\n");
+          return {ok:true,toolchain,entry:"nexus-native",execution,executionMode:"native",
+            executionResolution:context.executionResolution,proof:"native-host-application-executed",
+            redistributable:false,runtimes:[],packageValidation:{ok:true,scope:"host-only",deviceValidated:false}};
+        }
+      }
+      const mixedPaths=new Set(context.executionResolution.groups.filter(g=>g.mode==="hybrid").flatMap(g=>g.modules));
       const nativePaths = new Set(
         context.executionResolution.groups
-          .filter((group) => group.mode === "native")
+          .filter((group) => ["native","hybrid"].includes(group.mode) && group.id!==context.bundle?.identity)
           .flatMap((group) => group.modules),
       );
+      const bridges=context.executionResolution.groups.some(g=>g.reason==="native-service-calls")
+        ?context.executionIr.document.bridges:[];
       const nativeClassification = {
         ...context.classification,
         modules: context.classification.modules.filter((module) =>
           nativePaths.has(module.modulePath),
-        ),
+        ).map(m=>mixedPaths.has(m.modulePath)?{...m,mode:"native"}:m).concat(bridges.length?[{modulePath:context.bundle.identity,mode:"native",sourceAstHash:context.bundle.identity}]:[]),
       };
       const lowering = rustLowering.lower(
         {
-          ...context.executionIr,
+          ...context.executionIr,document:compiledDocument?context.executionIr.document:undefined,
           operations: context.executionIr.operations.map((operation) => ({
             ...operation,
             nativeFunctions: nativePaths.has(operation.modulePath)
               ? operation.nativeFunctions
               : [],
-          })),
+          })).concat(bridges.length?[{id:context.bundle.identity,modulePath:context.bundle.identity,capabilities:[],nativeFunctions:bridges}]:[]),
         },
         nativeClassification,
       );
       if (
-        nativePaths.size &&
+        (nativePaths.size||bridges.length) &&
         (!lowering.semanticParity || !lowering.exports.length)
       )
         throw new Error("Required native operations were not lowered.");
@@ -328,8 +350,18 @@ export function createHostNativeTargetProvider(config = {}) {
               )
               .split(path.sep)
               .join("/"),
+            mixedPaths.has(file.path)?file.bytes.toString("utf8"):undefined,
           );
         await writeFile(destination, bytes);
+      }
+      if(context.bundle){
+        const start=compiledDocument ?
+          "const schema="+JSON.stringify(context.bundle.manifest.inputs)+";\n"+await readFile(new URL("./bridge.js",import.meta.url),"utf8") :
+          await config.webModuleLinker.nodeLauncher(context.bundle,undefined,lowering.exports.filter(e=>e.fields||e.sourcePath));
+        const entry=context.targetEntry;
+        const boot=entry ? "await import("+JSON.stringify("./"+entry)+");" :
+          "console.log(JSON.stringify(await globalThis.nexus.run(JSON.parse(process.argv[2]??'{}'))));";
+        await writeFile(path.join(app,targetPlan.entry),start+"\n"+boot+"\n",{flag:"wx"});
       }
       const host = path.join(stage, "nexus-host");
       await writeFile(
@@ -347,7 +379,7 @@ export function createHostNativeTargetProvider(config = {}) {
         "-o",
         host,
       ]);
-      if (nativePaths.size) {
+      if (nativePaths.size||bridges.length) {
         const generated = await rustLowering.write(stage, lowering);
         await run("cargo", ["generate-lockfile", "--offline"], {
           cwd: generated,

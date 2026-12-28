@@ -54,3 +54,34 @@ export function createTypeAnalysisService() {
 }
 
 export default createTypeAnalysisService;
+
+// Port contracts supply types for trusted installed functions. Untyped JS
+// only specializes at guarded use sites, never by guessing from a name.
+export function calculationType(node, explicit=false, port) {
+  if(!node)return explicit?"number":({number:"number",integer:"number",vector3:"xyz",boolean:"boolean"})[port];
+  if(node.kind===ts.SyntaxKind.NumberKeyword)return "number";
+  if(node.kind===ts.SyntaxKind.BooleanKeyword)return "boolean";
+  if(ts.isArrayTypeNode(node)&&node.elementType.kind===ts.SyntaxKind.NumberKeyword)return "array";
+  if(ts.isTupleTypeNode(node)&&node.elements.every(e=>e.kind===ts.SyntaxKind.NumberKeyword))return "array";
+  if(ts.isTypeReferenceNode(node)){
+    const name=node.typeName.getText();
+    if(name==="Float64Array"||(["Array","ReadonlyArray"].includes(name)&&node.typeArguments?.[0]?.kind===ts.SyntaxKind.NumberKeyword))return "array";
+    const file=node.getSourceFile();
+    for(const stmt of file.statements){
+      for(const tag of ts.getJSDocTags(stmt)){
+        if(ts.isJSDocTypedefTag(tag)&&tag.name?.getText()===name){
+          const def=tag.typeExpression?.type;
+          if(def&&ts.isTypeLiteralNode(def))return calculationType(def);
+        }
+      }
+      if(ts.isTypeAliasDeclaration(stmt)&&stmt.name.text===name&&ts.isTypeLiteralNode(stmt.type))
+        return calculationType(stmt.type);
+    }
+    if(["XYZ","XYZW"].includes(name)&&file.text.includes("@typedef {{x:number, y:number, z:number"+(name==="XYZW"?", w:number":"")+"}} "+name))return name.toLowerCase();
+  }
+  if(ts.isTypeLiteralNode(node)&&node.members.every(m=>ts.isPropertySignature(m)&&!m.questionToken&&m.type?.kind===ts.SyntaxKind.NumberKeyword)){
+    const keys=node.members.map(m=>m.name.getText()).sort().join();
+    if(keys==="x,y,z")return "xyz";
+    if(keys==="w,x,y,z")return "xyzw";
+  }
+}

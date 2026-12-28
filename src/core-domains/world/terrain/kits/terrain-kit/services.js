@@ -47,12 +47,14 @@ export function createTerrainServices(baseApi) {
             const x = center.x + dx;
             const z = center.z + dz;
             const id = `${x},${z}`;
-            if (!cells[id]) cells = prepare({ ...state, cells }, x, z);
+            if (!cells[id]) cells[id] = bakeTerrainCell(state.terrainConfig,{x,z});
             cells[id] = { ...cells[id], active: Math.max(Math.abs(dx), Math.abs(dz)) <= state.terrainConfig.activeRadius };
           }
         }
         for (const [id, cell] of Object.entries(cells)) {
-          if (Math.max(Math.abs(cell.x - center.x), Math.abs(cell.z - center.z)) > state.terrainConfig.unloadRadius) delete cells[id];
+          const distance=Math.max(Math.abs(cell.x-center.x),Math.abs(cell.z-center.z));
+          if(distance>state.terrainConfig.unloadRadius)delete cells[id];
+          else if(distance>state.terrainConfig.activeRadius && cell.active) cells[id]={...cell,active:false};
         }
         return { patch: { focus, cells }, result: { focus, activeCells: Object.values(cells).filter((cell) => cell.active).length, retainedCells: Object.keys(cells).length } };
       });
@@ -69,4 +71,11 @@ export function createTerrainServices(baseApi) {
 export function createTerrainQuery(api) {
   if (!api || typeof api.sample !== "function") throw new TypeError("Terrain query requires a Terrain API.");
   return Object.freeze({ sample: (point) => api.sample(point), cell: (id) => api.getCell(id), cells: () => api.listCells() });
+}
+
+// Terrain decides proximity. Asset owns residency and deduplicates shared keys.
+export function terrainRequests(cells,center,dependencies=cell=>[cell.id]) {
+  return cells.flatMap(cell=>dependencies(cell).map(id=>({
+    id,distance:Math.hypot(cell.x-center.x,cell.z-center.z),priority:cell.active?1:0,cell:cell.id
+  })));
 }

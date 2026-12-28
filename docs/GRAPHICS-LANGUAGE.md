@@ -167,3 +167,46 @@ npm run benchmark:graphics -- --backend all --samples 120 --warmup 20 --duration
 Keep before/after hardware, resolution, quality, source revision and artifact hashes identical except for the measured implementation. Sustained duration applies per workload and backend, with at most 120 retained observations. `--instances` selects the shared-mesh workload size. The benchmark separates cold resource upload, warmed static rendering, one moving instance, camera/light updates, resize and quality changes. Report upload/copy/allocation work and sampled heap/RSS together with median/p95/max time. Uncapped renderer cost and savings from a lower host FPS are different measurements. The synthetic fixture is engineering evidence; representative-game qualification still requires an explicitly selected replay, target hardware and performance envelope. Browser and native-window display proofs remain separate gates.
 
 The source provenance preserves the original local snapshot and its attribution to upstream revision `49c6a7c`, which was not resolvable in the inspected standalone repository. Engine owns the documented patches; no equivalence to standalone NexusGL main is asserted. Rebuild matching native/WASM outputs with `node kits/render/graphics-language-kit/runtime/build.mjs --update-provenance --native --wasm --check`. The schema 2 manifest fingerprints every bundled source/header, bridge, build script/options and toolchain metadata. Each artifact attests its own target source closure; a WASM-only build cannot certify an old native binary. The loader rejects mixed/stale ABI identities and hash failures. The independent window host has its own closure. Generated binaries and glue must never be patched by hand.
+
+## Portable scene rendering in 0.0.8
+
+A .nexus document can declare `graphics` alongside its Sequence. See
+[Adventure](../examples/portable/Adventure.nexus) and
+[Sandbox](../examples/portable/Sandbox.nexus). JavaScript can pass the same data
+to `compileGraphicsScene` from `nexusengine/domains/render/graphics-language`.
+
+- Supply indexed triangle geometry and opaque reference or unlit materials as
+  Graphics Language resources. Draws refer to these by ID. Use `position` and
+  `scale` or a column-major affine `transform`. A `bind` adds a vector output to
+  the local position. An `environment` draw is omitted for passthrough.
+- Camera view and projection are column-major. Tracked views override both.
+  A light direction, ambient value and intensity shade the shared triangles.
+  Portable draws reject unsupported materials and textures. Existing provider
+  APIs remain available for richer materials and passes.
+- Call `session.graphics.frame({outputs: session.outputs, objects, instances, effects, views})` once after each
+  update. Object changes use draw IDs. Instances supply arrays of changes.
+  Particle samples come from Simulation. An effect chooses a tick and origin
+  in that track. A draw's live translation overrides its output binding.
+- Submit the frame to `createWebGLRenderer(gl).render(frame)` or await
+  `renderGraphicsViews(graphicsSession,frame)`. NexusGL returns one RGBA8
+  capture per view. Its existing renderer handover retains the last presented
+  target. Resubmit the shared frame to present every view on a new backend.
+  WebGL uses host framebuffers, scissored viewports and optional CPU depth.
+- The WebXR rig accepts `renderViews(views,result,environment)`. It advances
+  input once per frame and retains the single-eye callback for callers.
+  An application providing its own canvas can set `data-nexus-view` to take
+  over presentation. Generated browser entry points otherwise mount a view.
+- Native OpenXR builds lower immutable meshes and particle samples into the
+  existing provider. The compiled document supplies its vector outputs once
+  per frame. The first mapped position can follow an Android plane anchor.
+  A tracked release starts sampled effects. Each eye uses its own predicted
+  pose and asymmetric field of view, with a shared depth attachment cleared
+  per eye. Android can use META environment depth when permitted and available.
+  Without it, virtual depth testing continues and real surfaces cannot hide
+  virtual content. Device tracking, permission grants, depth and passthrough
+  require separate hardware qualification.
+
+Native lowering covers the portable resource and vector binding subset.
+Additional host gameplay, live WebGL overrides and rich viewer-specific
+materials require their own supported native operations. A blank XR host
+without a graphics document has no authored geometry.

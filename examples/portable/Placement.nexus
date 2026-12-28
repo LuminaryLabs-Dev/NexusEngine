@@ -1,0 +1,37 @@
+{
+  "id": "Placement",
+  "version": "1",
+  "inputs": {
+    "held": "boolean",
+    "origin": "object",
+    "hand": "object"
+  },
+  "steps": [
+    {
+      "id": "offset",
+      "use": "vectorMath.add",
+      "bind": {
+        "a": "input.hand",
+        "b": {
+          "value": {
+            "x": 0,
+            "y": 0.09,
+            "z": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "place",
+      "use": "sequence.select",
+      "bind": {
+        "condition": "input.held",
+        "ifTrue": "offset.value",
+        "ifFalse": "input.origin"
+      }
+    }
+  ],
+  "outputs": {
+    "point": "place.value"
+  }
+}

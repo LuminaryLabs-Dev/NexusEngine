@@ -116,3 +116,36 @@ for (const backend of hasNative ? ['native','wasm'] : ['wasm']) {
   results.push({backend,passed:true});
 }
 console.log('Graphics contract:',JSON.stringify(results));
+
+// Portable scene lowering must use one simulation result across both eyes.
+{
+  const {compileGraphicsScene,renderGraphicsViews}=await import('nexusengine/domains/render/graphics-language');
+  const document=JSON.parse(await readFile(new URL('../../../../examples/portable/Sandbox.nexus',import.meta.url)));
+  const source=document.graphics, scene=compileGraphicsScene(source);
+  const open=await createEngine().open(new URL('../../../../examples/portable/Sandbox.nexus',import.meta.url),{mount:false});
+  assert.equal(open.frame,undefined);
+  assert.ok(open.graphics.frame({outputs:open.outputs}).count>0);
+  open.dispose();
+  const outputs={position:{x:0,y:.25,z:-1.6}};
+  const initial=scene.frame({outputs,width:160,height:100});
+  const views=['left','right'].map((id,layer)=>{
+    const view=initial.views[0].view.slice();
+    view[12]+=layer?-.04:.04;
+    return {...initial.views[0],view,id,layer};
+  });
+  const packet=scene.frame({outputs,views,effects:{hit:{tick:3}}});
+  assert.ok(packet.count>initial.count);
+  assert.ok(scene.frame({outputs,blend:'alpha-blend'}).count<initial.count);
+  assert.throws(()=>scene.frame({outputs,views:[views[0],views[0]]}));
+  assert.throws(()=>scene.frame({outputs:{position:[0,NaN,0]}}));
+  assert.throws(()=>compileGraphicsScene({...source,resources:source.resources.slice(1)}));
+  const graphics=installGraphicsLanguage(createEngine(),{backend:'wasm'});
+  try {
+    const eyes=await renderGraphicsViews(graphics,packet);
+    assert.deepEqual(eyes.map(eye=>eye.id),['left','right']);
+    assert.notDeepEqual(eyes[0].pixels,eyes[1].pixels);
+    await graphics.switchRenderer({operationId:'shared-views',backend:'wasm'});
+    const replay=await renderGraphicsViews(graphics,packet);
+    assert.deepEqual(replay.map(e=>e.pixels),eyes.map(e=>e.pixels));
+  }finally{await graphics.dispose();}
+}

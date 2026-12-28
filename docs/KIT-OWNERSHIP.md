@@ -2,13 +2,13 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726`
+Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36`
 
-- Source modules: 2132
+- Source modules: 2145
 - Manifest-proven public atoms: 648
-- Manifest-owned internal modules: 1379
+- Manifest-owned internal modules: 1389
 - Root contract modules: 34
-- Optional provider modules: 71
+- Optional provider modules: 74
 - Unreviewed modules: 0
 - Violations: 0
 
@@ -57,11 +57,14 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `kits/render/graphics-language-kit/provider.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/runtime/artifacts/nexusgl.mjs` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/runtime/loader.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/scene.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/session.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/spatial/index.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/spatial/languages.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/spatial/material.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/spatial/webgl.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/views.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/webgl.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/simulation/configured-scene-runtime-kit/asset-library.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/feedback.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/particle-compute.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
@@ -138,6 +141,7 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/asset/kits/asset-kit/descriptors.js` | `n:asset` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/asset/kits/asset-kit/index.js` | `n:asset` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/asset/kits/asset-kit/provider.js` | `n:asset` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/asset/kits/asset-kit/residency.js` | `n:asset` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/agent/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/authoring/agent/kits/authoring-agent-kit/index.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/agent/kits/authoring-agent-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -388,6 +392,7 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/analysis/kits/javascript-ast-kit/functions.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -420,6 +425,7 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/build/classification/kits/fallback-selection-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/classification/kits/portability-classifier-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/classification/kits/portability-classifier-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/classification/kits/portability-classifier-kit/operations.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/classification/kits/portability-classifier-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/classification/subdomain.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -435,6 +441,8 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/build/compile/kits/runtime-abi-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/compile/kits/runtime-abi-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/runtime-abi-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/document.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/functions.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -499,6 +507,7 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/build/source/kits/module-graph-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/source/kits/module-graph-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/source/kits/module-graph-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/source/kits/project-source-kit/bundle.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/source/kits/project-source-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/source/kits/project-source-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/source/kits/project-source-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -518,9 +527,11 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/build/target/android-xr/subdomain.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/kits/host-native-target-kit/bindings.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/host-native/kits/host-native-target-kit/bridge.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/kits/host-native-target-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/target/host-native/kits/host-native-target-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/kits/host-native-target-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/host-native/kits/host-native-target-kit/viewer.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/subdomain.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/kits/target-registry-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
@@ -536,6 +547,7 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/build/target/openxr/kits/openxr-render-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/openxr/kits/openxr-runtime-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/target/openxr/kits/openxr-runtime-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/openxr/kits/openxr-runtime-kit/scene.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/openxr/kits/openxr-runtime-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/openxr/subdomain.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/pcvr/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -2121,6 +2133,7 @@ Registry SHA-256: `b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477
 | `src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js` | `n:xr` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/xr/kits/xr-rig-kit/adapters.js` | `n:xr` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/xr/kits/xr-rig-kit/index.js` | `n:xr` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/xr/kits/xr-rig-kit/session.js` | `n:xr` | manifest-owned-internal | NexusEngine Core |
 | `src/domain-api.js` | `engine-root` | root-contract | NexusEngine minimal root |
 | `src/domain-path.js` | `engine-root` | root-contract | NexusEngine minimal root |
 | `src/domain-service-kit.js` | `engine-root` | root-contract | NexusEngine minimal root |

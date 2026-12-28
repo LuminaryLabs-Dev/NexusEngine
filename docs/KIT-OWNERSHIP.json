@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1379,
+    "manifestOwnedInternalModules": 1389,
     "manifestProvenPublicAtoms": 648,
-    "optionalProviderModules": 71,
+    "optionalProviderModules": 74,
     "rootContractModules": 34,
-    "sourceModules": 2132,
+    "sourceModules": 2145,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -797,6 +797,7 @@
         "*",
         "CAPABILITIES",
         "GRAPHICS_LANGUAGE_SCHEMA",
+        "compileGraphicsScene",
         "createCanvasHost",
         "createFrameHost",
         "createFramePacer",
@@ -804,6 +805,7 @@
         "createGraphicsLanguageKit",
         "createNativeWindowHost",
         "createNexusGLProvider",
+        "createWebGLRenderer",
         "crystalSurface",
         "graphicsFrameDescriptor",
         "graphicsLanguageManifest",
@@ -813,6 +815,7 @@
         "normalizeDraw",
         "normalizeFrame",
         "normalizeResource",
+        "renderGraphicsViews",
         "spatialWebGLProvider"
       ],
       "responsibility": null,
@@ -934,6 +937,24 @@
       "owner": "n:render",
       "ownershipBasis": "kits/render/graphics-language-kit/manifest.js",
       "packageEntrypoints": [],
+      "path": "kits/render/graphics-language-kit/scene.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "compileGraphicsScene"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Graphics Language Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "kits/render/graphics-language-kit/manifest.js",
+      "packageEntrypoints": [],
       "path": "kits/render/graphics-language-kit/session.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -1014,6 +1035,43 @@
       "proof": null,
       "publicExports": [
         "spatialWebGLProvider"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Graphics Language Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "kits/render/graphics-language-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/render/graphics-language-kit/views.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "renderGraphicsViews"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Graphics Language Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "kits/render/graphics-language-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/render/graphics-language-kit/webgl.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createWebGLRenderer",
+        "mountGraphicsView"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -1253,6 +1311,7 @@
         "installConfiguredSceneRuntime",
         "openNexus",
         "platformOffset",
+        "prepareNexus",
         "sceneRuntimeManifest"
       ],
       "responsibility": null,
@@ -1307,7 +1366,8 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "openNexus"
+        "openNexus",
+        "prepareNexus"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -2754,7 +2814,8 @@
       "proof": null,
       "publicExports": [
         "assetDomainManifest",
-        "createAssetRegistryKit"
+        "createAssetRegistryKit",
+        "createAssetResidency"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -2850,7 +2911,8 @@
       "publicExports": [
         "*",
         "CORE_ASSETS_VERSION",
-        "createAssetRegistryKit"
+        "createAssetRegistryKit",
+        "createAssetResidency"
       ],
       "responsibility": "Resolve asset manifests and bundles through content-addressed provider jobs.",
       "reviewStatus": "manifest-proven-public-atom"
@@ -2869,6 +2931,24 @@
       "proof": null,
       "publicExports": [
         "validateAssetProvider"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:asset",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/asset/kits/asset-kit/residency.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createAssetResidency"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -8757,7 +8837,9 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "createDependencyAnalysisService"
+        "createDependencyAnalysisService",
+        "installedCalculations",
+        "resolveCalculations"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -8840,7 +8922,27 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "calculationEffects",
         "createEffectAnalysisService"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/analysis/kits/javascript-ast-kit/functions.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "calculationRegions",
+        "functionGraph"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -9006,6 +9108,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "calculationType",
         "createTypeAnalysisService"
       ],
       "responsibility": null,
@@ -9700,6 +9803,25 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
+      "path": "src/core-domains/build/classification/kits/portability-classifier-kit/operations.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "classifyOperations",
+        "describeOperation"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
       "path": "src/core-domains/build/classification/kits/portability-classifier-kit/services.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -9909,7 +10031,8 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "createJavascriptFallbackService"
+        "createJavascriptFallbackService",
+        "writeMixedFrame"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -10076,7 +10199,47 @@
       "proof": null,
       "publicExports": [
         "NEXUS_BUILD_ABI_VERSION",
+        "bindCalculations",
         "createRuntimeAbiService"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/document.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "lowerDocument",
+        "xrFrame"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/functions.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "emitFunctions",
+        "rustExpression",
+        "symbolFor"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -11779,6 +11942,25 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/source/kits/project-source-kit/bundle.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "inspectDocument",
+        "launcher"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/source/project-source"
@@ -12250,6 +12432,22 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/target/host-native/kits/host-native-target-kit/bridge.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/target/host-native/host-native-target"
@@ -12325,6 +12523,24 @@
       "proof": null,
       "publicExports": [
         "createHostNativeTargetProvider"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/target/host-native/kits/host-native-target-kit/viewer.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createViewer"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -12445,8 +12661,11 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "binding",
+        "browserBindings",
         "createTargetRegistryService",
-        "defineBuildTargetProvider"
+        "defineBuildTargetProvider",
+        "xrBindings"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -12719,6 +12938,24 @@
       "proof": null,
       "publicExports": [
         "kitManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/scene.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "sceneHeader"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -53531,7 +53768,8 @@
         "createParticleState",
         "createParticleSystemKit",
         "normalizeParticleConfig",
-        "normalizeParticleDefinition"
+        "normalizeParticleDefinition",
+        "sampleParticles"
       ],
       "responsibility": "Own deterministic particle life, nested effect instances and tick-triggered events.",
       "reviewStatus": "manifest-proven-public-atom"
@@ -57111,6 +57349,7 @@
         "normalizeTerrainConfig",
         "sampleTerrain",
         "terrainLayers",
+        "terrainRequests",
         "terrainSplineBounds"
       ],
       "responsibility": "Evaluate deterministic terrain layers and manage portable sampled terrain cells without rendering ownership.",
@@ -57146,7 +57385,8 @@
       "proof": null,
       "publicExports": [
         "createTerrainQuery",
-        "createTerrainServices"
+        "createTerrainServices",
+        "terrainRequests"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -58772,6 +59012,27 @@
     },
     {
       "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:xr",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/xr/kits/xr-rig-kit/session.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createXRPlacement",
+        "createXRSession",
+        "environmentOccludes",
+        "startWebXR"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
       "currentConsumers": [
         "./domain-api"
       ],
@@ -59375,7 +59636,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726",
+  "registrySha256": "0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

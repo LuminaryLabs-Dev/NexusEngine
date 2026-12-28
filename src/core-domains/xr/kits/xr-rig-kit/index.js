@@ -2,6 +2,7 @@ import { advanceInteractors as reduceHands, publishInteractionEvents } from "nex
 import { defineDomainServiceKit } from "../../../manifest-domain-service-kit.js";
 import { quatRotateVector, quatMultiply } from "nexusengine/domains/spatial/quaternion-math";
 export * from "./adapters.js";
+export * from "./session.js";
 
 const sides = ["left", "right"];
 const modes = ["grounded", "comfort", "seated", "zero-gravity", "climbing", "vehicle", "free"];

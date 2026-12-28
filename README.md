@@ -1,6 +1,6 @@
 # NexusEngine
 
-On the 0.0.7 branch, run `node bin/nexusengine.mjs open examples/kit-integration/VolcanicEruption.nexus`
+On the 0.0.8 branch, run `node bin/nexusengine.mjs open examples/kit-integration/VolcanicEruption.nexus`
 and open the local address. See [native compositions](docs/sequence-production.md#integrated-references)
 for the other seven examples and the JavaScript API.
 
@@ -109,9 +109,9 @@ ownership ledger, API reference, guide indexes, and MCP records derive from
 those manifests. There is no transitional Core Kit source tree or hardcoded
 Core catalog.
 
-## 0.0.7 candidate
+## 0.0.8 candidate
 
-[Release scope](RELEASE_0.0.7.md) covers domain-owned operations, optional
+[Release scope](RELEASE_0.0.8.md) covers domain-owned operations, optional
 Sequence, self-contained documents, particle compute and provider qualification.
 Direct JavaScript services remain available. Consult the
 [operation catalog](docs/generated/NEXUS-OPERATIONS.json) for each installed input.
@@ -322,14 +322,14 @@ See [Operations](docs/OPERATIONS.md) for expected evidence.
 
 ## Project Status
 
-- Package metadata version: `0.0.7`
+- Package metadata version: `0.0.8`
 - Runtime: ESM on Node.js 18 or later
 - API status: release candidate under active proof
 - License: MIT
 - Publication: no npm publication, Git tag, GitHub Release, deployment, or
-  immutable `0.0.7` branch is implied by local validation
+  immutable `0.0.8` branch is implied by local validation
 
-See [CHANGELOG.md](CHANGELOG.md), [RELEASE_0.0.7.md](RELEASE_0.0.7.md), and
+See [CHANGELOG.md](CHANGELOG.md), [RELEASE_0.0.8.md](RELEASE_0.0.8.md), and
 [Security](SECURITY.md) for current boundaries.
 
 Native and hybrid host builds: [Build host guide](docs/BUILD-NATIVE-HOST.md).

@@ -74,3 +74,6 @@ export { createFramePacer } from './frame-pacing.js';
 export * from "./spatial/index.js";
 export { spatialWebGLProvider } from "./spatial/webgl.js";
 export { crystalSurface } from "./spatial/material.js";
+export { compileGraphicsScene } from './scene.js';
+export { createWebGLRenderer } from './webgl.js';
+export { renderGraphicsViews } from './views.js';

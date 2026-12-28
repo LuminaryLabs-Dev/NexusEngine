@@ -81,7 +81,31 @@ const summary={kits:kits.length,providers:kits.filter(k=>k.operations.length).le
   roots:new Set(kits.map(k=>k.domain.split(":")[1])).size,
   exposedRoots:new Set(kits.filter(k=>k.operations.length).map(k=>k.domain.split(":")[1])).size,
   methods:kits.reduce((n,k)=>n+Object.keys(k.methods).length,0),commands:commands.length,operations:operations.length};
-const text=JSON.stringify({summary,reasons,kits,operations},null,2)+"\n",file="docs/generated/NEXUS-OPERATIONS.json";
+const {classifyOperations,describeOperation}=await import("../src/core-domains/build/classification/kits/portability-classifier-kit/operations.js");
+const bindings=await classifyOperations(engine,operations);
+const execution=Object.fromEntries(operations.map(op=>[op.id,bindings.get(op.id).support]));
+const implementations=Object.fromEntries(operations.map(op=>{
+  const {id,version,owner,support,...identity}=describeOperation(bindings.get(op.id));
+  return [id,identity];
+}));
+// Keep the whole-operation contract stable for consumers of the catalog.
+const native=new Set(),mixed=[],sites=new Map(),functions=new Set();
+for(const [id,binding] of bindings){
+  if(binding.support==="native")native.add(binding.graph?.key??binding.intrinsic);
+  if(binding.regions?.length)mixed.push(id);
+  for(const fn of binding.graph?.functions??[])functions.add(fn.key);
+  for(const site of binding.regions??[]){
+    sites.set(site.sourcePath+"#"+site.start,site.key);
+    functions.add(site.key);
+  }
+}
+const decomposition={native:Object.values(execution).filter(v=>v==="native").length,
+  nativeImplementations:native.size,mixed:mixed.length,
+  retained:Object.values(execution).filter(v=>v==="javascript").length-mixed.length,
+  provider:Object.values(execution).filter(v=>v==="provider").length,
+  sourceSites:sites.size,regionImplementations:new Set(sites.values()).size,
+  uniqueCalculations:functions.size,located:Object.values(implementations).filter(v=>v.origin).length};
+const text=JSON.stringify({summary,decomposition,reasons,kits,operations,execution,implementations},null,2)+"\n",file="docs/generated/NEXUS-OPERATIONS.json";
 if(process.argv.includes("--check")){
   if(fs.readFileSync(file,"utf8")!==text)throw Error("Stale .nexus capability inventory");
 }else fs.writeFileSync(file,text);

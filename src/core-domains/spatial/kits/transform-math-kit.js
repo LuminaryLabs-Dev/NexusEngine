@@ -1,59 +1,133 @@
+/** @typedef {{x:number, y:number, z:number}} XYZ */
 const TAU = Math.PI * 2;
 const EPSILON = 1e-8;
 
+/**
+ * @param {number} rad
+ * @returns {number}
+ */
 export function normalizeAngle(rad = 0) {
   return Math.atan2(Math.sin(rad), Math.cos(rad));
 }
 
+/**
+ * @param {number} from
+ * @param {number} to
+ * @returns {number}
+ */
 export function shortestAngle(from = 0, to = 0) {
   return normalizeAngle(to - from);
 }
 
+/**
+ * @param {number} value
+ * @param {number} min
+ * @param {number} max
+ * @returns {number}
+ */
 export function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
 
+/**
+ * @param {number} rad
+ * @param {number} min
+ * @param {number} max
+ * @returns {number}
+ */
 export function clampAngle(rad, min, max) {
   return clamp(normalizeAngle(rad), min, max);
 }
 
+/**
+ * @param {number} a
+ * @param {number} b
+ * @param {number} alpha
+ * @returns {number}
+ */
 export function lerp(a, b, alpha) {
   return a + (b - a) * alpha;
 }
 
+/**
+ * @param {number} from
+ * @param {number} to
+ * @param {number} alpha
+ * @returns {number}
+ */
 export function lerpAngle(from, to, alpha) {
   return normalizeAngle(from + shortestAngle(from, to) * alpha);
 }
 
+/**
+ * @param {number} t
+ * @returns {number}
+ */
 export function smoothstep(t) {
   const x = clamp(t, 0, 1);
   return x * x * (3 - 2 * x);
 }
 
+/**
+ * @param {number} speed
+ * @param {number} dt
+ * @returns {number}
+ */
 export function expSmoothingAlpha(speed, dt) {
   return 1 - Math.exp(-Math.max(0, speed) * Math.max(0, dt));
 }
 
+/**
+ * @param {number} x
+ * @param {number} y
+ * @param {number} z
+ * @returns {XYZ}
+ */
 export function vec3(x = 0, y = 0, z = 0) {
   return { x, y, z };
 }
 
+/**
+ * @param {XYZ} a
+ * @param {XYZ} b
+ * @returns {XYZ}
+ */
 export function add(a, b) {
   return vec3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
+/**
+ * @param {XYZ} a
+ * @param {XYZ} b
+ * @returns {XYZ}
+ */
 export function sub(a, b) {
   return vec3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
+/**
+ * @param {XYZ} v
+ * @param {number} scalar
+ * @returns {XYZ}
+ */
 export function scale(v, scalar) {
   return vec3(v.x * scalar, v.y * scalar, v.z * scalar);
 }
 
+/**
+ * @param {XYZ} a
+ * @param {XYZ} b
+ * @returns {number}
+ */
 export function dot(a, b) {
   return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
+/**
+ * @param {XYZ} a
+ * @param {XYZ} b
+ * @returns {XYZ}
+ */
 export function cross(a, b) {
   return vec3(
     a.y * b.z - a.z * b.y,
@@ -62,10 +136,18 @@ export function cross(a, b) {
   );
 }
 
+/**
+ * @param {XYZ} v
+ * @returns {number}
+ */
 export function lengthSq(v) {
   return dot(v, v);
 }
 
+/**
+ * @param {XYZ} v
+ * @returns {number}
+ */
 export function length(v) {
   return Math.sqrt(lengthSq(v));
 }
@@ -76,10 +158,18 @@ export function normalize(v, fallback = vec3(0, 0, -1)) {
   return scale(v, 1 / len);
 }
 
+/**
+ * @param {number} yaw
+ * @returns {XYZ}
+ */
 export function forwardFromYaw(yaw = 0) {
   return vec3(Math.sin(yaw), 0, -Math.cos(yaw));
 }
 
+/**
+ * @param {number} yaw
+ * @returns {XYZ}
+ */
 export function rightFromYaw(yaw = 0) {
   return vec3(Math.cos(yaw), 0, Math.sin(yaw));
 }
@@ -102,10 +192,20 @@ export function directionBetween(start, end) {
   return normalize(sub(end, start));
 }
 
+/**
+ * @param {XYZ} start
+ * @param {XYZ} end
+ * @returns {XYZ}
+ */
 export function midpoint(start, end) {
   return scale(add(start, end), 0.5);
 }
 
+/**
+ * @param {XYZ} start
+ * @param {XYZ} end
+ * @returns {number}
+ */
 export function segmentLength(start, end) {
   return length(sub(end, start));
 }

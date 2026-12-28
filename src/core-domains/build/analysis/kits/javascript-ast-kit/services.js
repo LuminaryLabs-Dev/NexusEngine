@@ -1,3 +1,4 @@
+import { functionGraph } from "./functions.js";
 import path from "node:path";
 import ts from "@typescript/typescript6";
 
@@ -56,117 +57,6 @@ function explicitBuildMode(sourceFile) {
   return null;
 }
 
-const NATIVE_BINARY_OPERATORS = new Map([
-  [ts.SyntaxKind.PlusToken, "+"],
-  [ts.SyntaxKind.MinusToken, "-"],
-  [ts.SyntaxKind.AsteriskToken, "*"],
-  [ts.SyntaxKind.SlashToken, "/"],
-  [ts.SyntaxKind.PercentToken, "%"]
-]);
-
-function sourceLocation(sourceFile, node) {
-  const location = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
-  return Object.freeze({ line: location.line + 1, column: location.character + 1 });
-}
-
-function nativeExpression(node, parameters) {
-  if (ts.isParenthesizedExpression(node)) return nativeExpression(node.expression, parameters);
-  if (ts.isNumericLiteral(node)) return Object.freeze({ kind: "number", value: Number(node.text) });
-  if (ts.isIdentifier(node) && parameters.has(node.text)) {
-    return Object.freeze({ kind: "parameter", name: node.text });
-  }
-  if (ts.isPrefixUnaryExpression(node) && [ts.SyntaxKind.PlusToken, ts.SyntaxKind.MinusToken].includes(node.operator)) {
-    return Object.freeze({
-      kind: "unary",
-      operator: node.operator === ts.SyntaxKind.MinusToken ? "-" : "+",
-      value: nativeExpression(node.operand, parameters)
-    });
-  }
-  if (ts.isBinaryExpression(node) && NATIVE_BINARY_OPERATORS.has(node.operatorToken.kind)) {
-    return Object.freeze({
-      kind: "binary",
-      operator: NATIVE_BINARY_OPERATORS.get(node.operatorToken.kind),
-      left: nativeExpression(node.left, parameters),
-      right: nativeExpression(node.right, parameters)
-    });
-  }
-  throw new TypeError(`Unsupported native expression kind: ${ts.SyntaxKind[node.kind] ?? node.kind}.`);
-}
-
-function nativeSurface(sourceFile, mode, requireTypes = false) {
-  if (mode !== "native") return Object.freeze({ functions: Object.freeze([]), diagnostics: Object.freeze([]) });
-  const functions = [];
-  const diagnostics = [];
-  const addDiagnostic = (code, statement, message) => diagnostics.push(Object.freeze({
-    code,
-    category: "error",
-    message,
-    ...sourceLocation(sourceFile, statement)
-  }));
-
-  for (const statement of sourceFile.statements) {
-    const modifiers = ts.canHaveModifiers(statement) ? ts.getModifiers(statement) ?? [] : [];
-    const exported = modifiers.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword);
-    if (ts.isVariableStatement(statement)) {
-      const declarations = statement.declarationList.declarations;
-      const onlyMode = declarations.length === 1
-        && ts.isIdentifier(declarations[0].name)
-        && declarations[0].name.text === "nexusBuildMode";
-      if (!exported || !onlyMode) addDiagnostic("native-top-level-variable", statement, "Native modules only allow the exported nexusBuildMode variable.");
-      continue;
-    }
-    if (!ts.isFunctionDeclaration(statement) || !exported || !statement.name || !statement.body) {
-      addDiagnostic("native-top-level-statement", statement, "Native modules only allow exported numeric function declarations.");
-      continue;
-    }
-    if (statement.asteriskToken || modifiers.some((modifier) => modifier.kind === ts.SyntaxKind.AsyncKeyword)) {
-      addDiagnostic("native-function-control-flow", statement, `Native function ${statement.name.text} cannot be async or a generator.`);
-      continue;
-    }
-    if(requireTypes && ((statement.type??ts.getJSDocReturnType(statement))?.kind!==ts.SyntaxKind.NumberKeyword || statement.parameters.some(parameter=>(parameter.type??ts.getJSDocType(parameter))?.kind!==ts.SyntaxKind.NumberKeyword))) {
-      addDiagnostic('native-type-contract-required',statement,`Automatic native lowering requires explicit numeric parameter and return types for ${statement.name.text}.`);
-      continue;
-    }
-    const parameters = [];
-    let invalidParameter = false;
-    for (const parameter of statement.parameters) {
-      if (!ts.isIdentifier(parameter.name) || parameter.dotDotDotToken || parameter.initializer || parameter.questionToken) {
-        invalidParameter = true;
-        break;
-      }
-      const type = parameter.type?.getText(sourceFile);
-      if (type && type !== "number") {
-        invalidParameter = true;
-        break;
-      }
-      parameters.push(parameter.name.text);
-    }
-    if (invalidParameter || new Set(parameters).size !== parameters.length) {
-      addDiagnostic("native-function-parameter", statement, `Native function ${statement.name.text} requires unique numeric parameters without defaults.`);
-      continue;
-    }
-    const body = statement.body.statements;
-    if (body.length !== 1 || !ts.isReturnStatement(body[0]) || !body[0].expression) {
-      addDiagnostic("native-function-body", statement, `Native function ${statement.name.text} requires one numeric return expression.`);
-      continue;
-    }
-    try {
-      functions.push(Object.freeze({
-        name: statement.name.text,
-        parameters: Object.freeze(parameters),
-        expression: nativeExpression(body[0].expression, new Set(parameters)),
-        ...sourceLocation(sourceFile, statement)
-      }));
-    } catch (error) {
-      addDiagnostic("native-function-expression", statement, `${statement.name.text}: ${error.message}`);
-    }
-  }
-  return Object.freeze({
-    functions: Object.freeze(functions.sort((left, right) => left.name.localeCompare(right.name))),
-    diagnostics: Object.freeze(diagnostics)
-  });
-}
-
 export function createJavascriptAstService() {
   function parse(file) {
     const text = file.bytes.toString("utf8");
@@ -180,7 +70,8 @@ export function createJavascriptAstService() {
     );
     const diagnostics = sourceFile.parseDiagnostics.map((diagnostic) => diagnosticRecord(diagnostic, sourceFile));
     const buildMode = explicitBuildMode(sourceFile);
-    const native = nativeSurface(sourceFile, buildMode ?? 'native', buildMode === null);
+    const native = buildMode && buildMode!=="native"
+      ? {functions:[],diagnostics:[]} : functionGraph([sourceFile]).surface(file.path);
     const record = Object.freeze({
       path: file.path,
       language: [".ts", ".tsx", ".mts", ".cts"].includes(extension) ? "typescript" : "javascript",

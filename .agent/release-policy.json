@@ -6,9 +6,9 @@
   "increment": "patch",
   "immutableVersionBranches": true,
   "candidate": {
-    "branch": "0.0.7",
-    "policy": ".agent/versions/0.0.7/qualification-policy.json",
-    "frozen": true,
+    "branch": "0.0.8",
+    "policy": ".agent/versions/0.0.8/qualification-policy.json",
+    "frozen": false,
     "promotionRequiresApproval": true
   },
   "versionSources": [

@@ -1,8 +1,8 @@
 {
   "schema": "nexusengine.guide-book-state/1",
-  "version": "0.0.7",
-  "registryHash": "b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726",
-  "contentHash": "sha256:3ea6ac41ba3f90b6abb59eab1337cff0ff0375af5ff413439cb01330ca933748",
+  "version": "0.0.8",
+  "registryHash": "0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36",
+  "contentHash": "sha256:79a6d195021ea41fbc9fbafe516362a79abc60b394f92c3c100dd78dcace14ee",
   "chapters": [
     {
       "id": "start-here",
@@ -58,7 +58,7 @@
       "source": "docs/guide/chapters/06-composition-and-recipes.md",
       "googleDocTab": "06 Composition",
       "generated": false,
-      "contentHash": "sha256:cb03c9933e33de51b55cb1b2d20ba7f71c48d480b780e56680c89e9761546856"
+      "contentHash": "sha256:93f304a9397ee098add30442aa48e15a57ed4ccc8de2b4130324a95136bdae49"
     },
     {
       "id": "mcp",
@@ -122,7 +122,7 @@
       "source": "docs/guide/chapters/13-release-and-operation.md",
       "googleDocTab": "13 Release",
       "generated": false,
-      "contentHash": "sha256:ef731717f9f6febfecd13d283bdf2dfcabd50b64580a18c8f3b0e1b39413e161"
+      "contentHash": "sha256:724cf7995233bf77a24e2d22da17f1a4feaaf3947811a10a8b979c29f65b6cc2"
     },
     {
       "id": "domain-index",
@@ -130,7 +130,7 @@
       "source": "docs/guide/generated/domain-index.md",
       "googleDocTab": "A Domain Index",
       "generated": true,
-      "contentHash": "sha256:036494992c6c4ef328cf683c120fb17cb359f86780b9dbb3fccacf0efa92405f"
+      "contentHash": "sha256:6d932458c10041579322cb865b781ff2b6560fb250c0a7664b6b0f043d2f8ee6"
     },
     {
       "id": "dependency-table",
@@ -138,7 +138,7 @@
       "source": "docs/guide/generated/dependency-table.md",
       "googleDocTab": "B Dependencies",
       "generated": true,
-      "contentHash": "sha256:35cc6995a7f177f7a8a879324ceb91fb48113d21b90446130815638da182a9e2"
+      "contentHash": "sha256:307ae16ff99da249d117a50f5c7c8133e86d8aa478d0575320410e0a18b46804"
     },
     {
       "id": "api-reference",
@@ -146,7 +146,7 @@
       "source": "docs/generated/API-REFERENCE.md",
       "googleDocTab": "C API Reference",
       "generated": true,
-      "contentHash": "sha256:f67b2d6e2f3610de52d774f334372939018b2d29e6a05e864d4132d00fe9ed6c"
+      "contentHash": "sha256:65be9fb2080ad07e522a26e84de2577475f69558e65a66280895561f4b0afef0"
     },
     {
       "id": "ownership-ledger",
@@ -154,7 +154,7 @@
       "source": "docs/KIT-OWNERSHIP.md",
       "googleDocTab": "D Ownership",
       "generated": true,
-      "contentHash": "sha256:fb79d44b7ecf9967f9ba73d0a73226f175951bc7000b0eb58b55e070fe168d6e"
+      "contentHash": "sha256:baff97798b57b98ac76c4bfb25fe55181d562dc8eaaa7da6d30ac3409db5157f"
     },
     {
       "id": "restored-behavior-migration",

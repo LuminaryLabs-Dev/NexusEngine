@@ -35947,7 +35947,7 @@
         "publicSubpath": "./domains/composition/registry"
       },
       "status": "stable-candidate",
-      "version": "0.0.7"
+      "version": "0.0.8"
     },
     {
       "activation": [
@@ -38553,7 +38553,7 @@
         "publicSubpath": "./domains/mcp/registry"
       },
       "status": "stable-candidate",
-      "version": "0.0.7"
+      "version": "0.0.8"
     },
     {
       "apiName": "network",
@@ -39181,7 +39181,7 @@
         "publicSubpath": "./domains/object/registry"
       },
       "status": "stable-candidate",
-      "version": "0.0.7"
+      "version": "0.0.8"
     },
     {
       "apiName": "objectShape",
@@ -39284,7 +39284,7 @@
         "publicSubpath": "./domains/object/shape"
       },
       "status": "stable-candidate",
-      "version": "0.0.7"
+      "version": "0.0.8"
     },
     {
       "apiName": "objectFidelity",
@@ -39370,7 +39370,7 @@
         "publicSubpath": "./domains/object/fidelity"
       },
       "status": "stable-candidate",
-      "version": "0.0.7"
+      "version": "0.0.8"
     },
     {
       "apiName": "vegetation",
@@ -39492,7 +39492,7 @@
         "publicSubpath": "./domains/object/vegetation"
       },
       "status": "stable-candidate",
-      "version": "0.0.7"
+      "version": "0.0.8"
     },
     {
       "apiName": "vegetationTree",
@@ -39600,7 +39600,7 @@
         "publicSubpath": "./domains/object/vegetation/tree"
       },
       "status": "stable-candidate",
-      "version": "0.0.7"
+      "version": "0.0.8"
     },
     {
       "apiName": "vegetationFoliage",
@@ -39694,7 +39694,7 @@
         "publicSubpath": "./domains/object/vegetation/foliage"
       },
       "status": "stable-candidate",
-      "version": "0.0.7"
+      "version": "0.0.8"
     },
     {
       "apiName": "vegetationEcology",
@@ -39776,7 +39776,7 @@
         "publicSubpath": "./domains/object/vegetation/ecology"
       },
       "status": "stable-candidate",
-      "version": "0.0.7"
+      "version": "0.0.8"
     },
     {
       "apiName": "objectPlacement",
@@ -39898,7 +39898,7 @@
         "publicSubpath": "./domains/object/placement"
       },
       "status": "stable-candidate",
-      "version": "0.0.7"
+      "version": "0.0.8"
     },
     {
       "apiName": "meshoptimizerShapeProvider",
@@ -39968,7 +39968,7 @@
         "publicSubpath": "./domains/object/shape/meshoptimizer-provider"
       },
       "status": "stable-candidate",
-      "version": "0.0.7"
+      "version": "0.0.8"
     },
     {
       "apiName": "objectShapeFidelityAdapter",
@@ -40039,7 +40039,7 @@
         "publicSubpath": "./domains/object/adapters/shape-fidelity"
       },
       "status": "stable-candidate",
-      "version": "0.0.7"
+      "version": "0.0.8"
     },
     {
       "apiName": "vegetationObjectBridge",
@@ -40110,7 +40110,7 @@
         "publicSubpath": "./domains/object/adapters/vegetation-object"
       },
       "status": "stable-candidate",
-      "version": "0.0.7"
+      "version": "0.0.8"
     },
     {
       "apiName": "physicsBodyReport",
@@ -77828,7 +77828,7 @@
     "./domains/xr/rig": "./src/core-domains/xr/kits/xr-rig-kit/index.js",
     "./domains/xr/webxr-hand-adapter-dsk": "./src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js"
   },
-  "registryHash": "b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726",
+  "registryHash": "0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -78025,7 +78025,7 @@
     },
     {
       "path": "src/core-domains/asset/index.js",
-      "sha256": "31493f574aee479e9a89997e69d03fa3ac556da317738e5c6ca0d8e87046d4ae"
+      "sha256": "968ce7e66a28442af478babe5efad55fa74e4be400034a622453ae1a3eb6cba6"
     },
     {
       "path": "src/core-domains/asset/kits/asset-kit/cache-provider.js",
@@ -78037,11 +78037,15 @@
     },
     {
       "path": "src/core-domains/asset/kits/asset-kit/index.js",
-      "sha256": "17355e4ac71b7895628c36ea21445597a5690b7d0b326847706b297c1f91fb3c"
+      "sha256": "6bba9d3b5e0c761a0d0bd7402697552accd409d1328778eaa7d00b163278d337"
     },
     {
       "path": "src/core-domains/asset/kits/asset-kit/provider.js",
       "sha256": "fe0ef378eb8500b2fdd3c5d87cd23716a3626bb82dd0141f7074de8f036426df"
+    },
+    {
+      "path": "src/core-domains/asset/kits/asset-kit/residency.js",
+      "sha256": "ffb24d42e45cc936719ee5d1c665ca916bd6c758e4567aa851cb6584871f1149"
     },
     {
       "path": "src/core-domains/authoring/agent/index.js",
@@ -79029,7 +79033,7 @@
     },
     {
       "path": "src/core-domains/build/analysis/kits/dependency-analysis-kit/services.js",
-      "sha256": "778e9bc8e1291c3922a0a7d5cb66015685c97e371f53d3e3ea9ce003ec5a4608"
+      "sha256": "01cebecbf3236c960aa9538d7a74ed1dccbc71a34b2a9d68e88fc0f7004b3eb9"
     },
     {
       "path": "src/core-domains/build/analysis/kits/dependency-analysis-kit/sources.json",
@@ -79045,11 +79049,15 @@
     },
     {
       "path": "src/core-domains/build/analysis/kits/effect-analysis-kit/services.js",
-      "sha256": "21c38cdd19854e6273a6a329eb24afaaba033fd7d0b9b84cc8240c6ca62648be"
+      "sha256": "8413f68f4d4e041aaf439270fbdfe90cb32b6f0476aaf062b964c6bfcbdb688b"
     },
     {
       "path": "src/core-domains/build/analysis/kits/effect-analysis-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "src/core-domains/build/analysis/kits/javascript-ast-kit/functions.js",
+      "sha256": "48661ec3bc459961851d217cf89d40c7783aa7ef585e853ddb8664663750fd38"
     },
     {
       "path": "src/core-domains/build/analysis/kits/javascript-ast-kit/index.js",
@@ -79061,7 +79069,7 @@
     },
     {
       "path": "src/core-domains/build/analysis/kits/javascript-ast-kit/services.js",
-      "sha256": "cc4ff8b3321e07a302e1af787be4722b323630fdadb86cefe27aac813805c416"
+      "sha256": "52fe286c8948aba7724fc526afdba9793d87776e0e45ab9dfd323b3e3e05b67c"
     },
     {
       "path": "src/core-domains/build/analysis/kits/javascript-ast-kit/sources.json",
@@ -79077,7 +79085,7 @@
     },
     {
       "path": "src/core-domains/build/analysis/kits/type-analysis-kit/services.js",
-      "sha256": "d387f36929c50c3109d450449bc1280815100ec52028804939733f28f6f6fb53"
+      "sha256": "82987a06a84ca74a21b7a06a5a4877c0d740fab36284ea94000422ffafe7b188"
     },
     {
       "path": "src/core-domains/build/analysis/kits/type-analysis-kit/sources.json",
@@ -79177,7 +79185,7 @@
     },
     {
       "path": "src/core-domains/build/classification/kits/capability-resolution-kit/services.js",
-      "sha256": "1598d6fed1ef6220b1a6924c46dedcefac42ebec56f1d8618f5fe131997c9d95"
+      "sha256": "65a21ca3d3f7f7654285279fcc7c53f8bbf9ac0c233a65a150adb84726e98943"
     },
     {
       "path": "src/core-domains/build/classification/kits/capability-resolution-kit/sources.json",
@@ -79193,7 +79201,7 @@
     },
     {
       "path": "src/core-domains/build/classification/kits/fallback-selection-kit/resolution.js",
-      "sha256": "ced7bda45a71fe34787c0956421818ade55648ddb056c3a1b782e7152c76a9b5"
+      "sha256": "7f58ba802489c1856ed22fded94d8f73496918688dc1af387ae711a35c2f72d6"
     },
     {
       "path": "src/core-domains/build/classification/kits/fallback-selection-kit/services.js",
@@ -79212,8 +79220,12 @@
       "sha256": "becfe280bdc19f75c08875e0dc2977d28971c126058c8926c941633692b94779"
     },
     {
+      "path": "src/core-domains/build/classification/kits/portability-classifier-kit/operations.js",
+      "sha256": "f6277916ad3e9556a313672cfa9157b8132422e29f417cbce17825199304bf90"
+    },
+    {
       "path": "src/core-domains/build/classification/kits/portability-classifier-kit/services.js",
-      "sha256": "d2925c52426887d68bf5a05457419ae30d9b0625b56d3ba3ecc6a29f46de2535"
+      "sha256": "3d2d331bbd57c2b27d0f08f35ae8231a8cc1caa34144b9b8545ffb15cef06720"
     },
     {
       "path": "src/core-domains/build/classification/kits/portability-classifier-kit/sources.json",
@@ -79253,7 +79265,7 @@
     },
     {
       "path": "src/core-domains/build/compile/kits/javascript-fallback-kit/services.js",
-      "sha256": "51f1fe27f54da3e885f53742f5beec285a90d02b37d5ee6238c4b5c8a944be76"
+      "sha256": "96bd7546f309b118f8a27002145e106d8a48aad17976470192126a2c29c22a34"
     },
     {
       "path": "src/core-domains/build/compile/kits/javascript-fallback-kit/sources.json",
@@ -79269,7 +79281,7 @@
     },
     {
       "path": "src/core-domains/build/compile/kits/native-runtime-link-kit/services.js",
-      "sha256": "2ff4c393c18b40b9ea454b7b7b6150c8894bec01a9b7584cc9a370e7e1b2a63c"
+      "sha256": "bc3cda012c2b181a4f6df028cb9e89fc7eebb0a0ae53f43c8ad961a63b45bb1a"
     },
     {
       "path": "src/core-domains/build/compile/kits/native-runtime-link-kit/sources.json",
@@ -79285,11 +79297,19 @@
     },
     {
       "path": "src/core-domains/build/compile/kits/runtime-abi-kit/services.js",
-      "sha256": "3e1cabb44fdc6014f297a12940a39a72c2118364e78803208d445fa45ab21465"
+      "sha256": "1d3cc5f7708e3140b1c4f692cadccda63c94311f4ec543608c25013f38ce0a55"
     },
     {
       "path": "src/core-domains/build/compile/kits/runtime-abi-kit/sources.json",
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/document.js",
+      "sha256": "cc2fbc5f4146179fa6c63f7b000ba06c241cbcb40b36bc8c37d3a7aa14f8ac25"
+    },
+    {
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/functions.js",
+      "sha256": "a4d096237c662ea1c7405ae2ce547e7281baac495827d4511bb373b920803f1e"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/index.js",
@@ -79301,11 +79321,15 @@
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/services.js",
-      "sha256": "81c9c55b120d2d792d5021ef5c6a54b48d9bfd7485248fced085eb210e49a260"
+      "sha256": "6eecd4f3997e5083b857f1f12349cef3fae64c7d937c7e2d6586be4f38a78990"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/sources.json",
       "sha256": "ac2c92ffd1cd423cee92f08fe1a9d114e15022c09b8c273d521686fe896b9f59"
+    },
+    {
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/values.rs",
+      "sha256": "c8197e995009e664e7db81c55fe6d5ab2f2fe8cbddf8b526450cc9046c4f0663"
     },
     {
       "path": "src/core-domains/build/compile/kits/web-module-linker-kit/index.js",
@@ -79317,7 +79341,7 @@
     },
     {
       "path": "src/core-domains/build/compile/kits/web-module-linker-kit/services.js",
-      "sha256": "b5f43036bf49ba3825f209215f16206f50a07de128d5da63ab5576f17fb66fe5"
+      "sha256": "32cf39d8ca65fde375befcbb1acc9966aedb119b58304aebf5a9d3f911d593b2"
     },
     {
       "path": "src/core-domains/build/compile/kits/web-module-linker-kit/sources.json",
@@ -79337,7 +79361,7 @@
     },
     {
       "path": "src/core-domains/build/index.js",
-      "sha256": "30bdaa9a3a36a14a25cfe277c67559e51477ba6f22d5537e82f39fbf3560dabf"
+      "sha256": "5593338dfaed836b1f998950432d1860f45b520fa3acffcc0b079f24fddff480"
     },
     {
       "path": "src/core-domains/build/ir/index.js",
@@ -79353,7 +79377,7 @@
     },
     {
       "path": "src/core-domains/build/ir/kits/execution-ir-kit/services.js",
-      "sha256": "04e1599a64301fc0ccc854ccfae48560be074ee713412853d96726ca283cbf2b"
+      "sha256": "7ec8b9db0e77af0ec01ec55aba9dac6ce94b98e6f3087bc6a0d3edef46b49696"
     },
     {
       "path": "src/core-domains/build/ir/kits/execution-ir-kit/sources.json",
@@ -79369,7 +79393,7 @@
     },
     {
       "path": "src/core-domains/build/ir/kits/ir-validation-kit/services.js",
-      "sha256": "6dfaaf7fbf0fd20ff2447dfb7c6994c3c51873d84fd6bcd0491b61b8a8eefd32"
+      "sha256": "42c95d61830e8c28b178046159b1c7113f476fc8297e0602af66f01e2c6f7fa7"
     },
     {
       "path": "src/core-domains/build/ir/kits/ir-validation-kit/sources.json",
@@ -79385,7 +79409,7 @@
     },
     {
       "path": "src/core-domains/build/ir/kits/kit-ir-kit/services.js",
-      "sha256": "15b72eee1930fbdca8c6d3832e5cadf0c362b53073de177d2de697218f4c5cce"
+      "sha256": "4ca7d68cab770101d1ca11f65a0076f30a1496e048e502e956dd7f21f3f5d44e"
     },
     {
       "path": "src/core-domains/build/ir/kits/kit-ir-kit/sources.json",
@@ -79449,7 +79473,7 @@
     },
     {
       "path": "src/core-domains/build/orchestration/kits/build-execution-kit/services.js",
-      "sha256": "684ee8196dc838ebb40b898abed24cfbdeecf505fcd1591353e430a7fdf63d72"
+      "sha256": "5243df134bebbbe5437afc392bb936cb622078dc66e34b50026d9e123171bf74"
     },
     {
       "path": "src/core-domains/build/orchestration/kits/build-execution-kit/sources.json",
@@ -79537,7 +79561,7 @@
     },
     {
       "path": "src/core-domains/build/proof/kits/cross-runtime-parity-kit/services.js",
-      "sha256": "b36e751bcf9b8822af4b8ad2c5e50832cbd68e900329ccf31f9023347d00e59e"
+      "sha256": "15688008c309f094f56db66f7f10554b3739ea07ea31bdecb22322daff958752"
     },
     {
       "path": "src/core-domains/build/proof/kits/cross-runtime-parity-kit/sources.json",
@@ -79616,6 +79640,10 @@
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
+      "path": "src/core-domains/build/source/kits/project-source-kit/bundle.js",
+      "sha256": "f8259e1f367b0935ceb1fe93ea4d504785fcb2a07efcd7bb95cb4d9c80b6d761"
+    },
+    {
       "path": "src/core-domains/build/source/kits/project-source-kit/index.js",
       "sha256": "d9a5c18195a6877acc02855e3fa4eca223e47127841d39351d65d69fcd695129"
     },
@@ -79625,7 +79653,7 @@
     },
     {
       "path": "src/core-domains/build/source/kits/project-source-kit/services.js",
-      "sha256": "c4222e854910a23cb4f8891f4dd874e48c7ac578424590dc330e70b418df6e59"
+      "sha256": "2c16ee58d064d6c9221bff805b2c6f3f8d7187cff8e6aec5797e006d8ed4e7ff"
     },
     {
       "path": "src/core-domains/build/source/kits/project-source-kit/sources.json",
@@ -79689,7 +79717,7 @@
     },
     {
       "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/services.js",
-      "sha256": "97a1159dbda9c66c940c51940b6eac73ab9c24a5db18df18708594480521375b"
+      "sha256": "43280bc32a4c88b412c31af5325e32f6252bbe8c431421825c85a1ef9ca7b7c4"
     },
     {
       "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/sources.json",
@@ -79705,7 +79733,11 @@
     },
     {
       "path": "src/core-domains/build/target/host-native/kits/host-native-target-kit/bindings.js",
-      "sha256": "f39bb1a49a162472ca9c44b77c6ae08f31228cef2e9c5ac4a6440d2af932ed3b"
+      "sha256": "60377ebce6e25b526980066982fb01d56904a1c05f62bc74b9851be2ce661913"
+    },
+    {
+      "path": "src/core-domains/build/target/host-native/kits/host-native-target-kit/bridge.js",
+      "sha256": "99035dffa503afe62c1d3f607f16867f8030e0d828ccb6ab4afdb55327238931"
     },
     {
       "path": "src/core-domains/build/target/host-native/kits/host-native-target-kit/index.js",
@@ -79721,7 +79753,11 @@
     },
     {
       "path": "src/core-domains/build/target/host-native/kits/host-native-target-kit/services.js",
-      "sha256": "43b4473076b91e1da8b3ba53510e6fc37713fe37d03ff97390b97488901ad1f7"
+      "sha256": "0401bb8adf048735c1ccaf1b53f24cdff5249ae6318dfa2f779c726f51930150"
+    },
+    {
+      "path": "src/core-domains/build/target/host-native/kits/host-native-target-kit/viewer.js",
+      "sha256": "af2549ff0cf86eb06e4f36b8315db636a333afe0ca2674136c4fd6201d5516d2"
     },
     {
       "path": "src/core-domains/build/target/host-native/subdomain.manifest.js",
@@ -79741,7 +79777,7 @@
     },
     {
       "path": "src/core-domains/build/target/kits/target-registry-kit/services.js",
-      "sha256": "94f35aee709ff102233b2b40cd71958bf5a4ff36e6780f2dbb2a5f8e5156ce79"
+      "sha256": "1ae69a832a72c3484634c5e8e88d36796ee3931e73d1485ef0a49b2ccf78459a"
     },
     {
       "path": "src/core-domains/build/target/kits/target-registry-kit/sources.json",
@@ -79749,7 +79785,7 @@
     },
     {
       "path": "src/core-domains/build/target/native-target-helpers.js",
-      "sha256": "354672a421db5b2f46f8474ae2674aa622c4f471e355813be2c40c57330437cb"
+      "sha256": "45371f39af7e15f87a3a5c412ff08b0c5f70a1725cc84f9ca7a434e215c4af65"
     },
     {
       "path": "src/core-domains/build/target/openxr/index.js",
@@ -79765,7 +79801,7 @@
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-input-kit/native/nexus_openxr_input.c",
-      "sha256": "1109f7cc5ce5a51cc13b73597a84eabbf834c4a0343062aebdd8236af4b9f944"
+      "sha256": "a0f674dd6a4192d747c87b9cffb11c5ec3fbd0a667fa53bf07aa319bbd75879c"
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-input-kit/services.js",
@@ -79785,7 +79821,7 @@
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-render-kit/native/nexus_openxr_render.c",
-      "sha256": "0dca42c19e6205ad97de327a0e09b071d6b981dd4b438693c0d6e98847918101"
+      "sha256": "207ddcf562c9bae83fad489379c225cefbd33b6e4706a176af725cceee184a2c"
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-render-kit/services.js",
@@ -79805,15 +79841,19 @@
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/native/nexus_openxr_host.h",
-      "sha256": "4b18dc749b647e52c36b49fb4e2fdd21822c19a4f7409fa619fcb52b8c2fd882"
+      "sha256": "49bcbf76b5fa575fa44c1525e94c782c229815447f17b4fb4cb9d7049f161276"
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/native/nexus_openxr_runtime.c",
-      "sha256": "f86bc06ec029874be3c6e8ad98ca80fff59ef01f895c674e3d9865ed555b577f"
+      "sha256": "90ea6dde6d236b37a5f85948e6b54b98a6d9772a5d4e3042f07d330768fc71e1"
+    },
+    {
+      "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/scene.js",
+      "sha256": "de2001b787e221ed5e0f6da9fec8ba02d1f412ed1fa822ce8391e3bd8ed0f969"
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/services.js",
-      "sha256": "cc3856ced1ca421e9305b323766642af7d2aa15eb48a53766ec36c72985fb8db"
+      "sha256": "19cfb1bc5576c0fec97c8dae2da6c357ed5ec4b9da56d1e7546f8309a83744a2"
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/sources.json",
@@ -79837,7 +79877,7 @@
     },
     {
       "path": "src/core-domains/build/target/pcvr/kits/pcvr-target-kit/services.js",
-      "sha256": "7573e291201794b7dcd359b53e40234d2dd1dc8b445beae810d728b5366731eb"
+      "sha256": "798c9ee6660187ac3a196b4cee77998ae467a1712ada0b22a9c5148cb37d3ccb"
     },
     {
       "path": "src/core-domains/build/target/pcvr/kits/pcvr-target-kit/sources.json",
@@ -79865,7 +79905,7 @@
     },
     {
       "path": "src/core-domains/build/target/web-live/kits/web-live-target-kit/services.js",
-      "sha256": "576407f1df20bf459c5c08406205714b4696258179088f719819399a837c0942"
+      "sha256": "49cd1d33d69e3c9a7fda7f5d130826a01272738f3a4533385f16ac2ad1f1547a"
     },
     {
       "path": "src/core-domains/build/target/web-live/kits/web-live-target-kit/sources.json",
@@ -79889,7 +79929,7 @@
     },
     {
       "path": "src/core-domains/build/target/web-static/kits/web-static-target-kit/services.js",
-      "sha256": "5961c490c881de71575dfcdce5ebaa6535b6a400770affe167fcda0e2c42888e"
+      "sha256": "c1b8ee09cf51c8069469df13c8c0d8073d2b180bb962c725608b298325a05f3d"
     },
     {
       "path": "src/core-domains/build/target/web-static/kits/web-static-target-kit/sources.json",
@@ -79901,7 +79941,7 @@
     },
     {
       "path": "src/core-domains/build/target/web-target-helpers.js",
-      "sha256": "a96f78f653e5b1b34388313ee06346d0d1eb4f61fe3976e50d13d552ed19a825"
+      "sha256": "d1f558a6771097c8c1e3b96e8fded81816f833a11691a3602501def83f5e602b"
     },
     {
       "path": "src/core-domains/build/tests/android-package.mjs",
@@ -79981,7 +80021,7 @@
     },
     {
       "path": "src/core-domains/build/tests/host-native.mjs",
-      "sha256": "47c1ccad95aaededbf38eb697b9abbbace97bcdceedfbe59600215a0fb283a05"
+      "sha256": "1c6034204dadca7905aba1893d1a96f4825f64d99bf8eb1297b20e4a3d8fc950"
     },
     {
       "path": "src/core-domains/build/tests/mcp-build.mjs",
@@ -79993,7 +80033,7 @@
     },
     {
       "path": "src/core-domains/build/tests/native-lowering.mjs",
-      "sha256": "355363b659eec9d419ab06249ad142473aa2de72cb2b2de5e28752eb7f70f0dc"
+      "sha256": "624b109a915f1714e07378f0eba2c33ed4d4607f07cf5adcb588f3860056b856"
     },
     {
       "path": "src/core-domains/build/tests/openxr-package-source.mjs",
@@ -80061,7 +80101,7 @@
     },
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/services.js",
-      "sha256": "4c27be6c62698a4abd282c7f9b4c33860470a6458c0a09fa88de79447e1cb1f8"
+      "sha256": "3ef035e7ccaca04716f65ac781866b3102c214cc1d4fb43d7850037a0e7acdd2"
     },
     {
       "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/sources.json",
@@ -80645,7 +80685,7 @@
     },
     {
       "path": "src/core-domains/compute/host/execution/cpu/javascript/index.js",
-      "sha256": "77e82ea5a98998a72b51aa40a3cf82225a223331f78860b5026f610e8e53adcc"
+      "sha256": "ef416a1af7f8306691c00297c59fb276ed28fbc1ae5f13f099312e3bf60c84f2"
     },
     {
       "path": "src/core-domains/compute/host/execution/cpu/native/index.js",
@@ -81077,7 +81117,7 @@
     },
     {
       "path": "src/core-domains/manifest-kit-contract.js",
-      "sha256": "a62fd37e9e40439ad8fd9dcfed635cbd8e933cddfd764c8c37c9dc425e513f6c"
+      "sha256": "5c3e1784a7360bbc581c6d7532b8f338d0a0e182d6e5d97d7ca0684d6bd3cced"
     },
     {
       "path": "src/core-domains/material/appearance.js",
@@ -82581,7 +82621,7 @@
     },
     {
       "path": "src/core-domains/physics/execution/workers.js",
-      "sha256": "6df97befb10c8d0d4c3b27b2b91ac3ff1f6dcec3d238a77fad4ba6b16cbd3cfc"
+      "sha256": "06adb88c0b19e5f1215ffb6dfe6315c7502d039a543e483b32069bca01adace6"
     },
     {
       "path": "src/core-domains/physics/index.js",
@@ -85309,11 +85349,11 @@
     },
     {
       "path": "src/core-domains/runtime/sequence/composition.js",
-      "sha256": "ea6c5a54089bdc1eba089ffb491ae46190c9ea691ffd9de7da75ff3673cd4bce"
+      "sha256": "f66c16d1a1c86338e8295592ef2d2d6e1e9924f67e1d2b81b594f80a36979d48"
     },
     {
       "path": "src/core-domains/runtime/sequence/kits/sequence-kit/index.js",
-      "sha256": "9891bfb3f8d3490dafab807b6cbe6ed3de4dea65e795b36bb388e905ca89faf3"
+      "sha256": "2f7c0a91ac6155687ce416eb08c5def20fe87fa7bfae1add7094f18ffb8ab266"
     },
     {
       "path": "src/core-domains/runtime/sequence/operation-scope.js",
@@ -85725,7 +85765,7 @@
     },
     {
       "path": "src/core-domains/simulation/particles/kits/particle-system-kit/index.js",
-      "sha256": "91e86647c1d8b07e052166104656abf3cdd3a46bf52cfcf1963c719620db20c7"
+      "sha256": "d32f313104575316c6c6d20fe7122e14523569ab8a0a9b87794c4485869665a4"
     },
     {
       "path": "src/core-domains/simulation/particles/kits/particle-system-kit/kit.manifest.js",
@@ -85981,7 +86021,7 @@
     },
     {
       "path": "src/core-domains/spatial/kits/quaternion-math-kit.js",
-      "sha256": "17147195f9f1cbf2d5a5fa0bf50fb2a99b58b6c8bdc8e0a3d4ad4e8b745680b5"
+      "sha256": "9189814ac727665d620a90f4d34fd6aaddac2276d2f687e7ba17c506f5c5fd48"
     },
     {
       "path": "src/core-domains/spatial/kits/spatial-kit/index.js",
@@ -85989,7 +86029,7 @@
     },
     {
       "path": "src/core-domains/spatial/kits/transform-math-kit.js",
-      "sha256": "9f5f75ff74a34e7879e19e19f1872eb072e32123488c4abc747a412eab7b7b12"
+      "sha256": "a3235575b0236ee01e72578948044907a1ace391f7d7e88366c6a5205934655a"
     },
     {
       "path": "src/core-domains/spatial/kits/vector-math-kit.js",
@@ -86361,7 +86401,7 @@
     },
     {
       "path": "src/core-domains/world/terrain/kits/terrain-kit/index.js",
-      "sha256": "0789f362fcd025267b57f14b82300e182a1d08bf434f7a06ec521ad14ef231ca"
+      "sha256": "40b08352a8d7669fc3d3b06d9b4e437e2c0456b245b5ecc30dcf4c5f6921dbee"
     },
     {
       "path": "src/core-domains/world/terrain/kits/terrain-kit/kit.manifest.js",
@@ -86369,7 +86409,7 @@
     },
     {
       "path": "src/core-domains/world/terrain/kits/terrain-kit/services.js",
-      "sha256": "846b935b7c996be969e6fd70ddee06c721585f044708b4091c569a72cd403df4"
+      "sha256": "436538047239e3e9a847c02546570e07272ac946b7f3ac0625ac89418ddaef3d"
     },
     {
       "path": "src/core-domains/world/terrain/kits/terrain-kit/state.js",
@@ -86605,7 +86645,11 @@
     },
     {
       "path": "src/core-domains/xr/kits/xr-rig-kit/index.js",
-      "sha256": "a39c5a6e9a64b867a73c37363899d4edcf0e052a0c5d4a0470c1cd185dffb441"
+      "sha256": "845119cdee349fbc95a6e888f9393e5a73f1137cbf12b1e2631b02c86f24df55"
+    },
+    {
+      "path": "src/core-domains/xr/kits/xr-rig-kit/session.js",
+      "sha256": "cd729b6ea4ac2abf33302564d06bbd85a095c6851ef5cccf3bd53f399f77fb84"
     },
     {
       "path": "src/domain-api.js",
@@ -86701,7 +86745,7 @@
     },
     {
       "path": "src/release.js",
-      "sha256": "b2974cae886ee26c8a4894cd93abfe884bdfec9cc2a6380f0641f99f69db2f4d"
+      "sha256": "437b0c9a42eac6aa0eb3694a162fc6c96e978062ca43631ac7d653aed62cb527"
     },
     {
       "path": "src/runtime-kit.js",

@@ -1,8 +1,9 @@
+import {writeMixedFrame} from "../../../../compile/kits/javascript-fallback-kit/services.js";
 import { copyFile, mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { contentIntegrity, stableJson, stableValue } from "../../../../contracts.js";
-import { defineBuildTargetProvider } from "../../../kits/target-registry-kit/services.js";
+import { defineBuildTargetProvider, xrBindings } from "../../../kits/target-registry-kit/services.js";
 import { executeNativeTarget, nativeTargetPlan } from "../../../native-target-helpers.js";
 
 const OPENXR_SOURCE_ID = "git:openxr-sdk-source@1.1.58";
@@ -17,7 +18,7 @@ function commandToolchain(context, commands) {
   });
 }
 
-function cmakeProject() {
+function cmakeProject(mixed) {
   return `cmake_minimum_required(VERSION 3.20)
 project(NexusEnginePCVR C)
 if(NOT DEFINED OPENXR_INCLUDE_ROOT)
@@ -25,7 +26,15 @@ if(NOT DEFINED OPENXR_INCLUDE_ROOT)
 endif()
 add_executable(NexusEnginePCVR nexus_openxr_runtime.c nexus_openxr_input.c nexus_openxr_render.c)
 target_compile_features(NexusEnginePCVR PRIVATE c_std_11)
-target_compile_definitions(NexusEnginePCVR PRIVATE NEXUS_OPENXR_STANDALONE)
+target_compile_definitions(NexusEnginePCVR PRIVATE NEXUS_OPENXR_STANDALONE NEXUS_PC_HOST)
+target_link_libraries(NexusEnginePCVR PRIVATE opengl32 user32 gdi32)
+${mixed?`set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+set(QJS_BUILD_LIBC OFF CACHE BOOL "" FORCE)
+set(QJS_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+add_subdirectory("\${QUICKJS_ROOT}" quickjs EXCLUDE_FROM_ALL)
+target_sources(NexusEnginePCVR PRIVATE nexus_mixed.c)
+target_compile_definitions(NexusEnginePCVR PRIVATE NEXUS_MIXED_FRAME)
+target_link_libraries(NexusEnginePCVR PRIVATE qjs)`:""}
 target_include_directories(NexusEnginePCVR PRIVATE . "\${OPENXR_INCLUDE_ROOT}")
 `;
 }
@@ -47,13 +56,14 @@ async function createPcvrPackage(context, config) {
   const includeRoot = path.join(work, "openxr-include");
   const hostRoot = path.join(work, "openxr-host");
   await config.openxrRuntime.prepareHeaders(openxr.path, includeRoot);
-  await config.openxrRuntime.writeNative(hostRoot);
+  await config.openxrRuntime.writeNative(hostRoot,context.bundle);
   await config.openxrInput.writeNative(hostRoot);
   await config.openxrRender.writeNative(hostRoot);
-  await writeFile(path.join(hostRoot, "CMakeLists.txt"), cmakeProject());
+  const mixed=context.executionSelection.mode==="hybrid"?await writeMixedFrame(config,context,hostRoot):null;
+  await writeFile(path.join(hostRoot, "CMakeLists.txt"), cmakeProject(mixed));
   const output = path.join(hostRoot, "build");
   const configured = await processExecution.run("cmake", [
-    "-S", hostRoot,
+    "-S", hostRoot,...(mixed?["-DQUICKJS_ROOT="+mixed.path]:[]),
     "-B", output,
     "-A", "x64",
     `-DOPENXR_INCLUDE_ROOT=${includeRoot}`
@@ -70,9 +80,9 @@ async function createPcvrPackage(context, config) {
   await mkdir(binRoot, { recursive: true });
   const packagedHost = path.join(binRoot, "NexusEnginePCVR.exe");
   await copyFile(hostExecutable, packagedHost);
-  const sourceRecords = [sourceRecord];
-  if (context.executionSelection.mode === "native") {
-    const generated = await config.rustLowering.write(work, context.rustLowering);
+  const sourceRecords = [sourceRecord,...(mixed?[mixed.source]:[])];
+  if (context.executionSelection.mode === "native" || mixed) {
+    const generated = await config.rustLowering.write(work,mixed?.lowering??context.rustLowering,context.bundle);
     const rust = await processExecution.run("cargo", ["build", "--manifest-path", path.join(generated, "Cargo.toml"), "--release", "--locked"], { cwd: generated });
     if (!rust.ok) return { ok: false, error: rust.stderr || rust.error };
     await copyFile(path.join(generated, "target", "release", "nexus_generated_runtime.dll"), path.join(binRoot, "nexus_generated_runtime.dll"));
@@ -137,6 +147,7 @@ export function createPcvrTargetProvider(config = {}) {
     id: "pcvr",
     label: "PCVR",
     environments: ["node-build", "openxr", "windows-x64"],
+    bindings: xrBindings("OpenGL"),
     capabilities: ["no-runtime-validation", "openxr-loader", "openxr-stereo", "windows-executable"],
     sourceRecords: config.sourceRecords ?? [],
     plan(context) {

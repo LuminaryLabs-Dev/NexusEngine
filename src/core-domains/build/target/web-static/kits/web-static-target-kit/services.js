@@ -1,4 +1,4 @@
-import { defineBuildTargetProvider } from "../../../kits/target-registry-kit/services.js";
+import { defineBuildTargetProvider, browserBindings } from "../../../kits/target-registry-kit/services.js";
 import { webPlan, writeWebTargetDiagnostics } from "../../../web-target-helpers.js";
 
 export function createWebStaticTargetProvider(config = {}) {
@@ -7,6 +7,7 @@ export function createWebStaticTargetProvider(config = {}) {
     id: "web-static",
     label: "Web Static",
     environments: ["browser", "node-build"],
+    bindings: browserBindings,
     capabilities: ["self-contained-static-directory"],
     plan(context) {
       return webPlan(context, "web-static", linker);

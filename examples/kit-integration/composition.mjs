@@ -16,7 +16,7 @@ async function main(){
   let session,view;
   try {
     session=await createEngine().open(source,{computeProvider,onError:error});
-    if(session.scene)view=createSceneView(session);
+    if(session.scene||session.graphics)view=createSceneView(session);
   } catch(e) {
     session?.dispose();
     computeProvider?.dispose();
@@ -26,7 +26,10 @@ async function main(){
   if(custom)select.replaceWith(Object.assign(document.createElement("b"),{textContent:doc.id}));
   if(!scene){
     status.textContent=doc.id+" · "+Object.keys(session.outputs).join(", ");
-    output.value="Ready";play.disabled=slider.disabled=true;session.dispose();return;
+    output.value="Ready";play.disabled=slider.disabled=true;
+    if(view)window.addEventListener("pagehide",()=>{view.dispose();session.dispose();},{once:true});
+    else session.dispose();
+    return;
   }
   const dt=Math.min(.05,n.particleSystem?.tickSeconds??1/60);
   const size=doc.playback?.ticks??session.outputs.frames?.length??Math.round((Object.values(scene.animations??{})[0]?.duration??2)/dt);
@@ -60,7 +63,7 @@ async function main(){
     buttons.append(button);
   }
   view.canvas.onpointerdown=e=>{
-    const id=view.pick(e.clientX,e.clientY);
+    const id=view.pick?.(e.clientX,e.clientY);
     if(id)trigger(id);
     else if(interactive){
       stick=[e.clientX,e.clientY];view.canvas.setPointerCapture(e.pointerId);

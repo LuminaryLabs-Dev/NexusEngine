@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.8 development
+
+- Build resolves linked Sequence documents and records operation support.
+- Eligible data operations compile to Rust for native and hybrid hosts.
+- Terrain residency, worker cancellation, XR sessions and portable examples
+  extend the existing domain APIs. See [scope](RELEASE_0.0.8.md).
+
+
 ## 0.0.7 (Candidate)
 
 - Reduce Camel browser worker stack usage after Asyncify. Exercise nested continuations in WebKit and Firefox.

@@ -82,6 +82,10 @@ export function applyManifestKitContract(config = {}) {
 // A catalog edit changes the global stamp even for unchanged state schemas.
 // Only migrate known catalog baselines. Callers still validate the full record.
 const priorCatalogs = new Set([
+  "sha256:37853949690e95d9d887e117db1d23d75dc66b6e2e3fa50414a02cc8b411a593",
+  "37853949690e95d9d887e117db1d23d75dc66b6e2e3fa50414a02cc8b411a593",
+  "sha256:31be8c66bf283bdca39078c18a2e08a255364eace591c5b9befc10cfc4659aa4",
+  "31be8c66bf283bdca39078c18a2e08a255364eace591c5b9befc10cfc4659aa4",
   "sha256:c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3",
   "sha256:9c793e8fbeb3bafe0afd9f975f8970ad1a4e6c279822fab2f72db0c83b987c8e",
   "13a6bcf22307f4e8b4633ee0e074be368cc9162913e8fb11251f54a3a4ce8afd",

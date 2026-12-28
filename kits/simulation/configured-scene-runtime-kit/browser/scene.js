@@ -1,7 +1,9 @@
+import { mountGraphicsView } from "../../../render/graphics-language-kit/webgl.js";
 import * as T from "three";
 
 // Render live domain state. The viewer never resimulates an effect or clip.
 export function createSceneView(session,mount=document.body) {
+if(session.graphics)return mountGraphicsView(session,mount);
 const {scene,engine:{n}}=session;
 const {camera:settings,lights,shapes:profiles,material,background,exposure,textures}=session.presentation,dt=n.particleSystem?.tickSeconds??1/60;
 const renderer=new T.WebGLRenderer({antialias:true});

@@ -4,7 +4,7 @@ import { createTerrainServices } from "./services.js";
 import { createTerrainState } from "./state.js";
 
 export { bakeTerrainCell, normalizeTerrainConfig, sampleTerrain, terrainLayers, terrainSplineBounds } from "./contracts.js";
-export { createTerrainQuery } from "./services.js";
+export { createTerrainQuery, terrainRequests } from "./services.js";
 
 export const TerrainCellPrepared = defineEvent("terrain.cellPrepared");
 export const TerrainCellReleased = defineEvent("terrain.cellReleased");

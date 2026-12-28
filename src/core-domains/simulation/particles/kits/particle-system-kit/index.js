@@ -1,7 +1,7 @@
 import { createDomainKit } from "../../../../domain-kit.js";
 import { normalizeParticleDefinition, normalizeParticleConfig, createParticleState, launchEffect, stepParticles, frameOf, sampleParticles, validateParticleState } from "./contracts.js";
 
-export { normalizeParticleDefinition, normalizeParticleConfig, createParticleState } from "./contracts.js";
+export { normalizeParticleDefinition, normalizeParticleConfig, createParticleState, sampleParticles } from "./contracts.js";
 
 /** A pure operation: normalize a data-only nested definition, not a live runtime. */
 export function createParticleDefinitionOperation(id = "particle-definition") {

@@ -1,3 +1,4 @@
+import {readdirSync} from "node:fs";
 import { spawnSync } from "node:child_process";
 import { contentIntegrity } from '../../../contracts.js';
 import { inspectAndroidToolchain } from './android-profile.js';
@@ -48,7 +49,18 @@ export function createToolchainDiscoveryService(config = {}) {
     return Object.freeze({ok:false,standard,probeHash:contentIntegrity(source),attempts});
   }
 
-  return Object.freeze({ inspect, inspectTool, discover, selectCpp,
+  function wasm(){
+    const version=inspect("rustc");
+    if(!version.available)return;
+    const sysroot=inspectTool({command:"rustc",probeArguments:["--print","target-libdir","--target","wasm32-unknown-unknown"]});
+    if(!sysroot.available||!sysroot.version)return;
+    try{
+      const std=readdirSync(sysroot.version).find(n=>/^libstd-.*\.rlib$/.test(n));
+      if(!std)return;
+      return {target:"wasm32-unknown-unknown",version:version.version,identity:contentIntegrity(version.version+std)};
+    }catch{return;}
+  }
+  return Object.freeze({ inspect, inspectTool, discover, selectCpp, wasm,
     inspectAndroid(options = {}) { return inspectAndroidToolchain({ stateRoot: config.stateRoot, ...(config.android ?? {}), ...options, inspectCommand: inspect }); }
   });
 }

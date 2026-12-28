@@ -222,3 +222,38 @@ test("a held input remains blocked across tracking loss, reconnect and a restore
   assert.deepEqual(log,[["cancel","pilot","right","door"],["activate","pilot","right","door"]]);
   off.forEach(cancel=>cancel());
 });
+
+test("XR placement releases stale handles, relocalizes and cleans up once",async()=>{
+  const {createXRPlacement,environmentOccludes}=await import("nexusengine/domains/xr");
+  const removed=[],a=createXRPlacement({release:h=>removed.push(h)});
+  let resolve;
+  const old=a.place("item",()=>new Promise(r=>resolve=r));
+  await a.place("item",async()=>"current");
+  resolve("stale");
+  assert.equal(await old,false);
+  assert.deepEqual(a.locate(()=>null),[{id:"item",pose:{tracked:false}}]);
+  assert.equal(a.locate(h=>({tracked:h==="current"}))[0].pose.tracked,true);
+  assert.equal(environmentOccludes({getDepthInMeters:()=>1},.5,.5,1.5),true);
+  assert.equal(environmentOccludes(null,.5,.5,2),false);
+  a.dispose();a.dispose();
+  assert.deepEqual(removed,["stale","current"]);
+});
+
+test("WebXR stereo frames and loss of focus use one rig update",async()=>{
+  const {startWebXR}=await import("nexusengine/domains/xr");
+  const rig=createXRRig(),session=new EventTarget(),eyes=[];
+  let draw,cancelled=0,ended=0;
+  Object.assign(session,{visibilityState:"visible",inputSources:[],requestReferenceSpace:async()=>({}),
+    updateRenderState(){},requestAnimationFrame(fn){draw=fn;return 1;},cancelAnimationFrame(){cancelled++;},
+    end:async()=>{ended++;}});
+  const app=await startWebXR({rig,gl:{bindFramebuffer(){}},xr:{requestSession:async()=>session},
+    layerFactory:()=>({getViewport:()=>({})}),render:(view,r)=>eyes.push([view.eye,r.state.frame])});
+  const transform={position:{x:0,y:1,z:0},orientation:{x:0,y:0,z:0,w:1},inverse:{matrix:[]}};
+  const frame={session,getViewerPose:()=>({transform,views:["left","right"].map(eye=>({eye,transform}))})};
+  draw(1,frame);session.visibilityState="hidden";session.dispatchEvent(new Event("visibilitychange"));draw(5,frame);
+  session.visibilityState="visible";session.dispatchEvent(new Event("visibilitychange"));draw(20,frame);
+  assert.equal(eyes.length,4);
+  assert.equal(eyes[0][1],eyes[1][1]);assert.equal(eyes[2][1],eyes[0][1]+1);
+  await app.end();await app.end();
+  assert.equal(ended,1);assert.equal(cancelled,1);
+});

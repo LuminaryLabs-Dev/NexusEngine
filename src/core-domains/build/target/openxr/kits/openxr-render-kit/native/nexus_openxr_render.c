@@ -56,6 +56,8 @@ XrResult nexus_openxr_locate_views(NexusOpenXrCore *core, NexusOpenXrFrame *fram
     frame->view_count = 0;
     result = locate_views(core->session, &info, &state, 2, &frame->view_count, frame->views);
     if (XR_FAILED(result)) return result;
+    const XrViewStateFlags valid=XR_VIEW_STATE_POSITION_VALID_BIT|XR_VIEW_STATE_ORIENTATION_VALID_BIT;
+    frame->tracked=(state.viewStateFlags&valid)==valid;
     return frame->view_count == 2 ? XR_SUCCESS : XR_ERROR_RUNTIME_FAILURE;
 }
 
@@ -109,7 +111,7 @@ XrResult nexus_openxr_end_frame(NexusOpenXrCore *core, NexusOpenXrFrame *frame, 
     if (XR_FAILED(result)) return result;
     XrFrameEndInfo info = { XR_TYPE_FRAME_END_INFO };
     info.displayTime = frame->state.predictedDisplayTime;
-    info.environmentBlendMode = XR_ENVIRONMENT_BLEND_MODE_OPAQUE;
+    info.environmentBlendMode = core->blend ? core->blend : XR_ENVIRONMENT_BLEND_MODE_OPAQUE;
     info.layerCount = layer_count;
     info.layers = layers;
     return end_frame(core->session, &info);

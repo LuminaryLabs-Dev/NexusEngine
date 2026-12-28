@@ -1,3 +1,4 @@
+export {createAssetResidency} from "./residency.js";
 import { defineEvent, defineResource } from "../../../../ecs.js";
 import { defineDomainServiceKit } from "../../../manifest-domain-service-kit.js";
 import {

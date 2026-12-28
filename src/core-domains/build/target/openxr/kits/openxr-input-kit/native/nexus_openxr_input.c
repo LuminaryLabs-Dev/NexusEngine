@@ -88,3 +88,37 @@ XrResult nexus_openxr_apply_haptic(NexusOpenXrCore *core, NexusOpenXrInput *inpu
     vibration.frequency = XR_FREQUENCY_UNSPECIFIED;
     return apply(core->session, &action_info, (const XrHapticBaseHeader *)&vibration);
 }
+
+XrResult nexus_openxr_bind_actions(NexusOpenXrCore *core,NexusOpenXrInput *input) {
+    PFN_xrStringToPath path=NULL;
+    PFN_xrSuggestInteractionProfileBindings suggest=NULL;
+    PFN_xrCreateActionSpace create=NULL;
+    XrResult result=nexus_openxr_proc(core->instance,"xrStringToPath",(PFN_xrVoidFunction*)&path);
+    if(XR_FAILED(result))return result;
+    result=nexus_openxr_proc(core->instance,"xrSuggestInteractionProfileBindings",(PFN_xrVoidFunction*)&suggest);
+    if(XR_FAILED(result))return result;
+    result=nexus_openxr_proc(core->instance,"xrCreateActionSpace",(PFN_xrVoidFunction*)&create);
+    if(XR_FAILED(result))return result;
+    XrActionSuggestedBinding bindings[6]={0};
+    XrInteractionProfileSuggestedBinding profile={XR_TYPE_INTERACTION_PROFILE_SUGGESTED_BINDING};
+    result=path(core->instance,"/interaction_profiles/khr/simple_controller",&profile.interactionProfile);
+    if(XR_FAILED(result))return result;
+    const char *suffixes[]={"input/grip/pose","input/select/click","output/haptic"};
+    for(int i=0;i<2;i++){
+        XrAction pose=i?input->right_pose:input->left_pose;
+        XrAction actions[]={pose,input->select_action,input->haptic_action};
+        for(int j=0;j<3;j++){
+            char text[XR_MAX_PATH_LENGTH];
+            snprintf(text,sizeof(text),"/user/hand/%s/%s",i?"right":"left",suffixes[j]);
+            bindings[i*3+j].action=actions[j];
+            result=path(core->instance,text,&bindings[i*3+j].binding);
+            if(XR_FAILED(result))return result;
+        }
+        XrActionSpaceCreateInfo info={XR_TYPE_ACTION_SPACE_CREATE_INFO};
+        info.action=pose;info.poseInActionSpace.orientation.w=1;
+        result=create(core->session,&info,&input->hands[i]);
+        if(XR_FAILED(result))return result;
+    }
+    profile.countSuggestedBindings=6;profile.suggestedBindings=bindings;
+    return suggest(core->instance,&profile);
+}

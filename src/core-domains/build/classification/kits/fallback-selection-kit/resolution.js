@@ -39,6 +39,7 @@ export function dependencyGroups(graph) {
 }
 
 export function resolveExecution({
+  bundle,entry,webCompiler,
   classification,
   moduleGraph,
   target,
@@ -62,7 +63,9 @@ export function resolveExecution({
         ? "native"
         : "node";
     const web = ["web-live", "web-static"].includes(target);
-    if (web) mode = "javascript";
+    if (target==="host-native" && profile==="native-preferred" && paths.length===1 &&
+        modules[0].split && /\.m?js$/.test(paths[0]))mode="hybrid";
+    if (web) mode = webCompiler&&paths.length===1&&(modules[0].split||modules[0].mode==="native")&&/\.[mc]?[jt]s$/.test(paths[0])?"hybrid":"javascript";
     else if (
       mode === "node" &&
       target !== "host-native" &&
@@ -106,13 +109,13 @@ export function resolveExecution({
         code: "node-api-requires-platform-provider",
         effects: effects.filter((effect) => effect.startsWith("node:")),
       });
-    // Native substitutions remain unavailable until a real implementation and parity proof are registered.
+
     return {
       id: contentIntegrity(stableJson(paths)),
       modules: paths,
       sourceAstHashes: modules.map((module) => module.sourceAstHash),
       mode: requirements.length ? "unsupported" : mode,
-      reason:
+      reason: mode==="hybrid" ? web?"browser-wasm":"adaptive-host-functions" :
         mode === "native"
           ? "compiler-supported-numeric-ir"
           : mode === "node"
@@ -121,21 +124,41 @@ export function resolveExecution({
               ? "web-module-environment"
               : "whole-kit-javascript-fallback",
       effects,
+      ...(mode==="hybrid"&&{nativeCalls:modules.flatMap(m=>m.nativeFunctions.map(f=>({
+        implementation:f.key,offset:f.start,kind:f.region?"expression":f.batch?"batch":"function"})))}),
       requirements,
     };
   });
+  if(bundle) {
+    const web=["web-static","web-live"].includes(target);
+    const strict=profile==="strict-native";
+    const xr=["android-xr","pcvr"].includes(target)&&!!bundle.xr;
+    const mixedXR=["android-xr","pcvr"].includes(target)&&!!bundle.mixedFrame&&!entry&&!strict&&profile==="native-preferred"&&!moduleGraph.modules.length;
+    const native=xr || (target==="host-native" && !!bundle.native && (strict || profile==="native-preferred"));
+    const requirements=[];
+    if(strict && (!native || entry))requirements.push({code:"strict-native-document-unresolved",
+      reason:entry?"JavaScript entry requires a host":bundle.manifest.native.reason??"Requires a browser", operations:bundle.manifest.operations.filter(op=>op.support!=="native").map(({id,reason})=>({id,reason}))});
+    if(!web && !xr && !mixedXR && target!=="host-native")requirements.push({code:"document-runtime-provider-required",target,reason:bundle.manifest.native.reason??"Missing native input/output bindings"});
+    const accelerated=(mixedXR||webCompiler||target==="host-native")&&profile==="native-preferred"&&!native&&bundle.manifest.accelerated?.length;
+    const mode=requirements.length?"unsupported":accelerated?"hybrid":web?"javascript":native?"native":"node";
+    groups.push({id:bundle.identity,modules:[bundle.manifest.entry],mode,requirements,
+      ...(accelerated&&{nativeCalls:bundle.manifest.accelerated}),reason:accelerated?mixedXR?"quickjs-frame":web?"browser-wasm":"native-service-calls":native?"compiled-sequence":bundle.manifest.native.reason??"javascript-runtime"});
+    if(native && !xr && !strict)groups.push({id:bundle.identity+"/bridge",mode:"node",modules:[],requirements:[],reason:"typed-host-bridge"});
+  }
   const modes = new Set(groups.map((group) => group.mode));
-  const interpreted = modes.has("node") || modes.has("javascript");
+  const interpreted = modes.has("hybrid") || modes.has("node") || modes.has("javascript");
   const mode = modes.has("unsupported")
     ? "unsupported"
     : interpreted
-      ? modes.has("native")
+      ? modes.has("native")||modes.has("hybrid")
         ? "hybrid"
         : modes.has("node")
           ? "node"
           : "javascript"
       : "native";
-  const runtimes = modes.has("node")
+  const runtimes = modes.has("hybrid")&&target!=="host-native" ?
+    [["web-live","web-static"].includes(target)?"browser":"quickjs-ng"] :
+    modes.has("node")||modes.has("hybrid")
     ? ["node"]
     : modes.has("javascript")
       ? [["web-live", "web-static"].includes(target) ? "browser" : "quickjs-ng"]

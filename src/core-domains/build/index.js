@@ -90,11 +90,12 @@ export function createBuildDomain(config = {}) {
   const webModuleLinker = createWebModuleLinkerService({
     root: stateRoot,
     processExecution,
+    rustLowering, toolchainDiscovery,
     fetchSource: config.webFetchSource
   });
   const targetRegistry = createTargetRegistryService({
     providers: [
-      createHostNativeTargetProvider({...config.targets?.hostNative,processExecution,rustLowering,runtimeAbi,toolchainDiscovery}),
+      createHostNativeTargetProvider({...config.targets?.hostNative,webModuleLinker,processExecution,rustLowering,runtimeAbi,toolchainDiscovery}),
       createWebLiveTargetProvider({ ...config.targets?.webLive, linker: webModuleLinker }),
       createWebStaticTargetProvider({ ...config.targets?.webStatic, linker: webModuleLinker }),
       createAndroidXrTargetProvider({
@@ -106,7 +107,7 @@ export function createBuildDomain(config = {}) {
         toolchainProvision,
         toolchainDiscovery,
         rustLowering,
-        javascriptFallback,
+        webModuleLinker, javascriptFallback,
         openxrRuntime,
         openxrInput,
         openxrRender
@@ -119,7 +120,7 @@ export function createBuildDomain(config = {}) {
         toolchainSource,
         toolchainProvision,
         rustLowering,
-        javascriptFallback,
+        webModuleLinker, javascriptFallback,
         openxrRuntime,
         openxrInput,
         openxrRender
@@ -145,7 +146,7 @@ export function createBuildDomain(config = {}) {
     irValidation: createIrValidationService(),
     sourceMap: createSourceMapService(),
     portabilityClassifier: createPortabilityClassifierService(),
-    capabilityResolution: createCapabilityResolutionService(config.capabilities),
+    capabilityResolution: createCapabilityResolutionService({...config.capabilities,registry:targetRegistry}),
     fallbackSelection: createFallbackSelectionService({ quickJsAvailable: config.quickJsAvailable !== false }),
     buildRequest: createBuildRequestService({ targetSet }),
     buildPlan: createBuildPlanService(),

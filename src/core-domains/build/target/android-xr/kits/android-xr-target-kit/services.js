@@ -1,9 +1,10 @@
+import {writeMixedFrame} from "../../../../compile/kits/javascript-fallback-kit/services.js";
 import { copyFile, mkdir, mkdtemp, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { normalizeAndroidApplication, escapeAndroidXml, validateAndroidApk } from "../../../android-package.js";
 
 import { contentIntegrity, stableJson, stableValue } from "../../../../contracts.js";
-import { defineBuildTargetProvider } from "../../../kits/target-registry-kit/services.js";
+import { defineBuildTargetProvider, xrBindings } from "../../../kits/target-registry-kit/services.js";
 import { executeNativeTarget, nativeTargetPlan } from "../../../native-target-helpers.js";
 
 const OPENXR_SOURCE_ID = "git:openxr-sdk-source@1.1.58";
@@ -38,22 +39,27 @@ add_subdirectory("\${OPENXR_SOURCE_ROOT}" openxr-sdk EXCLUDE_FROM_ALL)
 add_library(nexus_openxr_host SHARED nexus_openxr_runtime.c nexus_openxr_input.c nexus_openxr_render.c)
 target_compile_features(nexus_openxr_host PRIVATE c_std_11)
 target_include_directories(nexus_openxr_host PRIVATE . "\${OPENXR_INCLUDE_ROOT}")
-target_link_libraries(nexus_openxr_host PRIVATE openxr_loader android log dl)
+target_link_libraries(nexus_openxr_host PRIVATE openxr_loader android log dl EGL GLESv3 m)
 ${options.quickJs ? `set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+if(NOT QUICKJS_ROOT OR NOT EXISTS "\${QUICKJS_ROOT}/quickjs.h")
+  message(FATAL_ERROR "A resolved QuickJS source is required")
+endif()
 set(QJS_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
 set(QJS_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(QJS_BUILD_CLI_STATIC OFF CACHE BOOL "" FORCE)
 set(QJS_BUILD_LIBC OFF CACHE BOOL "" FORCE)
 add_subdirectory("\${QUICKJS_ROOT}" quickjs EXCLUDE_FROM_ALL)
-add_library(nexus_quickjs_host SHARED nexus_quickjs_host.c)
+${options.mixed?`target_sources(nexus_openxr_host PRIVATE nexus_mixed.c)
+target_compile_definitions(nexus_openxr_host PRIVATE NEXUS_MIXED_FRAME)
+target_link_libraries(nexus_openxr_host PRIVATE qjs)`:`add_library(nexus_quickjs_host SHARED nexus_quickjs_host.c)
 target_compile_definitions(nexus_quickjs_host PRIVATE NEXUS_QUICKJS_LIBRARY)
-target_link_libraries(nexus_quickjs_host PRIVATE qjs log)` : ""}
+target_link_libraries(nexus_quickjs_host PRIVATE qjs log)`}` : ""}
 `;
 }
 
 function gradleFiles(options) {
   const app = options.app ?? normalizeAndroidApplication();
-  const quickJsArgument = options.quickJs ? `, "-DQUICKJS_ROOT=${options.quickJsRoot.replaceAll("\\", "/")}"` : "";
+  const quickJsArgument = options.quickJsRoot ? `, "-DQUICKJS_ROOT=${options.quickJsRoot.replaceAll("\\", "/")}"` : "";
   return Object.freeze({
     "settings.gradle": `pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }\ndependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }\nrootProject.name = "NexusEngineAndroidXR"\ninclude ":app"\n`,
     "build.gradle": `plugins { id "com.android.application" version "8.7.3" apply false }\n`,
@@ -64,7 +70,13 @@ function gradleFiles(options) {
 
 function androidManifest(app) {
   return `<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.SCENE_UNDERSTANDING_COARSE" />
+  <uses-permission android:name="com.oculus.permission.USE_SCENE" />
+  <uses-permission android:name="android.permission.HAND_TRACKING" />
   <uses-feature android:name="android.hardware.vr.headtracking" android:required="true" />
+  <uses-permission android:name="org.khronos.openxr.permission.OPENXR" />
+  <uses-permission android:name="org.khronos.openxr.permission.OPENXR_SYSTEM" />
+  <queries><provider android:authorities="org.khronos.openxr.runtime_broker;org.khronos.openxr.system_runtime_broker" /></queries>
   <application android:label="${escapeAndroidXml(app.label)}" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" android:hasCode="true">
     <activity android:name="dev.luminarylabs.nexusengine.MainActivity" android:exported="true" android:screenOrientation="landscape" android:configChanges="keyboardHidden|orientation|screenSize">
       <intent-filter>
@@ -94,6 +106,53 @@ public final class MainActivity extends Activity {
     System.loadLibrary("nexus_openxr_host");
   }
   private static native int nativeValidatePackage();
+  private native int nativeRun(boolean ar);
+  private native void nativeStop();
+  private native void nativePrepare();
+  private final java.util.concurrent.ExecutorService worker=java.util.concurrent.Executors.newSingleThreadExecutor();
+  private volatile int revision;
+  private boolean asked;
+  private boolean awaiting;
+  @Override public void onRequestPermissionsResult(int id,String[] names,int[] grants){
+    super.onRequestPermissionsResult(id,names,grants);
+    if(id==8){
+      awaiting=false;
+      for(int i=0;i<grants.length;i++)if(grants[i]!=0)Log.w("NexusEngine","Unavailable optional feature "+names[i]);
+      if(hasWindowFocus())startSession();
+    }
+  }
+  @Override protected void onResume() {
+    super.onResume();
+    if(getIntent().getBooleanExtra("validatePackage",false))return;
+    if(awaiting)return;
+    if(!asked && android.os.Build.VERSION.SDK_INT>=23 && getIntent().getBooleanExtra("ar",false)){
+      asked=true;
+      java.util.ArrayList<String> names=new java.util.ArrayList<>();
+      for(String name:new String[]{"android.permission.SCENE_UNDERSTANDING_COARSE","com.oculus.permission.USE_SCENE","android.permission.HAND_TRACKING"}){
+        try{
+          getPackageManager().getPermissionInfo(name,0);
+          if(checkSelfPermission(name)!=0)names.add(name);
+        }catch(android.content.pm.PackageManager.NameNotFoundException ignored){}
+      }
+      if(!names.isEmpty()){awaiting=true;requestPermissions(names.toArray(new String[0]),8);return;}
+    }
+    startSession();
+  }
+  private boolean running;
+  private void startSession(){
+    if(running||isFinishing())return;
+    running=true;
+    final int ticket=++revision;
+    final boolean ar=getIntent().getBooleanExtra("ar",false);
+    worker.execute(()->{
+      nativePrepare();
+      if(ticket!=revision)return;
+      int result=nativeRun(ar);
+      if(result<0)Log.e("NexusEngine","OpenXR session failed: "+result);
+    });
+  }
+  @Override protected void onPause() { running=false;revision++;nativeStop();super.onPause(); }
+  @Override protected void onDestroy() { worker.shutdown();super.onDestroy(); }
 ${fallbackDeclaration}  @Override protected void onCreate(Bundle state) {
     super.onCreate(state);
     boolean valid = nativeValidatePackage() == 1${fallbackValidation};
@@ -134,14 +193,15 @@ async function createAndroidPackage(context, config) {
   const appRoot = path.join(work, "android");
   const cppRoot = path.join(appRoot, "app", "src", "main", "cpp");
   await config.openxrRuntime.prepareHeaders(openxr.path, includeRoot);
-  await config.openxrRuntime.writeNative(cppRoot);
+  await config.openxrRuntime.writeNative(cppRoot,context.bundle);
   await config.openxrInput.writeNative(cppRoot);
   await config.openxrRender.writeNative(cppRoot);
 
-  const sourceRecords = [sourceRecord];
-  let quickJsRoot = null;
-  if (context.executionSelection.mode === "native") {
-    const generated = await config.rustLowering.write(work, context.rustLowering);
+  const mixed=context.executionSelection.mode==="hybrid"?await writeMixedFrame(config,context,cppRoot):null;
+  const sourceRecords = [sourceRecord,...(mixed?[mixed.source]:[])];
+  let quickJsRoot = mixed?.path??null;
+  if (context.executionSelection.mode === "native" || mixed) {
+    const generated = await config.rustLowering.write(work,mixed?.lowering??context.rustLowering,context.bundle);
     const linker = await androidLinker(ndkRoot);
     const rust = await processExecution.run("cargo", [
       "build",
@@ -170,7 +230,7 @@ async function createAndroidPackage(context, config) {
     await copyFile(path.join(fallback.root, "nexus_quickjs_host.c"), path.join(cppRoot, "nexus_quickjs_host.c"));
   }
 
-  await writeFile(path.join(cppRoot, "CMakeLists.txt"), cmakeProject({ quickJs: context.executionSelection.mode === "javascript" }));
+  await writeFile(path.join(cppRoot, "CMakeLists.txt"), cmakeProject({ quickJs: context.executionSelection.mode === "javascript"||mixed, mixed }));
   const gradle = gradleFiles({ openxrRoot: openxr.path, includeRoot, quickJsRoot, ndkVersion, app: context.targetPlan.androidApp });
   for (const [relative, contents] of Object.entries(gradle)) {
     const destination = path.join(appRoot, relative);
@@ -228,6 +288,7 @@ export function createAndroidXrTargetProvider(config = {}) {
     id: "android-xr",
     label: "Android XR",
     environments: ["android-arm64", "node-build", "openxr"],
+    bindings: xrBindings("OpenGL ES"),
     capabilities: ["apk", "no-runtime-validation", "openxr-loader", "openxr-stereo"],
     sourceRecords: config.sourceRecords ?? [],
     plan(context) {

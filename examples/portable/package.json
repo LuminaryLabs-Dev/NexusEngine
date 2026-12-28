@@ -1,0 +1,33 @@
+{
+  "name": "nexusengine-portable",
+  "private": true,
+  "type": "module",
+  "nexusengineBuild": {
+    "document": "Adventure.nexus",
+    "xr": {
+      "inputs": {
+        "held": "pressed",
+        "x": "x",
+        "y": "y",
+        "z": "z"
+      },
+      "position": "position"
+    },
+    "browserModules": {
+      "Adventure.nexus": [
+        "nexusengine/domains/xr/rig"
+      ],
+      "Sandbox.nexus": [
+        "nexusengine/domains/xr/rig",
+        "nexusengine/domains/physics/solver",
+        "nexusengine/domains/simulation/particles",
+        "nexusengine/domains/spatial/transform-math"
+      ],
+      "Exploration.nexus": [
+        "nexusengine/domains/xr/rig",
+        "nexusengine/domains/world/terrain",
+        "nexusengine/domains/asset"
+      ]
+    }
+  }
+}

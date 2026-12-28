@@ -1,3 +1,4 @@
+import { compileGraphicsScene } from '../../render/graphics-language-kit/scene.js';
 import { createEngine, CORE_DOMAIN_CATALOG } from "nexusengine";
 import { nexusInputs } from "nexusengine/domains/runtime/sequence";
 import { readBundle } from "./documents.js";
@@ -25,7 +26,7 @@ function installation(engine, options) {
       if (!providers.has(token)) throw Error("Missing provider for " + token + " required by " + id);
       await install(providers.get(token));
     }
-    const factory = (await import(new URL("../../../"+item.source.module,import.meta.url)))[item.source.exportName];
+    const factory = options.factories?.get(id) ?? (await import(new URL("../../../"+item.source.module,import.meta.url)))[item.source.exportName];
     const kit = factory(nexusInputs(item.defaults,options.config?.[id]));
     engine.installKit(kit);
     for (const name of kit.provides ?? []) capabilities.add(name);
@@ -43,7 +44,7 @@ function installation(engine, options) {
   return {install,activate};
 }
 
-export async function openNexus(host, source, options = {}) {
+export async function prepareNexus(host, source, options = {}) {
   const {document,documents,assets,uses} = await readBundle(source,options,host);
   // Each open has its own state, timers and subscriptions. The caller can
   // explicitly supply additional host capabilities and per-kit configuration.
@@ -54,7 +55,7 @@ export async function openNexus(host, source, options = {}) {
   // Authored playback supplies data only. Kit factories and callbacks stay
   // host-owned and the host can override individual playback parameters.
   const particleSettings = {...playback.particles,...(playback.particleInput ? settings[playback.particleInput] : {})};
-  const {install,activate} = installation(engine,{config:{...options.config}});
+  const {install,activate} = installation(engine,{factories:options.factories,config:{...options.config}});
   const needsParticles = [...uses].some(name=>name==="effects.play" ||
     manifests.get(owners.get(name))?.activation?.includes("particles"));
   if (needsParticles) await activate("particles",particleSettings);
@@ -75,7 +76,14 @@ export async function openNexus(host, source, options = {}) {
   if (n.particleSystem) await bindCompute();
   const links = {documents,assets,context:options.context};
   const inputs = options.inputs ?? {};
-  const prepared = n.sequence.prepare(document,{...links,inputs,lock:options.lock});
+  const prepared = n.sequence.prepare(document,{...links,inputs:options.compileOnly ? undefined : inputs,lock:options.lock});
+  return {engine,document,links,inputs,prepared,settings,playback,activate,bindCompute,particleSettings,install,uses};
+}
+
+export async function openNexus(host, source, options = {}) {
+  const {engine,document,links,inputs,prepared,settings,playback,activate,bindCompute,particleSettings,install} =
+    await prepareNexus(host,source,{...options,compileOnly:false});
+  const {n}=engine;
   // The compiler already checked imported versions, aliases and data hashes.
   // Use its resolved members and avoid loading an import a second time.
   function member(id) {
@@ -157,7 +165,9 @@ export async function openNexus(host, source, options = {}) {
       if(!disposed && current===generation && error.name!=="AbortError")options.onError?.(error);
     });
   };
+  const graphics=document.graphics ? compileGraphicsScene(document.graphics) : null;
   const session = {
+    ...(graphics && {graphics}),
     engine,document,scene,outputs,prepared,receipt:options.record ? result.receipt : undefined,
     get completion(){return completion ?? Promise.resolve(outputs);},
     get presentation(){return playbackSession?.presentation;},

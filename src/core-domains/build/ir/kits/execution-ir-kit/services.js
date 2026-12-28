@@ -37,11 +37,21 @@ export function createExecutionIrService() {
         kind: "evaluate-module",
         modulePath,
         inputs: Object.freeze(module.imports.filter((entry) => !entry.external && entry.resolved).map((entry) => entry.resolved).sort()),
-        capabilities: module.effects,
+        capabilities: module.effects,sites:module.sites,
         nativeFunctions: module.nativeFunctions
       });
     });
+    const functions = new Map((kitIr.document?.functions??[]).map(f=>[f.key,f]));
+    for(const operation of operations)for(const fn of operation.nativeFunctions??[])
+      for(const node of fn.functions??[])functions.set(node.key,node);
+    const sites=[...operations.flatMap(op=>op.nativeFunctions.map(fn=>({module:op.modulePath,fn}))),
+      ...(kitIr.document?.bridges??[]).map(fn=>({module:fn.sourcePath??kitIr.document.entry,fn}))];
     const payload = {
+      calculations:sites.map(({module,fn})=>({module,name:fn.name,key:fn.key,
+        kind:fn.region?"expression":fn.batch?"batch":fn.fields?"service":"function",
+        ...(fn.start!==undefined&&{start:fn.start,end:fn.end})})),
+      functions:[...functions.values()],
+      ...(kitIr.document&&{document:{entry:kitIr.document.entry,operations:kitIr.document.operations,bridges:kitIr.document.bridges,native:kitIr.document.native}}),
       schema: EXECUTION_IR_SCHEMA,
       sourceKitIrHash: kitIr.contentHash,
       operations,

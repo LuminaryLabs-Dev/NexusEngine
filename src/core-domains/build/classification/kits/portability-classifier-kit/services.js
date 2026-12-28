@@ -30,7 +30,9 @@ function classifyModule(module, typeErrors) {
     modulePath: module.path,
     sourceAstHash: module.astHash,
     mode,
-    effects: module.effects,
+    effects: module.effects,sites:module.sites,
+    split: mode==="javascript" && module.split &&
+      !module.explicitBuildMode && !errors.length,
     nativeFunctions: module.nativeFunctions,
     nativeDiagnostics: module.nativeDiagnostics,
     reasons: Object.freeze(reasons),
@@ -49,7 +51,7 @@ export function createPortabilityClassifierService() {
         : modes.has("native-adapter")
           ? "native-adapter"
           : "native";
-    const payload = { schema: BUILD_CLASSIFICATION_SCHEMA, sourceKitIrHash: kitIr.contentHash, mode, modules };
+    const payload = { ...(kitIr.document&&{document:kitIr.document.operations}), schema: BUILD_CLASSIFICATION_SCHEMA, sourceKitIrHash: kitIr.contentHash, mode, modules };
     return Object.freeze({ ...payload, contentHash: contentIntegrity(stableJson(payload)) });
   }
 

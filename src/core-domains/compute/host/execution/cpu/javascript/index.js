@@ -129,23 +129,30 @@ export function createWorkerComputeProvider(config = {}) {
     syncDescriptors(descriptors) {
       ensureWorker().postMessage({ type: "nexus-compute-sync", descriptors: portableClone(descriptors) });
     },
-    async executeGraph(request) {
+    async executeGraph(request,{signal}={}) {
+      signal?.throwIfAborted();
+      if (pending.size >= (config.maxPending??Infinity)) throw RangeError("Worker queue full");
       const requestId = `${this.id}:${++requestSequence}`;
       const target = ensureWorker();
-      return await new Promise((resolve, reject) => {
-        const timeout = setTimeout(() => {
-          pending.delete(requestId);
-          reject(new Error(`Worker compute request ${requestId} timed out.`));
-        }, timeoutMs);
-        pending.set(requestId, { resolve, reject, timeout });
-        try {
-          target.postMessage({ type: "nexus-compute-execute", requestId, request: portableClone(request) });
-        } catch (error) {
-          clearTimeout(timeout);
-          pending.delete(requestId);
-          reject(error);
-        }
-      });
+      let timeout;
+      function stop() {
+        const entry=pending.get(requestId);
+        if(!entry)return;
+        pending.delete(requestId);
+        entry.reject(signal.reason);
+      }
+      try {
+        return await new Promise((resolve,reject)=>{
+          timeout=setTimeout(()=>reject(new Error(`Worker compute request ${requestId} timed out.`)),timeoutMs);
+          pending.set(requestId,{resolve,reject,timeout});
+          signal?.addEventListener("abort",stop,{once:true});
+          target.postMessage({type:"nexus-compute-execute",requestId,request:portableClone(request)});
+        });
+      } finally {
+        signal?.removeEventListener("abort",stop);
+        clearTimeout(timeout);
+        pending.delete(requestId);
+      }
     },
     // Never reuse request IDs. Delayed replies can arrive after reset.
     reset() { rejectPending(new Error("Worker compute provider reset.")); },

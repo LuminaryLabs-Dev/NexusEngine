@@ -34,7 +34,8 @@ export function createPhysicsPool({count,workerFactory,timeoutMs=30000,capacity=
       disposed=true; reset();
       for (const worker of workers) worker.dispose();
     },
-    async dispatch(key,attempt,input) {
+    async dispatch(key,attempt,input,{signal}={}) {
+      signal?.throwIfAborted();
       check(!disposed && !busy,"worker pool unavailable");
       const now=()=>performance.timeOrigin+performance.now();
       const queued=now();
@@ -49,9 +50,10 @@ export function createPhysicsPool({count,workerFactory,timeoutMs=30000,capacity=
       busy=true;
       try {
         const results=await Promise.all(lanes.map(async(lane,i)=>{
-          const sent=now(),result=await workers[i].executeGraph(lane);
+          const sent=now(),result=await workers[i].executeGraph(lane,{signal});
           return {...result,sent,received:now()};
         }));
+        signal?.throwIfAborted();
         check(token===generation,"abandoned dispatch");
         const result=packed?mergePacked(lanes,results.map(r=>r.replies)):mergeJobs(jobs,results.flatMap(r=>r.replies),input.bodies.filter(b=>!moving(b)));
         trace=results.map(({workerId,start,end,sent,received,replies,allocationMs},i)=>({workerId,start,end,jobs:lanes[i].length,

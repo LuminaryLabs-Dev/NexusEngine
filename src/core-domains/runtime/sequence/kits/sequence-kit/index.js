@@ -13,7 +13,7 @@ export function createSequenceKit(config = {}) {
     manifestId: "runtime-sequence-kit",
     operations: [
       {
-        id:"sequence.read", version:"1", pure:true,
+        id:"sequence.read", version:"1", pure:true, intrinsic:"read",
         inputs:{source:"data",path:"array"}, outputs:{value:"data"},
         execute({source,path}) {
           if(path.length>32)throw RangeError("Reference depth exceeded");
@@ -40,7 +40,7 @@ export function createSequenceKit(config = {}) {
         },
       })),
       {
-        id: "sequence.select", version: "1", pure: true,
+        id: "sequence.select", version: "1", pure: true, intrinsic:"select",
         inputs: { condition: "boolean", ifTrue: "$T", ifFalse: "$T" },
         outputs: { value: "$T" },
         execute: ({ condition, ifTrue, ifFalse }) => ({ value: condition ? ifTrue : ifFalse }),

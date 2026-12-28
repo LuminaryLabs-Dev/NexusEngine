@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Beacon · Nexus Engine</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1724;color:#f7f4df;font:16px system-ui}canvas{display:block;width:100%;height:100dvh}
+header,footer{position:fixed;left:0;width:100%;padding:3vh 4vw;background:linear-gradient(#07121e,transparent)}
+footer{bottom:0;background:linear-gradient(transparent,#07121e 55%);display:flex;gap:8px;flex-wrap:wrap}
+small{color:#89e4cc;letter-spacing:3px}h1{font:600 clamp(24px,4vw,46px) Georgia;margin:.2em 0}
+button{font:inherit;color:inherit;background:#1a384a;border:1px solid #557481;padding:10px 14px;border-radius:4px;cursor:pointer}
+button:hover,button:focus{border-color:#f7ba52}button.primary{background:#ffd484;color:#172232}
+header{top:0}#status{max-width:42em;text-shadow:0 2px 4px black}#devices{margin-left:auto}
+</style></head><body>
+<canvas data-nexus-view aria-label="Beacon field" id="scene"></canvas>
+<header><small>BEACON &nbsp; / &nbsp; FIELD NOTES</small><h1 id="title">Loading…</h1><div id="status" role="status"></div></header>
+<footer><button id="back">←</button><button id="forward">→</button><button id="grab">Grab</button><button id="act" class="primary">Use</button><button id="save">Save</button><button id="restore">Restore</button><button id="reset">Reset</button><span id="devices"></span></footer>
+<script>
+addEventListener("nexus-ready",async()=>{
+  const el=id=>document.getElementById(id), name=nexus.document.id, vault=name==="Adventure", lab=name==="Sandbox";
+  const mod=id=>nexus.modules["nexusengine/domains/"+id], xr=mod("xr/rig");
+  const rig=xr.createXRRig(), key="beacon/v1/"+name;
+  const canvas=el("scene"), gl=canvas.getContext("webgl2",{alpha:true,antialias:true});
+  if(!gl)throw Error("WebGL2 required");
+  const renderer=nexus.createWebGLRenderer(gl);
+  const camera=nexus.document.graphics.camera.view;
+  let session,assets,terrain,position,body,burst=null,trail=0,outputs,frame=0,s;
+  function initial(){return {at:0,held:false,key:false,gate:false,power:3,done:false,visited:[0]};}
+  if(!vault&&!lab){
+    terrain=mod("world/terrain");
+    const cfg=terrain.normalizeTerrainConfig({chunkSize:1,resolution:3,layers:[terrain.terrainLayers.baseNoise({amplitude:.42,frequency:.32})]});
+    assets=mod("asset").createAssetResidency({concurrency:3,load:({id})=>{
+      const [x,z]=id.split(",").map(Number);return terrain.bakeTerrainCell(cfg,{x,z});
+    }});
+  }
+  el("title").textContent=vault?"The amber vault":lab?"Impulse bench":"Twelve ridges";
+  function message(text){el("status").textContent=text;document.body.dataset.state=JSON.stringify(s);}
+  async function update(note){
+    const input={held:s.held,x:s.at*.6,y:.84,z:-1.6,...(vault?{key:s.key,gate:s.gate}:lab?{power:s.power}:{distance:s.at})};
+    outputs=await nexus.run(input);
+    position=Object.values(s.dropped??outputs.position);
+    if(assets){
+      const cells=Array.from({length:27},(_,i)=>({x:s.at+i%9-4,z:Math.floor(i/9)-1,active:i%9===4,id:[s.at+i%9-4,Math.floor(i/9)-1].join()}));
+      await assets.transition(terrain.terrainRequests(cells,{x:s.at,z:0}));
+    }
+    el("grab").textContent=s.held?"Place":"Grab";
+    el("act").textContent=vault?(s.at===1?"Take key":"Try gate"):lab?"Launch":"Survey";
+    message(note??(vault?(s.done?"Vault open · crossing complete":outputs.message+" · "+(s.key?"Key collected":"Key on tile 1")+" · Gate on tile 3"):
+      lab?(s.done?"Contact recorded · linked bodies landed":"Set launch strength with the arrows · "+s.power+" / 6"):
+      (s.done?"Survey complete": "Ridge "+s.at+" / 12 · survey every fourth ridge · "+assets.inspect().keys.length+" cells resident")));
+  }
+  const rigid=(id,position,velocity,inverseMass=1)=>({id,position,velocity,inverseMass,inverseInertia:inverseMass,angularVelocity:[0,0,0],rotation:[0,0,0,1]});
+  function physics(){
+    if(!body)return;
+    const contact=body.position[1]<=.18&&body.velocity[1]<0;
+    body.velocity[1]-=9.81/60;
+    const peer=rigid("link",body.position.slice(),body.velocity.slice());
+    const result=mod("physics/solver").solveCoupled({step:1/60,bodies:[rigid("floor",[0,0,0],[0,0,0],0),body,peer],
+      contacts:contact?[{id:"landing",a:"floor",b:"orb",normal:[0,1,0]}]:[],
+      joints:[{id:"bar",bodyA:"orb",bodyB:"link",type:"fixed",parameters:{}}]});
+    body=result.bodies.find(b=>b.id==="orb");position=body.position.slice();
+    if(contact){
+      position[1]=.18;
+      burst=position.slice();
+      body=null;s.done=true;trail=0;message("Contact recorded · linked bodies landed");
+    }
+  }
+  async function action(id){
+    if(id==="save"){localStorage.setItem(key,JSON.stringify({s,position,body,rig:rig.snapshot()}));message("Saved");return;}
+    if(id==="restore"){
+      const saved=JSON.parse(localStorage.getItem(key));if(!saved)return message("No save yet");
+      s=saved.s;rig.restore(saved.rig);await update("Restored");position=saved.position;body=saved.body;burst=null;return;
+    }
+    if(id==="reset"){s=initial();body=null;burst=null;rig.reset();}
+    if(id==="forward"||id==="back"){
+      const d=id==="forward"?1:-1;
+      if(lab)s.power=Math.max(1,Math.min(6,s.power+d));
+      else s.at=Math.max(0,Math.min(vault?3:12,s.at+d));
+    }
+    if(id==="grab"){
+      s.held=!s.held;body=null;
+      rig.update(xr.sampleDesktop({frame:rig.snapshot().frame+1,dt:1/60,point:position,grab:s.held,targetId:"beacon"}));
+      s.dropped=s.held?null:{x:s.at*.6,y:.25,z:-1.6};
+    }
+    if(id==="act"){
+      if(vault){if(s.at===1)s.key=true;s.gate=s.at===3;s.done=s.gate&&s.key;}
+      else if(lab){s.done=false;burst=null;body=rigid("orb",[0,.45,-1.6],Object.values(outputs.impulse));}
+      else{if(!s.visited.includes(s.at))s.visited.push(s.at);s.done=[4,8,12].every(i=>s.visited.includes(i));}
+    }
+    await update();
+  }
+  let pending=Promise.resolve();
+  function queue(id){pending=pending.then(()=>action(id)).catch(e=>{message(e.message);console.error(e);});}
+  for(const button of document.querySelectorAll("button"))button.onclick=()=>queue(button.id);
+  addEventListener("keydown",event=>{const id={ArrowRight:"forward",ArrowLeft:"back",Space:"act",KeyG:"grab"}[event.code];if(id)queue(id);});
+  function draw(views,result,env){
+    const focus=s.at*.6,objects={},view=camera.slice();
+    view[12]-=focus;
+    const hand=Object.values(result?.state.hands??{}).some(h=>h.heldTargetId);
+    const visible=hand||env?.anchors?.[0]?.pose.tracked!==false;
+    objects.beacon={visible,materialId:(result?hand:s.held)?"jade":"gold"};
+    objects.link={visible};
+    objects.gate={visible:!s.done};
+    objects.key={visible:!s.key};
+    objects.tooth={visible:!s.key};
+    for(let i=-5;i<6;i++)for(let j=-3;j<3;j++){
+      const cell=assets?.get([i+s.at,j].join()),height=cell?.samples[0].height*.3||0;
+      objects["tile."+i+"."+j]={position:[focus,height,0]};
+      if(assets)objects["column."+i+"."+j]={visible:!!cell,position:[focus,0,0],
+        scale:[.18,.45+outputs.elevation+height,.18]};
+    }
+    const effects=burst?{hit:{origin:burst,tick:trail}}:{};
+    renderer.render(nexus.graphics.frame({outputs:{...outputs,position},objects,effects,views,view,
+      blend:env?.blend,width:canvas.width,height:canvas.height,frameId:String(frame)}));
+  }
+  s=initial();await update();
+  let last=0;
+  function tick(now){
+    if(!session){
+      if(canvas.width!==innerWidth||canvas.height!==innerHeight){canvas.width=innerWidth;canvas.height=innerHeight;}
+      if(now-last>15){physics();trail++;last=now;}
+      gl.bindFramebuffer(gl.FRAMEBUFFER,null);draw();frame++;
+      if(frame===1)document.body.dataset.ready="true";
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  for(const mode of ["immersive-vr","immersive-ar"])if(await navigator.xr?.isSessionSupported(mode)){
+    const button=document.createElement("button");button.textContent=mode.slice(-2).toUpperCase();el("devices").append(button);
+    button.onclick=async()=>{
+      let held=false;
+      session=await xr.startWebXR({mode,rig,gl,xr:navigator.xr,layerFactory:(...args)=>new XRWebGLLayer(...args),resolve:()=>"beacon",renderViews:draw,
+        onEnd(){session=null;rig.resume();},onDiagnostic:message,
+        onInput({state},env){
+          const hand=Object.values(state.hands).find(h=>h.heldTargetId);
+          if(hand)position=hand.position.slice();
+          if(held&&!hand&&state.head.tracked&&env?.hits[0])env.place("beacon").catch(e=>message(e.message));
+          if(!hand&&env?.anchors[0]?.pose.tracked)position=env.anchors[0].pose.position;
+          if(lab&&env){physics();trail++;}
+          held=!!hand;
+        }});
+    };
+  }
+  addEventListener("pagehide",event=>{if(!event.persisted){renderer.dispose();assets?.dispose();session?.end();rig.dispose();}});
+});
+</script></body></html>

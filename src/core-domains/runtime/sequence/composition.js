@@ -286,6 +286,20 @@ function compilePlan(def, resolve, stack, budget, location) {
     },
   };
 }
+// An optional data projection of the compiled waves. No callbacks, provider
+// instances or scheduler objects cross the runtime / compiler boundary.
+function describe(node) {
+  const {id,inputs,outputs,defaults,publish,events,interval}=node.def;
+  const record={id,inputs,outputs,defaults,publish,events,interval,owner:node.identity.owner,
+    version:node.identity.version,fingerprint:node.identity.fingerprint};
+  if (node.waves) {
+    record.flow=node.flow;
+    record.waves=node.waves.map(wave=>wave.map(({step,repeat,phase,plan})=>
+      ({step,repeat,phase,operation:describe(plan)})));
+  }
+  return record;
+}
+
 // Both detached hosts and the installed kit use this API. Only the host
 // supplies executable providers. Documents never supply a resolver.
 export function createSequence({ resolve = () => undefined, resolveStep, engine } = {}) {
@@ -326,7 +340,7 @@ export function createSequence({ resolve = () => undefined, resolveStep, engine 
       try {
         const { root, identity } = plan(source, options);
         if (options?.inputs !== undefined) ports(root.def.inputs, nexusInputs(root.def.defaults,options.inputs),registry);
-        return { ok: true, diagnostics: [], identity: structuredClone(identity), invocations: root.cost };
+        return { ok: true, diagnostics: [], identity: structuredClone(identity), invocations: root.cost, ...(options?.describe && {plan:structuredClone(describe(root))}) };
       } catch (error) {
         return { ok: false, diagnostics: [{ ...error.location, message: error.message ?? String(error) }] };
       }

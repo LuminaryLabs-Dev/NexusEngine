@@ -39,13 +39,20 @@ export function createEffectAnalysisService() {
     const checker=ts.createProgram([source.fileName],{allowJs:true,noLib:true,noResolve:true,types:[]},host).getTypeChecker();
     const isAmbient=node=>!(ts.isShorthandPropertyAssignment(node.parent)?checker.getShorthandAssignmentValueSymbol(node.parent):checker.getSymbolAtLocation(node));
 
+    const sites=[];
+    function capability(node,name){
+      effects.add(name);
+      let owner=node.parent;
+      while(owner&&!ts.isFunctionLike(owner))owner=owner.parent;
+      sites.push({capability:name,caller:owner?.name?.getText()??null,offset:node.getStart()});
+    }
     function visit(node) {
-      if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteralLike(node.moduleSpecifier) && isBuiltin(node.moduleSpecifier.text)) effects.add(`node:${node.moduleSpecifier.text.replace(/^node:/,'')}`);
+      if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteralLike(node.moduleSpecifier) && isBuiltin(node.moduleSpecifier.text)) capability(node,`node:${node.moduleSpecifier.text.replace(/^node:/,'')}`);
       if (ts.isIdentifier(node) && isReferenceIdentifier(node) && GLOBAL_EFFECTS[node.text] && isAmbient(node)) {
-        effects.add(GLOBAL_EFFECTS[node.text]);
+        capability(node,GLOBAL_EFFECTS[node.text]);
       }
       if (ts.isCallExpression(node)) {
-        if((node.expression.kind===ts.SyntaxKind.ImportKeyword||(ts.isIdentifier(node.expression)&&node.expression.text==='require'))&&node.arguments[0]&&ts.isStringLiteralLike(node.arguments[0])&&isBuiltin(node.arguments[0].text))effects.add(`node:${node.arguments[0].text.replace(/^node:/,'')}`);
+        if((node.expression.kind===ts.SyntaxKind.ImportKeyword||(ts.isIdentifier(node.expression)&&node.expression.text==='require'))&&node.arguments[0]&&ts.isStringLiteralLike(node.arguments[0])&&isBuiltin(node.arguments[0].text))capability(node,`node:${node.arguments[0].text.replace(/^node:/,'')}`);
         if (ts.isIdentifier(node.expression) && node.expression.text === 'require' && (!node.arguments[0] || !ts.isStringLiteralLike(node.arguments[0]))) unsupported.push({code:'dynamic-require-nonliteral',position:node.pos});
         if (ts.isIdentifier(node.expression) && FORBIDDEN_CALLS.has(node.expression.text) && isAmbient(node.expression)) {
           unsupported.push({ code: "ambient-code-evaluation", expression: node.expression.text, position: node.pos });
@@ -65,7 +72,7 @@ export function createEffectAnalysisService() {
 
     visit(parsed.sourceFile);
     return Object.freeze({
-      path: parsed.record.path,
+      path: parsed.record.path,sites,
       effects: Object.freeze([...effects].sort()),
       unsupported: Object.freeze(unsupported.sort((left, right) => left.position - right.position))
     });
@@ -75,3 +82,18 @@ export function createEffectAnalysisService() {
 }
 
 export default createEffectAnalysisService;
+
+export function calculationEffects(declaration) {
+  const effects = new Set();
+  if (declaration.asteriskToken || declaration.modifiers?.some(m=>m.kind===ts.SyntaxKind.AsyncKeyword))
+    effects.add("asynchronous");
+  function visit(n) {
+    if (ts.isAwaitExpression(n) || ts.isYieldExpression(n)) effects.add("suspension");
+    if (ts.isNewExpression(n) || ts.isDeleteExpression(n) || ts.isThrowStatement(n)) effects.add("runtime");
+    if (ts.isBinaryExpression(n) && n.operatorToken.kind>=ts.SyntaxKind.FirstAssignment &&
+        n.operatorToken.kind<=ts.SyntaxKind.LastAssignment) effects.add("write");
+    ts.forEachChild(n,visit);
+  }
+  visit(declaration.body);
+  return [...effects].sort();
+}

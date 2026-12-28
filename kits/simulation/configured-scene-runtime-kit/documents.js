@@ -9,7 +9,7 @@ function relative(ref) {
 }
 
 async function locationReader(source) {
-  if (source instanceof URL && /^https?:$/.test(source.protocol)) {
+  if ((typeof URL==="function" && source instanceof URL) && /^https?:$/.test(source.protocol)) {
     const base = new URL(".", source);
     if (globalThis.location && base.origin !== location.origin) throw Error("Expected same-origin document");
     return async ref => {
@@ -54,7 +54,7 @@ function withPresentation(document, profile) {
 }
 
 export async function readBundle(source, options, host) {
-  const read = source instanceof URL || (typeof source === "string" && !source.trimStart().startsWith("{"))
+  const read = (typeof URL==="function" && source instanceof URL) || (typeof source === "string" && !source.trimStart().startsWith("{"))
     ? await locationReader(source) : null;
   const root = parseNexusDocument(read ? await read(null) : source);
   const document = withPresentation(root, options.presentation);

@@ -1,4 +1,4 @@
-# Local qualification for Nexus Engine 0.0.7
+# Local qualification for Nexus Engine 0.0.8
 
 Four local reports are required for the same clean commit. The Engine verifies
 them together. Windows PCVR and Android XR can use different build machines.
@@ -147,8 +147,8 @@ external paths. The physics command emits the native readback and its receipts.
 
 ```sh
 node scripts/validate-external-kits.mjs "$KITS_ROOT" "$KITS_COMMIT" physics
-npm run qualify:regression -- --version 0.0.7 --proof "$PROOF" --out "$NEW_REGRESSION_DIR"
-npm run qualify:release -- --version 0.0.7 --proof "$PROOF" --out "$NEW_RELEASE_DIR"
+npm run qualify:regression -- --version 0.0.8 --proof "$PROOF" --out "$NEW_REGRESSION_DIR"
+npm run qualify:release -- --version 0.0.8 --proof "$PROOF" --out "$NEW_RELEASE_DIR"
 ```
 
 Give the local validation runner a candidate bundle through
@@ -173,7 +173,7 @@ checkout. Keep captures and package archives outside it.
   The checker compares the archive with a fresh npm pack dry run. Use the same
   npm version and file modes as the candidate build.
 - For a test review, use the exact `changedTests` list from
-  `npm run qualify:coverage -- --version 0.0.7`. Include root and domain suites.
+  `npm run qualify:coverage -- --version 0.0.8`. Include root and domain suites.
   Record the same `reviewer` as the receipt and one row in `changes` per entry.
   Each row includes the exact `change` string, `coverageRetained: true` and a
   `reason` identifying the retained assertions or equivalent replacement.
@@ -188,7 +188,7 @@ identify the real provider and device. Maximum particle component error is
 0.0001. Missing evidence remains open. Simulated input cannot qualify hardware.
 Publication requires separate approval after the complete review.
 
-### Reviewing services for 0.0.7
+### Reviewing services for 0.0.8
 
 Use the inventory's `checks` by kit ID. Direct behavior, failure handling and
 configuration isolation require observed results. A successful install or a
@@ -227,7 +227,7 @@ Run `npm run qualify:self-test` to exercise the reviewer.
 
 ### Provider and consumer scope
 
-The [candidate policy](../.agent/versions/0.0.7/qualification-policy.json) names
+The [candidate policy](../.agent/versions/0.0.8/qualification-policy.json) names
 the checks expected for each provider under its release gate. The migration
 ledger maps old kit labels to those gates. Never count a scope exclusion as
 a successful implementation. Keep the six native constraint traces separate

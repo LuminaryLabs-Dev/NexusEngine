@@ -19,10 +19,10 @@ export function nativeTargetPlan(context, config) {
       requirements.push({ code: "immutable-source-unresolved", sourceId: source.id, commit: source.exactVersion });
     }
   }
-  if (["native", "native-adapter"].includes(context.executionSelection.mode) && !context.rustLowering.semanticParity) {
+  if (["native", "native-adapter"].includes(context.executionSelection.mode) && !context.rustLowering.semanticParity && !context.bundle?.xr) {
     requirements.push({ code: "native-semantic-parity-unproven", modules: context.rustLowering.unsupportedModules });
   }
-  if (context.executionSelection.mode === "javascript" && context.javascriptFallback?.available !== true) {
+  if (["javascript","hybrid"].includes(context.executionSelection.mode) && context.javascriptFallback?.available !== true) {
     requirements.push({ code: "quickjs-ng-runtime-unavailable", source: context.javascriptFallback?.source ?? null });
   }
   if (context.executionSelection.mode === "unsupported") {
@@ -45,6 +45,8 @@ export async function executeNativeTarget(context, hostBuilder) {
   if (context.targetPlan.status !== "ready") {
     return { ok: false, status: "blocked", requirements: context.targetPlan.requirements };
   }
+  if(context.linking && (!context.linking.ready||context.linking.fingerprint!==context.targetPlan.linking.fingerprint))
+    throw Error("Unresolved or changed native provider bindings");
   const result = await hostBuilder(context);
   if (!result || result.ok !== true) {
     return { ok: false, status: "failed", error: result?.error ?? "Native host builder failed." };

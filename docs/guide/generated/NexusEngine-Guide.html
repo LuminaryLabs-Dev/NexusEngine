@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NexusEngine Guide 0.0.7</title>
+  <title>NexusEngine Guide 0.0.8</title>
   <style>
     @page { size: Letter; margin: 0.65in 0.68in; }
     :root { --ink: #172027; --muted: #59656d; --line: #ccd4d8; --soft: #f3f6f6; --teal: #176f73; --rust: #9b432c; }
@@ -52,9 +52,9 @@
       <div class="subtitle">Core architecture, composition, integration, and migration reference</div>
     </div>
     <div class="metadata">
-      <strong>Version 0.0.7</strong><br>
-      Core registry SHA-256: b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726<br>
-      Guide content SHA-256: 3ea6ac41ba3f90b6abb59eab1337cff0ff0375af5ff413439cb01330ca933748<br><br>
+      <strong>Version 0.0.8</strong><br>
+      Core registry SHA-256: 0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36<br>
+      Guide content SHA-256: 79a6d195021ea41fbc9fbafe516362a79abc60b394f92c3c100dd78dcace14ee<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1005,6 +1005,73 @@ bound to the same input. A caller may override the default without changing the 
 <p>Use <code>event.targetId</code> in a scene action to supply the current interaction target.
 The same binding syntax supports nested fields and items. Sequence owns data and
 flow. Realtime delivers events, Schedule owns time and the installed kits own behavior.</p>
+<h2>Portable projects in 0.0.8</h2>
+<p>Run Build against a directory with a package.json and a repository-relative
+<code>nexusengineBuild.document</code>. Include every referenced file in the selected
+project. Imported documents and JSON assets resolve from the root document
+directory. The installed Sequence compiler resolves contracts, defaults, nested
+bindings, ordering, dependencies and versions before target selection.</p>
+<pre><code class="language-js">import { createBuildDomain } from &quot;nexusengine/domains/build&quot;;
+const build = createBuildDomain();
+const plan = await build.plan({
+  project: &quot;examples/portable&quot;,
+  targets: [&quot;web-static&quot;, &quot;host-native&quot;],
+  profile: &quot;native-preferred&quot;,
+  options: { document: &quot;Sandbox.nexus&quot; }
+});
+if (plan.targets.every(target =&gt; target.status === &quot;ready&quot;)) {
+  const receipt = await build.apply(plan.id, plan.id);
+  console.log(receipt.targets.map(t =&gt; t.destination));
+}
+</code></pre>
+<p>The project also contains Adventure.nexus and Exploration.nexus. Open the web
+output over HTTP on localhost. Use the arrows to move or set power, G to pick up
+or place the beacon and Space to act. Save and Restore persist the local run.
+Browser VR and AR require an available session provider and user activation.</p>
+<h3>Execution boundaries</h3>
+<ul>
+<li>Web builds bundle the installed factories selected by the document. Explicit
+<code>browserModules</code> entries can include additional public domain exports for
+presentation. An authored browser entry can call <code>globalThis.nexus.run(inputs)</code>
+or <code>open(options)</code>. Without a script entry the browser opens the session and
+emits <code>nexus-ready</code>. The player owns rendering and device permissions.</li>
+<li>A host build using <code>compatible</code> runs JavaScript. With <code>native-preferred</code>,
+eligible documents compile to Rust and the Node host serializes calls to the
+binary. Pass JSON overrides as the argument after <code>app/nexus-start.mjs</code>.
+Use <code>strict-native</code> to generate the standalone <code>nexus-native</code> program. Pass
+scalar overrides as <code>key=value</code> arguments. Use the JavaScript runtime for
+structured input overrides, live subscriptions, asynchronous operations and
+recording. Native code supports finite numbers, structured constants, arrays,
+selections, field reads and selected vector and transform math in Linear and
+All compositions. Every native application input needs a default. Each call
+returns the published values. The application owns state between calls.</li>
+<li>Browser, native host and XR presentation differ. Native host proofs run the
+document and print JSON. The optional <code>xr.inputs</code> map selects pressed, x, y,
+z or dt for authored scalar inputs. The <code>xr.position</code> output supplies a
+point in metres for stereo projection. The OpenXR provider requires OpenGL
+on Windows or OpenGL ES on Android. Pass <code>--ar</code> or the Android <code>ar</code> boolean
+for an advertised non-opaque blend mode. Opaque-only runtimes require
+the FB passthrough extension for AR. Android plane raycasts and placement
+require the trackables and raycast extensions and device permission. Native session validation
+without a headset is limited to package and contract checks.</li>
+<li><code>nexus-dependencies.json</code> records document identity, local file hashes, kit
+and operation contracts, execution choice, packages and toolchain. Inspect
+<code>analysis.document.native.reason</code> on a fallback. Operation support in the
+inventory describes potential lowering. The complete linked plan determines
+target eligibility. Provider capabilities remain subject to availability.</li>
+</ul>
+<h3>Streaming and tracking</h3>
+<p>Use <code>createAssetResidency</code> from <code>nexusengine/domains/asset</code> with a loader,
+release callback and bounded concurrency. Pass <code>terrainRequests</code> from the
+terrain domain to <code>transition</code>. A transition publishes a complete ordered set
+after every requested load succeeds. Cancellation retains the previous set
+and releases late arrivals. Pass the supplied signal to worker submissions.
+Call <code>dispose</code> to release all remaining assets.</p>
+<p>The XR rig exports <code>startWebXR</code> and <code>createXRSession</code>. The host supplies a rig,
+an XR provider, layer factory, GL context and per-view renderer. Hit tests, world anchors, haptics and
+CPU depth are independent features. Use <code>environmentOccludes</code> to compare a
+view-space distance with an available depth sample. Anchor handles belong to
+the session. Treat unavailable tracking as a temporary loss of location.</p>
 
     </article>
 
@@ -1610,7 +1677,7 @@ npm pack --dry-run --json
 </code></pre>
 <p>Consumer repositories must install the exact packed or committed Engine source. Local symlinks and sibling private imports invalidate clean-consumer proof.</p>
 <h2>Candidate approval</h2>
-<p>The 0.0.7 policy derives checks from the catalog and assigns each historical
+<p>The 0.0.8 policy derives checks from the catalog and assigns each historical
 action a current owner. Pure calculations prove immutability. Stateful services
 retain lifecycle proof. Keep hardware captures, cross-host results, local checks
 and installed consumer evidence tied to the same source commit. Check release
@@ -1624,7 +1691,7 @@ candidate approved by the maintainer.</p>
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726</code></p>
+<p>Registry SHA-256: <code>0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1884,7 +1951,7 @@ candidate approved by the maintainer.</p>
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726</code></p>
+<p>Registry SHA-256: <code>0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36</code></p>
 <table>
 <thead>
 <tr>
@@ -3156,7 +3223,7 @@ candidate approved by the maintainer.</p>
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726</code></p>
+<p>Registry SHA-256: <code>0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -8580,13 +8647,13 @@ candidate approved by the maintainer.</p>
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>b8d79ec1ff77d39df82d72ac0c30d62c646664b3b7aef6534277e43c02477726</code></p>
+<p>Registry SHA-256: <code>0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36</code></p>
 <ul>
-<li>Source modules: 2132</li>
+<li>Source modules: 2145</li>
 <li>Manifest-proven public atoms: 648</li>
-<li>Manifest-owned internal modules: 1379</li>
+<li>Manifest-owned internal modules: 1389</li>
 <li>Root contract modules: 34</li>
-<li>Optional provider modules: 71</li>
+<li>Optional provider modules: 74</li>
 <li>Unreviewed modules: 0</li>
 <li>Violations: 0</li>
 </ul>
@@ -8858,6 +8925,12 @@ candidate approved by the maintainer.</p>
 <td>NexusEngine optional Graphics Language Kit</td>
 </tr>
 <tr>
+<td><code>kits/render/graphics-language-kit/scene.js</code></td>
+<td><code>n:render</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Graphics Language Kit</td>
+</tr>
+<tr>
 <td><code>kits/render/graphics-language-kit/session.js</code></td>
 <td><code>n:render</code></td>
 <td>optional-provider-kit</td>
@@ -8883,6 +8956,18 @@ candidate approved by the maintainer.</p>
 </tr>
 <tr>
 <td><code>kits/render/graphics-language-kit/spatial/webgl.js</code></td>
+<td><code>n:render</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Graphics Language Kit</td>
+</tr>
+<tr>
+<td><code>kits/render/graphics-language-kit/views.js</code></td>
+<td><code>n:render</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Graphics Language Kit</td>
+</tr>
+<tr>
+<td><code>kits/render/graphics-language-kit/webgl.js</code></td>
 <td><code>n:render</code></td>
 <td>optional-provider-kit</td>
 <td>NexusEngine optional Graphics Language Kit</td>
@@ -9339,6 +9424,12 @@ candidate approved by the maintainer.</p>
 </tr>
 <tr>
 <td><code>src/core-domains/asset/kits/asset-kit/provider.js</code></td>
+<td><code>n:asset</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/asset/kits/asset-kit/residency.js</code></td>
 <td><code>n:asset</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -10844,6 +10935,12 @@ candidate approved by the maintainer.</p>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/build/analysis/kits/javascript-ast-kit/functions.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/build/analysis/kits/javascript-ast-kit/index.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-proven-public-atom</td>
@@ -11036,6 +11133,12 @@ candidate approved by the maintainer.</p>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/build/classification/kits/portability-classifier-kit/operations.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/build/classification/kits/portability-classifier-kit/services.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-owned-internal</td>
@@ -11121,6 +11224,18 @@ candidate approved by the maintainer.</p>
 </tr>
 <tr>
 <td><code>src/core-domains/build/compile/kits/runtime-abi-kit/services.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/build/compile/kits/rust-lowering-kit/document.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/build/compile/kits/rust-lowering-kit/functions.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -11510,6 +11625,12 @@ candidate approved by the maintainer.</p>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/build/source/kits/project-source-kit/bundle.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/build/source/kits/project-source-kit/index.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-proven-public-atom</td>
@@ -11624,6 +11745,12 @@ candidate approved by the maintainer.</p>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/build/target/host-native/kits/host-native-target-kit/bridge.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/build/target/host-native/kits/host-native-target-kit/index.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-proven-public-atom</td>
@@ -11637,6 +11764,12 @@ candidate approved by the maintainer.</p>
 </tr>
 <tr>
 <td><code>src/core-domains/build/target/host-native/kits/host-native-target-kit/services.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/build/target/host-native/kits/host-native-target-kit/viewer.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -11727,6 +11860,12 @@ candidate approved by the maintainer.</p>
 </tr>
 <tr>
 <td><code>src/core-domains/build/target/openxr/kits/openxr-runtime-kit/kit.manifest.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/build/target/openxr/kits/openxr-runtime-kit/scene.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -21239,6 +21378,12 @@ candidate approved by the maintainer.</p>
 <td><code>src/core-domains/xr/kits/xr-rig-kit/index.js</code></td>
 <td><code>n:xr</code></td>
 <td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/xr/kits/xr-rig-kit/session.js</code></td>
+<td><code>n:xr</code></td>
+<td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
 </tr>
 <tr>

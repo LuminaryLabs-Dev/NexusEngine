@@ -27,12 +27,13 @@ export function webPlan(context, kind, linker) {
   const errors = [];
   if (!context.irValidation.ok) errors.push(...context.irValidation.errors);
   const closure = linker.plan(context);
+  const wasm=context.webCompiler;
   errors.push(...closure.errors);
-  const entry = context.targetEntry ?? findWebEntry(context.projectSource);
+  const entry = context.targetEntry ?? findWebEntry(context.projectSource) ?? (context.bundle ? "nexus-entry.mjs" : null);
   if (!entry) errors.push({ code: "web-entry-missing" });
   return Object.freeze({
     status: errors.length ? "blocked" : "ready",
-    executionMode: "javascript",
+    ...(wasm&&{wasm}),executionMode: wasm?"hybrid":"javascript",
     entry,
     externalPackages: context.moduleGraph.externalPackages,
     sourceClosure: closure,
@@ -49,7 +50,7 @@ export async function writeWebTargetDiagnostics(context, closure) {
     target: context.targetPlan.id,
     entry: closure.entryModule,
     closureHash: closure.closureHash,
-    executionMode: "javascript",
+    executionMode: context.targetPlan.executionMode,
     engineSource,
     sourceRecords: closure.sourceRecords,
     toolchain: closure.toolchain

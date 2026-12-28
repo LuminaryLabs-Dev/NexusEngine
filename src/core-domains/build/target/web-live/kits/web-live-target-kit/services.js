@@ -2,7 +2,7 @@ import { writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { stableValue } from "../../../../contracts.js";
-import { defineBuildTargetProvider } from "../../../kits/target-registry-kit/services.js";
+import { defineBuildTargetProvider, browserBindings, binding } from "../../../kits/target-registry-kit/services.js";
 import { webPlan, writeWebTargetDiagnostics } from "../../../web-target-helpers.js";
 
 function liveServiceWorker(closureHash) {
@@ -44,6 +44,7 @@ export function createWebLiveTargetProvider(config = {}) {
     id: "web-live",
     label: "Web Live",
     environments: ["browser", "node-build"],
+    bindings: [...browserBindings,binding("network:fetch","browser",["runtime:browser"]),binding("network:websocket","browser",["runtime:browser"])],
     capabilities: ["content-hash-cache", "service-worker", "verified-esm"],
     plan(context) {
       return webPlan(context, "web-live", linker);

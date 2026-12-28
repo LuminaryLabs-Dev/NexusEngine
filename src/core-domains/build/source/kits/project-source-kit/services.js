@@ -41,7 +41,10 @@ function buildConfig(files) {
     String(target),
     repositoryPath(entry, `nexusengineBuild.entries.${target}`)
   ])));
-  return Object.freeze({ include: Object.freeze(include), entries });
+  const document = input.document == null ? null : repositoryPath(input.document, "nexusengineBuild.document");
+  if (document && !document.endsWith(".nexus")) throw TypeError("Expected .nexus document");
+  if(input.capabilities!==undefined&&!Array.isArray(input.capabilities))throw TypeError("Expected a capability array");
+  return Object.freeze({ include: Object.freeze(include), entries, capabilities:input.capabilities??[], ...(document && {document,xr:input.xr??null,modules:input.browserModules??{}}) });
 }
 
 function selectedByInclude(filePath, includes) {
@@ -97,7 +100,7 @@ export function createProjectSourceService(config = {}) {
       const integrityFiles = [];
       await walkProject(root, root, { ignores }, integrityFiles);
       const normalizedConfig = buildConfig(integrityFiles);
-      const required = ["package.json", "package-lock.json", ...Object.values(normalizedConfig.entries)];
+      const required = ["package.json", "package-lock.json", ...Object.values(normalizedConfig.entries), ...[normalizedConfig.document].filter(Boolean)];
       const includes = [...new Set([...normalizedConfig.include, ...required])];
       const files = normalizedConfig.include.length
         ? integrityFiles.filter((file) => selectedByInclude(file.path, includes))

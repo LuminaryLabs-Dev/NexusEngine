@@ -1,4 +1,6 @@
 import path from "node:path";
+import {writeFile} from "node:fs/promises";
+import {inspectDocument} from "../../../source/kits/project-source-kit/bundle.js";
 
 import {
   BUILD_RECEIPT_SCHEMA,
@@ -39,6 +41,7 @@ function publicInspection(inspection) {
   return Object.freeze({
     schema: "nexusengine.build-inspection/1",
     project: inspection.projectSource.root,
+    ...(inspection.bundle && {document:inspection.bundle.manifest}),
     projectSource: inspection.projectSourceService.publicRecord(inspection.projectSource),
     projectFingerprint: inspection.projectFingerprint,
     moduleGraph: inspection.moduleGraph,
@@ -63,91 +66,39 @@ export function createBuildExecutionService(services, config = {}) {
   const activeBuilds = new Map();
   const initialSnapshot = config.initialSnapshot ?? null;
 
-  async function inspectInternal(project) {
-    const projectSource = await services.projectSource.read(project);
-    const projectFingerprint = services.sourceFingerprint.fingerprint(projectSource);
-    const parsedModules = projectSource.sourceFiles.map((file) => services.javascriptAst.parse(file));
-    const effects = parsedModules.map((parsed) => services.effectAnalysis.analyze(parsed));
-    const moduleGraph = await services.moduleGraph.create(projectSource, parsedModules);
-    const sourceRecords = await services.dependencySource.discover(projectSource);
-    const typeAnalysis = services.typeAnalysis.analyze(projectSource);
-    const dependencyAnalysis = services.dependencyAnalysis.analyze(moduleGraph, sourceRecords);
-    const kitIr = services.kitIr.create({
-      projectFingerprint,
-      parsedModules,
-      effects,
-      moduleGraph,
-      typeAnalysis,
-      dependencyAnalysis
-    });
-    const executionIr = services.executionIr.create(kitIr);
-    const irValidation = services.irValidation.validate(kitIr, executionIr);
-    const sourceMap = services.sourceMap.create(kitIr, executionIr);
-    const classification = services.portabilityClassifier.classify(kitIr);
-    const executionResolution = services.fallbackSelection.resolve({classification,moduleGraph,target:'host-native',profile:'native-preferred'});
-    const rustLowering = services.rustLowering.lower(executionIr, classification);
-    const javascriptFallback = services.javascriptFallback.describe(classification);
-    return Object.freeze({
-      projectSourceService: services.projectSource,
-      projectSource,
-      projectFingerprint,
-      parsedModules,
-      effects,
-      moduleGraph,
-      sourceRecords,
-      typeAnalysis,
-      dependencyAnalysis,
-      kitIr,
-      executionIr,
-      irValidation,
-      sourceMap,
-      classification,
-      executionResolution,
-      javascriptFallback,
-      rustLowering
-    });
+  // Shared analysis for the complete project and each reachable entry closure.
+  function analyze(inspection,entry) {
+    const {projectSource,projectFingerprint,bundle,sourceRecords}=inspection;
+    const moduleGraph=entry?services.moduleGraph.subgraph(inspection.moduleGraph,entry):inspection.moduleGraph;
+    const reachable=new Set(moduleGraph.modules.map(module=>module.path));
+    const parsedModules=inspection.parsedModules.filter(p=>reachable.has(p.record.path));
+    const effects=inspection.effects.filter(e=>reachable.has(e.path));
+    const typeAnalysis=services.typeAnalysis.analyze({...projectSource,
+      sourceFiles:projectSource.sourceFiles.filter(file=>reachable.has(file.path))});
+    const dependencyAnalysis=services.dependencyAnalysis.analyze(moduleGraph,sourceRecords);
+    const kitIr=services.kitIr.create({projectFingerprint,parsedModules,effects,moduleGraph,typeAnalysis,
+      dependencyAnalysis,document:bundle?.calculation});
+    const executionIr=services.executionIr.create(kitIr);
+    const irValidation=services.irValidation.validate(kitIr,executionIr);
+    const sourceMap=services.sourceMap.create(kitIr,executionIr);
+    const classification=services.portabilityClassifier.classify(kitIr);
+    return Object.freeze({...inspection,targetEntry:entry,parsedModules,effects,moduleGraph,typeAnalysis,
+      dependencyAnalysis,kitIr,executionIr,irValidation,sourceMap,classification,
+      executionResolution:services.fallbackSelection.resolve({classification,moduleGraph,bundle,entry,
+        target:"host-native",profile:"native-preferred",dependencyAnalysis}),
+      javascriptFallback:services.javascriptFallback.describe(classification),
+      rustLowering:services.rustLowering.lower(executionIr,classification)});
   }
 
-  function inspectTarget(inspection, entry) {
-    if (!entry) return inspection;
-    const moduleGraph = services.moduleGraph.subgraph(inspection.moduleGraph, entry);
-    const reachable = new Set(moduleGraph.modules.map((module) => module.path));
-    const parsedModules = inspection.parsedModules.filter((parsed) => reachable.has(parsed.record.path));
-    const effects = inspection.effects.filter((effect) => reachable.has(effect.path));
-    const selectedProjectSource = Object.freeze({
-      ...inspection.projectSource,
-      sourceFiles: Object.freeze(inspection.projectSource.sourceFiles.filter((file) => reachable.has(file.path)))
-    });
-    const typeAnalysis = services.typeAnalysis.analyze(selectedProjectSource);
-    const dependencyAnalysis = services.dependencyAnalysis.analyze(moduleGraph, inspection.sourceRecords);
-    const kitIr = services.kitIr.create({
-      projectFingerprint: inspection.projectFingerprint,
-      parsedModules,
-      effects,
-      moduleGraph,
-      typeAnalysis,
-      dependencyAnalysis
-    });
-    const executionIr = services.executionIr.create(kitIr);
-    const irValidation = services.irValidation.validate(kitIr, executionIr);
-    const sourceMap = services.sourceMap.create(kitIr, executionIr);
-    const classification = services.portabilityClassifier.classify(kitIr);
-    return Object.freeze({
-      ...inspection,
-      targetEntry: entry,
-      parsedModules,
-      effects,
-      moduleGraph,
-      typeAnalysis,
-      dependencyAnalysis,
-      kitIr,
-      executionIr,
-      irValidation,
-      sourceMap,
-      classification,
-      javascriptFallback: services.javascriptFallback.describe(classification),
-      rustLowering: services.rustLowering.lower(executionIr, classification)
-    });
+  async function inspectInternal(project,options={}) {
+    const projectSource=await services.projectSource.read(project);
+    const parsedModules=projectSource.sourceFiles.map(file=>services.javascriptAst.parse(file));
+    return analyze({projectSource,parsedModules,projectSourceService:services.projectSource,
+      projectFingerprint:services.sourceFingerprint.fingerprint(projectSource),
+      effects:parsedModules.map(parsed=>services.effectAnalysis.analyze(parsed)),
+      moduleGraph:await services.moduleGraph.create(projectSource,parsedModules),
+      sourceRecords:await services.dependencySource.discover(projectSource),
+      bundle:await inspectDocument(projectSource,options.document)});
   }
 
   async function inspect(project) {
@@ -156,7 +107,7 @@ export function createBuildExecutionService(services, config = {}) {
 
   async function plan(input = {}) {
     const request = services.buildRequest.normalize(input);
-    const inspection = await inspectInternal(request.project);
+    const inspection = await inspectInternal(request.project,request.options);
     const toolchains = services.toolchainDiscovery.discover();
     const toolchainSources = services.toolchainSource.list();
     const targets = [];
@@ -166,45 +117,62 @@ export function createBuildExecutionService(services, config = {}) {
       const provider = services.targetRegistry.get(target);
       if (!provider) throw new RangeError(`Build target has no provider: ${target}.`);
       const entry = services.projectSource.targetEntry(inspection.projectSource, target);
-      const targetInspection = inspectTarget(inspection, entry);
-      const capabilityResolution = services.capabilityResolution.resolve(targetInspection.classification, target);
-      const executionResolution = services.fallbackSelection.resolve({classification:targetInspection.classification,moduleGraph:targetInspection.moduleGraph,target,profile:request.profile,dependencyAnalysis:targetInspection.dependencyAnalysis});
-      const executionSelection = target === 'host-native' ? {mode:executionResolution.mode,reason:'explicit-dependency-resolution'} : services.fallbackSelection.select(
+      const targetInspection = entry ? analyze(inspection, entry) : inspection;
+      const webCompiler=["web-static","web-live"].includes(target)?services.webModuleLinker.wasmCompiler({...targetInspection,request}):undefined;
+      const executionResolution = services.fallbackSelection.resolve({webCompiler,bundle:inspection.bundle,entry,classification:targetInspection.classification,moduleGraph:targetInspection.moduleGraph,target,profile:request.profile,dependencyAnalysis:targetInspection.dependencyAnalysis});
+      const capabilityResolution=services.capabilityResolution.resolve(targetInspection.classification,target,{
+        provider,bundle:inspection.bundle,execution:executionResolution,
+        requirements:inspection.projectSource.buildConfig.capabilities
+      });
+      const linking=services.nativeRuntimeLink.resolve(target,capabilityResolution);
+      const executionSelection = !linking.ready ?
+        {mode:"unsupported",reason:"missing-capabilities",missing:capabilityResolution.missing} : webCompiler ? {mode:"hybrid",reason:"browser-wasm"} : (inspection.bundle?.xr||inspection.bundle?.mixedFrame) && ["pcvr","android-xr"].includes(target) ?
+        {mode:executionResolution.mode,reason:"compiled-document-xr"} : target === 'host-native' ? {mode:executionResolution.mode,reason:'explicit-dependency-resolution'} : services.fallbackSelection.select(
         targetInspection.classification,
         target,
         capabilityResolution,
         request.profile
       );
       const targetPlan = await provider.plan({
-        ...targetInspection,
+        ...targetInspection,webCompiler,
         request,
-        capabilityResolution,
+        capabilityResolution,linking,
         executionSelection,
         executionResolution,
         toolchains,
         toolchainSources
       });
+      const blockers=[
+        ...(inspection.bundle||request.profile==="strict-native"?executionResolution.requirements:[]),
+        ...(!linking.ready&&capabilityResolution.ok?[{code:"provider-contract-mismatch",target}]:[]),
+        ...capabilityResolution.missing.map(capability=>({code:"missing-capability-provider",target,capability}))
+      ];
       const targetRecord = Object.freeze({
         id: target,
         provider: services.targetRegistry.list().find((record) => record.id === target),
         analysis: Object.freeze({
           entry,
+          ...(inspection.bundle && {document:inspection.bundle.manifest}),
           moduleGraphHash: targetInspection.moduleGraph.contentHash,
           kitIrHash: targetInspection.kitIr.contentHash,
           executionIrHash: targetInspection.executionIr.contentHash,
+          calculations:targetInspection.executionIr.calculations,
           classificationHash: targetInspection.classification.contentHash,
           sourceMapHash: targetInspection.sourceMap.contentHash
         }),
-        capabilityResolution,
+        capabilityResolution,linking,
         executionSelection,
         executionResolution,
-        ...clone(targetPlan)
+        ...clone(targetPlan),
+        ...(blockers.length ? {
+          status:"blocked", requirements:[...(targetPlan.requirements??targetPlan.errors??[]),...blockers]
+        } : {})
       });
       targets.push(targetRecord);
       targetContexts.set(target, Object.freeze({
-        ...targetInspection,
+        ...targetInspection,webCompiler,
         request,
-        capabilityResolution,
+        capabilityResolution,linking,
         executionSelection,
         executionResolution,
         toolchains,
@@ -304,6 +272,13 @@ export function createBuildExecutionService(services, config = {}) {
           ,signal:options.signal
         });
         if (!result?.ok) throw new Error(result?.error ?? `${target.id} target execution failed.`);
+        if (context.bundle) {
+          await writeFile(path.join(stage,"nexus-dependencies.json"),stableJson({
+            ...context.bundle.manifest,plan:prepared.publicPlan.id,project:context.projectFingerprint.contentHash,
+            target:target.id,execution:target.executionResolution,packages:context.sourceRecords,
+            application:result.entry,arguments:result.arguments??[],toolchain:result.toolchain
+          })+"\n",{flag:"wx"});
+        }
         const manifest = await services.artifactManifest.create({
           root: stage,
           target: target.id,
@@ -335,6 +310,7 @@ export function createBuildExecutionService(services, config = {}) {
           status: "succeeded",
           cached: false,
           executionMode: result.executionMode ?? target.executionSelection.mode,
+          providers:target.capabilityResolution,
           executionResolution: result.executionResolution ?? target.executionResolution,
           proof: result.proof ?? null,
           sourceRecords: Object.freeze(clone(result.sourceRecords ?? prepared.inspection.sourceRecords)),
