@@ -1,5 +1,27 @@
 # Native and hybrid host builds
 
+## Native application, frame and device selection
+
+Build retains the operation graph for shared calculations. Checked scalar
+functions can use bounded control flow and propagate errors through the host
+ABI. Use the JavaScript AST service, `kitIr.application`, `rustLowering.application`
+or `applicationBundle` and the same Rust writer for application-level compilation.
+Supply materialized dependencies matching the closed source manifest.
+Preserve diagnostics for unsupported behavior.
+
+For numeric OpenXR frames, declare a native module with `nexusFrame` and a
+declared `nexusengineBuild.xrScene` mesh asset or use the resource ABI. The
+runtime supplies frame time, left and right input, persistent state, vertex
+data and haptics. The resource ABI also supports resizing and texture data.
+Compiled documents retain the existing shared scene and mixed execution paths.
+
+`build.services.targetRegistry.listDeviceProfiles()` returns declarations.
+Pass `options.deviceProfiles` as an array for a single target or as a map of
+target IDs to profile arrays. The plan records selected profiles, architecture,
+capabilities, packaging and integrity. Android packages use the selected
+device list. A model match is identity evidence only. Capability declarations
+and successful packaging do not establish physical device support.
+
 The `host-native` target proves application execution on the build machine. It
 extends `n:build:compile`, `n:build:toolchain`, and `n:build:target`. It is not an
 Android, XR, Flatpak, or redistributable Node runtime package.

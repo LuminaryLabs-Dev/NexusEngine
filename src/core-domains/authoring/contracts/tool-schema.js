@@ -349,7 +349,7 @@ const topologyProfiles = {
     },
   },
   knife: { faces: single, vertices: { ...ids, minItems: 2, maxItems: 2 } },
-  dissolve: { edges: single },
+  dissolve: { edges: { ...selected, minItems: 1, maxItems: 256, uniqueItems: true } },
   "loop-cut": { edges: single, segments: integer(2, 32) },
   bevel: { edges: selected, width: { ...ranged(1e-6, 1e6), default: 0.1 } },
 };
@@ -450,7 +450,7 @@ const mesh = closed(
     vertices: list(
       closed({ id: text, position: xyz }, ["id", "position"]),
       0,
-      100000,
+      200000,
     ),
     faces: list(
       closed({ id: text, vertices: list(text, 3), corners: list(text, 3) }, [
@@ -458,7 +458,7 @@ const mesh = closed(
         "vertices",
       ]),
       0,
-      200000,
+      300000,
     ),
     attributes: list(attribute),
   },

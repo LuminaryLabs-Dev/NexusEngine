@@ -513,3 +513,9 @@ console.log(
     [...meshEdges(joined).values()].every((edge) => edge.uses.length === 2),
   );
 }
+// Large disconnected surfaces remain editable as one bounded mesh document.
+{
+ const vertices=[],faces=[];
+ for(let i=0;i<50000;i++){const ids=[0,1,2].map(j=>'large-v'+(i*3+j));const x=i*2;vertices.push({id:ids[0],position:[x,0,0]},{id:ids[1],position:[x+1,0,0]},{id:ids[2],position:[x,0,1]});faces.push({id:'large-f'+i,vertices:ids,corners:ids.map(id=>id+'c')});}
+ const large=normalizeAuthoringMesh({vertices,faces,attributes:[]});assert.equal(large.vertices.length,150000);assert.equal(large.faces.length,50000);
+}

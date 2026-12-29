@@ -2,7 +2,7 @@ import { defineCoreDomainManifest } from "../domain-manifest.js";
 import { atomicKit, domainNode, manifestShell } from "../manifest-input.js";
 
 const proofReferences = ["tests/core-domains/core-xr-rig.mjs", "tests/sequence-production.mjs"];
-const forbiddenResponsibilities = ["session creation", "rendering", "collision response", "device polling loops"];
+const forbiddenResponsibilities = ["native device session creation", "rendering", "collision response", "device polling loops"];
 const entries = [
   ["xr-rig-kit", "rig", "xrRig", "createXRRigKit", "Track poses and movement, and deliver normalized input to Interaction."],
   ["hand-input-adapter-kit", "hand-input-adapter", "handInputAdapter", "createHandInputAdapterKit", "Normalize desktop, gamepad, touch and simulated input."],
@@ -13,8 +13,8 @@ const entries = [
 export const xrDomainManifest = defineCoreDomainManifest(manifestShell({
   root: domainNode({
     id: "xr-domain", domainPath: "n:xr", label: "XR",
-    responsibility: "Normalize tracked player state and device samples for optional immersive and flat applications.",
-    owns: ["rig state", "tracking samples", "locomotion intent"], forbiddenResponsibilities,
+    responsibility: "Own portable XR session transitions and frame timing. Normalize tracked player state and device samples for optional immersive and flat applications.",
+    owns: ["session state", "frame sequence", "rig state", "tracking samples", "locomotion intent"], forbiddenResponsibilities,
     provides: ["n:xr"], proofReferences
   }),
   subdomains: entries.map(([id, key, label, , responsibility]) => domainNode({

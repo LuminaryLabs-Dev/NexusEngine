@@ -22,9 +22,10 @@ export function renderProviderHealth(entry, status, reason=null) {
   return {id:id(entry.id),version:id(entry.version),status,ready:status==="ready",reason:reason===null?null:id(reason)};
 }
 export function renderProviderSelection(entries,{preferred,version,required=[],stable=false,health=[]}={}) {
-  const eligible=entries.filter(e=>e.valid && (!version || renderProviderVersion(e,version))
+  if(version!==undefined) id(version);
+  const eligible=entries.filter(e=>e.valid && (version===undefined || renderProviderVersion(e,version))
     && (!stable || e.replayStable) && renderProviderCapability(e,required)
-    && !health.some(h=>h.id===e.id && h.version===e.version && !h.ready));
+    && !health.some(h=>h.id===e.id && h.version===e.version && (h.status!=="ready" || h.ready!==true)));
   const selected=eligible.find(e=>e.id===preferred) ?? eligible[0];
   check(selected,"No compatible render provider");
   return copy(selected);

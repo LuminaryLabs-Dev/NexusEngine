@@ -26,6 +26,9 @@ export function validateExternalKits({suite="gpu",engineRoot=process.cwd(),kitsR
   npm(app,['install','--package-lock-only','--ignore-scripts','--no-audit','--no-fund']);npm(app,['ci','--ignore-scripts','--no-audit','--no-fund']);
   const lock=JSON.parse(readFileSync(lockPath,'utf8')),installed=JSON.parse(readFileSync(join(app,'node_modules/nexusengine/package.json'),'utf8'));
   assert.equal(installed.name,'nexusengine');assert.equal(installed.version,pack.version);assert.equal(lock.packages['node_modules/nexusengine'].integrity,pack.integrity,'Installed package integrity must match candidate tarball');
+  const binding = suite === 'physics' && process.env.NEXUSENGINE_RAPIER_MODULE;
+  if (binding) assert.ok(isAbsolute(binding), 'Native Rapier module must be an absolute path');
+  const bindingHash = binding ? hash(binding) : null;
   npm(app,['run',command]);
   let handover,native;
   if (suite === 'physics') {
@@ -37,8 +40,9 @@ export function validateExternalKits({suite="gpu",engineRoot=process.cwd(),kitsR
     const runtimeSuite = join(engineRoot,'tests/providers/physics-runtime.mjs');
     const results = join(workspace,'runtime-profile.json');
     const run = spawnSync(process.execPath, ['--input-type=module', '-e', `
-      import Rapier from '@dimforge/rapier3d-compat';
+      import stock from '@dimforge/rapier3d-compat';
       import * as scene from './tests/physics/fixture.mjs';
+      const Rapier = scene.rapier ?? stock;
       const {verifyRapierHandover} = await import(process.argv[1]);
       await verifyRapierHandover(Rapier, scene);
       import { createPhysicsRuntimeAdapter } from '@luminarylabs/nexusengine-kits/physics-runtime-adapter-kit';
@@ -64,8 +68,16 @@ export function validateExternalKits({suite="gpu",engineRoot=process.cwd(),kitsR
     process.stdout.write(run.stdout ?? '');
     process.stderr.write(run.stderr ?? '');
     assert.equal(run.status, 0, 'External physics runtime or measurement failed');
-    handover = { verifierSha256: hash(verifier), runtimeSuiteSha256:hash(runtimeSuite),
-      checkedRuntime: JSON.parse(readFileSync(results,'utf8')), resets: 100, replayTicks: 60, result: 'passed' };
+    const runtime = JSON.parse(readFileSync(results,'utf8'));
+    if (binding) {
+      assert.equal(hash(binding), bindingHash, 'Rapier module changed during validation');
+      assert.equal(runtime.profile.breakMeasurement, 'native-joint-impulse');
+      assert.deepEqual(runtime.profile.projected, []);
+      for (const kind of ['cone-twist', 'spring', 'limit', 'motor', 'drive'])
+        assert.ok(runtime.profile.native.includes(kind), 'Missing native joint ' + kind);
+    }
+    handover = { bindingHash, verifierSha256: hash(verifier), runtimeSuiteSha256:hash(runtimeSuite),
+      checkedRuntime: runtime, resets: 100, replayTicks: 60, result: 'passed' };
   }
   exact(engineRoot,engineSha);
   exact(kitsRoot,kitsSha);

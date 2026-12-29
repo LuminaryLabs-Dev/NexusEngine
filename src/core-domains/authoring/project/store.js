@@ -67,6 +67,22 @@ export function createAuthoringProjectStore({
   const resolveChange = change => change.archive ? historyArchive.get(change.archive) : change;
   const resolveReceipt = receipt => receipt.archive ? receiptArchive.get(receipt.archive) : receipt;
   const portableSnapshot = value => ({ ...value, receipts:Object.fromEntries(Object.entries(value.receipts).map(([id,r])=>[id,resolveReceipt(r)])), undo: value.undo.map(resolveChange), redo: value.redo.map(resolveChange) });
+  // History is already portable data. Stop counting once it must be archived;
+  // constructing a second full-mesh JSON string just to measure it is wasteful.
+  function historyBytes(value, remaining) {
+    if (remaining < 0) return 0;
+    if (!value || typeof value !== "object") return JSON.stringify(value).length * 2;
+    let bytes = 4; // braces or brackets, in the existing UTF-16 accounting
+    const array = Array.isArray(value), keys = Object.keys(value);
+    for (let i = 0; i < keys.length; i++) {
+      if (i) bytes += 2;
+      if (!array) bytes += (JSON.stringify(keys[i]).length + 1) * 2;
+      if (bytes > remaining) return bytes;
+      bytes += historyBytes(value[keys[i]], remaining - bytes);
+      if (bytes > remaining) return bytes;
+    }
+    return bytes;
+  }
   const budgetHistory = value => {
     let receiptBytes = 0;
     if (receiptArchive) value = { ...value, receipts:Object.fromEntries(Object.entries(value.receipts).reverse().map(([id,r])=>{
@@ -77,7 +93,7 @@ export function createAuthoringProjectStore({
     let bytes = 0;
     const compact = stack => [...stack].reverse().map(change => {
       if (change.archive) return change;
-      const size = JSON.stringify(change).length * 2;
+      const size = Number.isFinite(maxHistoryBytes) ? historyBytes(change, maxHistoryBytes - bytes) : 0;
       bytes += size;
       return bytes > maxHistoryBytes ? { archive: historyArchive.put(change) } : change;
     }).reverse();

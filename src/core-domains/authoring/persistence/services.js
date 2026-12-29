@@ -31,7 +31,7 @@ export function installLoad({project,engine}){return {async load(input){
   const reader=await engine.n.authoringProjectPackage.open(bundle,{signal:input.signal,cacheBytes:input.cacheBytes,onProgress:input.onProgress});
   let snapshot;
   try { snapshot=await reader.materialize(); } finally { reader.close(); }
-  abort(input.signal);project.validateSnapshot(snapshot);
+  abort(input.signal); // loadSnapshot validates atomically after the source guard.
   if(JSON.stringify(before)!==JSON.stringify(project.context()))throw fail('AUTHORING_STALE_SOURCE','Project changed while a saved project was loading.');
   const context=project.loadSnapshot(snapshot);
   return record({schema:'nexusengine.authoring-load-receipt/1',source,generation:bundle.generation,context,checkpoint:bundle.root.hash});

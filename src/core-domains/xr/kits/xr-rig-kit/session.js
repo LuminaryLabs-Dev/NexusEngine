@@ -47,7 +47,9 @@ export function environmentOccludes(depth,u,v,metres,tolerance=.01) {
 }
 
 // Both hosts advance the same rig exactly once per frame, then render both eyes.
-export function createXRSession({rig,render,renderViews,resolve,targets,playerId,onInput,onDiagnostic=()=>{}}) {
+export function createXRSession(options = {}) {
+  if (!options.rig) return createXRSessionState(options);
+  const {rig,render,renderViews,resolve,targets,playerId,onInput,onDiagnostic=()=>{}} = options;
   let frame=rig.snapshot().frame,paused=false,closed=false;
   const placement=createXRPlacement();
   function suspend(){
@@ -64,15 +66,15 @@ export function createXRSession({rig,render,renderViews,resolve,targets,playerId
     }
     return result;
   }
-  function options(dt){return {frame:++frame,dt,playerId,resolve,targets:typeof targets==="function"?targets():targets};}
+  function sampleOptions(dt){return {frame:++frame,dt,playerId,resolve,targets:typeof targets==="function"?targets():targets};}
   return Object.freeze({
     placement,suspend,resume,recenter:origin=>rig.recenter(origin),
-    web(frame,space,dt,views,env){return submit(sampleWebXR(frame,space,options(dt)),views,env);},
+    web(frame,space,dt,views,env){return submit(sampleWebXR(frame,space,sampleOptions(dt)),views,env);},
     native(input,provider={}) {
       if(closed)return;
       if(input.focused===false)return suspend();
       resume();
-      const sample=sampleOpenXR({...options(input.dt),...input,resolve:resolve??input.resolve});
+      const sample=sampleOpenXR({...sampleOptions(input.dt),...input,resolve:resolve??input.resolve});
       frame=Math.max(frame,sample.frame);
       const env={blend:input.blend,depth:input.depth,hits:input.hits??[],
         anchors:placement.locate(a=>provider.locate?.(a,input.time)),
@@ -164,4 +166,58 @@ export async function startWebXR(options) {
     request=session.requestAnimationFrame(draw);
     return Object.freeze({session,space,end,placement:runtime.placement,recenter:runtime.recenter});
   } catch(error){await end().catch(e=>warn("session-end-failed",e));throw error;}
+}
+
+// The native host owns device handles. Only portable session state lives here.
+const SESSION_STATES = Object.freeze([
+  "idle",
+  "instance-created",
+  "session-created",
+  "running",
+  "stopping",
+  "stopped"
+]);
+
+export function createXRSessionState(config = {}) {
+  let state = "idle";
+  let frame = 0;
+
+  function transition(next) {
+    if (!SESSION_STATES.includes(next)) throw new RangeError(`Unknown OpenXR session state: ${next}.`);
+    const allowed = {
+      idle: ["instance-created"],
+      "instance-created": ["session-created", "stopped"],
+      "session-created": ["running", "stopped"],
+      running: ["stopping"],
+      stopping: ["stopped"],
+      stopped: ["idle"]
+    }[state];
+    if (!allowed.includes(next)) throw new Error(`Invalid OpenXR transition: ${state} -> ${next}.`);
+    if (next === "idle") frame = 0;
+    state = next;
+    return snapshot();
+  }
+
+  function snapshot() {
+    return Object.freeze({
+      schema: "nexusengine.openxr-runtime-state/1",
+      state,
+      frame,
+      viewConfiguration: config.viewConfiguration ?? "primary-stereo",
+      referenceSpace: config.referenceSpace ?? "local-floor"
+    });
+  }
+
+  return Object.freeze({
+    transition,
+    beginFrame(predictedDisplayTime, shouldRender = true) {
+      if (state !== "running") throw new Error("OpenXR frame requires a running session.");
+      if (!Number.isFinite(predictedDisplayTime) || predictedDisplayTime < 0 || typeof shouldRender !== "boolean")
+        throw new TypeError("Invalid XR frame timing.");
+      frame += 1;
+      return Object.freeze({ frame, predictedDisplayTime, shouldRender });
+    },
+    snapshot,
+    reset() { state = "idle"; frame = 0; return snapshot(); }
+  });
 }

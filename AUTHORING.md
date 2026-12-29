@@ -192,7 +192,7 @@ system with a minimal client; it does not claim Blender feature parity.
 | Root / Project | Contract, schema registration, documents, discovery, transactions, previews, receipts, history, snapshots, recovery | One Project writer; portable source only |
 | `workspace` | Open document references, active document, named view references, mode and tool; open/close/set/delete | Closing a view never deletes its source; no new root Workspace domain |
 | `editing` | Vertex/edge/face selection; assembly-instance selection; add/remove/toggle, expand/contract, connected, quad loops/rings | Selected elements and objects must remain valid after a transaction |
-| `mesh` | Box, plane/grid, circle/disc, cylinder/cone, sphere, torus, loft, branch plate, translation, quaternion rotation, scale, pivot, coordinate frame, proportional falloff | 100,000 vertices / 200,000 faces; finite coordinates within ±1e12; Y-up source |
+| `mesh` | Box, plane/grid, circle/disc, cylinder/cone, sphere, torus, loft, branch plate, translation, quaternion rotation, scale, pivot, coordinate frame, proportional falloff | 200,000 vertices / 300,000 faces; finite coordinates within ±1e12; Y-up source |
 | `mesh` topology | Delete, extract, duplicate, split, triangulate, explicit weld, fill, extrude, inset, edge subdivision, bridge, loop cut, knife chord, dissolve, convex bevel | Details below; attribute preservation or explicit rejection |
 | `curve` | Polyline/cubic Bézier points, adaptive evaluation, parallel-transport tube sweep, caps and closed sweeps | Up to 10,000 controls / 100,000 evaluated samples; 180-degree cusps reject |
 | `modifier` | Ordered enabled stacks; mirror, array, Catmull–Clark subdivision, solidify, smooth, shrinkwrap, twist/taper/bend, Boolean, decimation, remesh; reorder/remove/apply | Evaluated output is separate until an atomic Apply |
@@ -420,3 +420,9 @@ contract proof, rendered output and measured workload limits. Batch checks at
 establish throughput or quality at hundreds of thousands of scenes. Multiple
 users, distributed asset services, larger meshes, 8K images, full Blender workspaces
 and production-scale deployment require additional measured profiles.
+
+Triangle pairs can become quads through existing `mesh.topology` dissolve. Supply
+1–256 distinct interior edges with non-overlapping face pairs. The operation keeps
+vertices fixed and rejects incompatible corner/face attributes or marked seams.
+Use existing loop-cut, knife and selection transforms on the result; conversion
+alone does not reduce rendered triangles or guarantee a good surface layout.

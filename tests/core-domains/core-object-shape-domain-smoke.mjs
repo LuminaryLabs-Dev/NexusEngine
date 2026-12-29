@@ -118,3 +118,17 @@ console.log("core object shape input-output smoke ok", {
   boundsDeviation: reduced.quality.normalizedBoundsDeviation,
   qualification: reduced.qualification.status
 });
+// Unlocked outer borders must not tear the interface of copied protected faces.
+{
+ const {createMeshoptimizerShapeProvider}=await import('../../src/core-domains/object/shape/providers/meshoptimizer-shape-provider-kit/index.js');
+ const request={source:{geometry:{positions:[0,0,0,1,0,0,0,0,1,1,0,1,1,0,0,2,0,1],indices:[0,1,2,4,3,2,4,5,3],attributes:{}},metadata:{protectedVertices:[0]}},profile:{preserve:{borders:false}},target:{mode:'simplify',ratio:.5,maximumDeviation:.01,options:{}}};
+ const before=JSON.stringify(request);let locks=null;
+ const module={simplify(){throw Error('Unprotected fallback must not run');},simplifyWithAttributes(ix,p,stride,a,width,weights,mask){locks=Array.from(mask);return [ix,0];}};
+ const result=await createMeshoptimizerShapeProvider({MeshoptSimplifier:module}).derive(request,{});
+ assert.deepEqual(locks,[1,1,1,0,1,0]);assert.equal(result.metadata.protectedTriangleCount,1);assert.equal(result.metadata.protectedInterfaceVertices,4);assert.equal(JSON.stringify(request),before);
+ const explicit=structuredClone(request);explicit.source.metadata.protectedVertices=[1];explicit.target.options.preserveProtectedTriangles=false;
+ const explicitBefore=JSON.stringify(explicit),positionOnly=await createMeshoptimizerShapeProvider({MeshoptSimplifier:module}).derive(explicit,{});
+ assert.deepEqual(locks,[0,1,0,0,1,0]);assert.equal(positionOnly.metadata.protectedTriangleCount,0);assert.equal(positionOnly.metadata.protectedInterfaceVertices,2);assert.equal(JSON.stringify(explicit),explicitBefore);
+
+ await assert.rejects(createMeshoptimizerShapeProvider({MeshoptSimplifier:{simplify(){return [];}}}).derive(request,{}),/Protected interfaces require/);
+}

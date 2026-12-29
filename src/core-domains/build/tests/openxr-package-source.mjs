@@ -29,7 +29,18 @@ const includeRoot = path.join(stateRoot, "openxr-include");
 await build.services.openxrRuntime.prepareHeaders(source.path, includeRoot);
 await build.services.openxrRuntime.writeNative(hostRoot);
 await build.services.openxrInput.writeNative(hostRoot);
-await build.services.openxrRender.writeNative(hostRoot);
+const mesh = {positions: [0,0,-1, 1,0,-1, 0,1,-1], indices: [0,1,2], color: [1,0,0]};
+const project = {files: [
+  {path:"package.json", bytes:Buffer.from(JSON.stringify({nexusengineBuild:{assets:["scene.json"],xrScene:"scene.json"}}))},
+  {path:"scene.json", bytes:Buffer.from(JSON.stringify({meshes:[mesh]}))}
+]};
+await build.services.openxrRender.writeNative(hostRoot, project);
+const header = await readFile(path.join(hostRoot, "nexus_openxr_scene.h"), "utf8");
+assert.match(header, /vertex_count = 3;/);
+mesh.indices[2] = 3;
+project.files[1].bytes = Buffer.from(JSON.stringify({meshes:[mesh]}));
+await assert.rejects(build.services.openxrRender.writeNative(hostRoot, project), /Invalid XR index/);
+assert.equal(await readFile(path.join(hostRoot, "nexus_openxr_scene.h"), "utf8"), header);
 await writeFile(path.join(hostRoot, "CMakeLists.txt"), `cmake_minimum_required(VERSION 3.20)
 project(nexus_openxr_package C)
 if(NOT DEFINED OPENXR_ROOT)
@@ -59,5 +70,13 @@ assert.equal(validated.ok, true, validated.stderr || validated.error);
 const proof = JSON.parse(validated.stdout);
 assert.equal(proof.valid, true);
 assert.equal(proof.hardware, false);
+
+mesh.indices[2] = 2;
+project.files[1].bytes = Buffer.from(JSON.stringify({meshes:[mesh]}));
+await assert.rejects(build.services.openxrRender.writeNative(hostRoot, project, "game.js"), /lowered native frame/);
+await build.services.openxrRender.writeNative(hostRoot, project, false, {sizes:{state:2,vertices:24}});
+const generated = await readFile(path.join(hostRoot, "nexus_openxr_scene.h"), "utf8");
+assert.match(generated, /#define NEXUS_NATIVE_FRAME 1/);
+assert.doesNotMatch(generated, /NEXUS_XR_GAME|quickjs/i);
 
 console.log("Build OpenXR host: exact headers compile loader, session, input, haptics, views, swapchains, and no-runtime validation");

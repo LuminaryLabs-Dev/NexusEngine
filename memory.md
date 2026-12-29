@@ -223,7 +223,13 @@ blindly reverse-imported.
 
 ## Branch Policy
 
-- Develop the 0.0.7 candidate on its existing branch. Preserve main and previous version branches.
+- Develop 0.0.8 in the primary NexusEngine directory. Git branches hold versions.
+  Keep main and historical versions intact. Temporary worktrees need a reason
+  for isolation and a retirement plan.
+- A linked package can silently change when a checkout switches branches.
+  Inventory its real path and preserve its original contents before switching.
+- Expand capabilities, audit resulting compositions, narrow fixes to the owning
+  kits and validate the complete change together.
 - Keep direct services independent of Sequence. Domain manifests own named ports. Calculation kits only own configuration.
 - The active qualification policy derives scope from the current catalog. Retain archived matrices as history.
 - Freeze, push and publication require separate authorization against an exact qualified candidate.

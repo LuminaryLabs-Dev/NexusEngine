@@ -133,8 +133,20 @@ export function createBuildExecutionService(services, config = {}) {
         capabilityResolution,
         request.profile
       );
+      const profiles=request.options.deviceProfiles;
+      const selected=Array.isArray(profiles) ? profiles : profiles?.[target];
+      const deviceProfiles=selected ? services.targetRegistry.resolveDeviceProfiles(selected,{
+        target,...(target==="android-xr"?{architecture:"arm64-v8a"}:{})
+      }) : null;
+      const nativeLink=targetInspection.rustLowering.frame && ["android-xr","pcvr"].includes(target)
+        ? services.nativeRuntimeLink.plan({
+          target,
+          generatedRuntime:{sourceIntegrity:targetInspection.rustLowering.sourceIntegrity,frame:targetInspection.rustLowering.frame},
+          openxrSource:services.openxrRuntime.sourceRecord
+        }) : null;
+      const resolved={...(deviceProfiles&&{deviceProfiles}),...(nativeLink&&{nativeLink})};
       const targetPlan = await provider.plan({
-        ...targetInspection,webCompiler,
+        ...targetInspection,webCompiler,...resolved,
         request,
         capabilityResolution,linking,
         executionSelection,
@@ -163,14 +175,14 @@ export function createBuildExecutionService(services, config = {}) {
         capabilityResolution,linking,
         executionSelection,
         executionResolution,
-        ...clone(targetPlan),
+        ...clone(targetPlan),...resolved,
         ...(blockers.length ? {
           status:"blocked", requirements:[...(targetPlan.requirements??targetPlan.errors??[]),...blockers]
         } : {})
       });
       targets.push(targetRecord);
       targetContexts.set(target, Object.freeze({
-        ...targetInspection,webCompiler,
+        ...targetInspection,webCompiler,...resolved,
         request,
         capabilityResolution,linking,
         executionSelection,
@@ -309,6 +321,7 @@ export function createBuildExecutionService(services, config = {}) {
           target: target.id,
           status: "succeeded",
           cached: false,
+          ...(target.deviceProfiles?{deviceProfiles:clone(target.deviceProfiles)}:{}),
           executionMode: result.executionMode ?? target.executionSelection.mode,
           providers:target.capabilityResolution,
           executionResolution: result.executionResolution ?? target.executionResolution,

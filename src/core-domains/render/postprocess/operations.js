@@ -1,5 +1,5 @@
 // Portable reference kernels on linear RGBA. Depth increases away from the viewer.
-import { check, scalar, count, vector, distinct, id, copy } from "../execution-values.js";
+import { check, scalar, count, vector, distinct, copy } from "../execution-values.js";
 
 export function postprocessGraph(passes) {
   distinct(passes.map(p=>p.id));
@@ -24,11 +24,11 @@ function image(src) {
   return (x,y,c)=>data[(Math.max(0,Math.min(height-1,Math.round(y)))*width+
     Math.max(0,Math.min(width-1,Math.round(x))))*4+c];
 }
-function filter(src,kernel) {
+function filter(src,kernel,channels=3) {
   const read=image(src),{width,height}=src,data=[];
   for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-    for(let c=0;c<3;c++)data.push(scalar(kernel(read,x,y,c,read(x,y,c),y*width+x)));
-    data.push(read(x,y,3));
+    for(let c=0;c<channels;c++)data.push(scalar(kernel(read,x,y,c,read(x,y,c),y*width+x)));
+    if(channels===3)data.push(read(x,y,3));
   }
   return {width,height,data};
 }
@@ -89,8 +89,10 @@ export function temporalUpscale(src,history,weight=.2) {
   const read=image(src);
   scalar(weight,0,1);
   check(history.width>=src.width && history.height>=src.height,"History too small");
-  return filter(history,(_,x,y,c,v)=>weight*v+(1-weight)*read(
-    (x+.5)*src.width/history.width-.5,(y+.5)*src.height/history.height-.5,c));
+  return filter(history,(_,x,y,c,v)=>{
+    const current=read((x+.5)*src.width/history.width-.5,(y+.5)*src.height/history.height-.5,c);
+    return c===3 ? current : weight*v+(1-weight)*current;
+  },4);
 }
 export function antiAliasing(src,threshold=.1) {
   scalar(threshold,0);

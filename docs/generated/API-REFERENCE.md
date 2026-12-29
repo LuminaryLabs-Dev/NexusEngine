@@ -2,7 +2,7 @@
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36`
+Registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51`
 
 ## Domains
 
@@ -254,7 +254,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `n:world:generation` | `n:world` | Own deterministic generic region, connector, point, graph, and walkability generation. | stable-candidate |
 | `n:world:terrain` | `n:world` | Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence. | stable-candidate |
 | `n:world:water-surface` | `n:world` | Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries. | stable-candidate |
-| `n:xr` | - | Normalize tracked player state and device samples for optional immersive and flat applications. | stable-candidate |
+| `n:xr` | - | Own portable XR session transitions and frame timing. Normalize tracked player state and device samples for optional immersive and flat applications. | stable-candidate |
 | `n:xr:rig` | `n:xr` | Track poses and movement, and deliver normalized input to Interaction. | stable-candidate |
 | `n:xr:hand-input-adapter` | `n:xr` | Normalize desktop, gamepad, touch and simulated input. | stable-candidate |
 | `n:xr:webxr-hand-adapter-dsk` | `n:xr` | Sample WebXR controllers, joints and haptic requests. | stable-candidate |
@@ -397,7 +397,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `inference-contract-kit` | `n:inference` | `nexusengine/domains/inference/contract` | Validate neutral inference request and result envelopes. |
 | `inference-provider-pool-kit` | `n:inference:provider` | `nexusengine/domains/inference/provider` | Register inference endpoints and reserve bounded instance capacity. |
 | `interaction-kit` | `n:interaction` | `nexusengine/domains/interaction/runtime` | Manage interaction targets, affordances, activation, and results. |
-| `input-contract-kit` | `n:interaction:input` | `nexusengine/domains/interaction/input` | Normalize semantic input actions, axes, contexts, and bindings. |
+| `input-contract-kit` | `n:interaction:input` | `nexusengine/domains/interaction/input` | Register action sets and normalize semantic input actions, axes, contexts, and bindings. |
 | `assistance-target-kit` | `n:interaction:assistance-target` | `nexusengine/domains/interaction/assistance-target` | Own assistance target urgency, attachment, terminal completion, loss, and deterministic selection. |
 | `environmental-affordance-kit` | `n:interaction:environmental-affordance` | `nexusengine/domains/interaction/environmental-affordance` | Own read-only affordance proximity queries and exact-once activation progress. |
 | `request-queue-kit` | `n:interaction:request:queue` | `nexusengine/domains/interaction/request/queue` | Own deterministic queued requests, patience, fulfillment, expiry, and portable effect descriptors. |
@@ -812,7 +812,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `xr-view-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-view` | Evaluate xr view for portable XR frame and swapchain contracts. |
 | `xr-swapchain-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-swapchain` | Evaluate xr swapchain for portable XR frame and swapchain contracts. |
 | `xr-frame-timing-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-frame-timing` | Evaluate xr frame timing for portable XR frame and swapchain contracts. |
-| `xr-compositor-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-compositor` | Evaluate xr compositor for portable XR frame and swapchain contracts. |
+| `xr-compositor-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-compositor` | Validate stereo frame submissions and compose ready XR swapchain images. |
 | `xr-foveation-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-foveation` | Evaluate xr foveation for portable XR frame and swapchain contracts. |
 | `xr-multiview-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-multiview` | Evaluate xr multiview for portable XR frame and swapchain contracts. |
 | `render-visibility-query-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/render-visibility-query` | Union visible views for a bounded scene instance. |

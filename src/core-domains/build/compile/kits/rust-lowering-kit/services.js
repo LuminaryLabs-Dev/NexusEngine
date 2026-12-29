@@ -1,25 +1,14 @@
 import { emitFunctions, symbolFor } from "./functions.js";
-import { mkdir, writeFile, readFile } from "node:fs/promises";
+import {nativeLibraryManifest} from './native-library-manifest.js';
+import {lowerApplication,lowerApplicationBundle} from "./application.js";
+import {nativeValueRuntime} from "./native-values.js";
+import {rustIdentifier,rustString} from "./identifiers.js";
+import {checkedFunctions,checkedRuntime} from "./checked.js";
+import {lowerFrames,frameFunctions} from "./frame.js";
+import { mkdir, writeFile,readFile,realpath } from "node:fs/promises";
 import path from "node:path";
 
-import { contentIntegrity, stableJson } from "../../../contracts.js";
-
-function rustString(value) {
-  return JSON.stringify(String(value));
-}
-
-function rustIdentifier(value) {
-  const normalized = String(value).replace(/[^A-Za-z0-9_]/g, "_");
-  const identifier = /^[A-Za-z_]/.test(normalized) ? normalized : `n_${normalized}`;
-  const reserved = new Set([
-    "Self", "abstract", "as", "async", "await", "become", "box", "break", "const", "continue",
-    "crate", "do", "dyn", "else", "enum", "extern", "false", "final", "fn", "for", "gen", "if",
-    "impl", "in", "let", "loop", "macro", "match", "mod", "move", "mut", "override", "priv", "pub",
-    "ref", "return", "self", "static", "struct", "super", "trait", "true", "try", "type", "typeof",
-    "union", "unsafe", "unsized", "use", "virtual", "where", "while", "yield"
-  ]);
-  return reserved.has(identifier) ? `n_${identifier}` : identifier;
-}
+import { contentIntegrity, stableJson,assertInside } from "../../../contracts.js";
 
 // Direct callers of the public numeric IR may supply a single expression.
 function functionRecord(fn) {
@@ -78,11 +67,17 @@ function loweredFunctions(executionIr) {
 
 export function createRustLoweringService() {
   function lower(executionIr, classification) {
-    executionIr={...executionIr,operations:executionIr.operations.map(op=>({...op,
-      nativeFunctions:(op.nativeFunctions??[]).map(functionRecord)}))};
-    const functions = loweredFunctions(executionIr);
-    const implementations = emitFunctions(executionIr.operations.flatMap(op=>op.nativeFunctions??[]));
-    const functionModules = new Set(functions.map((record) => record.modulePath));
+    const select = predicate => ({...executionIr,operations:executionIr.operations.map(op=>({...op,
+      nativeFunctions:(op.nativeFunctions??[]).filter(predicate)}))});
+    const graph = select(fn=>!fn.checked && !fn.frameFunction);
+    graph.operations=graph.operations.map(op=>({...op,nativeFunctions:op.nativeFunctions.map(functionRecord)}));
+    const checked=checkedFunctions(select(fn=>fn.checked),classification);
+    const frames=select(fn=>fn.frameFunction);
+    const helpers=frameFunctions(frames);
+    const functions=[...loweredFunctions(graph),...checked,...helpers];
+    const implementations = emitFunctions(graph.operations.flatMap(op=>op.nativeFunctions));
+    const functionModules = new Set(functions.map(record=>record.modulePath));
+    const application = lowerFrames(frames,helpers,functionModules);
     const nativeModules = classification.modules.filter((module) => ["native", "native-adapter"].includes(module.mode));
     const unsupported = classification.modules.filter((module) => module.mode === "unsupported"
       || (["native", "native-adapter"].includes(module.mode) && !functionModules.has(module.modulePath)));
@@ -91,8 +86,9 @@ export function createRustLoweringService() {
       modulePath: operation.modulePath,
       capabilities: operation.capabilities
     }));
-    const source = `pub const NEXUS_BUILD_ABI_VERSION: u32 = 1;\n\n#[derive(Debug, Clone, Copy)]\npub struct NexusOperation { pub id: &'static str, pub module: &'static str }\n\npub static OPERATIONS: &[NexusOperation] = &[\n${operations.map((operation) => `    NexusOperation { id: ${rustString(operation.id)}, module: ${rustString(operation.modulePath)} },`).join("\n")}\n];\n\n#[no_mangle]\npub extern "C" fn nexus_validate_package() -> u32 { NEXUS_BUILD_ABI_VERSION }\n\n${implementations}\n\n${functions.map((record) => record.source).join("\n\n")}\n`;
+    const source = (executionIr.operations.length ? "" : "pub mod nexus_values;\n") + application.source + (checked.length ? checkedRuntime : "") + `pub const NEXUS_BUILD_ABI_VERSION: u32 = 1;\n\n#[derive(Debug, Clone, Copy)]\npub struct NexusOperation { pub id: &'static str, pub module: &'static str }\n\npub static OPERATIONS: &[NexusOperation] = &[\n${operations.map((operation) => `    NexusOperation { id: ${rustString(operation.id)}, module: ${rustString(operation.modulePath)} },`).join("\n")}\n];\n\n#[no_mangle]\npub extern "C" fn nexus_validate_package() -> u32 { NEXUS_BUILD_ABI_VERSION }\n\n${implementations}\n\n${functions.map((record) => record.source).join("\n\n")}\n`;
     const payload = {
+      ...(application.frame && {frame:application.frame}),
       schema: "nexusengine.rust-lowering/1",
       sourceExecutionIrHash: executionIr.contentHash,
       semanticParity: (nativeModules.length > 0 || executionIr.document?.native.available===true) && unsupported.length === 0 && (executionIr.document?.native.available!==false),
@@ -102,24 +98,42 @@ export function createRustLoweringService() {
         sourceAstHash: module.sourceAstHash,
         status: functionModules.has(module.modulePath) ? "compiler-validated" : "unsupported"
       }))),
-      exports: Object.freeze(functions.map(({ source: _source, ...record }) => record)),
+      exports: Object.freeze(functions.filter(fn=>fn.exported!==false).map(({ source: _source, ...record }) => record)),
+      ...(!executionIr.operations.length && {valueRuntimeIntegrity: contentIntegrity(nativeValueRuntime)}),
       sourceIntegrity: contentIntegrity(source)
     };
     return Object.freeze({ ...payload, source, contentHash: contentIntegrity(stableJson(payload)) });
   }
 
-  async function write(stage, result, bundle) {
+  async function writeGenerated(filename,content){try{if((await readFile(filename)).equals(Buffer.from(content)))return;}catch(error){if(error.code!=='ENOENT')throw error;}await writeFile(filename,content);}
+  async function write(stage, result,options={}) {
+    options ??= {};
+    const crateTypes=options.crateTypes??['cdylib','rlib','staticlib'];
+    if(!Array.isArray(crateTypes)||!crateTypes.length||new Set(crateTypes).size!==crateTypes.length||crateTypes.some(type=>!['cdylib','rlib','staticlib'].includes(type)))throw new Error('Invalid native library output types');
+    const dependencies=[];
+    for(const source of result.nativeSources??[]){
+      if(!/^[a-z0-9_-]+$/.test(source.package)||!/^\d+\.\d+\.\d+$/.test(source.exactVersion))throw new Error('Invalid native library identity');
+      const supplied=options.nativeDependencies?.find(item=>item.record.id===source.id);
+      if(!supplied)throw new Error('Materialized native library is required: '+source.id);
+      const root=await realpath(stage),dependency=assertInside(root,await realpath(supplied.path),'Native library');
+      const receipt=JSON.parse(await readFile(path.join(dependency,'nexusengine-source.json'),'utf8'));
+      if(receipt.source.id!==source.id||receipt.source.integrity!==source.integrity||receipt.archiveIntegrity!==source.integrity||receipt.source.exactVersion!==source.exactVersion)throw new Error('Native library source identity mismatch: '+source.id);
+      dependencies.push({source,path:path.relative(path.join(root,'generated-runtime'),dependency).split(path.sep).join('/')});
+    }
     const sourceRoot = path.join(stage, "generated-runtime", "src");
     await mkdir(sourceRoot, { recursive: true });
-    await writeFile(path.join(stage, "generated-runtime", "Cargo.toml"), `[package]\nname = "nexus_generated_runtime"\nversion = "0.0.4"\nedition = "2021"\n\n[lib]\ncrate-type = ["cdylib", "rlib", "staticlib"]\npath = "src/lib.rs"\n\n[workspace]\n`);
-    await writeFile(path.join(stage, "generated-runtime", "Cargo.lock"), `# This file is automatically @generated by Cargo.\n# It is not intended for manual editing.\nversion = 4\n\n[[package]]\nname = "nexus_generated_runtime"\nversion = "0.0.4"\n`);
-    const extra=bundle?.xr ? (await readFile(new URL("./values.rs",import.meta.url),"utf8"))+"\n"+bundle.native+"\n"+bundle.xr+"\n" : "";
-    await writeFile(path.join(sourceRoot, "lib.rs"), extra+result.source);
-    await writeFile(path.join(stage, "generated-runtime", "exports.json"), `${JSON.stringify(result.exports, null, 2)}\n`);
+    const libraries=nativeLibraryManifest(dependencies,result.nativeLibraries);
+    await writeGenerated(path.join(stage, "generated-runtime", "Cargo.toml"), `[package]\nname = "nexus_generated_runtime"\nversion = "0.0.4"\nedition = "2021"\n\n[lib]\ncrate-type = ${JSON.stringify(crateTypes)}\npath = "src/lib.rs"\n\n[workspace]\n${libraries.manifest}`);
+    await writeGenerated(path.join(stage, "generated-runtime", "Cargo.lock"),libraries.lock);
+    if(dependencies.length)await writeGenerated(path.join(stage,'generated-runtime','native-sources.json'),JSON.stringify(dependencies,null,2)+'\n');
+    const extra=options?.xr ? (await readFile(new URL("./values.rs",import.meta.url),"utf8"))+"\n"+options.native+"\n"+options.xr+"\n" : "";
+    await writeGenerated(path.join(sourceRoot, "lib.rs"), extra+result.source);
+    await writeGenerated(path.join(sourceRoot,"nexus_values.rs"),nativeValueRuntime);
+    await writeGenerated(path.join(stage, "generated-runtime", "exports.json"), `${JSON.stringify(result.exports, null, 2)}\n`);
     return path.join(stage, "generated-runtime");
   }
 
-  return Object.freeze({ lower, write });
+  return Object.freeze({ lower, write,application:lowerApplication,applicationBundle:lowerApplicationBundle });
 }
 
 export default createRustLoweringService;

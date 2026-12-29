@@ -1,5 +1,21 @@
 # Nexus Engine 0.0.8 development candidate
 
+## Consolidated candidate
+
+Build brings the checked scalar compiler, native application compiler,
+numeric XR frame ABI and target profiles into the existing kits. A supported
+calculation does not imply an entire operation runs natively.
+See [Build](docs/BUILD-NATIVE-HOST.md) for entry points and limitations.
+
+The existing OpenXR host accepts independent hands, haptics and authored
+frame buffers alongside the shared document renderer. Geometry supports up to 256
+independent edge pairs per dissolve. Project history and persistence reuse
+stored data while retaining edit and recovery controls.
+
+This is a development candidate. Use its local reports for regression, native
+package and clean installation evidence. Windows PCVR and physical headset
+behavior require separate evidence. Prior results apply to their recorded source.
+
 The 0.0.7 JavaScript and Sequence APIs remain available. This branch adds
 portable document builds, bounded asset transitions and XR session support.
 Local automation, package integrity, external provider qualification, physical

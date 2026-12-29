@@ -1,5 +1,19 @@
 # Engine-backed repository development
 
+## Branch workflow
+
+Use Git branches in one NexusEngine directory. Inventory staged, unstaged,
+untracked and ignored data, linked dependencies, stashes and detached tips.
+Before consolidation, preserve file manifests and raw archives outside the tree.
+Verify the archived contents and Git history by readback. Retire only the assigned
+worktrees through Git after checking for new work and resolving dependent paths.
+
+Expand capabilities, audit enabled combinations and limit fixes to observed
+deficiencies. Reconcile every affected owner, example, guide and derived record.
+Run validation after integration. Repeat affected checks after repairs and qualify
+the clean commit with an external report directory. Report installed-package
+behavior, platform builds and device observations separately.
+
 Use the existing Engine Agent task/session and optional production host; no replacement controller, tracker, or runtime layer is required.
 
 1. Read AGENTS.md, the current authorized goal, applicable source and relevant entries in lesson.json; preserve unrelated targets.

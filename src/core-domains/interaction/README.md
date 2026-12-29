@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:interaction`
 - Status: `stable-candidate`
-- Registry SHA-256: `6a107d85a5a389dabf666cf1115205cb62af3d5d6830cf4a910fa3079d35fd02`
+- Registry SHA-256: `5dbcf7d81c550c51aa62984f412cbfb07a7ddf1994b48ce9fc0c12bd506e7138`
 - Public entry: `nexusengine/domains/interaction`
 
 ## Responsibility
@@ -42,7 +42,7 @@ Own targets, affordances, activation progress, semantic requirements, prompts, a
 | Kit | Import | Responsibility |
 | --- | --- | --- |
 | `interaction-kit` | `nexusengine/domains/interaction/runtime` | Manage interaction targets, affordances, activation, and results. |
-| `input-contract-kit` | `nexusengine/domains/interaction/input` | Normalize semantic input actions, axes, contexts, and bindings. |
+| `input-contract-kit` | `nexusengine/domains/interaction/input` | Register action sets and normalize semantic input actions, axes, contexts, and bindings. |
 | `assistance-target-kit` | `nexusengine/domains/interaction/assistance-target` | Own assistance target urgency, attachment, terminal completion, loss, and deterministic selection. |
 | `environmental-affordance-kit` | `nexusengine/domains/interaction/environmental-affordance` | Own read-only affordance proximity queries and exact-once activation progress. |
 | `request-queue-kit` | `nexusengine/domains/interaction/request/queue` | Own deterministic queued requests, patience, fulfillment, expiry, and portable effect descriptors. |

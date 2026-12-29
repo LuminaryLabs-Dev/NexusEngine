@@ -78,6 +78,7 @@ function androidManifest(app) {
   <uses-permission android:name="org.khronos.openxr.permission.OPENXR_SYSTEM" />
   <queries><provider android:authorities="org.khronos.openxr.runtime_broker;org.khronos.openxr.system_runtime_broker" /></queries>
   <application android:label="${escapeAndroidXml(app.label)}" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" android:hasCode="true">
+    ${app.supportedDevices?.length ? `<meta-data android:name="com.oculus.supportedDevices" android:value="${escapeAndroidXml(app.supportedDevices.join("|"))}" />` : ""}
     <activity android:name="dev.luminarylabs.nexusengine.MainActivity" android:exported="true" android:screenOrientation="landscape" android:configChanges="keyboardHidden|orientation|screenSize">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
@@ -195,7 +196,7 @@ async function createAndroidPackage(context, config) {
   await config.openxrRuntime.prepareHeaders(openxr.path, includeRoot);
   await config.openxrRuntime.writeNative(cppRoot,context.bundle);
   await config.openxrInput.writeNative(cppRoot);
-  await config.openxrRender.writeNative(cppRoot);
+  await config.openxrRender.writeNative(cppRoot,context.projectSource,false,context.bundle ? null : context.rustLowering.frame);
 
   const mixed=context.executionSelection.mode==="hybrid"?await writeMixedFrame(config,context,cppRoot):null;
   const sourceRecords = [sourceRecord,...(mixed?[mixed.source]:[])];
@@ -300,10 +301,25 @@ export function createAndroidXrTargetProvider(config = {}) {
       const androidToolchain = config.toolchainDiscovery?.inspectAndroid() ?? {
         status:"blocked",requirements:[{code:"android-toolchain-service-unavailable"}]
       };
-      const androidApp = normalizeAndroidApplication(config.androidApp ?? {});
+      const packaging=context.deviceProfiles?.packaging;
+      const androidApp = normalizeAndroidApplication({...config.androidApp,
+        ...(packaging?.supportedDevices ? {supportedDevices:packaging.supportedDevices} : {})});
       const requirements = [...baseline.requirements,...androidToolchain.requirements];
-      return Object.freeze({...baseline,androidToolchain,androidApp,requirements,
+      if (packaging && ((packaging.format && packaging.format!=="apk") || androidApp.minSdk<packaging.minSdk))
+        requirements.push({code:"device-packaging-incompatible",packaging});
+      const plan=Object.freeze({...baseline,androidToolchain,androidApp,requirements:Object.freeze(requirements),
         status:requirements.length?"blocked":"ready"});
+      if (typeof config.planExtension !== "function") return plan;
+      return Promise.resolve(config.planExtension(context,structuredClone(plan))).then(extra=>{
+        if (!extra || typeof extra!=="object" || Array.isArray(extra) ||
+          (extra.requirements!==undefined && !Array.isArray(extra.requirements)))
+          throw new TypeError("Invalid Android application plan extension");
+        const combined=[...requirements];
+        for (const item of extra.requirements??[])
+          if (!combined.some(existing=>JSON.stringify(existing)===JSON.stringify(item))) combined.push(item);
+        return Object.freeze({...extra,...plan,requirements:Object.freeze(combined),
+          status:combined.length || extra.status==="blocked" ? "blocked":"ready"});
+      });
     },
     execute(context) {
       return executeNativeTarget(context, packageBuilder);

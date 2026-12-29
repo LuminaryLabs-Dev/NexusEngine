@@ -66,8 +66,10 @@ test('I/O records share only validated immutable content without changing canoni
 import {createProductionStorage} from '../../kits/agent/production/storage.mjs';
 test('history storage reuses only deeply immutable live content and still checks disk hashes',async()=>{
  const dir=await makeFile();try{const storage=createProductionStorage(dir),content=record({vertices:[{id:'v',position:[1,2,3]}]}),doc=record({id:'mesh',kind:'mesh',hash:'sha256:fixture',content,dependencies:[]});const key=storage.put(doc);assert.equal(storage.get(key).content,content);const graphKey=storage.put({current:doc,history:[doc]});const reopened=createProductionStorage(dir),graph=reopened.get(graphKey);assert.equal(graph.current.content,graph.history[0].content);assert.ok(Object.isFrozen(graph.current.content.vertices[0].position));assert.equal(reopened.get(graphKey).current.content,graph.current.content);
+ assert.equal(storage.put(doc),key);assert.equal(reopened.put(graph.current),key);
+ const shallow=Object.freeze({id:'shallow',kind:'mesh',hash:'sha256:fixture',content:Object.freeze({position:[1,2,3]}),dependencies:[]}),shallowKey=storage.put(shallow);shallow.content.position[0]=9;const changedKey=storage.put(shallow);assert.notEqual(changedKey,shallowKey);assert.equal(storage.get(changedKey).content.position[0],9);
  const mutable={id:'other',kind:'mesh',hash:'sha256:fixture',content:{position:[1,2,3]},dependencies:[]},other=storage.put(mutable);mutable.content.position[0]=99;assert.equal(storage.get(other).content.position[0],1);
- const ref=JSON.parse(await readFile(join(dir,'objects',key+'.json'),'utf8')).$nexusDocument,meta=JSON.parse(await readFile(join(dir,'objects',ref+'.json'),'utf8')),file=join(dir,'objects',meta.content.$nexusContent+'.json');await writeFile(file,'{}');assert.throws(()=>storage.get(key),/integrity mismatch/);
+ const ref=JSON.parse(await readFile(join(dir,'objects',key+'.json'),'utf8')).$nexusDocument,meta=JSON.parse(await readFile(join(dir,'objects',ref+'.json'),'utf8')),file=join(dir,'objects',meta.content.$nexusContent+'.json');await writeFile(file,'{}');assert.throws(()=>storage.get(key),/integrity mismatch/);assert.throws(()=>storage.put(doc),/integrity mismatch/);assert.throws(()=>reopened.put(graph.current),/integrity mismatch/);
  }finally{await rm(dir,{recursive:true,force:true});}
 });
 

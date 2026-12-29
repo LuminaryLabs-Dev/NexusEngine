@@ -2,11 +2,11 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36`
+Registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51`
 
-- Source modules: 2145
+- Source modules: 2179
 - Manifest-proven public atoms: 648
-- Manifest-owned internal modules: 1389
+- Manifest-owned internal modules: 1423
 - Root contract modules: 34
 - Optional provider modules: 74
 - Unreviewed modules: 0
@@ -392,9 +392,11 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/analysis/kits/javascript-ast-kit/frame.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/functions.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/analysis/kits/javascript-ast-kit/native-body.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/type-analysis-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/type-analysis-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -441,10 +443,39 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `src/core-domains/build/compile/kits/runtime-abi-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/compile/kits/runtime-abi-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/runtime-abi-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/application-async.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/application-patterns.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/application-statements.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/application.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/checked.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/document.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/frame.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/functions.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/identifiers.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-array-advanced.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-arrays.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-bigints.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-buffers.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-clone.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-collections.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-date.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-error-library.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-errors.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-faults.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-json.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-library-manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-map-set.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-number-radix.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-numbers.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-objects.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-promises.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-regex.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-standard.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-strings.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-url.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-values.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/web-module-linker-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/compile/kits/web-module-linker-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -460,6 +491,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `src/core-domains/build/ir/kits/ir-validation-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/ir/kits/ir-validation-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/ir/kits/ir-validation-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/ir/kits/kit-ir-kit/application.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/ir/kits/kit-ir-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/ir/kits/kit-ir-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/ir/kits/kit-ir-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -521,6 +553,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `src/core-domains/build/subdomain-manifests.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/android-package.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/android-xr/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/android-xr/kits/android-xr-target-kit/device-profiles.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/android-xr/kits/android-xr-target-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/target/android-xr/kits/android-xr-target-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/android-xr/kits/android-xr-target-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -534,6 +567,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `src/core-domains/build/target/host-native/kits/host-native-target-kit/viewer.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/subdomain.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/kits/target-registry-kit/device-profiles.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/kits/target-registry-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/target/kits/target-registry-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/kits/target-registry-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |

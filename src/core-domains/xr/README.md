@@ -4,25 +4,27 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:xr`
 - Status: `stable-candidate`
-- Registry SHA-256: `90f1972034e0f819b4f210e0a4b2848f95946e295311fbc79247677db211e9dc`
+- Registry SHA-256: `ac2ce9c255e39d92e804081f6541c1353c7e3911a09bbbdb0b881bd65c699b04`
 - Public entry: `nexusengine/domains/xr`
 
 ## Responsibility
 
-Normalize tracked player state and device samples for optional immersive and flat applications.
+Own portable XR session transitions and frame timing. Normalize tracked player state and device samples for optional immersive and flat applications.
 
 ## Owns
 
+- frame sequence
 - locomotion intent
 - rig state
+- session state
 - tracking samples
 
 ## Does Not Own
 
 - collision response
 - device polling loops
+- native device session creation
 - rendering
-- session creation
 
 ## Subdomains
 

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { tmpdir } from "node:os";
 
 import { createBuildDomain } from "../src/core-domains/build/index.js";
 
@@ -9,7 +10,19 @@ if (!new Set(["android-xr", "pcvr"]).has(target)) {
   throw new TypeError("Usage: node scripts/prove-native-package.mjs <android-xr|pcvr>");
 }
 
-const project = path.resolve("src/core-domains/build/tests/fixtures/native-project");
+const project = await mkdtemp(path.join(tmpdir(), "nexusengine-frame-proof-"));
+await writeFile(path.join(project,"package.json"), JSON.stringify({
+  name: "native-frame-proof", version: "1.0.0", type: "module", module: "game.js",
+  nexusengineBuild: {entries: {[target]: "game.js"}, assets: ["scene.json"], xrScene: "scene.json"}
+}));
+await writeFile(path.join(project,"scene.json"), JSON.stringify({
+  meshes: [{positions:[0,0,-1, 1,0,-1, 0,1,-1], indices:[0,1,2], color:[1,1,1]}]
+}));
+await writeFile(path.join(project,"game.js"), `export const nexusBuildMode = "native";
+export function nexusFrame(dt,input,state,vertices,haptics) {
+  state[0] = state[0] + dt * input.left.stickX;
+  vertices[0] = state[0];
+}`);
 const stateRoot = path.resolve(process.env.NEXUSENGINE_HOME ?? ".nexusengine-ci");
 const evidenceRoot = path.join(stateRoot, "ci-evidence");
 const build = createBuildDomain({ stateRoot });
@@ -23,6 +36,9 @@ const targetPlan = plan.targets.find((candidate) => candidate.id === target);
 assert.ok(targetPlan, `Build plan omitted ${target}.`);
 assert.equal(targetPlan.status, "ready", JSON.stringify(targetPlan.requirements ?? [], null, 2));
 assert.equal(targetPlan.executionSelection.mode, "native");
+
+assert.equal(targetPlan.nativeLink.ready, true);
+assert.ok(targetPlan.nativeLink.symbols.includes("nexus_frame_v1"));
 
 const first = await build.apply(plan.id, { planId: plan.id, approved: true });
 assert.equal(first.status, "succeeded", JSON.stringify(first, null, 2));

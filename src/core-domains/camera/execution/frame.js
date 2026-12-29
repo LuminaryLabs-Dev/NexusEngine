@@ -56,7 +56,7 @@ export function buildCameraFrame(n, {time=0, reset=false} = {}) {
     const lens = projectionMatrix(projection,view.handedness==="right"?-1:1,offset/stereo.convergence,
       amplitude*Math.sin(phase)/region.width,amplitude*Math.cos(phase)/region.height);
     if (![...eye,...lens].every(Number.isFinite)) throw new RangeError("Camera transform overflow");
-    frames.push({id, cameraId:binding.cameraId,targetId:binding.targetId,viewport:region,
+    frames.push({id, cameraId:binding.cameraId,targetId:binding.targetId,viewport:region,layer:layout==="array" ? i : 0,
       view:eye,projection:lens,reprojection:reset || history.mode==="none" ? null : structuredClone(history)});
   }
   return frames;

@@ -114,3 +114,7 @@ for (const [name,bad] of [["DepthState",{func:"bad"}],["StencilState",{reference
   light.steps[1].bind={args:{value:[{}]}};
   assert.equal(sequence.lint(light).ok,false);
 }
+
+calls.length = 0;
+await assert.rejects(r.executeRenderGraph(graph,{...backend,allocate:()=>42}),/Aliased attachment/);
+assert.deepEqual(calls,["-42"]);

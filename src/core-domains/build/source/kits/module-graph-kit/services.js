@@ -5,6 +5,14 @@ import { isBuiltin } from 'node:module';
 
 import { contentIntegrity, posixPath, stableJson } from "../../../contracts.js";
 
+export const nativeSolvers = Object.freeze({
+  "nexusengine/domains/physics/solver/restitution-solver":"restitutionSolver",
+  "nexusengine/domains/physics/solver/constraint-solver":"constraintSolver",
+  "nexusengine/domains/physics/solver/contact-resolution":"contactResolution",
+  "nexusengine/domains/physics/solver/impulse-solver":"impulseSolver",
+  "nexusengine/domains/physics/solver/fixed-step-solver":"advanceSpherePair"
+});
+
 const RESOLUTION_SUFFIXES = Object.freeze([
   "", ".js", ".mjs", ".cjs", ".ts", ".mts", ".cts", ".jsx", ".tsx", ".json",
   "/index.js", "/index.mjs", "/index.ts", "/index.tsx"
@@ -64,6 +72,9 @@ export function createModuleGraphService() {
           const resolved = await resolveRelative(projectSource.root, modulePath, record.specifier);
           imports.push({ ...record, resolved, external: false });
           if (!resolved || !projectSource.files.some(file => file.path === resolved)) missing.push({ from: modulePath, specifier: record.specifier });
+        } else if (parsed.record.explicitBuildMode === "native" &&
+                   Object.hasOwn(nativeSolvers,record.specifier)) {
+          imports.push({ ...record, resolved: null, external: false, core: true });
         } else {
           const packageId = packageName(record.specifier);
           const builtin = isBuiltin(record.specifier);

@@ -6,7 +6,8 @@ export function xrRenderDevice({id:key,views,formats},format) {
   return {id:id(key),views:count(views,1),format};
 }
 export function xrView(view) {
-  const viewport=vector(view.viewport,4);
+  const v=view.viewport;
+  const viewport=vector(v?.width===undefined ? v : [v.x,v.y,v.width,v.height],4);
   viewport.forEach((v,i)=>count(v,i<2?0:1));
   return {...cameraRenderBridge(view),viewport,layer:count(view.layer)};
 }
@@ -34,10 +35,30 @@ export function xrMultiview(views,device) {
   check(views.length===count(device.views,1),"Missing XR view");
   distinct(views.map(v=>v.id));
   const result=views.map(xrView);
-  distinct(result.map(v=>JSON.stringify([v.layer,v.viewport])));
+  for(let i=0;i<result.length;i++) {
+    const [x,y,w,h]=result[i].viewport;
+    for(let j=0;j<i;j++) {
+      const [a,b,u,v]=result[j].viewport;
+      check(result[i].layer!==result[j].layer || x>=a+u || a>=x+w || y>=b+v || b>=y+h,
+        "Overlapping XR views on the same layer");
+    }
+  }
   return result;
 }
 export function xrCompositor(device,views,images,index,displayTime) {
   check(images[count(index)]==="ready","Image not ready");
   return copy({device:id(device.id),index,displayTime:scalar(displayTime,0),views:xrMultiview(views,device)});
+}
+
+export function createFrameSubmission({frame, displayTime, blendMode = "opaque", views} = {}) {
+  check(Array.isArray(views) && views.length === 2, "Stereo submission requires exactly two views");
+  check(["opaque", "additive", "alpha-blend"].includes(blendMode), "Invalid XR blend mode");
+  return Object.freeze({
+    schema: "nexusengine.openxr-frame-submission/1",
+    frame: count(frame), displayTime: scalar(displayTime, 0), blendMode,
+    views: Object.freeze(Array.from(views, ({pose, fov, swapchainImage}, index) => {
+      check(pose && typeof pose === "object" && fov && typeof fov === "object", "Missing XR pose or field of view");
+      return Object.freeze({index, pose: copy(pose), fov: copy(fov), swapchainImage: count(swapchainImage)});
+    }))
+  });
 }

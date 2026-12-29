@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1389,
+    "manifestOwnedInternalModules": 1423,
     "manifestProvenPublicAtoms": 648,
     "optionalProviderModules": 74,
     "rootContractModules": 34,
-    "sourceModules": 2145,
+    "sourceModules": 2179,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -8937,6 +8937,24 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
+      "path": "src/core-domains/build/analysis/kits/javascript-ast-kit/frame.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "frameSurface"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
       "path": "src/core-domains/build/analysis/kits/javascript-ast-kit/functions.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -9008,6 +9026,24 @@
       "proof": null,
       "publicExports": [
         "kitManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/analysis/kits/javascript-ast-kit/native-body.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "parseNativeBody"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -10200,7 +10236,102 @@
       "publicExports": [
         "NEXUS_BUILD_ABI_VERSION",
         "bindCalculations",
-        "createRuntimeAbiService"
+        "createRuntimeAbiService",
+        "frameContract"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/application-async.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createApplicationAsync"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/application-patterns.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createApplicationPatterns"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/application-statements.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "applicationFlow",
+        "createApplicationStatements",
+        "scopeCreatesCapture"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/application.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "lowerApplication",
+        "lowerApplicationBundle"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/checked.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "checkedFunctions",
+        "checkedRuntime"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -10233,6 +10364,25 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/frame.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "frameFunctions",
+        "lowerFrames"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/functions.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -10240,6 +10390,25 @@
         "emitFunctions",
         "rustExpression",
         "symbolFor"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/identifiers.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "rustIdentifier",
+        "rustString"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -10279,7 +10448,10 @@
         ],
         "references": [
           "src/core-domains/build/tests/full-build-loop.mjs",
-          "src/core-domains/build/tests/native-lowering.mjs"
+          "src/core-domains/build/tests/native-lowering.mjs",
+          "tests/native-application-frontend.mjs",
+          "tests/native-application-modules.mjs",
+          "tests/native-application-values.mjs"
         ],
         "status": "proven"
       },
@@ -10305,6 +10477,403 @@
       "proof": null,
       "publicExports": [
         "kitManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-array-advanced.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeArrayAdvancedRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-arrays.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeArrayRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-bigints.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeBigIntRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-buffers.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeBufferRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-clone.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeCloneRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-collections.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeCollections"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-date.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeDateRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-error-library.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeErrorLibrary"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-errors.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeErrorRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-faults.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeFaultProvider",
+        "nativeFaultValues"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-json.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeJsonRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-library-manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeLibraryManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-map-set.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeMapSetRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-number-radix.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeNumberRadixRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-numbers.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeNumberRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-objects.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeObjectRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-promises.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativePromiseRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-regex.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeRegexRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-standard.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeStandardRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-strings.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeStringRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-url.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeUrlRuntime"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-values.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeValueRuntime"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -10571,7 +11140,8 @@
         ],
         "references": [
           "src/core-domains/build/tests/domain-tree.mjs",
-          "src/core-domains/build/tests/full-build-loop.mjs"
+          "src/core-domains/build/tests/full-build-loop.mjs",
+          "tests/native-application-modules.mjs"
         ],
         "status": "proven"
       },
@@ -10703,6 +11273,24 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/ir/kits/kit-ir-kit/application.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createApplicationKitIr"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/ir/kit-ir"
@@ -10737,7 +11325,8 @@
         ],
         "references": [
           "src/core-domains/build/tests/domain-tree.mjs",
-          "src/core-domains/build/tests/full-build-loop.mjs"
+          "src/core-domains/build/tests/full-build-loop.mjs",
+          "tests/native-application-frontend.mjs"
         ],
         "status": "proven"
       },
@@ -11936,7 +12525,8 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "createModuleGraphService"
+        "createModuleGraphService",
+        "nativeSolvers"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -12289,6 +12879,25 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/device-profiles.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "androidXrDeviceProfiles",
+        "linuxArm64DeviceProfiles"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/target/android-xr/android-xr-target"
@@ -12584,6 +13193,26 @@
       "reviewStatus": "manifest-owned-internal"
     },
     {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/target/kits/target-registry-kit/device-profiles.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "defineBuildDeviceProfile",
+        "matchBuildDeviceProfile",
+        "resolveBuildDeviceProfiles"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
       "atomic": true,
       "currentConsumers": [
         "./domains/build/target/target-registry"
@@ -12661,6 +13290,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "*",
         "binding",
         "browserBindings",
         "createTargetRegistryService",
@@ -17481,6 +18111,7 @@
       "publicExports": [
         "createAssistanceTargetKit",
         "createEnvironmentalAffordanceKit",
+        "createInputActionEvent",
         "createInputKit",
         "createInteractionKit",
         "createOccupantRequestAdapterKit",
@@ -17612,7 +18243,7 @@
         "*",
         "createInputKit"
       ],
-      "responsibility": "Normalize semantic input actions, axes, contexts, and bindings.",
+      "responsibility": "Register action sets and normalize semantic input actions, axes, contexts, and bindings.",
       "reviewStatus": "manifest-proven-public-atom"
     },
     {
@@ -33388,6 +34019,7 @@
         "status": "proven"
       },
       "publicExports": [
+        "constraintSolver",
         "createConstraintSolverKit"
       ],
       "responsibility": "Project distance, scalar and coupled pair constraints with break measurements.",
@@ -33435,6 +34067,7 @@
         "status": "proven"
       },
       "publicExports": [
+        "contactResolution",
         "createContactResolutionKit"
       ],
       "responsibility": "Resolve normal and friction impulses between two bodies.",
@@ -33482,6 +34115,7 @@
         "status": "proven"
       },
       "publicExports": [
+        "advanceSpherePair",
         "createFixedStepSolverKit"
       ],
       "responsibility": "Integrate fixed steps and solve coupled contact and joint islands.",
@@ -33576,7 +34210,8 @@
         "status": "proven"
       },
       "publicExports": [
-        "createImpulseSolverKit"
+        "createImpulseSolverKit",
+        "impulseSolver"
       ],
       "responsibility": "Apply equal and opposite linear impulses.",
       "reviewStatus": "manifest-proven-public-atom"
@@ -33717,7 +34352,8 @@
         "status": "proven"
       },
       "publicExports": [
-        "createRestitutionSolverKit"
+        "createRestitutionSolverKit",
+        "restitutionSolver"
       ],
       "responsibility": "Evaluate restitution above a closing speed threshold.",
       "reviewStatus": "manifest-proven-public-atom"
@@ -50219,7 +50855,7 @@
       "publicExports": [
         "createXrCompositorKit"
       ],
-      "responsibility": "Evaluate xr compositor for portable XR frame and swapchain contracts.",
+      "responsibility": "Validate stereo frame submissions and compose ready XR swapchain images.",
       "reviewStatus": "manifest-proven-public-atom"
     },
     {
@@ -50499,6 +51135,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "createFrameSubmission",
         "xrCompositor",
         "xrFoveation",
         "xrFrameTiming",
@@ -59025,6 +59662,7 @@
       "publicExports": [
         "createXRPlacement",
         "createXRSession",
+        "createXRSessionState",
         "environmentOccludes",
         "startWebXR"
       ],
@@ -59636,7 +60274,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36",
+  "registrySha256": "cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

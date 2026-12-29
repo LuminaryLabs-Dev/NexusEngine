@@ -23,7 +23,7 @@ export function createProductionStorage(root, { maxCacheBytes = 2 * 1024 * 1024,
   // History often references the same immutable mesh as the live Project.
   // Reuse that object while it remains live, without retaining its geometry or
   // skipping the on-disk integrity check. Mutable values are never shared.
-  const contentRefs=new Map(),verifiedFrozen=new WeakSet();
+  const contentRefs=new Map(),verifiedFrozen=new WeakSet(),contentKeys=new WeakMap();
   function deeplyFrozen(value){
     if(!value||typeof value!=='object')return true;
     if(verifiedFrozen.has(value))return true;
@@ -32,12 +32,17 @@ export function createProductionStorage(root, { maxCacheBytes = 2 * 1024 * 1024,
     verifiedFrozen.add(value);return true;
   }
   function putRaw(value) { const bytes=JSON.stringify(value), key=hash(bytes),file=objectFile(key); if(!existsSync(file))atomic(file,bytes);else if(hash(readFileSync(file))!==key)throw Error('Stored object integrity mismatch.'); return key; }
-  function putContent(value){const key=putRaw(value);if(deeplyFrozen(value)){contentRefs.delete(key);contentRefs.set(key,new WeakRef(value));while(contentRefs.size>1024)contentRefs.delete(contentRefs.keys().next().value);}return key;}
+  function putContent(value){
+    // Immutable live content already has an exact content address. Reuse it,
+    // but still verify its stored bytes on every publication and readback.
+    const known=contentKeys.get(value);
+    if(known){if(hash(readFileSync(objectFile(known)))!==known)throw Error('Stored object integrity mismatch.');return known;}
+    const key=putRaw(value);if(deeplyFrozen(value)){contentKeys.set(value,key);contentRefs.delete(key);contentRefs.set(key,new WeakRef(value));while(contentRefs.size>1024)contentRefs.delete(contentRefs.keys().next().value);}return key;}
   function getRaw(key,memo) {
     const bytes=readFileSync(objectFile(key));if(hash(bytes)!==key)throw Error('Stored object integrity mismatch.');
     if(!memo)return JSON.parse(bytes);
     const live=memo.get(key)??contentRefs.get(key)?.deref();if(live){memo.set(key,live);return live;}
-    const value=freeze(JSON.parse(bytes));memo.set(key,value);contentRefs.set(key,new WeakRef(value));
+    const value=freeze(JSON.parse(bytes));memo.set(key,value);contentRefs.set(key,new WeakRef(value));if(deeplyFrozen(value))contentKeys.set(value,key);
     while(contentRefs.size>1024)contentRefs.delete(contentRefs.keys().next().value);
     return value;
   }

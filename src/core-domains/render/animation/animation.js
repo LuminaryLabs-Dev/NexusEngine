@@ -1,3 +1,4 @@
+import { distinct } from "../execution-values.js";
 import { skinningBuffer, morphTarget } from "../geometry/geometry.js";
 import { transformProduct, components } from "../geometry/transforms.js";
 
@@ -48,7 +49,7 @@ export function blendRender(a,b,t) {
   return components(Array.from(a,(v,i)=>v*(1-t)+b[i]*t),3);
 }
 export function animationCulling(visibleViews) {
-  if (!Array.isArray(visibleViews)) throw new TypeError("Expected visible view IDs");
+  distinct(visibleViews);
   return {updatePose:visibleViews.length>0,upload:visibleViews.length>0};
 }
 export function animationRenderState({time,visibleViews,positions,targets,world,inverseBind,joints,weights}) {

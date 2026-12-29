@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.8`<br>
-Core registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36`<br>
-Guide content SHA-256: `79a6d195021ea41fbc9fbafe516362a79abc60b394f92c3c100dd78dcace14ee`
+Core registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51`<br>
+Guide content SHA-256: `f1f616b9dd6ed933504c9e002a89f4dd661a2f91fcccb939db7b6b6fcce60433`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -555,7 +555,7 @@ system with a minimal client; it does not claim Blender feature parity.
 | Root / Project | Contract, schema registration, documents, discovery, transactions, previews, receipts, history, snapshots, recovery | One Project writer; portable source only |
 | `workspace` | Open document references, active document, named view references, mode and tool; open/close/set/delete | Closing a view never deletes its source; no new root Workspace domain |
 | `editing` | Vertex/edge/face selection; assembly-instance selection; add/remove/toggle, expand/contract, connected, quad loops/rings | Selected elements and objects must remain valid after a transaction |
-| `mesh` | Box, plane/grid, circle/disc, cylinder/cone, sphere, torus, loft, branch plate, translation, quaternion rotation, scale, pivot, coordinate frame, proportional falloff | 100,000 vertices / 200,000 faces; finite coordinates within ±1e12; Y-up source |
+| `mesh` | Box, plane/grid, circle/disc, cylinder/cone, sphere, torus, loft, branch plate, translation, quaternion rotation, scale, pivot, coordinate frame, proportional falloff | 200,000 vertices / 300,000 faces; finite coordinates within ±1e12; Y-up source |
 | `mesh` topology | Delete, extract, duplicate, split, triangulate, explicit weld, fill, extrude, inset, edge subdivision, bridge, loop cut, knife chord, dissolve, convex bevel | Details below; attribute preservation or explicit rejection |
 | `curve` | Polyline/cubic Bézier points, adaptive evaluation, parallel-transport tube sweep, caps and closed sweeps | Up to 10,000 controls / 100,000 evaluated samples; 180-degree cusps reject |
 | `modifier` | Ordered enabled stacks; mirror, array, Catmull–Clark subdivision, solidify, smooth, shrinkwrap, twist/taper/bend, Boolean, decimation, remesh; reorder/remove/apply | Evaluated output is separate until an atomic Apply |
@@ -783,6 +783,12 @@ contract proof, rendered output and measured workload limits. Batch checks at
 establish throughput or quality at hundreds of thousands of scenes. Multiple
 users, distributed asset services, larger meshes, 8K images, full Blender workspaces
 and production-scale deployment require additional measured profiles.
+
+Triangle pairs can become quads through existing `mesh.topology` dissolve. Supply
+1–256 distinct interior edges with non-overlapping face pairs. The operation keeps
+vertices fixed and rejects incompatible corner/face attributes or marked seams.
+Use existing loop-cut, knife and selection transforms on the result; conversion
+alone does not reduce rendered triangles or guarantee a good surface layout.
 
 ---
 
@@ -1373,11 +1379,14 @@ pass semantic parity before native lowering can be accepted.
 - `pcvr` shares the same OpenXR contracts, then adds Windows x64 host,
   generated-runtime linking, PE packaging, and no-runtime validation.
 
-Native planning is not native proof. Supported numeric Kit IR lowers into
-deterministic Rust; other whole Kits may use the QuickJS-NG sandbox only when
-their requested capabilities are supported. OpenXR and QuickJS-NG source comes
-from exact commits with verified archive SHA-256 values. A native target is
-`package-proven` only after its target compiler and package validator succeed.
+Android XR and PCVR require a native frame entry. Build lowers supported
+numeric functions, frame updates and lifecycle callbacks to Rust. Both
+targets reject interpreted gameplay. See the `src/core-domains/xr/INTEGRATION.md`
+for supported inputs, resource limits and Core Physics operations.
+
+OpenXR source is pinned to an exact commit and verified by archive SHA-256.
+A native target is `package-proven` only after its target compiler and package
+validator succeed.
 The release requires Linux Android XR and Windows PCVR package jobs; runtime and
 headset execution remain separate `hardware: false` evidence.
 Every Web artifact also contains `nexusengine-build-diagnostics.json` with its
@@ -1657,7 +1666,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36`
+Registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1905,7 +1914,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 - `n:world:generation`: Own deterministic generic region, connector, point, graph, and walkability generation.
 - `n:world:terrain`: Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence.
 - `n:world:water-surface`: Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries.
-- `n:xr`: Normalize tracked player state and device samples for optional immersive and flat applications.
+- `n:xr`: Own portable XR session transitions and frame timing. Normalize tracked player state and device samples for optional immersive and flat applications.
 - `n:xr:rig`: Track poses and movement, and deliver normalized input to Interaction.
 - `n:xr:hand-input-adapter`: Normalize desktop, gamepad, touch and simulated input.
 - `n:xr:webxr-hand-adapter-dsk`: Sample WebXR controllers, joints and haptic requests.
@@ -1917,7 +1926,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 
 # Core Dependency Table
 
-Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36`
+Registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -2181,7 +2190,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36`
+Registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51`
 
 ## Domains
 
@@ -2433,7 +2442,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `n:world:generation` | `n:world` | Own deterministic generic region, connector, point, graph, and walkability generation. | stable-candidate |
 | `n:world:terrain` | `n:world` | Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence. | stable-candidate |
 | `n:world:water-surface` | `n:world` | Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries. | stable-candidate |
-| `n:xr` | - | Normalize tracked player state and device samples for optional immersive and flat applications. | stable-candidate |
+| `n:xr` | - | Own portable XR session transitions and frame timing. Normalize tracked player state and device samples for optional immersive and flat applications. | stable-candidate |
 | `n:xr:rig` | `n:xr` | Track poses and movement, and deliver normalized input to Interaction. | stable-candidate |
 | `n:xr:hand-input-adapter` | `n:xr` | Normalize desktop, gamepad, touch and simulated input. | stable-candidate |
 | `n:xr:webxr-hand-adapter-dsk` | `n:xr` | Sample WebXR controllers, joints and haptic requests. | stable-candidate |
@@ -2576,7 +2585,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `inference-contract-kit` | `n:inference` | `nexusengine/domains/inference/contract` | Validate neutral inference request and result envelopes. |
 | `inference-provider-pool-kit` | `n:inference:provider` | `nexusengine/domains/inference/provider` | Register inference endpoints and reserve bounded instance capacity. |
 | `interaction-kit` | `n:interaction` | `nexusengine/domains/interaction/runtime` | Manage interaction targets, affordances, activation, and results. |
-| `input-contract-kit` | `n:interaction:input` | `nexusengine/domains/interaction/input` | Normalize semantic input actions, axes, contexts, and bindings. |
+| `input-contract-kit` | `n:interaction:input` | `nexusengine/domains/interaction/input` | Register action sets and normalize semantic input actions, axes, contexts, and bindings. |
 | `assistance-target-kit` | `n:interaction:assistance-target` | `nexusengine/domains/interaction/assistance-target` | Own assistance target urgency, attachment, terminal completion, loss, and deterministic selection. |
 | `environmental-affordance-kit` | `n:interaction:environmental-affordance` | `nexusengine/domains/interaction/environmental-affordance` | Own read-only affordance proximity queries and exact-once activation progress. |
 | `request-queue-kit` | `n:interaction:request:queue` | `nexusengine/domains/interaction/request/queue` | Own deterministic queued requests, patience, fulfillment, expiry, and portable effect descriptors. |
@@ -2991,7 +3000,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `xr-view-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-view` | Evaluate xr view for portable XR frame and swapchain contracts. |
 | `xr-swapchain-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-swapchain` | Evaluate xr swapchain for portable XR frame and swapchain contracts. |
 | `xr-frame-timing-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-frame-timing` | Evaluate xr frame timing for portable XR frame and swapchain contracts. |
-| `xr-compositor-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-compositor` | Evaluate xr compositor for portable XR frame and swapchain contracts. |
+| `xr-compositor-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-compositor` | Validate stereo frame submissions and compose ready XR swapchain images. |
 | `xr-foveation-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-foveation` | Evaluate xr foveation for portable XR frame and swapchain contracts. |
 | `xr-multiview-kit` | `n:render:xr` | `nexusengine/domains/render/xr/xr-multiview` | Evaluate xr multiview for portable XR frame and swapchain contracts. |
 | `render-visibility-query-kit` | `n:render:visibility` | `nexusengine/domains/render/visibility/render-visibility-query` | Union visible views for a bounded scene instance. |
@@ -3100,11 +3109,11 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6d36`
+Registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51`
 
-- Source modules: 2145
+- Source modules: 2179
 - Manifest-proven public atoms: 648
-- Manifest-owned internal modules: 1389
+- Manifest-owned internal modules: 1423
 - Root contract modules: 34
 - Optional provider modules: 74
 - Unreviewed modules: 0
@@ -3490,9 +3499,11 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/analysis/kits/javascript-ast-kit/frame.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/functions.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/analysis/kits/javascript-ast-kit/native-body.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/type-analysis-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/type-analysis-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -3539,10 +3550,39 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `src/core-domains/build/compile/kits/runtime-abi-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/compile/kits/runtime-abi-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/runtime-abi-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/application-async.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/application-patterns.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/application-statements.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/application.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/checked.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/document.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/frame.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/functions.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/identifiers.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-array-advanced.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-arrays.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-bigints.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-buffers.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-clone.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-collections.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-date.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-error-library.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-errors.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-faults.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-json.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-library-manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-map-set.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-number-radix.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-numbers.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-objects.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-promises.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-regex.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-standard.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-strings.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-url.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/compile/kits/rust-lowering-kit/native-values.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/rust-lowering-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/compile/kits/web-module-linker-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/compile/kits/web-module-linker-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -3558,6 +3598,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `src/core-domains/build/ir/kits/ir-validation-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/ir/kits/ir-validation-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/ir/kits/ir-validation-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/ir/kits/kit-ir-kit/application.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/ir/kits/kit-ir-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/ir/kits/kit-ir-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/ir/kits/kit-ir-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -3619,6 +3660,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `src/core-domains/build/subdomain-manifests.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/android-package.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/android-xr/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/android-xr/kits/android-xr-target-kit/device-profiles.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/android-xr/kits/android-xr-target-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/target/android-xr/kits/android-xr-target-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/android-xr/kits/android-xr-target-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -3632,6 +3674,7 @@ Registry SHA-256: `0e201b4af10887c16f3c5499a698ff425bd44a54ec18542179943cdd968d6
 | `src/core-domains/build/target/host-native/kits/host-native-target-kit/viewer.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/subdomain.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/kits/target-registry-kit/device-profiles.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/kits/target-registry-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/target/kits/target-registry-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/kits/target-registry-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |

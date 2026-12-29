@@ -151,8 +151,8 @@ export function normalizeAuthoringMesh(input) {
       "AUTHORING_INVALID_TOPOLOGY",
       "Mesh needs vertices and faces arrays.",
     );
-  requireInteger(value.vertices.length, "vertex count", 0, 100000);
-  requireInteger(value.faces.length, "face count", 0, 200000);
+  requireInteger(value.vertices.length, "vertex count", 0, 200000);
+  requireInteger(value.faces.length, "face count", 0, 300000);
   const vertices = new Map(),
     faces = new Set(),
     corners = new Set(),

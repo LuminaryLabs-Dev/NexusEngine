@@ -257,3 +257,44 @@ test("WebXR stereo frames and loss of focus use one rig update",async()=>{
   await app.end();await app.end();
   assert.equal(ended,1);assert.equal(cancelled,1);
 });
+
+test("XR session, input action sets and stereo submission work without Build", async () => {
+  const {createXRSession} = await import("nexusengine/domains/xr");
+  const {createInputKit} = await import("nexusengine/domains/interaction/input");
+  const {createRenderContractsDomain, createXrCompositorKit} = await import("nexusengine/domains/render");
+  const {n} = createEngine({kits:[createInputKit(), ...createRenderContractsDomain(), createXrCompositorKit()]});
+  assert.equal(n.openxrRuntime, undefined);
+  const session = createXRSession();
+  assert.throws(() => session.beginFrame(10), /running/);
+  assert.throws(() => session.transition("running"), /transition/);
+  for (const state of ["instance-created","session-created","running"]) session.transition(state);
+  assert.throws(() => session.beginFrame(NaN), /timing/);
+  assert.deepEqual(session.beginFrame(10,false), {frame:1,predictedDisplayTime:10,shouldRender:false});
+
+  const set = {id:"hands", actions:[{id:"grab",type:"boolean",subactionPaths:["right","left"]}]};
+  const registered = n.input.registerActionSet(set);
+  const saved = n.input.getSnapshot();
+  registered.actions[0].subactionPaths.pop();
+  n.input.registerActionSet(set);
+  assert.throws(() => n.input.registerActionSet({...set,priority:1}), /conflict/);
+  assert.throws(() => n.input.registerActionSet({...set,actions:[...set.actions,...set.actions]}), /duplicate/);
+  assert.deepEqual(n.input.getSnapshot(), saved);
+  n.input.reset();
+  assert.equal(n.input.getDescriptors("actionSets")?.hands, undefined);
+  n.input.loadSnapshot(saved);
+  assert.deepEqual(n.input.getDescriptors("actionSets").hands.actions[0].subactionPaths, ["left","right"]);
+
+  const {frame,predictedDisplayTime} = session.beginFrame(20);
+  const views = [-.03,.03].map(x => ({pose:{position:[x,0,0],rotation:[0,0,0,1]},fov:[-.7,.7,.7,-.7],swapchainImage:0}));
+  const input = {frame,displayTime:predictedDisplayTime,views};
+  const submission = n.renderXrCompositor.createFrameSubmission(input);
+  assert.equal(submission.frame, 2);
+  assert.deepEqual(submission.views.map(v => v.index), [0,1]);
+  views[0].pose.position[0] = 1;
+  assert.equal(submission.views[0].pose.position[0], -.03);
+  assert.throws(() => n.renderXrCompositor.createFrameSubmission({...input,views:views.slice(1)}), /two views/);
+  views[1].swapchainImage = -1;
+  assert.throws(() => n.renderXrCompositor.createFrameSubmission(input), /count/);
+  for (const state of ["stopping","stopped","idle"]) session.transition(state);
+  assert.deepEqual(session.snapshot(), createXRSession().snapshot());
+});

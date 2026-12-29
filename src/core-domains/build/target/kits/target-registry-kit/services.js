@@ -1,3 +1,5 @@
+import {defineBuildDeviceProfile,resolveBuildDeviceProfiles,matchBuildDeviceProfile} from "./device-profiles.js";
+export * from "./device-profiles.js";
 import {
   BUILD_TARGET_PROVIDER_SCHEMA, contentIntegrity,
   clone,
@@ -36,6 +38,8 @@ export function defineBuildTargetProvider(input = {}) {
 export function createTargetRegistryService(config = {}) {
   if (!Array.isArray(config.providers ?? [])) throw new TypeError("Build target providers must be an explicit array.");
   const providers = new Map();
+  const deviceProfiles=(config.deviceProfiles??[]).map(defineBuildDeviceProfile);
+  if(new Set(deviceProfiles.map(p=>p.id)).size!==deviceProfiles.length)throw new Error("Duplicate device profile id");
 
   function register(input) {
     const provider = defineBuildTargetProvider(input);
@@ -62,6 +66,9 @@ export function createTargetRegistryService(config = {}) {
 
   return Object.freeze({
     register,
+    listDeviceProfiles(){return structuredClone(deviceProfiles);},
+    resolveDeviceProfiles(ids,options){return resolveBuildDeviceProfiles(deviceProfiles,ids,options);},
+    matchDevice:matchBuildDeviceProfile,
     get(id) { return providers.get(String(id)) ?? null; },
     list() { return Object.freeze([...providers.values()].sort((left, right) => left.id.localeCompare(right.id)).map(publicRecord)); },
     reset() {

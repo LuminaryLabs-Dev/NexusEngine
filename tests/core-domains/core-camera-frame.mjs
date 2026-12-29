@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createEngine } from "nexusengine";
-import { createRenderContractsDomain } from "nexusengine/domains/render";
+import { createRenderContractsDomain, xrMultiview } from "nexusengine/domains/render";
 import { createCameraExecutionDomain, buildCameraFrame } from "nexusengine/domains/camera";
 const {n} = createEngine({kits:[...createRenderContractsDomain(),...createCameraExecutionDomain({
   multiview:{initialRecord:{views:["left","right"],layout:"side-by-side"}},
@@ -29,3 +29,8 @@ assert.equal(next[1].viewport.width,500);
 assert.ok(Math.abs(next[0].projection[8]-left.projection[8]+0.004)<1e-12);
 assert.deepEqual(n.renderCameraView.getSnapshot(),before);
 assert.equal(n.renderCameraReprojection.getRecord().mode,"velocity");
+
+assert.deepEqual(xrMultiview([left,right],{views:2}).map(v=>[v.layer,...v.viewport]),
+  [[0,0,0,400,300],[0,400,0,401,300]]);
+n.renderMultiviewCamera.update({operationId:"layers",patch:{layout:"array",viewMask:2}});
+assert.equal(xrMultiview(buildCameraFrame(n),{views:1})[0].layer,1);

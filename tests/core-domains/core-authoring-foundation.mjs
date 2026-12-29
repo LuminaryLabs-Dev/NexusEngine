@@ -226,3 +226,14 @@ assert.equal(fresh.execute(pending).requestId, "after-checkpoint");
  assert.throws(()=>p.preview(request('invalid-node-contract',[{id:'assembly.set',args:{id:'bad-contract',content:{nodes:[{id:'node',name:'Node',translation:[0,0,0]}]}}}])));
  assert.deepEqual(p.listDocuments(),before);
 }
+// Hash acceleration must retain portable SHA-256 bytes at padding boundaries.
+{
+ const {sha256Hex}=await import('../../src/foundation/sha256.js');
+ const {createHash}=await import('node:crypto');
+ for(const length of [0,1,55,56,63,64,65,127,128,1024*1024]){
+  const source=Uint8Array.from({length:length+13},(_,i)=>(73*i+19)%256).subarray(13);
+  assert.equal(sha256Hex(source),createHash('sha256').update(source).digest('hex'));
+ }
+ for(const text of ['abc','Central Park 🌳','中文 terrain'])
+  assert.equal(sha256Hex(text),createHash('sha256').update(text).digest('hex'));
+}

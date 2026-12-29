@@ -13,6 +13,7 @@ export function createFallbackSelectionService(config = {}) {
       return Object.freeze({ mode: "javascript", reason: "web-target-native-module-execution-is-not-required" });
     }
     if (classification.mode === "native") return Object.freeze({ mode: "native", reason: "all-modules-declare-portable-native-ir" });
+    if (["android-xr","pcvr"].includes(target)) return Object.freeze({mode:"unsupported",reason:"xr-native-frame-required"});
     if (classification.mode === "native-adapter") return Object.freeze({ mode: "native-adapter", reason: "target-capability-adapters-resolved" });
     if (profile === "strict-native") return Object.freeze({ mode: "unsupported", reason: "strict-native-rejects-javascript" });
     if (!quickJsAvailable) {

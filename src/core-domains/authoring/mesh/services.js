@@ -14,12 +14,13 @@ import {authoringToolInputSchema} from '../contracts/tool-schema.js';
 
 export function installAuthoringMeshServices(project) {
   const topologyCapabilities = authoringToolInputSchema('mesh.topology',['parameters']).properties.parameters.properties.operation.enum.map(operation => ({
-    id:'mesh.topology#'+operation,version:1,description:'Edit mesh topology using '+operation,
+    id:'mesh.topology#'+operation,version:operation==='dissolve'?2:1,description:'Edit mesh topology using '+operation,
     selector:{path:['parameters','operation'],value:operation},
     limitations:[
       'Uses the native planar-manifold-polygons profile; unsupported attribute remaps reject before commit.',
       ...(operation==='bevel'?['Closed convex polyhedra only; flat chamfer; authored attributes must be absent.']:[]),
       ...(operation==='inset'?['This profile insets one selected face at a time.']:[]),
+      ...(operation==='dissolve'?['1–256 distinct interior edges; face pairs must not overlap; marked edges and differing face/corner attributes reject.']:[]),
       ...(operation==='knife'?['Native knife-chord profile; arbitrary interactive cutting paths are not declared.']:[])
     ],verifierRefs:['tests/core-domains/core-authoring-geometry.mjs']
   }));

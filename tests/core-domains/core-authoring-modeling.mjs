@@ -36,6 +36,29 @@ const shared = [...meshEdges(knife).values()].find((e) => e.uses.length === 2),
   }).mesh;
 assert.equal(dissolved.faces.length, 1);
 assert.equal(dissolved.faces[0].vertices.length, 4);
+// Batch conversion reuses dissolve; attributes and one Project transaction remain authoritative.
+const grid = createAuthoringPrimitive({type:'grid',widthSegments:2,depthSegments:1});
+const triangles = editAuthoringTopology(grid,{operation:'triangulate',faces:grid.faces.map(f=>f.id)}).mesh;
+const diagonals=[...meshEdges(triangles).values()].filter(e=>e.uses.length===2 && Math.abs(triangles.vertices.find(v=>v.id===e.a).position[0]-triangles.vertices.find(v=>v.id===e.b).position[0])>0 && Math.abs(triangles.vertices.find(v=>v.id===e.a).position[2]-triangles.vertices.find(v=>v.id===e.b).position[2])>0).map(e=>e.id);
+assert.equal(diagonals.length,2);
+const batch=editAuthoringTopology(triangles,{operation:'dissolve',edges:diagonals}).mesh;
+assert.equal(batch.faces.length,2);assert.ok(batch.faces.every(f=>f.vertices.length===4));
+assert.deepEqual(batch.vertices,triangles.vertices);
+assert.throws(()=>editAuthoringTopology(triangles,{operation:'dissolve',edges:[diagonals[0],diagonals[0]]}));
+assert.throws(()=>editAuthoringTopology(triangles,{operation:'dissolve',edges:[...meshEdges(triangles).values()].filter(e=>e.uses.length===2).map(e=>e.id)}),/overlap/);
+const marked=structuredClone(triangles);marked.attributes.push({id:'seam',domain:'edge',arity:1,values:{[diagonals[1]]:[1]}});
+const preserved=JSON.stringify(marked);assert.throws(()=>editAuthoringTopology(marked,{operation:'dissolve',edges:diagonals}),/seam/);assert.equal(JSON.stringify(marked),preserved);
+const batchFixture=authoringFixture();
+batchFixture.command('mesh.create',{id:'batch',mesh:triangles});
+const bp=batchFixture.project,beforeBatch=bp.getDocument('batch');
+const batchRequest={requestId:'batch-quads',epoch:bp.context().epoch,operations:[{id:'mesh.topology',args:{id:'batch',expectedRevision:beforeBatch.revision,parameters:{operation:'dissolve',edges:diagonals}}}]};
+assert.equal(bp.preview(batchRequest).documents[0].content.faces.length,2);
+assert.equal(bp.getDocument('batch').hash,beforeBatch.hash);
+const batchReceipt=bp.execute(batchRequest);assert.deepEqual(bp.execute(batchRequest),batchReceipt);
+bp.undo({requestId:'undo-batch',epoch:bp.context().epoch});assert.equal(bp.getDocument('batch').hash,beforeBatch.hash);
+bp.redo({requestId:'redo-batch',epoch:bp.context().epoch});assert.equal(bp.getDocument('batch').content.faces.length,2);
+const invalidFixture=authoringFixture();invalidFixture.command('mesh.create',{id:'marked',mesh:marked});
+invalidFixture.unchanged(()=>invalidFixture.edit('mesh.topology',{id:'marked',parameters:{operation:'dissolve',edges:diagonals}}));
 const bevel = editAuthoringTopology(cube, {
   operation: "bevel",
   width: 0.1,

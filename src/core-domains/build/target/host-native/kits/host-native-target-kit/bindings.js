@@ -1,6 +1,21 @@
 import {bindCalculations} from "../../../../compile/kits/runtime-abi-kit/services.js";
 /** One lowering record generates both sides of the numeric synchronous contract. */
 export function nativeBindings(exports) {
+  const checked=exports.some(record=>record.errors==='checked-scalar-v1');
+  const exceptionBridge=checked?`#include <vector>
+extern "C" unsigned nexus_runtime_error_pending();
+extern "C" double nexus_runtime_error_number();
+extern "C" size_t nexus_runtime_error_message_utf16(char16_t*,size_t);
+extern "C" void nexus_runtime_error_clear();
+static bool throw_native_exception(napi_env env) {
+ unsigned kind=nexus_runtime_error_pending(); if(!kind)return false;
+ napi_value error;
+ if(kind==1) { napi_create_double(env,nexus_runtime_error_number(),&error); }
+ else { size_t length=nexus_runtime_error_message_utf16(nullptr,0);std::vector<char16_t> buffer(length?length:1);nexus_runtime_error_message_utf16(buffer.data(),length);napi_value message;napi_create_string_utf16(env,buffer.data(),length,&message);
+ if(kind==2)error=message;else if(kind==4)napi_create_type_error(env,nullptr,message,&error);else if(kind==5)napi_create_range_error(env,nullptr,message,&error);else napi_create_error(env,nullptr,message,&error); }
+ nexus_runtime_error_clear();napi_throw(env,error);return true;
+}
+`:'';
   const declarations = exports
     .map(
       (record) =>
@@ -32,6 +47,7 @@ static napi_value invoke_${index}(napi_env env, napi_callback_info info) {
   napi_create_object(env,&output);
   for(int i=0;i<3;i++){napi_value item; napi_create_double(env,xyz[i],&item); napi_set_named_property(env,output,i==0?"x":i==1?"y":"z",item);}`:
   `double value = ${record.symbol}(${record.parameters.map((_, i) => `values[${i}]`).join(",")});
+  ${record.errors==='checked-scalar-v1'?'if(throw_native_exception(env))return nullptr;':''}
   napi_create_double(env,value,&output);`}
   return output;
 }`,
@@ -43,7 +59,7 @@ static napi_value invoke_${index}(napi_env env, napi_callback_info info) {
         `{ napi_value fn; napi_create_function(env,${JSON.stringify(record.symbol)},NAPI_AUTO_LENGTH,invoke_${index},nullptr,&fn); napi_set_named_property(env,exports,${JSON.stringify(record.symbol)},fn); }`,
     )
     .join("\n");
-  return `#include <node_api.h>\n${declarations}\n${callbacks}\nNAPI_MODULE_INIT() { ${registrations} return exports; }\n`;
+  return `#include <node_api.h>\n${exceptionBridge}\n${declarations}\n${callbacks}\nNAPI_MODULE_INIT() { ${registrations} return exports; }\n`;
 }
 
 export function moduleFacade(modulePath, exports, addonRelative, original) {

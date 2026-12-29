@@ -48,7 +48,9 @@ export async function inspectAuthoringAsset({ engine, assemblyId, destination, t
     const page = await browser.newPage({viewport:{width:1200,height:800},deviceScaleFactor:1});
     page.on('pageerror',e=>consoleErrors.push(e.message));page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text());});
     await page.route('**/*',route=>{const url=route.request().url();network.push(url);return url.startsWith(origin+'/')?route.continue():route.abort();});
-    await page.goto(origin);await page.waitForFunction(()=>window.inspectionReady===true,null,{timeout:20000});
+    await page.goto(origin);
+    try { await page.waitForFunction(()=>window.inspectionReady===true,null,{timeout:20000}); }
+    catch(error) { throw new Error('Visual inspection startup failed: '+(consoleErrors.join('; ')||error.message),{cause:error}); }
     await mkdir(destination,{recursive:true});
     const directory = await mkdtemp(path.join(destination,'inspection-'));
     const capturedCamera=await page.evaluate(()=>window.inspectionCamera);

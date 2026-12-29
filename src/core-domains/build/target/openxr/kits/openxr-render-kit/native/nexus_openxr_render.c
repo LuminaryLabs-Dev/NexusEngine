@@ -7,8 +7,13 @@ int nexus_openxr_render_contract_validate(void) {
 }
 
 XrResult nexus_openxr_create_stereo_swapchains(NexusOpenXrCore *core, NexusOpenXrFrame *frame, int64_t format, uint32_t width, uint32_t height) {
+    if (!core || !frame || !width || !height) return XR_ERROR_VALIDATION_FAILURE;
+    if (frame->swapchains[0] || frame->swapchains[1]) return XR_ERROR_CALL_ORDER_INVALID;
+    PFN_xrDestroySwapchain destroy_swapchain = NULL;
     PFN_xrCreateSwapchain create_swapchain = NULL;
     XrResult result = nexus_openxr_proc(core->instance, "xrCreateSwapchain", (PFN_xrVoidFunction *)&create_swapchain);
+    if (XR_FAILED(result)) return result;
+    result = nexus_openxr_proc(core->instance, "xrDestroySwapchain", (PFN_xrVoidFunction *)&destroy_swapchain);
     if (XR_FAILED(result)) return result;
     XrSwapchainCreateInfo info = { XR_TYPE_SWAPCHAIN_CREATE_INFO };
     info.usageFlags = XR_SWAPCHAIN_USAGE_COLOR_ATTACHMENT_BIT | XR_SWAPCHAIN_USAGE_SAMPLED_BIT;
@@ -20,8 +25,17 @@ XrResult nexus_openxr_create_stereo_swapchains(NexusOpenXrCore *core, NexusOpenX
     info.arraySize = 1;
     info.mipCount = 1;
     for (uint32_t eye = 0; eye < 2; eye++) {
-        result = create_swapchain(core->session, &info, &frame->swapchains[eye]);
-        if (XR_FAILED(result)) return result;
+        XrSwapchain chain = XR_NULL_HANDLE;
+        result = create_swapchain(core->session, &info, &chain);
+        if (XR_FAILED(result)) {
+            if (eye == 1) {
+                XrResult cleanup = destroy_swapchain(frame->swapchains[0]);
+                if (XR_FAILED(cleanup)) return cleanup;
+                frame->swapchains[0] = XR_NULL_HANDLE;
+            }
+            return result;
+        }
+        frame->swapchains[eye] = chain;
     }
     return XR_SUCCESS;
 }
@@ -39,8 +53,9 @@ XrResult nexus_openxr_begin_frame(NexusOpenXrCore *core, NexusOpenXrFrame *frame
     result = wait_frame(core->session, &wait_info, &frame->state);
     if (XR_FAILED(result)) return result;
     XrFrameBeginInfo begin_info = { XR_TYPE_FRAME_BEGIN_INFO };
-    core->frame_index++;
-    return begin_frame(core->session, &begin_info);
+    result = begin_frame(core->session, &begin_info);
+    if (XR_SUCCEEDED(result)) core->frame_index++;
+    return result;
 }
 
 XrResult nexus_openxr_locate_views(NexusOpenXrCore *core, NexusOpenXrFrame *frame) {

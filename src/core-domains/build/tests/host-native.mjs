@@ -64,6 +64,7 @@ for (const [text, expected] of [
   ["const document={value:1}; console.log(document.value);", []],
   ['document.createElement("canvas");', ["browser:document"]],
   ["function read(window) { return window.value; }", []],
+  ["toString(); valueOf(); constructor; __proto__;", []],
 ]) {
   const parsed = build.services.javascriptAst.parse({
     path: "scope-probe.mjs",

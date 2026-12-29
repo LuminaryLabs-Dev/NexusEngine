@@ -96,11 +96,14 @@ pass semantic parity before native lowering can be accepted.
 - `pcvr` shares the same OpenXR contracts, then adds Windows x64 host,
   generated-runtime linking, PE packaging, and no-runtime validation.
 
-Native planning is not native proof. Supported numeric Kit IR lowers into
-deterministic Rust; other whole Kits may use the QuickJS-NG sandbox only when
-their requested capabilities are supported. OpenXR and QuickJS-NG source comes
-from exact commits with verified archive SHA-256 values. A native target is
-`package-proven` only after its target compiler and package validator succeed.
+Android XR and PCVR require a native frame entry. Build lowers supported
+numeric functions, frame updates and lifecycle callbacks to Rust. Both
+targets reject interpreted gameplay. See the `src/core-domains/xr/INTEGRATION.md`
+for supported inputs, resource limits and Core Physics operations.
+
+OpenXR source is pinned to an exact commit and verified by archive SHA-256.
+A native target is `package-proven` only after its target compiler and package
+validator succeed.
 The release requires Linux Android XR and Windows PCVR package jobs; runtime and
 headset execution remain separate `hardware: false` evidence.
 Every Web artifact also contains `nexusengine-build-diagnostics.json` with its

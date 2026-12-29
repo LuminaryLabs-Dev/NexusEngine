@@ -48,7 +48,7 @@ export function createEffectAnalysisService() {
     }
     function visit(node) {
       if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteralLike(node.moduleSpecifier) && isBuiltin(node.moduleSpecifier.text)) capability(node,`node:${node.moduleSpecifier.text.replace(/^node:/,'')}`);
-      if (ts.isIdentifier(node) && isReferenceIdentifier(node) && GLOBAL_EFFECTS[node.text] && isAmbient(node)) {
+      if (ts.isIdentifier(node) && isReferenceIdentifier(node) && Object.hasOwn(GLOBAL_EFFECTS, node.text) && isAmbient(node)) {
         capability(node,GLOBAL_EFFECTS[node.text]);
       }
       if (ts.isCallExpression(node)) {

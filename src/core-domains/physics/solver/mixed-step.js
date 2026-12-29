@@ -5,7 +5,7 @@ import { jointEffort, projectJointImpulse } from "./joint-row.js";
 import { evaluateNormalizedBreak } from "../constraints/break-evaluation.js";
 import { CONSTRAINT_BREAK_MEASUREMENT_SCHEMA, normalizeConstraintDescriptor, normalizeConstraintRecord } from "../constraints/constraints-contracts.js";
 import {
-  addVector as add, subtractVector as sub, scaleVector as mul, dotVector as dot,
+  addVector as add, subtractVector as sub, dotVector as dot,
   crossVector as cross, rotateVector as rotate, perpendicularVector, normalizeVector
 } from "../detection/detection-math.js";
 

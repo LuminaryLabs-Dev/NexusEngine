@@ -20,6 +20,6 @@ export function vector(value, size) {
   return Array.from(value, x => scalar(x));
 }
 export function distinct(values) {
-  check(Array.isArray(values) && new Set(values.map(id)).size === values.length, "Duplicate identity");
+  check(Array.isArray(values) && new Set(Array.from(values,id)).size === values.length, "Duplicate identity");
   return values;
 }

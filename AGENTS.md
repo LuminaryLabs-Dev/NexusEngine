@@ -1,5 +1,16 @@
 # AGENTS.md
 
+## Working directory and scope
+
+Use one NexusEngine checkout. Select versions with Git branches. Only create
+a temporary worktree when isolation is necessary and record its retirement plan.
+Preserve local work and resolve dependent tools before switching or retiring a checkout.
+
+Expand reusable capabilities, audit what compositions they enable, then narrow
+fixes to the responsible kits. Implement the complete change across source,
+consumers inside the engine, manifests and documentation before running final
+validation. Fix failures and repeat the affected checks against the same candidate.
+
 This file defines how agents must work inside NexusEngine.
 
 ## Mandatory Development Bootstrap

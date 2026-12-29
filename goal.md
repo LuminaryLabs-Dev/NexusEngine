@@ -1,11 +1,19 @@
-# Active goal
+# Nexus Engine 0.0.8
 
-Qualify the Nexus Engine 0.0.7 universal composition cutover on its candidate branch.
-Preserve all public service capabilities and external pins. Keep one Sequence
-executor and one registration and binding contract. Reconcile the engine,
-packaged examples, native measurements, providers, devices and external consumer
-evidence against the same candidate before approval.
+Maintain one working directory on the active Git branch. Preserve previous versions,
+local changes, detached history, dependency snapshots and evidence in recoverable form.
+Keep external projects and their package pins unchanged.
 
-Use the [candidate policy](.agent/versions/0.0.7/qualification-policy.json)
-and [qualification instructions](docs/LOCAL-VALIDATION.md). Historical release
-records remain archived under their original version.
+## Completion
+
+- Consolidate native compilation and device selection in Build.
+- Support independent XR input, native frame resources and shared scene rendering.
+- Preserve geometry, undo, persistence, physics and inspection behavior.
+- Reconcile operation coverage, compare execution paths and qualify a clean
+  package against the same source. Verify restoration before retiring worktrees.
+- Keep Windows packaging, physical headset evidence, release approval and
+  publication separate from local regression.
+
+Follow the [development procedure](.agent/development.md) and
+[local validation guide](docs/LOCAL-VALIDATION.md). Historical results stay
+attached to the candidate where they were measured.

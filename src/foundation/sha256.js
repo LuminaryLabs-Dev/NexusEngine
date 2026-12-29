@@ -14,6 +14,9 @@ const ROUND = Object.freeze([
   0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
 ]);
 
+// Private word table avoids generic frozen-array lookups in the compression loop.
+const ROUND_WORDS = Uint32Array.from(ROUND);
+
 const rotateRight = (value, amount) => (value >>> amount) | (value << (32 - amount));
 
 export function sha256Hex(input) {
@@ -39,11 +42,12 @@ export function sha256Hex(input) {
       words[index] = (words[index - 16] + sigma0 + words[index - 7] + sigma1) >>> 0;
     }
 
-    let [a, b, c, d, e, f, g, h] = hash;
+    let a=hash[0], b=hash[1], c=hash[2], d=hash[3],
+      e=hash[4], f=hash[5], g=hash[6], h=hash[7];
     for (let index = 0; index < 64; index += 1) {
       const sum1 = rotateRight(e, 6) ^ rotateRight(e, 11) ^ rotateRight(e, 25);
       const choice = (e & f) ^ (~e & g);
-      const temp1 = (h + sum1 + choice + ROUND[index] + words[index]) >>> 0;
+      const temp1 = (h + sum1 + choice + ROUND_WORDS[index] + words[index]) >>> 0;
       const sum0 = rotateRight(a, 2) ^ rotateRight(a, 13) ^ rotateRight(a, 22);
       const majority = (a & b) ^ (a & c) ^ (b & c);
       const temp2 = (sum0 + majority) >>> 0;

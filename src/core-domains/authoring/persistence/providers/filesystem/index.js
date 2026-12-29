@@ -5,7 +5,7 @@ export function createFilesystemAuthoringStorageProvider(){return {
   id:'authoring-filesystem-storage/1',version:'1',format:'filesystem',profile:'filesystem-atomic-cas/1',capabilities:{persistent:true,atomic:true},
   async open(target,{signal}={}){
     abort(signal);
-    const fs=await import('node:fs/promises'),path=await import('node:path');
+    const fs=await import('node:fs/promises'),path=await import('node:path'),{createHash}=await import('node:crypto');
     const root=await fs.realpath(target.path);await rejectLinks(fs,path,root,'authoring-project.json');
     const m=JSON.parse(await fs.readFile(path.join(root,'authoring-project.json'),'utf8'));
     if(!Number.isSafeInteger(m.generation)||m.generation<1||!['nexusengine.authoring-package/1','nexusengine.authoring-package/2'].includes(m.schema)||!m.files||typeof m.files!=='object'||Array.isArray(m.files))throw fail('AUTHORING_STORAGE_CORRUPT','Malformed project manifest.');
@@ -24,7 +24,7 @@ export function createFilesystemAuthoringStorageProvider(){return {
       if(!stat.isFile()||stat.size>256*1024*1024)throw fail('AUTHORING_BYTE_BUDGET','Object exceeds the individual read buffer; use a chunked package.');
       const bytes=new Uint8Array(await fs.readFile(full));
       abort(signal);abort(requestSignal);
-      if(digest(bytes)!==m.files[p])throw fail('AUTHORING_STORAGE_CORRUPT',`Corrupt ${p}.`);
+      if('sha256:'+createHash('sha256').update(bytes).digest('hex')!==m.files[p])throw fail('AUTHORING_STORAGE_CORRUPT',`Corrupt ${p}.`);
       return bytes;
     }};
   },

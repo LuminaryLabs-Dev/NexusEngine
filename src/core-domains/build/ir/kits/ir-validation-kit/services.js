@@ -1,6 +1,6 @@
 export function createIrValidationService() {
   function validate(kitIr, executionIr) {
-    const errors = [];
+    const errors = [...(executionIr.linkDiagnostics??[])];
     if (kitIr.schema !== "nexusengine.kit-ir/1") errors.push({ code: "invalid-kit-ir-schema" });
     if (executionIr.schema !== "nexusengine.execution-ir/1") errors.push({ code: "invalid-execution-ir-schema" });
     if (executionIr.sourceKitIrHash !== kitIr.contentHash) errors.push({ code: "ir-lineage-mismatch" });
@@ -32,7 +32,9 @@ export function createIrValidationService() {
     return Object.freeze({ ok: errors.length === 0, errors: Object.freeze(errors) });
   }
 
-  return Object.freeze({ validate });
+  function application(kitIr,executionIr){const errors=[...(kitIr.diagnostics??[])];if(kitIr.schema!=='nexusengine.application-kit-ir/1'||executionIr.schema!=='nexusengine.application-execution-ir/1'||executionIr.sourceKitIrHash!==kitIr.contentHash)errors.push({code:'application-ir-lineage'});if(new Set(executionIr.functions.map(item=>item.id)).size!==executionIr.functions.length)errors.push({code:'application-function-identity'});return Object.freeze({ok:errors.length===0,errors});}
+  function applicationBundle(bundle){const errors=[...bundle.diagnostics];if(bundle.schema!=='nexusengine.application-bundle-ir/1')errors.push({code:'application-bundle-schema'});if(new Set(bundle.modules.map(module=>module.entry)).size!==bundle.modules.length)errors.push({code:'application-module-identity'});return Object.freeze({ok:errors.length===0,errors});}
+  return Object.freeze({ validate,application,applicationBundle });
 }
 
 export default createIrValidationService;

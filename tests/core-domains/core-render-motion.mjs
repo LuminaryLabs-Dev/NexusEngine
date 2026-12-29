@@ -101,3 +101,9 @@ const trace = await r.executeRenderGraph(graph,{
 });
 assert.deepEqual(trace,Object.keys(samples));
 assert.equal(released,1);
+
+assert.throws(()=>visible(item,[eyes[0],eyes[0]]));
+assert.throws(()=>n.renderAnimationCulling.evaluate(["L","L"]));
+assert.throws(()=>n.renderAnimationCulling.evaluate(Array(1)));
+assert.throws(()=>n.renderTerrainRender.evaluate({id:"overflow",columns:2,rows:2,
+  heights:[Number.MAX_VALUE,-Number.MAX_VALUE,0,0]}),/normal overflow/);

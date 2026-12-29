@@ -5313,7 +5313,7 @@
                   ],
                   "type": "object"
                 },
-                "maxItems": 200000,
+                "maxItems": 300000,
                 "minItems": 0,
                 "type": "array"
               },
@@ -5340,7 +5340,7 @@
                   ],
                   "type": "object"
                 },
-                "maxItems": 100000,
+                "maxItems": 200000,
                 "minItems": 0,
                 "type": "array"
               }
@@ -6183,7 +6183,7 @@
                   ],
                   "type": "object"
                 },
-                "maxItems": 200000,
+                "maxItems": 300000,
                 "minItems": 0,
                 "type": "array"
               },
@@ -6210,7 +6210,7 @@
                   ],
                   "type": "object"
                 },
-                "maxItems": 100000,
+                "maxItems": 200000,
                 "minItems": 0,
                 "type": "array"
               }
@@ -6481,7 +6481,8 @@
           "description": "Edit mesh topology using dissolve",
           "id": "mesh.topology#dissolve",
           "limitations": [
-            "Uses the native planar-manifold-polygons profile; unsupported attribute remaps reject before commit."
+            "Uses the native planar-manifold-polygons profile; unsupported attribute remaps reject before commit.",
+            "1–256 distinct interior edges; face pairs must not overlap; marked edges and differing face/corner attributes reject."
           ],
           "selector": {
             "path": [
@@ -6494,7 +6495,7 @@
           "verifierRefs": [
             "tests/core-domains/core-authoring-geometry.mjs"
           ],
-          "version": 1
+          "version": 2
         },
         {
           "description": "Edit mesh topology using loop-cut",
@@ -6978,7 +6979,7 @@
                       "minLength": 1,
                       "type": "string"
                     },
-                    "maxItems": 1,
+                    "maxItems": 256,
                     "minItems": 1,
                     "type": "array",
                     "uniqueItems": true
@@ -12784,7 +12785,7 @@
   ],
   "ledger": {
     "schema": "nexusengine.authoring-capability-ledger/1",
-    "implementationIdentity": "sha256:a9a7a25c7ec7c68e7219dae56175a940508a9394b67fb2102ce68613fd5983b0",
+    "implementationIdentity": "sha256:1c80e67536c4e02c578f10fbff2d064bcc58646ae93f83c37f20287a6e846596",
     "executionAuthority": false,
     "capabilities": [
       {
@@ -13788,7 +13789,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:09856b89b48a1977974b8c46847517ced6b6572fe17f45b84c689b5ee4050031",
+        "contractHash": "sha256:336411d6fa90582cac29081a673afe21bf11155296267e8e9268588fc0eeedfb",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -13872,7 +13873,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:d018bfe8f316781229c829f5103428c4f85cf41d4ea86f96fcff17951444e57e",
+        "contractHash": "sha256:d073f052bba4a7fc669b5f8f338176da491af9118a72376855c0861c3b1491b4",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -13909,7 +13910,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:5487ca2617528e2792bef4feb16412ce3c3210ad3a0174576a41ea359a790627",
+        "contractHash": "sha256:c4e817cc55fed6e1f51fa82c0130d3257307ff702eef63b8dd2fafaf1348c250",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -13945,7 +13946,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:378ab1c8198ff0b05c4e950e49c62d786cd085be73efc56f9ddeca59e150583f",
+        "contractHash": "sha256:257ee293b0147010577272729144bbc6926d875e456535e2400e3f622866e94d",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -13981,7 +13982,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:5c794d28be0064cade395c26c2d2c5e1d16de3b3c7ceb490b2606c0b7e4eb29b",
+        "contractHash": "sha256:6c9a7b2d6bc3ddba67c9e932cc5062e546b077c262c1477ab8236cda9ea79830",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -13995,7 +13996,7 @@
       },
       {
         "id": "mesh.topology#dissolve",
-        "version": 1,
+        "version": 2,
         "description": "Edit mesh topology using dissolve",
         "selector": {
           "path": [
@@ -14006,7 +14007,8 @@
         },
         "support": "declared",
         "limitations": [
-          "Uses the native planar-manifold-polygons profile; unsupported attribute remaps reject before commit."
+          "Uses the native planar-manifold-polygons profile; unsupported attribute remaps reject before commit.",
+          "1–256 distinct interior edges; face pairs must not overlap; marked edges and differing face/corner attributes reject."
         ],
         "verifierRefs": [
           "tests/core-domains/core-authoring-geometry.mjs"
@@ -14017,7 +14019,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:c4091d218dfb7ff7a144b83b540b5bb1c7a8c8b25d30bb35e9167e3eab92cc71",
+        "contractHash": "sha256:71e019f3866db062dfaa29abf61f1d0d905fe1b32e8171b9e5a710f90c823e31",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -14053,7 +14055,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:f9957b91190417380974f319c92f7e233acb0fcac800c191c249cf7a7b34ec9e",
+        "contractHash": "sha256:ad1432e8e7a97d2205c76bda000b22ccdaf5021c4fe74109d4b0648adf29ce69",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -14089,7 +14091,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:984f91bbf925198ee3c8c8b465ac761c367afe48a9eda039c184867f5ef91bdb",
+        "contractHash": "sha256:5d5b556b1bdb9f5c49617da8cb97a148491fc94fbed10a19f8caa8c8d23b2778",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -14125,7 +14127,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:14c283894db1e35ca4a0e2e7908daf3dfe89fb74edc19ceef7a32d597d6f5f14",
+        "contractHash": "sha256:df03ccd9018866c55b505fb186c352c9f9fa9d7fd78bfd142d2fc045291c8f89",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -14161,7 +14163,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:dc5cc9b6f7bdb6000cfe01a8dcc1a45176a41d7ab45ea6f7a82ff276a4d39a34",
+        "contractHash": "sha256:65dbc02e21bfb311ef390efc6054121041d43feb1424b320bf782e88ef0ab79d",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -14198,7 +14200,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:78dbac49a184a20c114508167abc83bb6c46fedca3dea5256c05556739f6365d",
+        "contractHash": "sha256:7dd80d5457753816d73cebb1c0c55bbf14c29864e2b034e5da8087d3969d257b",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -14235,7 +14237,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:3a1fec52ddafec91577b8821a3d46943bd969a0a2c3b1f18190a8fe437f4ccf1",
+        "contractHash": "sha256:fdcaa918ff8838b38b250e736788e9163d0dce7f4d7841df28053e8f258e8f81",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -14271,7 +14273,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:0a089fce50b8d17d0c3355127d03a17178890385d17372a47f276f149fd69b98",
+        "contractHash": "sha256:ff6776bdc21b8efee3cb9c47a56764f19efb7de80bceddfd9589aaaa2b0b8b07",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -14307,7 +14309,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:31dedc60d2bb36835b566187216dafda2c7fd2118229b7ac4de4d3b0570f3f06",
+        "contractHash": "sha256:8c84614e6a66c0fdff09b7f8a22524f8bc6d4c91b7dc8da191919387a1fcd5c1",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -14343,7 +14345,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:484a6186c011311746106aa76f0eb1f585bb118170973636e4463764f71a44be",
+        "contractHash": "sha256:689881b661f640fd2ec931147e07a26e13938da153bf98eef5ac83092aaecb71",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -14379,7 +14381,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:b72cafe3f1eeaaa33fcce015dad1a879a8069bc50b67b55b279bbbe786339b82",
+        "contractHash": "sha256:ada0c2d233c57409506d74fe36084470a11963258a0a96881bc5de65735e5f3f",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {
@@ -14415,7 +14417,7 @@
           "authoring-mesh-document-kit"
         ],
         "requiredKits": [],
-        "contractHash": "sha256:ccfd67a6d286afe48fde9e4bd97f7304d67b4690455c82ca282f8144dbee1674",
+        "contractHash": "sha256:6ad497bed5ead4ca4b904ab6b55690579a14c7656124af25399704f0a4a16e6c",
         "availability": "registered",
         "eligibility": "requires-runtime-context",
         "verification": {

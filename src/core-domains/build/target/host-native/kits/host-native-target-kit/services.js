@@ -276,7 +276,7 @@ export function createHostNativeTargetProvider(config = {}) {
         );
         await writeFile(
           path.join(generated, "src/main.rs"),
-          `fn main() { let value = nexus_generated_runtime::${definition.symbol}(${targetPlan.nativeEntry.arguments.map((value) => (Object.is(value, -0) ? "-0.0_f64" : `${value}_f64`)).join(",")}); if !value.is_finite() { panic!("Nonfinite native result is outside this entry contract"); } println!("{value}"); }\n`,
+          `fn main() { let value = nexus_generated_runtime::${definition.symbol}(${targetPlan.nativeEntry.arguments.map((value) => (Object.is(value, -0) ? "-0.0_f64" : `${value}_f64`)).join(",")}); ${definition.errors?'if nexus_generated_runtime::nexus_runtime_error_pending()!=0 { panic!("Native entry threw a checked exception"); }':''} if !value.is_finite() { panic!("Nonfinite native result is outside this entry contract"); } println!("{value}"); }\n`,
         );
         await run("cargo", ["generate-lockfile", "--offline"], {
           cwd: generated,

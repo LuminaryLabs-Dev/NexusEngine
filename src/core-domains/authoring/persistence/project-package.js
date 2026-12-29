@@ -41,7 +41,7 @@ export function decodeProjectPackage(bundle, { maxDecodedBytes = Infinity } = {}
     // file above, then share only payloads with identical canonical bytes.
     freeze(doc.content);const contentKey=digest(jsonBytes(doc.content));
     if(contents.has(contentKey))doc.content=contents.get(contentKey);else contents.set(contentKey,doc.content);
-    cache.set(ref.hash,doc);return doc;
+    freeze(doc);cache.set(ref.hash,doc);return doc;
   }
   const checkpoint=JSON.parse(text(read(bundle.root)));
   if(checkpoint.projectId!==bundle.projectId)throw fail('AUTHORING_PACKAGE','Project identity differs.');

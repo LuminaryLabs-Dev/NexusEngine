@@ -10,7 +10,7 @@ export const kitManifest = defineBuildAtomicKitManifest({
   module: "./src/core-domains/build/compile/kits/rust-lowering-kit/index.js",
   exportName: "createRustLoweringKit",
   publicSubpath: "./domains/build/compile/rust-lowering",
-  proofReferences: ["src/core-domains/build/tests/native-lowering.mjs","src/core-domains/build/tests/full-build-loop.mjs"]
+  proofReferences: ["tests/native-application-frontend.mjs","tests/native-application-modules.mjs","tests/native-application-values.mjs","src/core-domains/build/tests/native-lowering.mjs","src/core-domains/build/tests/full-build-loop.mjs"]
 });
 
 export default kitManifest;

@@ -1,4 +1,5 @@
 import { check, count, scalar, id, distinct, vector, copy } from "../execution-values.js";
+import { terrainGeometry } from "../geometry/geometry.js";
 import { transformProduct } from "../geometry/transforms.js";
 import { projectTransforms } from "../../physics/integration/entities.js";
 import { frameContext, frameCommand, frameSubmit, frameFence, framePresent } from "../frame/frame.js";
@@ -52,17 +53,12 @@ export function lightingRenderBridge(lights) {
 }
 export function skyRenderBridge({direction,color}) {
   const v=vector(direction,3), length=Math.hypot(...v);
-  check(length>0,"Missing sun direction");
+  check(Number.isFinite(length) && length>0,"Invalid sun direction");
   return {direction:v.map(x=>x/length),color:vector(color,3)};
 }
 export function terrainRenderBridge({width,height,heights,spacing}) {
-  const samples=vector(heights,count(width,2)*count(height,2));
-  scalar(spacing,Number.MIN_VALUE);
-  const positions=[],indices=[];
-  samples.forEach((y,i)=>{
-    const x=i%width,z=Math.floor(i/width);
-    positions.push(x*spacing,y,z*spacing);
-    if(x && z) indices.push(i-width-1,i-1,i,i-width-1,i,i-width);
+  const {positions,indices}=terrainGeometry({
+    id:"terrain",columns:width,rows:height,heights:vector(heights,width*height),spacing
   });
   return {positions,indices};
 }

@@ -29,10 +29,15 @@ export function functionGraph(files, resolveImport = () => undefined) {
           reject(stmt,"Only resolved static named imports are portable");
           continue;
         }
-        for(const item of clause.namedBindings.elements)
-          scope.imports.set(item.name.text,[target,(item.propertyName??item.name).text]);
+        for(const item of clause.namedBindings.elements){
+          if(scope.entries.has(item.name.text)||scope.imports.has(item.name.text))
+            reject(item,"Duplicate numeric import binding: "+item.name.text);
+          else scope.imports.set(item.name.text,[target,(item.propertyName??item.name).text]);
+        }
       } else if(ts.isFunctionDeclaration(stmt)&&stmt.body&&stmt.name&&!stmt.modifiers?.some(m=>m.kind===ts.SyntaxKind.DefaultKeyword)) {
-        scope.entries.set(stmt.name.text,stmt);
+        if(scope.entries.has(stmt.name.text)||scope.imports.has(stmt.name.text))
+          reject(stmt,"Duplicate numeric function binding: "+stmt.name.text);
+        else scope.entries.set(stmt.name.text,stmt);
       } else if(ts.isVariableStatement(stmt)&&exported(stmt)&&stmt.declarationList.declarations.length===1 &&
          stmt.declarationList.declarations[0].name.getText(file)==="nexusBuildMode" &&
          ts.isStringLiteral(stmt.declarationList.declarations[0].initializer??{})) {
@@ -61,7 +66,7 @@ export function functionGraph(files, resolveImport = () => undefined) {
     // A helper specialized from its caller must not change the public export.
     const signature=JSON.stringify(ports);
     if(compiled.get(decl)?.has(signature))return compiled.get(decl).get(signature);
-    if(active.has(decl)||active.size>=64)fail("Recursive or excessively deep call "+decl.name.text);
+    if(active.has(decl)||active.size>=64)throw Object.assign(new TypeError("Recursive or excessively deep call "+decl.name.text),{code:"native-call-depth"});
     active.add(decl);
     try {
       const effects=calculationEffects(decl);
@@ -122,7 +127,10 @@ export function functionGraph(files, resolveImport = () => undefined) {
         if(ts.isElementAccessExpression(node)&&!node.questionDotToken&&ts.isNumericLiteral(node.argumentExpression)){
           const index=Number(node.argumentExpression.text.replaceAll("_",""));
           if(!Number.isSafeInteger(index)||index<0||index>65535)fail("Invalid numeric index");
-          return {kind:"index",type:"number",item:expect(read(node.expression),"array"),index};
+          const item=expect(read(node.expression),"array");
+          const literal=item.kind==="local"?locals.find(local=>local.index===item.index)?.value:item;
+          if(literal?.kind==="array"&&index>=literal.items.length)fail("Array index outside literal bounds");
+          return {kind:"index",type:"number",item,index};
         }
         if(ts.isPropertyAccessExpression(node)&&!node.questionDotToken) {
           const item=read(node.expression),field=node.name.text;
@@ -256,7 +264,7 @@ export function functionGraph(files, resolveImport = () => undefined) {
         const {line,column}=diagnostic(fn,"");
         functions.push({name,...graph,line,column,start:fn.body.getStart(),end:fn.body.end,expression:row.expression});
       }catch(error){
-        diagnostics.push(diagnostic(fn,name+": "+error.message));
+        diagnostics.push({...diagnostic(fn,name+": "+error.message),...(error.code==="native-call-depth" && {code:error.code})});
       }
     }
     // If a helper binding could change, keep the call in JS. Local calculations

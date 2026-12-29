@@ -61,3 +61,26 @@ test('GLB, FBX and USDZ encode real files then reimport into a fresh Core runtim
   assert.equal(fresh.n.authoringValidation.project().errors,0);
  }
 });
+test('decoded history shares immutable documents without accepting wrong-ID aliases',()=>{
+ const e=make();scene(e);const before=e.n.authoringProject.getSnapshot({immutable:true});
+ const decoded=e.n.authoringProjectPackage.decode(e.n.authoringProjectPackage.encode(before));
+ assert.ok(Object.isFrozen(decoded.documents.cube));assert.ok(Object.isFrozen(decoded.documents.cube.content));
+ assert.strictEqual(decoded.documents.cube,decoded.undo[0].deltas[0].after);
+ const other=make(),p=other.n.authoringProject;const initial=p.getSnapshot();
+ assert.throws(()=>p.loadSnapshot({...decoded,documents:{...decoded.documents,wrong:decoded.documents.cube}}),{code:'AUTHORING_INVALID_SNAPSHOT'});
+ assert.deepEqual(p.getSnapshot(),initial);p.loadSnapshot(decoded);assert.equal(p.getDocument('cube').hash,before.documents.cube.hash);
+});
+
+
+test('history byte gates retain exact boundaries, escaped strings and archived undo',()=>{
+ const id='cube"\\🌳',seed=make(),sp=seed.n.authoringProject;
+ const request=p=>({requestId:'sized-cube',epoch:p.context().epoch,operations:[{id:'mesh.cube',args:{id}}]});
+ sp.execute(request(sp));const exact=JSON.stringify(sp.getStorageSnapshot().undo[0]).length*2;
+ for(const budget of [1,exact-1,exact,exact+1,Infinity]){
+  const records=new Map();let count=0;const archive={put:v=>{const key=String(++count);records.set(key,v);return key;},get:key=>records.get(key)};
+  const e=createEngine({kits:createAuthoringDomain({project:{...(Number.isFinite(budget)?{maxHistoryBytes:budget}:{}),historyArchive:archive}})}),p=e.n.authoringProject;
+  p.execute(request(p));assert.equal(Boolean(p.getStorageSnapshot().undo[0].archive),budget<exact);
+  const hash=p.getDocument(id).hash;p.undo({requestId:'undo-size',epoch:p.context().epoch});assert.equal(p.listDocuments().length,0);
+  p.redo({requestId:'redo-size',epoch:p.context().epoch});assert.equal(p.getDocument(id).hash,hash);
+ }
+});

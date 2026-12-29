@@ -109,6 +109,7 @@ export function terrainRender(grid) {
     const dx = (heights[a]-heights[b])/((b-a)*spacing);
     const dz = (heights[c]-heights[d])/((d-c)/columns*spacing);
     const length = Math.hypot(dx,1,dz);
+    if (!Number.isFinite(length)) throw new RangeError("Terrain normal overflow");
     normals.push(dx/length,1/length,dz/length);
   }
   return {...mesh,normals};

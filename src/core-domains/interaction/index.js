@@ -1,6 +1,6 @@
 export { interactionDomainManifest } from "./domain.manifest.js";
 export { createInteractionKit } from "./kits/interaction-kit/index.js";
-export { createInputKit } from "./input/kits/input-kit/index.js";
+export { createInputKit, createInputActionEvent } from "./input/kits/input-kit/index.js";
 export { createAssistanceTargetKit } from "./assistance-target/kits/assistance-target-kit/index.js";
 export { createEnvironmentalAffordanceKit } from "./environmental-affordance/kits/environmental-affordance-kit/index.js";
 export { createRequestQueueKit } from "./request/queue/kits/request-queue-kit/index.js";

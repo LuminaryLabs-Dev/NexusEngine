@@ -33,7 +33,7 @@ export const RENDER_XR_KIT_MANIFESTS = Object.freeze([
   }),
   atomicKit({
     stateless: true, id: "xr-compositor-kit", domainPath, apiName: "renderXrCompositor",
-    responsibility: "Evaluate xr compositor for portable XR frame and swapchain contracts.",
+    responsibility: "Validate stereo frame submissions and compose ready XR swapchain images.",
     provides: ["render:xr-compositor"], proofReferences,
     module: "./src/core-domains/render/xr/kits/xr-compositor-kit/index.js", exportName: "createXrCompositorKit",
     publicSubpath: "./domains/render/xr/xr-compositor"

@@ -10,7 +10,7 @@ export const kitManifest = defineBuildAtomicKitManifest({
   module: "./src/core-domains/build/ir/kits/kit-ir-kit/index.js",
   exportName: "createKitIrKit",
   publicSubpath: "./domains/build/ir/kit-ir",
-  proofReferences: ["src/core-domains/build/tests/domain-tree.mjs","src/core-domains/build/tests/full-build-loop.mjs"]
+  proofReferences: ["tests/native-application-frontend.mjs","src/core-domains/build/tests/domain-tree.mjs","src/core-domains/build/tests/full-build-loop.mjs"]
 });
 
 export default kitManifest;

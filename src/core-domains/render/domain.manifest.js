@@ -60,7 +60,7 @@ export const renderDomainManifest = defineCoreDomainManifest(manifestShell({
     domainPath: "n:render",
     label: "Render",
     responsibility: "Own the canonical backend-neutral render-execution boundary and compose its atomic capability subdomains.",
-    owns: ["Render domain identity", "Render execution capability catalog", "provider-neutral Render contracts, lifecycle, portable device state, Surface state, resource state, Buffer state, Texture state, Shader state"],
+    owns: ["Render domain identity", "Render execution capability catalog", "provider-neutral Render contracts, lifecycle, portable device state, Surface state, resource state, Buffer state, Texture state, Shader state", "geometry, lighting, pipeline, frames, scene batching, visibility, animation, effects and postprocessing", "camera integration, bridges, provider selection, capture, XR and diagnostics"],
     forbiddenResponsibilities: ["Presentation descriptor ownership", "shared physical GPU ownership", "host surface implementation", "target packaging", "authored visual content", "raw backend handles in portable state"],
     requires: ["n:runtime"],
     provides: ["n:render", "render:domain-contract"],

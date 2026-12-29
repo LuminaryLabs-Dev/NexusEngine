@@ -1,6 +1,7 @@
 import { check, count, id, distinct } from "../execution-values.js";
 
 export function renderReadback({width,height,data,stride=width*4,flipY=false}) {
+  check(typeof flipY==="boolean","Invalid readback orientation");
   const row=count(width,1)*4;
   count(stride,row);
   check((Array.isArray(data) || data instanceof Uint8Array || data instanceof Uint8ClampedArray)
@@ -27,7 +28,10 @@ export function captureIntegrity(image) {
   return {width,height,bytes:data.length,crc32:((~crc)>>>0).toString(16).padStart(8,"0")};
 }
 export function renderCapture(frame,image,viewId) {
-  check(frame.viewIds.includes(id(viewId)),"Unknown view");
+  check(distinct(frame.viewIds).includes(id(viewId)),"Unknown view");
+  check((image.viewId === undefined || image.viewId === viewId) &&
+    (image.frameId === undefined || image.frameId === frame.frameId) &&
+    (image.sequence === undefined || image.sequence === frame.sequence),"Mismatched capture");
   return {viewId,frameId:id(frame.frameId),sequence:count(frame.sequence),...renderReadback(image)};
 }
 export function multiViewCapture(frame,images) {

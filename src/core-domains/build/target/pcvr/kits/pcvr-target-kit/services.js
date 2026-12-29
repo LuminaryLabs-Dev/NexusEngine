@@ -58,7 +58,7 @@ async function createPcvrPackage(context, config) {
   await config.openxrRuntime.prepareHeaders(openxr.path, includeRoot);
   await config.openxrRuntime.writeNative(hostRoot,context.bundle);
   await config.openxrInput.writeNative(hostRoot);
-  await config.openxrRender.writeNative(hostRoot);
+  await config.openxrRender.writeNative(hostRoot,context.projectSource,false,context.bundle ? null : context.rustLowering.frame);
   const mixed=context.executionSelection.mode==="hybrid"?await writeMixedFrame(config,context,hostRoot):null;
   await writeFile(path.join(hostRoot, "CMakeLists.txt"), cmakeProject(mixed));
   const output = path.join(hostRoot, "build");

@@ -4,6 +4,12 @@ function byCommand(records = []) {
 
 export function nativeTargetPlan(context, config) {
   const requirements = [];
+  if (["android-xr","pcvr"].includes(config.id) && !context.bundle && context.executionSelection.mode === "native") {
+    const frame = context.rustLowering.frame;
+    if (frame && !context.nativeLink?.ready) requirements.push({code:"xr-runtime-link-unavailable"});
+    if (context.targetEntry && context.targetEntry !== frame?.modulePath)
+      requirements.push({code:"xr-entry-missing-native-frame",entry:context.targetEntry});
+  }
   const tools = byCommand(context.toolchains ?? []);
   for (const command of config.commands) {
     if (!tools.get(command)?.available) requirements.push({ code: "toolchain-command-missing", command });

@@ -37,7 +37,48 @@ static jobject activity;
 
 static PFN_xrGetInstanceProcAddr nexus_get_instance_proc_addr;
 
+#include "nexus_openxr_scene.h"
+#ifdef NEXUS_NATIVE_FRAME
+typedef int (*NexusLifecycle)(uint32_t, double *, size_t);
+static NexusLifecycle application_lifecycle;
+#ifdef NEXUS_DYNAMIC_RESOURCES
+#define NEXUS_FRAME_SYMBOL "nexus_frame_resources_v2"
+typedef int (*NexusFrame)(double, const float *, double *, size_t, float **, size_t *, float *, uint32_t *, uint8_t **, size_t *, void *(*)(void *, size_t));
+#else
+#define NEXUS_FRAME_SYMBOL "nexus_frame_v1"
+typedef int (*NexusFrame)(double, const float *, double *, size_t, float *, size_t, float *);
+#endif
+static NexusFrame application_frame;
+#endif
+
 int nexus_openxr_contract_validate(void) {
+#ifdef NEXUS_NATIVE_FRAME
+    if (!application_frame) {
+#if defined(_WIN32)
+        HMODULE library = LoadLibraryExW(L"nexus_generated_runtime.dll", NULL, LOAD_LIBRARY_SEARCH_APPLICATION_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
+        if (!library) return 0;
+        unsigned (*version)(void) = (unsigned (*)(void))GetProcAddress(library, "nexus_validate_package");
+        NexusFrame entry = (NexusFrame)GetProcAddress(library, NEXUS_FRAME_SYMBOL);
+        NexusLifecycle lifecycle = (NexusLifecycle)GetProcAddress(library, "nexus_lifecycle_v1");
+#else
+        void *library = dlopen("libnexus_generated_runtime.so", RTLD_NOW | RTLD_LOCAL);
+        if (!library) return 0;
+        unsigned (*version)(void) = (unsigned (*)(void))dlsym(library, "nexus_validate_package");
+        NexusFrame entry = (NexusFrame)dlsym(library, NEXUS_FRAME_SYMBOL);
+        NexusLifecycle lifecycle = (NexusLifecycle)dlsym(library, "nexus_lifecycle_v1");
+#endif
+        if (!version || version() != 1 || !entry || !lifecycle) {
+#if defined(_WIN32)
+            FreeLibrary(library);
+#else
+            dlclose(library);
+#endif
+            return 0;
+        }
+        application_lifecycle = lifecycle;
+        application_frame = entry;
+    }
+#endif
     return XR_CURRENT_API_VERSION >= XR_MAKE_VERSION(1, 0, 0)
         && sizeof(XrView) > 0
         && sizeof(XrFrameState) > 0
@@ -292,15 +333,15 @@ static void projection(float *m,XrPosef pose,XrFovf fov,float near_z,float far_z
 #ifdef __ANDROID__
 static GLuint scene_program(void){
     const char *sources[]={
-        "#version 300 es\nlayout(location=0) in vec3 position;layout(location=1) in vec3 rgb;"
+        "#version 300 es\nlayout(location=0) in vec3 position;layout(location=1) in vec3 rgb;layout(location=2) in vec2 uv;out vec2 coord;"
         "uniform mat4 clip, sensor;out vec3 color;out vec4 projected;"
-        "void main(){color=rgb;vec4 p=vec4(position,1.);gl_Position=clip*p;projected=sensor*p;}",
+        "void main(){coord=uv;color=rgb;vec4 p=vec4(position,1.);gl_Position=clip*p;projected=sensor*p;}",
         "#version 300 es\nprecision highp float;in vec3 color;in vec4 projected;out vec4 pixel;"
-        "uniform highp sampler2DArray depthImage;uniform int eye;"
+        "uniform highp sampler2DArray depthImage;uniform int eye;in vec2 coord;uniform highp sampler2D atlas;uniform bool textured;"
         "void main(){if(eye>=0&&projected.w>0.){vec3 uv=projected.xyz/projected.w*.5+.5;"
         "if(all(greaterThanEqual(uv,vec3(0)))&&all(lessThan(uv,vec3(1)))){"
         "float value=texture(depthImage,vec3(uv.xy,float(eye))).r;"
-        "if(value>0.&&value+.0005<uv.z)discard;}}pixel=vec4(color,1.);}"};
+        "if(value>0.&&value+.0005<uv.z)discard;}}pixel=vec4(color,1.);if(textured&&coord.x>=0.)pixel*=texelFetch(atlas,ivec2(coord),0);}"};
     GLuint program=glCreateProgram();
     for(int i=0;i<2;i++){
         GLuint shader=glCreateShader(i?GL_FRAGMENT_SHADER:GL_VERTEX_SHADER);
@@ -373,6 +414,17 @@ static XrResult run_session(int ar){
     GLuint framebuffer=0,zbuffer=0;
     float *stream=NULL;
     double elapsed=-1;
+#ifdef NEXUS_NATIVE_FRAME
+    double *state=NULL;
+    float *scene=NULL;
+    int started=0,paused=0;
+    XrTime previous_time=0;
+    uint32_t resources[3]={initial_vertex_count,0,0};
+    uint8_t *texture=NULL;
+    size_t scene_capacity=NEXUS_VERTEX_FLOATS,texture_capacity=0;
+    GLuint atlas=0;
+    if(!nexus_openxr_contract_validate())return XR_ERROR_INITIALIZATION_FAILED;
+#endif
 #ifdef __ANDROID__
     DepthCamera depth={0};
     GLuint program=0,buffer=0;
@@ -445,7 +497,6 @@ static XrResult run_session(int ar){
     CHECK(nexus_openxr_create_session(&core,&binding));
     CHECK(nexus_openxr_create_local_space(&core));
     CHECK(nexus_openxr_create_actions(&core,&input));
-    CHECK(nexus_openxr_bind_actions(&core,&input));
     CHECK(nexus_openxr_attach_actions(&core,&input));
     XrPassthroughFB pass=XR_NULL_HANDLE;
     XrCompositionLayerPassthroughFB background={XR_TYPE_COMPOSITION_LAYER_PASSTHROUGH_FB};
@@ -510,6 +561,16 @@ static XrResult run_session(int ar){
         CHECK(xrEnumerateSwapchainImages(frame.swapchains[i],n,&n,(XrSwapchainImageBaseHeader*)images[i]));
     }
     if(NX_REQUIRED&&!step){result=XR_ERROR_RUNTIME_FAILURE;goto done;}
+#ifdef NEXUS_NATIVE_FRAME
+    state=calloc(NEXUS_STATE_COUNT,sizeof(*state));
+    scene=calloc(scene_capacity,sizeof(*scene));
+    if(!state||!scene){result=XR_ERROR_OUT_OF_MEMORY;goto done;}
+    memcpy(scene,vertices,initial_vertex_count*8*sizeof(float));
+    glGenTextures(1,&atlas);
+    glBindTexture(GL_TEXTURE_2D,atlas);
+    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_NEAREST);
+#endif
     stream=calloc((size_t)NX_CAPACITY,6*sizeof(float));
     if(!stream){result=XR_ERROR_OUT_OF_MEMORY;goto done;}
     glGenFramebuffers(1,&framebuffer);
@@ -535,6 +596,7 @@ static XrResult run_session(int ar){
     program=scene_program();
     if(!program){result=XR_ERROR_RUNTIME_FAILURE;goto done;}
     glUseProgram(program);glGenBuffers(1,&buffer);glBindBuffer(GL_ARRAY_BUFFER,buffer);
+    glUniform1i(glGetUniformLocation(program,"atlas"),1);
     glEnableVertexAttribArray(0);glEnableVertexAttribArray(1);
     glVertexAttribPointer(0,3,GL_FLOAT,GL_FALSE,6*sizeof(float),0);
     glVertexAttribPointer(1,3,GL_FLOAT,GL_FALSE,6*sizeof(float),(void*)(3*sizeof(float)));
@@ -549,6 +611,18 @@ static XrResult run_session(int ar){
     while(!quit&&!stopped){
         result=nexus_openxr_poll_event(&core,&quit);
         if(XR_FAILED(result)||quit)break;
+#ifdef NEXUS_NATIVE_FRAME
+        int focused=core.session_state==XR_SESSION_STATE_FOCUSED;
+        if(started && !paused && !focused){
+            for(unsigned hand=0;hand<2;hand++)nexus_openxr_apply_haptic(&core,&input,hand,0,0);
+            if(application_lifecycle(1,state,NEXUS_STATE_COUNT)){result=XR_ERROR_RUNTIME_FAILURE;break;}
+            paused=1;previous_time=0;
+        }
+        if(focused&&(!started||paused)){
+            if(application_lifecycle(started?2:0,state,NEXUS_STATE_COUNT)){result=XR_ERROR_RUNTIME_FAILURE;break;}
+            started=1;paused=0;
+        }
+#endif
         if(result!=XR_EVENT_UNAVAILABLE)continue;
         if(core.session_state<XR_SESSION_STATE_READY||core.session_state>XR_SESSION_STATE_FOCUSED){
 #ifdef __ANDROID__
@@ -570,30 +644,54 @@ static XrResult run_session(int ar){
         XrBool32 selected=0;
         float point[3]={0};
         int tracked=0,visible=1;
-        if(draw && core.session_state==XR_SESSION_STATE_FOCUSED){
-            result=nexus_openxr_sync_actions(&core,&input);
-            if(XR_SUCCEEDED(result))result=nexus_openxr_read_select(&core,&input,&selected);
-            for(int i=1;i>=0 && !tracked;i--){
-                XrSpaceLocation hand={XR_TYPE_SPACE_LOCATION};
-                if(XR_SUCCEEDED(xrLocateSpace(input.hands[i],core.local_space,frame.state.predictedDisplayTime,&hand))
-                    && (hand.locationFlags&XR_SPACE_LOCATION_POSITION_VALID_BIT)){
-                    point[0]=hand.pose.position.x;point[1]=hand.pose.position.y;point[2]=hand.pose.position.z;tracked=1;
+        memset(input.sample,0,sizeof(input.sample));
+        if(XR_SUCCEEDED(result) && core.session_state==XR_SESSION_STATE_FOCUSED){
+            XrTime now=frame.state.predictedDisplayTime;
+            result=nexus_openxr_sync_actions(&core,&input,now);
+            int hand=-1;
+            for(int i=1;i>=0 && XR_SUCCEEDED(result);i--){
+                float *sample=input.sample[i];
+                if(!sample[1]&&trackers[i]){
+                    XrHandJointLocationEXT joints[XR_HAND_JOINT_COUNT_EXT];
+                    XrHandJointLocationsEXT data={XR_TYPE_HAND_JOINT_LOCATIONS_EXT,NULL,0,XR_HAND_JOINT_COUNT_EXT,joints};
+                    XrHandJointsLocateInfoEXT request={XR_TYPE_HAND_JOINTS_LOCATE_INFO_EXT,NULL,core.local_space,now};
+                    if(XR_FAILED(locateJoints(trackers[i],&request,&data))||!data.isActive)continue;
+                    const XrHandJointLocationEXT a=joints[XR_HAND_JOINT_INDEX_TIP_EXT],b=joints[XR_HAND_JOINT_THUMB_TIP_EXT];
+                    if(!(a.locationFlags&b.locationFlags&XR_SPACE_LOCATION_POSITION_VALID_BIT))continue;
+                    float dx=a.pose.position.x-b.pose.position.x,dy=a.pose.position.y-b.pose.position.y,dz=a.pose.position.z-b.pose.position.z;
+                    sample[0]=sample[1]=1;sample[2]=a.pose.position.x;sample[3]=a.pose.position.y;sample[4]=a.pose.position.z;
+                    if(a.locationFlags&XR_SPACE_LOCATION_ORIENTATION_VALID_BIT)memcpy(sample+5,&a.pose.orientation,4*sizeof(float));
+                    else sample[8]=1;
+                    sample[9]=dx*dx+dy*dy+dz*dz<.024f*.024f;
                 }
+                if(!sample[1]||(tracked&&(!sample[9]||selected)))continue;
+                tracked=1;hand=i;selected=sample[9]!=0;memcpy(point,sample+2,sizeof(point));
             }
-            for(int i=1;i>=0&&!tracked;i--)if(trackers[i]){
-                XrHandJointLocationEXT joints[XR_HAND_JOINT_COUNT_EXT];
-                XrHandJointLocationsEXT data={XR_TYPE_HAND_JOINT_LOCATIONS_EXT,NULL,0,XR_HAND_JOINT_COUNT_EXT,joints};
-                XrHandJointsLocateInfoEXT request={XR_TYPE_HAND_JOINTS_LOCATE_INFO_EXT,NULL,core.local_space,frame.state.predictedDisplayTime};
-                if(XR_FAILED(locateJoints(trackers[i],&request,&data))||!data.isActive)continue;
-                const XrHandJointLocationEXT a=joints[XR_HAND_JOINT_INDEX_TIP_EXT],b=joints[XR_HAND_JOINT_THUMB_TIP_EXT];
-                if(!(a.locationFlags&b.locationFlags&XR_SPACE_LOCATION_POSITION_VALID_BIT))continue;
-                float dx=a.pose.position.x-b.pose.position.x,dy=a.pose.position.y-b.pose.position.y,dz=a.pose.position.z-b.pose.position.z;
-                point[0]=a.pose.position.x;point[1]=a.pose.position.y;point[2]=a.pose.position.z;
-                tracked=1;selected=dx*dx+dy*dy+dz*dz<.024f*.024f;
+#ifdef NEXUS_NATIVE_FRAME
+            float haptics[4]={0},controls[38];
+            memcpy(controls,input.sample,sizeof(controls));
+            const double delta=previous_time&&now>previous_time?(now-previous_time)*1e-9:0;
+            previous_time=now;
+            if(XR_SUCCEEDED(result)&&application_frame(delta,controls,state,NEXUS_STATE_COUNT,
+#ifdef NEXUS_DYNAMIC_RESOURCES
+                    &scene,&scene_capacity,haptics,resources,&texture,&texture_capacity,realloc
+#else
+                    scene,scene_capacity,haptics
+#endif
+            ))result=XR_ERROR_RUNTIME_FAILURE;
+            if(resources[0]>scene_capacity/8||resources[0]%3||resources[1]>4096||resources[2]>4096||
+               (!!resources[1]!=!!resources[2])||resources[1]*resources[2]>texture_capacity/4)
+                result=XR_ERROR_VALIDATION_FAILURE;
+            for(unsigned h=0;h<2&&XR_SUCCEEDED(result);h++){
+                float amplitude=haptics[2*h],ms=haptics[2*h+1];
+                if(!input.sample[h][1])nexus_openxr_apply_haptic(&core,&input,h,0,0);
+                else if(ms>=1&&ms<=5000&&amplitude>=0&&amplitude<=1)
+                    nexus_openxr_apply_haptic(&core,&input,h,amplitude,(XrDuration)(ms*1000000.0));
             }
-            selected=selected&&tracked;
-            if(selected&&!previous)nexus_openxr_apply_haptic(&core,&input,.35f,30000000);
-            if(step && !step(selected,point[0],point[1],point[2],frame.state.predictedDisplayPeriod*1.e-9f,output))
+#else
+            if(selected&&!previous)nexus_openxr_apply_haptic(&core,&input,hand,.35f,30000000);
+#endif
+            if(XR_SUCCEEDED(result)&&step && !step(selected,point[0],point[1],point[2],frame.state.predictedDisplayPeriod*1.e-9f,output))
                 result=XR_ERROR_RUNTIME_FAILURE;
 #ifdef __ANDROID__
             // A released tracked tip casts down in local metres. Loss of
@@ -630,9 +728,46 @@ static XrResult run_session(int ar){
         previous=selected;
         if(draw&&XR_SUCCEEDED(result)) {
             const unsigned tick=elapsed<0||elapsed>1000?UINT32_MAX:(unsigned)(elapsed*60);
-            int vertices=stream_scene(stream,output,ar,visible,tick);
+#ifdef NEXUS_NATIVE_FRAME
+            int vertices=(int)resources[0];
+            for(int k=0;k<vertices*8;k+=8){
+                if(scene[k+6]>=0&&resources[1]&&!(scene[k+6]<resources[1]&&scene[k+7]>=0&&scene[k+7]<resources[2])){
+                    result=XR_ERROR_VALIDATION_FAILURE;break;
+                }
+            }
+            if(XR_FAILED(result)){nexus_openxr_end_frame(&core,&frame,NULL,0);break;}
 #ifdef __ANDROID__
+            glActiveTexture(GL_TEXTURE1);
+#else
+            glVertexPointer(3,GL_FLOAT,8*sizeof(float),scene);
+            glColorPointer(3,GL_FLOAT,8*sizeof(float),scene+3);
+            glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+            glTexCoordPointer(2,GL_FLOAT,8*sizeof(float),scene+6);
+            glMatrixMode(GL_TEXTURE);glLoadIdentity();
+            if(resources[1]){
+                glEnable(GL_TEXTURE_2D);
+                glScalef(1.0f/resources[1],1.0f/resources[2],1);
+                glTranslatef(.5f,.5f,0);
+            }else glDisable(GL_TEXTURE_2D);
+            glMatrixMode(GL_PROJECTION);
+#endif
+            glBindTexture(GL_TEXTURE_2D,atlas);
+            if(resources[1])glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA,resources[1],resources[2],0,GL_RGBA,GL_UNSIGNED_BYTE,texture);
+#else
+            int vertices=stream_scene(stream,output,ar,visible,tick);
+#endif
+#ifdef __ANDROID__
+#ifdef NEXUS_NATIVE_FRAME
+            glUniform1i(glGetUniformLocation(program,"textured"),resources[1]!=0);
+            glActiveTexture(GL_TEXTURE0);
+            glBufferData(GL_ARRAY_BUFFER,vertices*8*sizeof(float),scene,GL_STREAM_DRAW);
+            glEnableVertexAttribArray(2);
+            glVertexAttribPointer(0,3,GL_FLOAT,GL_FALSE,8*sizeof(float),0);
+            glVertexAttribPointer(1,3,GL_FLOAT,GL_FALSE,8*sizeof(float),(void*)(3*sizeof(float)));
+            glVertexAttribPointer(2,2,GL_FLOAT,GL_FALSE,8*sizeof(float),(void*)(6*sizeof(float)));
+#else
             glBufferData(GL_ARRAY_BUFFER,vertices*6*sizeof(float),stream,GL_STREAM_DRAW);
+#endif
             XrEnvironmentDepthImageMETA image={XR_TYPE_ENVIRONMENT_DEPTH_IMAGE_META};
             image.views[0].type=image.views[1].type=XR_TYPE_ENVIRONMENT_DEPTH_IMAGE_VIEW_META;
             XrEnvironmentDepthImageAcquireInfoMETA info={XR_TYPE_ENVIRONMENT_DEPTH_IMAGE_ACQUIRE_INFO_META,NULL,
@@ -681,6 +816,11 @@ static XrResult run_session(int ar){
 done:
 #ifdef NEXUS_MIXED_FRAME
     nexus_mixed_end();
+#endif
+#ifdef NEXUS_NATIVE_FRAME
+    if(started&&application_lifecycle(3,state,NEXUS_STATE_COUNT)&&XR_SUCCEEDED(result))result=XR_ERROR_RUNTIME_FAILURE;
+    if(atlas)glDeleteTextures(1,&atlas);
+    free(texture);free(scene);free(state);
 #endif
     free(stream);
 #ifdef __ANDROID__

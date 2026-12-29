@@ -465,12 +465,14 @@ export function editAuthoringTopology(input, args) {
         indices.map((i) => same(f.corners[i])),
       );
   } else if (operation === "dissolve") {
-    if (!Array.isArray(args.edges) || args.edges.length !== 1)
+    if (!Array.isArray(args.edges) || !args.edges.length || args.edges.length > 256 || new Set(args.edges).size !== args.edges.length)
       throw error(
         "AUTHORING_UNSUPPORTED_PROFILE",
-        "Dissolve profile accepts one shared edge.",
+        "Dissolve accepts 1–256 distinct shared edges with non-overlapping face pairs.",
       );
-    const edge = meshEdges(mesh).get(args.edges[0]);
+    const available = meshEdges(mesh), removed = new Set();
+    for (const selectedEdge of args.edges) {
+    const edge = available.get(selectedEdge);
     if (!edge || edge.uses.length !== 2)
       throw error(
         "AUTHORING_INVALID_SELECTION",
@@ -479,6 +481,9 @@ export function editAuthoringTopology(input, args) {
     const [u, v] = edge.uses,
       a = byFace.get(u.face),
       b = byFace.get(v.face);
+    if (removed.has(a.id) || removed.has(b.id))
+      throw error("AUTHORING_INVALID_SELECTION", "Dissolve face pairs must not overlap.");
+    removed.add(a.id); removed.add(b.id);
     for (const attr of mesh.attributes) {
       if (attr.domain === "edge" && attr.values[edge.id]?.some((n) => n !== 0))
         throw error(
@@ -526,8 +531,9 @@ export function editAuthoringTopology(input, args) {
     );
     if (!normal)
       throw error("AUTHORING_INVALID_TOPOLOGY", "Dissolve is not planar.");
-    faces = faces.filter((f) => f.id !== a.id && f.id !== b.id);
     addFace(ids, a.id, weights);
+    }
+    faces = faces.filter((f) => !removed.has(f.id));
   } else if (operation === "loop-cut") {
     if (!Array.isArray(args.edges) || args.edges.length !== 1)
       throw error(

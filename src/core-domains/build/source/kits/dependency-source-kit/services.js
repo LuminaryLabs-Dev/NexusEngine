@@ -158,9 +158,6 @@ export function createDependencySourceService() {
       if (!entry?.version || !entry?.resolved) {
         throw new Error(`Locked npm source is incomplete for ${packageName}.`);
       }
-      if (/\/(?:latest|next)(?:\/|$)/i.test(entry.resolved)) {
-        throw new Error(`Locked npm source uses a moving locator for ${packageName}.`);
-      }
       const dependencies = Object.keys({
         ...(entry.dependencies ?? {}),
         ...(entry.optionalDependencies ?? {})
@@ -203,6 +200,22 @@ export function createDependencySourceService() {
       }
       if (!/^https:\/\//.test(entry.resolved) || !entry.integrity) {
         throw new Error(`Locked npm source is not an exact registry artifact for ${packageName}.`);
+      }
+      const locator = new URL(entry.resolved);
+      const pathname = decodeURIComponent(locator.pathname);
+      // Registry package names (including scopes) are not release selectors.
+      // Only exempt the exact package/version tarball, never a tag or mismatch.
+      const artifactName = entry.name ?? packageName;
+      const artifactPath = `/${artifactName}/-/${artifactName.split("/").at(-1)}-${entry.version}.tgz`;
+      const exactArtifact = pathname === artifactPath;
+      if (locator.username || locator.password || locator.search || locator.hash) {
+        throw new Error(`Locked npm source has an ambiguous locator for ${packageName}.`);
+      }
+      if (locator.hostname === "registry.npmjs.org" && !exactArtifact) {
+        throw new Error(`Locked npm source is not an exact registry artifact for ${packageName}.`);
+      }
+      if (!exactArtifact && /\/(?:latest|next)(?:\/|$)/i.test(pathname)) {
+        throw new Error(`Locked npm source uses a moving locator for ${packageName}.`);
       }
       records.push(normalizeBuildSourceRecord({
         id: `npm:${packageName}@${entry.version}`,

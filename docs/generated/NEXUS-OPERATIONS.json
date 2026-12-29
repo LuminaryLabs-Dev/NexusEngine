@@ -4,7 +4,7 @@
     "providers": 506,
     "roots": 28,
     "exposedRoots": 21,
-    "methods": 7731,
+    "methods": 7744,
     "commands": 80,
     "operations": 1490
   },
@@ -14,9 +14,9 @@
     "mixed": 307,
     "retained": 1144,
     "provider": 0,
-    "sourceSites": 404,
-    "regionImplementations": 174,
-    "uniqueCalculations": 196,
+    "sourceSites": 403,
+    "regionImplementations": 175,
+    "uniqueCalculations": 197,
     "located": 1488
   },
   "reasons": {
@@ -3296,6 +3296,7 @@
       "domain": "n:build:ir",
       "api": "kitIr",
       "access": {
+        "application": "host",
         "applyCommand": "internal",
         "configure": "internal",
         "create": "host",
@@ -3313,6 +3314,7 @@
       },
       "operations": [],
       "methods": {
+        "application": "provider",
         "applyCommand": "infrastructure",
         "configure": "infrastructure",
         "create": "provider",
@@ -3334,6 +3336,8 @@
       "domain": "n:build:ir",
       "api": "executionIr",
       "access": {
+        "application": "host",
+        "applicationBundle": "host",
         "applyCommand": "internal",
         "configure": "internal",
         "create": "host",
@@ -3351,6 +3355,8 @@
       },
       "operations": [],
       "methods": {
+        "application": "provider",
+        "applicationBundle": "provider",
         "applyCommand": "infrastructure",
         "configure": "infrastructure",
         "create": "provider",
@@ -3372,6 +3378,8 @@
       "domain": "n:build:ir",
       "api": "irValidation",
       "access": {
+        "application": "host",
+        "applicationBundle": "host",
         "applyCommand": "internal",
         "configure": "internal",
         "emit": "internal",
@@ -3389,6 +3397,8 @@
       },
       "operations": [],
       "methods": {
+        "application": "provider",
+        "applicationBundle": "provider",
         "applyCommand": "infrastructure",
         "configure": "infrastructure",
         "emit": "infrastructure",
@@ -3820,6 +3830,8 @@
       "domain": "n:build:compile",
       "api": "rustLowering",
       "access": {
+        "application": "host",
+        "applicationBundle": "host",
         "applyCommand": "internal",
         "configure": "internal",
         "emit": "internal",
@@ -3838,6 +3850,8 @@
       },
       "operations": [],
       "methods": {
+        "application": "provider",
+        "applicationBundle": "provider",
         "applyCommand": "infrastructure",
         "configure": "infrastructure",
         "emit": "infrastructure",
@@ -3902,6 +3916,7 @@
       "domain": "n:build:compile",
       "api": "runtimeAbi",
       "access": {
+        "applicationValueContract": "host",
         "applyCommand": "internal",
         "configure": "internal",
         "describe": "host",
@@ -3920,6 +3935,7 @@
       },
       "operations": [],
       "methods": {
+        "applicationValueContract": "provider",
         "applyCommand": "infrastructure",
         "configure": "infrastructure",
         "describe": "provider",
@@ -4198,10 +4214,13 @@
         "getSnapshot": "service",
         "getState": "service",
         "list": "host",
+        "listDeviceProfiles": "host",
         "loadSnapshot": "service",
+        "matchDevice": "host",
         "register": "host",
         "removeDescriptor": "internal",
         "reset": "service",
+        "resolveDeviceProfiles": "host",
         "setDescriptor": "internal",
         "update": "internal"
       },
@@ -4217,10 +4236,13 @@
         "getSnapshot": "lifecycle",
         "getState": "lifecycle",
         "list": "provider",
+        "listDeviceProfiles": "provider",
         "loadSnapshot": "lifecycle",
+        "matchDevice": "provider",
         "register": "provider",
         "removeDescriptor": "infrastructure",
         "reset": "lifecycle",
+        "resolveDeviceProfiles": "provider",
         "setDescriptor": "infrastructure",
         "update": "infrastructure"
       }
@@ -6041,6 +6063,7 @@
         "getSnapshot": "service",
         "getState": "service",
         "loadSnapshot": "service",
+        "registerActionSet": "host",
         "removeDescriptor": "composition",
         "reset": "service",
         "setDescriptor": "composition",
@@ -6061,6 +6084,7 @@
         "getSnapshot": "lifecycle",
         "getState": "lifecycle",
         "loadSnapshot": "lifecycle",
+        "registerActionSet": "provider",
         "removeDescriptor": "input.removeDescriptor",
         "reset": "lifecycle",
         "setDescriptor": "input.setDescriptor",
@@ -19835,6 +19859,7 @@
       "domain": "n:render:xr",
       "api": "renderXrCompositor",
       "access": {
+        "createFrameSubmission": "service",
         "evaluate": "composition",
         "getConfig": "internal",
         "getContract": "internal"
@@ -19843,6 +19868,7 @@
         "renderXrCompositor.evaluate"
       ],
       "methods": {
+        "createFrameSubmission": "command",
         "evaluate": "renderXrCompositor.evaluate",
         "getConfig": "infrastructure",
         "getContract": "infrastructure"
@@ -45645,19 +45671,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -45684,19 +45710,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -45723,19 +45749,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -45762,19 +45788,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -45801,19 +45827,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -47766,7 +47792,7 @@
       "method": "context",
       "origin": {
         "module": "src/core-domains/authoring/project/store.js",
-        "offset": 25609,
+        "offset": 26442,
         "dependencies": [
           "src/core-domains/authoring/project/store.js",
           "src/core-domains/authoring/contracts/value.js"
@@ -47781,7 +47807,7 @@
       "method": "dependents",
       "origin": {
         "module": "src/core-domains/authoring/project/store.js",
-        "offset": 26078,
+        "offset": 26911,
         "dependencies": [
           "src/core-domains/authoring/project/store.js",
           "src/core-domains/authoring/contracts/value.js"
@@ -47796,7 +47822,7 @@
       "method": "getDocument",
       "origin": {
         "module": "src/core-domains/authoring/project/store.js",
-        "offset": 25848,
+        "offset": 26681,
         "dependencies": [
           "src/core-domains/authoring/project/store.js",
           "src/core-domains/authoring/contracts/value.js"
@@ -47811,7 +47837,7 @@
       "method": "getReceipt",
       "origin": {
         "module": "src/core-domains/authoring/project/store.js",
-        "offset": 25712,
+        "offset": 26545,
         "dependencies": [
           "src/core-domains/authoring/project/store.js",
           "src/core-domains/authoring/contracts/value.js"
@@ -47826,7 +47852,7 @@
       "method": "historySummary",
       "origin": {
         "module": "src/core-domains/authoring/project/store.js",
-        "offset": 27822,
+        "offset": 28655,
         "dependencies": [
           "src/core-domains/authoring/project/store.js",
           "src/core-domains/authoring/contracts/value.js"
@@ -47841,7 +47867,7 @@
       "method": "listDocuments",
       "origin": {
         "module": "src/core-domains/authoring/project/store.js",
-        "offset": 25923,
+        "offset": 26756,
         "dependencies": [
           "src/core-domains/authoring/project/store.js"
         ]
@@ -48796,19 +48822,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -48834,19 +48860,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -49545,19 +49571,19 @@
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -53963,19 +53989,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -55859,7 +55885,7 @@
       "method": "prepareCoupled",
       "origin": {
         "module": "src/core-domains/physics/solver/mixed-step.js",
-        "offset": 17049,
+        "offset": 17029,
         "dependencies": [
           "src/core-domains/physics/solver/mixed-step.js",
           "src/core-domains/physics/constraints/constraints-contracts.js",
@@ -55892,7 +55918,7 @@
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 5185,
+          "offset": 5165,
           "implementation": "sha256:570f7adfea81239e6be1861785c163417b5d3ecfd6d8534e9709cbfc132bbe4c",
           "operations": 4
         },
@@ -55922,7 +55948,7 @@
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 1119,
+          "offset": 1099,
           "implementation": "sha256:c443d14c8c7875b6e13f192ad2f6e621d6f16cd07b2f421ece7486442fce2c7c",
           "operations": 8
         },
@@ -55970,31 +55996,31 @@
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 12476,
+          "offset": 12456,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11657,
+          "offset": 11637,
           "implementation": "sha256:067bb5d55617c146e143419d64898a17702dbc7ce4c2b76f373c11ff506dc809",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11680,
+          "offset": 11660,
           "implementation": "sha256:067bb5d55617c146e143419d64898a17702dbc7ce4c2b76f373c11ff506dc809",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11972,
+          "offset": 11952,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11103,
+          "offset": 11083,
           "implementation": "sha256:067bb5d55617c146e143419d64898a17702dbc7ce4c2b76f373c11ff506dc809",
           "operations": 2
         },
@@ -56117,7 +56143,7 @@
       "method": "solveCoupled",
       "origin": {
         "module": "src/core-domains/physics/solver/mixed-step.js",
-        "offset": 17312,
+        "offset": 17292,
         "dependencies": [
           "src/core-domains/physics/solver/mixed-step.js",
           "src/core-domains/physics/solver/linear-solver.js",
@@ -56150,7 +56176,7 @@
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 5185,
+          "offset": 5165,
           "implementation": "sha256:570f7adfea81239e6be1861785c163417b5d3ecfd6d8534e9709cbfc132bbe4c",
           "operations": 4
         },
@@ -56180,7 +56206,7 @@
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 1119,
+          "offset": 1099,
           "implementation": "sha256:c443d14c8c7875b6e13f192ad2f6e621d6f16cd07b2f421ece7486442fce2c7c",
           "operations": 8
         },
@@ -56228,31 +56254,31 @@
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 12476,
+          "offset": 12456,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11657,
+          "offset": 11637,
           "implementation": "sha256:067bb5d55617c146e143419d64898a17702dbc7ce4c2b76f373c11ff506dc809",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11680,
+          "offset": 11660,
           "implementation": "sha256:067bb5d55617c146e143419d64898a17702dbc7ce4c2b76f373c11ff506dc809",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11972,
+          "offset": 11952,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11103,
+          "offset": 11083,
           "implementation": "sha256:067bb5d55617c146e143419d64898a17702dbc7ce4c2b76f373c11ff506dc809",
           "operations": 2
         },
@@ -58418,19 +58444,19 @@
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -58501,7 +58527,7 @@
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 5185,
+          "offset": 5165,
           "implementation": "sha256:570f7adfea81239e6be1861785c163417b5d3ecfd6d8534e9709cbfc132bbe4c",
           "operations": 4
         },
@@ -58531,7 +58557,7 @@
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 1119,
+          "offset": 1099,
           "implementation": "sha256:c443d14c8c7875b6e13f192ad2f6e621d6f16cd07b2f421ece7486442fce2c7c",
           "operations": 8
         },
@@ -58579,31 +58605,31 @@
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 12476,
+          "offset": 12456,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11657,
+          "offset": 11637,
           "implementation": "sha256:067bb5d55617c146e143419d64898a17702dbc7ce4c2b76f373c11ff506dc809",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11680,
+          "offset": 11660,
           "implementation": "sha256:067bb5d55617c146e143419d64898a17702dbc7ce4c2b76f373c11ff506dc809",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11972,
+          "offset": 11952,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11103,
+          "offset": 11083,
           "implementation": "sha256:067bb5d55617c146e143419d64898a17702dbc7ce4c2b76f373c11ff506dc809",
           "operations": 2
         },
@@ -59186,19 +59212,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -59274,19 +59300,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -60222,19 +60248,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -60535,19 +60561,19 @@
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -60604,19 +60630,19 @@
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -60673,19 +60699,19 @@
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -60932,19 +60958,19 @@
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -61487,7 +61513,7 @@
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 5185,
+          "offset": 5165,
           "implementation": "sha256:570f7adfea81239e6be1861785c163417b5d3ecfd6d8534e9709cbfc132bbe4c",
           "operations": 4
         },
@@ -61517,7 +61543,7 @@
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 1119,
+          "offset": 1099,
           "implementation": "sha256:c443d14c8c7875b6e13f192ad2f6e621d6f16cd07b2f421ece7486442fce2c7c",
           "operations": 8
         },
@@ -61565,31 +61591,31 @@
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 12476,
+          "offset": 12456,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11657,
+          "offset": 11637,
           "implementation": "sha256:067bb5d55617c146e143419d64898a17702dbc7ce4c2b76f373c11ff506dc809",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11680,
+          "offset": 11660,
           "implementation": "sha256:067bb5d55617c146e143419d64898a17702dbc7ce4c2b76f373c11ff506dc809",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11972,
+          "offset": 11952,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         },
         {
           "module": "src/core-domains/physics/solver/mixed-step.js",
-          "offset": 11103,
+          "offset": 11083,
           "implementation": "sha256:067bb5d55617c146e143419d64898a17702dbc7ce4c2b76f373c11ff506dc809",
           "operations": 2
         },
@@ -62984,7 +63010,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/postprocess/operations.js",
-        "offset": 2049,
+        "offset": 2079,
         "dependencies": [
           "src/core-domains/render/postprocess/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -62996,24 +63022,25 @@
       "calculations": [
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 1200,
+          "offset": 1214,
           "implementation": "sha256:68febb7081e9bce664187ebe7bac9e0c4b772676a3f5eb760fa8c06670b2af7d",
           "operations": 2
         }
       ]
     },
     "renderAnimationCulling.evaluate": {
-      "identity": "sha256:edc64ac92a92de74515c84060ef2eb9ab11bb854fa5a317e4a3f905fa5988e3f",
+      "identity": "sha256:5ab048758b0fe92b26046b87935bb0c01701f216c379f7317de0cbdc4cd58f51",
       "service": "renderAnimationCulling",
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/animation/animation.js",
-        "offset": 2245,
+        "offset": 2296,
         "dependencies": [
-          "src/core-domains/render/animation/animation.js"
+          "src/core-domains/render/animation/animation.js",
+          "src/core-domains/render/execution-values.js"
         ]
       },
-      "reason": "Runtime effects: runtime",
+      "reason": "Missing portable type for visibleViews",
       "executionOwner": "service"
     },
     "renderAnimationRenderBridge.evaluate": {
@@ -63022,7 +63049,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/bridge/operations.js",
-        "offset": 1425,
+        "offset": 1484,
         "dependencies": [
           "src/core-domains/render/bridge/operations.js",
           "src/core-domains/render/execution-values.js",
@@ -63043,13 +63070,13 @@
       "calculations": [
         {
           "module": "src/core-domains/render/bridge/operations.js",
-          "offset": 1800,
+          "offset": 1859,
           "implementation": "sha256:efb009c7aa3cbb3c334f351c5577cea8d7752ed2088d01509801c79c99fd28c8",
           "operations": 4
         },
         {
           "module": "src/core-domains/render/bridge/operations.js",
-          "offset": 1860,
+          "offset": 1919,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         },
@@ -63091,9 +63118,10 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/animation/animation.js",
-        "offset": 2456,
+        "offset": 2447,
         "dependencies": [
           "src/core-domains/render/animation/animation.js",
+          "src/core-domains/render/execution-values.js",
           "src/core-domains/render/geometry/transforms.js",
           "src/core-domains/render/geometry/geometry.js",
           "src/foundation/contract-fields.js"
@@ -63105,13 +63133,13 @@
       "calculations": [
         {
           "module": "src/core-domains/render/animation/animation.js",
-          "offset": 1561,
+          "offset": 1612,
           "implementation": "sha256:53490c5bedbbb31dced75e932287fd20d96cd98c06ac7692e8acb5669d9dee9f",
           "operations": 3
         },
         {
           "module": "src/core-domains/render/animation/animation.js",
-          "offset": 1574,
+          "offset": 1625,
           "implementation": "sha256:4554f2f0b93d3f79eb8433ee551f1d2172176db8ffa74e63aa9758ffc3694b48",
           "operations": 2
         },
@@ -63147,7 +63175,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/postprocess/operations.js",
-        "offset": 3648,
+        "offset": 3738,
         "dependencies": [
           "src/core-domains/render/postprocess/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -63159,7 +63187,7 @@
       "calculations": [
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 1200,
+          "offset": 1214,
           "implementation": "sha256:68febb7081e9bce664187ebe7bac9e0c4b772676a3f5eb760fa8c06670b2af7d",
           "operations": 2
         }
@@ -63230,7 +63258,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/bridge/operations.js",
-        "offset": 1097,
+        "offset": 1156,
         "dependencies": [
           "src/core-domains/render/bridge/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -63284,7 +63312,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/animation/animation.js",
-        "offset": 2006,
+        "offset": 2057,
         "dependencies": [
           "src/core-domains/render/animation/animation.js",
           "src/core-domains/render/geometry/transforms.js"
@@ -63296,7 +63324,7 @@
       "calculations": [
         {
           "module": "src/core-domains/render/animation/animation.js",
-          "offset": 2223,
+          "offset": 2274,
           "implementation": "sha256:efb009c7aa3cbb3c334f351c5577cea8d7752ed2088d01509801c79c99fd28c8",
           "operations": 4
         }
@@ -63322,7 +63350,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/postprocess/operations.js",
-        "offset": 1664,
+        "offset": 1694,
         "dependencies": [
           "src/core-domains/render/postprocess/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -63334,7 +63362,7 @@
       "calculations": [
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 1200,
+          "offset": 1214,
           "implementation": "sha256:68febb7081e9bce664187ebe7bac9e0c4b772676a3f5eb760fa8c06670b2af7d",
           "operations": 2
         }
@@ -63702,7 +63730,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/bridge/operations.js",
-        "offset": 642,
+        "offset": 701,
         "dependencies": [
           "src/core-domains/render/bridge/operations.js",
           "src/core-domains/render/execution-values.js",
@@ -63954,12 +63982,12 @@
       "executionOwner": "service"
     },
     "renderCapture.evaluate": {
-      "identity": "sha256:56a064c5f421dd43c3a3e3e7632d4f7f2dc03b8cd7f41a0e33777e48e7df16f8",
+      "identity": "sha256:7ebd5e12848153217a8f07b36ee81938dfafc7e0125447d04642a1127c800366",
       "service": "renderCapture",
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/capture/operations.js",
-        "offset": 1034,
+        "offset": 1100,
         "dependencies": [
           "src/core-domains/render/capture/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -63971,7 +63999,7 @@
       "calculations": [
         {
           "module": "src/core-domains/render/capture/operations.js",
-          "offset": 443,
+          "offset": 509,
           "implementation": "sha256:42fa77d02c3928f526ef8b3ee4f1c711d22132cdbc473f8098add94cfc36ece3",
           "operations": 2
         }
@@ -63983,7 +64011,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/capture/operations.js",
-        "offset": 724,
+        "offset": 790,
         "dependencies": [
           "src/core-domains/render/capture/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -63995,7 +64023,7 @@
       "calculations": [
         {
           "module": "src/core-domains/render/capture/operations.js",
-          "offset": 443,
+          "offset": 509,
           "implementation": "sha256:42fa77d02c3928f526ef8b3ee4f1c711d22132cdbc473f8098add94cfc36ece3",
           "operations": 2
         }
@@ -64060,7 +64088,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/postprocess/operations.js",
-        "offset": 1503,
+        "offset": 1533,
         "dependencies": [
           "src/core-domains/render/postprocess/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -64072,13 +64100,13 @@
       "calculations": [
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 1639,
+          "offset": 1669,
           "implementation": "sha256:68febb7081e9bce664187ebe7bac9e0c4b772676a3f5eb760fa8c06670b2af7d",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 1200,
+          "offset": 1214,
           "implementation": "sha256:68febb7081e9bce664187ebe7bac9e0c4b772676a3f5eb760fa8c06670b2af7d",
           "operations": 2
         }
@@ -64104,7 +64132,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/frame/frame.js",
-        "offset": 2552,
+        "offset": 2673,
         "dependencies": [
           "src/core-domains/render/frame/frame.js"
         ]
@@ -64132,7 +64160,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/diagnostics/operations.js",
-        "offset": 2576,
+        "offset": 2797,
         "dependencies": [
           "src/core-domains/render/diagnostics/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -64186,7 +64214,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/postprocess/operations.js",
-        "offset": 3026,
+        "offset": 3056,
         "dependencies": [
           "src/core-domains/render/postprocess/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -64198,13 +64226,13 @@
       "calculations": [
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 3258,
+          "offset": 3288,
           "implementation": "sha256:0f413ff8f7c2787912305e261ff68cf88dbc4fdce6b6e852d9a1818b79104c00",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 1200,
+          "offset": 1214,
           "implementation": "sha256:68febb7081e9bce664187ebe7bac9e0c4b772676a3f5eb760fa8c06670b2af7d",
           "operations": 2
         }
@@ -64537,7 +64565,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/diagnostics/operations.js",
-        "offset": 2391,
+        "offset": 2612,
         "dependencies": [
           "src/core-domains/render/diagnostics/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -64662,7 +64690,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/frame/frame.js",
-        "offset": 1555,
+        "offset": 1648,
         "dependencies": [
           "src/core-domains/render/frame/frame.js",
           "src/core-domains/render/contracts/portable-value.js",
@@ -64678,7 +64706,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/frame/frame.js",
-        "offset": 1045,
+        "offset": 1138,
         "dependencies": [
           "src/core-domains/render/frame/frame.js",
           "src/core-domains/render/contracts/kits/render-frame-schema-kit/contracts.js",
@@ -64695,7 +64723,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/frame/frame.js",
-        "offset": 2128,
+        "offset": 2221,
         "dependencies": [
           "src/core-domains/render/frame/frame.js"
         ]
@@ -64709,7 +64737,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/frame/frame.js",
-        "offset": 2906,
+        "offset": 3027,
         "dependencies": [
           "src/core-domains/render/frame/frame.js",
           "src/core-domains/render/contracts/portable-value.js",
@@ -64735,12 +64763,12 @@
       "executionOwner": "service"
     },
     "renderFramePresent.evaluate": {
-      "identity": "sha256:ae0c0e13efde76330db21880b3f008789780b91a00a3571609faa36da6563986",
+      "identity": "sha256:23f62f830c02fc43b58e067756072468e8860cd00658abd49d29af55704b5bc1",
       "service": "renderFramePresent",
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/frame/frame.js",
-        "offset": 2402,
+        "offset": 2495,
         "dependencies": [
           "src/core-domains/render/frame/frame.js"
         ]
@@ -64749,7 +64777,7 @@
       "executionOwner": "service"
     },
     "renderFrameProof.evaluate": {
-      "identity": "sha256:d7e3b4637aabf47a5649faa936a69faeb34448a82716398de7696239673c2235",
+      "identity": "sha256:37f641a0da177b6c97fb2f022eb2001764504b49b1d384bb2be1df3be647375c",
       "service": "renderFrameProof",
       "method": "evaluate",
       "origin": {
@@ -64769,7 +64797,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/frame/frame.js",
-        "offset": 2806,
+        "offset": 2927,
         "dependencies": [
           "src/core-domains/render/frame/frame.js"
         ]
@@ -64778,7 +64806,7 @@
       "executionOwner": "service"
     },
     "renderFrameRequest.evaluate": {
-      "identity": "sha256:c094533cd5622160cf435905550faac662f34fe350ea22a6e8fb1d8eafba7aaa",
+      "identity": "sha256:38fdca171e3bd93213492bd52a53b7b6a5ac546b9e8c1316ee51feec7612d47c",
       "service": "renderFrameRequest",
       "method": "evaluate",
       "origin": {
@@ -64848,7 +64876,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/frame/frame.js",
-        "offset": 1839,
+        "offset": 1932,
         "dependencies": [
           "src/core-domains/render/frame/frame.js"
         ]
@@ -64876,7 +64904,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/visibility/visibility.js",
-        "offset": 377,
+        "offset": 428,
         "dependencies": [
           "src/core-domains/render/visibility/visibility.js",
           "src/core-domains/render/geometry/transforms.js"
@@ -64888,13 +64916,13 @@
       "calculations": [
         {
           "module": "src/core-domains/render/visibility/visibility.js",
-          "offset": 600,
+          "offset": 651,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/visibility/visibility.js",
-          "offset": 822,
+          "offset": 873,
           "implementation": "sha256:a99b4a2942e919017884d34f3bc2c344a541f37ee3944bd78b1e0fc4ea8af04d",
           "operations": 6
         },
@@ -65100,7 +65128,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/animation/animation.js",
-        "offset": 766,
+        "offset": 817,
         "dependencies": [
           "src/core-domains/render/animation/animation.js",
           "src/core-domains/render/geometry/geometry.js",
@@ -65117,7 +65145,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/diagnostics/operations.js",
-        "offset": 2239,
+        "offset": 2460,
         "dependencies": [
           "src/core-domains/render/diagnostics/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -65164,7 +65192,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/visibility/visibility.js",
-        "offset": 2302,
+        "offset": 2353,
         "dependencies": [
           "src/core-domains/render/visibility/visibility.js"
         ]
@@ -65537,7 +65565,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/bridge/operations.js",
-        "offset": 2141,
+        "offset": 2200,
         "dependencies": [
           "src/core-domains/render/bridge/operations.js",
           "src/core-domains/render/execution-values.js",
@@ -65611,19 +65639,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -65706,19 +65734,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -65843,19 +65871,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -65966,19 +65994,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -66061,19 +66089,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -66156,19 +66184,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -66255,19 +66283,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -66336,19 +66364,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -66435,7 +66463,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/animation/animation.js",
-        "offset": 1806,
+        "offset": 1857,
         "dependencies": [
           "src/core-domains/render/animation/animation.js",
           "src/core-domains/render/geometry/transforms.js",
@@ -66483,7 +66511,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/postprocess/operations.js",
-        "offset": 2781,
+        "offset": 2811,
         "dependencies": [
           "src/core-domains/render/postprocess/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -66495,19 +66523,19 @@
       "calculations": [
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 2853,
+          "offset": 2883,
           "implementation": "sha256:ce199a2d1df5884b7f1c472feee5c87eaaab1a5da52c0625a0cbe024403067e7",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 2985,
+          "offset": 3015,
           "implementation": "sha256:5c30b60e07dd9f79cbc4440d8491119823f290fb4afa44fcddebf2e751ca5d0c",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 1200,
+          "offset": 1214,
           "implementation": "sha256:68febb7081e9bce664187ebe7bac9e0c4b772676a3f5eb760fa8c06670b2af7d",
           "operations": 2
         }
@@ -66519,7 +66547,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/capture/operations.js",
-        "offset": 1249,
+        "offset": 1559,
         "dependencies": [
           "src/core-domains/render/capture/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -66531,7 +66559,7 @@
       "calculations": [
         {
           "module": "src/core-domains/render/capture/operations.js",
-          "offset": 443,
+          "offset": 509,
           "implementation": "sha256:42fa77d02c3928f526ef8b3ee4f1c711d22132cdbc473f8098add94cfc36ece3",
           "operations": 2
         }
@@ -66611,7 +66639,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/bridge/operations.js",
-        "offset": 332,
+        "offset": 391,
         "dependencies": [
           "src/core-domains/render/bridge/operations.js",
           "src/core-domains/render/execution-values.js",
@@ -66668,7 +66696,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/visibility/visibility.js",
-        "offset": 1838,
+        "offset": 1889,
         "dependencies": [
           "src/core-domains/render/visibility/visibility.js"
         ]
@@ -66962,7 +66990,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/diagnostics/operations.js",
-        "offset": 1944,
+        "offset": 2165,
         "dependencies": [
           "src/core-domains/render/diagnostics/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -67055,7 +67083,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/visibility/visibility.js",
-        "offset": 1363,
+        "offset": 1414,
         "dependencies": [
           "src/core-domains/render/visibility/visibility.js"
         ]
@@ -67069,7 +67097,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/animation/animation.js",
-        "offset": 146,
+        "offset": 197,
         "dependencies": [
           "src/core-domains/render/animation/animation.js",
           "src/core-domains/render/geometry/transforms.js"
@@ -67084,7 +67112,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/postprocess/operations.js",
-        "offset": 3884,
+        "offset": 3974,
         "dependencies": [
           "src/core-domains/render/postprocess/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -67096,7 +67124,7 @@
       "calculations": [
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 1200,
+          "offset": 1214,
           "implementation": "sha256:68febb7081e9bce664187ebe7bac9e0c4b772676a3f5eb760fa8c06670b2af7d",
           "operations": 2
         }
@@ -67108,7 +67136,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/postprocess/operations.js",
-        "offset": 176,
+        "offset": 172,
         "dependencies": [
           "src/core-domains/render/postprocess/operations.js",
           "src/core-domains/render/execution-values.js",
@@ -67125,7 +67153,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/bridge/operations.js",
-        "offset": 3250,
+        "offset": 3158,
         "dependencies": [
           "src/core-domains/render/bridge/operations.js",
           "src/core-domains/render/execution-values.js",
@@ -67219,7 +67247,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/provider/operations.js",
-        "offset": 1615,
+        "offset": 1695,
         "dependencies": [
           "src/core-domains/render/provider/operations.js",
           "src/core-domains/render/execution-values.js",
@@ -67282,7 +67310,7 @@
       "executionOwner": "service"
     },
     "renderProviderSelection.evaluate": {
-      "identity": "sha256:fefebff212a523ec03cb790bb2cf8d6ca60b84feb560c05aa1accd8112773c9d",
+      "identity": "sha256:d0138ed1435eb15560e483bad1567b8c5153c7ca686fdee0c0ebb3fb524cc4f1",
       "service": "renderProviderSelection",
       "method": "evaluate",
       "origin": {
@@ -67328,7 +67356,7 @@
       "executionOwner": "service"
     },
     "renderReadback.evaluate": {
-      "identity": "sha256:2159684a57cad2afdf1da03ac54dc946658cce0126cf8803dcff3682280a6921",
+      "identity": "sha256:a47f2e5ac6ef5cd130a4475d180a3dd6fadb169229f6368dfc4a4757d579591e",
       "service": "renderReadback",
       "method": "evaluate",
       "origin": {
@@ -67345,7 +67373,7 @@
       "calculations": [
         {
           "module": "src/core-domains/render/capture/operations.js",
-          "offset": 443,
+          "offset": 509,
           "implementation": "sha256:42fa77d02c3928f526ef8b3ee4f1c711d22132cdbc473f8098add94cfc36ece3",
           "operations": 2
         }
@@ -67607,19 +67635,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -67689,19 +67717,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -67731,19 +67759,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -68316,7 +68344,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/postprocess/operations.js",
-        "offset": 2286,
+        "offset": 2316,
         "dependencies": [
           "src/core-domains/render/postprocess/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -68328,37 +68356,37 @@
       "calculations": [
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 2399,
+          "offset": 2429,
           "implementation": "sha256:4930cb83afa3fc81d1fca9249534da73a14689586dba26d7f37d976487dfebdb",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 2520,
+          "offset": 2550,
           "implementation": "sha256:94821471bb13e0b544c9379a952d7c640e0908247ec70c48fa1ea1042c7379bf",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 2581,
+          "offset": 2611,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 2602,
+          "offset": 2632,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 2719,
+          "offset": 2749,
           "implementation": "sha256:0f413ff8f7c2787912305e261ff68cf88dbc4fdce6b6e852d9a1818b79104c00",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 1200,
+          "offset": 1214,
           "implementation": "sha256:68febb7081e9bce664187ebe7bac9e0c4b772676a3f5eb760fa8c06670b2af7d",
           "operations": 2
         }
@@ -68370,7 +68398,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/capture/operations.js",
-        "offset": 1483,
+        "offset": 1793,
         "dependencies": [
           "src/core-domains/render/capture/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -68382,13 +68410,13 @@
       "calculations": [
         {
           "module": "src/core-domains/render/capture/operations.js",
-          "offset": 1777,
+          "offset": 2087,
           "implementation": "sha256:75136ed6be270efb46243e1b8b4b9d852d0bacd2a5a5fc7a74100d993f8bb614",
           "operations": 3
         },
         {
           "module": "src/core-domains/render/capture/operations.js",
-          "offset": 443,
+          "offset": 509,
           "implementation": "sha256:42fa77d02c3928f526ef8b3ee4f1c711d22132cdbc473f8098add94cfc36ece3",
           "operations": 2
         }
@@ -68622,19 +68650,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -68804,19 +68832,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -68899,19 +68927,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -68994,19 +69022,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -69089,19 +69117,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -69127,7 +69155,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/diagnostics/operations.js",
-        "offset": 1714,
+        "offset": 1935,
         "dependencies": [
           "src/core-domains/render/diagnostics/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -69247,19 +69275,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -69342,19 +69370,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -69496,7 +69524,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/animation/animation.js",
-        "offset": 453,
+        "offset": 504,
         "dependencies": [
           "src/core-domains/render/animation/animation.js",
           "src/core-domains/render/geometry/transforms.js"
@@ -69547,7 +69575,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/animation/animation.js",
-        "offset": 1127,
+        "offset": 1178,
         "dependencies": [
           "src/core-domains/render/animation/animation.js",
           "src/core-domains/render/geometry/transforms.js",
@@ -69561,25 +69589,25 @@
       "calculations": [
         {
           "module": "src/core-domains/render/animation/animation.js",
-          "offset": 1561,
+          "offset": 1612,
           "implementation": "sha256:53490c5bedbbb31dced75e932287fd20d96cd98c06ac7692e8acb5669d9dee9f",
           "operations": 3
         },
         {
           "module": "src/core-domains/render/animation/animation.js",
-          "offset": 1574,
+          "offset": 1625,
           "implementation": "sha256:4554f2f0b93d3f79eb8433ee551f1d2172176db8ffa74e63aa9758ffc3694b48",
           "operations": 2
         }
       ]
     },
     "renderSkyRenderBridge.evaluate": {
-      "identity": "sha256:24b92d02c1731949e3fc973170ab7f7346915695463058041308561155255c45",
+      "identity": "sha256:ed89e636f31ff6600c9294154d62ede3fe3587d218607814933cc4222c249849",
       "service": "renderSkyRenderBridge",
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/bridge/operations.js",
-        "offset": 2332,
+        "offset": 2391,
         "dependencies": [
           "src/core-domains/render/bridge/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -70351,12 +70379,12 @@
       "executionOwner": "service"
     },
     "renderTemporalUpscale.evaluate": {
-      "identity": "sha256:0cf5c304504cd9f85c59c1785bcc6d4e530f707185def9e6c983f33b4130f7d6",
+      "identity": "sha256:d57d764b796a889576c3df498d3f9fb16dcf19ec55463a803ae1592521c9b0be",
       "service": "renderTemporalUpscale",
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/postprocess/operations.js",
-        "offset": 3315,
+        "offset": 3345,
         "dependencies": [
           "src/core-domains/render/postprocess/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -70368,19 +70396,25 @@
       "calculations": [
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 3571,
+          "offset": 3596,
           "implementation": "sha256:8153c692e9779b1d3c729f36d1c75de4e935250278cb55269d353df203edf88d",
           "operations": 4
         },
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 3605,
+          "offset": 3630,
           "implementation": "sha256:8153c692e9779b1d3c729f36d1c75de4e935250278cb55269d353df203edf88d",
           "operations": 4
         },
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 1200,
+          "offset": 3699,
+          "implementation": "sha256:ba61d7dd2424efb74725a91adbc6e16f1e15df077acc7f6969adb81ea3c37431",
+          "operations": 4
+        },
+        {
+          "module": "src/core-domains/render/postprocess/operations.js",
+          "offset": 1214,
           "implementation": "sha256:68febb7081e9bce664187ebe7bac9e0c4b772676a3f5eb760fa8c06670b2af7d",
           "operations": 2
         }
@@ -70418,7 +70452,7 @@
       ]
     },
     "renderTerrainRender.evaluate": {
-      "identity": "sha256:391330e1bf3cd7855e07e35a6b6875058af7a5b16871b730d9ba90cf8dd3e797",
+      "identity": "sha256:8848232295167136c395df2d3f2d9a45ed50a99f4e10917f5a6358611aebd3f8",
       "service": "renderTerrainRender",
       "method": "evaluate",
       "origin": {
@@ -70431,7 +70465,7 @@
           "src/core-domains/render/buffer/buffer-contracts.js"
         ]
       },
-      "reason": "Missing portable type for grid",
+      "reason": "Runtime effects: runtime",
       "executionOwner": "service",
       "decomposition": "mixed",
       "calculations": [
@@ -70462,15 +70496,18 @@
       ]
     },
     "renderTerrainRenderBridge.evaluate": {
-      "identity": "sha256:4319f443bcb4d7acb2991d5e448fd3073e310b4254db46329da8d69f4e96ab6f",
+      "identity": "sha256:e7890128ab0d601ec3b39680f61f6f496727208fe68d76780a75b5324604614b",
       "service": "renderTerrainRenderBridge",
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/bridge/operations.js",
-        "offset": 2549,
+        "offset": 2635,
         "dependencies": [
           "src/core-domains/render/bridge/operations.js",
-          "src/core-domains/render/execution-values.js"
+          "src/core-domains/render/geometry/geometry.js",
+          "src/core-domains/render/execution-values.js",
+          "src/foundation/contract-fields.js",
+          "src/core-domains/render/buffer/buffer-contracts.js"
         ]
       },
       "reason": "Unsupported parameter binding",
@@ -70478,15 +70515,15 @@
       "decomposition": "mixed",
       "calculations": [
         {
-          "module": "src/core-domains/render/bridge/operations.js",
-          "offset": 2893,
-          "implementation": "sha256:42fa77d02c3928f526ef8b3ee4f1c711d22132cdbc473f8098add94cfc36ece3",
+          "module": "src/core-domains/render/geometry/geometry.js",
+          "offset": 4529,
+          "implementation": "sha256:68febb7081e9bce664187ebe7bac9e0c4b772676a3f5eb760fa8c06670b2af7d",
           "operations": 2
         },
         {
-          "module": "src/core-domains/render/bridge/operations.js",
-          "offset": 2909,
-          "implementation": "sha256:42fa77d02c3928f526ef8b3ee4f1c711d22132cdbc473f8098add94cfc36ece3",
+          "module": "src/core-domains/render/geometry/geometry.js",
+          "offset": 4672,
+          "implementation": "sha256:4b61b7d76d85a1de973e2e809deb8aaf07b80d50448491a28f3a5903c00f9c1a",
           "operations": 2
         }
       ]
@@ -71035,7 +71072,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/postprocess/operations.js",
-        "offset": 1362,
+        "offset": 1392,
         "dependencies": [
           "src/core-domains/render/postprocess/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -71047,7 +71084,7 @@
       "calculations": [
         {
           "module": "src/core-domains/render/postprocess/operations.js",
-          "offset": 1200,
+          "offset": 1214,
           "implementation": "sha256:68febb7081e9bce664187ebe7bac9e0c4b772676a3f5eb760fa8c06670b2af7d",
           "operations": 2
         }
@@ -71264,7 +71301,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/capture/operations.js",
-        "offset": 1893,
+        "offset": 2203,
         "dependencies": [
           "src/core-domains/render/capture/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -71276,7 +71313,7 @@
       "calculations": [
         {
           "module": "src/core-domains/render/capture/operations.js",
-          "offset": 443,
+          "offset": 509,
           "implementation": "sha256:42fa77d02c3928f526ef8b3ee4f1c711d22132cdbc473f8098add94cfc36ece3",
           "operations": 2
         }
@@ -71432,10 +71469,11 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/visibility/visibility.js",
-        "offset": 3329,
+        "offset": 3418,
         "dependencies": [
           "src/core-domains/render/visibility/visibility.js",
           "src/foundation/stable-values.js",
+          "src/core-domains/render/execution-values.js",
           "src/core-domains/render/geometry/transforms.js"
         ]
       },
@@ -71445,25 +71483,25 @@
       "calculations": [
         {
           "module": "src/core-domains/render/visibility/visibility.js",
-          "offset": 2861,
+          "offset": 2950,
           "implementation": "sha256:cce877eb4b01686680c8c5d772a02c627ffe72946f583953ac6367c6b4f2eb07",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/visibility/visibility.js",
-          "offset": 2892,
+          "offset": 2981,
           "implementation": "sha256:5a6bc735ba83425df6c677deed66543603456a82da8f02db028d02572adface3",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/visibility/visibility.js",
-          "offset": 600,
+          "offset": 651,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/visibility/visibility.js",
-          "offset": 822,
+          "offset": 873,
           "implementation": "sha256:a99b4a2942e919017884d34f3bc2c344a541f37ee3944bd78b1e0fc4ea8af04d",
           "operations": 6
         },
@@ -71488,14 +71526,15 @@
       ]
     },
     "renderVisibilityQuery.evaluate": {
-      "identity": "sha256:2b220a4a993cbf9bc268d3d952cd5e3c473804fdcd0ceee816a2d529f3f185ce",
+      "identity": "sha256:a9a25ed573aa417bb8f617c7c75ac2de7ef1a5e9b16a6c9afb4b04118b5324c8",
       "service": "renderVisibilityQuery",
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/visibility/visibility.js",
-        "offset": 2394,
+        "offset": 2445,
         "dependencies": [
           "src/core-domains/render/visibility/visibility.js",
+          "src/core-domains/render/execution-values.js",
           "src/core-domains/render/geometry/transforms.js"
         ]
       },
@@ -71505,25 +71544,25 @@
       "calculations": [
         {
           "module": "src/core-domains/render/visibility/visibility.js",
-          "offset": 2861,
+          "offset": 2950,
           "implementation": "sha256:cce877eb4b01686680c8c5d772a02c627ffe72946f583953ac6367c6b4f2eb07",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/visibility/visibility.js",
-          "offset": 2892,
+          "offset": 2981,
           "implementation": "sha256:5a6bc735ba83425df6c677deed66543603456a82da8f02db028d02572adface3",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/visibility/visibility.js",
-          "offset": 600,
+          "offset": 651,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         },
         {
           "module": "src/core-domains/render/visibility/visibility.js",
-          "offset": 822,
+          "offset": 873,
           "implementation": "sha256:a99b4a2942e919017884d34f3bc2c344a541f37ee3944bd78b1e0fc4ea8af04d",
           "operations": 6
         },
@@ -71591,7 +71630,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/bridge/operations.js",
-        "offset": 2969,
+        "offset": 2877,
         "dependencies": [
           "src/core-domains/render/bridge/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -71603,7 +71642,7 @@
       "calculations": [
         {
           "module": "src/core-domains/render/bridge/operations.js",
-          "offset": 3125,
+          "offset": 3033,
           "implementation": "sha256:d9b5eaf1b21817972fd819f0350c58e18dfa82a9a33a48afd9ac1238221f5565",
           "operations": 2
         }
@@ -71759,7 +71798,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/bridge/operations.js",
-        "offset": 844,
+        "offset": 903,
         "dependencies": [
           "src/core-domains/render/bridge/operations.js",
           "src/core-domains/render/execution-values.js",
@@ -71816,7 +71855,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/xr/operations.js",
-        "offset": 1610,
+        "offset": 1904,
         "dependencies": [
           "src/core-domains/render/xr/operations.js",
           "src/core-domains/render/execution-values.js",
@@ -71856,7 +71895,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/xr/operations.js",
-        "offset": 1119,
+        "offset": 1184,
         "dependencies": [
           "src/core-domains/render/xr/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -71871,7 +71910,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/xr/operations.js",
-        "offset": 955,
+        "offset": 1020,
         "dependencies": [
           "src/core-domains/render/xr/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -71881,12 +71920,12 @@
       "executionOwner": "service"
     },
     "renderXrMultiview.evaluate": {
-      "identity": "sha256:60d7c43c76b7d5637fdff310c945622c702771f93ebc6bbf082292c21607b046",
+      "identity": "sha256:53fadab1efc3e70b9c5446cc4e29254dcc8a7208e46622c8606648a6493ca4bd",
       "service": "renderXrMultiview",
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/xr/operations.js",
-        "offset": 1351,
+        "offset": 1416,
         "dependencies": [
           "src/core-domains/render/xr/operations.js",
           "src/core-domains/render/execution-values.js",
@@ -71939,7 +71978,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/xr/operations.js",
-        "offset": 544,
+        "offset": 609,
         "dependencies": [
           "src/core-domains/render/xr/operations.js",
           "src/core-domains/render/execution-values.js"
@@ -71949,7 +71988,7 @@
       "executionOwner": "service"
     },
     "renderXrView.evaluate": {
-      "identity": "sha256:a404c32b4a3019022809ff4d1d181916064895220a9803b568828e3d7e887288",
+      "identity": "sha256:e0a8c2552d1f4ac529f9c89b248228592ed07b732feea5c4f02ac4f19d9b932a",
       "service": "renderXrView",
       "method": "evaluate",
       "origin": {
@@ -73087,19 +73126,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73124,19 +73163,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73161,19 +73200,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73198,19 +73237,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73235,19 +73274,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73272,19 +73311,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73309,19 +73348,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73346,19 +73385,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73383,19 +73422,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73420,19 +73459,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73457,19 +73496,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73494,19 +73533,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73531,19 +73570,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73568,19 +73607,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73605,19 +73644,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73642,19 +73681,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73679,19 +73718,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73716,19 +73755,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73753,19 +73792,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73790,19 +73829,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73827,19 +73866,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73864,19 +73903,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73901,19 +73940,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73938,19 +73977,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -73975,19 +74014,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74012,19 +74051,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74049,19 +74088,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74086,19 +74125,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74123,19 +74162,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74160,19 +74199,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74197,19 +74236,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74234,19 +74273,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74271,19 +74310,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74308,19 +74347,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74345,19 +74384,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74382,19 +74421,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74419,19 +74458,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74456,19 +74495,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74493,19 +74532,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74530,19 +74569,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74567,19 +74606,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74604,19 +74643,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74641,19 +74680,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74678,19 +74717,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74834,19 +74873,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74871,19 +74910,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74908,19 +74947,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74945,19 +74984,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -74982,19 +75021,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -75019,19 +75058,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -75056,19 +75095,19 @@
       "calculations": [
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -75292,19 +75331,19 @@
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         }
@@ -75375,19 +75414,19 @@
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1253,
+          "offset": 1382,
           "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 1794,
+          "offset": 1923,
           "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
           "operations": 2
         },
         {
           "module": "src/foundation/sha256.js",
-          "offset": 2443,
+          "offset": 2633,
           "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
           "operations": 4
         },

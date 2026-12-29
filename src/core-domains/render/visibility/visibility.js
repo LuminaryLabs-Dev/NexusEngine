@@ -1,4 +1,5 @@
 import { transformProduct, components } from "../geometry/transforms.js";
+import { distinct } from "../execution-values.js";
 import { stableStringify } from "../../../foundation/stable-values.js";
 
 function distance(x) {
@@ -58,6 +59,7 @@ export function lodSelection(range,thresholds) {
 }
 export function impostorSelection(range,limit) { return distance(range)>=distance(limit); }
 export function renderVisibilityQuery(item,views) {
+  distinct(views.map(view=>view.id));
   const visibleViews = [];
   let closest = Infinity;
   for (const view of views) {

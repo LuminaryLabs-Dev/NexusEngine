@@ -1,3 +1,4 @@
+import {androidXrDeviceProfiles,linuxArm64DeviceProfiles} from "./target/android-xr/kits/android-xr-target-kit/device-profiles.js";
 import {createToolchainRegistryService} from './toolchain/kits/toolchain-registry-kit/services.js';
 import {createToolchainResolutionService} from './toolchain/kits/toolchain-resolution-kit/services.js';
 import {createCompilerDriverService} from './compile/kits/compiler-driver-kit/services.js';
@@ -94,6 +95,7 @@ export function createBuildDomain(config = {}) {
     fetchSource: config.webFetchSource
   });
   const targetRegistry = createTargetRegistryService({
+    deviceProfiles: [...androidXrDeviceProfiles,...linuxArm64DeviceProfiles,...(config.deviceProfiles??[])],
     providers: [
       createHostNativeTargetProvider({...config.targets?.hostNative,webModuleLinker,processExecution,rustLowering,runtimeAbi,toolchainDiscovery}),
       createWebLiveTargetProvider({ ...config.targets?.webLive, linker: webModuleLinker }),

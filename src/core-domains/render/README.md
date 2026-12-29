@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:render`
 - Status: `stable-candidate`
-- Registry SHA-256: `9a4d4ba44c5fadef24af5344be2e2124c9b66ac9cabc547d235bcfe6c2e62c2c`
+- Registry SHA-256: `5dbcf7d81c550c51aa62984f412cbfb07a7ddf1994b48ce9fc0c12bd506e7138`
 - Public entry: `nexusengine/domains/render`
 
 ## Responsibility
@@ -15,6 +15,8 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 
 - Render domain identity
 - Render execution capability catalog
+- camera integration, bridges, provider selection, capture, XR and diagnostics
+- geometry, lighting, pipeline, frames, scene batching, visibility, animation, effects and postprocessing
 - provider-neutral Render contracts, lifecycle, portable device state, Surface state, resource state, Buffer state, Texture state, Shader state
 
 ## Does Not Own
@@ -243,7 +245,7 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 | `xr-view-kit` | `nexusengine/domains/render/xr/xr-view` | Evaluate xr view for portable XR frame and swapchain contracts. |
 | `xr-swapchain-kit` | `nexusengine/domains/render/xr/xr-swapchain` | Evaluate xr swapchain for portable XR frame and swapchain contracts. |
 | `xr-frame-timing-kit` | `nexusengine/domains/render/xr/xr-frame-timing` | Evaluate xr frame timing for portable XR frame and swapchain contracts. |
-| `xr-compositor-kit` | `nexusengine/domains/render/xr/xr-compositor` | Evaluate xr compositor for portable XR frame and swapchain contracts. |
+| `xr-compositor-kit` | `nexusengine/domains/render/xr/xr-compositor` | Validate stereo frame submissions and compose ready XR swapchain images. |
 | `xr-foveation-kit` | `nexusengine/domains/render/xr/xr-foveation` | Evaluate xr foveation for portable XR frame and swapchain contracts. |
 | `xr-multiview-kit` | `nexusengine/domains/render/xr/xr-multiview` | Evaluate xr multiview for portable XR frame and swapchain contracts. |
 | `render-visibility-query-kit` | `nexusengine/domains/render/visibility/render-visibility-query` | Union visible views for a bounded scene instance. |

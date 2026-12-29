@@ -21,6 +21,7 @@ export function frameBudget(elapsed,hz) {
 export function frameRequest(request) {
   const frame = normalizeRenderFrame({schema:RENDER_FRAME_SCHEMA,...request});
   if (new Set(frame.passIds).size!==frame.passIds.length) throw new Error("Duplicate pass");
+  if (new Set(frame.viewIds).size!==frame.viewIds.length) throw new Error("Duplicate view");
   return frame;
 }
 export function frameContext(request,previous) {
@@ -50,7 +51,7 @@ export function frameFence(state,signal) {
 }
 export function framePresent(state) {
   expect(state,"complete");
-  return {phase:"presented",sequence:state.sequence,generation:state.generation};
+  return {phase:"presented",frameId:state.frame.frameId,sequence:state.sequence,generation:state.generation};
 }
 export function contextLoss(state) {
   if (!["ready","acquired","submitted","complete","presented"].includes(state.phase)) throw new Error("Invalid context");

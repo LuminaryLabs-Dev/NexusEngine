@@ -65,7 +65,9 @@ function partitionTriangles(source, target) {
     const triangle = [geometry.indices[index], geometry.indices[index + 1], geometry.indices[index + 2]];
     const locked = target.options?.preserveProtectedTriangles !== false && triangle.some((vertex) => protectedSet.has(vertex));
     if (locked) {
-      push(`protected:${index / 3}`, triangle, true);
+      // Protected triangles are copied verbatim; one group avoids one job
+      // progress update and full-scene allocation per protected triangle.
+      push("protected", triangle, true);
       continue;
     }
     const partitionKey = Array.from(new Set(triangle.map((vertex) => partitions[vertex]))).sort().join("+");
@@ -128,6 +130,22 @@ export function createMeshoptimizerShapeProvider(options = {}) {
       const groups = partitionTriangles({ ...request.source, geometry: source }, request.target);
       const positions = Float32Array.from(source.positions);
       const flags = simplificationFlags(request);
+      // When outer borders may simplify, still freeze the interface against
+      // copied protected faces, including coincident material/attribute aliases.
+      let vertexLocks = null;
+      const positionOnly = request.target.options?.preserveProtectedTriangles === false;
+      const explicitLocks = positionOnly ? protectedVertices(request.source) : new Set();
+      if ((!flags.includes("LockBorder") && groups.some((group) => group.locked)) || explicitLocks.size) {
+        if (typeof module.simplifyWithAttributes !== "function")
+          throw new Error("Protected interfaces require MeshoptSimplifier.simplifyWithAttributes when borders are unlocked.");
+        const pointKey = (index) => `${positions[index * 3]},${positions[index * 3 + 1]},${positions[index * 3 + 2]}`;
+        const fixed = new Set([...explicitLocks].map(pointKey));
+        for (const group of groups) if (group.locked)
+          for (const index of group.indices) fixed.add(pointKey(index));
+        vertexLocks = new Uint8Array(positions.length / 3);
+        for (let index = 0; index < vertexLocks.length; index++)
+          if (fixed.has(pointKey(index))) vertexLocks[index] = 1;
+      }
       const resultIndices = [];
       let maximumError = 0;
 
@@ -140,17 +158,13 @@ export function createMeshoptimizerShapeProvider(options = {}) {
           ? indices.length
           : Math.max(3, Math.floor(indices.length * request.target.ratio / 3) * 3);
         if (group.locked || targetIndexCount >= indices.length || sourceTriangleCount <= 1) {
-          resultIndices.push(...indices);
+          for (const index of indices) resultIndices.push(index);
         } else {
-          const [simplified, error] = module.simplify(
-            indices,
-            positions,
-            3,
-            targetIndexCount,
-            request.target.maximumDeviation,
-            flags
-          );
-          resultIndices.push(...simplified);
+          const [simplified, error] = vertexLocks
+            ? module.simplifyWithAttributes(indices, positions, 3, new Float32Array(0), 0, [], vertexLocks,
+                targetIndexCount, request.target.maximumDeviation, flags)
+            : module.simplify(indices, positions, 3, targetIndexCount, request.target.maximumDeviation, flags);
+          for (const index of simplified) resultIndices.push(index);
           maximumError = Math.max(maximumError, Number(error) || 0);
         }
         updateProgress?.(0.1 + 0.65 * ((groupIndex + 1) / Math.max(1, groups.length)), 1, `simplify:${group.key}`);
@@ -179,8 +193,10 @@ export function createMeshoptimizerShapeProvider(options = {}) {
           flags,
           partitionCount: groups.length,
           protectedPartitionCount: groups.filter((group) => group.locked).length,
+          protectedTriangleCount: groups.filter((group) => group.locked).reduce((n, group) => n + group.indices.length / 3, 0),
           skeletonReduced: false,
           attributeArraysPreserved: true,
+          protectedInterfaceVertices: vertexLocks ? vertexLocks.reduce((sum, locked) => sum + Number(locked !== 0), 0) : 0,
           candidateOnly: true
         }
       };

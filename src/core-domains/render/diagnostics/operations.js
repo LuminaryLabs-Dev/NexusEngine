@@ -23,9 +23,11 @@ export function renderPassReport(passes) {
     triangles:count(totals.triangles+count(p.triangles))}),{draws:0,triangles:0});
 }
 export function renderFrameProof(submission,state,passes) {
-  check(state.phase==="presented" && state.sequence===submission.sequence &&
-    state.generation===submission.generation && passes.length===submission.commands.length &&
-    passes.every((p,i)=>p.id===submission.commands[i].passId),"Frame mismatch");
+  check(submission.phase==="submitted" && state.phase==="presented" &&
+    state.frameId===submission.frame.frameId && state.sequence===submission.sequence &&
+    state.generation===submission.generation && submission.frame.sequence===state.sequence &&
+    passes.length===submission.frame.passIds.length && passes.length===submission.commands.length &&
+    passes.every((p,i)=>p.id===submission.frame.passIds[i] && p.id===submission.commands[i].passId),"Frame mismatch");
   return {frameId:id(submission.frame.frameId),sequence:count(state.sequence),...renderPassReport(passes)};
 }
 export function renderShaderReport(stages) {

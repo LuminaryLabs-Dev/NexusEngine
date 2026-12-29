@@ -117,12 +117,15 @@ export async function executeRenderGraph(graph,backend,external=new Map()) {
     if (external.get(id)==null) throw new Error("Missing external input " + id);
     handles.set(id,external.get(id));
   }
+  const allocated = new Set(handles.values());
   const owned = [], failures = [], results = [];
   try {
     for (const descriptor of attachments) {
       const id = descriptor.id;
       const handle = await backend.allocate(descriptor);
       if (handle==null) throw new Error("Allocation failed for " + id);
+      if (allocated.has(handle)) throw new Error("Aliased attachment " + id);
+      allocated.add(handle);
       owned.push(handle);
       handles.set(id,handle);
     }
