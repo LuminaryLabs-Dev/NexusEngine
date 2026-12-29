@@ -8,7 +8,7 @@
   "candidate": {
     "branch": "0.0.8",
     "policy": ".agent/versions/0.0.8/qualification-policy.json",
-    "frozen": false,
+    "frozen": true,
     "promotionRequiresApproval": true
   },
   "versionSources": [
