@@ -474,16 +474,155 @@ locks resolution unless `adaptive` is true. Adaptive views shrink after 12
 slow samples and recover after 90 fast samples. `pixelRatioLimit` defaults to
 2. These choices affect presentation only.
 
+### Adaptive hybrid lighting
+
+The configured viewers automatically sample opaque surfaces in linear RGB.
+Direct diffuse, reflected light and occlusion use separate
+terms. The default keeps realtime direct lighting and replaces the earlier
+uniform bounce estimate with local illumination. Set `playback.lighting` to
+`false` for the earlier presentation. An explicit empty light list stays
+unlit unless a contribution is requested. Emission and specular remain live.
+
+```json
+{
+  "playback": {
+    "lighting": {
+      "mode": "auto", "spacing": 2, "reach": 12, "adaptiveSampling": true,
+      "bounces": 3, "convergence": 0.001,
+      "budgetMs": 2, "samplesPerFrame": 512, "memoryBytes": 16777216,
+      "blendFrames": 8, "settleFrames": 12, "interval": 1,
+      "nodes": { "wall": { "mode": "baked" }, "actor": { "mode": "probe" } },
+      "materials": { "glass": { "mode": "realtime" } },
+      "meshes": { "column": { "tileSize": 4 } },
+      "period": 1200,
+      "keyframes": [
+        { "tick": 0, "weather": { "cloudiness": 0 } },
+        { "tick": 600, "weather": { "cloudiness": 1 } }
+      ]
+    }
+  }
+}
+```
+
+Scene, mesh, material and node overrides apply in that order, field by field.
+They accept `mode`, `indirect`, `tileSize` and `adaptiveSampling`.
+An omitted strength inherits `quality.indirect`. Explicit zero survives.
+`auto` stores indirect light. `baked` also substitutes occluded direct diffuse
+after the complete map arrives. `realtime` skips the map. `probe` samples the
+eight surrounding points. Moving geometry uses live direct lighting until
+stable. Lightmaps use a temporary chart on a separate UV channel per instance.
+The approximation uses material factors and triangle normals. Fine texture
+variation and transmission caustics remain outside this diffuse approximation.
+
+Automatic charts use triangle area, aspect and light variation across the rig.
+A fixed `tileSize` (2–16) keeps the original uniform sampling unless you
+also enable `adaptiveSampling`. Otherwise the base size is 3. Charts keep
+the same layout between keyframes. Moving meshes switch to probes, then
+return to their own charts after settling.
+
+`bounces` (0–8, default 3) limits diffuse transport for the entire rig.
+Zero skips indirect transfer. One uses the first reflection and emission.
+Every later pass transfers only the previous pass's energy, with clamped
+diffuse reflectance and bounded projected solid angle. Propagation stops
+when the peak new radiance falls to `convergence` (0–1, default 0.001).
+Raw `lighting.bake` requests still default to one bounce. Both paths use
+the same calculation for maps and probes.
+
+Use matching light IDs, kinds and order for all keyframes, beginning at tick
+zero. Supply a complete `lights` list per keyframe for custom rigs. Weather
+drives the default rig. The viewer prepares both endpoints and interpolates
+them from simulation time. Without keyframes, call `session.setLights(lights)`
+and redraw to update a rig. Reopen to change its topology. Use `view.lighting.inspect()`
+to check queued work, resident maps, probes, evictions and provider fallbacks.
+
+To integrate streamed terrain, call `await view.lighting.stream(cells, center,
+load)` and redraw. Supply Terrain cells with stable IDs, x/z, active and
+revision, a cell-space center and a loader returning world-positioned Mesh
+instances with independent materials. Render the same instances in the world.
+Increment revision on replacement. The caller owns geometry, visibility and
+materials. The lighting host reuses Asset residency and releases only its
+derived maps. Preload adjacent cells within `preloadRadius` (default 1).
+Include a border at least as wide as `reach` for consistent illumination.
+Stable world coordinates let adjacent cells share probe samples.
+
+The per-frame CPU budget is cooperative. Overruns reduce batch size. The
+`maxTriangles` limit (512 by default) bounds nearby occluders and reflectors.
+Large receivers use probes. Inspect `limited` and `dropped` before raising
+limits. `memoryBytes` caps resident numeric record payloads and GPU map
+payloads separately. It excludes JS object overhead and provider scratch.
+The browser uses IndexedDB when available. Pass `lightingCache` with Asset
+get/put/delete methods for alternate storage or set `cache: false` to skip
+persistence. Completed content-keyed results survive reopening. Superseded
+work is discarded. Only presentation data enters this cache.
+
+Build accepts `precompute: true` for finite geometry compositions, including
+a game's separate display definition. Only the resolved construction steps
+run. Build and both viewers use the same nested lights, parent visibility,
+world transforms and regional light selection. Each record includes a key
+for the selected surfaces, lamps, chart and transport settings. A change
+outside those dependencies can reuse the record. Older cache formats miss
+once. Reuse requires matching dimensions and digest.
+
+For a resolved scene, call `precomputeSceneLighting(scene, playback, previousRecords)`
+from `nexusengine/kits/simulation/configured-scene-runtime` and supply
+the returned array as `lightingRecords` to open. You can omit the previous
+records for a first bake. A trusted `lightingProvider` may execute the Compute
+graph with kernel `lighting.bake`, returning the direct/indirect sample pairs
+in `outputs.bake`. Rejected jobs fall back to the CPU. Public Sequence operations
+are `lighting.bake`, `lighting.sampleProbe` and `lighting.blend`.
+
+For portable graphics, opt in with `playback.lighting`. WebGL2 and Android
+OpenXR use bounded indirect vertex samples on stationary PBR draws. Changing
+objects fall back to realtime shading. NexusGL and fixed-function views retain
+their existing shading. Inspect `graphics.limitations` before targeting them.
+
+### Lighting and surface controls
+
+In the configured browser viewers, the default rig estimates diffuse bounce
+from the area and color of visible surfaces. Set `quality.indirect` (0–1,
+default 0.72 for hybrid lighting, 0.22 for the earlier viewer) to control this contribution. Supplying lights starts with
+zero indirect and environment strength. An area light uses `position` and
+two half axes `halfU` and `halfV`. Their cross product points into the scene.
+Four samples share its intensity. Spot cones use `innerAngle` and `outerAngle`
+in radians. Use `shadowSoftness` (0–8) on the profile or a light. Directional
+shadows fit the scene. With the Three SunLight addon, `cascades: "auto"`
+splits wide scenes above radius 20. Set true or false to override.
+
+`contactShadows`, `screenSpaceReflections` and `probeStrength` accept
+strengths from 0 to 1. All three honor the effects switch by default.
+Disabling shadows also disables contact shadows. Reflections use the visible
+depth buffer and one shared scene capture for glossy surfaces. Depth tracing
+falls back to the environment off screen. At reduced adaptive resolution the
+viewer drops screen reflections and refreshes the capture less often.
+`playback.probe` accepts false or a Lighting local or environment probe.
+Set `position`, `materialIds`, `resolution` and `updateMode` as needed.
+The default local probe samples a 64 pixel cube and checks for changes every
+24 frames. `qualityBudget` limits resolution, memory and update frequency.
+
+Materials accept `clearcoat`, `clearcoatRoughness`, `transmission`, `ior`,
+`thickness` and `environmentIntensity`. A material `graph` bakes linear color
+when a base color texture is absent. `quality.surfaceDetail` (0–1) and
+`quality.detailSeed` control fine surface variation. Material `detail` and
+`detailSeed` override those values. Set detail to zero to keep uniform
+surfaces. Authored normal and metallic-roughness maps take priority.
+Generated detail uses the mesh UVs when available. For meshes with missing
+or zero-filled UVs, Authoring supplies a separate display projection. It uses
+spherical coordinates for smooth radial surfaces and face planes elsewhere.
+
 Portable `graphics` can supply its own `quality`, `exposure`, camera, light
 and clear color. When opened for display, the session reports the same
 resolved quality profile as the portable renderer. Inherited material base
 colors use linear RGB. Authored unlit tints retain their display values.
 Automatic framing adapts to the container while authored cameras and tracked
-view matrices remain in control. WebGL, NexusGL and OpenXR use the resulting display colors.
-The portable stream approximates material lighting per face. Device views keep
-their matrices and viewports. `session.graphics.limitations` and the build
-manifest's `graphics.limitations` list unsupported active effects, including
-shadow maps, ambient occlusion, bloom, fog and local lights. Use the configured
+view matrices remain in control. Opaque `shading: "pbr"` preserves normals,
+UVs, tint, metallic and roughness through WebGL2, NexusGL and the Android
+OpenXR graphics stream. Bind `colorTexture` to an sRGB texture and
+`normalTexture` to a linear texture with `normalMap: true`. WebGL2 and
+NexusGL can also render directional shadow maps. NexusGL uses its own
+display curve. Reference materials and the fixed-function desktop OpenXR
+path use per-face colors. Native application frame streams retain their own
+atlas. The common `graphics.limitations` list covers effects unavailable on
+at least one portable provider. Use the configured
 browser viewer for the full surface and screen effects.
 
 ### Open and play

@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const three = dirname(createRequire(import.meta.url).resolve("three"));
 const pkg = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
-const imports = { three: "/three/three.module.js" };
+const imports = { three: "/three/three.module.js", "three/addons/lights/": "/three/lights/" };
 for (const [key, module] of Object.entries(pkg.exports))
   if (typeof module === "string" && !module.includes("*")) imports[pkg.name + key.slice(1)] = module.slice(1);
 const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".nexus": "application/json" };
@@ -27,8 +27,9 @@ const server = createServer(async (req, res) => {
     if (route === "/") route = "/examples/kit-integration/composition.html";
     if (route==="/examples/kit-integration/index.html")route="/examples/kit-integration/composition.html";
     if(files.has(route))return res.writeHead(200,{"Content-Type":"application/json","Cache-Control":"no-store"}).end(JSON.stringify(files.get(route)));
-    const outside = /^\/three\/three\.(core|module)\.js$/.test(route);
-    const file = outside ? resolve(three,route.slice(7)) : resolve(root,"." + route);
+    const sun=/^\/three\/lights\/SunLight(Shadow)?\.js$/.test(route);
+    const outside = sun || /^\/three\/three\.(core|module)\.js$/.test(route);
+    const file = sun ? resolve(three,"../examples/jsm",route.slice(7)) : outside ? resolve(three,route.slice(7)) : resolve(root,"." + route);
     const mime = types[extname(file)];
     if (!mime || (!outside && !["src","kits","examples/kit-integration"].some(dir => file.startsWith(resolve(root,dir) + sep))))
       return res.writeHead(404).end();

@@ -553,7 +553,10 @@
     "./domains/render/lighting/cascaded-shadow": "./src/core-domains/render/lighting/kits/cascaded-shadow-kit/index.js",
     "./domains/render/lighting/contact-shadow": "./src/core-domains/render/lighting/kits/contact-shadow-kit/index.js",
     "./domains/render/lighting/directional-light": "./src/core-domains/render/lighting/kits/directional-light-kit/index.js",
+    "./domains/render/lighting/irradiance-probe": "./src/core-domains/render/lighting/kits/irradiance-probe-kit/index.js",
+    "./domains/render/lighting/light-baking": "./src/core-domains/render/lighting/kits/light-baking-kit/index.js",
     "./domains/render/lighting/light-binding": "./src/core-domains/render/lighting/kits/light-binding-kit/index.js",
+    "./domains/render/lighting/light-blending": "./src/core-domains/render/lighting/kits/light-blending-kit/index.js",
     "./domains/render/lighting/light-cluster": "./src/core-domains/render/lighting/kits/light-cluster-kit/index.js",
     "./domains/render/lighting/light-culling": "./src/core-domains/render/lighting/kits/light-culling-kit/index.js",
     "./domains/render/lighting/point-light": "./src/core-domains/render/lighting/kits/point-light-kit/index.js",
@@ -783,6 +786,6 @@
     "./release": "./src/release.js",
     "./runtime-kit": "./src/runtime-kit.js"
   },
-  "registryHash": "78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910",
+  "registryHash": "7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38",
   "schema": "nexusengine.package-exports/1"
 }

@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.8`<br>
-Core registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910`<br>
-Guide content SHA-256: `1a9470d85891c0c823ee2aeacf3f5eb15cd09bc8b1aa667d03e3af0bb5f9f36e`
+Core registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38`<br>
+Guide content SHA-256: `a8d9946a97f1b92d8cc005f038cfcd8ae477b24fd29f99586efdaa1a368de495`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1133,6 +1133,30 @@ The host owns application lifecycle, package availability, executable resolution
 
 Browser, Node, native, editor, terminal, repository, filesystem, storage, transport, and vendor SDK implementations are outside Core.
 
+## Adaptive hybrid lighting
+
+Configured scenes reuse static diffuse lighting and sample a world-space
+irradiance grid for moving objects. Lighting describes policy and Render
+owns the light-baking, irradiance-probe and light-blending calculations.
+The host owns caches, texture uploads and cancellation. Authoring creates
+non-overlapping coordinates on a display copy. Original UVs and materials
+remain editable. A static surface can replace realtime diffuse illumination
+with baked direct light by setting its mode to `baked`. Specular stays live.
+
+Use `playback.lighting` to control the calculation independently of camera
+quality. Use `lighting: false` to retain the earlier viewer. Build can package
+a finite scene or a game's display with `precompute: true`. Both viewers
+and Build resolve attached lights in world space. Reusing a map requires
+matching local surfaces, lamps, chart dimensions, settings and data integrity.
+
+Default charts adapt to world area, shape and lighting. Set `tileSize` to
+fix a resolution per scene, mesh, material or node. The same bounded diffuse
+calculation serves maps and moving probes. Use `bounces` from zero to eight
+(default three) and `convergence` for early stopping. Inspect the active
+provider before depending on a lighting feature. Portable graphics use a
+bounded static vertex approximation where supported. See the adaptive
+lighting section of docs/sequence-production.md for live editing and limits.
+
 ## Scene presentation
 
 Render resolves one quality profile per view from the scene's playback settings.
@@ -1143,9 +1167,13 @@ Lighting and Camera provide the default rig and fit. Authoring supplies
 mesh attributes and material slots. Frame pacing can adjust display resolution
 while the simulation keeps its own tick rate.
 
-The configured browser viewer uses shadows, environment reflections and
-screen effects. Portable graphics bake per-face lighting for desktop and
-tracked views. Check `session.graphics.limitations` for unavailable effects.
+The configured browser viewer combines fitted or cascaded shadows, contact
+shadows, a diffuse bounce estimate, reflection captures and screen effects.
+Material controls include clearcoat, transmission, index of refraction and
+seeded surface detail. Explicit maps take precedence. Portable WebGL2,
+NexusGL and Android OpenXR graphics draws retain opaque PBR inputs. Reference
+and fixed-function views keep face colors. Check `session.graphics.limitations`
+for effects that depend on the provider.
 The graphics provider owns device targets. See `docs/sequence-production.md`
 for the playback fields and an example.
 
@@ -1640,7 +1668,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910`
+Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1900,7 +1928,7 @@ Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57
 
 # Core Dependency Table
 
-Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910`
+Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -2164,7 +2192,7 @@ Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910`
+Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38`
 
 ## Domains
 
@@ -2872,6 +2900,9 @@ Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57
 | `instance-geometry-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/instance-geometry` | Prepare finite per-instance transform matrices. |
 | `terrain-geometry-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/terrain-geometry` | Triangulate a regular height grid with upward winding. |
 | `geometry-validation-kit` | `n:render:geometry` | `nexusengine/domains/render/geometry/geometry-validation` | Report portable bounds and triangle counts or diagnostic failure. |
+| `light-baking-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/light-baking` | Bake occluded direct and energy-bounded multi-bounce diffuse lighting samples. |
+| `irradiance-probe-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/irradiance-probe` | Sample a world-space irradiance lattice. |
+| `light-blending-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/light-blending` | Blend linear light samples by weight. |
 | `light-binding-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/light-binding` | Bind diffuse Material parameters to a light set. |
 | `directional-light-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/directional-light` | Sample directional irradiance. |
 | `point-light-kit` | `n:render:lighting` | `nexusengine/domains/render/lighting/point-light` | Sample range-limited point lighting. |
@@ -3083,13 +3114,13 @@ Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910`
+Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38`
 
-- Source modules: 2181
-- Manifest-proven public atoms: 648
-- Manifest-owned internal modules: 1423
+- Source modules: 2189
+- Manifest-proven public atoms: 651
+- Manifest-owned internal modules: 1424
 - Root contract modules: 34
-- Optional provider modules: 76
+- Optional provider modules: 80
 - Unreviewed modules: 0
 - Violations: 0
 
@@ -3148,6 +3179,8 @@ Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57
 | `kits/render/graphics-language-kit/webgl.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/simulation/configured-scene-runtime-kit/asset-library.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/feedback.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
+| `kits/simulation/configured-scene-runtime-kit/browser/hybrid.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
+| `kits/simulation/configured-scene-runtime-kit/browser/lighting-storage.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/particle-compute.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/player.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/presentation.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
@@ -3158,6 +3191,8 @@ Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57
 | `kits/simulation/configured-scene-runtime-kit/documents.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/export.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/index.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
+| `kits/simulation/configured-scene-runtime-kit/lighting-cache.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
+| `kits/simulation/configured-scene-runtime-kit/lightmaps.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/manifest.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/mount.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/open.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
@@ -4666,12 +4701,16 @@ Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57
 | `src/core-domains/render/lifecycle/lifecycle-manifests.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/lifecycle/subdomain.manifest.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/lighting/index.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/render/lighting/irradiance.js` | `n:render` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/render/lighting/kits/ambient-light-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/lighting/kits/area-light-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/lighting/kits/cascaded-shadow-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/lighting/kits/contact-shadow-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/lighting/kits/directional-light-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/irradiance-probe-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/light-baking-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/lighting/kits/light-binding-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/render/lighting/kits/light-blending-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/lighting/kits/light-cluster-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/lighting/kits/light-culling-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/render/lighting/kits/point-light-kit/index.js` | `n:render` | manifest-proven-public-atom | NexusEngine Core |

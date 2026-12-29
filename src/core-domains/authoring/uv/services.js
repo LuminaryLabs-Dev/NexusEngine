@@ -35,6 +35,55 @@ function metricPositions(mesh, scale = [1, 1, 1]) {
     mesh.vertices.map((v) => [v.id, v.position.map((x, i) => x * scale[i])]),
   );
 }
+// One projection for authored corners and evaluated display triangles.
+export function projectAuthoringPolygonUV(points,{method="face",axis=1,majorRadius=1,normal}={}) {
+  if(method==="face"){
+    const magnitudes=(normal??triangulateAuthoringPolygon(points).normal).map(Math.abs);
+    const faceAxis=magnitudes.indexOf(Math.max(...magnitudes));
+    return points.map(point=>point.filter((_,i)=>i!==faceAxis));
+  }
+  if(!["planar","cylindrical","toroidal","spherical"].includes(method))
+    throw error("AUTHORING_UNSUPPORTED_UV", "Unknown UV projection.");
+  const coordinates = points.map((p) => {
+    const q = p.filter((_, i) => i !== axis);
+    if (method === "planar") return q;
+    const u = Math.atan2(q[1], q[0]) / (2 * Math.PI) + 0.5;
+    if (method === "cylindrical") return [u, p[axis]];
+    if (method === "toroidal")
+      return [
+        u,
+        Math.atan2(p[axis], Math.hypot(...q) - majorRadius) /
+          (2 * Math.PI) +
+          0.5,
+      ];
+    const radius = Math.hypot(...p);
+    if (radius < 1e-12)
+      throw error(
+        "AUTHORING_UV_SINGULARITY",
+        "Spherical UV cannot project the origin.",
+      );
+    return [
+      u,
+      Math.acos(Math.max(-1, Math.min(1, p[axis] / radius))) / Math.PI,
+    ];
+  });
+  if (
+    ["cylindrical", "spherical", "toroidal"].includes(method) &&
+    Math.max(...coordinates.map((p) => p[0])) -
+      Math.min(...coordinates.map((p) => p[0])) >
+      0.5
+  )
+    for (const p of coordinates) if (p[0] < 0.5) p[0] += 1;
+  if (
+    method === "toroidal" &&
+    Math.max(...coordinates.map((p) => p[1])) -
+      Math.min(...coordinates.map((p) => p[1])) >
+      0.5
+  )
+    for (const p of coordinates) if (p[1] < 0.5) p[1] += 1;
+  return coordinates;
+}
+
 export function projectAuthoringUV(input, options = {}) {
   requireFields(
     options,
@@ -67,51 +116,8 @@ export function projectAuthoringUV(input, options = {}) {
   const vertices = metricPositions(mesh, instanceScale),
     values = Object.create(null);
   for (const face of mesh.faces) {
-    let faceAxis = axis;
-    if (method === "face") {
-      const n = triangulateAuthoringPolygon(
-        face.vertices.map((id) => vertices.get(id)),
-      ).normal;
-      faceAxis = n.map(Math.abs).indexOf(Math.max(...n.map(Math.abs)));
-    }
-    const points = face.vertices.map((id) => vertices.get(id)),
-      coordinates = points.map((p) => {
-        const q = p.filter((_, i) => i !== faceAxis);
-        if (method === "planar" || method === "face") return q;
-        const u = Math.atan2(q[1], q[0]) / (2 * Math.PI) + 0.5;
-        if (method === "cylindrical") return [u, p[axis]];
-        if (method === "toroidal")
-          return [
-            u,
-            Math.atan2(p[axis], Math.hypot(...q) - majorRadius) /
-              (2 * Math.PI) +
-              0.5,
-          ];
-        const radius = Math.hypot(...p);
-        if (radius < 1e-12)
-          throw error(
-            "AUTHORING_UV_SINGULARITY",
-            "Spherical UV cannot project the origin.",
-          );
-        return [
-          u,
-          Math.acos(Math.max(-1, Math.min(1, p[axis] / radius))) / Math.PI,
-        ];
-      });
-    if (
-      ["cylindrical", "spherical", "toroidal"].includes(method) &&
-      Math.max(...coordinates.map((p) => p[0])) -
-        Math.min(...coordinates.map((p) => p[0])) >
-        0.5
-    )
-      for (const p of coordinates) if (p[0] < 0.5) p[0] += 1;
-    if (
-      method === "toroidal" &&
-      Math.max(...coordinates.map((p) => p[1])) -
-        Math.min(...coordinates.map((p) => p[1])) >
-        0.5
-    )
-      for (const p of coordinates) if (p[1] < 0.5) p[1] += 1;
+    const points = face.vertices.map((id) => vertices.get(id));
+    const coordinates = projectAuthoringPolygonUV(points, {method,axis,majorRadius});
     face.corners.forEach(
       (id, i) =>
         (values[id] = coordinates[i].map((component) => component * scale)),
@@ -368,4 +374,34 @@ export function installAuthoringUVServices(project) {
     islands: authoringUVIslands,
     inspect: inspectAuthoringUV,
   };
+}
+
+// One private chart per evaluated triangle. The centres of the outer
+// texels bound each chart, so bilinear sampling never crosses an island.
+// The caller expands shared indices on a display copy, preserving UV0/UV1.
+export function lightmapLayout(count,tileSize=3) {
+  if(!Number.isInteger(count)||count<1||count>65536)throw RangeError("Invalid lightmap chart count");
+  const sizes=Array.isArray(tileSize)?tileSize:Array(count).fill(tileSize);
+  if(sizes.length!==count||!Array.from(sizes).every(n=>Number.isInteger(n)&&n>=2&&n<=16))
+    throw RangeError("Invalid lightmap chart dimensions");
+  // Stable shelves in descending size. Keep the original triangle order
+  // in the returned UVs and the previous layout for fixed-size charts.
+  const columns=Math.ceil(Math.sqrt(count)),uniform=sizes.every(n=>n===sizes[0]);
+  const order=sizes.map((_,i)=>i).sort((a,b)=>sizes[b]-sizes[a]);
+  const width=uniform?columns*sizes[0]:Math.max(sizes[order[0]],Math.ceil(Math.sqrt(sizes.reduce((a,n)=>a+n*n,0))));
+  const charts=Array(count);
+  let x=0,y=0,row=0;
+  for(const i of order){
+    const size=sizes[i];
+    if(x+size>width){x=0;y+=row;row=0;}
+    charts[i]={x,y,size};
+    row=Math.max(size,row);
+    x+=size;
+  }
+  const height=y+row,uv=new Float32Array(6*count);
+  for(const [i,c] of charts.entries()){
+    const u=(c.x+.5)/width,v=(c.y+.5)/height;
+    uv.set([u,v,u+(c.size-1)/width,v,u,v+(c.size-1)/height],i*6);
+  }
+  return {uv,width,height,columns:uniform?columns:null,tileSize,charts};
 }

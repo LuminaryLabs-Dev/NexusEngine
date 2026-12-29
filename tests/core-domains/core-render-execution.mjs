@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { createEngine } from "nexusengine";
 import * as r from "nexusengine/domains/render";
 import { createMaterialDomain } from "nexusengine/domains/material";
-import { createLightingDescriptor } from "nexusengine/domains/lighting";
+import { areaLightSamples,diffuseBounce } from "nexusengine/domains/render/lighting";
+import { createLightingDescriptor,describeSceneLights } from "nexusengine/domains/lighting";
 
 import { resolveRenderProfile, displayColor } from "nexusengine/domains/render/pipeline/quality";
 import { frameSceneCamera, describeSceneCamera } from "nexusengine/domains/camera";
@@ -10,7 +11,7 @@ import { resolveAuthoringSurface } from "nexusengine/domains/authoring/material"
 
 {
   const profile=resolveRenderProfile();
-  assert.deepEqual(profile.passes,["ambientOcclusion","bloom","toneMap"]);
+  assert.deepEqual(profile.passes,["ambientOcclusion","contactShadow","screenSpaceReflection","bloom","toneMap"]);
   const dark=resolveRenderProfile({lights:[],exposure:0,backgroundColor:0,
     quality:{effects:false,shadows:false,renderScale:.75,antialias:false,gain:[0,1,1]}});
   assert.equal(dark.background,0);
@@ -19,7 +20,26 @@ import { resolveAuthoringSurface } from "nexusengine/domains/authoring/material"
   assert.deepEqual(dark.passes,["colorGrade","toneMap"]);
   assert(!dark.adaptive && !dark.shadows && !dark.antialias);
   assert.equal(resolveRenderProfile({quality:{effects:false,bloom:.3}}).bloom,.3);
-  for(const quality of [{gain:[1,0]},{shadows:"on"},{toneMapping:"?"},{renderScale:0},{targetFps:0}])
+  const disabled=resolveRenderProfile({quality:{indirect:0,shadowSoftness:0,surfaceDetail:0,
+    probeStrength:0,screenSpaceReflections:0,contactShadows:0,cascades:false}});
+  for(const key of ["indirect","shadowSoftness","surfaceDetail","probeStrength","screenSpaceReflections","contactShadows"])
+    assert.equal(disabled[key],0);
+  assert.equal(disabled.cascades,false);
+  assert.equal(dark.indirect,0);
+  const [panel]=describeSceneLights([{kind:"area",intensity:8,position:[0,2,0],halfU:[1,0,0],halfV:[0,0,1]}]);
+  const samples=areaLightSamples(panel);
+  assert.equal(samples.length,4);
+  assert.equal(samples.reduce((s,t)=>s+t.intensity,0),panel.intensity);
+  const surface={albedo:[1,0,0],area:1,normal:[0,1,0],position:[0,0,0]};
+  const bounce=diffuseBounce([panel],[surface]);
+  assert(bounce[0]>0 && bounce[1]===0 && bounce[2]===0);
+  assert.deepEqual(diffuseBounce([panel],[{...surface,metallic:1}]),[0,0,0]);
+  const coated=resolveAuthoringSurface({transmission:.7,clearcoat:.8,ior:1.46},
+    {clearcoatRoughness:.25,detailSeed:3},{detail:0,environmentIntensity:0,transmission:0});
+  assert.deepEqual([coated.transmission,coated.clearcoat,coated.clearcoatRoughness,coated.ior,
+    coated.environmentIntensity,coated.detail,coated.detailSeed],[0,.8,.25,1.46,0,0,3]);
+  assert.throws(()=>resolveAuthoringSurface({ior:.4}));
+  for(const quality of [{detailSeed:1.5},{cascades:3},{probeStrength:1.4},{shadowSoftness:-1},{gain:[1,0]},{shadows:"on"},{toneMapping:"?"},{renderScale:0},{targetFps:0}])
     assert.throws(()=>resolveRenderProfile({quality}));
   const lens=describeSceneCamera();
   assert(frameSceneCamera(lens,2,.5).distance>frameSceneCamera(lens,2,2).distance);
@@ -39,7 +59,7 @@ const kits = ["Contracts","Lifecycle","Device","Surface","Resource","Buffer","Te
 const engine = createEngine({kits:[...kits,...createMaterialDomain(),...r.createRenderLightingDomain(),...r.createRenderPipelineDomain()]});
 const {n} = engine;
 const manifests = [...r.RENDER_PIPELINE_KIT_MANIFESTS,...r.RENDER_LIGHTING_KIT_MANIFESTS];
-assert.equal(manifests.length,28);
+assert.equal(manifests.length,31);
 for (const manifest of manifests) {
   const entry = await import("nexusengine"+manifest.source.publicSubpath.slice(1));
   const api = n[manifest.apiName];
@@ -148,3 +168,60 @@ for (const [name,bad] of [["DepthState",{func:"bad"}],["StencilState",{reference
 calls.length = 0;
 await assert.rejects(r.executeRenderGraph(graph,{...backend,allocate:()=>42}),/Aliased attachment/);
 assert.deepEqual(calls,["-42"]);
+
+// Direct and reflected energy are separate. Disable shadows without
+// changing the light or the geometry, and exercise the installed surface.
+{
+  const {describeHybridLighting,lightingInterval}=await import("nexusengine/domains/lighting");
+  const {lightmapLayout}=await import("nexusengine/domains/authoring/uv");
+  const {probeCorners}=await import("nexusengine/domains/render/lighting");
+  const policy=describeHybridLighting({period:20,keyframes:[{tick:0},{tick:10}],
+    nodes:{post:{mode:"baked",indirect:0}},materials:{copper:{indirect:.9}}},resolveRenderProfile());
+  assert.deepEqual(lightingInterval(policy,15),{from:1,to:0,weight:.5});
+  assert.deepEqual(lightingInterval(policy,20),{from:0,to:1,weight:0});
+  assert.equal(policy.nodes.post.indirect,0);
+  assert.throws(()=>describeHybridLighting({spacing:0},resolveRenderProfile()));
+  assert.throws(()=>describeHybridLighting({keyframes:[{tick:1}]},resolveRenderProfile()));
+  const fixed=describeHybridLighting({tileSize:4,bounces:0,meshes:{arch:{tileSize:2}}},resolveRenderProfile());
+  assert.equal(fixed.adaptiveSampling,false);
+  assert.deepEqual(fixed.meshes.arch,{tileSize:2,adaptiveSampling:false});
+  assert.equal(fixed.bounces,0);
+  for(const invalid of [{bounces:9},{bounces:-1},{convergence:-1},{adaptiveSampling:2},{nodes:{a:{tileSize:17}}}])
+    assert.throws(()=>describeHybridLighting(invalid,resolveRenderProfile()));
+  const packed=lightmapLayout(4,[2,6,3,2]);
+  const used=new Set();
+  for(const {x,y,size} of packed.charts)for(let row=y;row<y+size;row++)for(let col=x;col<x+size;col++){
+    assert(col<packed.width&&row<packed.height&&!used.has(row*packed.width+col));
+    used.add(row*packed.width+col);
+  }
+  const layout=lightmapLayout(2);
+  assert(layout.uv[2]<layout.uv[6]);
+  const request={lights:[sun],samples:[sample],triangles:[
+    {a:[-1,1,-1],b:[1,1,-1],c:[0,1,1],emission:[1,0,0]}]};
+  const [covered]=n.renderLightBaking.evaluate(request);
+  assert.deepEqual(covered.direct,[0,0,0]);
+  assert(covered.indirect[0]>0&&covered.indirect[1]===0&&covered.indirect[2]===0);
+  assert.deepEqual(n.renderLightBaking.evaluate({...request,shadows:false})[0].direct,[1,1,1]);
+  // A downward-facing receiver only sees the floor. The emitter above
+  // must first illuminate that floor before the receiver can see red.
+  const corridor={lights:[],samples:[{position:[0,.5,0],normal:[0,-1,0]}],triangles:[
+    request.triangles[0],{a:[-1,0,-1],b:[0,0,1],c:[1,0,-1],albedo:[.8,.2,.2]}]};
+  const bounce=(bounces,convergence=0)=>n.renderLightBaking.evaluate({...corridor,bounces,convergence})[0].indirect;
+  assert.deepEqual(bounce(1),[0,0,0]);
+  assert(bounce(2)[0]>0&&bounce(4)[0]>bounce(2)[0]);
+  assert.deepEqual(bounce(8,1),bounce(2));
+  assert.deepEqual(bounce(8).slice(1),[0,0]);
+  assert(bounce(8)[0]<Math.PI);
+  assert.deepEqual(n.renderLightBaking.evaluate({...request,bounces:0})[0].indirect,[0,0,0]);
+  const p=[-1.25,.5,2.1];
+  const coords=probeCorners(p,1).map(c=>c.position);
+  const interpolated=n.renderIrradianceProbe.evaluate(p,1,coords);
+  assert(interpolated.every((v,i)=>Math.abs(v-p[i])<1e-9));
+  assert.deepEqual(n.renderLightBlending.evaluate([1,0,0],[0,1,0],.25),[.75,.25,0]);
+  assert.throws(()=>n.renderLightBlending.evaluate([1,0,0],[0,1,0],NaN));
+  const doc={id:"Bake",version:"1",inputs:{request:"object"},
+    steps:[{id:"map",use:"lighting.bake",bind:{request:"input.request"}}],outputs:{lit:"map.samples"}};
+  const baked=await n.sequence.run(doc,{request},{record:true});
+  assert.deepEqual(baked.outputs.lit,[covered]);
+  assert.deepEqual((await n.sequence.reproduce(baked.receipt)).outputs,baked.outputs);
+}

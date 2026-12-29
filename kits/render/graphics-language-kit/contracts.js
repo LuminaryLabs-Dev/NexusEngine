@@ -113,10 +113,13 @@ export function normalizeDraw(draw) {
 import { normalizeRenderResource } from 'nexusengine/domains/render/resource-schema';
 import { normalizeRenderFrame } from 'nexusengine/domains/render/frame-schema';
 
-// This compact stream carries positions and display RGB to every view.
-// Only portable values are admitted here; provider materials have a wider API.
+// Portable PBR retains the native material, texture IDs and vertex streams.
+// Explicit reference and unlit colors keep their existing display semantics.
 export function portableMaterial(data) {
-  record(data,["shading","tint","metallic","roughness"],"portable material");
+  record(data,["shading","tint","metallic","roughness","normalStrength","colorTexture","normalTexture","opacity","alphaMode"],"portable material");
+  if((data.alphaMode??"opaque")!=="opaque" || (data.opacity??1)!==1)throw TypeError("Unsupported portable transparency");
+  if((data.colorTexture || data.normalTexture || data.normalStrength!=null) && data.shading!=="pbr")
+    throw TypeError("Portable maps require a PBR surface");
   if(!["reference","pbr","unlit"].includes(data.shading??"reference"))
     throw TypeError("Unsupported portable shading");
   return data;

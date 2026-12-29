@@ -1,7 +1,8 @@
-import { describeSceneLights } from 'nexusengine/domains/lighting';
+import { describeSceneLights,describeHybridLighting } from 'nexusengine/domains/lighting';
 import { describeSceneCamera, frameSceneCamera } from 'nexusengine/domains/camera';
 import { resolveRenderProfile } from 'nexusengine/domains/render/pipeline/quality';
-import { backgroundBytes, portableFaceColor, portableTint } from './material.js';
+import { bakeLighting } from "nexusengine/domains/render/lighting";
+import { backgroundBytes, portableFaceColor, portableTint, portableLighting } from './material.js';
 import { portableMaterial } from './contracts.js';
 import { xrMultiview } from 'nexusengine/domains/render/xr';
 import { normalizeResource, normalizeDraw, finite, integer, text, record } from './contracts.js';
@@ -61,10 +62,10 @@ export function compileGraphicsScene(input,playback={}) {
     }
     const r=normalizeResource(resource);
     if(resources.has(r.id))throw Error('Duplicate graphics resource '+r.id);
-    if(r.kind==='geometry')record(item.data,['positions','indices','color'],'portable geometry');
+    if(r.kind==='geometry')record(item.data,['positions','indices','color','normals','uvs','tangents','handedness','castsShadow','twoSidedShadow'],'portable geometry');
     else if(r.kind==='material') {
       portableMaterial(item.data);
-    } else throw Error('Unsupported portable resource '+r.kind);
+    } else if(r.kind!=='texture')throw Error('Unsupported portable resource '+r.kind);
     resources.set(r.id,r);
   }
   for(const value of [input.quality,playback.quality])
@@ -94,11 +95,15 @@ export function compileGraphicsScene(input,playback={}) {
   const rig={profile,lights,light,sun:light&&unit(vector(light.direction,3,'direction')),
     reference:input.exposure==null&&playback.exposure==null&&
       ![input.quality,playback.quality].some(q=>q?.gain || q?.toneMapping)};
+  const lighting=portableLighting(rig);
   const limitations=[];
   if(profile.shadows)limitations.push("shadow maps");
   if(profile.ambientOcclusion)limitations.push("ambient occlusion");
   if(profile.bloom)limitations.push("bloom");
-  if(lights.some(l=>l.kind==="point"))limitations.push("local lights");
+  if(profile.contactShadows)limitations.push("contact shadows");
+  if(profile.screenSpaceReflections)limitations.push("screen-space reflections");
+  if(profile.probeStrength && playback.probe!==false)limitations.push("reflection captures");
+  if(lights.some(l=>["point","spot","area"].includes(l.kind)))limitations.push("local lights");
   if(playback.fog ?? (playback.weather?.visibility>0))limitations.push("fog");
   let sampleTicks=0;
   const particles=Object.entries(input.particles??{}).map(([name,settings])=>{
@@ -129,11 +134,29 @@ export function compileGraphicsScene(input,playback={}) {
   function geometry(draw,m,materialId) {
     const key=JSON.stringify([draw.geometryId,materialId,...m.slice(0,12)]);
     if(cache.has(key))return cache.get(key);
-    const {positions,indices,color}=resources.get(draw.geometryId).data;
+    const source=resources.get(draw.geometryId).data;
+    const {positions,indices,color,normals,uvs}=source;
     const material=resources.get(materialId);
     if(material?.kind!=='material')throw Error('Missing material '+materialId);
     const surfaceData=material.data;
     const vertices=[];
+    const physical=surfaceData.shading==="pbr";
+    const attributes=physical?new Float32Array(indices.length*5):null;
+    const maps={};
+    for(const slot of ["colorTexture","normalTexture"]){
+      const id=surfaceData[slot];
+      if(id==null)continue;
+      const image=resources.get(id);
+      if(image?.kind!=="texture" || !!image.data.normalMap!==(slot==="normalTexture"))
+        throw Error("Missing or incompatible "+slot+" "+id);
+      if(!uvs)throw TypeError("Textured geometry requires UVs");
+      maps[slot]=image;
+    }
+    // Inverse transpose for authored normals under non-uniform scale.
+    const x=m.slice(0,3),y=m.slice(4,7),z=m.slice(8,11);
+    const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+    const basis=[cross(y,z),cross(z,x),cross(x,y)];
+    const sign=Math.sign(x.reduce((sum,v,i)=>sum+v*basis[0][i],0));
     for(let k=0;k<indices.length;k+=3){
       const tri=indices.slice(k,k+3).map(idx=>{
         const i=idx*3;
@@ -141,16 +164,69 @@ export function compileGraphicsScene(input,playback={}) {
       });
       const n=surface(...tri);
       const rgb=portableFaceColor(surfaceData,color,n,rig);
-      for(const p of tri)vertices.push(...p,...rgb);
+      for(let j=0;j<3;j++){
+        vertices.push(...tri[j],...rgb);
+        if(!physical)continue;
+        const i=indices[k+j];
+        const normal=normals?unit(zero.map((_,col)=>sign*basis.reduce((sum,b,row)=>sum+b[col]*normals[i*3+row],0))):n;
+        attributes.set([...normal,uvs?.[i*2]??0,uvs?.[i*2+1]??0],(k+j)*5);
+      }
     }
     const mesh=new Float32Array(vertices);
     if(!mesh.every(Number.isFinite))throw RangeError('Unrepresentable graphics vertex');
     if(cache.size>=256)cache.delete(cache.keys().next().value);
-    cache.set(key,mesh);
-    return mesh;
+    const result={vertices:mesh};
+    if(physical){
+      if(!attributes.every(Number.isFinite))throw RangeError("Invalid portable normal or UV");
+      result.surface={source,material:surfaceData,maps,attributes,transform:m.slice(0,12)};
+    }
+    cache.set(key,result);
+    return result;
   }
   for(const draw of draws)geometry(draw,draw.transform,draw.materialId);
+  // A portable draw stream has no persistent scene host. Carry stationary
+  // PBR bounce in the vertex stream, shared by every view. Dynamic draws
+  // retain realtime shading. Never reuse the bake after a static edit.
+  const baked=new Map();
+  const policy=describeHybridLighting(playback.lighting,profile);
+  if(policy.enabled && playback.lighting && policy.memoryBytes>0){
+    limitations.push("live lightmaps and moving irradiance probes","NexusGL and fixed-function lighting use the realtime fallback");
+    const triangles=[],samples=[],targets=[];
+    let overflow=false;
+    const lamps=light?[{kind:"directional",direction:rig.sun.map(v=>-v),color:white,intensity:light.intensity,castsShadow:profile.shadows},
+      {kind:"ambient",color:white,intensity:light.ambient}]:lights;
+    outer:for(const draw of draws){
+      if(draw.bind||draw.instances||draw.environment)continue;
+      const result=geometry(draw,draw.transform,draw.materialId);
+      if(!result.surface)continue;
+      const {vertices,surface:{attributes,source,material}}=result;
+      const rule={...policy,...policy.meshes[draw.geometryId],...policy.materials[draw.materialId],...policy.nodes[draw.id]};
+      const start=samples.length,offset=draw.transform.slice(12,15);
+      const point=i=>offset.map((x,j)=>x+vertices[i+j]);
+      const albedo=(material.tint??white).map((v,i)=>v*(source.color[i]/255)*(1-(material.metallic??0)));
+      for(let i=0;i<vertices.length;i+=18){
+        if(triangles.length>=policy.maxTriangles || (samples.length+3)*24>policy.memoryBytes){overflow=true;break outer;}
+        triangles.push({a:point(i),b:point(i+6),c:point(i+12),albedo,cast:source.castsShadow});
+        if(rule.mode==="realtime"||!rule.indirect||!policy.bounces)continue;
+        for(let j=0;j<3;j++){
+          const k=(i/6+j)*5;
+          samples.push({position:point(i+j*6),normal:Array.from(attributes.subarray(k,k+3)),direct:false});
+        }
+      }
+      if(samples.length>start)targets.push({id:draw.id,result,start,end:samples.length,strength:rule.indirect});
+    }
+    if(overflow)limitations.push("portable lighting budget exceeded: realtime fallback");
+    else if(samples.length){
+      const values=bakeLighting({triangles,lights:lamps,samples,reach:policy.reach,shadows:profile.shadows,
+        bounces:policy.bounces,convergence:policy.convergence});
+      for(const {id,result,start,end,strength} of targets){
+        const irradiance=new Float32Array(values.slice(start,end).flatMap(v=>v.indirect.map(c=>c*strength)));
+        baked.set(id,{vertices:result.vertices.slice(),surface:{...result.surface,irradiance}});
+      }
+    }
+  }
   function frame({outputs={},objects={},instances={},effects={},views,width=800,height=600,view,blend='opaque',frameId='scene'}={}) {
+    const unchanged=Object.keys(objects).length===0&&blend==="opaque";
     const commands=[],live={...instances};
     for(const [name,track] of particles) {
       if(!Object.hasOwn(effects,name))continue;
@@ -168,10 +244,10 @@ export function compileGraphicsScene(input,playback={}) {
         const m=change.transform?normalizeDraw({...pick(draw),transform:change.transform}).transform:
           change.scale?affine(draw.transform.slice(12,15),change.scale):draw.transform;
         const p=vector(change.position??bound,3,'translation').map((v,i)=>v+m[12+i]);
-        const vertices=geometry(draw,m,change.materialId??draw.materialId);
+        const {vertices,surface}=(unchanged&&baked.get(draw.id))||geometry(draw,m,change.materialId??draw.materialId);
         count+=vertices.length/6;
         if(count>1_000_000)throw RangeError('Frame exceeds vertex budget');
-        commands.push({id:draw.id,vertices,position:p,bind:draw.bind,environment:!!draw.environment});
+        commands.push({id:draw.id,vertices,...(surface && {surface}),position:p,bind:draw.bind,environment:!!draw.environment});
       }
     }
     let desktop={...camera,view:view??camera.view};
@@ -195,7 +271,7 @@ export function compileGraphicsScene(input,playback={}) {
     }else if(!views && !desktop.projection && clipping){
       desktop.projection=perspective(camera.focal,width/height,lens.near,lens.far);
     }
-    return {frameId,commands,count,antialias:profile.antialias,clear:blend==='opaque'?clear.slice():[0,0,0,0],
+    return {frameId,commands,count,lighting,antialias:profile.antialias,clear:blend==='opaque'?clear.slice():[0,0,0,0],
       views:resolveViews(desktop,width,height,views)};
   }
   let initialBounds;

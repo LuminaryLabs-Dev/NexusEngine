@@ -161,6 +161,24 @@
       "topic": "graphics",
       "lesson": "Preserve the active clear color when rebuilding WebGL resources. Compare the same paused frame before and after context loss, including background pixels.",
       "source": "nexus009.H3jrBisd"
+    },
+    {
+      "id": "L-reflection-samples",
+      "topic": "graphics",
+      "lesson": "Check reflection cube faces for nonfinite values before filtering. A black frame can pass GL error checks when unresolved height gradients contaminate a shared probe.",
+      "source": "nexus009-realism.rlnvw3cB"
+    },
+    {
+      "id": "L-lighting-restore",
+      "topic": "graphics",
+      "lesson": "Compare live lighting edits with a fresh scene restored from the cache at the same tick. Matching lightmap records can still produce different pixels when reflections retain the previous sky.",
+      "source": "nexus009-hybrid.pq6vzA6g"
+    },
+    {
+      "id": "L-assembly-light-reuse",
+      "topic": "graphics",
+      "lesson": "Compare Build and live lighting with a transformed prefab that owns lights. Include a hidden parent, a local edit and an unaffected receiver. Matching meshes alone can conceal a full lightmap cache miss.",
+      "source": "nexus009-bounce.7qVybIGT"
     }
   ]
 }

@@ -1,4 +1,4 @@
-export { createFrameSession } from "./frame.js";
+export { createFrameSession, frameBudget } from "./frame.js";
 import { createFrameLifecycleKit } from "./kits/frame-lifecycle-kit/index.js";
 import { createFrameRequestKit } from "./kits/frame-request-kit/index.js";
 import { createFrameContextKit } from "./kits/frame-context-kit/index.js";

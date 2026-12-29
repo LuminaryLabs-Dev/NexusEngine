@@ -18248,6 +18248,24 @@
         {
           "description": "Render Lighting provided capability.",
           "deterministic": true,
+          "id": "render:light-baking",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "render:irradiance-probe",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
+          "id": "render:light-blending",
+          "schema": null
+        },
+        {
+          "description": "Render Lighting provided capability.",
+          "deterministic": true,
           "id": "n:render:lighting",
           "schema": null
         },
@@ -61741,6 +61759,220 @@
       "version": "0.0.4"
     },
     {
+      "apiName": "renderLightBaking",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "light-baking-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "methods": {
+        "evaluate": [
+          "request"
+        ]
+      },
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "light-baking-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "light-baking-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:light-baking"
+      ],
+      "requires": [],
+      "reset": {
+        "semantics": "No owned state",
+        "supported": false
+      },
+      "responsibility": "Bake occluded direct and energy-bounded multi-bounce diffuse lighting samples.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "supported": false
+      },
+      "source": {
+        "exportName": "createLightBakingKit",
+        "module": "./src/core-domains/render/lighting/kits/light-baking-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/light-baking"
+      },
+      "stateless": true,
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderIrradianceProbe",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "irradiance-probe-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "methods": {
+        "evaluate": [
+          "position",
+          "spacing",
+          "values"
+        ]
+      },
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "irradiance-probe-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "irradiance-probe-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:irradiance-probe"
+      ],
+      "requires": [],
+      "reset": {
+        "semantics": "No owned state",
+        "supported": false
+      },
+      "responsibility": "Sample a world-space irradiance lattice.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "supported": false
+      },
+      "source": {
+        "exportName": "createIrradianceProbeKit",
+        "module": "./src/core-domains/render/lighting/kits/irradiance-probe-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/irradiance-probe"
+      },
+      "stateless": true,
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
+      "apiName": "renderLightBlending",
+      "atomic": true,
+      "composes": [],
+      "determinism": "deterministic",
+      "domainPath": "n:render:lighting",
+      "environments": [
+        "browser",
+        "node",
+        "worker"
+      ],
+      "id": "light-blending-kit",
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "kind": "domain-service-kit",
+      "methods": {
+        "evaluate": [
+          "a",
+          "b",
+          "weight"
+        ]
+      },
+      "parentDomainPath": "n:render",
+      "productNeutral": true,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "light-blending-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "light-blending-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "provides": [
+        "render:light-blending"
+      ],
+      "requires": [],
+      "reset": {
+        "semantics": "No owned state",
+        "supported": false
+      },
+      "responsibility": "Blend linear light samples by weight.",
+      "schema": "nexusengine.atomic-kit-manifest/2",
+      "settingsSchema": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "snapshot": {
+        "supported": false
+      },
+      "source": {
+        "exportName": "createLightBlendingKit",
+        "module": "./src/core-domains/render/lighting/kits/light-blending-kit/index.js",
+        "publicSubpath": "./domains/render/lighting/light-blending"
+      },
+      "stateless": true,
+      "status": "stable-candidate",
+      "version": "0.0.4"
+    },
+    {
       "apiName": "renderLightBinding",
       "atomic": true,
       "composes": [],
@@ -77633,7 +77865,10 @@
     "./domains/render/lighting/cascaded-shadow": "./src/core-domains/render/lighting/kits/cascaded-shadow-kit/index.js",
     "./domains/render/lighting/contact-shadow": "./src/core-domains/render/lighting/kits/contact-shadow-kit/index.js",
     "./domains/render/lighting/directional-light": "./src/core-domains/render/lighting/kits/directional-light-kit/index.js",
+    "./domains/render/lighting/irradiance-probe": "./src/core-domains/render/lighting/kits/irradiance-probe-kit/index.js",
+    "./domains/render/lighting/light-baking": "./src/core-domains/render/lighting/kits/light-baking-kit/index.js",
     "./domains/render/lighting/light-binding": "./src/core-domains/render/lighting/kits/light-binding-kit/index.js",
+    "./domains/render/lighting/light-blending": "./src/core-domains/render/lighting/kits/light-blending-kit/index.js",
     "./domains/render/lighting/light-cluster": "./src/core-domains/render/lighting/kits/light-cluster-kit/index.js",
     "./domains/render/lighting/light-culling": "./src/core-domains/render/lighting/kits/light-culling-kit/index.js",
     "./domains/render/lighting/point-light": "./src/core-domains/render/lighting/kits/point-light-kit/index.js",
@@ -77837,7 +78072,7 @@
     "./domains/xr/rig": "./src/core-domains/xr/kits/xr-rig-kit/index.js",
     "./domains/xr/webxr-hand-adapter-dsk": "./src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js"
   },
-  "registryHash": "78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910",
+  "registryHash": "7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -78494,7 +78729,7 @@
     },
     {
       "path": "src/core-domains/authoring/material/kits/authoring-material-service-kit/index.js",
-      "sha256": "c98af6cef6f98fb1a0952e2f31870f4e77889371ed434d314bbeb8b2fae8d338"
+      "sha256": "34ac5c8d76e243650158e1547839f46191dff7ab448c95bcfb0856ef07b4453c"
     },
     {
       "path": "src/core-domains/authoring/material/kits/authoring-material-service-kit/kit.manifest.js",
@@ -78502,7 +78737,7 @@
     },
     {
       "path": "src/core-domains/authoring/material/services.js",
-      "sha256": "49cafcb0edf0688f39b0c70ceb0c82c83d972c7f4f227460ac91c49bd9d5dcfd"
+      "sha256": "bee441d98902543fe57634e5522ebc66af7881b2c193db7a84d5148b378a2520"
     },
     {
       "path": "src/core-domains/authoring/material/subdomain.manifest.js",
@@ -78938,7 +79173,7 @@
     },
     {
       "path": "src/core-domains/authoring/uv/kits/authoring-uv-service-kit/index.js",
-      "sha256": "118846f9b1d304d03146a962c16edef9d14acd9893fd3f26e0bd910dadbeaac2"
+      "sha256": "7b88d29b9b89c632e3ee29663ef56a06602df91e3b58ad5abf2b14ff435216fd"
     },
     {
       "path": "src/core-domains/authoring/uv/kits/authoring-uv-service-kit/kit.manifest.js",
@@ -78946,7 +79181,7 @@
     },
     {
       "path": "src/core-domains/authoring/uv/services.js",
-      "sha256": "8ca80d7c5a1d44964c3dc03d7ec788654a038cba7b5f16bd06d12d6c80e59146"
+      "sha256": "b0be82e70022dbf25582276fbea490f27688c29bdffb075e2e774a8a97d1f531"
     },
     {
       "path": "src/core-domains/authoring/uv/subdomain.manifest.js",
@@ -79778,7 +80013,7 @@
     },
     {
       "path": "src/core-domains/build/source/kits/project-source-kit/bundle.js",
-      "sha256": "f5a8820634caecc47ab7bc5058cf0915198790e714a43085ab914623df74a48b"
+      "sha256": "c9e2df88303e4fc46f4daae49a72a4792fb8fc02775b7992a0719ebbce9de786"
     },
     {
       "path": "src/core-domains/build/source/kits/project-source-kit/index.js",
@@ -79990,11 +80225,11 @@
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/native/nexus_openxr_runtime.c",
-      "sha256": "02d7f11cbf024775efd7e3865e06549105f8ad83a89fe32af287cd1d417197f6"
+      "sha256": "e5b01bff6e8849d0057f305ad456f7d16eda7e9b2d4b4a213dd1376b9140d851"
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/scene.js",
-      "sha256": "b4bd500b827e44a82d99610716f48bed8ddc4404c0d6244c17b081a69583f5f3"
+      "sha256": "d4a5c9fc68d6cbfd867656a7314bb9cb887ef815843a8ffc8570efb468e4eb5e"
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/services.js",
@@ -81226,7 +81461,7 @@
     },
     {
       "path": "src/core-domains/lighting/descriptors.js",
-      "sha256": "06d3e69c81c22719eaa843724bc565ba987a0dc1f275c6c86f2330d301857274"
+      "sha256": "1db3d315a9e9431ee65c07c3eb41ea5cd26c088d6e610ecd8beac4a0d6d21152"
     },
     {
       "path": "src/core-domains/lighting/domain.manifest.js",
@@ -84138,7 +84373,7 @@
     },
     {
       "path": "src/core-domains/render/domain.manifest.js",
-      "sha256": "9510c1cfd4ce07988de76d628e44a66e65782e3f30c907fd9b15c0b1b348ebcc"
+      "sha256": "0104766750cf4aacd772c93df73282c6643c99a7a3ebc0f49860c03d6305a3fe"
     },
     {
       "path": "src/core-domains/render/effects/effects-manifests.js",
@@ -84206,7 +84441,7 @@
     },
     {
       "path": "src/core-domains/render/frame/index.js",
-      "sha256": "e7287abdb7c65c1f9480595847c0c21e4b3d061b598c0b8529fb61505429c28b"
+      "sha256": "37703f64160030466efa641a0326a4a9b96bd4936784f8905de140e05c4e87ab"
     },
     {
       "path": "src/core-domains/render/frame/kits/context-loss-kit/index.js",
@@ -84402,7 +84637,11 @@
     },
     {
       "path": "src/core-domains/render/lighting/index.js",
-      "sha256": "e158080e0d967cd7bc4cd8e05cf4d1f8278b3327d2e351d1c7f6008cd200696b"
+      "sha256": "36ee60e4c0f00ce55b010308fb38b1b28e346e460c0619f83167d8918b83e17b"
+    },
+    {
+      "path": "src/core-domains/render/lighting/irradiance.js",
+      "sha256": "170cbdf61505b70a42cd99c1b6c12f2bea3a32145bd634caf2b0944f24e25521"
     },
     {
       "path": "src/core-domains/render/lighting/kits/ambient-light-kit/index.js",
@@ -84425,8 +84664,20 @@
       "sha256": "8e0114880c4cb64e4609315b81860278c7c1cd2bf41f511981aebd8c0375e3ad"
     },
     {
+      "path": "src/core-domains/render/lighting/kits/irradiance-probe-kit/index.js",
+      "sha256": "7dd92693e9227a39ddb4da93d1d4e4baf80e3af586157fb32a1d4d3b4eab33d8"
+    },
+    {
+      "path": "src/core-domains/render/lighting/kits/light-baking-kit/index.js",
+      "sha256": "7443f4ac7149a90a41455df1bd0dc46be65ede5befa6d49a223c53404ade0b41"
+    },
+    {
       "path": "src/core-domains/render/lighting/kits/light-binding-kit/index.js",
       "sha256": "79442583c1dd0449832c93eb22a66447e5e792d77dcf68eac03fc9249ab6b08e"
+    },
+    {
+      "path": "src/core-domains/render/lighting/kits/light-blending-kit/index.js",
+      "sha256": "dfc63196a212270de1c442acfadf290bc6e7a673f38011e051783d97b14626b9"
     },
     {
       "path": "src/core-domains/render/lighting/kits/light-cluster-kit/index.js",
@@ -84454,11 +84705,11 @@
     },
     {
       "path": "src/core-domains/render/lighting/lighting-manifests.js",
-      "sha256": "6b799c885182ce0d7059507eb79c48d8dcc9e8376f9604229977d07fc24290c8"
+      "sha256": "86960ba2468c69170d6cda91c1861a71ae38e312427a8af32a8b263a85733907"
     },
     {
       "path": "src/core-domains/render/lighting/lighting.js",
-      "sha256": "a7ad4d01f1596b1a722a66f7c2dea5aaa27605fc46b17bcc53beb98e65962870"
+      "sha256": "a31eac0e52341bdbd29ff1865d6ba0d21acee36ab8723ae32f17028ccf25cd91"
     },
     {
       "path": "src/core-domains/render/pipeline/contract.js",
@@ -84466,7 +84717,7 @@
     },
     {
       "path": "src/core-domains/render/pipeline/execution.js",
-      "sha256": "50eae5eb36cefd8e7dfdb9f55ef46a62b1361f6a2d5a8d05640219adbe2520a1"
+      "sha256": "5f49c36c46ae9a9af6a8ded72179d7977386e238787d50208ea618bfc9e4eb4e"
     },
     {
       "path": "src/core-domains/render/pipeline/index.js",
@@ -84554,7 +84805,7 @@
     },
     {
       "path": "src/core-domains/render/pipeline/quality-profiles.js",
-      "sha256": "6f372f54e4fede411bac892c54c77386cac0997ebe3b8311d4ec30f691050a05"
+      "sha256": "e869d9c72760d7004bdbec7ead8d316391ded8ea2e4843899070100e8e7d2f35"
     },
     {
       "path": "src/core-domains/render/pipeline/render-descriptors.js",

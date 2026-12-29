@@ -126,6 +126,12 @@ console.log('Graphics contract:',JSON.stringify(results));
     {id:"plane",kind:"geometry",data:{positions:[-1,-1,0,1,-1,0,0,1,0]}},
     {id:"paint",kind:"material",data:{shading:"pbr",metallic:.5,roughness:0,tint:[1,.2,.3]}}
   ],draws:[{id:"triangle",geometryId:"plane",materialId:"paint"}]};
+  const baked=compileGraphicsScene(sample,{lighting:{indirect:.5}});
+  const first=baked.frame().commands[0];
+  assert.equal(first.surface.irradiance.length,9);
+  assert.equal(baked.frame().commands[0].surface.irradiance,first.surface.irradiance);
+  assert.equal(baked.frame({objects:{triangle:{position:[1,0,0]}}}).commands[0].surface.irradiance,undefined);
+  assert.equal(compileGraphicsScene(sample,{lighting:false}).frame().commands[0].surface.irradiance,undefined);
   const projected=compileGraphicsScene(sample);
   assert(projected.limitations.includes("shadow maps"));
   const lit=projected.frame();
@@ -189,6 +195,24 @@ console.log('Graphics contract:',JSON.stringify(results));
   assert.throws(()=>compileGraphicsScene({...source,resources:source.resources.slice(1)}));
   const graphics=installGraphicsLanguage(createEngine(),{backend:'wasm'});
   try {
+    const painted=structuredClone(sample);
+    painted.quality={shadowSize:256};
+    Object.assign(painted.resources[0].data,{normals:[0,0,1,0,0,1,0,0,1],uvs:[0,0,1,0,.5,1]});
+    Object.assign(painted.resources[1].data,{colorTexture:"pigment",normalTexture:"grain",normalStrength:0});
+    const tex=(id,rgba,normalMap=false)=>({kind:"texture",id,data:{width:1,height:1,rgba,normalMap}});
+    painted.resources.push(tex("pigment",[2,255,2,255]),tex("grain",[128,128,255,255],true));
+    const draw=()=>compileGraphicsScene(painted).frame({width:64,height:64});
+    const frame=draw();
+    assert.deepEqual(Array.from(frame.commands[0].surface.attributes.slice(0,5)),[0,0,1,0,0]);
+    const [green]=await renderGraphicsViews(graphics,frame);
+    const snapshot=graphics.getSnapshot();
+    assert(snapshot.resources.some(r=>r.data.shading==="pbr" && r.data.normalStrength===0 && r.data.roughness===0));
+    assert(snapshot.resources.some(r=>r.data.normals?.length===9 && r.data.uvs?.length===6));
+    painted.resources[2].data.rgba=[255,2,2,255];
+    const [red]=await renderGraphicsViews(graphics,draw());
+    assert.notDeepEqual(green.pixels,red.pixels);
+    delete painted.resources[0].data.uvs;
+    assert.throws(draw,/UV/);
     const eyes=await renderGraphicsViews(graphics,packet);
     assert.deepEqual(eyes.map(eye=>eye.id),['left','right']);
     assert.notDeepEqual(eyes[0].pixels,eyes[1].pixels);

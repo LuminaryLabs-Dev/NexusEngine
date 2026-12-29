@@ -8,6 +8,30 @@ The host owns application lifecycle, package availability, executable resolution
 
 Browser, Node, native, editor, terminal, repository, filesystem, storage, transport, and vendor SDK implementations are outside Core.
 
+## Adaptive hybrid lighting
+
+Configured scenes reuse static diffuse lighting and sample a world-space
+irradiance grid for moving objects. Lighting describes policy and Render
+owns the light-baking, irradiance-probe and light-blending calculations.
+The host owns caches, texture uploads and cancellation. Authoring creates
+non-overlapping coordinates on a display copy. Original UVs and materials
+remain editable. A static surface can replace realtime diffuse illumination
+with baked direct light by setting its mode to `baked`. Specular stays live.
+
+Use `playback.lighting` to control the calculation independently of camera
+quality. Use `lighting: false` to retain the earlier viewer. Build can package
+a finite scene or a game's display with `precompute: true`. Both viewers
+and Build resolve attached lights in world space. Reusing a map requires
+matching local surfaces, lamps, chart dimensions, settings and data integrity.
+
+Default charts adapt to world area, shape and lighting. Set `tileSize` to
+fix a resolution per scene, mesh, material or node. The same bounded diffuse
+calculation serves maps and moving probes. Use `bounces` from zero to eight
+(default three) and `convergence` for early stopping. Inspect the active
+provider before depending on a lighting feature. Portable graphics use a
+bounded static vertex approximation where supported. See the adaptive
+lighting section of docs/sequence-production.md for live editing and limits.
+
 ## Scene presentation
 
 Render resolves one quality profile per view from the scene's playback settings.
@@ -18,9 +42,13 @@ Lighting and Camera provide the default rig and fit. Authoring supplies
 mesh attributes and material slots. Frame pacing can adjust display resolution
 while the simulation keeps its own tick rate.
 
-The configured browser viewer uses shadows, environment reflections and
-screen effects. Portable graphics bake per-face lighting for desktop and
-tracked views. Check `session.graphics.limitations` for unavailable effects.
+The configured browser viewer combines fitted or cascaded shadows, contact
+shadows, a diffuse bounce estimate, reflection captures and screen effects.
+Material controls include clearcoat, transmission, index of refraction and
+seeded surface detail. Explicit maps take precedence. Portable WebGL2,
+NexusGL and Android OpenXR graphics draws retain opaque PBR inputs. Reference
+and fixed-function views keep face colors. Check `session.graphics.limitations`
+for effects that depend on the provider.
 The graphics provider owns device targets. See `docs/sequence-production.md`
 for the playback fields and an example.
 

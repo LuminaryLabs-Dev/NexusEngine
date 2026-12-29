@@ -146,9 +146,10 @@ export async function executeRenderGraph(graph,backend,external=new Map()) {
 }
 
 // The ordered operations may share one target on providers that can fuse them.
-export function presentationPasses({ambientOcclusion,bloom,gain,toneMapping}) {
+export function presentationPasses({ambientOcclusion,contactShadows,screenSpaceReflections,bloom,gain,toneMapping}) {
   const passes = [];
-  for (const [id,active] of [["ambientOcclusion",ambientOcclusion],["bloom",bloom],
+  for (const [id,active] of [["ambientOcclusion",ambientOcclusion],["contactShadow",contactShadows],
+      ["screenSpaceReflection",screenSpaceReflections],["bloom",bloom],
       ["colorGrade",gain.some(v=>v!==1)],["toneMap",toneMapping!=="none"]]) {
     if(active)passes.push({id,inputs:passes.length?[passes.at(-1).id]:[]});
   }

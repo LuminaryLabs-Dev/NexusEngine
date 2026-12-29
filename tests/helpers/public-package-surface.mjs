@@ -573,7 +573,10 @@ export * from "../../src/core-domains/render/lighting/kits/area-light-kit/index.
 export * from "../../src/core-domains/render/lighting/kits/cascaded-shadow-kit/index.js";
 export * from "../../src/core-domains/render/lighting/kits/contact-shadow-kit/index.js";
 export * from "../../src/core-domains/render/lighting/kits/directional-light-kit/index.js";
+export * from "../../src/core-domains/render/lighting/kits/irradiance-probe-kit/index.js";
+export * from "../../src/core-domains/render/lighting/kits/light-baking-kit/index.js";
 export * from "../../src/core-domains/render/lighting/kits/light-binding-kit/index.js";
+export * from "../../src/core-domains/render/lighting/kits/light-blending-kit/index.js";
 export * from "../../src/core-domains/render/lighting/kits/light-cluster-kit/index.js";
 export * from "../../src/core-domains/render/lighting/kits/light-culling-kit/index.js";
 export * from "../../src/core-domains/render/lighting/kits/point-light-kit/index.js";

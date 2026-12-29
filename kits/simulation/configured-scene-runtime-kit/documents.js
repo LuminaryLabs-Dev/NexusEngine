@@ -6,7 +6,7 @@ const limit = 16_000_000;
 // Appearance can travel with a portable draw stream. All other playback
 // settings still require the live session, including future unknown keys.
 const staticAppearance=new Set(["camera","view","center","fov","distance","radius","near","far",
-  "lights","material","quality","backgroundColor","exposure","weather","fog"]);
+  "lights","probe","lighting","material","quality","backgroundColor","exposure","weather","fog"]);
 export function requiresLivePlayback(document) {
   return !!document.playback && (!document.graphics ||
     Object.keys(document.playback).some(key=>!staticAppearance.has(key)));
@@ -58,7 +58,7 @@ function withPresentation(document, profile) {
     if (profile[key]!==undefined) value[key]={...profile[key], ...document[key]};
   }
   if (profile.playback && document.playback) {
-    for (const key of ["camera","material","quality","fog","weather","textures"]) {
+    for (const key of ["camera","probe","lighting","material","quality","fog","weather","textures"]) {
       if (Object.hasOwn(profile.playback,key) && Object.hasOwn(document.playback,key))
         value.playback[key]=inheritAppearance(profile.playback[key],document.playback[key]);
     }

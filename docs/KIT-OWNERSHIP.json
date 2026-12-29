@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1423,
-    "manifestProvenPublicAtoms": 648,
-    "optionalProviderModules": 76,
+    "manifestOwnedInternalModules": 1424,
+    "manifestProvenPublicAtoms": 651,
+    "optionalProviderModules": 80,
     "rootContractModules": 34,
-    "sourceModules": 2181,
+    "sourceModules": 2189,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -855,9 +855,14 @@
       "proof": null,
       "publicExports": [
         "backgroundBytes",
+        "cameraPosition",
+        "lightView",
         "materialResource",
         "portableFaceColor",
-        "portableTint"
+        "portableLighting",
+        "portableTint",
+        "surfaceShader",
+        "surfaceStream"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -1136,6 +1141,42 @@
       "owner": "n:simulation",
       "ownershipBasis": "kits/simulation/configured-scene-runtime-kit/manifest.js",
       "packageEntrypoints": [],
+      "path": "kits/simulation/configured-scene-runtime-kit/browser/hybrid.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "hybridView"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Configured scene runtime Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/configured-scene-runtime-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/simulation/configured-scene-runtime-kit/browser/lighting-storage.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "lightingStorage"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Configured scene runtime Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/configured-scene-runtime-kit/manifest.js",
+      "packageEntrypoints": [],
       "path": "kits/simulation/configured-scene-runtime-kit/browser/particle-compute.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -1189,6 +1230,7 @@
         "configureView",
         "fitSceneCamera",
         "meshGeometry",
+        "releaseSceneResources",
         "rgb",
         "surfaceLibrary"
       ],
@@ -1341,9 +1383,56 @@
         "installConfiguredSceneRuntime",
         "openNexus",
         "platformOffset",
+        "precomputeSceneLighting",
         "prepareNexus",
         "requiresLivePlayback",
         "sceneRuntimeManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Configured scene runtime Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/configured-scene-runtime-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/simulation/configured-scene-runtime-kit/lighting-cache.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createLightCache"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Configured scene runtime Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/configured-scene-runtime-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/simulation/configured-scene-runtime-kit/lightmaps.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "lightRecord",
+        "lightRegion",
+        "lightingBatches",
+        "lightingMesh",
+        "lightingRigs",
+        "meshLayout",
+        "precomputeSceneLighting",
+        "receiverModes",
+        "receiverPolicy",
+        "sampleBatch",
+        "validLightRecord"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -1452,6 +1541,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "matchingLights",
         "resolveScenePresentation"
       ],
       "responsibility": null,
@@ -5631,6 +5721,7 @@
         "status": "proven"
       },
       "publicExports": [
+        "compileAuthoringMaterialGraph",
         "createAuthoringMaterialServiceKit",
         "normalizeAuthoringMaterial",
         "resolveAuthoringSurface"
@@ -8228,7 +8319,9 @@
         "status": "proven"
       },
       "publicExports": [
-        "createAuthoringUVServiceKit"
+        "createAuthoringUVServiceKit",
+        "lightmapLayout",
+        "projectAuthoringPolygonUV"
       ],
       "responsibility": "Own uv source operations.",
       "reviewStatus": "manifest-proven-public-atom"
@@ -8265,7 +8358,9 @@
         "authoringUVIslands",
         "inspectAuthoringUV",
         "installAuthoringUVServices",
+        "lightmapLayout",
         "packAuthoringUV",
+        "projectAuthoringPolygonUV",
         "projectAuthoringUV",
         "transformAuthoringUV"
       ],
@@ -18956,8 +19051,12 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "assemblyLamp",
         "createLightingDescriptor",
-        "describeSceneLights"
+        "describeHybridLighting",
+        "describeSceneLights",
+        "lightingInterval",
+        "worldLamp"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -41656,6 +41755,7 @@
         "createFrameSubmitKit",
         "createFrameTimingKit",
         "createRenderFrameDomain",
+        "frameBudget",
         "renderFrameSubdomainManifest"
       ],
       "responsibility": null,
@@ -43329,13 +43429,18 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "*",
         "RENDER_LIGHTING_KIT_MANIFESTS",
+        "areaLightSamples",
         "createAmbientLightKit",
         "createAreaLightKit",
         "createCascadedShadowKit",
         "createContactShadowKit",
         "createDirectionalLightKit",
+        "createIrradianceProbeKit",
+        "createLightBakingKit",
         "createLightBindingKit",
+        "createLightBlendingKit",
         "createLightClusterKit",
         "createLightCullingKit",
         "createPointLightKit",
@@ -43343,8 +43448,35 @@
         "createShadowCasterKit",
         "createShadowMapKit",
         "createSpotLightKit",
+        "diffuseBounce",
         "distantIllumination",
+        "lightCluster",
+        "lightCulling",
         "renderLightingSubdomainManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/render/lighting/irradiance.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "bakeLighting",
+        "blendLighting",
+        "evaluateLightField",
+        "illuminateFaces",
+        "prepareLightField",
+        "probeCorners",
+        "sampleIrradiance"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -43572,6 +43704,94 @@
     {
       "atomic": true,
       "currentConsumers": [
+        "./domains/render/lighting/irradiance-probe"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/lighting/irradiance-probe"
+      ],
+      "path": "src/core-domains/render/lighting/kits/irradiance-probe-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "irradiance-probe-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "irradiance-probe-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createIrradianceProbeKit"
+      ],
+      "responsibility": "Sample a world-space irradiance lattice.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/lighting/light-baking"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/lighting/light-baking"
+      ],
+      "path": "src/core-domains/render/lighting/kits/light-baking-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "light-baking-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "light-baking-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createLightBakingKit"
+      ],
+      "responsibility": "Bake occluded direct and energy-bounded multi-bounce diffuse lighting samples.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
         "./domains/render/lighting/light-binding"
       ],
       "destination": "NexusEngine Core",
@@ -43611,6 +43831,50 @@
         "createLightBindingKit"
       ],
       "responsibility": "Bind diffuse Material parameters to a light set.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/render/lighting/light-blending"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:render",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/render/lighting/light-blending"
+      ],
+      "path": "src/core-domains/render/lighting/kits/light-blending-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "light-blending-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "light-blending-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "tests/core-domains/core-render-execution.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "createLightBlendingKit"
+      ],
+      "responsibility": "Blend linear light samples by weight.",
       "reviewStatus": "manifest-proven-public-atom"
     },
     {
@@ -43911,8 +44175,10 @@
       "publicExports": [
         "ambientLight",
         "areaLight",
+        "areaLightSamples",
         "cascadedShadow",
         "contactShadow",
+        "diffuseBounce",
         "directionalLight",
         "distantIllumination",
         "lightBinding",
@@ -60337,7 +60603,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910",
+  "registrySha256": "7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

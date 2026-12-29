@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.8</strong><br>
-      Core registry SHA-256: 78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910<br>
-      Guide content SHA-256: 1a9470d85891c0c823ee2aeacf3f5eb15cd09bc8b1aa667d03e3af0bb5f9f36e<br><br>
+      Core registry SHA-256: 7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38<br>
+      Guide content SHA-256: a8d9946a97f1b92d8cc005f038cfcd8ae477b24fd29f99586efdaa1a368de495<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1181,6 +1181,26 @@ the session. Treat unavailable tracking as a temporary loss of location.</p>
 <h2>Host</h2>
 <p>The host owns application lifecycle, package availability, executable resolution, runtime construction, persistence, and rollback. Core retains only portable host capability contracts under <code>n:host</code>.</p>
 <p>Browser, Node, native, editor, terminal, repository, filesystem, storage, transport, and vendor SDK implementations are outside Core.</p>
+<h2>Adaptive hybrid lighting</h2>
+<p>Configured scenes reuse static diffuse lighting and sample a world-space
+irradiance grid for moving objects. Lighting describes policy and Render
+owns the light-baking, irradiance-probe and light-blending calculations.
+The host owns caches, texture uploads and cancellation. Authoring creates
+non-overlapping coordinates on a display copy. Original UVs and materials
+remain editable. A static surface can replace realtime diffuse illumination
+with baked direct light by setting its mode to <code>baked</code>. Specular stays live.</p>
+<p>Use <code>playback.lighting</code> to control the calculation independently of camera
+quality. Use <code>lighting: false</code> to retain the earlier viewer. Build can package
+a finite scene or a game&#39;s display with <code>precompute: true</code>. Both viewers
+and Build resolve attached lights in world space. Reusing a map requires
+matching local surfaces, lamps, chart dimensions, settings and data integrity.</p>
+<p>Default charts adapt to world area, shape and lighting. Set <code>tileSize</code> to
+fix a resolution per scene, mesh, material or node. The same bounded diffuse
+calculation serves maps and moving probes. Use <code>bounces</code> from zero to eight
+(default three) and <code>convergence</code> for early stopping. Inspect the active
+provider before depending on a lighting feature. Portable graphics use a
+bounded static vertex approximation where supported. See the adaptive
+lighting section of docs/sequence-production.md for live editing and limits.</p>
 <h2>Scene presentation</h2>
 <p>Render resolves one quality profile per view from the scene&#39;s playback settings.
 The project can supply defaults through <code>open</code> with a matching <code>presentation</code>.
@@ -1189,9 +1209,13 @@ replacing its other settings. Per-node material overrides affect only that node.
 Lighting and Camera provide the default rig and fit. Authoring supplies
 mesh attributes and material slots. Frame pacing can adjust display resolution
 while the simulation keeps its own tick rate.</p>
-<p>The configured browser viewer uses shadows, environment reflections and
-screen effects. Portable graphics bake per-face lighting for desktop and
-tracked views. Check <code>session.graphics.limitations</code> for unavailable effects.
+<p>The configured browser viewer combines fitted or cascaded shadows, contact
+shadows, a diffuse bounce estimate, reflection captures and screen effects.
+Material controls include clearcoat, transmission, index of refraction and
+seeded surface detail. Explicit maps take precedence. Portable WebGL2,
+NexusGL and Android OpenXR graphics draws retain opaque PBR inputs. Reference
+and fixed-function views keep face colors. Check <code>session.graphics.limitations</code>
+for effects that depend on the provider.
 The graphics provider owns device targets. See <code>docs/sequence-production.md</code>
 for the playback fields and an example.</p>
 <h2>Provider</h2>
@@ -1617,7 +1641,7 @@ candidate approved by the maintainer.</p>
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910</code></p>
+<p>Registry SHA-256: <code>7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1877,7 +1901,7 @@ candidate approved by the maintainer.</p>
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910</code></p>
+<p>Registry SHA-256: <code>7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38</code></p>
 <table>
 <thead>
 <tr>
@@ -3149,7 +3173,7 @@ candidate approved by the maintainer.</p>
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910</code></p>
+<p>Registry SHA-256: <code>7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -7354,6 +7378,24 @@ candidate approved by the maintainer.</p>
 <td>Report portable bounds and triangle counts or diagnostic failure.</td>
 </tr>
 <tr>
+<td><code>light-baking-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/light-baking</code></td>
+<td>Bake occluded direct and energy-bounded multi-bounce diffuse lighting samples.</td>
+</tr>
+<tr>
+<td><code>irradiance-probe-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/irradiance-probe</code></td>
+<td>Sample a world-space irradiance lattice.</td>
+</tr>
+<tr>
+<td><code>light-blending-kit</code></td>
+<td><code>n:render:lighting</code></td>
+<td><code>nexusengine/domains/render/lighting/light-blending</code></td>
+<td>Blend linear light samples by weight.</td>
+</tr>
+<tr>
 <td><code>light-binding-kit</code></td>
 <td><code>n:render:lighting</code></td>
 <td><code>nexusengine/domains/render/lighting/light-binding</code></td>
@@ -8573,13 +8615,13 @@ candidate approved by the maintainer.</p>
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910</code></p>
+<p>Registry SHA-256: <code>7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38</code></p>
 <ul>
-<li>Source modules: 2181</li>
-<li>Manifest-proven public atoms: 648</li>
-<li>Manifest-owned internal modules: 1423</li>
+<li>Source modules: 2189</li>
+<li>Manifest-proven public atoms: 651</li>
+<li>Manifest-owned internal modules: 1424</li>
 <li>Root contract modules: 34</li>
-<li>Optional provider modules: 76</li>
+<li>Optional provider modules: 80</li>
 <li>Unreviewed modules: 0</li>
 <li>Violations: 0</li>
 </ul>
@@ -8911,6 +8953,18 @@ candidate approved by the maintainer.</p>
 <td>NexusEngine optional Configured scene runtime Kit</td>
 </tr>
 <tr>
+<td><code>kits/simulation/configured-scene-runtime-kit/browser/hybrid.js</code></td>
+<td><code>n:simulation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Configured scene runtime Kit</td>
+</tr>
+<tr>
+<td><code>kits/simulation/configured-scene-runtime-kit/browser/lighting-storage.js</code></td>
+<td><code>n:simulation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Configured scene runtime Kit</td>
+</tr>
+<tr>
 <td><code>kits/simulation/configured-scene-runtime-kit/browser/particle-compute.js</code></td>
 <td><code>n:simulation</code></td>
 <td>optional-provider-kit</td>
@@ -8966,6 +9020,18 @@ candidate approved by the maintainer.</p>
 </tr>
 <tr>
 <td><code>kits/simulation/configured-scene-runtime-kit/index.js</code></td>
+<td><code>n:simulation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Configured scene runtime Kit</td>
+</tr>
+<tr>
+<td><code>kits/simulation/configured-scene-runtime-kit/lighting-cache.js</code></td>
+<td><code>n:simulation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Configured scene runtime Kit</td>
+</tr>
+<tr>
+<td><code>kits/simulation/configured-scene-runtime-kit/lightmaps.js</code></td>
 <td><code>n:simulation</code></td>
 <td>optional-provider-kit</td>
 <td>NexusEngine optional Configured scene runtime Kit</td>
@@ -18019,6 +18085,12 @@ candidate approved by the maintainer.</p>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/render/lighting/irradiance.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/render/lighting/kits/ambient-light-kit/index.js</code></td>
 <td><code>n:render</code></td>
 <td>manifest-proven-public-atom</td>
@@ -18049,7 +18121,25 @@ candidate approved by the maintainer.</p>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/render/lighting/kits/irradiance-probe-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/kits/light-baking-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/render/lighting/kits/light-binding-kit/index.js</code></td>
+<td><code>n:render</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/render/lighting/kits/light-blending-kit/index.js</code></td>
 <td><code>n:render</code></td>
 <td>manifest-proven-public-atom</td>
 <td>NexusEngine Core</td>

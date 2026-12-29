@@ -2,7 +2,7 @@ import {compileGraphicsScene} from '../../../../../../kits/render/graphics-langu
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {createEngine,CORE_DOMAIN_CATALOG,CORE_REGISTRY_SHA256} from "nexusengine";
-import {prepareNexus,requiresLivePlayback} from "nexusengine/kits/simulation/configured-scene-runtime";
+import {prepareNexus,requiresLivePlayback,precomputeSceneLighting} from "nexusengine/kits/simulation/configured-scene-runtime";
 import {contentIntegrity,stableJson} from "../../../contracts.js";
 import {classifyOperations,describeOperation} from "../../../classification/kits/portability-classifier-kit/operations.js";
 import {lowerDocument,xrFrame} from "../../../compile/kits/rust-lowering-kit/document.js";
@@ -26,7 +26,7 @@ export async function inspectDocument(project,override) {
     return read(path.posix.join(path.posix.dirname(entry),ref));
   }
   const host=createEngine();
-  const {engine,document,links,prepared,uses}=await prepareNexus(host,read(entry),{
+  const {engine,document,links,prepared,uses,prepareScene}=await prepareNexus(host,read(entry),{
     resolveDocument:resolve,resolveAsset:resolve,compileOnly:true
   });
   const {plan,diagnostics}=engine.n.sequence.lint(document,{...links,describe:true});
@@ -68,7 +68,28 @@ export async function inspectDocument(project,override) {
       throw Error("Expected public runtime domain export "+name);
     return name;
   });
-  const data=JSON.stringify({document,documents:[...links.documents],assets:[...links.assets]});
+  // Bake only finite, trusted geometry compositions. Planning a build must
+  // never start an interaction, a production effect or arbitrary game code.
+  let lightingRecords;
+  if(document.playback?.lighting?.precompute && !document.graphics) {
+    // Inspect only reachable assembly steps. Definitions for user actions
+    // stay dormant. particles.emit constructs data, playback is separate.
+    const {build,values}=prepareScene();
+    const safe=new Set(["geometry.primitive","geometry.fracture","scene.compose","material.create",
+      "material.describe","lighting.describe","particles.emit","sequence.read","sequence.select"]);
+    function finite(node){
+      if(!node.children)return safe.has(node.id);
+      return node.definition.interval===undefined&&!node.definition.events?.length&&node.children.every(finite);
+    }
+    if(!build||!finite(build.identity))
+      throw Error("Build lighting needs a finite static scene. Precompute the resolved scene separately for live games.");
+    const result=await build.run(values);
+    const scene=result.scene??Object.values(result).find(v=>v?.assembly?.nodes&&v?.meshes);
+    if(!scene)throw Error("No authoring scene for lighting precomputation");
+    lightingRecords=precomputeSceneLighting(scene,document.playback);
+    manifest.lighting={records:lightingRecords.length,integrity:contentIntegrity(stableJson(lightingRecords))};
+  }
+  const data=JSON.stringify({document,documents:[...links.documents],assets:[...links.assets],lightingRecords});
   const graphics=document.graphics;
   let bindings=project.buildConfig.xr;
   if(graphics){
@@ -155,7 +176,7 @@ globalThis.nexus=Object.freeze({
   ${bundle.manifest.graphics?"graphics:compileGraphicsScene(bundle.document.graphics,bundle.document.playback),"+(browser?"createWebGLRenderer,mountGraphicsView,":""):""}
   modules:Object.freeze({${extra.map((name,i)=>JSON.stringify(name)+":m"+i).join(",")}}),
   run:(inputs={},options={})=>prepared.run(inputs,options),
-  open:(options={})=>openNexus(host,bundle.document,{...options,...links}),
+  open:(options={})=>openNexus(host,bundle.document,{lightingRecords:bundle.lightingRecords,...options,...links}),
   document:structuredClone(bundle.document)
 });
 `;

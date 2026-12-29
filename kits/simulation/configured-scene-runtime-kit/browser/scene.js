@@ -1,7 +1,7 @@
 import { mountGraphicsView } from "../../../render/graphics-language-kit/webgl.js";
 import * as T from "three";
 import { evaluateAuthoringMesh } from "nexusengine/domains/authoring/mesh";
-import { applyAssemblyCamera,attachAssemblyLights,configureView,fitSceneCamera,meshGeometry,surfaceLibrary } from "./presentation.js";
+import { applyAssemblyCamera,attachAssemblyLights,configureView,fitSceneCamera,meshGeometry,releaseSceneResources,surfaceLibrary } from "./presentation.js";
 
 // Render live domain state. The viewer never resimulates an effect or clip.
 export function createSceneView(session,mount=document.body) {
@@ -19,16 +19,17 @@ for(const [id,mesh] of Object.entries(scene?.meshes??{})){
   if(!mesh.attributes?.some(attr=>attr.id==="color"))geo.deleteAttribute("color");
   geometry.set(id,geo);
 }
-for(const [id,m] of Object.entries(scene?.materials??{}))materials.set(id,library.surface(m));
+for(const [id,m] of Object.entries(scene?.materials??{}))materials.set(id,library.surface(m,{},false,id));
 for(const node of scene?.assembly.nodes??[]){
   const options=scene.components?.[node.id]?.render??{}, geo=geometry.get(node.meshId);
   const slots=node.materials.length?node.materials:[null];
-  const surfaces=geo?slots.map(id=>library.surface(id?scene.materials[id]:{},options.material,geo.hasAttribute("color"))):[];
+  const surfaces=geo?slots.map(id=>library.surface(id?scene.materials[id]:{},options.material,geo.hasAttribute("color"),id,node.id)):[];
   const item=geo?new T.Mesh(geo,surfaces.length===1?surfaces[0]:surfaces):new T.Group();
   item.castShadow=options.castShadow??!!geo;
   item.receiveShadow=options.receiveShadow??!!geo;
   const {translation,scale,rotation}=node.transform;
   item.position.fromArray(translation);item.scale.fromArray(scale);item.quaternion.fromArray(rotation);
+  if(geo)Object.assign(item.userData,{lightingId:node.id,meshId:node.meshId});
   item.name=node.id;item.visible=node.visible;nodes.set(node.id,item);
 }
 for(const node of scene?.assembly.nodes??[])(nodes.get(node.parent)??world).add(nodes.get(node.id));
@@ -191,7 +192,7 @@ function draw(){
   }
   detachAfter(index);
   releaseUnused();
-  viewSettings.draw(camera);
+  viewSettings.draw(camera,current.tick);
 
 }
 const ray=new T.Raycaster();
@@ -210,13 +211,12 @@ function pick(x,y){
 function releaseResources(){
   releaseUnused();
   const resources=new Set([...geometry.values(),...materials.values(),...clouds.values(),...shapes.values(),shape]);
-  world.traverse(o=>{if(o.geometry)resources.add(o.geometry);if(o.material)eachMaterial(o.material,m=>{resources.add(m);if(m.map)resources.add(m.map);});});
-  for(const resource of resources)resource.dispose();
+  releaseSceneResources(world,resources);
 }
 const canvas=renderer.domElement;
 canvas.addEventListener("webglcontextlost",releaseResources);
 canvas.addEventListener("webglcontextrestored",draw);
-return {draw,pick,canvas,dispose(){
+return {draw,pick,canvas,lighting:viewSettings.hybrid,dispose(){
   observer?.disconnect();
   removeEventListener("resize",resize);
   canvas.removeEventListener("webglcontextlost",releaseResources);

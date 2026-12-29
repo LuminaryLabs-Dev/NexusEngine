@@ -6,6 +6,27 @@ const proofReferences = ["tests/core-domains/core-render-execution.mjs"];
 
 export const RENDER_LIGHTING_KIT_MANIFESTS = Object.freeze([
   atomicKit({
+    stateless: true, id: "light-baking-kit", domainPath, apiName: "renderLightBaking",
+    responsibility: "Bake occluded direct and energy-bounded multi-bounce diffuse lighting samples.",
+    provides: ["render:light-baking"], proofReferences,
+    module: "./src/core-domains/render/lighting/kits/light-baking-kit/index.js",
+    exportName: "createLightBakingKit", publicSubpath: "./domains/render/lighting/light-baking"
+  }),
+  atomicKit({
+    stateless: true, id: "irradiance-probe-kit", domainPath, apiName: "renderIrradianceProbe",
+    responsibility: "Sample a world-space irradiance lattice.",
+    provides: ["render:irradiance-probe"], proofReferences,
+    module: "./src/core-domains/render/lighting/kits/irradiance-probe-kit/index.js",
+    exportName: "createIrradianceProbeKit", publicSubpath: "./domains/render/lighting/irradiance-probe"
+  }),
+  atomicKit({
+    stateless: true, id: "light-blending-kit", domainPath, apiName: "renderLightBlending",
+    responsibility: "Blend linear light samples by weight.",
+    provides: ["render:light-blending"], proofReferences,
+    module: "./src/core-domains/render/lighting/kits/light-blending-kit/index.js",
+    exportName: "createLightBlendingKit", publicSubpath: "./domains/render/lighting/light-blending"
+  }),
+  atomicKit({
     stateless: true, id: "light-binding-kit", domainPath, apiName: "renderLightBinding",
     responsibility: "Bind diffuse Material parameters to a light set.",
     provides: ["n:render:lighting", "render:light-binding"], proofReferences,

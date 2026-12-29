@@ -1,9 +1,10 @@
+import { describeSceneLights } from "nexusengine/domains/lighting";
 import { compileGraphicsScene } from '../../render/graphics-language-kit/scene.js';
 import { createEngine, CORE_DOMAIN_CATALOG } from "nexusengine";
 import { nexusInputs } from "nexusengine/domains/runtime/sequence";
 import { readBundle } from "./documents.js";
 import { owners } from "./owners.js";
-import { resolveScenePresentation } from "./presentation.js";
+import { matchingLights,resolveScenePresentation } from "./presentation.js";
 import { mountScene } from "./mount.js";
 
 const active = new WeakMap();
@@ -78,13 +79,6 @@ export async function prepareNexus(host, source, options = {}) {
   const links = {documents,assets,context:options.context};
   const inputs = options.inputs ?? {};
   const prepared = n.sequence.prepare(document,{...links,inputs:options.compileOnly ? undefined : inputs,lock:options.lock});
-  return {engine,document,links,inputs,prepared,settings,playback,activate,bindCompute,particleSettings,install,uses};
-}
-
-export async function openNexus(host, source, options = {}) {
-  const {engine,document,links,inputs,prepared,settings,playback,activate,bindCompute,particleSettings,install} =
-    await prepareNexus(host,source,{...options,compileOnly:false});
-  const {n}=engine;
   // The compiler already checked imported versions, aliases and data hashes.
   // Use its resolved members and avoid loading an import a second time.
   function member(id) {
@@ -97,13 +91,24 @@ export async function openNexus(host, source, options = {}) {
     const target=definitions.find(d=>d.id===id);
     return target && inline(target);
   }
-  const display = document.display && member(document.display);
-  if (document.display && !display) throw Error("Missing display definition " + document.display);
-  const running = !!display || options.background || document.playback?.background;
-  const build = display ? n.sequence.prepare(display,{...links,context:nexusInputs(document.context,options.context,true)}) : running ? null : prepared;
-  const displayInputs=display && Object.fromEntries(Object.keys(display.inputs??{})
-    .filter(key=>Object.hasOwn(settings,key)).map(key=>[key,settings[key]]));
-  const result = build ? await build.run(display ? {...displayInputs,...options.displayInputs} : inputs,{record:options.record}) : {};
+  function prepareScene(){
+    const display = document.display && member(document.display);
+    if (document.display && !display) throw Error("Missing display definition " + document.display);
+    const running = !!display || options.background || document.playback?.background;
+    const build = display ? n.sequence.prepare(display,{...links,context:nexusInputs(document.context,options.context,true)}) : running ? null : prepared;
+    const displayInputs=display && Object.fromEntries(Object.keys(display.inputs??{})
+      .filter(key=>Object.hasOwn(settings,key)).map(key=>[key,settings[key]]));
+    return {member,running,build,values:display?{...displayInputs,...options.displayInputs}:inputs};
+  }
+  return {engine,document,links,inputs,prepared,settings,playback,activate,bindCompute,particleSettings,install,uses,prepareScene};
+}
+
+export async function openNexus(host, source, options = {}) {
+  const {engine,document,links,inputs,prepared,settings,playback,activate,bindCompute,particleSettings,install,prepareScene} =
+    await prepareNexus(host,source,{...options,compileOnly:false});
+  const {n}=engine;
+  const {member,running,build,values}=prepareScene();
+  const result = build ? await build.run(values,{record:options.record}) : {};
   const outputs = build && options.record ? result.outputs : result;
   const scene = outputs.scene ?? Object.values(outputs).find(v=>v?.assembly?.nodes && v?.meshes);
   const actions = new Map();
@@ -158,6 +163,10 @@ export async function openNexus(host, source, options = {}) {
   // The portable stream owns its overrides, even when it accompanies a live scene.
   const appearance=live || (graphics && options.mount!==false)
     ? resolveScenePresentation(playback,graphics?.profile) : undefined;
+  if(appearance)appearance.lightingHost={
+    cache:options.lightingCache??n.asset?.getCacheProvider?.(),provider:options.lightingProvider,
+    records:options.lightingRecords
+  };
   const playbackSession = live ? mountScene({engine,document,scene,actions,targets,options,appearance}) : null;
   let disposed = false, completion, generation = 0;
   const start = saved => {
@@ -175,6 +184,12 @@ export async function openNexus(host, source, options = {}) {
     engine,document,scene,outputs,prepared,receipt:options.record ? result.receipt : undefined,
     get completion(){return completion ?? Promise.resolve(outputs);},
     get presentation(){return playbackSession?.presentation ?? appearance;},
+    setLights(lights,weather=playback.weather) {
+      requireLive();
+      if(appearance.rigs.length)throw TypeError("Cannot override a keyframed light rig");
+      const next=matchingLights(appearance.lights,describeSceneLights(lights,weather));
+      appearance.lights.splice(0,appearance.lights.length,...next);
+    },
     get message(){return playbackSession?.message??"";},
     cancel(){
       requireLive();

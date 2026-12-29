@@ -50,15 +50,38 @@ export function spotLight(light,sample) {
     return c>=a ? 1 : c<=b ? 0 : (c-b)/(a-b);
   });
 }
-export function areaLight(light,sample) {
+export function areaLightSamples(light) {
   const u = vec(light.halfU), v = vec(light.halfV);
   const axis = unit([u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]);
-  const total = [0,0,0];
-  for (const a of [-0.5,0.5]) for (const b of [-0.5,0.5]) {
-    const position = vec(light.position).map((x,i)=>x+a*u[i]+b*v[i]);
-    local({...light,position},sample,l=>Math.max(0,-dot(axis,l))).forEach((x,i)=>total[i]+=x/4);
+  return [-.5,.5].flatMap(a=>[-.5,.5].map(b=>({
+    ...light,kind:"spot",direction:axis,intensity:(light.intensity??1)/4,
+    position:vec(light.position).map((x,i)=>x+a*u[i]+b*v[i])
+  })));
+}
+export function areaLight(light,sample) {
+  const total=[0,0,0];
+  for(const source of areaLightSamples(light)){
+    local(source,sample,l=>Math.max(0,-dot(source.direction,l))).forEach((v,i)=>total[i]+=v);
   }
   return total;
+}
+
+// A bounded single diffuse bounce. Reflectors contribute in proportion to
+// illuminated area and diffuse albedo. Metals contribute no diffuse light.
+export function diffuseBounce(lights,surfaces) {
+  const color=[0,0,0];
+  let weight=0;
+  for(const {albedo,area,normal,position,metallic=0} of surfaces){
+    const incoming=distantIllumination(lights,normal);
+    for(const light of lights)if(["point","spot","area"].includes(light.kind)){
+      const fn=sources.get(light.kind);
+      fn(light.kind==="spot"?{outerAngle:Math.PI/4,...light}:light,{normal,position}).forEach((v,i)=>incoming[i]+=v/Math.PI);
+    }
+    const w=Math.max(0,area);
+    for(let i=0;i<3;i++)color[i]+=incoming[i]*albedo[i]*(1-metallic)*w;
+    weight+=w;
+  }
+  return color.map(v=>weight?Math.min(2,v/weight):0);
 }
 const sources = new Map(Object.entries({ambient:ambientLight,directional:directionalLight,point:pointLight,spot:spotLight,area:areaLight}));
 export function lightBinding(parameterSet,lights,sample,exposure=1) {
@@ -78,10 +101,11 @@ export function lightCulling(lights,{center,radius}) {
   vec(center);
   scalar(radius);
   return lights.filter(light=>{
+    if (light.kind==="hemisphere") return true;
     if (!sources.has(light.kind)) throw new TypeError("Unknown light kind");
     if (["ambient","directional"].includes(light.kind) || light.range===undefined) return true;
     const extra = light.kind==="area" ? Math.hypot(...vec(light.halfU))+Math.hypot(...vec(light.halfV)) : 0;
-    return Math.hypot(...delta(light.position,center)) <= scalar(light.range)+radius+extra;
+    return Math.hypot(...delta(light.position??[0,0,0],center)) <= scalar(light.range)+radius+extra;
   }).map(light=>light.id);
 }
 export function lightCluster(lights,volumes) { return volumes.map(v=>lightCulling(lights,v)); }

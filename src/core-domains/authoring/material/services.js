@@ -33,6 +33,8 @@ export function normalizeAuthoringMaterial(c) {
       "emissive",
       "normalScale",
       "occlusionStrength",
+      "clearcoat","clearcoatRoughness","transmission","ior","thickness",
+      "environmentIntensity","detail","detailSeed",
       "alphaMode",
       "alphaCutoff",
       "doubleSided",
@@ -58,6 +60,13 @@ export function normalizeAuthoringMaterial(c) {
       0,
       name === "normalScale" ? 10 : 1,
     );
+  // Optional fields stay absent in historical materials and receipts.
+  for(const key of ["clearcoat","clearcoatRoughness","transmission","detail"])
+    if(c[key]!=null)requireNumber(c[key],key,0,1);
+  if(c.ior!=null)requireNumber(c.ior,"ior",1,2.3333333333333335);
+  for(const key of ["thickness","environmentIntensity"])
+    if(c[key]!=null)requireNumber(c[key],key,0,1e6);
+  if(c.detailSeed!=null)requireInteger(c.detailSeed,"detail seed",0,4294967295);
   c.alphaMode ??= "OPAQUE";
   if (!["OPAQUE", "MASK", "BLEND"].includes(c.alphaMode))
     throw error("AUTHORING_INVALID_MATERIAL", "Unknown alpha mode.");

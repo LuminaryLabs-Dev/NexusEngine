@@ -50,16 +50,26 @@ export function resolveRenderProfile(settings = {}) {
   check(["aces","linear","none"].includes(toneMapping),"Unknown tone mapping");
   const strength = (v,fallback) => v===false ? 0 : v===true ? fallback : scalar(v ?? (effects ? fallback : 0),0,1);
   const ambientOcclusion = strength(q.ambientOcclusion,0.23);
-  const bloom = strength(q.bloom,0.12);
-  return Object.freeze({...base,shadows,shadowSize,effects,ambientOcclusion,bloom,
-    toneMapping, gain:Object.freeze([...gain]), passes:presentationPasses({ambientOcclusion,bloom,gain,toneMapping}),
+  const bloom = strength(q.bloom,0.09);
+  const environment=scalar(q.environment ?? (settings.lights === undefined ? 0.58 : 0),0);
+  const contactShadows=shadows ? strength(q.contactShadows,.36) : 0;
+  const screenSpaceReflections=strength(q.screenSpaceReflections,environment>0 ? .32 : 0);
+  const probeStrength=strength(q.probeStrength,environment>0 ? .55 : 0);
+  const cascades=q.cascades??"auto";
+  check([true,false,"auto"].includes(cascades),"Expected a cascades switch");
+  const detailSeed=scalar(q.detailSeed??0,0,4294967295);
+  check(Number.isInteger(detailSeed),"Expected an integer detail seed");
+  return Object.freeze({...base,shadows,shadowSize,effects,ambientOcclusion,bloom,environment,
+    indirect:scalar(q.indirect??(settings.lights===undefined ? (settings.lighting===false||settings.lighting?.enabled===false ? .22 : .72) : 0),0,1),
+    surfaceDetail:scalar(q.surfaceDetail??.12,0,1),detailSeed,
+    shadowSoftness:scalar(q.shadowSoftness??2.4,0,8),cascades,contactShadows,screenSpaceReflections,probeStrength,
+    toneMapping, gain:Object.freeze([...gain]), passes:presentationPasses({ambientOcclusion,contactShadows,screenSpaceReflections,bloom,gain,toneMapping}),
     antialias:enabled(q.antialias,true), smooth:enabled(q.smooth,true),
     adaptive:enabled(q.adaptive,q.renderScale==null),
     targetFps:scalar(q.targetFps ?? 60,1,240),renderScale:scalar(base.renderScale,0.25,2),
     pixelRatioLimit:scalar(q.pixelRatioLimit ?? 2,0.5,4),
     background:settings.backgroundColor ?? "#182432",
-    exposure:scalar(settings.exposure ?? 0.95,0),
-    environment:scalar(q.environment ?? (settings.lights === undefined ? 0.46 : 0),0)
+    exposure:scalar(settings.exposure ?? 0.95,0)
   });
 }
 

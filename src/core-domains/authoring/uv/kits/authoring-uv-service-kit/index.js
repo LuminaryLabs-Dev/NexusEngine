@@ -2,6 +2,7 @@ import { authoringServiceLifecycle } from "../../../contracts/service-lifecycle.
 import { createDomainKit } from "../../../../domain-kit.js";
 import { rawMutation, requireFields } from "../../../contracts/value.js";
 import { installAuthoringUVServices } from "../../services.js";
+export { projectAuthoringPolygonUV,lightmapLayout } from "../../services.js";
 export function createAuthoringUVServiceKit(config = {}) {
   requireFields(config, [], "authoring-uv-service-kit configuration");
   return createDomainKit({

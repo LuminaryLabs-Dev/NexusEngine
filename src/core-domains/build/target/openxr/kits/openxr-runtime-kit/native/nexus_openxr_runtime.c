@@ -278,6 +278,7 @@ typedef struct {
     int binding, environment;
     unsigned start, duration;
     float x,y,z;
+    unsigned albedo,normal;
 } NxCommand;
 #include "nexus_scene.h"
 
@@ -286,9 +287,10 @@ static int encode_srgb;
 static float display_channel(float v){
     return encode_srgb?linear_rgb[(int)(v*255+.5f)]:v;
 }
-static int stream_scene(float *stream,const float *points,int ar,int visible,unsigned tick){
+static int stream_scene(float *stream,const float *points,int ar,int visible,unsigned tick,unsigned *ends){
     unsigned count=0;
     for(unsigned i=0;i<NX_COMMANDS;i++){
+        ends[i]=count;
         const NxCommand *c=&nx_commands[i];
         if((ar&&c->environment) || (c->binding==0&&!visible))continue;
         if(c->duration&&tick>=c->duration)continue;
@@ -300,15 +302,22 @@ static int stream_scene(float *stream,const float *points,int ar,int visible,uns
                 if(c->duration)pos[d]+=nx_samples[nx_ticks[c->start+tick][0]+j][d];
             }
             for(unsigned v=0;v<c->count;v++){
-                const float *p=nx_mesh+6*(c->first+v);
+                const float *p=nx_mesh+NX_STRIDE*(c->first+v);
+                float *out=stream+NX_STRIDE*count;
+                int linear=0;
+#ifdef __ANDROID__
+                linear=p[11]>=0.f;
+                memcpy(out+6,p+6,(NX_STRIDE-6)*sizeof(float));
+#endif
                 for(int d=0;d<3;d++){
-                    stream[6*count+d]=pos[d]+p[d];
-                    stream[6*count+d+3]=display_channel(p[d+3]);
+                    out[d]=pos[d]+p[d];
+                    out[d+3]=linear?p[d+3]:display_channel(p[d+3]);
                 }
                 count++;
             }
         }
     }
+    ends[NX_COMMANDS]=count;
     return (int)count;
 }
 
@@ -334,14 +343,20 @@ static void projection(float *m,XrPosef pose,XrFovf fov,float near_z,float far_z
 static GLuint scene_program(void){
     const char *sources[]={
         "#version 300 es\nlayout(location=0) in vec3 position;layout(location=1) in vec3 rgb;layout(location=2) in vec2 uv;out vec2 coord;"
+        "layout(location=3) in vec3 normal;layout(location=4) in vec3 factors;layout(location=5) in vec3 irradiance;"
+        "out vec3 worldNormal,worldPoint,surfaceFactors,bakedLight;out vec2 surfaceUV;"
         "uniform mat4 clip, sensor;out vec3 color;out vec4 projected;"
-        "void main(){coord=uv;color=rgb;vec4 p=vec4(position,1.);gl_Position=clip*p;projected=sensor*p;}",
+        "void main(){bakedLight=irradiance;surfaceUV=uv;worldPoint=position;worldNormal=normal;surfaceFactors=factors;coord=uv;color=rgb;vec4 p=vec4(position,1.);gl_Position=clip*p;projected=sensor*p;}",
         "#version 300 es\nprecision highp float;in vec3 color;in vec4 projected;out vec4 pixel;"
+        NX_SURFACE_SHADER
+        "uniform bool linearTarget;"
         "uniform highp sampler2DArray depthImage;uniform int eye;in vec2 coord;uniform highp sampler2D atlas;uniform bool textured;"
         "void main(){if(eye>=0&&projected.w>0.){vec3 uv=projected.xyz/projected.w*.5+.5;"
         "if(all(greaterThanEqual(uv,vec3(0)))&&all(lessThan(uv,vec3(1)))){"
         "float value=texture(depthImage,vec3(uv.xy,float(eye))).r;"
-        "if(value>0.&&value+.0005<uv.z)discard;}}pixel=vec4(color,1.);if(textured&&coord.x>=0.)pixel*=texelFetch(atlas,ivec2(coord),0);}"};
+        "if(value>0.&&value+.0005<uv.z)discard;}}pixel=vec4(color,1.);"
+        "if(surfaceFactors.x>=0.){vec3 c=litSurface(color,1.);pixel.rgb=linearTarget?c:displayRGB(c);}"
+        "else if(textured&&coord.x>=0.)pixel*=texelFetch(atlas,ivec2(coord),0);}"};
     GLuint program=glCreateProgram();
     for(int i=0;i<2;i++){
         GLuint shader=glCreateShader(i?GL_FRAGMENT_SHADER:GL_VERTEX_SHADER);
@@ -412,6 +427,7 @@ static XrResult run_session(int ar){
     XrResult result=XR_ERROR_INITIALIZATION_FAILED;
     Image *images[2]={NULL,NULL};
     GLuint framebuffer=0,zbuffer=0;
+    unsigned *ends=NULL;
     float *stream=NULL;
     double elapsed=-1;
 #ifdef NEXUS_NATIVE_FRAME
@@ -428,6 +444,7 @@ static XrResult run_session(int ar){
 #ifdef __ANDROID__
     DepthCamera depth={0};
     GLuint program=0,buffer=0;
+    GLuint *maps=NULL;
 #endif
     int quit=0;
     NexusStep step=NULL;
@@ -571,8 +588,9 @@ static XrResult run_session(int ar){
     glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_NEAREST);
 #endif
-    stream=calloc((size_t)NX_CAPACITY,6*sizeof(float));
-    if(!stream){result=XR_ERROR_OUT_OF_MEMORY;goto done;}
+    ends=calloc(NX_COMMANDS+1,sizeof(unsigned));
+    stream=calloc((size_t)NX_CAPACITY,NX_STRIDE*sizeof(float));
+    if(!stream||!ends){result=XR_ERROR_OUT_OF_MEMORY;goto done;}
     glGenFramebuffers(1,&framebuffer);
     glBindFramebuffer(GL_FRAMEBUFFER,framebuffer);
     glGenRenderbuffers(1,&zbuffer);glBindRenderbuffer(GL_RENDERBUFFER,zbuffer);
@@ -597,9 +615,40 @@ static XrResult run_session(int ar){
     if(!program){result=XR_ERROR_RUNTIME_FAILURE;goto done;}
     glUseProgram(program);glGenBuffers(1,&buffer);glBindBuffer(GL_ARRAY_BUFFER,buffer);
     glUniform1i(glGetUniformLocation(program,"atlas"),1);
+    glUniform1i(glGetUniformLocation(program,"albedoMap"),2);
+    glUniform1i(glGetUniformLocation(program,"normalMap"),3);
     glEnableVertexAttribArray(0);glEnableVertexAttribArray(1);
-    glVertexAttribPointer(0,3,GL_FLOAT,GL_FALSE,6*sizeof(float),0);
-    glVertexAttribPointer(1,3,GL_FLOAT,GL_FALSE,6*sizeof(float),(void*)(3*sizeof(float)));
+#ifdef NEXUS_NATIVE_FRAME
+    glVertexAttrib3f(4,-1,0,0);
+#else
+    glUniform1i(glGetUniformLocation(program,"linearTarget"),encode_srgb);
+    glUniform3fv(glGetUniformLocation(program,"lightVector"),1,nx_rig);
+    glUniform3fv(glGetUniformLocation(program,"sunEnergy"),1,nx_rig+3);
+    glUniform3fv(glGetUniformLocation(program,"colorGain"),1,nx_rig+6);
+    glUniform2fv(glGetUniformLocation(program,"skyEnergy"),1,nx_rig+9);
+    glUniform1f(glGetUniformLocation(program,"exposure"),nx_rig[11]);
+    glUniform1i(glGetUniformLocation(program,"tone"),(int)nx_rig[12]);
+    glVertexAttribPointer(0,3,GL_FLOAT,GL_FALSE,NX_STRIDE*sizeof(float),0);
+    glVertexAttribPointer(1,3,GL_FLOAT,GL_FALSE,NX_STRIDE*sizeof(float),(void*)(3*sizeof(float)));
+    glEnableVertexAttribArray(2);glEnableVertexAttribArray(3);glEnableVertexAttribArray(4);
+    glVertexAttribPointer(2,2,GL_FLOAT,GL_FALSE,NX_STRIDE*sizeof(float),(void*)(9*sizeof(float)));
+    glVertexAttribPointer(3,3,GL_FLOAT,GL_FALSE,NX_STRIDE*sizeof(float),(void*)(6*sizeof(float)));
+    glVertexAttribPointer(4,3,GL_FLOAT,GL_FALSE,NX_STRIDE*sizeof(float),(void*)(11*sizeof(float)));
+    glEnableVertexAttribArray(5);
+    glVertexAttribPointer(5,3,GL_FLOAT,GL_FALSE,NX_STRIDE*sizeof(float),(void*)(14*sizeof(float)));
+    maps=calloc(NX_IMAGES+1,sizeof(GLuint));
+    if(!maps){result=XR_ERROR_OUT_OF_MEMORY;goto done;}
+    glGenTextures(NX_IMAGES,maps+1);
+    for(unsigned j=0;j<NX_IMAGES;j++){
+        glBindTexture(GL_TEXTURE_2D,maps[j+1]);
+        int filter=nx_textures[j].filter;
+        glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,filter?GL_LINEAR:GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,filter==2?GL_LINEAR_MIPMAP_LINEAR:filter?GL_LINEAR:GL_NEAREST);
+        glTexImage2D(GL_TEXTURE_2D,0,nx_textures[j].normal?GL_RGBA8:GL_SRGB8_ALPHA8,
+                     nx_textures[j].width,nx_textures[j].height,0,GL_RGBA,GL_UNSIGNED_BYTE,nx_textures[j].data);
+        if(filter==2)glGenerateMipmap(GL_TEXTURE_2D);
+    }
+#endif
 #else
     glEnableClientState(GL_VERTEX_ARRAY);glEnableClientState(GL_COLOR_ARRAY);
     glVertexPointer(3,GL_FLOAT,6*sizeof(float),stream);
@@ -754,7 +803,7 @@ static XrResult run_session(int ar){
             glBindTexture(GL_TEXTURE_2D,atlas);
             if(resources[1])glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA,resources[1],resources[2],0,GL_RGBA,GL_UNSIGNED_BYTE,texture);
 #else
-            int vertices=stream_scene(stream,output,ar,visible,tick);
+            int vertices=stream_scene(stream,output,ar,visible,tick,ends);
 #endif
 #ifdef __ANDROID__
 #ifdef NEXUS_NATIVE_FRAME
@@ -766,7 +815,7 @@ static XrResult run_session(int ar){
             glVertexAttribPointer(1,3,GL_FLOAT,GL_FALSE,8*sizeof(float),(void*)(3*sizeof(float)));
             glVertexAttribPointer(2,2,GL_FLOAT,GL_FALSE,8*sizeof(float),(void*)(6*sizeof(float)));
 #else
-            glBufferData(GL_ARRAY_BUFFER,vertices*6*sizeof(float),stream,GL_STREAM_DRAW);
+            glBufferData(GL_ARRAY_BUFFER,vertices*NX_STRIDE*sizeof(float),stream,GL_STREAM_DRAW);
 #endif
             XrEnvironmentDepthImageMETA image={XR_TYPE_ENVIRONMENT_DEPTH_IMAGE_META};
             image.views[0].type=image.views[1].type=XR_TYPE_ENVIRONMENT_DEPTH_IMAGE_VIEW_META;
@@ -800,7 +849,26 @@ static XrResult run_session(int ar){
 #else
                     glLoadMatrixf(clip);
 #endif
+#if defined(__ANDROID__) && !defined(NEXUS_NATIVE_FRAME)
+                    const XrVector3f eye=eyes[i].pose.position;
+                    glUniform3f(glGetUniformLocation(program,"eyePosition"),eye.x,eye.y,eye.z);
+#if NX_IMAGES
+                    for(unsigned j=0;j<NX_COMMANDS;j++){
+                        if(ends[j+1]==ends[j])continue;
+                        const NxCommand *c=nx_commands+j;
+                        glActiveTexture(GL_TEXTURE2);glBindTexture(GL_TEXTURE_2D,maps[c->albedo]);
+                        glActiveTexture(GL_TEXTURE3);glBindTexture(GL_TEXTURE_2D,maps[c->normal]);
+                        glUniform1i(glGetUniformLocation(program,"hasAlbedo"),c->albedo!=0);
+                        glUniform1i(glGetUniformLocation(program,"hasNormal"),c->normal!=0);
+                        glDrawArrays(GL_TRIANGLES,ends[j],ends[j+1]-ends[j]);
+                    }
+                    glActiveTexture(GL_TEXTURE0);
+#else
                     glDrawArrays(GL_TRIANGLES,0,vertices);
+#endif
+#else
+                    glDrawArrays(GL_TRIANGLES,0,vertices);
+#endif
                     if(glGetError()!=GL_NO_ERROR){result=XR_ERROR_RUNTIME_FAILURE;break;}
                 }
                 glBindFramebuffer(GL_FRAMEBUFFER,0);glFlush();
@@ -822,8 +890,9 @@ done:
     if(atlas)glDeleteTextures(1,&atlas);
     free(texture);free(scene);free(state);
 #endif
-    free(stream);
+    free(stream);free(ends);
 #ifdef __ANDROID__
+    if(maps){glDeleteTextures(NX_IMAGES,maps+1);free(maps);}
     stop_depth(&depth);
     if(buffer)glDeleteBuffers(1,&buffer);
     if(program)glDeleteProgram(program);

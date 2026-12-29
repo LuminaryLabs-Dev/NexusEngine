@@ -1,23 +1,23 @@
 {
   "summary": {
-    "kits": 648,
-    "providers": 506,
+    "kits": 651,
+    "providers": 509,
     "roots": 28,
     "exposedRoots": 21,
-    "methods": 7744,
+    "methods": 7753,
     "commands": 80,
-    "operations": 1490
+    "operations": 1496
   },
   "decomposition": {
     "native": 39,
     "nativeImplementations": 25,
-    "mixed": 307,
-    "retained": 1144,
+    "mixed": 310,
+    "retained": 1147,
     "provider": 0,
-    "sourceSites": 403,
-    "regionImplementations": 175,
-    "uniqueCalculations": 197,
-    "located": 1488
+    "sourceSites": 427,
+    "regionImplementations": 181,
+    "uniqueCalculations": 203,
+    "located": 1494
   },
   "reasons": {
     "lifecycle": "Engine administration, clock ownership or save-state recovery.",
@@ -18016,6 +18016,63 @@
       }
     },
     {
+      "id": "light-baking-kit",
+      "domain": "n:render:lighting",
+      "api": "renderLightBaking",
+      "access": {
+        "evaluate": "composition",
+        "getConfig": "internal",
+        "getContract": "internal"
+      },
+      "operations": [
+        "lighting.bake",
+        "renderLightBaking.evaluate"
+      ],
+      "methods": {
+        "evaluate": "renderLightBaking.evaluate",
+        "getConfig": "infrastructure",
+        "getContract": "infrastructure"
+      }
+    },
+    {
+      "id": "irradiance-probe-kit",
+      "domain": "n:render:lighting",
+      "api": "renderIrradianceProbe",
+      "access": {
+        "evaluate": "composition",
+        "getConfig": "internal",
+        "getContract": "internal"
+      },
+      "operations": [
+        "lighting.sampleProbe",
+        "renderIrradianceProbe.evaluate"
+      ],
+      "methods": {
+        "evaluate": "renderIrradianceProbe.evaluate",
+        "getConfig": "infrastructure",
+        "getContract": "infrastructure"
+      }
+    },
+    {
+      "id": "light-blending-kit",
+      "domain": "n:render:lighting",
+      "api": "renderLightBlending",
+      "access": {
+        "evaluate": "composition",
+        "getConfig": "internal",
+        "getContract": "internal"
+      },
+      "operations": [
+        "lighting.blend",
+        "renderLightBlending.evaluate"
+      ],
+      "methods": {
+        "evaluate": "renderLightBlending.evaluate",
+        "getConfig": "infrastructure",
+        "getContract": "infrastructure"
+      }
+    },
+    {
       "id": "light-binding-kit",
       "domain": "n:render:lighting",
       "api": "renderLightBinding",
@@ -28245,6 +28302,32 @@
       }
     },
     {
+      "id": "lighting.bake",
+      "version": "1",
+      "owner": "light-baking-kit",
+      "method": "evaluate",
+      "inputs": {
+        "request": "object"
+      },
+      "outputs": {
+        "samples": "array"
+      }
+    },
+    {
+      "id": "lighting.blend",
+      "version": "1",
+      "owner": "light-blending-kit",
+      "method": "evaluate",
+      "inputs": {
+        "a": "vector3",
+        "b": "vector3",
+        "weight": "number"
+      },
+      "outputs": {
+        "color": "vector3"
+      }
+    },
+    {
       "id": "lighting.describe",
       "version": "1",
       "owner": "lighting-descriptor-kit",
@@ -28253,6 +28336,20 @@
       },
       "outputs": {
         "light": "object"
+      }
+    },
+    {
+      "id": "lighting.sampleProbe",
+      "version": "1",
+      "owner": "irradiance-probe-kit",
+      "method": "evaluate",
+      "inputs": {
+        "position": "vector3",
+        "spacing": "number",
+        "values": "array"
+      },
+      "outputs": {
+        "color": "vector3"
       }
     },
     {
@@ -36154,6 +36251,20 @@
       }
     },
     {
+      "id": "renderIrradianceProbe.evaluate",
+      "version": "1",
+      "owner": "irradiance-probe-kit",
+      "method": "evaluate",
+      "inputs": {
+        "position": "data",
+        "spacing": "data",
+        "values": "data"
+      },
+      "outputs": {
+        "value": "data"
+      }
+    },
+    {
       "id": "renderLayerGraph.resolve",
       "version": "1",
       "owner": "render-layer-graph-kit",
@@ -36181,6 +36292,18 @@
       }
     },
     {
+      "id": "renderLightBaking.evaluate",
+      "version": "1",
+      "owner": "light-baking-kit",
+      "method": "evaluate",
+      "inputs": {
+        "request": "data"
+      },
+      "outputs": {
+        "value": "data"
+      }
+    },
+    {
       "id": "renderLightBinding.evaluate",
       "version": "1",
       "owner": "light-binding-kit",
@@ -36192,6 +36315,20 @@
       },
       "optionalInputs": {
         "exposure": "data"
+      },
+      "outputs": {
+        "value": "data"
+      }
+    },
+    {
+      "id": "renderLightBlending.evaluate",
+      "version": "1",
+      "owner": "light-blending-kit",
+      "method": "evaluate",
+      "inputs": {
+        "a": "data",
+        "b": "data",
+        "weight": "data"
       },
       "outputs": {
         "value": "data"
@@ -44217,7 +44354,10 @@
     "lifecycleProgression.add": "javascript",
     "lifecycleProgression.advance": "javascript",
     "lifecycleProgression.start": "javascript",
+    "lighting.bake": "javascript",
+    "lighting.blend": "javascript",
     "lighting.describe": "javascript",
+    "lighting.sampleProbe": "javascript",
     "lightingDescriptions.getDescriptors": "javascript",
     "lightingDescriptions.removeDescriptor": "javascript",
     "lightingDescriptions.setDescriptor": "javascript",
@@ -44834,9 +44974,12 @@
     "renderInstanceBuffers.normalize": "javascript",
     "renderInstanceBuffers.register": "javascript",
     "renderInstanceGeometry.normalize": "javascript",
+    "renderIrradianceProbe.evaluate": "javascript",
     "renderLayerGraph.resolve": "javascript",
     "renderLayerGraph.validate": "javascript",
+    "renderLightBaking.evaluate": "javascript",
     "renderLightBinding.evaluate": "javascript",
+    "renderLightBlending.evaluate": "javascript",
     "renderLightCluster.evaluate": "javascript",
     "renderLightCulling.evaluate": "javascript",
     "renderLightingRenderBridge.evaluate": "javascript",
@@ -50451,6 +50594,30 @@
       "reason": "state access",
       "executionOwner": "service"
     },
+    "lighting.bake": {
+      "identity": "sha256:227d4024e0341bd803cc1848c97099ea118f7c9aee6dbe3361a84910f15f11e7",
+      "origin": {
+        "module": "src/core-domains/pure-operation-kit.js",
+        "offset": 914,
+        "dependencies": [
+          "src/core-domains/pure-operation-kit.js"
+        ]
+      },
+      "reason": "no verified static function contract",
+      "executionOwner": "operation"
+    },
+    "lighting.blend": {
+      "identity": "sha256:227d4024e0341bd803cc1848c97099ea118f7c9aee6dbe3361a84910f15f11e7",
+      "origin": {
+        "module": "src/core-domains/pure-operation-kit.js",
+        "offset": 914,
+        "dependencies": [
+          "src/core-domains/pure-operation-kit.js"
+        ]
+      },
+      "reason": "no verified static function contract",
+      "executionOwner": "operation"
+    },
     "lighting.describe": {
       "identity": "sha256:75aafc7808842a2c10537ede81f71c9afc985bf7bf1681362ed852990de7c56a",
       "origin": {
@@ -50459,6 +50626,18 @@
         "dependencies": [
           "src/core-domains/lighting/kits/lighting-descriptor-kit/index.js",
           "src/core-domains/lighting/descriptors.js"
+        ]
+      },
+      "reason": "no verified static function contract",
+      "executionOwner": "operation"
+    },
+    "lighting.sampleProbe": {
+      "identity": "sha256:227d4024e0341bd803cc1848c97099ea118f7c9aee6dbe3361a84910f15f11e7",
+      "origin": {
+        "module": "src/core-domains/pure-operation-kit.js",
+        "offset": 914,
+        "dependencies": [
+          "src/core-domains/pure-operation-kit.js"
         ]
       },
       "reason": "no verified static function contract",
@@ -63194,12 +63373,12 @@
       ]
     },
     "renderAreaLight.evaluate": {
-      "identity": "sha256:e9bfa5179be50aba9b247af6cd7d31fb97fc4d509590e8cd6a860db4e922447a",
+      "identity": "sha256:b48cca6c1efcd2dbbe6f88518846a2f951ec26ea4073072f6467de5a97e3cc25",
       "service": "renderAreaLight",
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 2285,
+        "offset": 2656,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -63228,7 +63407,7 @@
         },
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 2600,
+          "offset": 2629,
           "implementation": "sha256:41a7cd5852d74309f5010dd579fab74e8b92ba827154b372be4aa95bae12072f",
           "operations": 4
         },
@@ -64035,7 +64214,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 4710,
+        "offset": 5706,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -64118,7 +64297,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 5016,
+        "offset": 6012,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -65478,6 +65657,29 @@
       "reason": "Missing portable type for meshId",
       "executionOwner": "service"
     },
+    "renderIrradianceProbe.evaluate": {
+      "identity": "sha256:10c5349406eb410da053be25875fa195b5c9767bbdc796a356d9f3716534d816",
+      "service": "renderIrradianceProbe",
+      "method": "evaluate",
+      "origin": {
+        "module": "src/core-domains/render/lighting/irradiance.js",
+        "offset": 1550,
+        "dependencies": [
+          "src/core-domains/render/lighting/irradiance.js"
+        ]
+      },
+      "reason": "Runtime effects: runtime, write",
+      "executionOwner": "service",
+      "decomposition": "mixed",
+      "calculations": [
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 1480,
+          "implementation": "sha256:5a27af4360f902138e1f8f37543a55b33f0bbd224c500b19996f659465e96b25",
+          "operations": 2
+        }
+      ]
+    },
     "renderLayerGraph.resolve": {
       "identity": "sha256:2c7dc530c4deaa1e6b3608ae4b55f351f1a3e14cc6f0ba048ef9e6c08e300fd2",
       "service": "renderLayerGraph",
@@ -65508,13 +65710,217 @@
       "reason": "no verified static function contract",
       "executionOwner": "service"
     },
+    "renderLightBaking.evaluate": {
+      "identity": "sha256:ee9221089179b81d37c51220fc1a90c7b1b1803b2f0d44fb786a48a222e69f1d",
+      "service": "renderLightBaking",
+      "method": "evaluate",
+      "origin": {
+        "module": "src/core-domains/render/lighting/irradiance.js",
+        "offset": 10596,
+        "dependencies": [
+          "src/core-domains/render/lighting/irradiance.js",
+          "src/core-domains/render/lighting/lighting.js"
+        ]
+      },
+      "reason": "Missing portable type for request",
+      "executionOwner": "service",
+      "decomposition": "mixed",
+      "calculations": [
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 10212,
+          "implementation": "sha256:3c32d5c8feaa4e9e847dfabb7b4940dd8ae13b91452ee3c87445613cda45e1ee",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 6083,
+          "implementation": "sha256:263d1893ea33ebe0353e3eca4d8a256917ec06a59bc44ad62a0d1974de252063",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/lighting.js",
+          "offset": 2400,
+          "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/lighting.js",
+          "offset": 2420,
+          "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/lighting.js",
+          "offset": 2440,
+          "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/lighting.js",
+          "offset": 2629,
+          "implementation": "sha256:41a7cd5852d74309f5010dd579fab74e8b92ba827154b372be4aa95bae12072f",
+          "operations": 4
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 347,
+          "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 367,
+          "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 387,
+          "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 4261,
+          "implementation": "sha256:b74b5dd1e0d216cfc9b2d36d74b57467dc5baaa646387c857259f69ef57ba687",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 7338,
+          "implementation": "sha256:63bad9c3726f078b28588050e575338f665b0eec46621d162c132e053168350f",
+          "operations": 5
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 7559,
+          "implementation": "sha256:e063444e55abd35713323e25aacaf7a87556979b1f8595c0359462df0831cdcc",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 7595,
+          "implementation": "sha256:cd480a808fbb639760a64316fd75fea8858805eb209bb1d114e177fc507f8e53",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 1053,
+          "implementation": "sha256:efb009c7aa3cbb3c334f351c5577cea8d7752ed2088d01509801c79c99fd28c8",
+          "operations": 4
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 296,
+          "implementation": "sha256:652e4abedd8d3b75ffc9c739478e0575fbf4d9f88701e6bfd36d88a907054342",
+          "operations": 5
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 2843,
+          "implementation": "sha256:e23bc5d4f444b372a95814855f2afe8004dde617b1616e6a475fbcadbf04973c",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 2871,
+          "implementation": "sha256:e23bc5d4f444b372a95814855f2afe8004dde617b1616e6a475fbcadbf04973c",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/render/lighting/lighting.js",
+          "offset": 2264,
+          "implementation": "sha256:44b6355731a4c9819eb1e1409cbf3de96abd39e888b1fed7353fe881984fb809",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 3424,
+          "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 3443,
+          "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 3462,
+          "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 3493,
+          "implementation": "sha256:652e4abedd8d3b75ffc9c739478e0575fbf4d9f88701e6bfd36d88a907054342",
+          "operations": 5
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 3629,
+          "implementation": "sha256:4c8b14f341036901198bf7ded064d7d7c660f8223ffa6f02e6d1a6a348ed2d12",
+          "operations": 6
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 3690,
+          "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 3707,
+          "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 3724,
+          "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 3751,
+          "implementation": "sha256:4c8b14f341036901198bf7ded064d7d7c660f8223ffa6f02e6d1a6a348ed2d12",
+          "operations": 6
+        },
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 3823,
+          "implementation": "sha256:4c8b14f341036901198bf7ded064d7d7c660f8223ffa6f02e6d1a6a348ed2d12",
+          "operations": 6
+        },
+        {
+          "module": "src/core-domains/render/lighting/lighting.js",
+          "offset": 570,
+          "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/render/lighting/lighting.js",
+          "offset": 1785,
+          "implementation": "sha256:534aa91481955bfd15cc25f7619965280dacf16c30ec7d1d6812bb8f41cbaeb9",
+          "operations": 4
+        },
+        {
+          "module": "src/core-domains/render/lighting/lighting.js",
+          "offset": 1039,
+          "implementation": "sha256:a326a16b346c3b2061653590a8fb712da41a3732d56fd5d6cb3a32d6b08a70af",
+          "operations": 3
+        }
+      ]
+    },
     "renderLightBinding.evaluate": {
       "identity": "sha256:45d2ab6555002007d638e005be5574215627fe8502f72aff946c14bb212ec4ca",
       "service": "renderLightBinding",
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 2878,
+        "offset": 3817,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -65531,13 +65937,36 @@
         }
       ]
     },
+    "renderLightBlending.evaluate": {
+      "identity": "sha256:1100e626bf949bfcf3b811cfcbcb89577689c2edace637d64068d91c540eee8c",
+      "service": "renderLightBlending",
+      "method": "evaluate",
+      "origin": {
+        "module": "src/core-domains/render/lighting/irradiance.js",
+        "offset": 953,
+        "dependencies": [
+          "src/core-domains/render/lighting/irradiance.js"
+        ]
+      },
+      "reason": "Missing portable type for a",
+      "executionOwner": "service",
+      "decomposition": "mixed",
+      "calculations": [
+        {
+          "module": "src/core-domains/render/lighting/irradiance.js",
+          "offset": 1053,
+          "implementation": "sha256:efb009c7aa3cbb3c334f351c5577cea8d7752ed2088d01509801c79c99fd28c8",
+          "operations": 4
+        }
+      ]
+    },
     "renderLightCluster.evaluate": {
       "identity": "sha256:d6d62564ac59be8eb6b15893080f109cbc74a455d67da8b5e9d0c02190e9d884",
       "service": "renderLightCluster",
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 4084,
+        "offset": 5080,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -65546,12 +65975,12 @@
       "executionOwner": "service"
     },
     "renderLightCulling.evaluate": {
-      "identity": "sha256:87ee55281a99fb9fa362d905ae19c2c907e459740e601af902cd1a44a791cafb",
+      "identity": "sha256:2533c776a2656a8c878f2a7a6f65dd2ce09dd8d75023e71592a0ea17451b95ec",
       "service": "renderLightCulling",
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 3561,
+        "offset": 4500,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -69408,7 +69837,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 4180,
+        "offset": 5176,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -69422,7 +69851,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 4304,
+        "offset": 5300,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]

@@ -1,3 +1,6 @@
+import { createLightBakingKit } from "./kits/light-baking-kit/index.js";
+import { createIrradianceProbeKit } from "./kits/irradiance-probe-kit/index.js";
+import { createLightBlendingKit } from "./kits/light-blending-kit/index.js";
 import { createLightBindingKit } from "./kits/light-binding-kit/index.js";
 import { createDirectionalLightKit } from "./kits/directional-light-kit/index.js";
 import { createPointLightKit } from "./kits/point-light-kit/index.js";
@@ -12,6 +15,9 @@ import { createContactShadowKit } from "./kits/contact-shadow-kit/index.js";
 import { createLightCullingKit } from "./kits/light-culling-kit/index.js";
 
 export {
+  createLightBakingKit,
+  createIrradianceProbeKit,
+  createLightBlendingKit,
   createLightBindingKit,
   createDirectionalLightKit,
   createPointLightKit,
@@ -29,6 +35,9 @@ export { RENDER_LIGHTING_KIT_MANIFESTS, renderLightingSubdomainManifest } from "
 
 export function createRenderLightingDomain(config = {}) {
   return [
+    createLightBakingKit(config.lightBaking),
+    createIrradianceProbeKit(config.irradianceProbe),
+    createLightBlendingKit(config.lightBlending),
     createLightBindingKit(config.lightBinding),
     createDirectionalLightKit(config.directionalLight),
     createPointLightKit(config.pointLight),
@@ -44,4 +53,6 @@ export function createRenderLightingDomain(config = {}) {
   ];
 }
 
-export { distantIllumination } from "./lighting.js";
+export { lightCulling, lightCluster, distantIllumination, diffuseBounce, areaLightSamples } from "./lighting.js";
+
+export * from "./irradiance.js";

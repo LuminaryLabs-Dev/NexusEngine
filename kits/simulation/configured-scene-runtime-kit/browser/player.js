@@ -160,6 +160,7 @@ export function mountGame(container, data, onChange = () => {}) {
           }
         : { x: horizontal, y: vertical },
     );
+    view.setLightingTick(Math.floor(state.elapsed*60));
     jumpQueued = false;
     previous = now;
     const collected = state.collected.length > 8 ? new Set(state.collected) : null;

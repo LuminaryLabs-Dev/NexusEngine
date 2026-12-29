@@ -1,9 +1,10 @@
 import * as THREE from "three";
 // Optional Three.js host adapter. No authoring UI, OrbitControls or transform gizmos.
 import {resolveScenePresentation} from "../presentation.js";
-import {applyAssemblyCamera,attachAssemblyLights,configureView,fitSceneCamera,meshGeometry,rgb,surfaceLibrary} from "./presentation.js";
+import {applyAssemblyCamera,attachAssemblyLights,configureView,fitSceneCamera,meshGeometry,releaseSceneResources,rgb,surfaceLibrary} from "./presentation.js";
 export function createView(container, onSelect = () => {}, settings={}) {
  const appearance=resolveScenePresentation(settings);
+ appearance.lightingHost={cache:settings.lightingCache,provider:settings.lightingProvider,records:settings.lightingRecords};
  const scene=new THREE.Scene();
  const {fov,near,far}=appearance.camera;
  const camera=new THREE.PerspectiveCamera(fov,1,near,far);
@@ -14,7 +15,7 @@ export function createView(container, onSelect = () => {}, settings={}) {
  const group=new THREE.Group(),effects=new THREE.Group();scene.add(group,effects);let packet,frame;
  const click=e=>{const r=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects(group.children,false).find(h=>h.object.visible&&h.object.userData.meshId);if(hit)onSelect(hit.object.userData.id);};
  renderer.domElement.addEventListener("click",click);
- function clear(){for(const o of [...group.children]){group.remove(o);o.geometry.dispose();if(!o.userData.meshId)o.material.dispose();}library?.dispose();}
+ function clear(){view.hybrid?.reset();for(const o of [...group.children]){group.remove(o);o.geometry.dispose();if(!o.userData.meshId)o.material.dispose();}library?.dispose();}
   function load(data) {
     packet = data;
     clear();
@@ -28,7 +29,7 @@ export function createView(container, onSelect = () => {}, settings={}) {
         geo=meshGeometry(source);
         const patch=settings.bindings?.[n.id]?.render?.material;
         materials=(n.materials.length?n.materials:[null]).map(id=>
-          library.surface(packet.materials.find(m=>m.id===id)?.pbr,patch,geo.hasAttribute("color")));
+          library.surface(packet.materials.find(m=>m.id===id)?.pbr,patch,geo.hasAttribute("color"),id,n.id));
       } else {
         geo = new THREE.OctahedronGeometry(0.22);
         materials = [
@@ -43,7 +44,7 @@ export function createView(container, onSelect = () => {}, settings={}) {
       object.castShadow=options?.castShadow??!!n.meshId;
       object.receiveShadow=options?.receiveShadow??!!n.meshId;
       object.applyMatrix4(new THREE.Matrix4().fromArray(n.worldMatrix));
-      object.userData = { id: n.id, meshId: n.meshId };
+      object.userData = { id: n.id, meshId: n.meshId, lightingId:n.meshId?n.id:undefined };
       group.add(object);
     }
     const nodes=new Map(group.children.map(object=>[object.userData.id,object]));
@@ -78,9 +79,12 @@ export function createView(container, onSelect = () => {}, settings={}) {
    refit?.();
    camera.updateProjectionMatrix();
  }
+ const releaseResources=()=>releaseSceneResources(scene);
+ renderer.domElement.addEventListener("webglcontextlost",releaseResources);
  const observer=new ResizeObserver(resize);observer.observe(container);resize();
- function render(){view.draw(camera);frame=requestAnimationFrame(render);}render();
- return {load,objects:group.children,camera,effects,
+ let tick=0;
+ function render(){view.draw(camera,tick);frame=requestAnimationFrame(render);}render();
+ return {load,objects:group.children,camera,effects,lighting:view.hybrid,setLightingTick(value){tick=value;},
  play(){for(const o of group.children)if(!o.userData.meshId)o.material.visible=false;},
     environment(ocean = false) {
       const color=rgb(settings.backgroundColor??(ocean?"#9dc5e0":appearance.background));
@@ -134,6 +138,6 @@ export function createView(container, onSelect = () => {}, settings={}) {
       if (sea) sea.visible = ocean;
     },
 
- dispose(){cancelAnimationFrame(frame);observer.disconnect();renderer.domElement.removeEventListener("click",click);clear();const sea=scene.getObjectByName("scene-sea");if(sea){sea.geometry.dispose();sea.material.normalMap?.dispose();sea.material.dispose();}view.dispose();renderer.dispose();renderer.domElement.remove();}
+ dispose(){cancelAnimationFrame(frame);observer.disconnect();renderer.domElement.removeEventListener("webglcontextlost",releaseResources);renderer.domElement.removeEventListener("click",click);clear();const sea=scene.getObjectByName("scene-sea");if(sea){sea.geometry.dispose();sea.material.normalMap?.dispose();sea.material.dispose();}view.dispose();renderer.dispose();renderer.domElement.remove();}
  };
 }

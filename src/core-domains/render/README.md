@@ -4,7 +4,7 @@ This file is generated from the Domain manifest. Do not edit it directly.
 
 - Path: `n:render`
 - Status: `stable-candidate`
-- Registry SHA-256: `5dbcf7d81c550c51aa62984f412cbfb07a7ddf1994b48ce9fc0c12bd506e7138`
+- Registry SHA-256: `db5aad51397db07d5506f8d3212dde6cfb89dfdf861ea0c2f37b99d4b406af3a`
 - Public entry: `nexusengine/domains/render`
 
 ## Responsibility
@@ -143,6 +143,9 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 | `instance-geometry-kit` | `nexusengine/domains/render/geometry/instance-geometry` | Prepare finite per-instance transform matrices. |
 | `terrain-geometry-kit` | `nexusengine/domains/render/geometry/terrain-geometry` | Triangulate a regular height grid with upward winding. |
 | `geometry-validation-kit` | `nexusengine/domains/render/geometry/geometry-validation` | Report portable bounds and triangle counts or diagnostic failure. |
+| `light-baking-kit` | `nexusengine/domains/render/lighting/light-baking` | Bake occluded direct and energy-bounded multi-bounce diffuse lighting samples. |
+| `irradiance-probe-kit` | `nexusengine/domains/render/lighting/irradiance-probe` | Sample a world-space irradiance lattice. |
+| `light-blending-kit` | `nexusengine/domains/render/lighting/light-blending` | Blend linear light samples by weight. |
 | `light-binding-kit` | `nexusengine/domains/render/lighting/light-binding` | Bind diffuse Material parameters to a light set. |
 | `directional-light-kit` | `nexusengine/domains/render/lighting/directional-light` | Sample directional irradiance. |
 | `point-light-kit` | `nexusengine/domains/render/lighting/point-light` | Sample range-limited point lighting. |

@@ -5184,7 +5184,7 @@
     "./domains/build/toolchain/toolchain-resolution": "./src/core-domains/build/toolchain/kits/toolchain-resolution-kit/index.js",
     "./domains/build/toolchain/toolchain-source": "./src/core-domains/build/toolchain/kits/toolchain-source-kit/index.js"
   },
-  "registryHash": "78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910",
+  "registryHash": "7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38",
   "schema": "nexusengine.build-catalog/1",
   "sourceFiles": [
     {
@@ -5941,7 +5941,7 @@
     },
     {
       "path": "src/core-domains/build/source/kits/project-source-kit/bundle.js",
-      "sha256": "f5a8820634caecc47ab7bc5058cf0915198790e714a43085ab914623df74a48b"
+      "sha256": "c9e2df88303e4fc46f4daae49a72a4792fb8fc02775b7992a0719ebbce9de786"
     },
     {
       "path": "src/core-domains/build/source/kits/project-source-kit/index.js",
@@ -6153,11 +6153,11 @@
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/native/nexus_openxr_runtime.c",
-      "sha256": "02d7f11cbf024775efd7e3865e06549105f8ad83a89fe32af287cd1d417197f6"
+      "sha256": "e5b01bff6e8849d0057f305ad456f7d16eda7e9b2d4b4a213dd1376b9140d851"
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/scene.js",
-      "sha256": "b4bd500b827e44a82d99610716f48bed8ddc4404c0d6244c17b081a69583f5f3"
+      "sha256": "d4a5c9fc68d6cbfd867656a7314bb9cb887ef815843a8ffc8570efb468e4eb5e"
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/services.js",

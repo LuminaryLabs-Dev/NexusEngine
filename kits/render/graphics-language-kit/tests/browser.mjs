@@ -118,7 +118,9 @@ try {
   try{
     const scene=await browser.newPage({viewport:{width:800,height:600}});
     scene.on('pageerror',e=>errors.push(e.message));
-    scene.on('console',event=>{if(event.type()==='error')errors.push(event.text());});
+    scene.on('console',event=>{
+      if(event.type()==='error' || /GL_INVALID_|WebGL: INVALID_/.test(event.text()))errors.push(event.text());
+    });
     await scene.goto('http://127.0.0.1:'+host.address().port+'/examples/kit-integration/composition.html?file=EclipseDial&tick=24',{timeout:90000});
     await scene.waitForFunction(()=>document.querySelector('output').value.startsWith('24 /'),null,{timeout:60000});
     const capture=async label=>PNG.sync.read(await scene.screenshot({path:'build/graphics-evidence/scene-'+label+'.png'})).data;
@@ -191,8 +193,125 @@ try {
     assert.notDeepEqual(framing.blend,framing.corner);
     assert(framing.portrait>framing.before);
     assert.deepEqual(framing.position,[1,2,3]);
+    const physical=await scene.evaluate(async()=>{
+      const {resolveScenePresentation}=await import('/kits/simulation/configured-scene-runtime-kit/presentation.js');
+      const {surfaceLibrary,meshGeometry}=await import('/kits/simulation/configured-scene-runtime-kit/browser/presentation.js');
+      const {createWebGLRenderer,compileGraphicsScene}=await import('nexusengine/domains/render/graphics-language');
+      const settings=resolveScenePresentation({quality:{surfaceDetail:.3,detailSeed:1337},
+        probe:{materialIds:["gold"],qualityBudget:{updateIntervalFrames:8}}});
+      const library=surfaceLibrary(settings);
+      const mesh=meshGeometry({positions:[0,0,0,1,0,0,0,1,0],uvs:[0,0,0,0,0,0]});
+      const uv=mesh.getAttribute("uv").array.every(v=>v===0) && mesh.getAttribute("uv1").array.some(v=>v!==0);
+      mesh.dispose();
+      const glass=library.surface({transmission:.6,ior:1.47,thickness:.2,clearcoat:.4,detail:0});
+      const rough=library.surface({roughness:.7});
+      const repeat=library.surface({roughness:.5});
+      const graph=library.surface({graph:{nodes:[{type:"constant",value:[.25,.5,1,1],id:"tint"}],output:"tint"}});
+      const canvas=document.createElement("canvas");canvas.width=canvas.height=64;
+      const gl=canvas.getContext("webgl2"),renderer=createWebGLRenderer(gl);
+      const render=rgba=>{
+        const stage=compileGraphicsScene({quality:{shadowSize:256},resources:[
+          {kind:"geometry",id:"geo",data:{positions:[-1,-1,0,1,-1,0,0,1,0],uvs:[0,0,1,0,.5,1]}},
+          {kind:"texture",id:"image",data:{width:1,height:1,rgba}},
+          {kind:"texture",id:"grain",data:{width:1,height:1,rgba:[128,128,255,255],normalMap:true}},
+          {kind:"material",id:"color",data:{shading:"pbr",colorTexture:"image",normalTexture:"grain",roughness:.7,metallic:0}}
+        ],draws:[{id:"face",materialId:"color",geometryId:"geo"}]},{camera:{view:[0,0,1]}});
+        renderer.render(stage.frame({width:64,height:64}));
+        const pixel=new Uint8Array(4);
+        gl.readPixels(32,32,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+        return [...pixel];
+      };
+      try{
+        return {uv,shared:!!rough.bumpMap && rough.bumpMap.channel===1 && rough.bumpMap===repeat.bumpMap,
+          glass:[glass.isMeshPhysicalMaterial,glass.transmission,glass.ior,glass.clearcoat,!!glass.bumpMap],
+          texel:[...graph.map.image.data.slice(0,4)],interval:settings.probe.qualityBudget.updateIntervalFrames,
+          red:render([255,0,0,255]),green:render([0,255,0,255]),error:gl.getError()};
+      }finally{library.dispose();renderer.dispose();}
+    });
+    assert.equal(physical.error,0);
+    assert(physical.uv && physical.shared);
+    assert.equal(physical.interval,8);
+    assert.deepEqual(physical.glass,[true,.6,1.47,.4,false]);
+    assert.deepEqual(physical.texel,[64,128,255,255]);
+    assert(physical.red[0]>physical.green[0] && physical.green[1]>physical.red[1]);
     assert(Math.abs(framing.pixel[0]-137)<=1 && framing.pixel[1]===0 && framing.pixel[2]===255);
+    // A valid GL frame can still be black if a nonfinite reflection was
+    // filtered into every roughness level. Check the terrain at a fixed tick.
+    await scene.goto('http://127.0.0.1:'+host.address().port+'/examples/kit-integration/composition.html?file=VolcanicIsland&tick=17',{timeout:90000});
+    await scene.waitForFunction(()=>document.querySelector('output').value.startsWith('17 /'),null,{timeout:90000});
+    const island=await capture('island');
+    let black=0;
+    for(let i=0;i<island.length;i+=4)if(island[i]+island[i+1]+island[i+2]<12)black++;
+    assert(black<800*600*.01,'Unexpected black terrain pixels: '+black);
     assert.deepEqual(errors,[]);
+    const lighting=await scene.evaluate(async()=>{
+      const {createEngine}=await import("nexusengine");
+      const {createSceneView}=await import("/kits/simulation/configured-scene-runtime-kit/browser/scene.js");
+      const {precomputeSceneLighting}=await import("nexusengine/kits/simulation/configured-scene-runtime");
+      const source={id:"Studio",version:"1",inputs:{},steps:[
+        {id:"box",use:"geometry.primitive",bind:{parameters:{value:{type:"box",width:1,height:1,depth:1}}}},
+        {id:"build",use:"scene.compose",bind:{meshes:{fields:{box:"box.mesh"}},
+          materials:{value:{paper:{baseColor:[.95,.92,.83,1],roughness:.6,metallic:0}}},
+          lights:{value:[{id:"lamp",nodeId:"post",type:"point",color:[1,.5,.1],range:3,intensity:2}]},
+          nodes:{value:["floor","post"].map((id,i)=>({id,name:id,materials:["paper"],meshId:"box",
+            transform:{translation:[0,i?.6:0,0],scale:i?[.75,1,.75]:[4,.2,4]}}))}}}],
+        outputs:{scene:"build.scene"},playback:{quality:{effects:false,environment:0,indirect:.7},
+          lighting:{cache:false,nodes:{floor:{mode:"baked"},post:{mode:"probe"}},blendFrames:0,
+            budgetMs:8,samplesPerFrame:2048}}};
+      const engine=createEngine(),first=await engine.open(source);
+      const invalid=structuredClone(source);
+      invalid.playback.lighting.keyframes=[{tick:0,lights:[]}];
+      let mismatched=false;
+      try{(await createEngine().open(invalid)).dispose();}
+      catch(error){mismatched=/light IDs/.test(error.message);}
+      const records=precomputeSceneLighting(first.scene,source.playback);
+      const prior=precomputeSceneLighting(first.scene,source.playback,records);
+      if(!records.every((r,i)=>prior[i]===r))throw Error("Identical assembly failed to reuse saved lightmaps");
+      const deferred=structuredClone(source.playback);
+      deferred.lighting.meshes={box:{tileSize:3}};
+      const fixed=precomputeSceneLighting(first.scene,deferred);
+      if(fixed[0].rgb.length!==12*9*6||records[0].rgb.length===fixed[0].rgb.length)
+        throw Error("Expected adaptive and fixed surface sampling");
+      first.dispose();
+      const session=await engine.open(source,{lightingRecords:records});
+      const mount=document.createElement("div");
+      mount.style.cssText="position:fixed;inset:0;z-index:99";
+      document.body.append(mount);
+      const view=createSceneView(session,mount);
+      const finish=async()=>{
+        for(let i=0;i<100;i++){
+          view.draw();
+          const state=view.lighting.inspect();
+          if(!state.pending&&!state.refresh&&!state.blending&&state.maps===1&&state.probes===1)return state;
+          await new Promise(requestAnimationFrame);
+        }
+        throw Error(JSON.stringify(view.lighting.inspect()));
+      };
+      const initial=await finish();
+      session.setLights(undefined,{cloudiness:1});
+      view.draw();
+      // A paused scene must publish its final batch without a gameplay tick.
+      for(let i=0;i<180;i++){
+        const state=view.lighting.inspect();
+        if(!state.pending&&!state.refresh&&!state.blending)break;
+        await new Promise(requestAnimationFrame);
+      }
+      const updated=view.lighting.inspect();
+      const tick=session.frame.tick;
+      view.dispose();session.dispose();mount.remove();
+      return {initial,updated,tick,mismatched};
+    });
+    assert(lighting.mismatched);
+    assert.equal(lighting.initial.bundled,9);
+    assert.equal(lighting.initial.completed,0);
+    assert.equal(lighting.updated.pending,0);
+    assert(!lighting.updated.refresh);
+    assert.equal(lighting.updated.maps,1);
+    assert.equal(lighting.updated.probes,1);
+    assert(lighting.updated.completed>=9);
+    assert.equal(lighting.tick,0);
+    assert.deepEqual(errors,[]);
+    console.log("Lighting reopen and live update",lighting);
     await scene.close();
     console.log('Scene context recovery passed, pixels changed by more than five levels:',changed);
   }finally{host.closeAllConnections();host.close();}
