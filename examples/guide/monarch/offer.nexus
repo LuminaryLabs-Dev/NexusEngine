@@ -1,0 +1,8 @@
+{
+  "id":"offer", "version":"1",
+  "inputs":{"ready":"boolean","yes":"string","no":"string"},
+  "steps":[{"id":"pick","use":"sequence.select",
+    "bind":{"condition":"input.ready",
+            "ifTrue":"input.yes","ifFalse":"input.no"}}],
+  "outputs":{"action":"pick.value"}
+}

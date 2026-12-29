@@ -1,11 +1,29 @@
 # Build Domain
 
-This file is generated from the Domain manifest. Do not edit it directly.
+Generated from the Domain manifest and docs/guide/domain-usage.json. Do not edit directly.
 
 - Path: `n:build`
 - Status: `stable-candidate`
-- Registry SHA-256: `6a22be0498b35e1552e941baf226327c42c86f63fff45d820b1550a15ea71436`
+- Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
 - Public entry: `nexusengine/domains/build`
+
+## Try it
+
+Decide whether a dependency can be resolved again for a later build.
+
+From the checkout root after [setup](../../../README.md#start-here), run the [example](tests/dependency-resolution.mjs).
+
+```bash
+node src/core-domains/build/tests/dependency-resolution.mjs
+```
+
+Compare the test's locked `next` tarball at `16.3.4` with a moving version, a differently versioned archive and an entry missing integrity data. The fixture works on in-memory project files.
+
+**Expected result**   Discovery accepts the exact named archive. The mismatched and incomplete records fail before compilation.
+
+**If it fails**   Check the resolved locator, declared version and integrity field in the source lockfile. Run inspection and review a new target plan after correcting an input.
+
+Continue to [`n:build:source`](source/README.md) or [choose another job](../../../docs/guide/generated/domain-usage.md).
 
 ## Responsibility
 
@@ -31,22 +49,22 @@ Own isolated build-time source analysis, compilation, toolchains, targets, artif
 
 | Path | Responsibility |
 | --- | --- |
-| `n:build:source` | Own read-only project source, immutable dependency identities, content caches, fingerprints, and module graphs. |
-| `n:build:analysis` | Own real syntax, type, effect, and dependency analysis for build inputs. |
-| `n:build:ir` | Own serializable Kit IR, Execution IR, validation, and source lineage maps. |
-| `n:build:classification` | Own whole-Kit portability, capability resolution, and fallback selection. |
-| `n:build:orchestration` | Own normalized requests, target sets, deterministic plans, approvals, execution, and receipts. |
-| `n:build:compile` | Own deterministic Rust lowering, JavaScript fallback descriptors, runtime ABI, and native link plans. |
-| `n:build:toolchain` | Own immutable toolchain sources, discovery, approved provisioning, isolated stages, and process execution. |
-| `n:build:target` | Own target registration and target-specific build providers. |
-| `n:build:artifact` | Own content-addressed artifact caches, manifests, integrity, and external output. |
-| `n:build:proof` | Own project immutability, runtime parity, and target validation evidence. |
-| `n:build:target:web-live` | Own verified live ESM loading and content-hash browser caching. |
-| `n:build:target:web-static` | Own self-contained static Web artifact materialization. |
-| `n:build:target:openxr` | Own shared native OpenXR session, input, frame, view, swapchain, and submission contracts. |
-| `n:build:target:android-xr` | Own Android ARM64 OpenXR host generation, Gradle packaging, and APK validation. |
-| `n:build:target:pcvr` | Own Windows x64 OpenXR host generation, executable packaging, and validation. |
-| `n:build:target:host-native` | Own local native and embedded Node contract proof on the build host. |
+| [`n:build:source`](source/README.md) | Own read-only project source, immutable dependency identities, content caches, fingerprints, and module graphs. |
+| [`n:build:analysis`](analysis/README.md) | Own real syntax, type, effect, and dependency analysis for build inputs. |
+| [`n:build:ir`](ir/README.md) | Own serializable Kit IR, Execution IR, validation, and source lineage maps. |
+| [`n:build:classification`](classification/README.md) | Own whole-Kit portability, capability resolution, and fallback selection. |
+| [`n:build:orchestration`](orchestration/README.md) | Own normalized requests, target sets, deterministic plans, approvals, execution, and receipts. |
+| [`n:build:compile`](compile/README.md) | Own deterministic Rust lowering, JavaScript fallback descriptors, runtime ABI, and native link plans. |
+| [`n:build:toolchain`](toolchain/README.md) | Own immutable toolchain sources, discovery, approved provisioning, isolated stages, and process execution. |
+| [`n:build:target`](target/README.md) | Own target registration and target-specific build providers. |
+| [`n:build:artifact`](artifact/README.md) | Own content-addressed artifact caches, manifests, integrity, and external output. |
+| [`n:build:proof`](proof/README.md) | Own project immutability, runtime parity, and target validation evidence. |
+| [`n:build:target:web-live`](target/web-live/README.md) | Own verified live ESM loading and content-hash browser caching. |
+| [`n:build:target:web-static`](target/web-static/README.md) | Own self-contained static Web artifact materialization. |
+| [`n:build:target:openxr`](target/openxr/README.md) | Own shared native OpenXR session, input, frame, view, swapchain, and submission contracts. |
+| [`n:build:target:android-xr`](target/android-xr/README.md) | Own Android ARM64 OpenXR host generation, Gradle packaging, and APK validation. |
+| [`n:build:target:pcvr`](target/pcvr/README.md) | Own Windows x64 OpenXR host generation, executable packaging, and validation. |
+| [`n:build:target:host-native`](target/host-native/README.md) | Own local native and embedded Node contract proof on the build host. |
 
 ## Atomic Kits
 
@@ -109,3 +127,11 @@ Own isolated build-time source analysis, compilation, toolchains, targets, artif
 - Duplicate install: Return the installed Build API without duplicate state or systems.
 - Snapshot: Serialize Build state and descriptors.
 - Reset: Restore the configured Build baseline.
+
+## Public entry points
+
+- Required tokens — None declared
+- Optional tokens — None declared
+- Contract evidence — [domain-tree.mjs](tests/domain-tree.mjs), [full-build-loop.mjs](tests/full-build-loop.mjs), [native-lowering.mjs](tests/native-lowering.mjs), [openxr-package-source.mjs](tests/openxr-package-source.mjs), [quickjs-sandbox.mjs](tests/quickjs-sandbox.mjs)
+
+This address groups responsibilities. It has no directly registered Kit.

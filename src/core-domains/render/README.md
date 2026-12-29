@@ -1,11 +1,29 @@
 # Render Domain
 
-This file is generated from the Domain manifest. Do not edit it directly.
+Generated from the Domain manifest and docs/guide/domain-usage.json. Do not edit directly.
 
 - Path: `n:render`
 - Status: `stable-candidate`
-- Registry SHA-256: `db5aad51397db07d5506f8d3212dde6cfb89dfdf861ea0c2f37b99d4b406af3a`
+- Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38`
 - Public entry: `nexusengine/domains/render`
+
+## Try it
+
+Describe a render surface once and reuse its identity across a window and viewport.
+
+From the checkout root after [setup](../../../README.md#start-here), run the [example](../../../tests/core-domains/core-render-surface-smoke.mjs).
+
+```bash
+node tests/core-domains/core-render-surface-smoke.mjs
+```
+
+Follow `normalizeSurfaceDescriptor` and call `n.renderSurfaces.define` twice with `surface:define:main`. Trace `surface:main` into the window's `surfaceId`.
+
+**Expected result**   The surface can be cloned. The first call reports creation and the repeated call returns the same receipt. These assertions cover portable records only.
+
+**If it fails**   If the descriptor cannot travel between hosts, check for canvas or GPU handles in the record. Keep native objects with the provider and pass stable IDs between Kits.
+
+Continue to [`n:render:surface`](surface/README.md) or [choose another job](../../../docs/guide/generated/domain-usage.md).
 
 ## Responsibility
 
@@ -32,31 +50,31 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 
 | Path | Responsibility |
 | --- | --- |
-| `n:render:contracts` | Own portable Render provider, resource, frame, resolved-pass, shader-interface, and event boundary schemas. |
-| `n:render:lifecycle` | Own provider-neutral Render composition installation, startup, shutdown, reset, snapshot, and recovery state. |
-| `n:render:device` | Own portable Render device contracts, capability negotiation, semantic accounting, lifecycle, loss, and diagnostics. |
-| `n:render:surface` | Own portable output-surface descriptors, logical regions, format choices, and deterministic transition intents. |
-| `n:render:resource` | Own portable Render execution-resource identity, references, semantic residency, accounting, operation receipts, and lifecycle state. |
-| `n:render:buffer` | Own portable logical Buffer descriptors, explicit layouts, semantic typed views, and bounded provider update receipts. |
-| `n:render:texture` | Own portable logical Texture descriptors, typed views, formats, mip plans, streaming records, and proven subresource residency. |
-| `n:render:shader` | Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links. |
-| `n:render:geometry` | Indexed triangle data, layout validation and deformation inputs. |
-| `n:render:lighting` | Evaluate material lighting, light sets and shadow visibility. |
-| `n:render:frame` | Sequence frame submission and device recovery. |
-| `n:render:scene` | Order scene instances and build draw batches. |
-| `n:render:animation` | Skin and deform indexed geometry. |
-| `n:render:effects` | Prepare effect samples and graph passes. |
-| `n:render:bridge` | Own published world and view projections. |
-| `n:render:capture` | Own portable RGBA frame extraction. |
-| `n:render:diagnostics` | Own observed rendering metrics. |
-| `n:render:postprocess` | Own portable image processing. |
-| `n:render:provider` | Own render backend admission and selection. |
-| `n:render:xr` | Own portable XR frame and swapchain contracts. |
-| `n:render:visibility` | Determine multi-view visibility and detail. |
-| `n:render:pipeline` | Validate rendering state and order attachment execution. |
-| `n:render:batch` | Own portable rendering batch state and validation. |
-| `n:render:execution` | Own realization-family semantics for portable Render work. |
-| `n:render:execution:gpu` | Own semantics common to GPU-class rendering over Host GPU resources. |
+| [`n:render:contracts`](contracts/README.md) | Own portable Render provider, resource, frame, resolved-pass, shader-interface, and event boundary schemas. |
+| [`n:render:lifecycle`](lifecycle/README.md) | Own provider-neutral Render composition installation, startup, shutdown, reset, snapshot, and recovery state. |
+| [`n:render:device`](device/README.md) | Own portable Render device contracts, capability negotiation, semantic accounting, lifecycle, loss, and diagnostics. |
+| [`n:render:surface`](surface/README.md) | Own portable output-surface descriptors, logical regions, format choices, and deterministic transition intents. |
+| [`n:render:resource`](resource/README.md) | Own portable Render execution-resource identity, references, semantic residency, accounting, operation receipts, and lifecycle state. |
+| [`n:render:buffer`](buffer/README.md) | Own portable logical Buffer descriptors, explicit layouts, semantic typed views, and bounded provider update receipts. |
+| [`n:render:texture`](texture/README.md) | Own portable logical Texture descriptors, typed views, formats, mip plans, streaming records, and proven subresource residency. |
+| [`n:render:shader`](shader/README.md) | Own provider-neutral Shader source lineage, module and program composition, variants, compile state, reflection observations, and semantic cache links. |
+| [`n:render:geometry`](geometry/README.md) | Indexed triangle data, layout validation and deformation inputs. |
+| [`n:render:lighting`](lighting/README.md) | Evaluate material lighting, light sets and shadow visibility. |
+| [`n:render:frame`](frame/README.md) | Sequence frame submission and device recovery. |
+| [`n:render:scene`](scene/README.md) | Order scene instances and build draw batches. |
+| [`n:render:animation`](animation/README.md) | Skin and deform indexed geometry. |
+| [`n:render:effects`](effects/README.md) | Prepare effect samples and graph passes. |
+| [`n:render:bridge`](bridge/README.md) | Own published world and view projections. |
+| [`n:render:capture`](capture/README.md) | Own portable RGBA frame extraction. |
+| [`n:render:diagnostics`](diagnostics/README.md) | Own observed rendering metrics. |
+| [`n:render:postprocess`](postprocess/README.md) | Own portable image processing. |
+| [`n:render:provider`](provider/README.md) | Own render backend admission and selection. |
+| [`n:render:xr`](xr/README.md) | Own portable XR frame and swapchain contracts. |
+| [`n:render:visibility`](visibility/README.md) | Determine multi-view visibility and detail. |
+| [`n:render:pipeline`](pipeline/README.md) | Validate rendering state and order attachment execution. |
+| [`n:render:batch`](batch/README.md) | Own portable rendering batch state and validation. |
+| [`n:render:execution`](README.md#domain-render-execution) | Own realization-family semantics for portable Render work. |
+| [`n:render:execution:gpu`](README.md#domain-render-execution-gpu) | Own semantics common to GPU-class rendering over Host GPU resources. |
 
 ## Atomic Kits
 
@@ -284,3 +302,67 @@ Own the canonical backend-neutral render-execution boundary and compose its atom
 - Duplicate install: Return the installed Render API without duplicate state or systems.
 - Snapshot: Serialize Render state and descriptors.
 - Reset: Restore the configured Render baseline.
+
+## Public entry points
+
+- Required tokens — `n:runtime`
+- Optional tokens — None declared
+- Contract evidence — [core-graphics-domain-smoke.mjs](../../../tests/core-domains/core-graphics-domain-smoke.mjs)
+
+| Kit | Public export | Requires |
+| --- | --- | --- |
+| [`render-domain-contract-kit`](contracts/kits/render-domain-contract-kit/index.js) | `createRenderDomainContractKit` from `nexusengine/domains/render/contract` | `n:runtime` |
+
+If installation reports `n:runtime` missing, check the provider in [`n:runtime`](../runtime/README.md) before changing the consumer.
+
+For a Sequence, inspect `effects.play` from `render-domain-contract-kit`. Match its ports before binding a step.
+
+- Inputs — `target (object)`, `effect (object)`
+- Optional inputs — None declared
+- Outputs — `result (object)`
+
+Inspect the [operation catalog](../../../docs/generated/NEXUS-OPERATIONS.json) for all ports. Check `engine.n.sequence.discoverOperations()` on the receiving engine before using a runtime operation.
+
+<a id="domain-render-execution"></a>
+
+## Render Execution · `n:render:execution`
+
+Own realization-family semantics for portable Render work.
+
+[Render exercise](README.md#try-it)   ·   [All domains](../../../docs/guide/generated/domain-usage.md)
+
+Run `node examples/guide/domain.mjs n:render:execution` from the checkout root. Look for the owner and any child addresses.
+
+- Required tokens — `n:render`
+- Optional tokens — None declared
+- Contract evidence — [core-gpu-shared-resource-smoke.mjs](../../../tests/core-domains/core-gpu-shared-resource-smoke.mjs)
+
+This address has no same-name package export. Follow [`n:render`](README.md) or a listed Kit import.
+
+This address groups responsibilities. It has no directly registered Kit.
+
+Outside this domain — presentation meaning, shared physical device ownership, world generation.
+
+| Domain | Responsibility |
+| --- | --- |
+| [`n:render:execution:gpu`](README.md#domain-render-execution-gpu) | Own semantics common to GPU-class rendering over Host GPU resources. |
+
+<a id="domain-render-execution-gpu"></a>
+
+## GPU Render Execution · `n:render:execution:gpu`
+
+Own semantics common to GPU-class rendering over Host GPU resources.
+
+Parent   [`n:render:execution`](README.md#domain-render-execution)   ·   [Render exercise](README.md#try-it)   ·   [All domains](../../../docs/guide/generated/domain-usage.md)
+
+Run `node examples/guide/domain.mjs n:render:execution:gpu` from the checkout root. Look for the owner and any child addresses.
+
+- Required tokens — `n:host:gpu`, `n:render:execution`
+- Optional tokens — None declared
+- Contract evidence — [core-gpu-shared-resource-smoke.mjs](../../../tests/core-domains/core-gpu-shared-resource-smoke.mjs)
+
+This address has no same-name package export. Follow [`n:render:execution`](README.md#domain-render-execution) or a listed Kit import.
+
+This address groups responsibilities. It has no directly registered Kit.
+
+Outside this domain — compute dispatch, presentation authoring, shared GPU device ownership.

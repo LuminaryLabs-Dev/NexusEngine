@@ -25,3 +25,35 @@ Pending execution never automatically dispatches again. The trusted resolver mus
 Source operations and loop checkpoints can live in separate stores; this does not create a distributed atomic transaction. Keep both stores and reconcile original receipts. Cancelled runs may reconcile completed effects but remain cancelled. Interrupted decisions and verification remain unresolved for explicit handoff, not blind inference replay. Original checkpoint errors propagate without another execution.
 
 Actual usage is retained even over budget, then continuation blocks. Missing provider usage remains explicit. Provider adapters must honor AbortSignal; portable Core cannot forcibly stop uncooperative providers. Existing coordination does not imply durable multi-worker execution. Successful receipts and task status do not establish modeling quality, gameplay or device acceptance.
+
+<!-- Generated domain guide. Edit the manifest or docs/guide/domain-usage.json. -->
+## Agent Loop · `n:agent:loop`
+
+Own portable agent-loop composition contracts.
+
+[Agent exercise](../README.md#try-it)   ·   [All domains](../../../../docs/guide/generated/domain-usage.md)
+
+Run `node examples/guide/domain.mjs n:agent:loop agent-goal-loop-kit` from the checkout root. Look for `createAgentGoalLoopKit` and its public entry.
+
+- Required tokens — `n:agent`
+- Optional tokens — None declared
+- Contract evidence — [core-agent-kit-smoke.mjs](../../../../tests/core-kits/core-agent-kit-smoke.mjs), [core-agent-loop-canonical-completion-smoke.mjs](../../../../tests/core-kits/core-agent-loop-canonical-completion-smoke.mjs), [core-agent-loop-composition-smoke.mjs](../../../../tests/core-kits/core-agent-loop-composition-smoke.mjs), [core-agent-loop-coordination-smoke.mjs](../../../../tests/core-kits/core-agent-loop-coordination-smoke.mjs), [core-agent-loop-recovery-smoke.mjs](../../../../tests/core-kits/core-agent-loop-recovery-smoke.mjs), [core-agent-loop-specialized-smoke.mjs](../../../../tests/core-kits/core-agent-loop-specialized-smoke.mjs)
+
+Public entry   `nexusengine/domains/agent/loop`
+
+| Kit | Public export | Requires |
+| --- | --- | --- |
+| [`agent-goal-loop-kit`](kits/goal-graph-loop-kit/index.js) | `createAgentGoalLoopKit` from `nexusengine/domains/agent/loop/goal-graph` | `n:agent:goal` |
+
+If installation reports `n:agent:goal` missing, check the provider in [`n:agent:goal`](../goal/README.md) before changing the consumer.
+
+No Sequence operation is listed for these Kits. Use the public service or host described in the linked source.
+
+Outside this domain — host scheduling, model hosting, tool dispatch.
+
+| Domain | Responsibility |
+| --- | --- |
+| [`n:agent:loop:step`](step/README.md) | Own step envelopes and immutable outcome transitions. |
+| [`n:agent:loop:control`](control/README.md) | Own per-loop lifecycle and continuation. |
+| [`n:agent:loop:coordination`](coordination/README.md) | Own parent-child relationships and join outcomes. |
+<!-- End generated domain guide. -->

@@ -1,11 +1,29 @@
 # Authoring Domain
 
-This file is generated from the Domain manifest. Do not edit it directly.
+Generated from the Domain manifest and docs/guide/domain-usage.json. Do not edit directly.
 
 - Path: `n:authoring`
 - Status: `stable-candidate`
-- Registry SHA-256: `2a5bfcaad27820b9b520e1d048b4c45a99840e1be03e10b1efeee4992874d95b`
+- Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
 - Public entry: `nexusengine/domains/authoring`
+
+## Try it
+
+Preserve authored shading when an editable mesh leaves a project and returns.
+
+From the checkout root after [setup](../../../README.md#start-here), run the [example](../../../tests/core-domains/core-authoring-roundtrip.mjs).
+
+```bash
+node tests/core-domains/core-authoring-roundtrip.mjs
+```
+
+In the first FBX case, prepare the building assembly, export it and import the bytes and resources into a new engine. Compare the corner normals from the two prepared meshes.
+
+**Expected result**   The normal arrays have equal lengths. Each component differs by less than `1e-6` and the importer reports no `IMPORTED_NORMALS_REEVALUATED` warning.
+
+**If it fails**   Check the imported assembly ID, corner order and import warnings before adjusting a material. A changed normal can alter shading even with identical vertex positions.
+
+Continue to [`n:authoring:publishing:export`](publishing/export/README.md) or [choose another job](../../../docs/guide/generated/domain-usage.md).
 
 ## Responsibility
 
@@ -27,36 +45,36 @@ Own canonical headless creation, import, editing, validation, persistence and pu
 
 | Path | Responsibility |
 | --- | --- |
-| `n:authoring:code` | Own editable code documents and revision-bound language intelligence contracts. |
-| `n:authoring:code:intelligence` | Own revision-bound language service requests. |
-| `n:authoring:design` | Define layout, intent and reusable scene structures using existing native Authoring operations. |
-| `n:authoring:art` | Select modeling approaches and review editable visual assets using existing native Authoring operations. |
-| `n:authoring:interaction` | Define interaction behavior and scenario acceptance using existing native Authoring operations. |
-| `n:authoring:craft` | Coordinate discipline quality and targeted revision directions using existing native Authoring operations. |
-| `n:authoring:agent` | Provide evidence-driven Authoring guidance to goal-bound Workers. |
-| `n:authoring:create` | Own canonical create operations, default providers, diagnostics and source-safe lifecycle. |
-| `n:authoring:importing` | Own canonical importing operations, default providers, diagnostics and source-safe lifecycle. |
-| `n:authoring:persistence` | Own canonical persistence operations, default providers, diagnostics and source-safe lifecycle. |
-| `n:authoring:publishing:export` | Own canonical publishing export operations, default providers, diagnostics and source-safe lifecycle. |
-| `n:authoring:validation` | Own canonical validation operations, default providers, diagnostics and source-safe lifecycle. |
-| `n:authoring:modifier` | Own modifier authoring contracts and operations. |
-| `n:authoring:publishing` | Own publishing authoring contracts and operations. |
-| `n:authoring:sequence` | Own sequence authoring contracts and operations. |
-| `n:authoring:domain-composition` | Own domain-composition authoring contracts and operations. |
-| `n:authoring:assembly` | Own assembly authoring contracts and operations. |
-| `n:authoring:animation` | Own animation authoring contracts and operations. |
-| `n:authoring:skin` | Own skin authoring contracts and operations. |
-| `n:authoring:rig` | Own rig authoring contracts and operations. |
-| `n:authoring:paint` | Own paint authoring contracts and operations. |
-| `n:authoring:material` | Own material authoring contracts and operations. |
-| `n:authoring:uv` | Own uv authoring contracts and operations. |
-| `n:authoring:curve` | Own curve authoring contracts and operations. |
-| `n:authoring:sculpt` | Own sculpt authoring contracts and operations. |
-| `n:authoring:brush` | Own brush authoring contracts and operations. |
-| `n:authoring:workspace` | Own workspace authoring contracts and operations. |
-| `n:authoring:project` | Own editable project contracts and operations. |
-| `n:authoring:mesh` | Own editable mesh contracts and operations. |
-| `n:authoring:editing` | Own editable editing contracts and operations. |
+| [`n:authoring:code`](code/README.md) | Own editable code documents and revision-bound language intelligence contracts. |
+| [`n:authoring:code:intelligence`](code/README.md#domain-authoring-code-intelligence) | Own revision-bound language service requests. |
+| [`n:authoring:design`](design/README.md) | Define layout, intent and reusable scene structures using existing native Authoring operations. |
+| [`n:authoring:art`](art/README.md) | Select modeling approaches and review editable visual assets using existing native Authoring operations. |
+| [`n:authoring:interaction`](interaction/README.md) | Define interaction behavior and scenario acceptance using existing native Authoring operations. |
+| [`n:authoring:craft`](craft/README.md) | Coordinate discipline quality and targeted revision directions using existing native Authoring operations. |
+| [`n:authoring:agent`](agent/README.md) | Provide evidence-driven Authoring guidance to goal-bound Workers. |
+| [`n:authoring:create`](create/README.md) | Own canonical create operations, default providers, diagnostics and source-safe lifecycle. |
+| [`n:authoring:importing`](importing/README.md) | Own canonical importing operations, default providers, diagnostics and source-safe lifecycle. |
+| [`n:authoring:persistence`](persistence/README.md) | Own canonical persistence operations, default providers, diagnostics and source-safe lifecycle. |
+| [`n:authoring:publishing:export`](publishing/export/README.md) | Own canonical publishing export operations, default providers, diagnostics and source-safe lifecycle. |
+| [`n:authoring:validation`](validation/README.md) | Own canonical validation operations, default providers, diagnostics and source-safe lifecycle. |
+| [`n:authoring:modifier`](modifier/README.md) | Own modifier authoring contracts and operations. |
+| [`n:authoring:publishing`](publishing/README.md) | Own publishing authoring contracts and operations. |
+| [`n:authoring:sequence`](sequence/README.md) | Own sequence authoring contracts and operations. |
+| [`n:authoring:domain-composition`](domain-composition/README.md) | Own domain-composition authoring contracts and operations. |
+| [`n:authoring:assembly`](assembly/README.md) | Own assembly authoring contracts and operations. |
+| [`n:authoring:animation`](animation/README.md) | Own animation authoring contracts and operations. |
+| [`n:authoring:skin`](skin/README.md) | Own skin authoring contracts and operations. |
+| [`n:authoring:rig`](rig/README.md) | Own rig authoring contracts and operations. |
+| [`n:authoring:paint`](paint/README.md) | Own paint authoring contracts and operations. |
+| [`n:authoring:material`](material/README.md) | Own material authoring contracts and operations. |
+| [`n:authoring:uv`](uv/README.md) | Own uv authoring contracts and operations. |
+| [`n:authoring:curve`](curve/README.md) | Own curve authoring contracts and operations. |
+| [`n:authoring:sculpt`](sculpt/README.md) | Own sculpt authoring contracts and operations. |
+| [`n:authoring:brush`](brush/README.md) | Own brush authoring contracts and operations. |
+| [`n:authoring:workspace`](workspace/README.md) | Own workspace authoring contracts and operations. |
+| [`n:authoring:project`](project/README.md) | Own editable project contracts and operations. |
+| [`n:authoring:mesh`](mesh/README.md) | Own editable mesh contracts and operations. |
+| [`n:authoring:editing`](editing/README.md) | Own editable editing contracts and operations. |
 
 ## Atomic Kits
 
@@ -118,3 +136,17 @@ Own canonical headless creation, import, editing, validation, persistence and pu
 ## Indexed package access
 
 See [indexed and chunked packages](../../../docs/AUTHORING-PACKAGES.md) for the existing Persistence Kits’ v1/v2 readers, explicit chunked saves, host compatibility and remaining lazy-store limitations.
+
+## Public entry points
+
+- Required tokens — `n:runtime`
+- Optional tokens — None declared
+- Contract evidence — [core-authoring-foundation.mjs](../../../tests/core-domains/core-authoring-foundation.mjs), [core-authoring-geometry.mjs](../../../tests/core-domains/core-authoring-geometry.mjs), [core-authoring-integration.mjs](../../../tests/core-domains/core-authoring-integration.mjs), [core-authoring-modeling.mjs](../../../tests/core-domains/core-authoring-modeling.mjs), [core-authoring-public.mjs](../../../tests/core-domains/core-authoring-public.mjs), [core-authoring-surfaces-rig.mjs](../../../tests/core-domains/core-authoring-surfaces-rig.mjs)
+
+| Kit | Public export | Requires |
+| --- | --- | --- |
+| [`authoring-domain-contract-kit`](kits/authoring-domain-contract-kit/index.js) | `createAuthoringDomainContractKit` from `nexusengine/domains/authoring/contract` | `n:runtime` |
+
+If installation reports `n:runtime` missing, check the provider in [`n:runtime`](../runtime/README.md) before changing the consumer.
+
+No Sequence operation is listed for these Kits. Use the public service or host described in the linked source.

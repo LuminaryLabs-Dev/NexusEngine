@@ -1,0 +1,226 @@
+{
+  "n:actor": {
+    "job": "Keep a player's identity when their character changes pose or respawns.",
+    "try": "Follow `n.creature.register`, `n.character.create` and `n.player.register` in order. Look up `player-1` with `getControlledCharacter` and try removing the character while the player controls it.",
+    "expect": "The lookup returns the character and the creature it references. Registering the same record twice keeps its ID. Removing a possessed character fails.",
+    "failure": "Check the character's `creatureId` and the player's `characterId` separately. A pose ID cannot identify the character that owns it.",
+    "next": "n:interaction:input",
+    "example": "tests/core-domains/core-creature-character-player-smoke.mjs"
+  },
+  "n:agent": {
+    "job": "Pause a worker until its child reports a result, then resume the same decision.",
+    "try": "Follow the first `runAgentLoop` case. The worker requests `child:1`. Resume its checkpoint once without evidence, then supply a wake callback with the `child:ready` receipt.",
+    "expect": "The idle resume stays `waiting` with one decision. The wake completes the task after two decisions in total. This fixture uses a local decision function.",
+    "failure": "If a second decision runs too early, inspect the saved `waitForRefs` and the checkpoint passed to `resume` before increasing the step budget.",
+    "next": "n:agent:loop:coordination",
+    "example": "tests/core-kits/core-agent-worker-recovery.mjs"
+  },
+  "n:asset": {
+    "job": "Let two scene elements request one shared asset while it is still loading.",
+    "try": "Register the fixture provider and the JSON asset `same`. Start both `n.asset.request` calls together and follow the provider's `loads` counter.",
+    "expect": "Both requests return the same asset ID. The provider runs once.",
+    "failure": "If the count reaches two, compare the asset IDs, the registry instances and when each request began. Sequential reads exercise a different cache case.",
+    "next": "n:world:scene",
+    "example": "tests/core-kits/core-assets-deduplication-smoke.mjs"
+  },
+  "n:authoring": {
+    "job": "Preserve authored shading when an editable mesh leaves a project and returns.",
+    "try": "In the first FBX case, prepare the building assembly, export it and import the bytes and resources into a new engine. Compare the corner normals from the two prepared meshes.",
+    "expect": "The normal arrays have equal lengths. Each component differs by less than `1e-6` and the importer reports no `IMPORTED_NORMALS_REEVALUATED` warning.",
+    "failure": "Check the imported assembly ID, corner order and import warnings before adjusting a material. A changed normal can alter shading even with identical vertex positions.",
+    "next": "n:authoring:publishing:export",
+    "example": "tests/core-domains/core-authoring-roundtrip.mjs"
+  },
+  "n:build": {
+    "job": "Decide whether a dependency can be resolved again for a later build.",
+    "try": "Compare the test's locked `next` tarball at `16.3.4` with a moving version, a differently versioned archive and an entry missing integrity data. The fixture works on in-memory project files.",
+    "expect": "Discovery accepts the exact named archive. The mismatched and incomplete records fail before compilation.",
+    "failure": "Check the resolved locator, declared version and integrity field in the source lockfile. Run inspection and review a new target plan after correcting an input.",
+    "next": "n:build:source",
+    "example": "src/core-domains/build/tests/dependency-resolution.mjs"
+  },
+  "n:camel": {
+    "job": "Check an experimental Camel workflow against the installed engine APIs before choosing a deployment host.",
+    "try": "Use Node 24 for the worker bridge. Follow `camel.execute` through the arithmetic case and then the delayed calls in `browser-suite.js`. The bridge loads the bundled WebAssembly artifact from disk.",
+    "expect": "The arithmetic workflow returns 42. The delayed workflow returns 9 after three calls. This covers the Node bridge only. Browser and native runs require separate evidence.",
+    "failure": "For a startup failure check the paired WebAssembly and integrity files. If a call is denied after startup, compare its API, path and operation with `allowCalls`.",
+    "next": "n:runtime:data",
+    "example": "src/core-domains/camel/tests/run-node-bridge.mjs"
+  },
+  "n:camera": {
+    "job": "Fit two eye views into a surface with an odd width without dropping a column.",
+    "try": "Follow `buildCameraFrame` for a side-by-side viewport 801 pixels wide. Compare the left and right rectangles and inspect the frame produced with `reset` enabled.",
+    "expect": "The left view uses 400 pixels. The right begins at 400 and uses 401. The reset frame has no prior reprojection data.",
+    "failure": "If a seam appears, compare the two viewport bounds before changing the projection. Rounding both half-widths independently can lose or duplicate a pixel.",
+    "next": "n:presentation:output",
+    "example": "tests/core-domains/core-camera-frame.mjs"
+  },
+  "n:composition": {
+    "job": "Find what a post needs before it can be placed in a scene.",
+    "try": "Ask `n.composition.planning.validate` for `object-placement-kit` alone. Read the returned order before installing the selected Kits.",
+    "expect": "The plan succeeds and lists `object-registry-kit` before `object-placement-kit`. The plan describes dependencies. Installation gives the engine a placement API.",
+    "failure": "If `objectPlacement` is missing after a successful plan, inspect the actual engine's installed Kits. The placement Kit requires `object:descriptor-contract`.",
+    "next": "n:object:placement",
+    "example": "examples/guide/composition-inspection.mjs"
+  },
+  "n:compute": {
+    "job": "Calculate updated transforms before culling the visible instances for a frame.",
+    "try": "Inspect `gpu-scene-frame` with `getExecutionPlan`. Trace `visible-instances` from the interpolation node to the culling node, then compare the requested order with the headless provider's output.",
+    "expect": "`validateGraph` accepts the graph and the order is `interpolate` followed by `cull`. A headless provider verifies ordering only. Measure GPU execution on the selected device.",
+    "failure": "If culling sees stale transforms, check the shared buffer ID and the `dependsOn` edge. For a live device also check when the write completed.",
+    "next": "n:host:gpu:synchronization",
+    "example": "tests/core-domains/core-compute-domain-smoke.mjs"
+  },
+  "n:diagnostics": {
+    "job": "Find out whether an interrupted collection task counted an extra item.",
+    "try": "Watch the `collect` Sequence save after item one, cancel and restore. Submit `two`, `three` and `extra`. Compare `diagnostics.mark` with the single `GameFinished` event.",
+    "expect": "`n.diagnostics.getState().lastMark.count` is 3. The event names `three` as the last item and the engine clock is still at frame 0.",
+    "failure": "If the mark differs from the event, inspect the watch completion condition and the state bound to the mark. A duplicate notification can also come from an old subscription.",
+    "next": "n:runtime:realtime",
+    "example": "tests/sequence-node-runtime-smoke.mjs"
+  },
+  "n:harness": {
+    "job": "Route a request for context to an available implementation and respect the caller's permission.",
+    "try": "Follow `createDecisionRouter` as it resolves `memory.retrieve` to `memory.one` through `implements`. Keep the discovered capability fixed and compare the two authorization callbacks.",
+    "expect": "The authorized route names `memory.one`. Denying the same request returns `UNAUTHORIZED` before any action runs.",
+    "failure": "For an unavailable route, compare the requested ID with the advertised ID and `implements`. For a denied route, inspect the authorization decision.",
+    "next": "n:policy",
+    "example": "tests/core-kits/core-harness-routing-fallback-smoke.mjs"
+  },
+  "n:host": {
+    "job": "Share a buffer between a compute writer and a render reader, then release it safely.",
+    "try": "In the contract provider, reserve `shared` for storage, vertex and indirect use. Trace `completeWrite`, `beginRead` and `completeRead`. Attempt eviction while `cell-42` still retains the resource.",
+    "expect": "The buffer moves through `ready`, `in-use` and `available`. Eviction fails until the cell releases its reference. The fixture uses a simulated device.",
+    "failure": "If eviction fails after the draw, inspect outstanding retains separately from read completion. Ending a read does not release a cell's ownership.",
+    "next": "n:host:gpu:resource",
+    "example": "tests/core-domains/core-gpu-host-smoke.mjs"
+  },
+  "n:inference": {
+    "job": "Route concurrent model requests without assigning more work than the available instances can accept.",
+    "try": "Reserve requests `1` and `2` on the local provider pool. Try request `3` before and after releasing `1`. Follow the separate failover case that excludes the first instance.",
+    "expect": "The first two reservations use different instances. The third initially returns `null`, then succeeds. Failover selects `second` without calling a live model.",
+    "failure": "For a pending request, check model IDs, free capacity, excluded instances and outstanding reservation IDs before adding another provider.",
+    "next": "n:harness:routing",
+    "example": "tests/core-kits/core-agent-inference-routing-smoke.mjs"
+  },
+  "n:interaction": {
+    "job": "Choose a nearby target while leaving completed or lost targets alone.",
+    "try": "Ask `n.assistanceTargets.nearest` from the origin with `a` and `b` equally far away. Compare the result with a command to complete the already lost target.",
+    "expect": "The tie selects `a`. Completing `lost` fails as a terminal action. The fixture also checks that inspecting nearby affordances leaves their snapshot unchanged.",
+    "failure": "If an apparently close target cannot be used, inspect its terminal state and the query coordinates before widening the interaction range.",
+    "next": "n:interaction:assistance-target",
+    "example": "src/core-domains/interaction/tests/restored-interaction-behaviors.mjs"
+  },
+  "n:lighting": {
+    "job": "Distinguish an unlit surface from one whose light is blocked by a shadow.",
+    "try": "Create the `sun` descriptor with direction `[0,-1,0]`. Use the upward normal in the render fixture and compare the two shadow samples at receiver depth 0.6.",
+    "expect": "The material's red channel is 0.8 in full light. The two visibility samples give 0 and 0.8. Reversing the normal removes the directional contribution.",
+    "failure": "Check light direction, normal orientation and depth comparison independently. This calculation exercises binding math. Confirm the final pixels in the intended renderer.",
+    "next": "n:render",
+    "example": "tests/core-domains/core-render-execution.mjs"
+  },
+  "n:material": {
+    "job": "Reuse a terrain material at distance with fewer texture samples.",
+    "try": "Trace the `terrain` assignment through `resolveProceduralMaterialAssignment` with `lodId` set to `far`. Compare the available channels in the two quality tiers.",
+    "expect": "The far assignment resolves to `low`, with only `baseColor`. The valid descriptor passes, while an assignment that names a missing family fails validation.",
+    "failure": "If the far view loses a required channel, inspect `qualityByLod` and the selected tier before regenerating the texture atlas.",
+    "next": "n:lighting",
+    "example": "tests/core-kits/core-graphics-procedural-material-smoke.mjs"
+  },
+  "n:mcp": {
+    "job": "Expose a tool with a typed argument and a separate authorization check.",
+    "try": "Follow `defineMcpProvider` through a missing handler and a duplicate name. For the protected `write-state` fixture compare a missing authorization callback, a string argument and an authorized numeric argument.",
+    "expect": "The invalid providers fail registration. The protected call rejects missing authorization and invalid input separately. The successful call returns `structuredContent.value` equal to 2.",
+    "failure": "Check that MCP and the intended provider are installed on the calling engine. Then inspect permission, input schema and output schema in that order.",
+    "next": "n:composition",
+    "example": "src/core-domains/mcp/tests/mcp-contract-negative.mjs"
+  },
+  "n:network": {
+    "job": "Align an event from another peer with the local simulation clock.",
+    "try": "Replay the same two timing samples at 60 Hz with smoothing 0.25. Convert remote tick 20. Then enqueue a realtime message followed by a control message and drain the inbound queue.",
+    "expect": "Both timing runs produce identical records. Remote tick 20 maps to local tick 21. The queue drains in order 0, 1 and reserves 2 for the next arrival. This uses local samples only.",
+    "failure": "If ticks drift, compare the sample order, tick rate and millisecond timestamps. Keep arrival order separate from the sender's simulation tick.",
+    "next": "n:network:multiplayer:tick-sync",
+    "example": "src/core-domains/network/tests/multiplayer-replay.mjs"
+  },
+  "n:object": {
+    "job": "Place a crate while keeping its source reusable at another location.",
+    "try": "Register `guide-crate` with bounds, a pivot and a ground anchor. Give `n.objectPlacement.create` a separate placement ID and pass the registered object's ID as `objectId`.",
+    "expect": "The placement refers back to `guide-crate` and the example prints `guide object placement example ok`. A second instance can reuse the same source ID.",
+    "failure": "If the placement points at the wrong object, compare `objectId` with the registry result. If it sits too high, compare the ground anchor with the pivot.",
+    "next": "n:spatial",
+    "example": "examples/guide/object-placement.mjs"
+  },
+  "n:physics": {
+    "job": "Check whether a hand can reach an object before hitting an obstruction.",
+    "try": "Compare the positive X ray at ranges 3 and 4 with the radius-one sphere cast along the same line. Reverse the collider list and inspect both hits at distance 4.",
+    "expect": "The ray misses at 3 and hits `a` at `[4,0,0]` at range 4. Equal-distance hits stay ordered `a`, `z`. The wider shape touches at distance 3.",
+    "failure": "Compare query shape, distance, layer mask and sensor settings on the same scene. A centre ray can pass where a swept volume cannot.",
+    "next": "n:interaction",
+    "example": "tests/core-domains/core-physics-queries.mjs"
+  },
+  "n:policy": {
+    "job": "Keep the decision to allow a change separate from the operation that performs it.",
+    "try": "Follow the authorization boundary in the Composition MCP test. Submit the same prepared placement plan without authorization and then with the fixture's approval. In a host using `createPolicyKit`, the host can retrieve its configured rule with `n.policy.getPolicy(name)` and evaluate it for that decision.",
+    "expect": "The first apply is refused even with a matching plan ID. The authorized fixture returns a receipt covering `n:object:placement`. This test supplies its own callback.",
+    "failure": "Check who authorizes the exact plan. Installing the Policy Kit alone does not connect a rule to every tool. Keep the test's unconditional approval confined to the fixture.",
+    "next": "n:mcp",
+    "example": "src/core-domains/composition/tests/composition-mcp-smoke.mjs"
+  },
+  "n:presentation": {
+    "job": "Keep a widescreen scene legible inside a square output without stretching it.",
+    "try": "Set the reference aspect to 16:9, use `contain` and cap the pixel ratio at 2. Follow `n.presentationOutput.setSurface` for a 1000 × 1000 CSS surface reporting a ratio of 3.",
+    "expect": "The viewport measures 1000 × 562.5 CSS pixels with space above and below. The render pixel ratio is 2.",
+    "failure": "Compare the CSS surface, the visible viewport and the render dimensions separately. Use the resolved viewport when positioning controls.",
+    "next": "n:spatial:layout",
+    "example": "tests/core-kits/core-presentation-domain-smoke.mjs"
+  },
+  "n:render": {
+    "job": "Describe a render surface once and reuse its identity across a window and viewport.",
+    "try": "Follow `normalizeSurfaceDescriptor` and call `n.renderSurfaces.define` twice with `surface:define:main`. Trace `surface:main` into the window's `surfaceId`.",
+    "expect": "The surface can be cloned. The first call reports creation and the repeated call returns the same receipt. These assertions cover portable records only.",
+    "failure": "If the descriptor cannot travel between hosts, check for canvas or GPU handles in the record. Keep native objects with the provider and pass stable IDs between Kits.",
+    "next": "n:render:surface",
+    "example": "tests/core-domains/core-render-surface-smoke.mjs"
+  },
+  "n:runtime": {
+    "job": "Start a simulation clock before choosing a renderer or input device.",
+    "try": "Create the engine with an empty list of additional Kits. Save `engine.clock.frame`, call `engine.tick(1 / 60)` and compare the next frame number.",
+    "expect": "The frame advances by exactly one and the example prints `guide basic engine example ok`. The duration is measured in seconds.",
+    "failure": "If a frame advances twice in an application, inspect which loop owns the tick. A second caller can advance time again while processing the same display frame.",
+    "next": "n:runtime:realtime",
+    "example": "examples/guide/basic-engine.mjs"
+  },
+  "n:simulation": {
+    "job": "Pay once to open a mill, then let one production cycle update its account.",
+    "try": "Pass the `open-mill` lifecycle receipt to the economy adapter twice with the same operation ID. Apply it to the facility through its own adapter, advance one second and pass the production receipt back to Economy.",
+    "expect": "Cash changes from 20 to 17 on opening. Replaying the payment leaves the account snapshot unchanged. Output of four and upkeep of one bring cash back to 20.",
+    "failure": "If the mill opens without the expected balance, inspect the receipt each adapter consumed. Reusing a payment ID for changed content must fail.",
+    "next": "n:simulation:economy:accounts",
+    "example": "src/core-domains/simulation/tests/restored-integration-adapters.mjs"
+  },
+  "n:spatial": {
+    "job": "Arrange three cards around the centre of a changing viewport.",
+    "try": "Resolve the `cards` row with a scale of 2 and a viewport starting at X = 10. Compare widths 200 and 300, then resolve the original context again.",
+    "expect": "At width 200 the X positions are 40, 90 and 140. At width 300 the first moves to 90. Returning to the first context restores the original placements.",
+    "failure": "Check the viewport origin, anchor and scale. If a card moves twice as far as expected, check whether the caller scaled the returned placement again.",
+    "next": "n:presentation:output",
+    "example": "src/core-domains/spatial/tests/spatial-layout.mjs"
+  },
+  "n:world": {
+    "job": "Find a route between two generated regions and retry the request safely.",
+    "try": "Take the first and last positions from the generated snapshot. Call `n.pathfinding.requestPath` in `navmesh2d` mode, repeat `path:1` unchanged, then reuse that ID with a different goal.",
+    "expect": "The original request resolves. The retry returns the same receipt without changing the pathfinding snapshot. A changed destination under `path:1` is rejected.",
+    "failure": "If a new route fails, confirm that both positions came from the same walkability snapshot. A changed destination needs a fresh operation ID.",
+    "next": "n:world:navigation:pathfinding",
+    "example": "src/core-domains/world/tests/restored-world-behaviors.mjs"
+  },
+  "n:xr": {
+    "job": "Prevent an unintended door activation when a controller reconnects with its button held.",
+    "try": "Follow the held-input case for `pilot`. Interrupt the press with a missing gamepad, suspend the rig and restore its snapshot. Resume held, release, then press and release again.",
+    "expect": "The log contains one cancellation followed by one activation on the fresh gesture. These are simulated samples. Check physical tracking and input again on each target headset.",
+    "failure": "If reconnecting activates the door, inspect the restored held state and release handling. Keep the same player, hand and target identities while tracing the event.",
+    "next": "n:interaction:input",
+    "example": "tests/core-domains/core-xr-rig.mjs"
+  }
+}

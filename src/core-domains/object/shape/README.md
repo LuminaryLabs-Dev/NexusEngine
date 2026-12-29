@@ -97,3 +97,36 @@ When a requested ratio fails, Object Shape retries the profile's safer ratios an
 ## Ownership
 
 Object Shape does not own tree morphology, renderer objects, capture rendering, materials, GPU buffers, runtime form selection, or production skeleton reduction.
+
+<!-- Generated domain guide. Edit the manifest or docs/guide/domain-usage.json. -->
+## Object Shape · `n:object:shape`
+
+Own source and derived geometric shapes, provider jobs, qualification, and fallback.
+
+[Object exercise](../README.md#try-it)   ·   [All domains](../../../../docs/guide/generated/domain-usage.md)
+
+Run `node examples/guide/domain.mjs n:object:shape object-shape-kit` from the checkout root. Look for `createObjectShapeKit` and its public entry.
+
+- Required tokens — `object:descriptor-contract`
+- Optional tokens — None declared
+- Contract evidence — [core-object-shape-domain-smoke.mjs](../../../../tests/core-domains/core-object-shape-domain-smoke.mjs), [core-object-shape-skinned-qualification-smoke.mjs](../../../../tests/core-domains/core-object-shape-skinned-qualification-smoke.mjs)
+
+Public entry   `nexusengine/domains/object/shape`
+
+| Kit | Public export | Requires |
+| --- | --- | --- |
+| [`object-shape-kit`](kits/object-shape-kit/index.js) | `createObjectShapeKit` from `nexusengine/domains/object/shape` | `object:descriptor-contract` |
+| [`object-meshoptimizer-shape-provider-kit`](providers/meshoptimizer-shape-provider-kit/index.js) | `createMeshoptimizerShapeProviderKit` from `nexusengine/domains/object/shape/meshoptimizer-provider` | `object:shape-jobs` |
+
+If installation reports `object:descriptor-contract` missing, check the provider in [`n:object`](../README.md) before changing the consumer.
+
+For a Sequence, inspect `objectShape.getCandidate` from `object-shape-kit`. Match its ports before binding a step.
+
+- Inputs — `id (data)`
+- Optional inputs — None declared
+- Outputs — `value (data)`
+
+Inspect the [operation catalog](../../../../docs/generated/NEXUS-OPERATIONS.json) for all ports. Check `engine.n.sequence.discoverOperations()` on the receiving engine before using a runtime operation.
+
+Outside this domain — materials, object identity, rendering, runtime fidelity selection.
+<!-- End generated domain guide. -->

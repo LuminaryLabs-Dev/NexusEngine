@@ -1,340 +1,162 @@
 # NexusEngine
 
-On the 0.0.8 branch, run `node bin/nexusengine.mjs open examples/kit-integration/VolcanicEruption.nexus`
-and open the local address. See [native compositions](docs/sequence-production.md#integrated-references)
-for the other seven examples and the JavaScript API.
+**Monarch** is a deterministic engine for games and simulations. Run a single
+calculation in JavaScript, connect operations in a `.nexus` file, or open an
+interactive scene. Each uses the same runtime.
 
-
-![NexusEngine runtime composition](docs/assets/brand/social-card.png)
-
-NexusEngine is the reusable deterministic Core runtime and isolated build system
-for games and simulations. Runtime Core contains only atomic, idempotent,
-product-neutral behavior; `n:build` owns build-time compilers, toolchains,
-targets, artifacts, and proof without entering the application runtime graph.
-
-## Physics queries
-
-The [historical query migration table](docs/guide/chapters/11-migration-0.0.5.md#physics-queries-on-the-005-development-branch)
-lists the eleven public imports, request fields, filtering rules and MCP
-discovery route. Run `node tests/core-domains/core-physics-queries.mjs`
-to verify the local or installed public APIs.
-
-## Optional NexusGL rendering
-
-Use the bundled [Graphics Language Kit](docs/GRAPHICS-LANGUAGE.md) for CPU rendering through native or WASM execution and controlled renderer handover. The optional bundle provides resident meshes, atomic updates, bounded frame ownership and opt-in host pacing; [measurement commands](docs/GRAPHICS-LANGUAGE.md#measurements-and-artifact-checks) document its performance policy. It installs through one optional entry; ordinary Core imports stay renderer-neutral.
+This is the **0.0.9 development branch**. The [package](package.json) still
+declares **0.0.8**. Record both the checkout commit and the resolved package
+when comparing behavior.
 
 ## Start Here
 
-To create and edit objects, meshes, materials, rigs and animation, start with
-[Authoring](AUTHORING.md). It covers the portable Core API and the real local
-Editor host, persistence, preview and GLB export.
+### Make a choice before the river rises
 
-1. Read the [NexusEngine Guide](docs/NexusEngine-Guide.md), or use the generated
-   [PDF](docs/NexusEngine-Guide.pdf).
-2. Use the [documentation router](docs/README.md) for contracts and migrations.
-3. Read [Kit Ownership](docs/KIT-OWNERSHIP.md) before changing production code.
-4. Read [Current Architecture](docs/CURRENT-ARCHITECTURE.md) and
-   [Operations](docs/OPERATIONS.md) before release work.
-5. Follow [AGENTS.md](AGENTS.md) and [Engine-backed development](.agent/development.md) for
-   repository work. Engine task/session state and validation reports replace the retired Editor completion tracker.
+Use Git, Node.js 24 and npm for the examples. If you have the branch already,
+start at `npm ci` in the repository root. The preview uses the included
+development dependencies.
 
-## Ownership
-
-```text
-NexusEngine
-  universal contracts, atomic Core behavior, and build-time n:build tooling
-
-NexusEngine-Kits or another trusted registry
-  reusable optional, niche, genre, provider, and runtime-platform behavior
-
-Experiment and game repositories
-  complete games, recipes, presets, authored content, UI, and product behavior
+```bash
+git clone --branch 0.0.9 --single-branch https://github.com/LuminaryLabs-Dev/NexusEngine.git
+cd NexusEngine
+npm ci --ignore-scripts --no-audit --no-fund
+node bin/nexusengine.mjs open examples/kit-integration/Crossing.nexus
 ```
 
-Unknown or unproven behavior stays outside Core. Tests may use minimal niche
-fixtures only to prove named generic Core invariants.
+Open the printed local URL. You have 20 seconds to press **1** for the
+bridge, **2** for the tunnel or **3** for the ledge. The bridge saves the
+last villager. Press **R** or click **Reset**, then wait to see the flood
+win. Stop the server with **Ctrl+C**.
+
+**Change one binding.** Save a copy of [Crossing.nexus](examples/kit-integration/Crossing.nexus)
+as `MyCrossing.nexus` in the repository root. Under `playback.bindings.targets`,
+replace `"Digit1": "bridge"` with `"KeyB": "bridge"`. Run
+`node bin/nexusengine.mjs open MyCrossing.nexus` and open the new URL. **B**
+now picks the bridge. The other choices and deadline still work. Restart the
+server after editing because it reads the document on startup.
+
+**Prefer the terminal?** Run `node examples/kit-integration/adventure.mjs`.
+Type `tunnel` and press Enter for the hidden landing, or enter `quit` to
+cancel. Run the command again for another attempt. This host accepts target
+names directly, so a browser key change leaves its controls intact.
+
+### Choose what to build
+
+| Goal | Start here | First result |
+| --- | --- | --- |
+| Run a simulation | [Runtime and simulation](docs/guide/chapters/14-runtime-and-simulation.md) | Open a mill and follow its balance through one cycle |
+| Connect a device | [Custom Kits](docs/guide/chapters/15-custom-kits.md) | Replace a gauge without changing its consumer |
+| Reuse a calculation | [Factories and Sequences](docs/guide/chapters/16-nexus-factories.md) | Change one post height and measure the new grip |
+| Make an asset | [Assets and effects](docs/guide/chapters/17-assets-and-effects.md) | Reopen a GLB or export a transparent particle strip |
+| Build a game | [Playable game](docs/guide/chapters/18-playable-game.md) | Ring the bell, recover a saved attempt and finish Bellwake |
+
+Start with any row. The [example files](examples/guide/monarch/README.md)
+include setup for an independent project. For meshes, materials, rigs,
+animation, persistence and the local Editor, see [Authoring](AUTHORING.md).
 
 ## Runtime
 
-`createEngine()` installs only the manifest-backed Runtime Lifecycle, Realtime,
-and Sequence atoms by default.
+For a first result without a display, run `node examples/guide/basic-engine.mjs`
+in the checkout. It prints `guide basic engine example ok` after checking
+that one tick advances the frame by one. To try it in your own module,
+save this as `first.mjs` in the same directory as `package.json` and run
+`node first.mjs`. Expect `1`.
 
 ```js
 import { createEngine } from "nexusengine";
 
 const engine = createEngine();
+const before = engine.clock.frame;
 engine.tick(1 / 60);
+console.log(engine.clock.frame - before);
 ```
 
-Install additional Core behavior from semantic package subpaths:
+The default engine installs Runtime Lifecycle, Realtime and Sequence.
+[Register an object](docs/guide/engine-reference.md#runtime) to install
+more behavior, or [find a domain by job](docs/guide/generated/domain-usage.md).
 
-```js
-import { createEngine } from "nexusengine";
-import { createObjectDomain } from "nexusengine/domains/object";
+## Ownership
 
-const engine = createEngine({ kits: createObjectDomain() });
-engine.n.object.register({
-  id: "crate",
-  objectType: "prop",
-  bounds: { min: [-1, 0, -1], max: [1, 2, 1] }
-});
-```
+- A **Domain** groups a responsibility. Interaction owns the action of
+  choosing a target. The game decides what the choice means.
+- A **Kit** supplies behavior. Install the ones you need and their dependencies.
+- A **Sequence** connects inputs, operations and results. In Crossing,
+  three passages race a deadline. The winning step supplies `route`.
+- A **factory** is a reusable composition. Supply different inputs to the
+  same steps to produce different objects or decisions.
 
-Universal behavior is installed explicitly from Core semantic subpaths.
-Optional niche, genre, provider, and platform behavior comes from an approved
-external registry package. Complete games consume Core and optional Kits;
-neither package exports games.
+A `.nexus` document describes the work. Its host supplies the installed
+operations, time, devices and permissions. See [Sequence](docs/sequence-production.md)
+for binding syntax, nested definitions and replay. For another scene, run
+`node bin/nexusengine.mjs open examples/kit-integration/VolcanicEruption.nexus`.
+
+![NexusEngine runtime composition](docs/assets/brand/social-card.png)
 
 ## Build
 
-Projects remain read-only. Build staging, caches, toolchains, receipts, and
-default artifacts live under `~/.nexusengine`.
-
-```bash
-nexusengine inspect ./my-project
-nexusengine plan ./my-project --target web-live --target web-static
-nexusengine build ./my-project --target web-static --approve-plan <plan-hash>
-```
-
-Repeated `--target` flags form one sorted target set. Dependencies are retrieved
-from exact verified upstream records only when selected. Native package proof
-requires the real selected toolchain and target validator; runtime and headset
-execution are reported separately.
+The [Build domain](docs/guide/building/README.md) inspects a read-only
+project and plans for the selected targets. Approve the exact plan before
+building. Start with the [Bellwake static build](docs/guide/chapters/18-playable-game.md)
+or the [native and hybrid host guide](docs/BUILD-NATIVE-HOST.md).
 
 ## Semantic Core
 
-Every Core implementation belongs to one manifest under
-`src/core-domains/<semantic-domain>/`. The generated catalog, package exports,
-ownership ledger, API reference, guide indexes, and MCP records derive from
-those manifests. There is no transitional Core Kit source tree or hardcoded
-Core catalog.
+Open the [documentation index](docs/README.md) for contracts and migrations,
+the [combined guide](docs/NexusEngine-Guide.md) or its [PDF](docs/NexusEngine-Guide.pdf).
+The [engine reference](docs/guide/engine-reference.md) explains the boundary
+between universal Core behavior, optional Kits and project rules.
 
-## 0.0.8 candidate
+### Composition And MCP
 
-[Release scope](RELEASE_0.0.8.md) covers domain-owned operations, optional
-Sequence, self-contained documents, particle compute and provider qualification.
-Direct JavaScript services remain available. Consult the
-[operation catalog](docs/generated/NEXUS-OPERATIONS.json) for each installed input.
+A valid plan identifies dependencies. Check the installed service before
+calling it. [Composition and MCP](docs/guide/engine-reference.md#composition-and-mcp)
+covers discovery, provider authorization and recovery.
 
-The [first Physics runtime slice](docs/PHYSICS-FIRST-SLICE.md) connects existing
-Core state owners to an external executable provider and Three.js view.
-The engine uses `n:physics` and `n:render` as canonical Core
-domains. Physics currently owns strict portable contracts plus explicit
-installation, startup, step, shutdown, reset, and snapshot lifecycle atoms.
-It also owns physical material identity, friction, restitution, SI density,
-surface classification, deterministic pair-combine policy, and portable
-Physics worlds with gravity, force, physical wind, time-scale, and simulation
-region records. Authored weather, Runtime clocks, bodies, colliders, collision
-detection, solving, queries, concrete providers, and the final
-`n:simulation:physics` cutover remain separate evidence-gated packages.
+### Physics queries
 
-Render currently owns the strict portable execution boundary: provider
-obligations plus resource, frame, resolved-pass, shader-interface, and event
-records. Its lifecycle atoms track provider installation identity, startup,
-shutdown, reset, portable snapshots, and recovery without retaining or
-executing provider code. Its Device atoms own portable device identity,
-feature and limit negotiation, capability profiles, semantic memory budgets,
-logical queue receipts, device acquisition state, loss records, and read-only
-diagnostics. Its Resource atoms own exact execution-resource identities,
-references, portable residency state, Device Memory claims, integrity proofs,
-semantic cache records, and explicit provider upload and release receipts.
-Its Buffer atoms own portable logical Buffer descriptors, explicit field
-layouts, typed Vertex, Index, Uniform, Storage, Instance, and Indirect views,
-and bounded update requests with exact provider receipts. Buffer records refer
-to Resource identities and Device queue submissions; they do not retain source
-bytes, allocate GPU memory, map buffers, or submit backend commands.
-Its Texture atoms own portable formats, exact logical Texture records, 2D,
-Cube, Array, color-target, depth, and shadow views, contiguous mip plans,
-Buffer-backed stream requests, and proven subresource residency. Texture
-records refer to exact Resource identities, staging Buffers, mip content, and
-Device queue receipts; they do not decode images, own materials or authored
-shadow policy, allocate GPU textures, generate mips, execute attachments, or
-evict provider resources.
-Its Shader atoms own portable language capabilities, immutable source and
-include lineage, single-stage modules, linked program topology, deterministic
-variants and bounded permutations, logical compile state, normalized provider
-reflection, and semantic links to resident `shader-program` Resources. The
-existing `shader-schema-kit` remains the single interface-schema owner under
-`n:render:contracts`. Providers still own preprocessing, parsing, compilation,
-linking, binary artifacts, GPU programs, backend reflection, and repair.
-Its Material atoms own exact portable Shader-slot association, typed parameter
-sets, resident Texture-view and sampler bindings, complete instances, Shader
-variants, current composition validation, and resident semantic cache lineage.
-Required Texture resource and subresource residency is rechecked during every
-current resolution, so eviction invalidates dependent validation and cache use
-without mutating Material state. Providers still own GPU bind groups, sampler
-objects, uploads, handles, binding commands, execution, and repair.
-Presentation remains the owner of visual meaning and semantic render graphs.
-Host remains the owner of platform surface capabilities.
-Concrete GPU handles, allocation, queue execution, WebGL, Three.js, native,
-and OpenXR providers remain external evidence-gated packages.
+Find the [eleven public query imports and filters](docs/guide/chapters/11-migration-0.0.5.md#physics-queries-on-the-005-development-branch)
+or follow the [first Physics runtime slice](docs/PHYSICS-FIRST-SLICE.md).
 
-```js
-import { createEngine } from "nexusengine";
-import { createPhysicsContractsDomain } from "nexusengine/domains/physics/contracts";
-import { createPhysicsLifecycleDomain } from "nexusengine/domains/physics/lifecycle";
-import { createPhysicsMaterialDomain } from "nexusengine/domains/physics/material";
-import { createPhysicsWorldDomain } from "nexusengine/domains/physics/world";
+### Optional NexusGL rendering
 
-const engine = createEngine({
-  kits: [
-    ...createPhysicsContractsDomain(),
-    ...createPhysicsLifecycleDomain(),
-    ...createPhysicsMaterialDomain(),
-    ...createPhysicsWorldDomain()
-  ]
-});
-
-engine.n.physicsInstallation.install({
-  operationId: "physics:install:1",
-  providerId: "my-provider"
-});
-
-engine.n.physicsStartup.begin({ operationId: "physics:start:begin:1" });
-engine.n.physicsStartup.complete({
-  operationId: "physics:start:complete:1",
-  providerReceipt: { providerId: "my-provider", ready: true }
-});
-
-engine.n.physicsMaterial.defineMaterial({
-  operationId: "material:define:steel",
-  material: {
-    id: "steel",
-    friction: { staticCoefficient: 0.7, dynamicCoefficient: 0.5 },
-    restitution: { coefficient: 0.2 },
-    density: { kilogramsPerCubicMeter: 7850 },
-    surface: { surfaceType: "metal", tags: ["solid"] }
-  }
-});
-
-engine.n.physicsGravityField.defineField({
-  operationId: "gravity:define:earth",
-  field: { id: "gravity:earth", kind: "uniform", vector: [0, -9.81, 0] }
-});
-
-engine.n.physicsWorld.defineWorld({
-  operationId: "physics-world:define:main",
-  world: { id: "world:main", gravityFieldIds: ["gravity:earth"] }
-});
-```
-
-```js
-import { createEngine } from "nexusengine";
-import { createRenderContractsDomain } from "nexusengine/domains/render/contracts";
-import { createRenderLifecycleDomain } from "nexusengine/domains/render/lifecycle";
-import { createRenderDeviceDomain } from "nexusengine/domains/render/device";
-import { createRenderResourceDomain } from "nexusengine/domains/render/resource";
-import { createRenderBufferDomain } from "nexusengine/domains/render/buffer";
-import { createRenderTextureDomain } from "nexusengine/domains/render/texture";
-import { createRenderShaderDomain } from "nexusengine/domains/render/shader";
-import { createRenderMaterialDomain } from "nexusengine/domains/render/material";
-
-const renderEngine = createEngine({
-  kits: [
-    ...createRenderContractsDomain(),
-    ...createRenderLifecycleDomain(),
-    ...createRenderDeviceDomain(),
-    ...createRenderResourceDomain(),
-    ...createRenderBufferDomain(),
-    ...createRenderTextureDomain(),
-    ...createRenderShaderDomain(),
-    ...createRenderMaterialDomain()
-  ]
-});
-renderEngine.n.renderInstallation.install({
-  operationId: "render:install:1",
-  providerId: "my-render-provider",
-  providerVersion: "1.0.0"
-});
-renderEngine.n.renderDeviceFeatures.defineFeature({
-  operationId: "render:feature:rendering",
-  feature: { featureId: "rendering", category: "rendering" }
-});
-renderEngine.n.renderDeviceLimits.defineProfile({
-  operationId: "render:limits:default",
-  profile: {
-    limitProfileId: "limits:default",
-    limits: { maxTextureDimension2D: 8192 }
-  }
-});
-```
-
-These Core packages validate provider-facing records and lifecycle receipts;
-they do not create a surface, invoke a provider, allocate GPU resources,
-execute a queue, compile shaders, or render a frame.
-
-## Restored Core Behaviors
-
-Core restores the reusable semantics from 26 removed source modules as 27
-manifest-owned atoms. The historical World Physics module is intentionally
-split into World Contact and Soft Respawn. Navigation, terrain, water, spatial
-scale, motion, economy, operations, requests, hazards, progression, and the
-other restored behaviors are available only through generated semantic
-subpaths; none return as root exports.
-
-Nine optional adapter Kits connect otherwise independent atoms, and six
-composition recipes describe useful combinations without creating hidden state
-owners. See the [restored behavior migration](docs/migrations/restored-behaviors.md)
-for exact old exports, corrected defects, new imports, adapters, and proof.
-
-## Composition And MCP
-
-Core Composition inspects Domains and atoms and produces deterministic plans:
-
-```js
-import { createEngine } from "nexusengine";
-import { createCompositionDomain } from "nexusengine/domains/composition";
-
-const engine = createEngine({ kits: createCompositionDomain() });
-const result = engine.n.composition.planning.validate({
-  kits: ["object-placement-kit"]
-});
-```
-
-MCP is opt-in. A host installs `nexusengine/domains/mcp`, registers approved
-providers, resolves immutable trusted sources, supplies transactional
-snapshot/restore behavior, and requires exact-plan approval for mutation. An
-applied runtime continues when MCP disconnects.
-
-## Migration
-
-Use the [0.0.8 migration guide](docs/guide/chapters/11-migration.md) and
-[restored behavior reference](docs/migrations/restored-behaviors.md).
-The [0.0.5 migration guide](docs/guide/chapters/11-migration-0.0.5.md) records the earlier import and physics changes.
-
-## Validation
-
-```bash
-npm ci --ignore-scripts --no-audit --no-fund
-npm run core:check
-npm run core:contracts
-npm run ownership:generate
-npm run protokits:check
-npm run migrations:check
-npm run release:manifest
-npm test
-npm run test:release
-npm run boundaries:check
-npm run docs:check
-npm pack --dry-run --json
-```
-
-See [Operations](docs/OPERATIONS.md) for expected evidence.
-
-## Project Status
-
-- Package metadata version: `0.0.8`
-- Runtime: ESM on Node.js 18 or later
-- API status: release candidate under active proof
-- License: MIT
-- Publication: no npm publication, Git tag, GitHub Release, deployment, or
-  immutable `0.0.8` branch is implied by local validation
-
-See [CHANGELOG.md](CHANGELOG.md), [RELEASE_0.0.8.md](RELEASE_0.0.8.md), and
-[Security](SECURITY.md) for current boundaries.
-
-Native and hybrid host builds: [Build host guide](docs/BUILD-NATIVE-HOST.md).
+The [Graphics Language Kit](docs/GRAPHICS-LANGUAGE.md) provides CPU rendering
+through native or WASM execution. Core imports remain renderer-neutral.
 
 ### Configured scene runtime (optional)
 
-Use `nexusengine/kits/simulation/configured-scene-runtime` for Engine-owned configured scene play, platform motion/carry, checkpoints, collection and completion. Its `/project`, `/browser`, `/export` and `/composition` public entries support portable projects and standalone static games without Studio. The browser host uses the optional Three.js peer outside Core; Studio remains an authoring/export consumer. See [Kit API and ownership](kits/simulation/configured-scene-runtime-kit/README.md).
+Use the [configured scene Kit](kits/simulation/configured-scene-runtime-kit/README.md)
+for platform motion, checkpoints, collection and standalone games.
+
+## Migration
+
+- [0.0.8 migration](docs/guide/chapters/11-migration.md)
+- [Earlier import and Physics changes](docs/guide/chapters/11-migration-0.0.5.md)
+
+### Restored Core Behaviors
+
+The [restoration map](docs/migrations/restored-behaviors.md) links earlier
+exports to current Kits, adapters and verification cases.
+
+### 0.0.8 candidate
+
+See the [release scope](RELEASE_0.0.8.md) and [Physics and Render examples](docs/guide/engine-reference.md#008-candidate)
+for the capabilities and limits of the package baseline.
+
+## Validation
+
+Run `npm run guide:examples` for the basic engine, placement and composition
+checks. A missing `three` import in the preview usually means the checkout
+lacks development dependencies. Reinstall with the setup command above.
+For a missing Kit operation, compare the [operation catalog](docs/generated/NEXUS-OPERATIONS.json)
+with `engine.n.sequence.discoverOperations()` in the running host.
+
+Before changing Core, read [Kit Ownership](docs/KIT-OWNERSHIP.md),
+[AGENTS.md](AGENTS.md) and [Engine-backed development](.agent/development.md).
+For release work, use [Current Architecture](docs/CURRENT-ARCHITECTURE.md),
+[Operations](docs/OPERATIONS.md) and the [validation commands](docs/guide/engine-reference.md#validation).
+
+## Project Status
+
+The ESM package declares Node.js 18 or later. The API remains a release
+candidate. Local checks carry no publication, deployment or device claim.
+See [changelog](CHANGELOG.md), [security](SECURITY.md) and [MIT license](LICENSE).
