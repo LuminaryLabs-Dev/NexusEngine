@@ -1,8 +1,8 @@
 {
   "schema": "nexusengine.guide-book-state/1",
   "version": "0.0.8",
-  "registryHash": "cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51",
-  "contentHash": "sha256:f1f616b9dd6ed933504c9e002a89f4dd661a2f91fcccb939db7b6b6fcce60433",
+  "registryHash": "25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c",
+  "contentHash": "sha256:aea8d74f15119c25500c7a0e6c48639b5a4c5fd7333e166a7952ddb1d19315e1",
   "chapters": [
     {
       "id": "start-here",
@@ -10,7 +10,7 @@
       "source": "docs/guide/chapters/01-start-here.md",
       "googleDocTab": "01 Start Here",
       "generated": false,
-      "contentHash": "sha256:0f5522593b20fda839ed7e2abf92b745c2b6bda5a79b37338c6c09bd330aa7ee"
+      "contentHash": "sha256:c3aabd0585e910541d3b2f2e7e37743bf06d0eb74f3240661f17c77240f0c54f"
     },
     {
       "id": "mental-model",
@@ -34,7 +34,7 @@
       "source": "docs/guide/chapters/04-domains-and-atoms.md",
       "googleDocTab": "04 Domains And Atoms",
       "generated": false,
-      "contentHash": "sha256:89c6435de6cef391737f5e8b6d4590e2a49736831bc0c2843022a4cd276b58cc"
+      "contentHash": "sha256:900bf7636f04e695c1ac818bbc90efa8bd017f8ab186c4217f3bafd3eee71d92"
     },
     {
       "id": "authoring",
@@ -58,7 +58,7 @@
       "source": "docs/guide/chapters/06-composition-and-recipes.md",
       "googleDocTab": "06 Composition",
       "generated": false,
-      "contentHash": "sha256:93f304a9397ee098add30442aa48e15a57ed4ccc8de2b4130324a95136bdae49"
+      "contentHash": "sha256:f1a083d5fb212af53c7b165382aca64dbb5a86183e37b7181406d270feaa53d1"
     },
     {
       "id": "mcp",
@@ -102,11 +102,11 @@
     },
     {
       "id": "migration",
-      "title": "Migrating To 0.0.5",
-      "source": "docs/guide/chapters/11-migration-0.0.5.md",
+      "title": "Migrating to 0.0.8",
+      "source": "docs/guide/chapters/11-migration.md",
       "googleDocTab": "11 Migration",
       "generated": false,
-      "contentHash": "sha256:719228c874d69ed6c3247249d3f9fb3c93dd28c2d5d84d6153861112212dce60"
+      "contentHash": "sha256:b4fd9aabee1a1c297782406b82d68e04488c4e747605257b38389a27bac1eaa2"
     },
     {
       "id": "protokit-extraction",
@@ -130,7 +130,7 @@
       "source": "docs/guide/generated/domain-index.md",
       "googleDocTab": "A Domain Index",
       "generated": true,
-      "contentHash": "sha256:9bf4655ae819af24bc5b623aeb8f126d05cc6567443b7e2211d52d07864da94e"
+      "contentHash": "sha256:cc0326f8e125f3b002579cfff88a3f8aa276470de7a9729aa5ad30642485e432"
     },
     {
       "id": "dependency-table",
@@ -138,7 +138,7 @@
       "source": "docs/guide/generated/dependency-table.md",
       "googleDocTab": "B Dependencies",
       "generated": true,
-      "contentHash": "sha256:369fd059881544210c24a6e1b10c6c3d86cf248c42a347644a6589196e0f1fd9"
+      "contentHash": "sha256:5dc77f0ef79d3ca14781702c7381d454597ce1ffed767682c8f78ed7b0566376"
     },
     {
       "id": "api-reference",
@@ -146,7 +146,7 @@
       "source": "docs/generated/API-REFERENCE.md",
       "googleDocTab": "C API Reference",
       "generated": true,
-      "contentHash": "sha256:39d3599ff827b0f5e68ada2afb0d6db19cbf48022466514969f54996f657c526"
+      "contentHash": "sha256:e319fa50d2f9c7d19f490c40fd0464b855f0e8658504d2956e8490b6fd819784"
     },
     {
       "id": "ownership-ledger",
@@ -154,7 +154,7 @@
       "source": "docs/KIT-OWNERSHIP.md",
       "googleDocTab": "D Ownership",
       "generated": true,
-      "contentHash": "sha256:c9e839e49b9a9cddd14014ce7246e37850144e06be8182f2dfef4094f50f09d8"
+      "contentHash": "sha256:fccdee5dbaa57cbfa1c64d566ac30ffae083686fd75a189b4bcd6621a1a42844"
     },
     {
       "id": "restored-behavior-migration",

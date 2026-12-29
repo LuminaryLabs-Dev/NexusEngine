@@ -1,4 +1,5 @@
 import { emitFunctions, symbolFor } from "./functions.js";
+import {NEXUS_ENGINE_VERSION} from "../../../../../release.js";
 import {nativeLibraryManifest} from './native-library-manifest.js';
 import {lowerApplication,lowerApplicationBundle} from "./application.js";
 import {nativeValueRuntime} from "./native-values.js";
@@ -123,7 +124,7 @@ export function createRustLoweringService() {
     const sourceRoot = path.join(stage, "generated-runtime", "src");
     await mkdir(sourceRoot, { recursive: true });
     const libraries=nativeLibraryManifest(dependencies,result.nativeLibraries);
-    await writeGenerated(path.join(stage, "generated-runtime", "Cargo.toml"), `[package]\nname = "nexus_generated_runtime"\nversion = "0.0.4"\nedition = "2021"\n\n[lib]\ncrate-type = ${JSON.stringify(crateTypes)}\npath = "src/lib.rs"\n\n[workspace]\n${libraries.manifest}`);
+    await writeGenerated(path.join(stage, "generated-runtime", "Cargo.toml"), `[package]\nname = "nexus_generated_runtime"\nversion = "${NEXUS_ENGINE_VERSION}"\nedition = "2021"\n\n[lib]\ncrate-type = ${JSON.stringify(crateTypes)}\npath = "src/lib.rs"\n\n[workspace]\n${libraries.manifest}`);
     await writeGenerated(path.join(stage, "generated-runtime", "Cargo.lock"),libraries.lock);
     if(dependencies.length)await writeGenerated(path.join(stage,'generated-runtime','native-sources.json'),JSON.stringify(dependencies,null,2)+'\n');
     const extra=options?.xr ? (await readFile(new URL("./values.rs",import.meta.url),"utf8"))+"\n"+options.native+"\n"+options.xr+"\n" : "";

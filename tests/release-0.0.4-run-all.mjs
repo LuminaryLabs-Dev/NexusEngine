@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { NEXUS_ENGINE_VERSION } from "../src/release.js";
 
 const tests = [
   ["scripts/generate-core-catalog.mjs", "--check"],
@@ -46,4 +47,4 @@ for (const test of tests) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
-console.log(`Passed ${tests.length} NexusEngine 0.0.8 candidate regression tests.`);
+console.log(`Passed ${tests.length} NexusEngine ${NEXUS_ENGINE_VERSION} candidate regression tests.`);

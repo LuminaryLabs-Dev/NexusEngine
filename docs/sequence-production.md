@@ -300,9 +300,10 @@ as deterministic operations.
 ## Regression scope
 
 On a clean candidate run
-`npm run qualify:regression -- --version 0.0.7 --out /absolute/path/to/new-report`.
-The version policy pins the implementation before migration. Compare public paths,
-service owners, all document operations and migrated content with that source.
+`npm run qualify:regression -- --version 0.0.8 --out /absolute/path/to/new-report`.
+The [0.0.8 policy](../.agent/versions/0.0.8/qualification-policy.json) pins the
+previous version as the comparison baseline. Compare public paths, service owners,
+document operations and migrated content with that source.
 See [local qualification](LOCAL-VALIDATION.md) for the separate release review.
 
 ## Integrated references
@@ -332,7 +333,7 @@ restart or Escape to cancel. Crossing also accepts terminal input through
   kind to installed kits. The particle result signals successful launch.
   Playback advances on the host's fixed simulation ticks.
 
-## Native composition in 0.0.7
+## Native composition in 0.0.8
 
 Start with a single scene and a local `definitions` array. Move a definition to a
 separate file when it needs an independent version or a second consumer. A

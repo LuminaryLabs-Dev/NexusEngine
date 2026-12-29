@@ -33,6 +33,11 @@ The modular source for the guide is `guide/book.json` plus
 
 ## Migration
 
+- [Migrating to 0.0.8](guide/chapters/11-migration.md)
+- [0.0.8 release scope](../RELEASE_0.0.8.md)
+
+### Historical migration references
+
 - [0.0.5 Render Contract Foundation](migrations/0.0.5-render-contracts.md)
 - [0.0.5 Render Lifecycle](migrations/0.0.5-render-lifecycle.md)
 - [0.0.5 Render Device](migrations/0.0.5-render-device.md)

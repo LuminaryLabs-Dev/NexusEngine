@@ -8,9 +8,9 @@ remain responsible for the behavior and privileges they add.
 
 ## Supported Versions
 
-Repository metadata identifies version `0.0.5` as a stable candidate. This
-repository does not currently define a supported-version matrix, backport
-policy, or security-support window.
+The [package metadata](package.json) and [runtime](src/release.js) identify
+`0.0.8` as a release candidate. The repository defines no support window,
+backport policy or supported-version matrix.
 
 Include the affected package version, commit, and public import path in a
 report when available.

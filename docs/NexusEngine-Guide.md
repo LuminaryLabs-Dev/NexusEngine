@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.8`<br>
-Core registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51`<br>
-Guide content SHA-256: `f1f616b9dd6ed933504c9e002a89f4dd661a2f91fcccb939db7b6b6fcce60433`
+Core registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`<br>
+Guide content SHA-256: `aea8d74f15119c25500c7a0e6c48639b5a4c5fd7333e166a7952ddb1d19315e1`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -22,7 +22,7 @@ This combined file is generated from `docs/guide/book.json` and modular Markdown
 10. [Hosts, Providers, And Adapters](#integration-boundaries)
 11. [Build Projects And Targets](#build-domain)
 12. [Testing And Proof](#testing)
-13. [Migrating To 0.0.5](#migration)
+13. [Migrating to 0.0.8](#migration)
 14. [ProtoKit Extraction](#protokit-extraction)
 15. [Release And Operating Model](#release-operation)
 16. [Generated Domain Index](#domain-index)
@@ -56,7 +56,7 @@ Hosts and adapters           platform and vendor implementations
 - Kit authors who need to choose an owner and dependency contract.
 - Host authors who connect browsers, renderers, storage, networks, or SDKs.
 - Agents that inspect and plan compositions through MCP.
-- Maintainers migrating code to the `0.0.5` semantic Domain model.
+- Maintainers moving existing projects to NexusEngine `0.0.8`.
 
 ## Reading Paths
 
@@ -66,7 +66,7 @@ Hosts and adapters           platform and vendor implementations
 
 **Use an agent:** read Composition And Recipes, then MCP Agent Workflow.
 
-**Maintain Core:** read State, Lifecycle, And Idempotence, Testing And Proof, and Migrating To 0.0.5.
+**Maintain Core:** read State, Lifecycle, And Idempotence, Testing And Proof, and Migrating to 0.0.8.
 
 ## The Non-Negotiable Boundary
 
@@ -233,12 +233,11 @@ objects, then normalize accepted records into deterministic key order. The
 contract package does not claim body ownership, collision detection, solving,
 or provider execution; those capabilities promote only with their own proof.
 
-The existing `n:simulation:physics` surface remains separate during the staged
-`0.0.5` implementation. Its eventual cutover is not implied by the presence of
-the new contract package.
+In `0.0.8`, `n:simulation:physics` provides the simulation bindings for
+physics providers and articulated motion. Install the `n:physics` capabilities
+needed by the scene independently.
 
-`n:physics:lifecycle` is the next canonical subdomain. It separates six reasons
-to change:
+`n:physics:lifecycle` divides its work among six kits.
 
 - Installation owns aggregate phase and provider identity.
 - Startup owns readiness requests and provider receipts.
@@ -932,7 +931,7 @@ economies, objectives, or tuning. Applications provide that data themselves.
 
 Apply requires the exact reviewed plan ID and explicit authorization. The controller resolves the same metadata, rejects drift, applies through the host, persists a receipt, and returns the original receipt on replay.
 
-## Named inputs in 0.0.7
+## Named inputs
 
 A document and a JavaScript definition use the same Sequence compiler. Inspect
 `engine.n.sequence.discoverOperations()` for required ports, optional ports and
@@ -1488,92 +1487,51 @@ Regenerate all derived files, run drift checks, execute guide examples, resolve 
 
 <a id="migration"></a>
 
-# Migrating To 0.0.5
+# Migrating to 0.0.8
 
-The package and runtime report the 0.0.5 development version. Existing data formats and independent Kit versions remain unchanged.
-
-## Import Strategy
-
-Keep root imports for bootstrap and runtime contracts. Import Domain factories and atoms from generated semantic subpaths.
+Check the package and runtime versions before moving a project. A kit, provider
+or saved data format can keep its own version across engine upgrades.
 
 ```js
-import { createEngine } from "nexusengine";
-import { createMotionKit } from "nexusengine/domains/simulation/motion";
-import { createPhysicsKit } from "nexusengine/domains/simulation/physics";
+import { NEXUS_ENGINE_VERSION } from "nexusengine";
+
+console.log(NEXUS_ENGINE_VERSION); // 0.0.8
 ```
 
-Do not use `n:core-*`, `nexusengine/core-kits/*`, or private source paths.
+## Bring forward an existing project
 
-## Runtime Paths
+1. Keep the previous package, lockfile and saved data for rollback. Install
+   the exact 0.0.8 package in an isolated copy of the project.
+2. Resolve imports through the package exports. The Domain Index lists
+   the current owners. The Restored Behavior Migration appendix maps
+   older imports to their replacements.
+3. Keep working 0.0.7 JavaScript and Sequence definitions. For a portable
+   project, point `nexusengineBuild.document` in the project package.json
+   to the entry `.nexus` file. Include linked documents and assets.
+4. Check the Build plan for the selected target. Inspect which calculations
+   use native code, which need a provider and which use JavaScript.
+5. Compare observable results with the previous version. Exercise loading,
+   input, recording, replay and recovery before changing the live dependency.
 
-Use semantic paths such as `n:object`, `n:runtime:transaction`, and `n:material`. Immediate parent relationships are validated by manifests.
+## Sequence and factories
 
-## Removed Implementations
+Use `engine.n.sequence.lint` to check a definition and `prepare` to reuse it.
+A factory runs the same definition with `{ record: true }`. Keep its receipt,
+inputs and locked dependencies together. Use `reproduce` to check replay.
+When a project calls a kit directly, it can continue to do so without Sequence.
 
-Concrete hosts, renderers, shaders, platform storage, model mocks, speech
-engines, authored sky presets, genre rules, and complete games moved outside
-Core or became caller-owned data. Universal behavior from 26 removed modules is
-restored through 27 corrected semantic atoms. The Restored Behavior Migration
-appendix lists every old export, configuration change, snapshot change, event
-change, optional adapter, and proof.
+## Physics imports
 
-## Physics Name Collision
+The historical world physics helper and the simulation provider API share a
+name. Use `createWorldContactKit` and `createSoftRespawnKit` for the old
+world contact and respawn behavior. Use `createPhysicsKit` from
+`nexusengine/domains/simulation/physics` for the simulation contract.
 
-The historical `createPhysicsKit` from `src/world-physics-kit.js` and the
-current provider-neutral `createPhysicsKit` do not provide the same behavior.
-Migrate the historical behavior to `createWorldContactKit` plus
-`createSoftRespawnKit`. Use the current factory only for Physics contracts and
-providers. There is no alias or legacy snapshot coercion between them.
-
-## Consumer Migration Order
-
-1. Replace old imports with generated semantic package subpaths.
-2. Replace old runtime paths with semantic paths.
-3. Install explicit atoms that were formerly implicit defaults.
-4. Move platform implementations into the host or an external Kit.
-5. Replace compatibility aliases with the owning Domain API.
-6. Run from a packed Engine artifact in a clean directory.
-
-Consumer changes are intentionally separate from the Engine-local restoration
-wave. A migration row marked `outside-restoration-wave` does not mean the Core
-replacement is missing; it means the consumer has not yet been changed.
-
-## Changelog Contract
-
-The changelog and migration map explain replacements. They are not compatibility code. A removed symbol stays removed.
-
-## Physics queries on the 0.0.5 development branch
-
-Replace scene-specific hit tests with the public Physics APIs below.
-Install Contracts, Body, Shape, Material, Collider and Detection first.
-Append the Kits from `createPhysicsQueriesDomain()` or import one factory
-from its path under `nexusengine/domains/physics/queries/`. Resolve provider
-colliders to an array of unique string IDs, shapes and world poses before
-calling `engine.n[apiName].query(scene, request)`. Queries are stateless.
-Discard old hit caches when restoring a scene and query the new poses.
-
-| Import suffix | API | Request | Result |
-|---|---|---|---|
-| raycast | physicsRaycast | origin, direction, maxDistance | First hit or null |
-| multi-raycast | physicsMultiRaycast | Same as raycast | All hits |
-| shapecast | physicsShapecast | Ray and sphere shape | First center hit or null |
-| sweep-query | physicsSweepQuery | origin, end, sphere shape | First center hit or null |
-| overlap-query | physicsOverlapQuery | shape, pose | IDs with Detection witnesses |
-| point-query | physicsPointQuery | point | Containing solids |
-| closest-point-query | physicsClosestPointQuery | point | Closest hit or null |
-| distance-query | physicsDistanceQuery | point | Minimum distance or null |
-| visibility-query | physicsVisibilityQuery | origin, end | True for clear segment |
-| ground-query | physicsGroundQuery | origin, maxDistance | First hit down Y or null |
-| query-filter | physicsQueryFilter | mask, exclude, includeSensors | Eligible colliders |
-
-Pass filter fields under `request.filter` except for the filter itself.
-Disabled colliders and sensors are excluded by default. Hits sort by
-distance then ID. Overlaps and filtered colliders sort by ID. Distances
-inside solids are zero. Give spheres a positive radius, boxes positive
-halfExtents and capsules a positive radius and halfHeight along local Y
-excluding caps. Capsule contact depth describes a witness, not a solver
-correction. Invalid shapes throw. For MCP discovery use `kits_list` with
-domainId `physics-queries-domain`, then `kit_explain` with the Kit ID.
+For physics queries, install the required physics kits and
+`createPhysicsQueriesDomain()`. Supply current scene shapes and poses when
+querying after a restore. The historical guide at
+`docs/guide/chapters/11-migration-0.0.5.md` preserves the original import
+mapping and the query table for projects upgrading from earlier versions.
 
 ---
 
@@ -1666,7 +1624,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51`
+Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1926,7 +1884,7 @@ Registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416c
 
 # Core Dependency Table
 
-Registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51`
+Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -2190,7 +2148,7 @@ Registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416c
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51`
+Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
 
 ## Domains
 
@@ -3109,7 +3067,7 @@ Registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416c
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51`
+Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
 
 - Source modules: 2179
 - Manifest-proven public atoms: 648

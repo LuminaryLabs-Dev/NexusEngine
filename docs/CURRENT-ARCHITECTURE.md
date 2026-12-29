@@ -112,18 +112,18 @@ through MCP resources.
 
 ## Physics first-slice extension
 
-The current main-only development milestone is described in
-[Physics First Slice](PHYSICS-FIRST-SLICE.md). Existing Body and Step owners now
-accept bounded streaming commits; Runtime supplies optional synchronous tick
+[Physics First Slice](PHYSICS-FIRST-SLICE.md) describes the original integration.
+In 0.0.8, the Body and Step owners accept bounded streaming commits.
+Runtime supplies optional synchronous tick
 checkpoints and idle clock snapshots. An external Simulation participant owns
 provider synchronization and translates outputs through public Core APIs.
 Concrete Rapier and Three implementations remain in NexusEngine-Kits. This
 does not promote the entire remaining Physics/Render inventory to complete.
 
-## Physics 0.0.5 Foundation
+## Physics foundation
 
-`n:physics` is the canonical Physics identity under active `0.0.5`
-development. `n:physics:contracts` owns the provider, state, command, event,
+`n:physics` owns the Physics domain.
+`n:physics:contracts` owns the provider, state, command, event,
 and query schemas. `n:physics:lifecycle` owns installation phase, startup
 readiness, step sequencing, shutdown, composed reset, and portable lifecycle
 snapshots. `n:physics:material` owns physical material identity, friction,
@@ -137,9 +137,8 @@ The lifecycle is six atomic Kits connected only through public capability
 tokens. Installation is the sole aggregate phase owner. Startup and shutdown
 accept provider receipts; Step emits requests and records frames; Reset and
 Snapshot coordinate public APIs with rollback. Strict normalization keeps all
-records deterministic and JSON-portable. `n:simulation:physics` remains
-present until later packages prove and perform the execution and consumer
-cutover.
+records deterministic and JSON-portable. `n:simulation:physics` provides
+separate simulation bindings and articulated motion integration.
 
 The Material subdomain contains five pure specialist APIs and one exact-once
 registry. Friction supports isotropic and anisotropic descriptors. Restitution
@@ -158,11 +157,10 @@ routes. Physics time scale transforms an explicit delta but owns no clock or
 scheduler. Simulation regions select physical activation behavior and do not
 replace semantic `n:world` regions.
 
-## Render 0.0.5 Foundation
+## Render foundation
 
-`n:render` is the canonical render-execution identity under active `0.0.5`
-development. `n:render:contracts` owns seven independent atoms: Domain and
-provider contracts plus resource, frame, resolved-pass, shader-interface, and
+`n:render` owns render execution. `n:render:contracts` defines the domain and
+provider contracts plus the resource, frame, resolved-pass, shader-interface and
 event schemas. Every exchanged record is strict, finite, deterministic, and
 JSON-portable. Backend handles, executable provider objects, and compiled GPU
 state cannot enter snapshots or transport records.

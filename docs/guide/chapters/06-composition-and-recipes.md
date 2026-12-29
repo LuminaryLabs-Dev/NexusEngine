@@ -56,7 +56,7 @@ economies, objectives, or tuning. Applications provide that data themselves.
 
 Apply requires the exact reviewed plan ID and explicit authorization. The controller resolves the same metadata, rejects drift, applies through the host, persists a receipt, and returns the original receipt on replay.
 
-## Named inputs in 0.0.7
+## Named inputs
 
 A document and a JavaScript definition use the same Sequence compiler. Inspect
 `engine.n.sequence.discoverOperations()` for required ports, optional ports and

@@ -79,8 +79,8 @@
     },
     {
       "id": "migration",
-      "title": "Migrating To 0.0.5",
-      "source": "docs/guide/chapters/11-migration-0.0.5.md",
+      "title": "Migrating to 0.0.8",
+      "source": "docs/guide/chapters/11-migration.md",
       "googleDocTab": "11 Migration"
     },
     {

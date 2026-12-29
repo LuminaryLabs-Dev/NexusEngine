@@ -77837,7 +77837,7 @@
     "./domains/xr/rig": "./src/core-domains/xr/kits/xr-rig-kit/index.js",
     "./domains/xr/webxr-hand-adapter-dsk": "./src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js"
   },
-  "registryHash": "cc890a1bb64916bd74b89dcf730506793741776f254225c0f6a8d1091416cd51",
+  "registryHash": "25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -79410,7 +79410,7 @@
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-library-manifest.js",
-      "sha256": "bf6731c823992c90cdae1dee8dd9e5ea4bf92068c2137dad1b03295953052ac0"
+      "sha256": "69a9a67c2f1031c8362a58fca6df8fe0fdab717a77bb97420177b3c7e919ee61"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-map-set.js",
@@ -79454,7 +79454,7 @@
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/services.js",
-      "sha256": "4e234fba634417d863711ff2ab79404c229a818fea1b8f5cac38f18a19fe5443"
+      "sha256": "9b4b647fa218bf22d9248aa5bccff29ab8a3a06fd691eaaa994e6915515f0acd"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/sources.json",
@@ -79838,7 +79838,7 @@
     },
     {
       "path": "src/core-domains/build/target/android-package.js",
-      "sha256": "94355c7ddf4321123b17195af75272985aadc2c8b9859cfdc4b1de55826ea9d1"
+      "sha256": "83dfa1faa17fc780d5f87458cf87ce0702c5bd7a2d7dc56cc70147927cf1f15b"
     },
     {
       "path": "src/core-domains/build/target/android-xr/index.js",

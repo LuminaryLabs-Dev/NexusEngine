@@ -14,7 +14,7 @@ targets, artifacts, and proof without entering the application runtime graph.
 
 ## Physics queries
 
-The [query migration table](docs/guide/chapters/11-migration-0.0.5.md#physics-queries-on-the-005-development-branch)
+The [historical query migration table](docs/guide/chapters/11-migration-0.0.5.md#physics-queries-on-the-005-development-branch)
 lists the eleven public imports, request fields, filtering rules and MCP
 discovery route. Run `node tests/core-domains/core-physics-queries.mjs`
 to verify the local or installed public APIs.
@@ -298,8 +298,9 @@ applied runtime continues when MCP disconnects.
 
 ## Migration
 
-See the [current migration guide](docs/guide/chapters/11-migration-0.0.5.md)
-and [restored behavior reference](docs/migrations/restored-behaviors.md).
+Use the [0.0.8 migration guide](docs/guide/chapters/11-migration.md) and
+[restored behavior reference](docs/migrations/restored-behaviors.md).
+The [0.0.5 migration guide](docs/guide/chapters/11-migration-0.0.5.md) records the earlier import and physics changes.
 
 ## Validation
 

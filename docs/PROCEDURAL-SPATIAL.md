@@ -1,6 +1,6 @@
-# Procedural Spatial expressions in 0.0.5
+# Procedural Spatial expressions in 0.0.8
 
-A versioned expression describes a mathematical function of a point. Its consumer chooses whether the scalar means elevation, light or another quantity. Spatial owns the numerical definition. The simulation adapters consume that definition through the Compute, World, Physics, Material and Factory contracts. Shader language providers live in the optional Graphics Language Kit.
+A versioned expression describes a mathematical function of a point. Its consumer chooses whether the scalar means elevation, light or another quantity. Spatial owns the numerical definition. The simulation adapters use the same definition with Compute, World, Physics and Material. The spatial factory records and replays it through Sequence. Shader language providers live in the optional Graphics Language Kit.
 
 ## Start with one expression
 
@@ -30,7 +30,7 @@ const record = await factory.manufacture(48271, { definition: e.descriptor });
 await spatialFactory("example-build-1").replay(record);
 ```
 
-For production receipts pass a fixed engine revision or verified source digest instead of the example build ID. Keep the complete returned record. The Factory receipt alone contains the input and output digest. The record also retains the definition, operation versions, dependencies, sampled values and evaluation profile. Both the producer lock and a fresh evaluation are checked on replay.
+For production receipts pass a fixed engine revision or verified source digest instead of the example build ID. Keep the complete returned record. The Sequence receipt identifies the run and its locked dependencies. The record also retains the definition, sampled values and evaluation profile. Replay checks the dependencies and compares the new record with the original.
 
 ## Compatibility and ownership
 

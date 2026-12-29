@@ -47,12 +47,11 @@ objects, then normalize accepted records into deterministic key order. The
 contract package does not claim body ownership, collision detection, solving,
 or provider execution; those capabilities promote only with their own proof.
 
-The existing `n:simulation:physics` surface remains separate during the staged
-`0.0.5` implementation. Its eventual cutover is not implied by the presence of
-the new contract package.
+In `0.0.8`, `n:simulation:physics` provides the simulation bindings for
+physics providers and articulated motion. Install the `n:physics` capabilities
+needed by the scene independently.
 
-`n:physics:lifecycle` is the next canonical subdomain. It separates six reasons
-to change:
+`n:physics:lifecycle` divides its work among six kits.
 
 - Installation owns aggregate phase and provider identity.
 - Startup owns readiness requests and provider receipts.

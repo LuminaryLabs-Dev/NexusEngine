@@ -1,9 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { NEXUS_ENGINE_VERSION } from '../../../release.js';
 
 const DEFAULT_APP = Object.freeze({
   applicationId:'dev.luminarylabs.nexusengine.showcase',
-  label:'NexusEngine 0.0.4 Showcase',versionCode:4,versionName:'0.0.4',
+  label:`NexusEngine ${NEXUS_ENGINE_VERSION} Showcase`,
+  versionCode:8,versionName:NEXUS_ENGINE_VERSION,
   minSdk:29,targetSdk:35,compileSdk:35
 });
 

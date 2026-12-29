@@ -4,7 +4,7 @@
 
 - Repository: `LuminaryLabs-Dev/NexusEngine`
 - Package: `nexusengine`
-- Package metadata version: `0.0.5`
+- Package metadata version: `0.0.8`
 - Runtime: ESM, Node.js 18 or later
 - Default branch: `main`
 - Visibility: public
@@ -43,8 +43,7 @@ install the Domain, register its own provider, and connect a transport.
 ## Public Interfaces
 
 - Root and subpath package exports declared in `package.json`
-- `createEngine()`, ECS primitives, surfaces, sequence runtimes, and Kit
-  contracts
+- `createEngine()`, ECS primitives, surfaces, the optional Sequence API and Kit contracts
 - Domain factories and domain-owned subpaths
 - `nexusengine` CLI for Build inspect, plan, and approval-gated execution
 - Engine Agent task/session APIs and optional production host/MCP/CLI provide development continuity; NexusEngine-Editor is an optional consumer

@@ -1,6 +1,8 @@
+import {NEXUS_ENGINE_VERSION} from "../../src/release.js";
 import {spatial as s} from "../../src/core-domains/spatial/expression.js";
 import {volcanicIsland,moltenCrystal} from "../../kits/simulation/spatial/environment.js";
 import {crystalSurface} from "../../kits/render/graphics-language-kit/spatial/material.js";
+document.querySelector("#engine-version").textContent = NEXUS_ENGINE_VERSION;
 const output = document.querySelector("output");
 const canvas = document.querySelector("canvas"), ctx = canvas.getContext("2d");
 const seed = 48271;
