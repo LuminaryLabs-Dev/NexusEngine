@@ -149,15 +149,30 @@ try {
       const host=document.createElement('div');
       host.style.cssText='position:absolute;width:320px;height:160px';
       document.body.append(host);
-      const view=createView(host,undefined,{backgroundColor:[.25,0,1],quality:{effects:false,shadows:false,adaptive:false}});
+      const view=createView(host,undefined,{backgroundColor:[.25,0,1],camera:{view:[0,0,1]},
+        material:{baseColor:[1,.06,.03,.2]},quality:{effects:false,shadows:false,adaptive:false}});
       try{
         const worldMatrix=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
-        view.load({assembly:{nodes:[{id:'a',visible:true,included:true,worldMatrix}]},materials:[],meshes:[]});
-        view.environment(false);
         const wait=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-        await wait();
-        const gl=host.querySelector('canvas').getContext('webgl2'),pixel=new Uint8Array(4);
-        gl.readPixels(1,1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+        const gl=host.querySelector('canvas').getContext('webgl2');
+        const read=(x,y)=>{
+          const pixel=new Uint8Array(4);
+          gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+          return Array.from(pixel);
+        };
+        const draw=async pbr=>{
+          view.load({assembly:{nodes:[{id:'a',visible:true,included:true,worldMatrix,meshId:'tri',materials:['paint']}]},
+            meshes:[{id:'tri',positions:[-1,-1,0,1,-1,0,0,1,0]}],materials:[{id:'paint',pbr}]});
+          await wait();
+          return read(gl.drawingBufferWidth/2,gl.drawingBufferHeight/2);
+        };
+        view.environment(false);
+        const pixel=await draw({alphaMode:'MASK',alphaCutoff:.5});
+        const corner=read(1,1);
+        const zero=await draw({alphaMode:'MASK',baseColor:[1,0,0,0]});
+        const edge=await draw({alphaMode:'MASK',alphaCutoff:.2});
+        const blend=await draw({alphaMode:'BLEND'});
+        const opaque=await draw({alphaMode:'OPAQUE'});
         const before=view.camera.position.length();
         host.style.width='80px';
         await wait();
@@ -165,9 +180,15 @@ try {
         view.camera.position.set(1,2,3);
         host.style.width='320px';
         await wait();
-        return {before,portrait,position:view.camera.position.toArray(),pixel:Array.from(pixel)};
+        return {before,portrait,position:view.camera.position.toArray(),pixel,corner,zero,edge,blend,opaque};
       }finally{view.dispose();host.remove();}
     });
+    assert.deepEqual(framing.pixel,framing.corner);
+    assert.deepEqual(framing.zero,framing.corner);
+    assert.deepEqual(framing.edge,framing.opaque);
+    assert.notDeepEqual(framing.opaque,framing.corner);
+    assert.notDeepEqual(framing.blend,framing.opaque);
+    assert.notDeepEqual(framing.blend,framing.corner);
     assert(framing.portrait>framing.before);
     assert.deepEqual(framing.position,[1,2,3]);
     assert(Math.abs(framing.pixel[0]-137)<=1 && framing.pixel[1]===0 && framing.pixel[2]===255);

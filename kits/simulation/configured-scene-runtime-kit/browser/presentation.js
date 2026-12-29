@@ -266,10 +266,15 @@ export function surfaceLibrary(settings,images={}) {
     const key=JSON.stringify([authored,patch,colors]);
     if(surfaces.has(key))return surfaces.get(key);
     const m=resolveAuthoringSurface(settings.material,authored,patch);
+    const masked=m.alphaMode==="MASK",alpha=m.baseColor[3];
+    // Both the color and shadow passes use alphaTest. Fold the base alpha
+    // into its threshold so a sample survives when sample * alpha >= cutoff.
     const params={color:rgb(m.baseColor),metalness:m.metallic,roughness:m.roughness,
       emissive:rgb(m.emissive),vertexColors:colors,side:m.doubleSided?T.DoubleSide:T.FrontSide,
-      transparent:m.alphaMode==="BLEND",opacity:m.alphaMode==="BLEND"?m.baseColor[3]:1,
-      alphaTest:m.alphaMode==="MASK"?m.alphaCutoff:0,normalScale:new T.Vector2(m.normalScale,m.normalScale),
+      transparent:m.alphaMode==="BLEND",opacity:m.alphaMode==="BLEND"?alpha:1,
+      visible:!masked || alpha>=m.alphaCutoff,
+      alphaTest:masked && alpha>0 ? Math.min(1,m.alphaCutoff/alpha) : 0,
+      normalScale:new T.Vector2(m.normalScale,m.normalScale),
       aoMapIntensity:m.occlusionStrength};
     for(const [slot,ref] of Object.entries(m.textures)){
       const map=texture(ref,slot==="baseColor"||slot==="emissive");
