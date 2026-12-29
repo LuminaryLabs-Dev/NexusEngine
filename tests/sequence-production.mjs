@@ -915,6 +915,30 @@ test("a requested compute provider runs during unmounted particle sampling",asyn
   assert.equal(dispatched,1);
 });
 
+test("scene appearance inherits independent settings without editing a shared template",async()=>{
+  const doc=JSON.parse(reference("EclipseDial"));
+  const presentation={id:doc.id,version:doc.version,playback:{
+    quality:{shadowSize:512,bloom:.3,ambientOcclusion:.5},material:{metallic:.8,roughness:.7},
+    camera:{fov:62,far:700},exposure:1.4,lights:[{kind:"ambient"}]
+  }};
+  const original=structuredClone(presentation);
+  doc.playback={lights:[],exposure:0,fov:45,camera:{distance:8},
+    material:{roughness:0},quality:{bloom:0,shadows:false}};
+  const session=await createEngine().open(doc,{presentation,record:true});
+  try{
+    const {camera,quality,material,lights,exposure}=session.presentation;
+    assert.deepEqual([camera.fov,camera.far,camera.distance],[45,700,8]);
+    assert.deepEqual([quality.shadows,quality.shadowSize,quality.bloom,quality.ambientOcclusion],[false,512,0,.5]);
+    assert.deepEqual([material.metallic,material.roughness],[.8,0]);
+    assert.equal(exposure,0);
+    assert.deepEqual(lights,[]);
+    assert.equal(quality.environment,0);
+    assert.deepEqual((await session.prepared.reproduce(session.receipt)).outputs,session.outputs);
+    assert.deepEqual(presentation,original);
+    assert.equal(doc.playback.quality.shadowSize,undefined);
+  }finally{session.dispose();}
+});
+
 test("native scene exports use installed providers and disclose exclusions",async()=>{
   const live=await createEngine().open(nativeFile("EclipseDial"));
   for(const format of ["glb","fbx"]) {

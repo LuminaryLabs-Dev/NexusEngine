@@ -122,8 +122,56 @@ console.log('Graphics contract:',JSON.stringify(results));
   const {compileGraphicsScene,renderGraphicsViews}=await import('nexusengine/domains/render/graphics-language');
   const document=JSON.parse(await readFile(new URL('../../../../examples/portable/Sandbox.nexus',import.meta.url)));
   const source=document.graphics, scene=compileGraphicsScene(source);
+  const sample={resources:[
+    {id:"plane",kind:"geometry",data:{positions:[-1,-1,0,1,-1,0,0,1,0]}},
+    {id:"paint",kind:"material",data:{shading:"pbr",metallic:.5,roughness:0,tint:[1,.2,.3]}}
+  ],draws:[{id:"triangle",geometryId:"plane",materialId:"paint"}]};
+  const projected=compileGraphicsScene(sample);
+  assert(projected.limitations.includes("shadow maps"));
+  const lit=projected.frame();
+  assert(lit.commands[0].vertices[3]>0);
+  assert(lit.views[0].view[14]<0);
+  const zoom=compileGraphicsScene({...sample,camera:{focal:5}}).frame();
+  assert(zoom.views[0].view[14]<lit.views[0].view[14]);
+  const black=compileGraphicsScene({...sample,quality:{effects:false,shadows:false,antialias:false}},
+    {backgroundColor:"#102030",lights:[],quality:{effects:true},exposure:0});
+  assert.deepEqual(black.limitations,[]);
+  const dark=black.frame();
+  assert.equal(dark.antialias,false);
+  assert.deepEqual(dark.clear,[16,32,48,255]);
+  assert.deepEqual(Array.from(dark.commands[0].vertices.slice(3,6)),[0,0,0]);
+  const ink=structuredClone(sample);
+  ink.resources[1].data={shading:"unlit",tint:[1,0,.5]};
+  assert.deepEqual(Array.from(compileGraphicsScene(ink,{exposure:0}).frame().commands[0].vertices.slice(3,6)),[1,0,.5]);
+  const inherited={material:{baseColor:[.25,0,1,1]}};
+  assert.equal(compileGraphicsScene(ink,inherited).frame().commands[0].vertices[3],1);
+  delete ink.resources[1].data.tint;
+  const tint=compileGraphicsScene(ink,inherited).frame().commands[0].vertices.slice(3,6);
+  assert.deepEqual(Array.from(tint,v=>Math.round(v*255)),[137,0,255]);
+  const fixed=compileGraphicsScene({...ink,camera:source.camera},{camera:{near:1,far:9}});
+  const fixedLens=fixed.frame().views[0];
+  assert.equal(fixedLens.projection[10],-1.25);
+  assert.equal(fixedLens.projection[14],-2.25);
+  const supplied={...fixedLens,projection:lit.views[0].projection};
+  assert.deepEqual(fixed.frame({views:[supplied]}).views[0].projection,supplied.projection);
+  const portable=await createEngine().open({id:'PortableProfile',version:'1',inputs:{},
+    steps:[{id:'home',use:'sequence.read',bind:{source:{value:{origin:1}},path:{value:['origin']}}}],
+    outputs:{origin:'home.value'},
+    graphics:{...ink,exposure:0,quality:{shadows:false},clear:[0,20,10,200]},
+    playback:{exposure:1,quality:{shadowSize:512}}});
+  try{
+    assert.equal(portable.presentation.quality,portable.graphics.profile);
+    assert.equal(portable.presentation.quality.shadows,false);
+    assert.equal(portable.presentation.quality.shadowSize,512);
+    assert.equal(portable.presentation.exposure,0);
+    assert.equal(portable.presentation.background,'#00140a');
+    assert.deepEqual(portable.graphics.frame().clear,[0,20,10,200]);
+  }finally{portable.dispose();}
+  assert.deepEqual(compileGraphicsScene(source,{backgroundColor:"#000000"}).frame({outputs:{position:[0,0,0]}}).clear,source.clear);
+  assert.throws(()=>compileGraphicsScene({...sample,quality:{shadowSize:0}}));
   const open=await createEngine().open(new URL('../../../../examples/portable/Sandbox.nexus',import.meta.url),{mount:false});
   assert.equal(open.frame,undefined);
+  assert.equal(open.presentation,undefined);
   assert.ok(open.graphics.frame({outputs:open.outputs}).count>0);
   open.dispose();
   const outputs={position:{x:0,y:.25,z:-1.6}};

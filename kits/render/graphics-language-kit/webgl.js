@@ -1,3 +1,4 @@
+import { createViewPacing } from './frame-pacing.js';
 // Render the shared world-space stream once per viewport. The XR driver owns
 // the swapchain. Only bind an explicit destination when supplied by the host.
 const vertex=`#version 300 es
@@ -122,21 +123,29 @@ export function createWebGLRenderer(gl) {
 
 export function mountGraphicsView(session,mount=document.body) {
   const canvas=document.createElement('canvas');
-  const renderer=createWebGLRenderer(canvas.getContext('webgl2',{alpha:true,antialias:true}));
+  const {profile}=session.graphics, pacing=createViewPacing(profile);
+  const renderer=createWebGLRenderer(canvas.getContext('webgl2',{alpha:true,antialias:profile.antialias}));
   let lastOptions={};
   function draw(options={}) {
     if(session.disposed)throw Error('Disposed scene');
-    const width=mount.clientWidth||innerWidth,height=mount===document.body?innerHeight:mount.clientHeight||innerHeight;
+    const w=mount.clientWidth||innerWidth,h=mount===document.body?innerHeight:mount.clientHeight||innerHeight;
+    const ratio=options.views||options.width||options.height?1:pacing.ratio(performance.now());
+    const width=options.width??Math.max(1,Math.round(w*ratio));
+    const height=options.height??Math.max(1,Math.round(h*ratio));
+    canvas.style.width=w+'px';canvas.style.height=h+'px';
     if(canvas.width!==width)canvas.width=width;
     if(canvas.height!==height)canvas.height=height;
     if(renderer.render(session.graphics.frame({outputs:session.outputs,width,height,...options})))lastOptions=options;
   }
-  const redraw=()=>draw(lastOptions);
+  const redraw=()=>{pacing.reset();draw(lastOptions);};
   mount.append(canvas);
+  const observer=mount!==document.body && typeof ResizeObserver!=='undefined' ? new ResizeObserver(redraw) : null;
+  observer?.observe(mount);
   addEventListener('resize',redraw);
   canvas.addEventListener('webglcontextrestored',redraw);
   try {draw();} catch(error){dispose();throw error;}
   function dispose() {
+    observer?.disconnect();
     removeEventListener('resize',redraw);
     canvas.removeEventListener('webglcontextrestored',redraw);
     renderer.dispose();canvas.remove();

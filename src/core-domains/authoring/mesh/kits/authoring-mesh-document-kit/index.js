@@ -50,3 +50,5 @@ export function createAuthoringMeshDocumentKit(config = {}) {
     },
   });
 }
+
+export { evaluateAuthoringMesh } from "../../evaluate.js";

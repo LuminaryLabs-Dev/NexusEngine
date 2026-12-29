@@ -62987,7 +62987,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 1132,
+        "offset": 1234,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -62998,7 +62998,7 @@
       "calculations": [
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 937,
+          "offset": 1039,
           "implementation": "sha256:a326a16b346c3b2061653590a8fb712da41a3732d56fd5d6cb3a32d6b08a70af",
           "operations": 3
         }
@@ -63199,7 +63199,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 2183,
+        "offset": 2285,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -63210,31 +63210,31 @@
       "calculations": [
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 2298,
+          "offset": 2400,
           "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
           "operations": 3
         },
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 2318,
+          "offset": 2420,
           "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
           "operations": 3
         },
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 2338,
+          "offset": 2440,
           "implementation": "sha256:4cd29e4ee87b5c3d7bb1df94ec57e1c029646db51077a8a8c3b370365560b172",
           "operations": 3
         },
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 2498,
+          "offset": 2600,
           "implementation": "sha256:41a7cd5852d74309f5010dd579fab74e8b92ba827154b372be4aa95bae12072f",
           "operations": 4
         },
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 1683,
+          "offset": 1785,
           "implementation": "sha256:534aa91481955bfd15cc25f7619965280dacf16c30ec7d1d6812bb8f41cbaeb9",
           "operations": 4
         },
@@ -63246,7 +63246,7 @@
         },
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 937,
+          "offset": 1039,
           "implementation": "sha256:a326a16b346c3b2061653590a8fb712da41a3732d56fd5d6cb3a32d6b08a70af",
           "operations": 3
         }
@@ -63273,7 +63273,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 639,
+        "offset": 704,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js",
           "src/foundation/contract-fields.js"
@@ -63336,7 +63336,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 2277,
+        "offset": 2342,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js"
         ]
@@ -64035,7 +64035,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 4608,
+        "offset": 4710,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -64073,7 +64073,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 1135,
+        "offset": 1200,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js",
           "src/foundation/contract-fields.js"
@@ -64118,7 +64118,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 4914,
+        "offset": 5016,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -64146,7 +64146,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 2558,
+        "offset": 2623,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js"
         ]
@@ -64199,7 +64199,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 1195,
+        "offset": 1260,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js",
           "src/foundation/contract-fields.js"
@@ -64244,7 +64244,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 1795,
+        "offset": 1860,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js"
         ]
@@ -64521,7 +64521,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 1198,
+        "offset": 1300,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -64538,7 +64538,7 @@
         },
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 937,
+          "offset": 1039,
           "implementation": "sha256:a326a16b346c3b2061653590a8fb712da41a3732d56fd5d6cb3a32d6b08a70af",
           "operations": 3
         }
@@ -65160,7 +65160,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 3361,
+        "offset": 3426,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js",
           "src/core-domains/render/pipeline/contract.js",
@@ -65176,7 +65176,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 5289,
+        "offset": 5354,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js",
           "src/core-domains/render/pipeline/contract.js",
@@ -65514,7 +65514,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 2776,
+        "offset": 2878,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -65525,7 +65525,7 @@
       "calculations": [
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 937,
+          "offset": 1039,
           "implementation": "sha256:a326a16b346c3b2061653590a8fb712da41a3732d56fd5d6cb3a32d6b08a70af",
           "operations": 3
         }
@@ -65537,7 +65537,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 3982,
+        "offset": 4084,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -65551,7 +65551,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 3459,
+        "offset": 3561,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -67005,7 +67005,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 3110,
+        "offset": 3175,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js",
           "src/foundation/stable-values.js"
@@ -67020,7 +67020,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 2847,
+        "offset": 2912,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js"
         ]
@@ -67034,7 +67034,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 1768,
+        "offset": 1870,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -67045,7 +67045,7 @@
       "calculations": [
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 1683,
+          "offset": 1785,
           "implementation": "sha256:534aa91481955bfd15cc25f7619965280dacf16c30ec7d1d6812bb8f41cbaeb9",
           "operations": 4
         },
@@ -67057,7 +67057,7 @@
         },
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 937,
+          "offset": 1039,
           "implementation": "sha256:a326a16b346c3b2061653590a8fb712da41a3732d56fd5d6cb3a32d6b08a70af",
           "operations": 3
         }
@@ -67069,7 +67069,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 2658,
+        "offset": 2723,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js"
         ]
@@ -67347,7 +67347,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 2456,
+        "offset": 2521,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js"
         ]
@@ -67543,7 +67543,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 1289,
+        "offset": 1354,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js",
           "src/foundation/contract-fields.js"
@@ -69408,7 +69408,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 4078,
+        "offset": 4180,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -69422,7 +69422,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 4202,
+        "offset": 4304,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -69622,7 +69622,7 @@
       "method": "evaluate",
       "origin": {
         "module": "src/core-domains/render/lighting/lighting.js",
-        "offset": 1841,
+        "offset": 1943,
         "dependencies": [
           "src/core-domains/render/lighting/lighting.js"
         ]
@@ -69633,13 +69633,13 @@
       "calculations": [
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 2162,
+          "offset": 2264,
           "implementation": "sha256:44b6355731a4c9819eb1e1409cbf3de96abd39e888b1fed7353fe881984fb809",
           "operations": 3
         },
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 1683,
+          "offset": 1785,
           "implementation": "sha256:534aa91481955bfd15cc25f7619965280dacf16c30ec7d1d6812bb8f41cbaeb9",
           "operations": 4
         },
@@ -69651,7 +69651,7 @@
         },
         {
           "module": "src/core-domains/render/lighting/lighting.js",
-          "offset": 937,
+          "offset": 1039,
           "implementation": "sha256:a326a16b346c3b2061653590a8fb712da41a3732d56fd5d6cb3a32d6b08a70af",
           "operations": 3
         }
@@ -69692,7 +69692,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 1257,
+        "offset": 1322,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js",
           "src/foundation/contract-fields.js"
@@ -69707,7 +69707,7 @@
       "method": "compile",
       "origin": {
         "module": "src/core-domains/render/pipeline/execution.js",
-        "offset": 1930,
+        "offset": 1995,
         "dependencies": [
           "src/core-domains/render/pipeline/execution.js"
         ]

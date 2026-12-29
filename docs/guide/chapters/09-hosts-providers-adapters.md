@@ -8,6 +8,22 @@ The host owns application lifecycle, package availability, executable resolution
 
 Browser, Node, native, editor, terminal, repository, filesystem, storage, transport, and vendor SDK implementations are outside Core.
 
+## Scene presentation
+
+Render resolves one quality profile per view from the scene's playback settings.
+The project can supply defaults through `open` with a matching `presentation`.
+A document can override the camera's field of view or disable bloom without
+replacing its other settings. Per-node material overrides affect only that node.
+Lighting and Camera provide the default rig and fit. Authoring supplies
+mesh attributes and material slots. Frame pacing can adjust display resolution
+while the simulation keeps its own tick rate.
+
+The configured browser viewer uses shadows, environment reflections and
+screen effects. Portable graphics bake per-face lighting for desktop and
+tracked views. Check `session.graphics.limitations` for unavailable effects.
+The graphics provider owns device targets. See `docs/sequence-production.md`
+for the playback fields and an example.
+
 ## Provider
 
 A provider implements one Domain contract. Examples include physics solving, model inference, speech synthesis, asset retrieval, or capture rendering. Core can own request and result schemas while the provider owns vendor handles, caches, and external effects.

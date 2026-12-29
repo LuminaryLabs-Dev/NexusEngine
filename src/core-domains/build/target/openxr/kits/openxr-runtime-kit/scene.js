@@ -3,11 +3,12 @@ import {compileGraphicsScene} from '../../../../../../../kits/render/graphics-la
 // Bake immutable resources and relative particle samples. Only bounded numbers
 // enter C initializers. No authored identifiers, paths, JS or shaders.
 export function sceneHeader(bundle) {
-  const source=bundle?.manifest.graphics && JSON.parse(bundle.data).document.graphics;
+  const document=bundle?.manifest.graphics && JSON.parse(bundle.data).document;
+  const source=document?.graphics;
   const positions=[...new Set([bundle?.manifest.xr?.position,...(bundle?.manifest.graphics?.positions??[])].filter(Boolean))];
   if(positions.length>128)throw RangeError('Too many XR position bindings');
   const meshes=new Map(), commands=[], offsets=[], samples=[];
-  const scene=source && compileGraphicsScene(source);
+  const scene=source && compileGraphicsScene(source,document.playback);
   const outputs=Object.fromEntries(positions.map(name=>[name,[0,0,0]]));
   const instances=Object.create(null);
   for(const draw of source?.draws??[])if(draw.instances){

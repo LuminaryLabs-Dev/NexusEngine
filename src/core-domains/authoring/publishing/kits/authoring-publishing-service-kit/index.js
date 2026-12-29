@@ -34,3 +34,5 @@ export function createAuthoringPublishingServiceKit(config = {}) {
     },
   });
 }
+
+export { rasterPixels } from "../../export/codecs/png.js";

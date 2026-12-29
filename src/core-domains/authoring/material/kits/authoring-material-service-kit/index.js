@@ -38,3 +38,4 @@ export function createAuthoringMaterialServiceKit(config = {}) {
 }
 
 export { normalizeAuthoringMaterial };
+export { resolveAuthoringSurface } from "../../services.js";

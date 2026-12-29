@@ -1,71 +1,56 @@
 import { mountGraphicsView } from "../../../render/graphics-language-kit/webgl.js";
 import * as T from "three";
+import { evaluateAuthoringMesh } from "nexusengine/domains/authoring/mesh";
+import { applyAssemblyCamera,attachAssemblyLights,configureView,fitSceneCamera,meshGeometry,surfaceLibrary } from "./presentation.js";
 
 // Render live domain state. The viewer never resimulates an effect or clip.
 export function createSceneView(session,mount=document.body) {
 if(session.graphics)return mountGraphicsView(session,mount);
 const {scene,engine:{n}}=session;
-const {camera:settings,lights,shapes:profiles,material,background,exposure,textures}=session.presentation,dt=n.particleSystem?.tickSeconds??1/60;
-const renderer=new T.WebGLRenderer({antialias:true});
+const {camera:settings,shapes:profiles,quality,textures}=session.presentation,dt=n.particleSystem?.tickSeconds??1/60;
+const renderer=new T.WebGLRenderer({antialias:quality.antialias});
 mount.append(renderer.domElement);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setClearColor(background);
-renderer.toneMapping=T.ACESFilmicToneMapping;
-renderer.toneMappingExposure=exposure;
 const world=new T.Scene(),camera=new T.PerspectiveCamera(settings.fov,1,settings.near,settings.far);
-const rgb=v=>Array.isArray(v)?new T.Color().fromArray(v):new T.Color(v);
-for(const d of lights) {
-  const color=rgb(d.color), power=d.intensity;
-  const lamp=d.kind==="hemisphere"?new T.HemisphereLight(color,rgb(d.metadata.ground??"#000000"),power):
-    d.kind==="point"?new T.PointLight(color,power):d.kind==="ambient"?new T.AmbientLight(color,power):
-    new T.DirectionalLight(color,power);
-  if(d.position)lamp.position.fromArray(d.position);
-  world.add(lamp);
-}
+const viewSettings=configureView(renderer,world,session.presentation);
+const library=surfaceLibrary(session.presentation,textures);
 const nodes=new Map(),geometry=new Map(),materials=new Map();
-for(const [id,{vertices,faces}] of Object.entries(scene?.meshes??{})){
-  const points=new Map(vertices.map(v=>[v.id,v.position])),buffer=[];
-  for(const {vertices:v} of faces)
-    for(let i=1;i<v.length-1;i++)for(const key of [v[0],v[i],v[i+1]])buffer.push(...points.get(key));
-  const shape=new T.BufferGeometry();
-  shape.setAttribute("position",new T.Float32BufferAttribute(buffer,3));
-  shape.computeVertexNormals();
-  geometry.set(id,shape);
+for(const [id,mesh] of Object.entries(scene?.meshes??{})){
+  const geo=meshGeometry(evaluateAuthoringMesh(mesh,{smooth:quality.smooth}));
+  if(!mesh.attributes?.some(attr=>attr.id==="color"))geo.deleteAttribute("color");
+  geometry.set(id,geo);
 }
-function surface(m){
-  return new T.MeshStandardMaterial({color:rgb(m.baseColor),metalness:m.metallic,
-    roughness:m.roughness,emissive:rgb(m.emissive),side:T.DoubleSide,
-    transparent:m.alphaMode==="blend",opacity:m.baseColor[3]??1,
-    alphaTest:m.alphaMode==="mask"?m.alphaCutoff:0});
-}
-const fallback=surface(material);
-for(const [id,m] of Object.entries(scene?.materials??{}))materials.set(id,surface(m));
+for(const [id,m] of Object.entries(scene?.materials??{}))materials.set(id,library.surface(m));
 for(const node of scene?.assembly.nodes??[]){
-  const item=node.meshId?new T.Mesh(geometry.get(node.meshId),materials.get(node.materials[0])??fallback):new T.Group();
+  const options=scene.components?.[node.id]?.render??{}, geo=geometry.get(node.meshId);
+  const slots=node.materials.length?node.materials:[null];
+  const surfaces=geo?slots.map(id=>library.surface(id?scene.materials[id]:{},options.material,geo.hasAttribute("color"))):[];
+  const item=geo?new T.Mesh(geo,surfaces.length===1?surfaces[0]:surfaces):new T.Group();
+  item.castShadow=options.castShadow??!!geo;
+  item.receiveShadow=options.receiveShadow??!!geo;
   const {translation,scale,rotation}=node.transform;
   item.position.fromArray(translation);item.scale.fromArray(scale);item.quaternion.fromArray(rotation);
   item.name=node.id;item.visible=node.visible;nodes.set(node.id,item);
 }
 for(const node of scene?.assembly.nodes??[])(nodes.get(node.parent)??world).add(nodes.get(node.id));
-for(const l of scene?.assembly.lights??[]){
-  const lamp=new T.PointLight(new T.Color().fromArray(l.color),l.intensity,4,1.5);
-  lamp.position.y=.3;nodes.get(l.nodeId).add(lamp);
-}
-
+attachAssemblyLights(scene?.assembly,nodes);
+const lens=scene?.assembly.cameras?.[0],cameraNode=nodes.get(lens?.nodeId);
 const bounds=new T.Box3().setFromObject(world),center=bounds.getCenter(new T.Vector3());
-const radius=settings.radius??Math.max(.4,bounds.getSize(new T.Vector3()).length()*.44);
-if(settings.center)center.fromArray(settings.center);
-const view=new T.Vector3(),eye=new T.Vector3(),rotation=new T.Quaternion();
+const radius=bounds.getSize(new T.Vector3()).length()*0.5;
+viewSettings.fit(center,Math.max(0.4,radius)*1.08);
+const view=new T.Vector3(),eye=new T.Vector3();
+const playback=session.document?.playback??{};
 function resize(){
-  camera.aspect=innerWidth/innerHeight;
-  view.fromArray(settings.view).normalize()
-    .multiplyScalar(settings.distance??(radius*4.16/Math.min(1,camera.aspect))).add(center);
-  camera.far=Math.max(settings.far,view.distanceTo(center)+radius*8);
-  camera.position.copy(view);
-  camera.lookAt(center);camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);
-  renderer.render(world,camera);
+  const w=mount.clientWidth||innerWidth, h=mount===document.body?innerHeight:mount.clientHeight||innerHeight;
+  camera.aspect=w/Math.max(1,h);
+  fitSceneCamera(camera,settings,playback,center,radius);
+  view.copy(camera.position);
+  applyAssemblyCamera(camera,lens,cameraNode);
+  renderer.setSize(w,h);
+  viewSettings.draw(camera);
 }
 resize();window.addEventListener("resize",resize);
+const observer=mount!==document.body && typeof ResizeObserver!=="undefined" ? new ResizeObserver(resize) : null;
+observer?.observe(mount);
 const shape=new T.SphereGeometry(1,12,8),up=new T.Vector3(0,1,0),velocity=new T.Vector3();
 const shapes=new Map();
 for(const [name,d] of Object.entries(profiles)){
@@ -126,6 +111,7 @@ function particleView(index,kind) {
   layer.add(item);
   return item;
 }
+const eachMaterial=(item,fn)=>Array.isArray(item)?item.map(fn):fn(item);
 function draw(){
   const current=session.frame;
   for(const [id,t] of Object.entries(current.transforms)){
@@ -139,21 +125,18 @@ function draw(){
   for (const [id,item] of nodes) {
     const appearance=overrides?.[id]??overrides?.[scene.components?.[id]?.material];
     if(item.userData.local && !appearance?.emissive){
-      item.material.dispose(); item.material=item.userData.local; delete item.userData.local;
+      eachMaterial(item.material,m=>m.dispose()); item.material=item.userData.local; delete item.userData.local;
     }
     if(appearance?.emissive && item.material) {
-      if(!item.userData.local){item.userData.local=item.material;item.material=item.material.clone();}
-      item.material.emissive.fromArray(appearance.emissive);
-      item.material.emissiveIntensity=appearance.intensity??1;
+      if(!item.userData.local){item.userData.local=item.material;item.material=eachMaterial(item.material,m=>m.clone());}
+      eachMaterial(item.material,m=>{
+        m.emissive.fromArray(appearance.emissive);
+        m.emissiveIntensity=appearance.intensity??1;
+      });
     }
   }
   camera.position.copy(view);
-  const lens=scene?.assembly.cameras?.[0],cameraNode=nodes.get(lens?.nodeId);
-  if(cameraNode){
-    cameraNode.getWorldPosition(eye);cameraNode.getWorldQuaternion(rotation);
-    camera.position.copy(eye);camera.quaternion.copy(rotation);
-    camera.fov=lens.fov??camera.fov;camera.updateProjectionMatrix();
-  }
+  applyAssemblyCamera(camera,lens,cameraNode);
   const shake=n.camera.smoothing.hasController(settings.controller) && n.camera.smoothing.getDescriptor(settings.controller);
   if(shake?.position)camera.position.add(eye.fromArray(shake.position));
   world.updateMatrixWorld();
@@ -208,7 +191,7 @@ function draw(){
   }
   detachAfter(index);
   releaseUnused();
-  renderer.render(world,camera);
+  viewSettings.draw(camera);
 
 }
 const ray=new T.Raycaster();
@@ -226,18 +209,20 @@ function pick(x,y){
 // fresh WebGL state. The CPU scene and simulation stay live across loss.
 function releaseResources(){
   releaseUnused();
-  const resources=new Set([...geometry.values(),...materials.values(),...clouds.values(),...shapes.values(),shape,fallback]);
-  world.traverse(o=>{if(o.geometry)resources.add(o.geometry);if(o.material)resources.add(o.material);if(o.material?.map)resources.add(o.material.map);});
+  const resources=new Set([...geometry.values(),...materials.values(),...clouds.values(),...shapes.values(),shape]);
+  world.traverse(o=>{if(o.geometry)resources.add(o.geometry);if(o.material)eachMaterial(o.material,m=>{resources.add(m);if(m.map)resources.add(m.map);});});
   for(const resource of resources)resource.dispose();
 }
 const canvas=renderer.domElement;
 canvas.addEventListener("webglcontextlost",releaseResources);
 canvas.addEventListener("webglcontextrestored",draw);
 return {draw,pick,canvas,dispose(){
+  observer?.disconnect();
   removeEventListener("resize",resize);
   canvas.removeEventListener("webglcontextlost",releaseResources);
   canvas.removeEventListener("webglcontextrestored",draw);
   releaseResources();
+  library.dispose();viewSettings.dispose();
   layer.clear();
   renderer.dispose();canvas.remove();
 }};

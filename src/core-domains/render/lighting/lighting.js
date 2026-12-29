@@ -15,6 +15,7 @@ function unit(v) {
 function dot(a,b) { return a.reduce((sum,x,i)=>sum+x*b[i],0); }
 function delta(a,b) { return vec(a).map((x,i)=>x-b[i]); }
 function color(value) {
+  if(Number.isInteger(value)&&value>=0&&value<=0xffffff)value="#"+value.toString(16).padStart(6,"0");
   if (typeof value!=="string") return vec(value).map(x=>scalar(x));
   if (!/^#[a-f\d]{6}$/i.test(value)) throw new TypeError("Expected hex color");
   return value.slice(1).match(/../g).map(pair=>{
@@ -110,4 +111,23 @@ export function contactShadow(trace,thickness) {
     if (gap>0 && gap<=thickness) visible = 0;
   }
   return visible;
+}
+
+// The portable triangle stream carries one display color per face. Sample
+// distant light in world space and fold sky and ground into a diffuse term.
+export function distantIllumination(lights,normal) {
+  const n=unit(normal), total=[0,0,0];
+  for(const lamp of lights) {
+    let light;
+    if(lamp.kind==="hemisphere"){
+      const sky=ambientLight(lamp);
+      const ground=ambientLight({...lamp,color:lamp.metadata?.ground??"#000000"});
+      light=sky.map((v,i)=>ground[i]+(v-ground[i])*(n[1]+1)*0.5);
+    } else if(lamp.kind==="ambient")light=ambientLight(lamp);
+    else if(lamp.kind==="directional")light=directionalLight({...lamp,
+      direction:lamp.direction??(lamp.position??[0,1,0]).map(v=>-v)},{normal:n});
+    else continue;
+    for(let i=0;i<3;i++)total[i]+=light[i]/Math.PI;
+  }
+  return total;
 }

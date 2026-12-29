@@ -1,3 +1,20 @@
+import { createResolutionControl } from "nexusengine/domains/render/pipeline/quality";
+
+// Only size host-owned surfaces. Never change simulation ticks, XR viewports
+// or the authored scale ceiling. Event-driven views may omit a frame sample.
+export function createViewPacing(profile) {
+  const resolution=createResolutionControl(profile);
+  let previous;
+  return {
+    reset(){previous=undefined;},
+    ratio(now,deviceRatio=globalThis.devicePixelRatio||1){
+      if(previous!==undefined && now!==undefined)resolution.sample(now-previous);
+      previous=now;
+      return Math.min(deviceRatio,profile.pixelRatioLimit)*resolution.scale;
+    }
+  };
+}
+
 // This admission helper owns no timer and never advances simulation. A host may
 // call request once per animation callback with work built from its latest state.
 export function createFramePacer({ targetFps = 30, now = () => globalThis.performance?.now() ?? Date.now() } = {}) {

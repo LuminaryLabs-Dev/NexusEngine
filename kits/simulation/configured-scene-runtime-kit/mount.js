@@ -1,7 +1,4 @@
 import { resolveNexusBindings } from "nexusengine/domains/runtime/sequence";
-import { describeSceneLights } from "nexusengine/domains/lighting";
-import { describeSceneCamera } from "nexusengine/domains/camera";
-import { normalizeAuthoringMaterial } from "nexusengine/domains/authoring/material";
 import { particleShapes } from "nexusengine/domains/render/effects";
 import { createSceneRuntime } from "./runtime.js";
 import { compositionFor } from "./composition.js";
@@ -15,16 +12,9 @@ const difference = (x,y) => x.map((v,i)=>v-y[i]);
 
 // The configured runtime owns ticking, player authority, locomotion and world state.
 // A scene only binds the authored instances to these existing services.
-export function mountScene({engine, document, scene, actions, targets, options}) {
+export function mountScene({engine, document, scene, actions, targets, options, appearance}) {
   const {n} = engine, bindings = scene?.components ?? {}, settings = document.playback ?? {};
-  const presentation={
-    camera:describeSceneCamera(settings), lights:describeSceneLights(settings.lights),
-    shapes:particleShapes(settings.shapes),
-    material:normalizeAuthoringMaterial(settings.material??{}),
-    background:settings.backgroundColor??"#081325", exposure:settings.exposure??.83,
-    textures:settings.textures??{}
-  };
-  if(!Number.isFinite(presentation.exposure)||presentation.exposure<0)throw TypeError("Invalid exposure");
+  const presentation={...appearance,shapes:particleShapes(settings.shapes)};
   const nodes = new Map((scene?.instances ?? []).map(node=>[node.id,node]));
   const geometry = Object.fromEntries([...nodes].map(([id,node])=>{
     const position = transformPoint(node.worldMatrix,zero), shape=bindings[id]?.collider ?? {};

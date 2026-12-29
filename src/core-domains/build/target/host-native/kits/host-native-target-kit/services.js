@@ -216,7 +216,8 @@ export function createHostNativeTargetProvider(config = {}) {
       };
       const compiledDocument=context.bundle?.native && (nativeOnly || context.request.profile==="native-preferred");
       if(context.bundle?.manifest.graphics){
-        const data=JSON.parse(context.bundle.data).document.graphics;
+        const {graphics,playback}=JSON.parse(context.bundle.data).document;
+        const data={graphics,playback};
         const source="const sceneData=JSON.parse("+JSON.stringify(JSON.stringify(data))+"),compiled="+!!compiledDocument+";\n"+
           await readFile(new URL("./viewer.js",import.meta.url),"utf8");
         const viewer=await config.webModuleLinker.nodeLauncher(context.bundle,source);

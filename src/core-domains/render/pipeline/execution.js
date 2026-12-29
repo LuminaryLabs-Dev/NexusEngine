@@ -1,3 +1,4 @@
+import { postprocessGraph } from "../postprocess/operations.js";
 import { assertRenderLayerGraph } from "./contract.js";
 import { stableStringify } from "../../../foundation/stable-values.js";
 import { requireNonemptyText } from "../../../foundation/contract-fields.js";
@@ -142,4 +143,14 @@ export async function executeRenderGraph(graph,backend,external=new Map()) {
   if (failures.length===1) throw failures[0];
   if (failures.length) throw new AggregateError(failures,"Graph execution and cleanup failed");
   return results;
+}
+
+// The ordered operations may share one target on providers that can fuse them.
+export function presentationPasses({ambientOcclusion,bloom,gain,toneMapping}) {
+  const passes = [];
+  for (const [id,active] of [["ambientOcclusion",ambientOcclusion],["bloom",bloom],
+      ["colorGrade",gain.some(v=>v!==1)],["toneMap",toneMapping!=="none"]]) {
+    if(active)passes.push({id,inputs:passes.length?[passes.at(-1).id]:[]});
+  }
+  return Object.freeze(postprocessGraph(passes).map(pass=>pass.id));
 }

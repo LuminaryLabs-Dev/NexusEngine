@@ -155,6 +155,12 @@
       "topic": "qualification",
       "lesson": "Map historical provider labels to actual implementations. Reuse test captures only for observed assertions, and derive recovery checks from declared state ownership.",
       "source": "release-007"
+    },
+    {
+      "id": "L-webgl-recovery",
+      "topic": "graphics",
+      "lesson": "Preserve the active clear color when rebuilding WebGL resources. Compare the same paused frame before and after context loss, including background pixels.",
+      "source": "nexus009.H3jrBisd"
     }
   ]
 }

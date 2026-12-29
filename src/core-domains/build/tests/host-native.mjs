@@ -311,6 +311,22 @@ console.log(
 {
   const {fileURLToPath}=await import("node:url");
   const portable=fileURLToPath(new URL("../../../../examples/portable/",import.meta.url));
+  // A static look is part of graphics data. Playback events still require
+  // a runtime. Exercise both plans against a private copy of the same input.
+  const {cp}=await import("node:fs/promises");
+  const styled=await mkdtemp(path.join(tmpdir(),"nexus-static-appearance-"));
+  await cp(portable,styled,{recursive:true});
+  const file=path.join(styled,"Sandbox.nexus");
+  const sample=JSON.parse(await readFile(file,"utf8"));
+  const planStyled=()=>build.plan({project:styled,targets:["host-native"],profile:"strict-native",options:{document:"Sandbox.nexus"}});
+  sample.playback={quality:{effects:false,shadows:false},exposure:0};
+  await writeFile(file,JSON.stringify(sample));
+  const staticPlan=await planStyled();
+  assert.equal(staticPlan.targets[0].status,"ready");
+  assert.deepEqual(staticPlan.targets[0].analysis.document.graphics.limitations,[]);
+  sample.playback.events=[];
+  await writeFile(file,JSON.stringify(sample));
+  assert.equal((await planStyled()).targets[0].analysis.document.native.available,false);
   for(const name of ["Adventure","Sandbox","Exploration"]){
     const doc=name+".nexus";
     const p=await build.plan({project:portable,targets:["host-native"],profile:"strict-native",options:{document:doc}});

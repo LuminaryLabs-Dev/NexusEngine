@@ -77837,7 +77837,7 @@
     "./domains/xr/rig": "./src/core-domains/xr/kits/xr-rig-kit/index.js",
     "./domains/xr/webxr-hand-adapter-dsk": "./src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js"
   },
-  "registryHash": "25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c",
+  "registryHash": "78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -78494,7 +78494,7 @@
     },
     {
       "path": "src/core-domains/authoring/material/kits/authoring-material-service-kit/index.js",
-      "sha256": "fbcc9f9ca9795095befda346783f9209e06ea7489799b75727e08cc312f12c57"
+      "sha256": "c98af6cef6f98fb1a0952e2f31870f4e77889371ed434d314bbeb8b2fae8d338"
     },
     {
       "path": "src/core-domains/authoring/material/kits/authoring-material-service-kit/kit.manifest.js",
@@ -78502,7 +78502,7 @@
     },
     {
       "path": "src/core-domains/authoring/material/services.js",
-      "sha256": "204ba3cf288de1f50cb2432d564319217d697a22ea9d37948b93b4b3478ec6fa"
+      "sha256": "49cafcb0edf0688f39b0c70ceb0c82c83d972c7f4f227460ac91c49bd9d5dcfd"
     },
     {
       "path": "src/core-domains/authoring/material/subdomain.manifest.js",
@@ -78538,7 +78538,7 @@
     },
     {
       "path": "src/core-domains/authoring/mesh/kits/authoring-mesh-document-kit/index.js",
-      "sha256": "0c9e326421d639590cb3af45474fb5f942c7756733296af223bdf8aa46ccdca9"
+      "sha256": "fe85818d52c9269281a6d7599845f8a13854f36f55df1c45adb72754bff7f05f"
     },
     {
       "path": "src/core-domains/authoring/mesh/kits/authoring-mesh-document-kit/kit.manifest.js",
@@ -78834,7 +78834,7 @@
     },
     {
       "path": "src/core-domains/authoring/publishing/kits/authoring-publishing-service-kit/index.js",
-      "sha256": "2ba0088fe3a489f53b883c2f203621385783bd352ce6bef71371600c8bd7c691"
+      "sha256": "43cd42f28135afdc8018b748c8589e22c9a4f8868f8f1df411281e39ec33e42e"
     },
     {
       "path": "src/core-domains/authoring/publishing/kits/authoring-publishing-service-kit/kit.manifest.js",
@@ -79778,7 +79778,7 @@
     },
     {
       "path": "src/core-domains/build/source/kits/project-source-kit/bundle.js",
-      "sha256": "f8259e1f367b0935ceb1fe93ea4d504785fcb2a07efcd7bb95cb4d9c80b6d761"
+      "sha256": "f5a8820634caecc47ab7bc5058cf0915198790e714a43085ab914623df74a48b"
     },
     {
       "path": "src/core-domains/build/source/kits/project-source-kit/index.js",
@@ -79894,11 +79894,11 @@
     },
     {
       "path": "src/core-domains/build/target/host-native/kits/host-native-target-kit/services.js",
-      "sha256": "f9dc054513625ee5370142df831bf4f2f58cf76a3b1d0cf8ddf3bb05ce9b5215"
+      "sha256": "f0639b2a4253559acf3271460f6b873b58296520142cd9c56aef08e7f9fbdfa2"
     },
     {
       "path": "src/core-domains/build/target/host-native/kits/host-native-target-kit/viewer.js",
-      "sha256": "af2549ff0cf86eb06e4f36b8315db636a333afe0ca2674136c4fd6201d5516d2"
+      "sha256": "2736004d5b950713fec43a8725e54c3b73d06b8097aad246d480b690c4799631"
     },
     {
       "path": "src/core-domains/build/target/host-native/subdomain.manifest.js",
@@ -79994,7 +79994,7 @@
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/scene.js",
-      "sha256": "de2001b787e221ed5e0f6da9fec8ba02d1f412ed1fa822ce8391e3bd8ed0f969"
+      "sha256": "b4bd500b827e44a82d99610716f48bed8ddc4404c0d6244c17b081a69583f5f3"
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/services.js",
@@ -80166,7 +80166,7 @@
     },
     {
       "path": "src/core-domains/build/tests/host-native.mjs",
-      "sha256": "87fcb8512c4ba1add21ac96b5546395dad83342a70a70978d06ea60081489b37"
+      "sha256": "1b1b640828d7a346e1cc5d91aaecf6188d8422070fbbfaf6cf045ac45fe2a539"
     },
     {
       "path": "src/core-domains/build/tests/mcp-build.mjs",
@@ -80602,7 +80602,7 @@
     },
     {
       "path": "src/core-domains/camera/contracts.js",
-      "sha256": "49e9676ce1fc4e581a471a363623b35f4304a33f7d12345081d5b9f28745f30a"
+      "sha256": "9fa33f7073e9eb826b14f1212bb7ec25fcfa446e2a4ab4a853b7c66015536a06"
     },
     {
       "path": "src/core-domains/camera/domain.manifest.js",
@@ -81226,7 +81226,7 @@
     },
     {
       "path": "src/core-domains/lighting/descriptors.js",
-      "sha256": "e26ac06c03cd8e05307670098e957c55f2bbb8d1144f1f0313f9942bcd2f09b6"
+      "sha256": "06d3e69c81c22719eaa843724bc565ba987a0dc1f275c6c86f2330d301857274"
     },
     {
       "path": "src/core-domains/lighting/domain.manifest.js",
@@ -84202,7 +84202,7 @@
     },
     {
       "path": "src/core-domains/render/frame/frame.js",
-      "sha256": "c6f6e57943139414f65cf899e83ed1c11efca4d1fde27fa80b557ee0c798b1b8"
+      "sha256": "e51c2d0ff40aeeecdfdc7c50b779da25b5e67c0cc72dfe34fbe081b56de29ff4"
     },
     {
       "path": "src/core-domains/render/frame/index.js",
@@ -84402,7 +84402,7 @@
     },
     {
       "path": "src/core-domains/render/lighting/index.js",
-      "sha256": "9dc460ec8e0e9fa14e15367639a07f2837a1bcb95c6f099ee0e5be573a9db646"
+      "sha256": "e158080e0d967cd7bc4cd8e05cf4d1f8278b3327d2e351d1c7f6008cd200696b"
     },
     {
       "path": "src/core-domains/render/lighting/kits/ambient-light-kit/index.js",
@@ -84458,7 +84458,7 @@
     },
     {
       "path": "src/core-domains/render/lighting/lighting.js",
-      "sha256": "2d1d29f989d6f50d07541cad9d6152d19fe3e106a14d43718c125de80bc21294"
+      "sha256": "a7ad4d01f1596b1a722a66f7c2dea5aaa27605fc46b17bcc53beb98e65962870"
     },
     {
       "path": "src/core-domains/render/pipeline/contract.js",
@@ -84466,7 +84466,7 @@
     },
     {
       "path": "src/core-domains/render/pipeline/execution.js",
-      "sha256": "afb37df2a2cf8e2641d8adfa0bdb98ddf2d46406829bde632265f8f564d57590"
+      "sha256": "50eae5eb36cefd8e7dfdb9f55ef46a62b1361f6a2d5a8d05640219adbe2520a1"
     },
     {
       "path": "src/core-domains/render/pipeline/index.js",
@@ -84554,7 +84554,7 @@
     },
     {
       "path": "src/core-domains/render/pipeline/quality-profiles.js",
-      "sha256": "20ee905c59e1ece8b3bc730accd9243892b7f9df6a6a3d93480a51214e511191"
+      "sha256": "6f372f54e4fede411bac892c54c77386cac0997ebe3b8311d4ec30f691050a05"
     },
     {
       "path": "src/core-domains/render/pipeline/render-descriptors.js",
@@ -84610,7 +84610,7 @@
     },
     {
       "path": "src/core-domains/render/postprocess/operations.js",
-      "sha256": "231e4742a06788697d55cd53cd450fe378e3d4467c04ca6d22a34eec1ddce6f4"
+      "sha256": "94652a3d557b3e7cdab638456988d38975793406e4fd0ab119d6ac08ea15fc87"
     },
     {
       "path": "src/core-domains/render/postprocess/postprocess-manifests.js",

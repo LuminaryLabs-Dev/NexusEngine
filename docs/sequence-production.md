@@ -434,6 +434,58 @@ The particle system resolves acceleration fields, wind and world sweeps, then
 triggers child emissions from measured contacts. VolcanicEruption provides a
 working example. No runtime shader, resolver or callback is loaded from data.
 
+### Scene appearance
+
+A scene can omit every visual setting. Render supplies a warm key with shadows,
+a cool rim, hemisphere fill, reflections, ambient occlusion, restrained bloom
+and filmic tone mapping. Camera frames the assembled bounds for the viewport.
+A tracked view or authored assembly camera keeps control of its projection.
+
+Set individual values in the document's `playback` object.
+
+```json
+{
+  "camera": { "fov": 44 },
+  "exposure": 1.05,
+  "backgroundColor": "#182432",
+  "material": { "roughness": 0.36 },
+  "quality": { "bloom": 0, "shadowSize": 512, "targetFps": 60 }
+}
+```
+
+Matching `open` presentation data supplies project defaults. Document values
+take priority field by field. Camera fields inside `camera` take precedence
+over flat fields in the same layer. Lists replace lists. `lights: []`
+disables the default rig and its environment. Assembly lights stay independent.
+`weather.cloudiness` varies the default key and fill. `weather.visibility`
+supplies the distance for fog unless `fog` specifies a range or is false.
+Materials inherit by surface, then by `components[nodeId].render.material`.
+`castShadow` and `receiveShadow` are independent node render flags. The
+authoring material contract defines texture slots. `playback.textures` maps
+image IDs to objects with `width`, `height` and row-major `rgba` bytes.
+
+`quality` accepts `shadows`, `antialias`, `smooth`, `effects` and `adaptive`
+as booleans or `"auto"`. The default shadow map is 1024 pixels per side.
+`ambientOcclusion` and `bloom` accept strengths from 0 to 1. An explicit
+strength overrides the group switch. `gain` is a linear RGB multiplier,
+`toneMapping` accepts `aces`, `linear` or `none`, and `environment` sets
+reflection and indirect light strength. An explicit `renderScale` (0.25 to 2)
+locks resolution unless `adaptive` is true. Adaptive views shrink after 12
+slow samples and recover after 90 fast samples. `pixelRatioLimit` defaults to
+2. These choices affect presentation only.
+
+Portable `graphics` can supply its own `quality`, `exposure`, camera, light
+and clear color. When opened for display, the session reports the same
+resolved quality profile as the portable renderer. Inherited material base
+colors use linear RGB. Authored unlit tints retain their display values.
+Automatic framing adapts to the container while authored cameras and tracked
+view matrices remain in control. WebGL, NexusGL and OpenXR use the resulting display colors.
+The portable stream approximates material lighting per face. Device views keep
+their matrices and viewports. `session.graphics.limitations` and the build
+manifest's `graphics.limitations` list unsupported active effects, including
+shadow maps, ambient occlusion, bloom, fog and local lights. Use the configured
+browser viewer for the full surface and screen effects.
+
 ### Open and play
 
 Use `nexusengine open path/to/scene.nexus` to start the loopback viewer. Open

@@ -1,4 +1,21 @@
 import assert from 'node:assert/strict';
+import {resolveRenderProfile} from "nexusengine/domains/render/pipeline/quality";
+import {createViewPacing} from "../frame-pacing.js";
+
+{
+  const host=createViewPacing(resolveRenderProfile());
+  let t=0;
+  assert.equal(host.ratio(t,4),2);
+  for(let i=0;i<11;i++)assert.equal(host.ratio(t+=30,1),1);
+  assert.equal(host.ratio(t+=30,1),.9);
+  for(let i=0;i<80;i++)host.ratio(t+=30,1);
+  assert.equal(host.ratio(t,1),.6);
+  for(let i=0;i<900;i++)host.ratio(t+=16,1);
+  assert.equal(host.ratio(t,1),1);
+  const fixed=createViewPacing(resolveRenderProfile({quality:{renderScale:.75}}));
+  for(let i=0;i<80;i++)assert.equal(fixed.ratio(t+=30,1),.75);
+}
+
 import { createFramePacer } from '../frame-pacing.js';
 
 let clock = 0, running = 0, maximum = 0, calls = 0;

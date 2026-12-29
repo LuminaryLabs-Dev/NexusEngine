@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { PNG } from 'pngjs';
+import { serveNexus } from '../../../../examples/kit-integration/serve.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { startServer } from '../../../../examples/graphics-language/server.mjs';
 const {server,url}=await startServer();
@@ -110,6 +112,69 @@ try {
   await page.reload();await page.waitForFunction(()=>window.graphicsProof?.graphics.getState().status==='ready'&&!document.querySelector('#swap').disabled);
   assert.equal(await page.getByRole('checkbox',{name:'Animate (optional)'}).isChecked(),false);
   await page.evaluate(()=>window.graphicsProof.graphics.dispose());
+  // Check an actual paused scene. Seeing geometry return alone is insufficient
+  // because WebGL also resets clear state and discards render targets.
+  const host=await serveNexus();
+  try{
+    const scene=await browser.newPage({viewport:{width:800,height:600}});
+    scene.on('pageerror',e=>errors.push(e.message));
+    scene.on('console',event=>{if(event.type()==='error')errors.push(event.text());});
+    await scene.goto('http://127.0.0.1:'+host.address().port+'/examples/kit-integration/composition.html?file=EclipseDial&tick=24',{timeout:90000});
+    await scene.waitForFunction(()=>document.querySelector('output').value.startsWith('24 /'),null,{timeout:60000});
+    const capture=async label=>PNG.sync.read(await scene.screenshot({path:'build/graphics-evidence/scene-'+label+'.png'})).data;
+    const initial=await capture('initial');
+    assert.notDeepEqual(initial.subarray(0,3),initial.subarray((300*800+400)*4,(300*800+400)*4+3));
+    await scene.evaluate(async()=>{
+      const canvas=document.querySelector('canvas');
+      const loss=canvas.getContext('webgl2').getExtension('WEBGL_lose_context');
+      if(!loss)throw Error('Expected context loss support');
+      await new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(Error('Context restoration timed out')),15000);
+        canvas.addEventListener('webglcontextrestored',()=>{clearTimeout(timer);resolve();},{once:true});
+        canvas.addEventListener('webglcontextlost',e=>{
+          e.preventDefault();setTimeout(()=>loss.restoreContext(),150);
+        },{once:true});
+        loss.loseContext();
+      });
+    });
+    const restored=await capture('restored');
+    assert.deepEqual(restored.subarray(0,4),initial.subarray(0,4));
+    assert.equal(restored.length,initial.length);
+    let changed=0;
+    for(let i=0;i<initial.length;i+=4)
+      if([0,1,2].some(j=>Math.abs(initial[i+j]-restored[i+j])>5))changed++;
+    assert(changed<800*600*.01,'Too many pixels changed across recovery: '+changed);
+    const framing=await scene.evaluate(async()=>{
+      const {createView}=await import('/kits/simulation/configured-scene-runtime-kit/browser/view.js');
+      const host=document.createElement('div');
+      host.style.cssText='position:absolute;width:320px;height:160px';
+      document.body.append(host);
+      const view=createView(host,undefined,{backgroundColor:[.25,0,1],quality:{effects:false,shadows:false,adaptive:false}});
+      try{
+        const worldMatrix=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+        view.load({assembly:{nodes:[{id:'a',visible:true,included:true,worldMatrix}]},materials:[],meshes:[]});
+        view.environment(false);
+        const wait=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        await wait();
+        const gl=host.querySelector('canvas').getContext('webgl2'),pixel=new Uint8Array(4);
+        gl.readPixels(1,1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+        const before=view.camera.position.length();
+        host.style.width='80px';
+        await wait();
+        const portrait=view.camera.position.length();
+        view.camera.position.set(1,2,3);
+        host.style.width='320px';
+        await wait();
+        return {before,portrait,position:view.camera.position.toArray(),pixel:Array.from(pixel)};
+      }finally{view.dispose();host.remove();}
+    });
+    assert(framing.portrait>framing.before);
+    assert.deepEqual(framing.position,[1,2,3]);
+    assert(Math.abs(framing.pixel[0]-137)<=1 && framing.pixel[1]===0 && framing.pixel[2]===255);
+    assert.deepEqual(errors,[]);
+    await scene.close();
+    console.log('Scene context recovery passed, pixels changed by more than five levels:',changed);
+  }finally{host.closeAllConnections();host.close();}
   await writeFile('build/graphics-evidence/browser-result.json',JSON.stringify({url,viewport:{width:1024,height:850},outcome,surface,pacing,errors},null,2)+'\n');
   console.log('Browser visible handover, movement, material update, rejection, resize, keyboard and canvas replacement: passed');
 }finally{await browser.close();await new Promise(r=>server.close(r));}

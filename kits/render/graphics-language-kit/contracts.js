@@ -112,3 +112,12 @@ export function normalizeDraw(draw) {
 }
 import { normalizeRenderResource } from 'nexusengine/domains/render/resource-schema';
 import { normalizeRenderFrame } from 'nexusengine/domains/render/frame-schema';
+
+// This compact stream carries positions and display RGB to every view.
+// Only portable values are admitted here; provider materials have a wider API.
+export function portableMaterial(data) {
+  record(data,["shading","tint","metallic","roughness"],"portable material");
+  if(!["reference","pbr","unlit"].includes(data.shading??"reference"))
+    throw TypeError("Unsupported portable shading");
+  return data;
+}

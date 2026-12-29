@@ -8,7 +8,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 
 export function createViewer({backend='auto',nativeWindow=false}={}) {
-  const scene=compileGraphicsScene(sceneData);
+  const scene=compileGraphicsScene(sceneData.graphics,sceneData.playback);
   const session=installGraphicsLanguage(createEngine(),{backend,nativeWindow});
   return {session,render:(outputs,options)=>renderGraphicsViews(session,scene.frame({...options,outputs}))};
 }

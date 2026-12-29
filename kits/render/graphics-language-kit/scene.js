@@ -1,3 +1,8 @@
+import { describeSceneLights } from 'nexusengine/domains/lighting';
+import { describeSceneCamera, frameSceneCamera } from 'nexusengine/domains/camera';
+import { resolveRenderProfile } from 'nexusengine/domains/render/pipeline/quality';
+import { backgroundBytes, portableFaceColor, portableTint } from './material.js';
+import { portableMaterial } from './contracts.js';
 import { xrMultiview } from 'nexusengine/domains/render/xr';
 import { normalizeResource, normalizeDraw, finite, integer, text, record } from './contracts.js';
 
@@ -23,6 +28,9 @@ function affine(p,s) {
   const [x,y,z]=vector(s??white,3,'scale');
   return [x,0,0,0,0,y,0,0,0,0,z,0,...vector(p??zero,3,'position'),1];
 }
+function perspective(focal,aspect,near,far) {
+  return [focal/aspect,0,0,0,0,focal,0,0,0,0,-(far+near)/(far-near),-1,0,0,-2*far*near/(far-near),0];
+}
 function resolveViews(camera,width,height,views) {
   const source=views??[{id:'desktop',viewport:[0,0,width,height],view:camera.view,
     projection:camera.projection??[camera.focal*height/width,0,0,0,0,camera.focal,0,0,0,0,-1.001,-1,0,0,-.02,0]}];
@@ -37,28 +45,61 @@ function resolveViews(camera,width,height,views) {
 
 // Resolve resources once. Each draw has one model transform and optional live
 // translation. Packets contain no device handles apart from view destinations.
-export function compileGraphicsScene(input) {
-  record(input,['resources','draws','camera','light','clear','particles'],'graphics');
+export function compileGraphicsScene(input,playback={}) {
+  record(input,['resources','draws','camera','light','clear','particles','quality','exposure'],'graphics');
   if (!Array.isArray(input.resources)||!Array.isArray(input.draws))throw TypeError('Expected graphics resources and draws');
   const resources=new Map();
   for(const item of input.resources) {
-    const r=normalizeResource(item);
+    let resource=item;
+    if(item?.kind==='material' && playback.material){
+      const {baseColor,roughness,metallic}=playback.material;
+      const defaults={};
+      if(baseColor && item.data?.tint==null)defaults.tint=portableTint(baseColor,item.data?.shading);
+      if(roughness!=null)defaults.roughness=roughness;
+      if(metallic!=null)defaults.metallic=metallic;
+      resource={...item,data:{...defaults,...item.data}};
+    }
+    const r=normalizeResource(resource);
     if(resources.has(r.id))throw Error('Duplicate graphics resource '+r.id);
     if(r.kind==='geometry')record(item.data,['positions','indices','color'],'portable geometry');
     else if(r.kind==='material') {
-      record(item.data,['shading','tint'],'portable material');
-      if(!['reference','unlit'].includes(r.data.shading??'reference'))throw Error('Unsupported portable shading');
+      portableMaterial(item.data);
     } else throw Error('Unsupported portable resource '+r.kind);
     resources.set(r.id,r);
   }
-  const camera={view:affine(),focal:1.9,...input.camera};
+  for(const value of [input.quality,playback.quality])
+    if(value!==undefined && (!value || typeof value!=="object" || Array.isArray(value)))throw TypeError("Invalid graphics quality");
+  const authoredClear=input.clear==null ? null :
+    vector(input.clear,4,'clear').map(v=>integer(v,'clear',0,255));
+  const backgroundColor=authoredClear
+    ? '#'+authoredClear.slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('')
+    : playback.backgroundColor;
+  const profile=resolveRenderProfile({...playback,backgroundColor,quality:{...playback.quality,...input.quality},
+    exposure:input.exposure??playback.exposure});
+  const lens=describeSceneCamera(playback);
+  const clipping=playback.camera?.near!=null || playback.camera?.far!=null || playback.near!=null || playback.far!=null;
+  const fixedView=input.camera?.view!=null || input.camera?.projection!=null;
+  const defaultFocal=fixedView && playback.camera?.fov==null && playback.fov==null
+    ? 1.9 : 1/Math.tan(lens.fov*Math.PI/360);
+  const camera={view:affine(),focal:defaultFocal,...input.camera};
   record(camera,['view','projection','focal'],'camera');
   finite(camera.focal,'focal',.0001);
-  const clear=vector(input.clear??[0,0,0,255],4,'clear').map(v=>integer(v,'clear',0,255));
-  const light={direction:[.3,1,.6],ambient:.4,intensity:.65,...input.light};
-  record(light,['direction','ambient','intensity'],'light');
-  const sun=unit(vector(light.direction,3,'direction'));
-  finite(light.ambient,'ambient',0,1);finite(light.intensity,'intensity',0);
+  const clear=authoredClear??backgroundBytes(profile.background);
+  const lights=describeSceneLights(playback.lights,playback.weather);
+  const light=input.light && {direction:[.3,1,.6],ambient:.4,intensity:.65,...input.light};
+  if(light){
+    record(light,['direction','ambient','intensity'],'light');
+    finite(light.ambient,'ambient',0,1);finite(light.intensity,'intensity',0);
+  }
+  const rig={profile,lights,light,sun:light&&unit(vector(light.direction,3,'direction')),
+    reference:input.exposure==null&&playback.exposure==null&&
+      ![input.quality,playback.quality].some(q=>q?.gain || q?.toneMapping)};
+  const limitations=[];
+  if(profile.shadows)limitations.push("shadow maps");
+  if(profile.ambientOcclusion)limitations.push("ambient occlusion");
+  if(profile.bloom)limitations.push("bloom");
+  if(lights.some(l=>l.kind==="point"))limitations.push("local lights");
+  if(playback.fog ?? (playback.weather?.visibility>0))limitations.push("fog");
   let sampleTicks=0;
   const particles=Object.entries(input.particles??{}).map(([name,settings])=>{
     record(settings,['definition','ticks'],'particle sample');
@@ -91,7 +132,7 @@ export function compileGraphicsScene(input) {
     const {positions,indices,color}=resources.get(draw.geometryId).data;
     const material=resources.get(materialId);
     if(material?.kind!=='material')throw Error('Missing material '+materialId);
-    const {tint=white,shading}=material.data;
+    const surfaceData=material.data;
     const vertices=[];
     for(let k=0;k<indices.length;k+=3){
       const tri=indices.slice(k,k+3).map(idx=>{
@@ -99,8 +140,7 @@ export function compileGraphicsScene(input) {
         return zero.map((_,j)=>m[j]*positions[i]+m[j+4]*positions[i+1]+m[j+8]*positions[i+2]);
       });
       const n=surface(...tri);
-      const l=shading==='unlit'?1:light.ambient+light.intensity*Math.max(0,n.reduce((sum,v,i)=>sum+v*sun[i],0));
-      const rgb=tint.map((v,i)=>Math.min(1,l*v*color[i]/255));
+      const rgb=portableFaceColor(surfaceData,color,n,rig);
       for(const p of tri)vertices.push(...p,...rgb);
     }
     const mesh=new Float32Array(vertices);
@@ -134,9 +174,42 @@ export function compileGraphicsScene(input) {
         commands.push({id:draw.id,vertices,position:p,bind:draw.bind,environment:!!draw.environment});
       }
     }
-    return {frameId,commands,count,clear:blend==='opaque'?clear.slice():[0,0,0,0],
-      views:resolveViews({...camera,view:view??camera.view},width,height,views)};
+    let desktop={...camera,view:view??camera.view};
+    if(!views&&!view&&!fixedView&&count){
+      // Use the initial assembled bounds. A moving actor should never pull
+      // the default camera along, and tracked view matrices are authoritative.
+      initialBounds??=measureBounds(commands);
+      const {center,radius}=initialBounds;
+      const fov=360*Math.atan(1/camera.focal)/Math.PI;
+      const lensFrame=frameSceneCamera({...lens,fov},radius,width/height,{...playback,...playback.camera});
+      const direction=unit(lens.view);
+      const at=lens.center??center;
+      const up=Math.abs(direction[1])>.999?[0,0,1]:[0,1,0];
+      const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+      const right=unit(cross(up,direction)), vertical=cross(direction,right);
+      const translation=v=>-at.reduce((s,x,i)=>s+x*v[i],0);
+      const {distance,near,far}=lensFrame, f=camera.focal;
+      desktop={view:[...zero.flatMap((_,i)=>[right[i],vertical[i],direction[i],0]),
+          translation(right),translation(vertical),translation(direction)-distance,1],
+        projection:perspective(f,width/height,near,far)};
+    }else if(!views && !desktop.projection && clipping){
+      desktop.projection=perspective(camera.focal,width/height,lens.near,lens.far);
+    }
+    return {frameId,commands,count,antialias:profile.antialias,clear:blend==='opaque'?clear.slice():[0,0,0,0],
+      views:resolveViews(desktop,width,height,views)};
   }
-  return Object.freeze({frame,particles:new Map(particles)});
+  let initialBounds;
+  return Object.freeze({frame,particles:new Map(particles),profile,limitations:Object.freeze(limitations)});
+}
+
+function measureBounds(commands) {
+  const lo=[Infinity,Infinity,Infinity],hi=lo.map(v=>-v);
+  for(const {vertices,position} of commands)for(let i=0;i<vertices.length;i+=6)
+    for(let j=0;j<3;j++){
+      const v=vertices[i+j]+position[j];
+      lo[j]=Math.min(lo[j],v);
+      hi[j]=Math.max(hi[j],v);
+    }
+  return {center:lo.map((v,i)=>(hi[i]+v)*0.5),radius:Math.hypot(...hi.map((v,i)=>v-lo[i]))*0.5};
 }
 function pick({geometryId,materialId}) { return {geometryId,materialId}; }

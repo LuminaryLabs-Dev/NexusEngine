@@ -5184,7 +5184,7 @@
     "./domains/build/toolchain/toolchain-resolution": "./src/core-domains/build/toolchain/kits/toolchain-resolution-kit/index.js",
     "./domains/build/toolchain/toolchain-source": "./src/core-domains/build/toolchain/kits/toolchain-source-kit/index.js"
   },
-  "registryHash": "25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c",
+  "registryHash": "78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910",
   "schema": "nexusengine.build-catalog/1",
   "sourceFiles": [
     {
@@ -5941,7 +5941,7 @@
     },
     {
       "path": "src/core-domains/build/source/kits/project-source-kit/bundle.js",
-      "sha256": "f8259e1f367b0935ceb1fe93ea4d504785fcb2a07efcd7bb95cb4d9c80b6d761"
+      "sha256": "f5a8820634caecc47ab7bc5058cf0915198790e714a43085ab914623df74a48b"
     },
     {
       "path": "src/core-domains/build/source/kits/project-source-kit/index.js",
@@ -6057,11 +6057,11 @@
     },
     {
       "path": "src/core-domains/build/target/host-native/kits/host-native-target-kit/services.js",
-      "sha256": "f9dc054513625ee5370142df831bf4f2f58cf76a3b1d0cf8ddf3bb05ce9b5215"
+      "sha256": "f0639b2a4253559acf3271460f6b873b58296520142cd9c56aef08e7f9fbdfa2"
     },
     {
       "path": "src/core-domains/build/target/host-native/kits/host-native-target-kit/viewer.js",
-      "sha256": "af2549ff0cf86eb06e4f36b8315db636a333afe0ca2674136c4fd6201d5516d2"
+      "sha256": "2736004d5b950713fec43a8725e54c3b73d06b8097aad246d480b690c4799631"
     },
     {
       "path": "src/core-domains/build/target/host-native/subdomain.manifest.js",
@@ -6157,7 +6157,7 @@
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/scene.js",
-      "sha256": "de2001b787e221ed5e0f6da9fec8ba02d1f412ed1fa822ce8391e3bd8ed0f969"
+      "sha256": "b4bd500b827e44a82d99610716f48bed8ddc4404c0d6244c17b081a69583f5f3"
     },
     {
       "path": "src/core-domains/build/target/openxr/kits/openxr-runtime-kit/services.js",
@@ -6329,7 +6329,7 @@
     },
     {
       "path": "src/core-domains/build/tests/host-native.mjs",
-      "sha256": "87fcb8512c4ba1add21ac96b5546395dad83342a70a70978d06ea60081489b37"
+      "sha256": "1b1b640828d7a346e1cc5d91aaecf6188d8422070fbbfaf6cf045ac45fe2a539"
     },
     {
       "path": "src/core-domains/build/tests/mcp-build.mjs",

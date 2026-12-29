@@ -1,4 +1,4 @@
-import { normalizeDraw } from './contracts.js';
+import { CAPABILITIES, normalizeDraw } from './contracts.js';
 
 const installed=new WeakMap();
 // Portable tints describe display RGB. Undo NexusGL's exposure-one display
@@ -53,8 +53,11 @@ export async function renderGraphicsViews(session,frame) {
     const [,,width,height]=view.viewport;
     const projection=view.viewProjection.slice();
     for(let i=2;i<16;i+=4)projection[i]=(projection[i]+projection[i+1])*.5;
+    // Keep device dimensions and the already mapped display tints intact.
+    const sampleScale=frame.antialias && width*height*4<=CAPABILITIES.maxPixels &&
+      Math.max(width,height)*2<=CAPABILITIES.maxDimension ? 2 : 1;
     await session.render({frame:{frameId:frame.frameId+'-'+view.id,width,height,clear:frame.clear,
-      view:{projection,exposure:1}},draws});
+      view:{projection,exposure:1,sampleScale}},draws});
     results.push({id:view.id,layer:view.layer,viewport:view.viewport,...session.capture()});
   }
   return results;

@@ -5,7 +5,7 @@ import { mountFeedback } from "./feedback.js";
 import { createSceneRuntime } from "../runtime.js";
 export function mountGame(container, data, onChange = () => {}) {
   let game;
-  const view = createView(container, (id) => game?.hit(id));
+  const view = createView(container, (id) => game?.hit(id), {...data.settings,bindings:data.bindings});
   view.load(data.packet);
   view.play(true);
   const geometry = {};
@@ -47,10 +47,13 @@ export function mountGame(container, data, onChange = () => {}) {
   }
   view.environment(data.settings.ocean);
   const cam = game.camera();
-  view.camera.position.fromArray(cam.position);
-  view.camera.quaternion.fromArray(cam.quaternion);
-  view.camera.fov = cam.fov;
-  view.camera.updateProjectionMatrix();
+  if(Object.entries(data.bindings).some(([id,b])=>b.camera && geometry[id])){
+    view.camera.position.fromArray(cam.position);
+    view.camera.quaternion.fromArray(cam.quaternion);
+    view.camera.fov=data.settings.camera?.fov ?? data.settings.fov ?? cam.fov;
+    view.camera.updateProjectionMatrix();
+  }
+  const initialCamera=view.camera.position.toArray();
   let jumpQueued = false;
   const keys = new Set(),
     buttons = new Set(),
@@ -122,7 +125,7 @@ export function mountGame(container, data, onChange = () => {}) {
   }
   const forward = new THREE.Vector3(
     ...(geometry[game.playerId]?.position ?? [0, 0, 0]),
-  ).sub(new THREE.Vector3(...cam.position));
+  ).sub(new THREE.Vector3(...initialCamera));
   forward.y = 0;
   if (forward.lengthSq() < 1e-6) forward.set(0, 0, -1);
   forward.normalize();
@@ -188,7 +191,7 @@ export function mountGame(container, data, onChange = () => {}) {
       state.position
     ) {
       const p = new THREE.Vector3(...state.position),
-        offset = cam.position.map(
+        offset = initialCamera.map(
           (v, i) => v - geometry[game.playerId].position[i],
         );
       view.camera.position.lerp(

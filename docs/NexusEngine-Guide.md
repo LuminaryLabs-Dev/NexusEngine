@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.8`<br>
-Core registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`<br>
-Guide content SHA-256: `aea8d74f15119c25500c7a0e6c48639b5a4c5fd7333e166a7952ddb1d19315e1`
+Core registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910`<br>
+Guide content SHA-256: `1a9470d85891c0c823ee2aeacf3f5eb15cd09bc8b1aa667d03e3af0bb5f9f36e`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1133,6 +1133,22 @@ The host owns application lifecycle, package availability, executable resolution
 
 Browser, Node, native, editor, terminal, repository, filesystem, storage, transport, and vendor SDK implementations are outside Core.
 
+## Scene presentation
+
+Render resolves one quality profile per view from the scene's playback settings.
+The project can supply defaults through `open` with a matching `presentation`.
+A document can override the camera's field of view or disable bloom without
+replacing its other settings. Per-node material overrides affect only that node.
+Lighting and Camera provide the default rig and fit. Authoring supplies
+mesh attributes and material slots. Frame pacing can adjust display resolution
+while the simulation keeps its own tick rate.
+
+The configured browser viewer uses shadows, environment reflections and
+screen effects. Portable graphics bake per-face lighting for desktop and
+tracked views. Check `session.graphics.limitations` for unavailable effects.
+The graphics provider owns device targets. See `docs/sequence-production.md`
+for the playback fields and an example.
+
 ## Provider
 
 A provider implements one Domain contract. Examples include physics solving, model inference, speech synthesis, asset retrieval, or capture rendering. Core can own request and result schemas while the provider owns vendor handles, caches, and external effects.
@@ -1624,7 +1640,7 @@ This documentation build does not push, publish, archive ProtoKits, mutate Googl
 
 # Domain Index
 
-Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
+Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -1884,7 +1900,7 @@ Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4
 
 # Core Dependency Table
 
-Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
+Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -2148,7 +2164,7 @@ Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
+Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910`
 
 ## Domains
 
@@ -3067,13 +3083,13 @@ Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
+Registry SHA-256: `78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910`
 
-- Source modules: 2179
+- Source modules: 2181
 - Manifest-proven public atoms: 648
 - Manifest-owned internal modules: 1423
 - Root contract modules: 34
-- Optional provider modules: 74
+- Optional provider modules: 76
 - Unreviewed modules: 0
 - Violations: 0
 
@@ -3134,6 +3150,7 @@ Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4
 | `kits/simulation/configured-scene-runtime-kit/browser/feedback.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/particle-compute.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/player.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
+| `kits/simulation/configured-scene-runtime-kit/browser/presentation.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/scene.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/terrain.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/view.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
@@ -3146,6 +3163,7 @@ Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4
 | `kits/simulation/configured-scene-runtime-kit/open.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/owners.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/platform-motion.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
+| `kits/simulation/configured-scene-runtime-kit/presentation.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/project.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/runtime.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/spatial/compute.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Spatial simulation adapters |

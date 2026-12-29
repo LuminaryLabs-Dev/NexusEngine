@@ -2,7 +2,7 @@ import {compileGraphicsScene} from '../../../../../../kits/render/graphics-langu
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {createEngine,CORE_DOMAIN_CATALOG,CORE_REGISTRY_SHA256} from "nexusengine";
-import {prepareNexus} from "nexusengine/kits/simulation/configured-scene-runtime";
+import {prepareNexus,requiresLivePlayback} from "nexusengine/kits/simulation/configured-scene-runtime";
 import {contentIntegrity,stableJson} from "../../../contracts.js";
 import {classifyOperations,describeOperation} from "../../../classification/kits/portability-classifier-kit/operations.js";
 import {lowerDocument,xrFrame} from "../../../compile/kits/rust-lowering-kit/document.js";
@@ -38,7 +38,8 @@ export async function inspectDocument(project,override) {
   const installed=new Set(engine.kits.map(k=>k.id));
   const base=new Set(host.kits.map(k=>k.id));
   const roles=new Set();
-  if (document.playback || document.display || plan.outputs.scene) {
+  const livePlayback=requiresLivePlayback(document);
+  if (livePlayback || document.display || plan.outputs.scene) {
     for(const role of ["clock","sensors","particleView","particles"])roles.add(role);
     if(document.playback?.xr)roles.add("tracking");
   }
@@ -53,7 +54,7 @@ export async function inspectDocument(project,override) {
   const kits=catalog.filter(k=>selected.has(k.id));
   let native,reason;
   try {
-    if(document.playback || document.display) throw Error("Presentation requires a runtime provider");
+    if(livePlayback || document.display) throw Error("Presentation requires a runtime provider");
     native=lowerDocument(plan,calculations);
   } catch(error) {reason=error.message;}
   const manifest={entry,lock:prepared.lock,registry:CORE_REGISTRY_SHA256,
@@ -71,10 +72,10 @@ export async function inspectDocument(project,override) {
   const graphics=document.graphics;
   let bindings=project.buildConfig.xr;
   if(graphics){
-    compileGraphicsScene(graphics);
+    const scene=compileGraphicsScene(graphics,document.playback);
     const positions=[...new Set(graphics.draws.map(d=>d.bind).filter(Boolean))];
     for(const name of positions)if(!Object.hasOwn(plan.outputs,name))throw Error("Missing graphics output "+name);
-    manifest.graphics={positions,commands:graphics.draws.length};
+    manifest.graphics={positions,commands:graphics.draws.length,limitations:scene.limitations};
     bindings??={inputs:{},position:positions[0]};
   }
   const xr=native && bindings ? xrFrame(manifest,bindings) : null;
@@ -109,7 +110,7 @@ export async function inspectDocument(project,override) {
   // Only a self-contained frame can be driven synchronously by OpenXR.
   // Retain Sequence for state and events, and reject unresolved waits.
   let mixedFrame;
-  if(!native && bindings && bridges.length && !document.display && !document.playback &&
+  if(!native && bindings && bridges.length && !document.display && !livePlayback &&
      Object.keys(plan.inputs).every(k=>Object.hasOwn(plan.defaults??{},k)||Object.hasOwn(bindings.inputs??{},k)) &&
      operations.every(op=>!["event lifecycle","asynchronous implementation","effect lifecycle","runtime handle","project transaction"].includes(op.reason))){
     const roles={pressed:"boolean",x:"number",y:"number",z:"number",dt:"number"};
@@ -151,7 +152,7 @@ const host=createEngine(), bundle=JSON.parse(${JSON.stringify(bundle.data)});
 const links={documents:new Map(bundle.documents),assets:new Map(bundle.assets),factories:new Map([${pairs}])};
 const {prepared}=await prepareNexus(host,bundle.document,{...links,compileOnly:true});
 globalThis.nexus=Object.freeze({
-  ${bundle.manifest.graphics?"graphics:compileGraphicsScene(bundle.document.graphics),"+(browser?"createWebGLRenderer,mountGraphicsView,":""):""}
+  ${bundle.manifest.graphics?"graphics:compileGraphicsScene(bundle.document.graphics,bundle.document.playback),"+(browser?"createWebGLRenderer,mountGraphicsView,":""):""}
   modules:Object.freeze({${extra.map((name,i)=>JSON.stringify(name)+":m"+i).join(",")}}),
   run:(inputs={},options={})=>prepared.run(inputs,options),
   open:(options={})=>openNexus(host,bundle.document,{...options,...links}),

@@ -119,3 +119,24 @@ export function createFrameSession(backend) {
   }
   return {run,lose,recover,getState:()=>structuredClone(state)};
 }
+
+// Reduce resolution only after sustained missed frames. Require a longer
+// recovery window so oscillating samples cannot continually resize buffers.
+export function createResolutionControl(profile) {
+  const initial=profile.renderScale, minimum=Math.min(initial,0.6);
+  let scale=initial, slow=0, fast=0;
+  return {
+    get scale(){return scale;},
+    sample(milliseconds) {
+      if(!profile.adaptive || milliseconds<=0 || milliseconds>500)return scale;
+      const {budget}=frameBudget(milliseconds,profile.targetFps);
+      slow=milliseconds>1.22*budget ? slow+1 : 0;
+      fast=milliseconds<=1.05*budget ? fast+1 : 0;
+      if(slow>=12 || fast>=90){
+        scale=Math.max(minimum,Math.min(initial,scale+(slow>=12 ? -0.1 : 0.05)));
+        slow=fast=0;
+      }
+      return scale;
+    }
+  };
+}

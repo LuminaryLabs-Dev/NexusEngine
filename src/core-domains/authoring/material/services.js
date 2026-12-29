@@ -8,6 +8,20 @@ import {
   requireText,
   vector,
 } from "../contracts/value.js";
+// Resolve partial scene surfaces at the presentation boundary. Shared assets
+// remain immutable. A local sampler change keeps the referenced image.
+export function resolveAuthoringSurface(defaults, authored={}, local={}) {
+  const merged={...defaults,...authored,...local};
+  if(typeof merged.alphaMode==="string")merged.alphaMode=merged.alphaMode.toUpperCase();
+  const textures={};
+  for(const layer of [defaults,authored,local]){
+    for(const [slot,binding] of Object.entries(layer?.textures??{})){
+      if(binding===null)delete textures[slot];
+      else Object.defineProperty(textures,slot,{value:{...textures[slot],...binding},enumerable:true,configurable:true});
+    }
+  }
+  return normalizeAuthoringMaterial({...merged,textures});
+}
 export function normalizeAuthoringMaterial(c) {
   c = canonical(c);
   requireFields(

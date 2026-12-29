@@ -43,3 +43,5 @@ export function createRenderLightingDomain(config = {}) {
     createLightCullingKit(config.lightCulling)
   ];
 }
+
+export { distantIllumination } from "./lighting.js";

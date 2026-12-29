@@ -20,3 +20,18 @@ export function describeSceneCamera(settings={}) {
       far<=near||fov>=180) throw RangeError("Invalid scene camera");
   return {view,center,radius,fov,near,far,distance,controller};
 }
+
+// Fit the sphere to the narrower dimension. Explicit framing and clipping
+// planes always win; a tiny prop and a terrain tile need different ranges.
+export function frameSceneCamera(camera, boundsRadius, aspect, authored = {}) {
+  if(!Number.isFinite(aspect)||aspect<=0||!Number.isFinite(boundsRadius)||boundsRadius<0)
+    throw RangeError("Invalid scene bounds or viewport");
+  const radius=camera.radius ?? (boundsRadius || 0.4);
+  const angle=Math.atan(Math.tan(camera.fov*Math.PI/360)*Math.min(1,aspect));
+  const distance=camera.distance ?? (camera.radius!=null
+    ? radius*4.16/Math.min(1,aspect) : radius*DEFAULT_CAMERA_FRAMING_POLICY.padding/Math.sin(angle));
+  const near=authored.near ?? Math.min(camera.near,distance/100);
+  const far=authored.far ?? Math.max(camera.far,distance+radius*8);
+  if(!(far>near))throw RangeError("Invalid scene clipping planes");
+  return {distance,near,far};
+}

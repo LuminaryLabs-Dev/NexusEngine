@@ -1,52 +1,34 @@
 import * as THREE from "three";
 // Optional Three.js host adapter. No authoring UI, OrbitControls or transform gizmos.
-export function createView(container, onSelect = () => {}) {
- const scene=new THREE.Scene();scene.background=new THREE.Color("#142b40");scene.fog=new THREE.Fog("#142b40",70,240);
- const camera=new THREE.PerspectiveCamera(42,1,.1,500);
- const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;container.append(renderer.domElement);
- scene.add(new THREE.HemisphereLight(0xc6e6ff,0x28352b,2.6));
- const light=new THREE.DirectionalLight(0xffedcf,3.2);light.position.set(-12,30,10);light.castShadow=true;light.shadow.mapSize.set(2048,2048);
- Object.assign(light.shadow.camera,{left:-45,right:45,top:35,bottom:-45,near:1,far:130});light.shadow.bias=-.0004;scene.add(light);
+import {resolveScenePresentation} from "../presentation.js";
+import {applyAssemblyCamera,attachAssemblyLights,configureView,fitSceneCamera,meshGeometry,rgb,surfaceLibrary} from "./presentation.js";
+export function createView(container, onSelect = () => {}, settings={}) {
+ const appearance=resolveScenePresentation(settings);
+ const scene=new THREE.Scene();
+ const {fov,near,far}=appearance.camera;
+ const camera=new THREE.PerspectiveCamera(fov,1,near,far);
+ const renderer=new THREE.WebGLRenderer({antialias:appearance.quality.antialias,preserveDrawingBuffer:true});
+ const view=configureView(renderer,scene,appearance);
+ container.append(renderer.domElement);
+ let library,refit;
  const group=new THREE.Group(),effects=new THREE.Group();scene.add(group,effects);let packet,frame;
  const click=e=>{const r=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects(group.children,false).find(h=>h.object.visible&&h.object.userData.meshId);if(hit)onSelect(hit.object.userData.id);};
  renderer.domElement.addEventListener("click",click);
- function clear(){for(const o of [...group.children]){group.remove(o);o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}}
+ function clear(){for(const o of [...group.children]){group.remove(o);o.geometry.dispose();if(!o.userData.meshId)o.material.dispose();}library?.dispose();}
   function load(data) {
     packet = data;
     clear();
+    library=surfaceLibrary(appearance,{...appearance.textures,...Object.fromEntries((packet.images??[]).map(i=>[i.id,i.raster]))});
     for (const n of packet.assembly.nodes.filter(
       (n) => n.included && n.visible,
     )) {
       let geo, materials;
       if (n.meshId) {
         const source = packet.meshes.find((m) => m.id === n.meshId);
-        geo = new THREE.BufferGeometry();
-        geo.setAttribute(
-          "position",
-          new THREE.Float32BufferAttribute(source.positions, 3),
-        );
-        geo.setIndex(source.indices);
-        if (source.normals?.length)
-          geo.setAttribute(
-            "normal",
-            new THREE.Float32BufferAttribute(source.normals, 3),
-          );
-        else geo.computeVertexNormals();
-        materials = n.materials.map((id) => {
-          const p = packet.materials.find((m) => m.id === id)?.pbr ?? {},
-            c = p.baseColor ?? [0.5, 0.65, 0.8, 1];
-          return new THREE.MeshStandardMaterial({
-            color: new THREE.Color(...c.slice(0, 3)),
-            roughness: p.roughness ?? 0.6,
-            metalness: p.metallic ?? 0,
-          });
-        });
-        if (!materials.length)
-          materials = [new THREE.MeshStandardMaterial({ color: 0x7596aa })];
-        for (const g of source.groups ?? [])
-          geo.addGroup(g.start, g.count, g.material);
+        geo=meshGeometry(source);
+        const patch=settings.bindings?.[n.id]?.render?.material;
+        materials=(n.materials.length?n.materials:[null]).map(id=>
+          library.surface(packet.materials.find(m=>m.id===id)?.pbr,patch,geo.hasAttribute("color")));
       } else {
         geo = new THREE.OctahedronGeometry(0.22);
         materials = [
@@ -57,23 +39,54 @@ export function createView(container, onSelect = () => {}) {
         geo,
         materials.length === 1 ? materials[0] : materials,
       );
-      object.castShadow = object.receiveShadow = !!n.meshId;
+      const options=settings.bindings?.[n.id]?.render;
+      object.castShadow=options?.castShadow??!!n.meshId;
+      object.receiveShadow=options?.receiveShadow??!!n.meshId;
       object.applyMatrix4(new THREE.Matrix4().fromArray(n.worldMatrix));
       object.userData = { id: n.id, meshId: n.meshId };
       group.add(object);
     }
+    const nodes=new Map(group.children.map(object=>[object.userData.id,object]));
+    attachAssemblyLights(packet.assembly,nodes);
+    const bounds=new THREE.Box3().setFromObject(group);
+    const center=bounds.getCenter(new THREE.Vector3()), radius=bounds.getSize(new THREE.Vector3()).length()*0.5;
+    view.fit(center,Math.max(.5,radius*1.08));
+    const lens=packet.assembly.cameras?.[0];
+    refit=null;
+    if(!applyAssemblyCamera(camera,lens,nodes.get(lens?.nodeId))){
+      const fit=()=>fitSceneCamera(camera,appearance.camera,settings,center,radius);
+      fit();
+      const position=camera.position.clone(), rotation=camera.quaternion.clone();
+      let {near,far}=camera;
+      refit=()=>{
+        // A player controller or a host can take over the camera after load.
+        if(!camera.position.equals(position) || !camera.quaternion.equals(rotation) ||
+           camera.fov!==appearance.camera.fov || camera.near!==near || camera.far!==far){refit=null;return;}
+        fit();
+        position.copy(camera.position);rotation.copy(camera.quaternion);
+        ({near,far}=camera);
+      };
+    }
   }
 
- function resize(){const r=container.getBoundingClientRect();renderer.setSize(r.width,r.height);camera.aspect=r.width/Math.max(1,r.height);camera.updateProjectionMatrix();}
+ function resize(){
+   const r=container.getBoundingClientRect();
+   renderer.setSize(r.width,r.height);
+   const aspect=Math.max(1,r.width)/Math.max(1,r.height);
+   if(camera.aspect===aspect)return;
+   camera.aspect=aspect;
+   refit?.();
+   camera.updateProjectionMatrix();
+ }
  const observer=new ResizeObserver(resize);observer.observe(container);resize();
- function render(){renderer.render(scene,camera);frame=requestAnimationFrame(render);}render();
+ function render(){view.draw(camera);frame=requestAnimationFrame(render);}render();
  return {load,objects:group.children,camera,effects,
- play(){for(const o of group.children)if(!o.userData.meshId)o.visible=false;},
+ play(){for(const o of group.children)if(!o.userData.meshId)o.material.visible=false;},
     environment(ocean = false) {
-      scene.background = new THREE.Color(ocean ? "#9dc5e0" : "#142b40");
-      scene.fog.color.copy(scene.background);
-      scene.fog.near = ocean ? 130 : 70;
-      scene.fog.far = ocean ? 400 : 240;
+      const color=rgb(settings.backgroundColor??(ocean?"#9dc5e0":appearance.background));
+      renderer.setClearColor(color);
+      if(settings.fog===undefined && !settings.weather)
+        scene.fog=ocean?new THREE.Fog(color,130,400):null;
 
       if (ocean && !scene.getObjectByName("scene-sea")) {
         const sea = new THREE.Mesh(
@@ -121,6 +134,6 @@ export function createView(container, onSelect = () => {}) {
       if (sea) sea.visible = ocean;
     },
 
- dispose(){cancelAnimationFrame(frame);observer.disconnect();renderer.domElement.removeEventListener("click",click);clear();const sea=scene.getObjectByName("scene-sea");if(sea){sea.geometry.dispose();sea.material.normalMap?.dispose();sea.material.dispose();}renderer.dispose();renderer.domElement.remove();}
+ dispose(){cancelAnimationFrame(frame);observer.disconnect();renderer.domElement.removeEventListener("click",click);clear();const sea=scene.getObjectByName("scene-sea");if(sea){sea.geometry.dispose();sea.material.normalMap?.dispose();sea.material.dispose();}view.dispose();renderer.dispose();renderer.domElement.remove();}
  };
 }

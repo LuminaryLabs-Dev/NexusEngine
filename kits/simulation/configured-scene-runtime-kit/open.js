@@ -3,6 +3,7 @@ import { createEngine, CORE_DOMAIN_CATALOG } from "nexusengine";
 import { nexusInputs } from "nexusengine/domains/runtime/sequence";
 import { readBundle } from "./documents.js";
 import { owners } from "./owners.js";
+import { resolveScenePresentation } from "./presentation.js";
 import { mountScene } from "./mount.js";
 
 const active = new WeakMap();
@@ -153,7 +154,11 @@ export async function openNexus(host, source, options = {}) {
   }
   if(live && (options.xr || playback.xr)) await activate("tracking",settings.player?.id ? {playerId:settings.player.id} : {});
   if(options.computeProvider && !n.particleSystem) throw Error("Requested particle compute without a particle system");
-  const playbackSession = live ? mountScene({engine,document,scene,actions,targets,options}) : null;
+  const graphics=document.graphics ? compileGraphicsScene(document.graphics,playback) : null;
+  // The portable stream owns its overrides, even when it accompanies a live scene.
+  const appearance=live || (graphics && options.mount!==false)
+    ? resolveScenePresentation(playback,graphics?.profile) : undefined;
+  const playbackSession = live ? mountScene({engine,document,scene,actions,targets,options,appearance}) : null;
   let disposed = false, completion, generation = 0;
   const start = saved => {
     const current=++generation;
@@ -165,12 +170,11 @@ export async function openNexus(host, source, options = {}) {
       if(!disposed && current===generation && error.name!=="AbortError")options.onError?.(error);
     });
   };
-  const graphics=document.graphics ? compileGraphicsScene(document.graphics) : null;
   const session = {
     ...(graphics && {graphics}),
     engine,document,scene,outputs,prepared,receipt:options.record ? result.receipt : undefined,
     get completion(){return completion ?? Promise.resolve(outputs);},
-    get presentation(){return playbackSession?.presentation;},
+    get presentation(){return playbackSession?.presentation ?? appearance;},
     get message(){return playbackSession?.message??"";},
     cancel(){
       requireLive();

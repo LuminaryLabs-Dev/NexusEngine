@@ -4,6 +4,36 @@ import * as r from "nexusengine/domains/render";
 import { createMaterialDomain } from "nexusengine/domains/material";
 import { createLightingDescriptor } from "nexusengine/domains/lighting";
 
+import { resolveRenderProfile, displayColor } from "nexusengine/domains/render/pipeline/quality";
+import { frameSceneCamera, describeSceneCamera } from "nexusengine/domains/camera";
+import { resolveAuthoringSurface } from "nexusengine/domains/authoring/material";
+
+{
+  const profile=resolveRenderProfile();
+  assert.deepEqual(profile.passes,["ambientOcclusion","bloom","toneMap"]);
+  const dark=resolveRenderProfile({lights:[],exposure:0,backgroundColor:0,
+    quality:{effects:false,shadows:false,renderScale:.75,antialias:false,gain:[0,1,1]}});
+  assert.equal(dark.background,0);
+  assert.equal(dark.environment,0);
+  assert.deepEqual(displayColor([1,2,3],dark),[0,0,0]);
+  assert.deepEqual(dark.passes,["colorGrade","toneMap"]);
+  assert(!dark.adaptive && !dark.shadows && !dark.antialias);
+  assert.equal(resolveRenderProfile({quality:{effects:false,bloom:.3}}).bloom,.3);
+  for(const quality of [{gain:[1,0]},{shadows:"on"},{toneMapping:"?"},{renderScale:0},{targetFps:0}])
+    assert.throws(()=>resolveRenderProfile({quality}));
+  const lens=describeSceneCamera();
+  assert(frameSceneCamera(lens,2,.5).distance>frameSceneCamera(lens,2,2).distance);
+  const fixed={distance:10,near:.03,far:50};
+  assert.deepEqual(frameSceneCamera(describeSceneCamera(fixed),300,.5,fixed),fixed);
+  const paint={metallic:.6,roughness:.8,textures:{baseColor:{imageId:"swatch"}}};
+  const result=resolveAuthoringSurface(paint,{roughness:.4},{roughness:0,textures:{baseColor:{wrapS:"CLAMP_TO_EDGE"}}});
+  assert.equal(result.metallic,.6);
+  assert.equal(result.roughness,0);
+  assert.equal(result.textures.baseColor.imageId,"swatch");
+  assert.equal(result.textures.baseColor.wrapS,"CLAMP_TO_EDGE");
+  assert.equal(paint.textures.baseColor.wrapS,undefined);
+}
+
 const kits = ["Contracts","Lifecycle","Device","Surface","Resource","Buffer","Texture","Shader"]
   .flatMap(key=>r["createRender"+key+"Domain"]());
 const engine = createEngine({kits:[...kits,...createMaterialDomain(),...r.createRenderLightingDomain(),...r.createRenderPipelineDomain()]});

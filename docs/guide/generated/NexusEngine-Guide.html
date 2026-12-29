@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.8</strong><br>
-      Core registry SHA-256: 25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c<br>
-      Guide content SHA-256: aea8d74f15119c25500c7a0e6c48639b5a4c5fd7333e166a7952ddb1d19315e1<br><br>
+      Core registry SHA-256: 78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910<br>
+      Guide content SHA-256: 1a9470d85891c0c823ee2aeacf3f5eb15cd09bc8b1aa667d03e3af0bb5f9f36e<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1181,6 +1181,19 @@ the session. Treat unavailable tracking as a temporary loss of location.</p>
 <h2>Host</h2>
 <p>The host owns application lifecycle, package availability, executable resolution, runtime construction, persistence, and rollback. Core retains only portable host capability contracts under <code>n:host</code>.</p>
 <p>Browser, Node, native, editor, terminal, repository, filesystem, storage, transport, and vendor SDK implementations are outside Core.</p>
+<h2>Scene presentation</h2>
+<p>Render resolves one quality profile per view from the scene&#39;s playback settings.
+The project can supply defaults through <code>open</code> with a matching <code>presentation</code>.
+A document can override the camera&#39;s field of view or disable bloom without
+replacing its other settings. Per-node material overrides affect only that node.
+Lighting and Camera provide the default rig and fit. Authoring supplies
+mesh attributes and material slots. Frame pacing can adjust display resolution
+while the simulation keeps its own tick rate.</p>
+<p>The configured browser viewer uses shadows, environment reflections and
+screen effects. Portable graphics bake per-face lighting for desktop and
+tracked views. Check <code>session.graphics.limitations</code> for unavailable effects.
+The graphics provider owns device targets. See <code>docs/sequence-production.md</code>
+for the playback fields and an example.</p>
 <h2>Provider</h2>
 <p>A provider implements one Domain contract. Examples include physics solving, model inference, speech synthesis, asset retrieval, or capture rendering. Core can own request and result schemas while the provider owns vendor handles, caches, and external effects.</p>
 <p>For Physics, <code>nexusengine/domains/physics/provider-contract</code> validates a
@@ -1604,7 +1617,7 @@ candidate approved by the maintainer.</p>
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c</code></p>
+<p>Registry SHA-256: <code>78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -1864,7 +1877,7 @@ candidate approved by the maintainer.</p>
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c</code></p>
+<p>Registry SHA-256: <code>78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910</code></p>
 <table>
 <thead>
 <tr>
@@ -3136,7 +3149,7 @@ candidate approved by the maintainer.</p>
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c</code></p>
+<p>Registry SHA-256: <code>78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -8560,13 +8573,13 @@ candidate approved by the maintainer.</p>
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c</code></p>
+<p>Registry SHA-256: <code>78fb0b68a8d51c5d2fa85db360a17631478d6ca0411dcfb851bae61e1aa57910</code></p>
 <ul>
-<li>Source modules: 2179</li>
+<li>Source modules: 2181</li>
 <li>Manifest-proven public atoms: 648</li>
 <li>Manifest-owned internal modules: 1423</li>
 <li>Root contract modules: 34</li>
-<li>Optional provider modules: 74</li>
+<li>Optional provider modules: 76</li>
 <li>Unreviewed modules: 0</li>
 <li>Violations: 0</li>
 </ul>
@@ -8910,6 +8923,12 @@ candidate approved by the maintainer.</p>
 <td>NexusEngine optional Configured scene runtime Kit</td>
 </tr>
 <tr>
+<td><code>kits/simulation/configured-scene-runtime-kit/browser/presentation.js</code></td>
+<td><code>n:simulation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Configured scene runtime Kit</td>
+</tr>
+<tr>
 <td><code>kits/simulation/configured-scene-runtime-kit/browser/scene.js</code></td>
 <td><code>n:simulation</code></td>
 <td>optional-provider-kit</td>
@@ -8977,6 +8996,12 @@ candidate approved by the maintainer.</p>
 </tr>
 <tr>
 <td><code>kits/simulation/configured-scene-runtime-kit/platform-motion.js</code></td>
+<td><code>n:simulation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Configured scene runtime Kit</td>
+</tr>
+<tr>
+<td><code>kits/simulation/configured-scene-runtime-kit/presentation.js</code></td>
 <td><code>n:simulation</code></td>
 <td>optional-provider-kit</td>
 <td>NexusEngine optional Configured scene runtime Kit</td>
