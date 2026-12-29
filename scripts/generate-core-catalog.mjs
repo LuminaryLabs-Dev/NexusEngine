@@ -1,4 +1,5 @@
 import { stable } from "../src/foundation/stable-values.js";
+import { domainGuides } from "./domain-guides.mjs";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -255,17 +256,19 @@ function renderBuildTargets(catalog, registryHash) {
   return lines.join("\n");
 }
 
-function renderSourceDomainReadme(manifest, registryHash) {
+function renderSourceDomainReadme(manifest, registryHash, file, guides) {
+  const notes = guides.rootNotes.get(manifest.domainPath);
   const lines = [
     `# ${manifest.label} Domain`,
     "",
-    "This file is generated from the Domain manifest. Do not edit it directly.",
+    "Generated from the Domain manifest and docs/guide/domain-usage.json. Do not edit directly.",
     "",
     `- Path: \`${manifest.domainPath}\``,
     `- Status: \`${manifest.status}\``,
     `- Registry SHA-256: \`${registryHash}\``,
     `- Public entry: \`nexusengine${manifest.publicEntry.subpath.slice(1)}\``,
     "",
+    ...notes.start,
     "## Responsibility",
     "",
     manifest.ownership.responsibility,
@@ -285,7 +288,7 @@ function renderSourceDomainReadme(manifest, registryHash) {
   else {
     lines.push("| Path | Responsibility |", "| --- | --- |");
     for (const subdomain of manifest.subdomains) {
-      lines.push(`| \`${subdomain.identity.domainPath}\` | ${subdomain.ownership.responsibility} |`);
+      lines.push(`| ${guides.link(file, subdomain.identity.domainPath)} | ${subdomain.ownership.responsibility} |`);
     }
   }
   lines.push("", "## Atomic Kits", "", "| Kit | Import | Responsibility |", "| --- | --- | --- |");
@@ -296,6 +299,7 @@ function renderSourceDomainReadme(manifest, registryHash) {
   if (manifest.domainPath === "n:authoring") {
     lines.push("## Indexed package access", "", "See [indexed and chunked packages](../../../docs/AUTHORING-PACKAGES.md) for the existing Persistence Kits’ v1/v2 readers, explicit chunked saves, host compatibility and remaining lazy-store limitations.", "");
   }
+  lines.push(...notes.end);
   return lines.join("\n");
 }
 
@@ -392,9 +396,12 @@ if (buildDomains.length) {
   outputs.set(path.join(root, "docs", "generated", "BUILD-SOURCE-REGISTRY.json"), stableJson(buildSourceRegistry));
 }
 
+const guides = domainGuides(root, catalog, packageExports);
+for (const [file, content] of guides.outputs) outputs.set(file, content);
+
 for (const { manifestPath, manifest } of records) {
   const readmePath = path.join(path.dirname(manifestPath), "README.md");
-  let rendered = renderSourceDomainReadme(manifest, registryHash);
+  let rendered = renderSourceDomainReadme(manifest, registryHash, posix(readmePath), guides);
   const existing = fs.existsSync(readmePath) ? fs.readFileSync(readmePath, "utf8") : null;
   // The central catalog binds current source integrity. Retain unchanged Domain
   // documentation and its historical generation stamp during additive registration.

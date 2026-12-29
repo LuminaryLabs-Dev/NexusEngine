@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bellwake</title>
+  <style>
+    body { margin:0; background:#091c2e; color:#d6e8ec; font:1.125rem/1.6 system-ui,sans-serif }
+    main { width:min(36rem,88%); margin:9vh auto }
+    h1 { font:normal 3.6rem Georgia,serif; margin:0; color:#ffdb91 }
+    meter { display:block; width:100%; height:2rem; accent-color:#6dd5cb }
+    #view { font:1rem/2 ui-monospace,monospace; white-space:pre-wrap; color:#8ceadc }
+    output { display:block; min-height:2em; color:#ffdb91 }
+    kbd { border:1px solid #7196ad; border-radius:4px; padding:.1em .32em }
+    aside { font-size:.95rem; border-top:1px solid #345266; padding-top:.9rem }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Bellwake</h1>
+  <p>Light both crossings before you lose three flames.</p>
+  <label for="buoy">Ring on the clear side when the buoy crests.</label>
+  <meter id="buoy" min="0" max="1"></meter>
+  <pre id="view">Loading the dock</pre>
+  <output id="answer" aria-live="polite"></output>
+  <p><kbd>Q</kbd> Left &nbsp; <kbd>E</kbd> Right &nbsp; <kbd>Space</kbd> Ring</p>
+  <aside><kbd>P</kbd> Pause or resume &nbsp; <kbd>S</kbd> Save &nbsp; <kbd>L</kbd> Load &nbsp; <kbd>R</kbd> Restart</aside>
+</main>
+<script type="module" src="./play.js"></script>
+</body>
+</html>

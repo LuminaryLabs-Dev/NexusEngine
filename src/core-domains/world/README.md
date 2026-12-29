@@ -1,11 +1,29 @@
 # World Domain
 
-This file is generated from the Domain manifest. Do not edit it directly.
+Generated from the Domain manifest and docs/guide/domain-usage.json. Do not edit directly.
 
 - Path: `n:world`
 - Status: `stable-candidate`
-- Registry SHA-256: `6a107d85a5a389dabf666cf1115205cb62af3d5d6830cf4a910fa3079d35fd02`
+- Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
 - Public entry: `nexusengine/domains/world`
+
+## Try it
+
+Find a route between two generated regions and retry the request safely.
+
+From the checkout root after [setup](../../../README.md#start-here), run the [example](tests/restored-world-behaviors.mjs).
+
+```bash
+node src/core-domains/world/tests/restored-world-behaviors.mjs
+```
+
+Take the first and last positions from the generated snapshot. Call `n.pathfinding.requestPath` in `navmesh2d` mode, repeat `path:1` unchanged, then reuse that ID with a different goal.
+
+**Expected result**   The original request resolves. The retry returns the same receipt without changing the pathfinding snapshot. A changed destination under `path:1` is rejected.
+
+**If it fails**   If a new route fails, confirm that both positions came from the same walkability snapshot. A changed destination needs a fresh operation ID.
+
+Continue to [`n:world:navigation:pathfinding`](navigation/pathfinding/README.md) or [choose another job](../../../docs/guide/generated/domain-usage.md).
 
 ## Responsibility
 
@@ -30,23 +48,23 @@ Own world identity, cells, partitions, surfaces, deterministic assembly, and wor
 
 | Path | Responsibility |
 | --- | --- |
-| `n:world:scene` | Own host-neutral scene identity, lifecycle, transition, binding descriptors, and scene snapshots. |
-| `n:world:weather` | Own weather conditions, tendencies, regions, layers, sampling, and deterministic evolution. |
-| `n:world:foundation` | Own deterministic foundation contributions, composition, sampling, and cell resolution. |
-| `n:world:feature` | Own semantic world feature definitions, registries, lifecycle, queries, and composition. |
-| `n:world:feature:landform` | Own semantic elevation and landform feature descriptors. |
-| `n:world:feature:hydrology` | Own semantic watershed, water path, water body, and wetland feature descriptors. |
-| `n:world:feature:ecology` | Own semantic biome, habitat, vegetation-region, and ecotone feature descriptors. |
-| `n:world:feature:settlement` | Own semantic settlement, route, structure, and infrastructure feature descriptors. |
-| `n:world:feature:atmosphere` | Own semantic cloud, fog, wind, thermal, precipitation, and visibility feature descriptors. |
-| `n:world:navigation` | Own renderer-neutral navigation graphs, path queries, route fields, and landmark guidance. |
-| `n:world:navigation:navmesh` | Own deterministic 2D navigation cells, portals, and 3D waypoint graphs derived from walkability. |
-| `n:world:navigation:pathfinding` | Own deterministic path requests, A* resolution, results, and graph adapters. |
-| `n:world:navigation:route-field` | Own generic route marker and corridor descriptors plus deterministic proximity queries. |
-| `n:world:navigation:landmark-guidance` | Own reusable landmark discovery, reach, completion, priority, and proximity state. |
-| `n:world:generation` | Own deterministic generic region, connector, point, graph, and walkability generation. |
-| `n:world:terrain` | Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence. |
-| `n:world:water-surface` | Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries. |
+| [`n:world:scene`](scene/README.md) | Own host-neutral scene identity, lifecycle, transition, binding descriptors, and scene snapshots. |
+| [`n:world:weather`](weather/README.md) | Own weather conditions, tendencies, regions, layers, sampling, and deterministic evolution. |
+| [`n:world:foundation`](world-foundation-domain/README.md) | Own deterministic foundation contributions, composition, sampling, and cell resolution. |
+| [`n:world:feature`](world-feature-domain/README.md) | Own semantic world feature definitions, registries, lifecycle, queries, and composition. |
+| [`n:world:feature:landform`](world-feature-domain/landform-feature-domain/README.md) | Own semantic elevation and landform feature descriptors. |
+| [`n:world:feature:hydrology`](world-feature-domain/hydrology-feature-domain/README.md) | Own semantic watershed, water path, water body, and wetland feature descriptors. |
+| [`n:world:feature:ecology`](world-feature-domain/ecology-feature-domain/README.md) | Own semantic biome, habitat, vegetation-region, and ecotone feature descriptors. |
+| [`n:world:feature:settlement`](world-feature-domain/settlement-feature-domain/README.md) | Own semantic settlement, route, structure, and infrastructure feature descriptors. |
+| [`n:world:feature:atmosphere`](world-feature-domain/atmosphere-feature-domain/README.md) | Own semantic cloud, fog, wind, thermal, precipitation, and visibility feature descriptors. |
+| [`n:world:navigation`](navigation/README.md) | Own renderer-neutral navigation graphs, path queries, route fields, and landmark guidance. |
+| [`n:world:navigation:navmesh`](navigation/navmesh/README.md) | Own deterministic 2D navigation cells, portals, and 3D waypoint graphs derived from walkability. |
+| [`n:world:navigation:pathfinding`](navigation/pathfinding/README.md) | Own deterministic path requests, A* resolution, results, and graph adapters. |
+| [`n:world:navigation:route-field`](navigation/route-field/README.md) | Own generic route marker and corridor descriptors plus deterministic proximity queries. |
+| [`n:world:navigation:landmark-guidance`](navigation/landmark-guidance/README.md) | Own reusable landmark discovery, reach, completion, priority, and proximity state. |
+| [`n:world:generation`](generation/README.md) | Own deterministic generic region, connector, point, graph, and walkability generation. |
+| [`n:world:terrain`](terrain/README.md) | Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence. |
+| [`n:world:water-surface`](water-surface/README.md) | Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries. |
 
 ## Atomic Kits
 
@@ -77,3 +95,23 @@ Own world identity, cells, partitions, surfaces, deterministic assembly, and wor
 - Duplicate install: Return the installed World API without duplicate state or systems.
 - Snapshot: Serialize World state and descriptors.
 - Reset: Restore the configured World baseline.
+
+## Public entry points
+
+- Required tokens — `n:spatial`
+- Optional tokens — None declared
+- Contract evidence — [world-foundation-domain-smoke.mjs](../../../tests/core-domains/world-foundation-domain-smoke.mjs), [core-world-domain.mjs](../../../tests/core-world-domain.mjs)
+
+| Kit | Public export | Requires |
+| --- | --- | --- |
+| [`world-state-kit`](world-domain.js) | `createWorldDomain` from `nexusengine/domains/world/runtime` | `n:spatial` |
+
+If installation reports `n:spatial` missing, check the provider in [`n:spatial`](../spatial/README.md) before changing the consumer.
+
+For a Sequence, inspect `world.getActiveCells` from `world-state-kit`. Match its ports before binding a step.
+
+- Inputs — `id (data)`
+- Optional inputs — None declared
+- Outputs — `value (data)`
+
+Inspect the [operation catalog](../../../docs/generated/NEXUS-OPERATIONS.json) for all ports. Check `engine.n.sequence.discoverOperations()` on the receiving engine before using a runtime operation.

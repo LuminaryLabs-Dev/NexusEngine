@@ -36,3 +36,35 @@ A Worker can enter `waiting` after an evidence-bound loop wait, with the same
 assignment identity and budget. Resume requires its complete checkpoint plus a
 trusted wake receipt. A waiting Worker cannot be reassigned or silently started as
 a fresh loop. Child completion does not accept the parent's goal.
+
+<!-- Generated domain guide. Edit the manifest or docs/guide/domain-usage.json. -->
+## Agent Worker · `n:agent:worker`
+
+Own portable worker identity, bounded assignments and result references.
+
+[Agent exercise](../README.md#try-it)   ·   [All domains](../../../../docs/guide/generated/domain-usage.md)
+
+Run `node examples/guide/domain.mjs n:agent:worker agent-worker-kit` from the checkout root. Look for `createAgentWorkerKit` and its public entry.
+
+- Required tokens — `n:agent`
+- Optional tokens — None declared
+- Contract evidence — [core-agent-kit-smoke.mjs](../../../../tests/core-kits/core-agent-kit-smoke.mjs), [core-agent-loop-canonical-completion-smoke.mjs](../../../../tests/core-kits/core-agent-loop-canonical-completion-smoke.mjs), [core-agent-loop-composition-smoke.mjs](../../../../tests/core-kits/core-agent-loop-composition-smoke.mjs), [core-agent-loop-coordination-smoke.mjs](../../../../tests/core-kits/core-agent-loop-coordination-smoke.mjs), [core-agent-loop-recovery-smoke.mjs](../../../../tests/core-kits/core-agent-loop-recovery-smoke.mjs), [core-agent-loop-specialized-smoke.mjs](../../../../tests/core-kits/core-agent-loop-specialized-smoke.mjs)
+
+Public entry   `nexusengine/domains/agent/worker`
+
+| Kit | Public export | Requires |
+| --- | --- | --- |
+| [`agent-worker-kit`](index.js) | `createAgentWorkerKit` from `nexusengine/domains/agent/worker` | `n:agent` |
+
+If installation reports `n:agent` missing, check the provider in [`n:agent`](../README.md) before changing the consumer.
+
+For a Sequence, inspect `agentWorker.create` from `agent-worker-kit`. Match its ports before binding a step.
+
+- Inputs — `input (data)`
+- Optional inputs — None declared
+- Outputs — `value (data)`
+
+Inspect the [operation catalog](../../../../docs/generated/NEXUS-OPERATIONS.json) for all ports. Check `engine.n.sequence.discoverOperations()` on the receiving engine before using a runtime operation.
+
+Outside this domain — goal acceptance, host scheduling, provider selection, tool execution.
+<!-- End generated domain guide. -->

@@ -1,0 +1,9 @@
+{
+  "id": "MeasureGrip", "version": "1",
+  "inputs": {"eye": "number"},
+  "steps": [{
+    "id": "compare", "use": "dock.measure", "version": "1",
+    "bind": {"target": "input.eye"}
+  }],
+  "outputs": {"metres": "compare.gap"}
+}

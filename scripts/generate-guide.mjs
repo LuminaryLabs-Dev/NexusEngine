@@ -71,6 +71,16 @@ const bookHash = sha256(JSON.stringify({
   }))
 }));
 
+// Standalone chapter links become local destinations in the combined book.
+// The HTML article and Markdown anchor use the same stable chapter ID.
+function chapterText(chapter) {
+  const directory = path.posix.dirname(chapter.source);
+  return chapter.markdown.replace(/\]\(([\w-]+\.md)(?:#[\w-]+)?\)/g, (link, file) => {
+    const target = chapters.find(entry => entry.source === path.posix.join(directory, file));
+    return target ? "](#" + target.id + ")" : link;
+  });
+}
+
 function renderCombinedMarkdown() {
   const lines = [
     `# ${book.title}`,
@@ -89,7 +99,7 @@ function renderCombinedMarkdown() {
     ""
   ];
   for (const chapter of chapters) {
-    lines.push("---", "", `<a id="${chapter.id}"></a>`, "", chapter.markdown.replaceAll("](docs/authoring-harnesses.md)", "](authoring-harnesses.md)").trimEnd(), "");
+    lines.push("---", "", `<a id="${chapter.id}"></a>`, "", chapterText(chapter).replaceAll("](docs/authoring-harnesses.md)", "](authoring-harnesses.md)").trimEnd(), "");
   }
   return `${lines.join("\n")}\n`;
 }
@@ -98,7 +108,7 @@ function renderHtml() {
   const contents = chapters.map((chapter) => `
     <article class="chapter" id="${escapeHtml(chapter.id)}">
       <div class="chapter-kicker">${escapeHtml(chapter.generated ? "Generated reference" : "Guide chapter")}</div>
-      ${marked.parse(chapter.markdown.replaceAll("](docs/authoring-harnesses.md)", "](../../authoring-harnesses.md)"))}
+      ${marked.parse(chapterText(chapter).replaceAll("](docs/authoring-harnesses.md)", "](../../authoring-harnesses.md)"))}
     </article>`).join("\n");
   const toc = chapters.map((chapter, index) => `
       <li><a href="#${escapeHtml(chapter.id)}"><span>${String(index + 1).padStart(2, "0")}</span>${escapeHtml(chapter.title)}</a></li>`).join("");

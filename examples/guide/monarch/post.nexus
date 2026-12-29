@@ -1,0 +1,11 @@
+{
+  "id":"post", "version":"1",
+  "inputs":{"height":"number"},
+  "steps":[
+    {"id":"cap","use":"extend","version":"1",
+     "bind":{"height":"input.height"}},
+    {"id":"pull","use":"hang","version":"1",
+     "bind":{"height":"cap.height"}}
+  ],
+  "outputs":{"top":"cap.height","eye":"pull.height"}
+}

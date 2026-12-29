@@ -1,0 +1,22 @@
+{
+  "id": "Bellwake", "version": "1",
+  "inputs": {
+    "state": "object", "cmd": "object", "grip": "vector3",
+    "rail": "boolean", "period": "integer", "window": "integer"
+  },
+  "defaults": {
+    "grip": [0.8, 1.5, 0], "rail": false,
+    "period": 120, "window": 4
+  },
+  "steps": [
+    {"id": "hand", "use": "keeper.reach",
+     "bind": {"grip": "input.grip", "rail": "input.rail"}},
+    {"id": "bell", "use": "keeper.decide",
+     "bind": {"s": "input.state", "cmd": "input.cmd",
+       "ready": "hand.ok", "period": "input.period",
+       "window": "input.window"}}
+  ],
+  "outputs": {
+    "state": "bell.state", "reply": "bell.reply", "cue": "bell.cue"
+  }
+}

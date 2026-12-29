@@ -1,11 +1,29 @@
 # Interaction Domain
 
-This file is generated from the Domain manifest. Do not edit it directly.
+Generated from the Domain manifest and docs/guide/domain-usage.json. Do not edit directly.
 
 - Path: `n:interaction`
 - Status: `stable-candidate`
-- Registry SHA-256: `5dbcf7d81c550c51aa62984f412cbfb07a7ddf1994b48ce9fc0c12bd506e7138`
+- Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
 - Public entry: `nexusengine/domains/interaction`
+
+## Try it
+
+Choose a nearby target while leaving completed or lost targets alone.
+
+From the checkout root after [setup](../../../README.md#start-here), run the [example](tests/restored-interaction-behaviors.mjs).
+
+```bash
+node src/core-domains/interaction/tests/restored-interaction-behaviors.mjs
+```
+
+Ask `n.assistanceTargets.nearest` from the origin with `a` and `b` equally far away. Compare the result with a command to complete the already lost target.
+
+**Expected result**   The tie selects `a`. Completing `lost` fails as a terminal action. The fixture also checks that inspecting nearby affordances leaves their snapshot unchanged.
+
+**If it fails**   If an apparently close target cannot be used, inspect its terminal state and the query coordinates before widening the interaction range.
+
+Continue to [`n:interaction:assistance-target`](assistance-target/README.md) or [choose another job](../../../docs/guide/generated/domain-usage.md).
 
 ## Responsibility
 
@@ -29,13 +47,13 @@ Own targets, affordances, activation progress, semantic requirements, prompts, a
 
 | Path | Responsibility |
 | --- | --- |
-| `n:interaction:input` | Own semantic input actions, axes, contexts, bindings, dead zones, and adapter contracts. |
-| `n:interaction:assistance-target` | Own assistance target urgency, attachment, completion, loss, and deterministic selection. |
-| `n:interaction:environmental-affordance` | Own portable affordance proximity and activation state. |
-| `n:interaction:request` | Own portable request queue and fulfillment boundaries. |
-| `n:interaction:request:queue` | Own queued request patience, fulfillment, expiry, and effect descriptors. |
-| `n:interaction:request:fulfillment` | Own spatial request destination, deadline, completion, expiry, and reward state. |
-| `n:interaction:transfer-zone` | Own portable transfer-zone acceptance, dwell, capacity, occupancy, and completion state. |
+| [`n:interaction:input`](input/README.md) | Own semantic input actions, axes, contexts, bindings, dead zones, and adapter contracts. |
+| [`n:interaction:assistance-target`](assistance-target/README.md) | Own assistance target urgency, attachment, completion, loss, and deterministic selection. |
+| [`n:interaction:environmental-affordance`](environmental-affordance/README.md) | Own portable affordance proximity and activation state. |
+| [`n:interaction:request`](request/README.md) | Own portable request queue and fulfillment boundaries. |
+| [`n:interaction:request:queue`](request/queue/README.md) | Own queued request patience, fulfillment, expiry, and effect descriptors. |
+| [`n:interaction:request:fulfillment`](request/fulfillment/README.md) | Own spatial request destination, deadline, completion, expiry, and reward state. |
+| [`n:interaction:transfer-zone`](transfer-zone/README.md) | Own portable transfer-zone acceptance, dwell, capacity, occupancy, and completion state. |
 
 ## Atomic Kits
 
@@ -57,3 +75,21 @@ Own targets, affordances, activation progress, semantic requirements, prompts, a
 - Duplicate install: Return the installed Interaction API without duplicate state or systems.
 - Snapshot: Serialize Interaction state and descriptors.
 - Reset: Restore the configured Interaction baseline.
+
+## Public entry points
+
+- Required tokens — None declared
+- Optional tokens — None declared
+- Contract evidence — [core-interaction-kit-smoke.mjs](../../../tests/core-kits/core-interaction-kit-smoke.mjs)
+
+| Kit | Public export | Requires |
+| --- | --- | --- |
+| [`interaction-kit`](kits/interaction-kit/index.js) | `createInteractionKit` from `nexusengine/domains/interaction/runtime` | None declared |
+
+For a Sequence, inspect `interaction.routeContacts` from `interaction-kit`. Match its ports before binding a step.
+
+- Inputs — `transitions (data)`
+- Optional inputs — None declared
+- Outputs — `value (data)`
+
+Inspect the [operation catalog](../../../docs/generated/NEXUS-OPERATIONS.json) for all ports. Check `engine.n.sequence.discoverOperations()` on the receiving engine before using a runtime operation.

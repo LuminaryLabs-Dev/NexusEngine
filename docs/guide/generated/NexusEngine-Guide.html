@@ -54,7 +54,7 @@
     <div class="metadata">
       <strong>Version 0.0.8</strong><br>
       Core registry SHA-256: 25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c<br>
-      Guide content SHA-256: aea8d74f15119c25500c7a0e6c48639b5a4c5fd7333e166a7952ddb1d19315e1<br><br>
+      Guide content SHA-256: c34793da82662b8e40e457b2aaaa15802b59c2072d361c11ac63dbddd45d3f20<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -76,13 +76,18 @@
       <li><a href="#migration"><span>13</span>Migrating to 0.0.8</a></li>
       <li><a href="#protokit-extraction"><span>14</span>ProtoKit Extraction</a></li>
       <li><a href="#release-operation"><span>15</span>Release And Operating Model</a></li>
-      <li><a href="#domain-index"><span>16</span>Generated Domain Index</a></li>
-      <li><a href="#dependency-table"><span>17</span>Generated Dependency Table</a></li>
-      <li><a href="#api-reference"><span>18</span>Generated Atomic API Reference</a></li>
-      <li><a href="#ownership-ledger"><span>19</span>Generated Ownership Ledger</a></li>
-      <li><a href="#restored-behavior-migration"><span>20</span>Generated Restored Behavior Migration</a></li>
-      <li><a href="#root-migration-map"><span>21</span>Generated Root Migration Map</a></li>
-      <li><a href="#extraction-summary"><span>22</span>Generated ProtoKit Extraction Summary</a></li></ol>
+      <li><a href="#runtime-and-simulation"><span>16</span>Run a Runtime or Simulation</a></li>
+      <li><a href="#custom-kits"><span>17</span>Connect a Sensor with Custom Kits</a></li>
+      <li><a href="#nexus-factories"><span>18</span>Reuse a .nexus Factory</a></li>
+      <li><a href="#assets-and-effects"><span>19</span>Export Assets and Effects</a></li>
+      <li><a href="#playable-game"><span>20</span>Build and Recover a Playable Game</a></li>
+      <li><a href="#domain-index"><span>21</span>Generated Domain Index</a></li>
+      <li><a href="#dependency-table"><span>22</span>Generated Dependency Table</a></li>
+      <li><a href="#api-reference"><span>23</span>Generated Atomic API Reference</a></li>
+      <li><a href="#ownership-ledger"><span>24</span>Generated Ownership Ledger</a></li>
+      <li><a href="#restored-behavior-migration"><span>25</span>Generated Restored Behavior Migration</a></li>
+      <li><a href="#root-migration-map"><span>26</span>Generated Root Migration Map</a></li>
+      <li><a href="#extraction-summary"><span>27</span>Generated ProtoKit Extraction Summary</a></li></ol>
   </section>
   
     <article class="chapter" id="start-here">
@@ -103,6 +108,51 @@ Hosts and adapters           platform and vendor implementations
 <li>Agents that inspect and plan compositions through MCP.</li>
 <li>Maintainers moving existing projects to NexusEngine <code>0.0.8</code>.</li>
 </ul>
+<h2>Start with a result</h2>
+<p>Use Node 24 for the worked examples. From a checkout with dependencies
+installed, run <code>node examples/guide/basic-engine.mjs</code> for one tick or
+<code>node examples/kit-integration/adventure.mjs</code> for a timed decision.
+Type <code>bridge</code> and press Return within 20 seconds to rescue the last villager.</p>
+<p>For your own edits, <a href="#runtime-and-simulation">Run a Runtime or Simulation</a> shows how to make a
+working copy of <code>examples/guide/monarch/</code> with the locally packed engine.
+Each of these tasks can start there, in any order.</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Chapter</th>
+<th>First useful result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Place objects or simulate production</td>
+<td><a href="#runtime-and-simulation">Run a Runtime or Simulation</a></td>
+<td>Two instances or one mill cycle</td>
+</tr>
+<tr>
+<td>Change a device</td>
+<td><a href="#custom-kits">Connect a Sensor with Custom Kits</a></td>
+<td>A height gap in metres</td>
+</tr>
+<tr>
+<td>Reuse an editable definition</td>
+<td><a href="#nexus-factories">Reuse a <code>.nexus</code> Factory</a></td>
+<td>Two independently adjustable posts</td>
+</tr>
+<tr>
+<td>Inspect an asset or effect</td>
+<td><a href="#assets-and-effects">Export Assets and Effects</a></td>
+<td>A reopened mesh or ten particle frames</td>
+</tr>
+<tr>
+<td>Play a game</td>
+<td><a href="#playable-game">Build and Recover a Playable Game</a></td>
+<td>A crossing you can save and resume</td>
+</tr>
+</tbody></table>
+<p>These are project examples. Choose the data, operations and file arrangement
+your project needs. Existing direct calls, isolated tools and authoring
+workflows can each stop at their own result.</p>
 <h2>Reading Paths</h2>
 <p><strong>Build something:</strong> read First Runtime, Domains And Atomic Kits, then Composition And Recipes.</p>
 <p><strong>Integrate a platform:</strong> read Registries And Security, then Hosts, Providers, And Adapters.</p>
@@ -1598,6 +1648,477 @@ readiness separately from regression. Freeze or promote only the exact
 candidate approved by the maintainer.</p>
 <h2>Outside This Guide Build</h2>
 <p>This documentation build does not push, publish, archive ProtoKits, mutate Google Drive, create a GitHub Release, publish npm, or create the numeric version branch. Each action has its own approval gate.</p>
+
+    </article>
+
+    <article class="chapter" id="runtime-and-simulation">
+      <div class="chapter-kicker">Guide chapter</div>
+      <h1>Run a Runtime or Simulation</h1>
+<p>Start a clock, place two objects, or run a mill for one second. All three
+work without a camera, renderer or player. Use the examples independently.</p>
+<h2>Choose the package that will answer</h2>
+<p>In a fresh checkout of the <code>0.0.9</code> development branch, run the following
+from the repository root with a POSIX shell, Git, Node 24 and npm. This
+branch starts from package <code>0.0.8</code>. Keep the commit, package version and
+lockfile together when comparing results.</p>
+<pre><code class="language-sh">git rev-parse HEAD
+node --version
+node -p &#39;require(&quot;./package.json&quot;).version&#39;
+npm ci --ignore-scripts --no-audit --no-fund
+node examples/guide/basic-engine.mjs
+</code></pre>
+<p>Expect <code>guide basic engine example ok</code>. The script calls <code>engine.tick(1 / 60)</code>
+and verifies that the frame count advanced by one. A second display refresh
+can read the same frame. Advance time only when simulation work is due.</p>
+<h2>Make a working copy</h2>
+<p>Use this route once to try the project examples outside the checkout.
+It installs a local archive into a fresh directory and leaves the original
+examples intact. The last two copies supply the optional particle exercise.
+Start at the repository root.</p>
+<pre><code class="language-sh">scratch=$(mktemp -d)
+archive=$(npm pack --ignore-scripts --silent --pack-destination &quot;$scratch&quot;)
+cp -R examples/guide/monarch &quot;$scratch/lesson&quot;
+cp examples/factories/particles/particle-leaf.nexus &quot;$scratch/lesson/&quot;
+cp examples/factories/particles/particle-parent.nexus &quot;$scratch/lesson/&quot;
+cd &quot;$scratch/lesson&quot;
+npm init -y
+npm install --ignore-scripts --no-audit --no-fund &quot;$scratch/$archive&quot;
+pwd
+node --input-type=module -e &#39;console.log(import.meta.resolve(&quot;nexusengine&quot;))&#39;
+</code></pre>
+<p>Keep the printed working directory for later commands. The resolved URL
+should point into its <code>node_modules/nexusengine</code>. If Node cannot find the
+package, check your directory and installation before changing any example.
+The browser and PNG exercises install their own optional tools in this copy.</p>
+<h2>Place one object twice</h2>
+<pre><code class="language-sh">node find078.mjs
+node place078.mjs
+</code></pre>
+<ol>
+<li><code>find078.mjs</code> searches for placement. The owner is <code>n:object:placement</code>.
+The corresponding runtime API is <code>objectPlacement</code>. Its value is
+<code>undefined</code> in this first engine because the script installed only the
+services needed to inspect the catalog.</li>
+<li>The plan orders <code>object-registry-kit</code> before <code>object-placement-kit</code>.
+In <code>place078.mjs</code> the registry supplies <code>object:descriptor-contract</code>.
+Omit the registry from the installation array in a copy to see the
+missing token. Restore it before continuing.</li>
+<li>Expect <code>east post</code> and <code>west post</code>. Each placement has its own ID.
+Move one instance by changing its transform. Edit the shared source
+when both should change.</li>
+</ol>
+<p>To find an unfamiliar Kit, start with the <strong>Generated Domain Index</strong>, then
+check the required tokens in <strong>Generated Dependency Table</strong> and the Kit&#39;s
+public import in its domain README. For example, the family
+<code>n:simulation:economy</code> contains accounts and cargo. The account constructor
+is available at <code>nexusengine/domains/simulation/economy/accounts</code>.
+A semantic path can have several children and no same-name package export.</p>
+<h2>Run a mill without a game</h2>
+<p>Run <code>node mill078.mjs</code> in the working copy. The small installation uses
+the transaction ledger, simulation, accounts, lifecycle progression,
+facility operations and the adapters that connect their receipts.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Cash</th>
+<th>Observable result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Admit an opening at 20</td>
+<td>20</td>
+<td>The account can afford 5</td>
+</tr>
+<tr>
+<td>Apply the opening receipt</td>
+<td>17</td>
+<td>Pay 5 and receive 2</td>
+</tr>
+<tr>
+<td>Retry <code>pay:1</code> with the same receipt</td>
+<td>17</td>
+<td>The prior result is returned</td>
+</tr>
+<tr>
+<td>Apply the facility effect and advance one second</td>
+<td>20</td>
+<td>The open mill produces 4 and consumes 1</td>
+</tr>
+<tr>
+<td>Start a separate run at 4</td>
+<td>4</td>
+<td>Declined, still closed, no reward</td>
+</tr>
+</tbody></table>
+<p>Change the output from 4 to 6 in the copy. The first run now ends at 22.
+The declined run stays unchanged. If the mill opens without a matching
+debit, inspect which lifecycle receipt reached each adapter. The sample
+has one writer. For concurrent orders, obtain a confirmed debit or
+reservation from the account owner before granting the effect.</p>
+<p>For equipment connected to a live source, continue with <strong>Connect a
+Sensor with Custom Kits</strong>. For reusable data that different consumers
+can run, use <strong>Reuse a .nexus Factory</strong>.</p>
+
+    </article>
+
+    <article class="chapter" id="custom-kits">
+      <div class="chapter-kicker">Guide chapter</div>
+      <h1>Connect a Sensor with Custom Kits</h1>
+<p>A grip is 1.50 m above the dock. A device reports a hand at 1,250 mm.
+The hand is 0.25 m below the grip. To decide whether the keeper can ring,
+the game also needs horizontal reach and obstruction information. Keep
+that decision separate from measuring a height.</p>
+<h2>Find the missing capability</h2>
+<p>If both positions are already in metres in the same space, subtract their
+heights directly. For obstruction, look up a Physics query. For an existing
+service returning inches or a different coordinate frame, adapt the sample
+at the boundary. A replaceable instrument is a reason to isolate the
+reading behind a small Kit.</p>
+<p>The runnable example uses the public <code>defineDomainServiceKit</code> constructor
+to create two services local to the application. They can be installed
+without changing the engine catalog.</p>
+<h2>Read and replace the gauge</h2>
+<p>Use the working copy from <a href="#runtime-and-simulation">Run a Runtime or Simulation</a>. The files are
+in <code>examples/guide/monarch/</code> in the repository. From the working copy, run
+<code>node read079.mjs</code>. Expect <code>Grip gaps in metres 0.25 0</code>.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What to follow</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>079.mjs</code></td>
+<td><code>bindGauge()</code> supplies a gauge, a gap Kit and a binding function. The gauge requires integer millimetres and returns metres.</td>
+</tr>
+<tr>
+<td><code>read079.mjs</code></td>
+<td>The caller installs the gauge before the gap Kit. The gauge provides <code>sample:height</code>. The gap Kit requires it.</td>
+</tr>
+<tr>
+<td><code>measure.nexus</code></td>
+<td>The <code>compare</code> step sends <code>input.eye</code> to the <code>target</code> port of <code>dock.measure</code>. The document publishes <code>compare.gap</code> as <code>metres</code>.</td>
+</tr>
+</tbody></table>
+<p>The direct call <code>e.n.verticalGap.measure(1.5)</code> and the Sequence consume
+the same installed gauge. A positive value means the target is higher.
+Zero is a valid measurement.</p>
+<p>Try another provider in the working copy. Append these lines to
+<code>read079.mjs</code> where <code>bind</code> and <code>ask</code> are already in scope, then rerun it.</p>
+<pre><code class="language-js">bind(() =&gt; ({unit: &quot;mm&quot;, value: 1750}));
+assert.deepEqual(await ask(), {metres: -0.25});
+</code></pre>
+<p>The same prepared document now reads a hand above the target. Neither
+the document nor its caller needs to know how the device was connected.</p>
+<h2>Diagnose the first failure</h2>
+<ul>
+<li><strong>Installation rejects a missing token.</strong> Install the gauge before the
+consumer. Confirm <code>e.n.ownerOf(&quot;n:vertical-gap&quot;)</code> returns the gap Kit ID.</li>
+<li><strong>Preparation cannot resolve the step.</strong> Inspect
+<code>e.n.sequence.discoverOperations()</code> for <code>dock.measure</code> on this engine
+and compare the version and ports with the document.</li>
+<li><strong>The gauge reports <code>unbound</code>.</strong> The host must supply a reading.
+On disconnect use <code>bind(null)</code> so the old provider cannot answer.</li>
+<li><strong>A value has the wrong sign or scale.</strong> Check units, origin, up axis,
+parent transforms and sample time. The sample explicitly rejects
+metres labeled <code>m</code> and fractional millimetres.</li>
+</ul>
+<p>For tracked input, convert the device pose to the dock frame once. Tag it
+with the simulation tick, hand ID and connection generation. Reject late
+readings from a previous connection. On restore, bind a fresh device and
+wait for valid tracking. To replay an earlier decision, retain its accepted
+sample rather than reading today&#39;s device.</p>
+<p>For an existing consumer, replay one known sample against both versions
+and compare the published number, errors and disconnect behavior. When
+the question becomes whether the hand can reach the pull, continue with
+<strong>Build and Recover a Playable Game</strong>.</p>
+
+    </article>
+
+    <article class="chapter" id="nexus-factories">
+      <div class="chapter-kicker">Guide chapter</div>
+      <h1>Reuse a .nexus Factory</h1>
+<p>A post needs a cap and a hanging grip. One dock needs a short post and
+another needs a tall one. Keep the relationship between the parts in
+one document. Supply a different height at each use.</p>
+<p>Use the working copy of <code>examples/guide/monarch/</code> from <a href="#runtime-and-simulation">Run a Runtime or Simulation</a>. Each command below starts in that directory.</p>
+<h2>Follow the height through the document</h2>
+<p>Read <code>post.nexus</code> alongside <code>080.mjs</code>. Node resolves the public engine
+imports. The example host supplies the two operations <code>extend</code> and <code>hang</code>.
+The document supplies the input, step order through bindings and the
+outputs that a consumer may use.</p>
+<pre><code class="language-sh">node --input-type=module &lt;&lt;&#39;JS&#39;
+import {openPost} from &quot;./080.mjs&quot;;
+const post = openPost();
+for (const height of [2, 3]) console.log(await post.run({height}));
+JS
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Height in metres</th>
+<th><code>cap.height</code> adds 0.25</th>
+<th><code>pull.height</code> subtracts 0.75</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td><code>top</code> 2.25</td>
+<td><code>eye</code> 1.50</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>top</code> 3.25</td>
+<td><code>eye</code> 2.50</td>
+</tr>
+</tbody></table>
+<p>If the short grip is at 1.25, check the second binding. Sending
+<code>input.height</code> directly to <code>pull</code> skips the cap. A valid number can
+still be the wrong input.</p>
+<h2>Reuse a child or choose an action</h2>
+<ul>
+<li><code>node garden.mjs</code> calls one imported <code>post.nexus</code> from two steps in the
+same parent. The near and far grips are 0.75 and 2.25 m. Set only the far
+input to 3.25. The far grip rises to 2.75 and the near one stays put.
+Keep <code>postHost()</code> so both local operations are available.</li>
+<li><code>node offer.mjs</code> runs <code>offer.nexus</code> with different labels. It prints
+<code>cross</code> and <code>repair</code>. The installed <code>sequence.select</code> picks a value.
+Decide which action is permitted before spending resources.</li>
+<li><code>node docks.mjs</code> supplies the same child through a map of imported
+documents. East selects <code>cross</code> and west selects <code>wait</code>. Swap the two
+readiness inputs and the decisions reverse.</li>
+</ul>
+<p>Use <code>definitions</code> to keep a child inside its parent or <code>imports</code> to share
+its version across documents. A step binds values such as <code>input.height</code>.
+Use <code>{&quot;value&quot;:&quot;cross&quot;}</code> for a literal string and <code>after</code> to express order
+without passing a value.</p>
+<p>The default <code>All</code> flow joins independent work as dependencies allow.
+<code>Linear</code> follows declaration order. <code>FirstFinished</code> lets the first terminal
+outcome win, including failure. <code>FirstSuccess</code> allows another branch to
+succeed. In the checkout, run <code>node examples/kit-integration/adventure.mjs</code>
+and try <code>tunnel</code> before the 20-second deadline. Let time run out on a
+second attempt. The host advances time. <code>Crossing.nexus</code> owns the race.</p>
+<h2>Check the result and recover a delivery</h2>
+<pre><code class="language-sh">node inspect.mjs
+node recover.mjs
+</code></pre>
+<p>The first script prints <code>cap</code> before <code>pull</code>. The deliberate bad reference
+<code>cap.unknown</code> fails on the <code>height</code> binding of <code>pull</code>. The original still
+produces the correct dimensions. Its recorded result reproduces through
+a detached resolver, and the wrong lock is refused.</p>
+<p>The second script prints <code>R7 reconciled once</code>. After a lost reply, it
+checks the journal, destination and bytes of the existing delivery. A
+second exclusive write fails safely. Reproducing a calculation alone
+cannot establish whether an external write happened. For an interrupted
+wait, restore the active session, matching lock, clock and owner snapshots
+before advancing it.</p>
+<p>To turn the measured dimensions into geometry, use <code>node 089.mjs --factory</code>
+in a fresh copy as described in <strong>Export Assets and Effects</strong>. For operation
+and flow contracts, read <code>docs/sequence-production.md</code>.</p>
+
+    </article>
+
+    <article class="chapter" id="assets-and-effects">
+      <div class="chapter-kicker">Guide chapter</div>
+      <h1>Export Assets and Effects</h1>
+<p>Start with a model, a route, a pose or an effect. Each can be inspected
+on its own. Use the fresh working copy of <code>examples/guide/monarch/</code>
+described in <a href="#runtime-and-simulation">Run a Runtime or Simulation</a>. Keep the editable files
+and measurements together when handing a result to another project.</p>
+<h2>Reopen the grip the player will reach</h2>
+<p>Run <code>node 089.mjs</code> to use explicit dimensions. Alternatively, run
+<code>node 089.mjs --factory</code> to obtain the same dimensions from <code>post.nexus</code>
+and <code>080.mjs</code>. Choose one per working copy. The exporter refuses to
+overwrite a previous result. Use another fresh copy for comparisons.</p>
+<p>The example builds a support and a pull in the Authoring project. It
+writes two GLBs, imports the bytes into fresh projects, then saves the
+measurements in <code>placements.json</code>. Positive Y is up, in metres. The
+support is centred at X = 0.95 and its foot sits on Y = 0.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Top</th>
+<th>Centre of the grip in dock space</th>
+<th>Collider ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>low.glb</code></td>
+<td>2.25</td>
+<td>[0.80, 1.50, 0]</td>
+<td><code>low-pull</code></td>
+</tr>
+<tr>
+<td><code>tall.glb</code></td>
+<td>3.25</td>
+<td>[0.80, 2.50, 0]</td>
+<td><code>tall-pull</code></td>
+</tr>
+</tbody></table>
+<p>If the foot floats, inspect the parent transform and units. A centred
+2.25 m beam needs its centre at Y = 1.125 m. If the hand misses, compare
+the world position of the named grip with the collider at the contact
+tick. A local mesh origin alone cannot settle either question.</p>
+<p>Keep the file revision and collider ID with the measurements. With
+<code>placements.json</code> in the same directory, <code>node reach092.mjs</code> sends each
+grip into the same crossing rule. Expect <code>low-pull crossed</code> and
+<code>tall-pull too far</code>. These are alternate versions of one dock. To
+place both in a scene, give each its own placement and target.</p>
+<h2>Separate approach, contact and feedback</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>node 089-route.mjs</code></td>
+<td>Exits silently. Road to pier to bell costs two steps. Blocking the pier gives <code>no-path</code>. Reopening restores cost two.</td>
+</tr>
+<tr>
+<td><code>node 089-pose.mjs</code></td>
+<td>The hand reaches X = 0.40, 0.80 and 0.40 m at 0.25, 0.50 and 0.75 s. Tick 30 at 60 Hz matches the low grip.</td>
+</tr>
+<tr>
+<td><code>node 089-cue.mjs</code></td>
+<td>One tick can contain birth and death with no surviving particle to draw. The longer spark survives across multiple samples.</td>
+</tr>
+</tbody></table>
+<p>A route through a graph still needs physical clearance. Check the full
+hand volume against surrounding rails and the actual movement path.
+For a rigged character, inspect the shoulder and elbow at contact as
+well as the wrist. If a valid ring looks silent, first compare the
+accepted event with the next frame the player actually saw.</p>
+<h2>Export a standalone particle strip</h2>
+<p>The working copy includes <code>particle-leaf.nexus</code> and
+<code>particle-parent.nexus</code> from <code>examples/factories/particles/</code>. The leaf
+normalizes a spark. The parent schedules the child one tick after the
+flash dies. Install the PNG encoder in this working copy.</p>
+<pre><code class="language-sh">npm install --save-dev --save-exact pngjs@7.0.0
+node atlas089.mjs
+</code></pre>
+<p>Expect particle counts <code>1, 0, 12, 12, 12, 12, 12, 0, 0, 0</code>. Read
+<code>glint.png</code> left to right as ten 64 × 64 cells at 60 Hz. The pivot
+is (32, 40) pixels from the top left of each cell. The second cell and
+the final three cells are transparent. The sparks fade across cells
+three through seven. Preserve the seed, timing and source definitions
+so you can reproduce the strip.</p>
+<p>For delivery, compare the decoded effect over light and dark surfaces.
+Watch the transition back to frame one in the consuming material. Match
+camera, lighting and exposure between revisions. Record the actual
+render provider and frame times on the intended device. A CPU projection
+can verify the strip, while depth, blending and timing depend on that host.</p>
+
+    </article>
+
+    <article class="chapter" id="playable-game">
+      <div class="chapter-kicker">Guide chapter</div>
+      <h1>Build and Recover a Playable Game</h1>
+<p>Bring the ferry home in two crossings before three mistakes extinguish
+the flames. Start with a working copy of <code>examples/guide/monarch/</code> from
+<a href="#runtime-and-simulation">Run a Runtime or Simulation</a>. The game includes a default grip.
+No sensor, exported model or additional game framework is required.</p>
+<h2>Make one decision</h2>
+<pre><code class="language-sh">node first092.mjs
+node check092.mjs
+</code></pre>
+<p>Expect <code>crossed 1 3 right</code> and <code>Bellwake checks passed</code>. Follow this
+first action from input to consequence.</p>
+<ol>
+<li><code>first092.mjs</code> submits <code>{id:&quot;R17&quot;,tick:120,channel:&quot;left&quot;}</code> against a
+fresh attempt. A new press gets a fresh ID. A retry keeps the old one.</li>
+<li><code>Bellwake.nexus</code> binds the grip and rail to <code>keeper.reach</code>. The
+<code>hand.ok</code> output feeds <code>keeper.decide</code> along with the state, command,
+period and window. The document publishes <code>state</code>, <code>reply</code> and <code>cue</code>.</li>
+<li><code>092.mjs</code> resolves those two operations locally. The hand reaches
+one metre along +X at Y = 1.50 m. A rail or a grip farther than
+0.05 m from that segment gives <code>too far</code> without consuming a flame.</li>
+<li>The rule accepts a clear channel within four ticks of a crest every
+120 ticks. At 60 Hz, tick 120 is a crest. Left succeeds and right
+becomes clear. From a fresh attempt, tick 115 on the left costs a
+flame. A blocked channel also costs one.</li>
+</ol>
+<p>To try a real placement, run <code>node 089.mjs --factory</code> once in a fresh
+working copy, then <code>node reach092.mjs</code>. The low and tall grips produce
+different outcomes with identical timing. A wider window cannot correct
+an unreachable target. The browser lesson uses the default grip.</p>
+<h2>Play and restore</h2>
+<p>Use npm and Python 3 in the working copy. <code>play.mjs</code> fetches the rule.
+<code>view092.mjs</code> owns the keyboard, clock, display and local save.
+Keep <code>index.html</code>, <code>092.mjs</code> and <code>Bellwake.nexus</code> beside both modules.</p>
+<pre><code class="language-sh">npm install --save-dev --save-exact esbuild@0.28.2
+mkdir web
+cp index.html Bellwake.nexus web/
+npx --no-install esbuild play.mjs --bundle --format=esm \
+  --platform=browser --target=es2022 --outfile=web/play.js
+python3 -m http.server 8042 --bind 127.0.0.1 --directory web
+</code></pre>
+<p>Open <code>http://127.0.0.1:8042/</code>. If the dock stays at loading, check that
+both <code>play.js</code> and <code>Bellwake.nexus</code> load from this directory.</p>
+<ul>
+<li>Press <strong>Q</strong> for left, then <strong>Space</strong> at <code>CREST</code>. Expect one light.</li>
+<li>Press <strong>S</strong> to save, reload the page and press <strong>L</strong>. Expect one
+light and a paused attempt. Saves belong to the same browser origin.</li>
+<li>Press <strong>P</strong> to resume, <strong>E</strong> for right and <strong>Space</strong> at the next crest.
+Two lights end the attempt at <code>dawn</code>.</li>
+<li>Press <strong>R</strong> to restart. Choose right while left is clear and press
+and release <strong>Space</strong> three times. Expect <code>dark</code>. Restart again.</li>
+</ul>
+<p>The browser reconstructs a short log of completed commands against the
+same prepared lock. The headless check separately resends R17 after
+restore. A duplicate returns the old answer without a second cue.
+Changing the channel under the same ID must fail. A moving grip would
+also need the accepted observation saved with each command. In a shared
+session send retries to the authoritative writer and reconcile by
+revision before replaying pending inputs.</p>
+<h2>Change a rule without changing the host</h2>
+<p>The checks replay the same commands under simulated 30, 60 and 144 Hz
+display schedules. In a separate working copy change <code>defaults.window</code> in <code>Bellwake.nexus</code>
+to 2. Ticks 117 and 3 now miss, while 118 and 2 hit. In <code>check092.mjs</code>
+change <code>[115,116,4,5]</code> to <code>[117,118,2,3]</code>, change <code>[116,4]</code> to <code>[118,2]</code>
+and pass <code>true,120,2</code> instead of <code>true</code> at the end of both <code>decide</code> calls.
+Rerun the check. Keep the original case. Reject an old save on a lock
+mismatch unless a migration has been tested.</p>
+<h2>Deliver the same rule as a static build</h2>
+<p>Stop the preview server with Ctrl+C. Use the original working copy
+with esbuild installed. The preview fetches its rule at runtime.
+The static planner needs a recognized entry and rejects that fetch.
+<code>stage092.mjs</code> bundles the document and the same view into
+<code>stage/index.js</code>. Start without an existing <code>stage</code> directory.</p>
+<pre><code class="language-sh">node stage092.mjs
+npx --no-install nexusengine inspect ./stage
+npx --no-install nexusengine plan ./stage --profile native-preferred \
+  --target web-static &gt; plan.json
+node -e &#39;const p=require(&quot;./plan.json&quot;);
+console.log(p.id,p.targets.map(t=&gt;[t.status,t.entry,t.executionMode,t.errors]))&#39;
+</code></pre>
+<p>Review the plan for the selected files and target. Expect <code>ready</code>,
+<code>index.js</code>, <code>javascript</code> and no target errors. If blocked, address the
+reported dependency and plan again. Keep plan, receipt and artifacts
+outside the input. Once the exact reviewed plan is approved, run the
+following with a fresh output directory.</p>
+<pre><code class="language-sh">PLAN=$(node -p &#39;require(&quot;./plan.json&quot;).id&#39;)
+npx --no-install nexusengine build ./stage --profile native-preferred \
+  --target web-static --out &quot;$PWD/artifact&quot; --approve-plan &quot;$PLAN&quot; &gt; receipt.json
+node -p &#39;require(&quot;./receipt.json&quot;).status&#39;
+</code></pre>
+<p>After <code>succeeded</code>, serve just the delivered directory.</p>
+<pre><code class="language-sh">python3 -m http.server 8043 --bind 127.0.0.1 \
+  --directory &quot;artifact/web-static/${PLAN#sha256:}&quot;
+</code></pre>
+<p>Open <code>http://127.0.0.1:8043/</code> and repeat the play and restore steps at
+this new origin. The rule should run without a separate document request.
+This checks one JavaScript delivery route. Evaluate other targets with
+<strong>Build Projects And Targets</strong>.</p>
+<p>For another district, reuse the grip check and supply different placement
+data. For an endless ferry route, change the game&#39;s end condition and
+record completed trips. Keep the same input and retry semantics. Ask a
+new player to get the ferry home unaided. Watch where the player looks
+after a miss before changing timing, feedback or difficulty.</p>
 
     </article>
 

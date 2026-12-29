@@ -1,3 +1,4 @@
+import { checkDomainGuides } from "./check-domain-guides.mjs";
 import assert from "node:assert/strict";
 import { access, readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
@@ -24,6 +25,8 @@ function historical(relativePath, entry) {
 }
 
 const activeDocs = [
+  ...await checkDomainGuides(root),
+  path.join(root, "examples", "guide", "monarch", "README.md"),
   path.join(root, "README.md"),
   path.join(root, "AGENTS.md"),
   path.join(root, "memory.md"),

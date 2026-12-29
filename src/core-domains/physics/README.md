@@ -1,11 +1,29 @@
 # Physics Domain
 
-This file is generated from the Domain manifest. Do not edit it directly.
+Generated from the Domain manifest and docs/guide/domain-usage.json. Do not edit directly.
 
 - Path: `n:physics`
 - Status: `stable-candidate`
-- Registry SHA-256: `c5a5b78e473fff975c1fbc80a14ea6ea3cb8c371064b84f38a8ce54447a3f8b3`
+- Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
 - Public entry: `nexusengine/domains/physics`
+
+## Try it
+
+Check whether a hand can reach an object before hitting an obstruction.
+
+From the checkout root after [setup](../../../README.md#start-here), run the [example](../../../tests/core-domains/core-physics-queries.mjs).
+
+```bash
+node tests/core-domains/core-physics-queries.mjs
+```
+
+Compare the positive X ray at ranges 3 and 4 with the radius-one sphere cast along the same line. Reverse the collider list and inspect both hits at distance 4.
+
+**Expected result**   The ray misses at 3 and hits `a` at `[4,0,0]` at range 4. Equal-distance hits stay ordered `a`, `z`. The wider shape touches at distance 3.
+
+**If it fails**   Compare query shape, distance, layer mask and sensor settings on the same scene. A centre ray can pass where a swept volume cannot.
+
+Continue to [`n:interaction`](../interaction/README.md) or [choose another job](../../../docs/guide/generated/domain-usage.md).
 
 ## Responsibility
 
@@ -28,26 +46,26 @@ Own the canonical backend-neutral Physics boundary and compose its atomic capabi
 
 | Path | Responsibility |
 | --- | --- |
-| `n:physics:diagnostics` | Report bounded evidence without feeding telemetry into solver state. |
-| `n:physics:provider` | Discover and select host providers and recover compatible checkpoints. |
-| `n:physics:articulation` | Resolve rig ownership, projected joint controls and inverse dynamics. |
-| `n:physics:recovery` | Isolate invalid frames and apply approved recovery with stable identity. |
-| `n:physics:determinism` | Record deterministic inputs, compare replay and restore participating owners. |
-| `n:physics:execution` | Schedule one bounded, ordered set of mixed solver jobs per frame. |
-| `n:physics:integration` | Bind World and Simulation inputs and publish committed Physics frames. |
-| `n:physics:contracts` | Own portable Physics provider, state, command, event, and query boundary schemas. |
-| `n:physics:lifecycle` | Own deterministic installation, startup, stepping, shutdown, reset, and snapshot orchestration contracts. |
-| `n:physics:body` | Own portable provider-neutral body identity, state, mass properties, sleep state, lifecycle, and exact-once registry mutations. |
-| `n:physics:shape` | Own portable provider-neutral collision-shape identity, geometry descriptors, validation, and exact-once registration. |
-| `n:physics:material` | Own portable physical material identity, coefficients, surface classification, and deterministic pair-combine policy. |
-| `n:physics:collider` | Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records. |
-| `n:physics:detection` | Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior. |
-| `n:physics:contact` | Contact witnesses, manifold orientation and deterministic contact or sensor transitions. |
-| `n:physics:solver` | Bounded time stepping and coupled linear and angular impulse resolution. |
-| `n:physics:queries` | Deterministic spatial queries over collider poses. |
-| `n:physics:surfaces` | Surface interaction and fluid response. |
-| `n:physics:constraints` | Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics. |
-| `n:physics:world` | Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions. |
+| [`n:physics:diagnostics`](diagnostics/README.md) | Report bounded evidence without feeding telemetry into solver state. |
+| [`n:physics:provider`](provider/README.md) | Discover and select host providers and recover compatible checkpoints. |
+| [`n:physics:articulation`](articulation/README.md) | Resolve rig ownership, projected joint controls and inverse dynamics. |
+| [`n:physics:recovery`](recovery/README.md) | Isolate invalid frames and apply approved recovery with stable identity. |
+| [`n:physics:determinism`](determinism/README.md) | Record deterministic inputs, compare replay and restore participating owners. |
+| [`n:physics:execution`](execution/README.md) | Schedule one bounded, ordered set of mixed solver jobs per frame. |
+| [`n:physics:integration`](integration/README.md) | Bind World and Simulation inputs and publish committed Physics frames. |
+| [`n:physics:contracts`](contracts/README.md) | Own portable Physics provider, state, command, event, and query boundary schemas. |
+| [`n:physics:lifecycle`](lifecycle/README.md) | Own deterministic installation, startup, stepping, shutdown, reset, and snapshot orchestration contracts. |
+| [`n:physics:body`](body/README.md) | Own portable provider-neutral body identity, state, mass properties, sleep state, lifecycle, and exact-once registry mutations. |
+| [`n:physics:shape`](shape/README.md) | Own portable provider-neutral collision-shape identity, geometry descriptors, validation, and exact-once registration. |
+| [`n:physics:material`](material/README.md) | Own portable physical material identity, coefficients, surface classification, and deterministic pair-combine policy. |
+| [`n:physics:collider`](collider/README.md) | Own portable collider identity, attachment, filtering, sensor semantics, lifecycle, and exact-once records. |
+| [`n:physics:detection`](detection/README.md) | Own provider-neutral broad-phase and narrow-phase collision classification without contact or solver behavior. |
+| [`n:physics:contact`](contact/README.md) | Contact witnesses, manifold orientation and deterministic contact or sensor transitions. |
+| [`n:physics:solver`](solver/README.md) | Bounded time stepping and coupled linear and angular impulse resolution. |
+| [`n:physics:queries`](queries/README.md) | Deterministic spatial queries over collider poses. |
+| [`n:physics:surfaces`](surfaces/README.md) | Surface interaction and fluid response. |
+| [`n:physics:constraints`](constraints/README.md) | Own portable constraint descriptors, exact records, lifecycle status, revisions, and break policy semantics. |
+| [`n:physics:world`](world/README.md) | Own portable solver-facing Physics world records, physical fields, Physics time scales, and physical simulation regions. |
 
 ## Atomic Kits
 
@@ -240,3 +258,23 @@ Own the canonical backend-neutral Physics boundary and compose its atomic capabi
 - Duplicate install: Return the installed Physics API without duplicate state or systems.
 - Snapshot: Serialize Physics state and descriptors.
 - Reset: Restore the configured Physics baseline.
+
+## Public entry points
+
+- Required tokens — `n:runtime`
+- Optional tokens — None declared
+- Contract evidence — [core-physics-canonical-domain-contract-smoke.mjs](../../../tests/core-domains/core-physics-canonical-domain-contract-smoke.mjs)
+
+| Kit | Public export | Requires |
+| --- | --- | --- |
+| [`physics-domain-contract-kit`](contracts/kits/physics-domain-contract-kit/index.js) | `createPhysicsDomainContractKit` from `nexusengine/domains/physics/contract` | `n:runtime` |
+
+If installation reports `n:runtime` missing, check the provider in [`n:runtime`](../runtime/README.md) before changing the consumer.
+
+For a Sequence, inspect `physics.listCapabilities` from `physics-domain-contract-kit`. Match its ports before binding a step.
+
+- Inputs — None declared
+- Optional inputs — None declared
+- Outputs — `value (data)`
+
+Inspect the [operation catalog](../../../docs/generated/NEXUS-OPERATIONS.json) for all ports. Check `engine.n.sequence.discoverOperations()` on the receiving engine before using a runtime operation.

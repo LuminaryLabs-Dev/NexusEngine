@@ -96,6 +96,36 @@
       "googleDocTab": "13 Release"
     },
     {
+      "id": "runtime-and-simulation",
+      "title": "Run a Runtime or Simulation",
+      "source": "docs/guide/chapters/14-runtime-and-simulation.md",
+      "googleDocTab": "14 Runtime and Simulation"
+    },
+    {
+      "id": "custom-kits",
+      "title": "Connect a Sensor with Custom Kits",
+      "source": "docs/guide/chapters/15-custom-kits.md",
+      "googleDocTab": "15 Custom Kits"
+    },
+    {
+      "id": "nexus-factories",
+      "title": "Reuse a .nexus Factory",
+      "source": "docs/guide/chapters/16-nexus-factories.md",
+      "googleDocTab": "16 Factories"
+    },
+    {
+      "id": "assets-and-effects",
+      "title": "Export Assets and Effects",
+      "source": "docs/guide/chapters/17-assets-and-effects.md",
+      "googleDocTab": "17 Assets and Effects"
+    },
+    {
+      "id": "playable-game",
+      "title": "Build and Recover a Playable Game",
+      "source": "docs/guide/chapters/18-playable-game.md",
+      "googleDocTab": "18 Playable Game"
+    },
+    {
       "id": "domain-index",
       "title": "Generated Domain Index",
       "source": "docs/guide/generated/domain-index.md",

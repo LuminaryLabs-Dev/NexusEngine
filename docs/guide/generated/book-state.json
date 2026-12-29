@@ -2,7 +2,7 @@
   "schema": "nexusengine.guide-book-state/1",
   "version": "0.0.8",
   "registryHash": "25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c",
-  "contentHash": "sha256:aea8d74f15119c25500c7a0e6c48639b5a4c5fd7333e166a7952ddb1d19315e1",
+  "contentHash": "sha256:c34793da82662b8e40e457b2aaaa15802b59c2072d361c11ac63dbddd45d3f20",
   "chapters": [
     {
       "id": "start-here",
@@ -10,7 +10,7 @@
       "source": "docs/guide/chapters/01-start-here.md",
       "googleDocTab": "01 Start Here",
       "generated": false,
-      "contentHash": "sha256:c3aabd0585e910541d3b2f2e7e37743bf06d0eb74f3240661f17c77240f0c54f"
+      "contentHash": "sha256:3e83de5a682f0c57d9391a08db33faae45869498c05cbc20fdc16bc3dccff9d3"
     },
     {
       "id": "mental-model",
@@ -123,6 +123,46 @@
       "googleDocTab": "13 Release",
       "generated": false,
       "contentHash": "sha256:724cf7995233bf77a24e2d22da17f1a4feaaf3947811a10a8b979c29f65b6cc2"
+    },
+    {
+      "id": "runtime-and-simulation",
+      "title": "Run a Runtime or Simulation",
+      "source": "docs/guide/chapters/14-runtime-and-simulation.md",
+      "googleDocTab": "14 Runtime and Simulation",
+      "generated": false,
+      "contentHash": "sha256:47e7bfc5cec8324a1a0c201e2f1eddcbdffe0ff71c1e62ca230524cc8c91f1a5"
+    },
+    {
+      "id": "custom-kits",
+      "title": "Connect a Sensor with Custom Kits",
+      "source": "docs/guide/chapters/15-custom-kits.md",
+      "googleDocTab": "15 Custom Kits",
+      "generated": false,
+      "contentHash": "sha256:8f092eda1d937dbbb09082d6dd33203d46c12dee76b37601c8f09701581e5632"
+    },
+    {
+      "id": "nexus-factories",
+      "title": "Reuse a .nexus Factory",
+      "source": "docs/guide/chapters/16-nexus-factories.md",
+      "googleDocTab": "16 Factories",
+      "generated": false,
+      "contentHash": "sha256:b7b6b7af2935610a49789ae143f477220cabb61a68bf9ef3ca385348c8042b5f"
+    },
+    {
+      "id": "assets-and-effects",
+      "title": "Export Assets and Effects",
+      "source": "docs/guide/chapters/17-assets-and-effects.md",
+      "googleDocTab": "17 Assets and Effects",
+      "generated": false,
+      "contentHash": "sha256:8f398ff74475b2f1cc52dd29e3b5395fd4600801b8595423f61f213d9f394c53"
+    },
+    {
+      "id": "playable-game",
+      "title": "Build and Recover a Playable Game",
+      "source": "docs/guide/chapters/18-playable-game.md",
+      "googleDocTab": "18 Playable Game",
+      "generated": false,
+      "contentHash": "sha256:38300c2a4b802b4d195ec39d8fd59cdad19e0b81858bf7f48e2f10e23fdb72ef"
     },
     {
       "id": "domain-index",

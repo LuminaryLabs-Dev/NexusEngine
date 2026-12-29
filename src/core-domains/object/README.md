@@ -1,11 +1,29 @@
 # Object Domain
 
-This file is generated from the Domain manifest. Do not edit it directly.
+Generated from the Domain manifest and docs/guide/domain-usage.json. Do not edit directly.
 
 - Path: `n:object`
 - Status: `stable-candidate`
-- Registry SHA-256: `6a107d85a5a389dabf666cf1115205cb62af3d5d6830cf4a910fa3079d35fd02`
+- Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
 - Public entry: `nexusengine/domains/object`
+
+## Try it
+
+Place a crate while keeping its source reusable at another location.
+
+From the checkout root after [setup](../../../README.md#start-here), run the [example](../../../examples/guide/object-placement.mjs).
+
+```bash
+node examples/guide/object-placement.mjs
+```
+
+Register `guide-crate` with bounds, a pivot and a ground anchor. Give `n.objectPlacement.create` a separate placement ID and pass the registered object's ID as `objectId`.
+
+**Expected result**   The placement refers back to `guide-crate` and the example prints `guide object placement example ok`. A second instance can reuse the same source ID.
+
+**If it fails**   If the placement points at the wrong object, compare `objectId` with the registry result. If it sits too high, compare the ground anchor with the pivot.
+
+Continue to [`n:spatial`](../spatial/README.md) or [choose another job](../../../docs/guide/generated/domain-usage.md).
 
 ## Responsibility
 
@@ -32,13 +50,13 @@ Own renderer-neutral object identity, intrinsic geometry meaning, fidelity, vege
 
 | Path | Responsibility |
 | --- | --- |
-| `n:object:shape` | Own source and derived geometric shapes, provider jobs, qualification, and fallback. |
-| `n:object:fidelity` | Own valid object forms, fidelity packages, readiness, and contextual adaptation. |
-| `n:object:vegetation` | Own rooted plant species, instances, lifecycle, and deterministic variation. |
-| `n:object:vegetation:tree` | Own deterministic tree structure, canopy, growth, and fidelity descriptors. |
-| `n:object:vegetation:foliage` | Own deterministic foliage structure and descriptors. |
-| `n:object:vegetation:ecology` | Own deterministic vegetation suitability scoring and species selection. |
-| `n:object:placement` | Own deterministic placement transforms, grounding, alignment, fit, and validation receipts. |
+| [`n:object:shape`](shape/README.md) | Own source and derived geometric shapes, provider jobs, qualification, and fallback. |
+| [`n:object:fidelity`](fidelity/README.md) | Own valid object forms, fidelity packages, readiness, and contextual adaptation. |
+| [`n:object:vegetation`](vegetation/README.md) | Own rooted plant species, instances, lifecycle, and deterministic variation. |
+| [`n:object:vegetation:tree`](vegetation/tree-domain/README.md) | Own deterministic tree structure, canopy, growth, and fidelity descriptors. |
+| [`n:object:vegetation:foliage`](vegetation/foliage-domain/README.md) | Own deterministic foliage structure and descriptors. |
+| [`n:object:vegetation:ecology`](vegetation/ecology-domain/README.md) | Own deterministic vegetation suitability scoring and species selection. |
+| [`n:object:placement`](placement/README.md) | Own deterministic placement transforms, grounding, alignment, fit, and validation receipts. |
 
 ## Atomic Kits
 
@@ -61,3 +79,21 @@ Own renderer-neutral object identity, intrinsic geometry meaning, fidelity, vege
 - Duplicate install: Return the installed Object API without duplicate state or systems.
 - Snapshot: Serialize object descriptors and registry state.
 - Reset: Restore the configured object registry baseline.
+
+## Public entry points
+
+- Required tokens — None declared
+- Optional tokens — `n:asset`, `n:simulation:physics`
+- Contract evidence — [object-domain-smoke.mjs](tests/object-domain-smoke.mjs), [core-object-kit-smoke.mjs](../../../tests/core-kits/core-object-kit-smoke.mjs)
+
+| Kit | Public export | Requires |
+| --- | --- | --- |
+| [`object-registry-kit`](kits/object-registry-kit/index.js) | `createObjectRegistryKit` from `nexusengine/domains/object/registry` | None declared |
+
+For a Sequence, inspect `object.create` from `object-registry-kit`. Match its ports before binding a step.
+
+- Inputs — `input (data)`
+- Optional inputs — None declared
+- Outputs — `value (data)`
+
+Inspect the [operation catalog](../../../docs/generated/NEXUS-OPERATIONS.json) for all ports. Check `engine.n.sequence.discoverOperations()` on the receiving engine before using a runtime operation.
