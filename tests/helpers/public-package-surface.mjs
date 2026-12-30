@@ -136,6 +136,8 @@ export * from "../../src/core-domains/build/source/kits/source-cache-kit/index.j
 export * from "../../src/core-domains/build/source/kits/source-fingerprint-kit/index.js";
 export * from "../../src/core-domains/build/target/android-xr/index.js";
 export * from "../../src/core-domains/build/target/android-xr/kits/android-xr-target-kit/index.js";
+export * from "../../src/core-domains/build/target/android/index.js";
+export * from "../../src/core-domains/build/target/android/kits/android-target-kit/index.js";
 export * from "../../src/core-domains/build/target/host-native/index.js";
 export * from "../../src/core-domains/build/target/host-native/kits/host-native-target-kit/index.js";
 export * from "../../src/core-domains/build/target/index.js";

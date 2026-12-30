@@ -25,17 +25,17 @@ export function normalizeAndroidApplication(input={}) {
 export const escapeAndroidXml = text=>String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
 
 // The same verifier can be consumed by standard Android and Android XR targets.
-export async function validateAndroidApk({processExecution,apk,stage,toolchain,requiredEntries}) {
+export async function validateAndroidApk({processExecution,apk,stage,toolchain,requiredEntries,env}) {
   if(!processExecution?.run||!toolchain?.apksigner||!toolchain?.zipalign)throw new TypeError('APK validation requires resolved signing and alignment tools');
   if(!Array.isArray(requiredEntries)||requiredEntries.some(x=>typeof x!=='string'||!x))throw new TypeError('APK entry list is required');
-  const listed=await processExecution.run('unzip',['-Z1',apk],{cwd:stage});
+  const listed=await processExecution.run('unzip',['-Z1',apk],{cwd:stage,env});
   if(!listed.ok)return Object.freeze({ok:false,error:'APK archive listing failed'});
   const entries=new Set(listed.stdout.split(/\r?\n/).filter(Boolean));
   const missingEntries=requiredEntries.filter(entry=>!entries.has(entry));
   if(missingEntries.length)return Object.freeze({ok:false,error:'APK missing required entries',missingEntries});
-  const aligned=await processExecution.run(toolchain.zipalign,['-c','-p','4',apk],{cwd:stage});
+  const aligned=await processExecution.run(toolchain.zipalign,['-c','-p','4',apk],{cwd:stage,env});
   if(!aligned.ok)return Object.freeze({ok:false,error:'APK alignment check failed'});
-  const signature=await processExecution.run(toolchain.apksigner,['verify','--verbose',apk],{cwd:stage});
+  const signature=await processExecution.run(toolchain.apksigner,['verify','--verbose',apk],{cwd:stage,env});
   if(!signature.ok)return Object.freeze({ok:false,error:'APK signature verification failed'});
   const bytes=await readFile(apk);
   if(bytes.length<4||bytes[0]!==0x50||bytes[1]!==0x4b)return Object.freeze({ok:false,error:'APK ZIP header missing'});

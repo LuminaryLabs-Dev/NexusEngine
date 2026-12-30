@@ -1,8 +1,10 @@
 #!/usr/bin/env node
+import {existsSync} from "node:fs";
+import {join} from "node:path";
 import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 
-import { createBuildDomain } from "../src/core-domains/build/index.js";
+import { createBuildDomain, deployAndroid } from "../src/core-domains/build/index.js";
 
 function parseArgs(argv) {
   const positional = [];
@@ -10,6 +12,16 @@ function parseArgs(argv) {
   for (let index = 0; index < argv.length; index += 1) {
     const value = argv[index];
     if (value === "--allow-network") options.allowNetwork = true;
+    else if (value === "--install") options.deploy = true;
+    else if (value === "--device") {
+      options.device = argv[++index];
+      if (!options.device || options.device.startsWith("-")) throw TypeError("Expected a device serial");
+      options.deploy = true;
+    }
+    else if (value === "--quality") {
+      options.quality=argv[++index];
+      if (!["auto","low","high"].includes(options.quality)) throw TypeError("Use --quality auto, low or high");
+    }
     else if (value === "--accept-license") options.acceptedLicenses.push(String(argv[++index] ?? ""));
     else if (value === "--ndk-version") options.ndkVersion = String(argv[++index] ?? "");
     else if (value === "--target") options.targets.push(String(argv[++index] ?? ""));
@@ -34,11 +46,14 @@ function usage() {
   return `Usage:
   nexusengine toolchain inspect android [--state-root <directory>] [--json]
   nexusengine toolchain provision android --ndk-version <exact> --allow-network --accept-license android-sdk-license [--state-root <directory>]
+  nexusengine toolchain inspect android-app [--state-root <directory>] [--json]
+  nexusengine toolchain provision android-app --allow-network [--accept-license <id> ...]
+  nexusengine build <project> --target android [--profile native-preferred|compatible] [--quality auto|low|high] [--allow-network] [--install] [--device SERIAL]
   nexusengine inspect <project> [--state-root <directory>] [--json]
   nexusengine plan <project> --target <target> [--target <target> ...] [--profile <profile>] [--json]
   nexusengine build <project> --target <target> [--target <target> ...] [--profile <profile>] [--out <directory>] [--approve-plan <hash>] [--json]
 
-Targets: web-live, web-static, android-xr, pcvr
+Targets: web-live, web-static, android, android-xr, pcvr, host-native
 Profiles: native-preferred, development, compatible, strict-native`;
 }
 
@@ -47,7 +62,31 @@ function print(value, json = false) {
   else process.stdout.write(`${value}\n`);
 }
 
+async function confirmAndroidSetup(options, setup) {
+  const input = readline.createInterface({input:process.stdin, output:process.stderr});
+  try {
+    if (!options.allowNetwork) {
+      const answer = await input.question("Allow downloads of missing Android build tools and project dependencies? [y/N] ");
+      options.allowNetwork = /^y(es)?$/i.test(answer.trim());
+    }
+    if (!options.allowNetwork) return;
+    const terms = {
+      "rust-license":"https://www.rust-lang.org/policies/licenses",
+      "node-license":"https://github.com/nodejs/node/blob/v24.14.0/LICENSE",
+      "apache-2.0":"https://www.apache.org/licenses/LICENSE-2.0",
+      "temurin-license":"https://adoptium.net/about/faq/",
+      "android-sdk-license":"https://developer.android.com/studio/terms"
+    };
+    for (const license of setup.licenses ?? []) {
+      const answer = await input.question("Accept "+license+" for this installation ("+terms[license]+")? [y/N] ");
+      if (/^y(es)?$/i.test(answer.trim())) options.acceptedLicenses.push(license);
+    }
+  } finally { input.close(); }
+}
+
 async function confirmPlan(plan) {
+  const phone = plan.targets.find(t=>t.id==="android"||t.xrSurface);
+  if(phone)process.stderr.write("Android offline APK • "+(phone.buildScript?"project build: "+JSON.stringify(phone.buildScript):phone.compiler)+" • "+(plan.request.options.allowNetwork?"dependency downloads enabled":"cached dependencies only")+"\n");
   process.stderr.write(`Build plan: ${plan.id}\nTargets: ${plan.request.targets.join(", ")}\n`);
   const interface_ = readline.createInterface({ input, output });
   try {
@@ -111,8 +150,15 @@ async function main() {
   const [command, project] = positional;
   if (command === "toolchain") {
     if (project !== "inspect" && project !== "provision") throw new RangeError("Use toolchain inspect android or toolchain provision android.");
-    if (positional.length !== 3 || positional[2] !== "android") throw new TypeError("A single android toolchain is required.");
+    if (positional.length !== 3 || !["android","android-app"].includes(positional[2])) throw new TypeError("A single android toolchain is required.");
     const build = createBuildDomain({ ...(options.stateRoot ? { stateRoot: options.stateRoot } : {}) });
+    if (positional[2] === "android-app") {
+      const inspect=(settings={})=>build.services.toolchainDiscovery.inspectAndroidApp({...settings,native:options.profile!=="compatible"});
+      const result=project==="inspect" ? inspect() : await build.services.toolchainProvision.provisionAndroidApp(options,inspect);
+      print(result,true);
+      if(project==="provision"&&!["cached","provisioned"].includes(result.status))process.exitCode=2;
+      return;
+    }
     const current = build.services.toolchainDiscovery.inspectAndroid();
     if (project === "inspect") { print(current, true); return; }
     const result = await build.services.toolchainProvision.provisionAndroid({
@@ -136,7 +182,24 @@ async function main() {
     return;
   }
   if (!options.targets.length) throw new TypeError(`${command} requires at least one --target.`);
+  const phone=options.targets.includes("android")||(options.targets.includes("android-xr")&&existsSync(join(project,"index.html")));
+  if(options.deploy && (!phone||command!=="build"))throw TypeError("Installation requires build --target android");
+  if (phone && command==="build" && !options.approvePlan) {
+    const inspect=(settings={})=>build.services.toolchainDiscovery.inspectAndroidApp({...settings,native:options.profile!=="compatible"});
+    let setup=await build.services.toolchainProvision.provisionAndroidApp(options,inspect);
+    if (process.stdin.isTTY && process.stdout.isTTY &&
+        (setup.licenses?.length || !options.allowNetwork)) {
+      await confirmAndroidSetup(options,setup);
+      if (setup.status!=="cached") setup=await build.services.toolchainProvision.provisionAndroidApp(options,inspect);
+    }
+    if(!["cached","provisioned"].includes(setup.status)){
+      print(setup,true);
+      process.exitCode=2;
+      return;
+    }
+  }
   const request = {
+    ...(phone && {options:{androidQuality:options.quality??"auto",allowNetwork:!!options.allowNetwork}}),
     project,
     targets: options.targets,
     profile: options.profile ?? "native-preferred"
@@ -159,7 +222,9 @@ async function main() {
   const receipt = await build.apply(plan.id, { planId: approvedPlan, approved: true }, {
     ...(options.out ? { out: options.out } : {})
   });
-  print(receipt, true);
+  if (receipt.status==="succeeded" && options.deploy)
+    print({...receipt,deployment:await deployAndroid(build,receipt,options.device)},true);
+  else print(receipt, true);
   if (receipt.status !== "succeeded") process.exitCode = 2;
 }
 

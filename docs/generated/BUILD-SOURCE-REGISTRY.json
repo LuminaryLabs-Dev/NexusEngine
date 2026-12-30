@@ -92,7 +92,7 @@
       "transitiveDependencies": []
     }
   ],
-  "registryHash": "6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9",
+  "registryHash": "85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216",
   "schema": "nexusengine.build-source-registry/1",
   "sourceFiles": [
     "src/core-domains/build/analysis/kits/dependency-analysis-kit/sources.json",

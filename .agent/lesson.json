@@ -185,6 +185,24 @@
       "topic": "network",
       "lesson": "Verify each client's own checkpoint and controls by peer identity. Reverse the connection order during a co-op playthrough so a first-player assumption cannot hide a broken second seat.",
       "source": "NE009-expansion.NQH9h3yy"
+    },
+    {
+      "id": "L-android-webview-device-evidence",
+      "topic": "build",
+      "lesson": "Verify Android WebView gameplay with a rendered world, input and a saved restart. If only the interface renders, compare the same APK on a second graphics driver and keep emulator findings separate from physical-device evidence.",
+      "source": "NE009-android.RJFFKdMp"
+    },
+    {
+      "id": "L-android-native-first-frame",
+      "topic": "build",
+      "lesson": "Measure native startup to the first game frame. An Android activity can start before QuickJS loads the world. Confirm the installed APK hash, movement after touch and the last committed save after process death.",
+      "source": "NE009-native.C8dPFW6M"
+    },
+    {
+      "id": "L-android-bounded-buffer-lowering",
+      "topic": "build",
+      "lesson": "Measure startup and flight separately. For hot typed array loops, stage only the declared range, compare unchanged neighbors, and commit after all bounds checks pass so JavaScript can safely handle unsupported inputs.",
+      "source": "NE009-lower.AewenUnz"
     }
   ]
 }

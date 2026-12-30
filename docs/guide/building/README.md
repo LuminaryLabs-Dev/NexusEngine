@@ -5,6 +5,18 @@ with the Engine so projects do not own compiler, toolchain, platform host,
 packaging, artifact, or receipt logic. It is not installed by `createEngine()`
 and cannot be imported by runtime Domains.
 
+## Android phones
+
+Run `nexusengine build ./project --target android` to package local modules with
+the native ARM64 player. Use `--profile compatible` to request WebView.
+See the managed Android toolchain guide in `docs/ANDROID-TOOLCHAIN.md` for provisioning,
+supported APIs and device verification.
+
+Use `--target android-xr` for a tracked canvas in OpenXR or supply a native
+XR entry for a stereo scene. The Android native player shares its numeric
+lowering, bytecode and worker transfer path across both canvas targets.
+Measure initial load and submitted game frames separately.
+
 ## Boundary
 
 ```txt
@@ -90,6 +102,11 @@ pass semantic parity before native lowering can be accepted.
   worker that verifies every SHA-256 before populating a content cache.
 - `web-static` emits a self-contained local directory and rejects unresolved
   external browser packages.
+- `android` links the native player and offline project modules into a
+  signed debug APK. Run `nexusengine build ./project --target android`. A
+  locked npm application keeps its own compiler, workers and .nexus bindings.
+  Use `--install` to launch on one connected, authorized device. See
+  `docs/ANDROID-TOOLCHAIN.md` for setup and diagnostics.
 - `android-xr` shares OpenXR runtime, action, view, and submission contracts,
   then creates an external Android ARM64 Gradle/NDK stage and validates the APK
   closure without installing it on a device.

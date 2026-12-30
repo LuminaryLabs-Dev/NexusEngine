@@ -13,17 +13,19 @@ export async function provisionAndroidSdk(config = {}, request = {}) {
   if (stateRoot !== allowedRoot && !stateRoot.startsWith(allowedRoot + path.sep))
     throw new RangeError('Android provisioning root escapes the isolated build state');
   const sdkRoot = path.join(stateRoot, 'toolchains', 'android', 'sdk');
-  const ndkVersion = request.ndkVersion;
-  if (typeof ndkVersion !== 'string' || !/^\d+(?:\.\d+){2,3}$/.test(ndkVersion))
+  const native = request.variant === 'native';
+  const web = request.variant === "webview";
+  const ndkVersion = web ? undefined : request.ndkVersion;
+  if (!web && (typeof ndkVersion !== 'string' || !/^\d+(?:\.\d+){2,3}$/.test(ndkVersion)))
     return Object.freeze({status:'blocked',requirements:[{code:'android-ndk-version-required'}]});
-  const packages = [`platforms;android-${request.compileSdk ?? 35}`, `build-tools;${request.buildTools ?? '35.0.0'}`, `ndk;${ndkVersion}`, 'cmake;3.22.1'];
-  if (!packages.every(item => /^[a-z0-9.\-]+;[a-z0-9.\-]+$/i.test(item)))
+  const packages = [`platforms;android-${request.compileSdk ?? 35}`, `build-tools;${request.buildTools ?? '35.0.0'}`, ...(native?['platform-tools']:[]), ...(web ? ['platform-tools'] : [`ndk;${ndkVersion}`, 'cmake;3.22.1'])];
+  if (!packages.every(item => item === 'platform-tools' || /^[a-z0-9.\-]+;[a-z0-9.\-]+$/i.test(item)))
     throw new TypeError('Invalid Android SDK package identifier');
   const inspect = config.inspectAndroid;
   if (typeof inspect !== 'function') throw new TypeError('Android inspection service is required');
   const checkInstalled = () => inspect({sdkRoot,ndkVersion,restrictRoots:true});
-  const packageComplete = resolved => Boolean(resolved.androidJar && resolved.aapt2 && resolved.apksigner && resolved.zipalign && resolved.ndkRoot && resolved.ndkVersion === ndkVersion);
-  const receiptPath = path.join(sdkRoot,'nexusengine-android-toolchain.json');
+  const packageComplete = resolved => Boolean(resolved.androidJar && resolved.aapt2 && resolved.apksigner && resolved.zipalign && (web ? !request.deploy || resolved.adb : resolved.ndkRoot && resolved.ndkVersion === ndkVersion && (!native || (resolved.tools.cmake.available && resolved.tools.ninja.available && (!request.deploy||resolved.adb)))));
+  const receiptPath = path.join(sdkRoot,native?'nexusengine-android-native.json':web?'nexusengine-android-app.json':'nexusengine-android-toolchain.json');
   try {
     const prior = JSON.parse(await readFile(receiptPath,'utf8'));
     const current = checkInstalled();
@@ -51,7 +53,8 @@ export async function provisionAndroidSdk(config = {}, request = {}) {
   const result = await config.processExecution.run(manager,args,{
     cwd:stateRoot,
     timeoutMs:request.timeoutMs ?? 900000,
-    env:{ANDROID_SDK_ROOT:sdkRoot,ANDROID_HOME:sdkRoot}
+    ...((web||native) && {input:'y\n'}),
+    env:{ANDROID_SDK_ROOT:sdkRoot,ANDROID_HOME:sdkRoot,...((web||native) && {JAVA_HOME:request.javaHome})}
   });
   if (!result.ok) return Object.freeze({status:'failed',requirements:[{code:'android-sdkmanager-failed',error:String(result.error ?? result.stderr).slice(0,4000)}]});
   const resolved = checkInstalled();

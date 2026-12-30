@@ -22,8 +22,12 @@ export function createProcessExecutionService(config = {}) {
           env: { ...process.env, ...(options.env ?? {}) },
           shell: false,
           detached: process.platform !== 'win32',
-          stdio: ["ignore", "pipe", "pipe"]
+          stdio: [options.input === undefined ? "ignore" : "pipe", "pipe", "pipe"]
         });
+        if (child.stdin) {
+          child.stdin.on("error", () => {}); // The installer may exit with no license prompt.
+          child.stdin.end(options.input);
+        }
         let stdout = "";
         let stderr = "";
         let failure = null;

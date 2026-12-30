@@ -46,6 +46,7 @@ export function resolveExecution({
   profile,
   dependencyAnalysis,
 }) {
+  const phone=target==="android"&&profile!=="compatible";
   const records = new Map(
     classification.modules.map((module) => [module.modulePath, module]),
   );
@@ -62,10 +63,11 @@ export function resolveExecution({
       modules.every((module) => module.mode === "native") && paths.length === 1
         ? "native"
         : "node";
-    const web = ["web-live", "web-static"].includes(target);
+    const web = ["web-live", "web-static","android"].includes(target);
     if (target==="host-native" && profile==="native-preferred" && paths.length===1 &&
         modules[0].split && /\.m?js$/.test(paths[0]))mode="hybrid";
-    if (web) mode = webCompiler&&paths.length===1&&(modules[0].split||modules[0].mode==="native")&&/\.[mc]?[jt]s$/.test(paths[0])?"hybrid":"javascript";
+    if (phone) mode="javascript";
+    else if (web) mode = webCompiler&&paths.length===1&&(modules[0].split||modules[0].mode==="native")&&/\.[mc]?[jt]s$/.test(paths[0])?"hybrid":"javascript";
     else if (
       mode === "node" &&
       target !== "host-native" &&
@@ -115,7 +117,7 @@ export function resolveExecution({
       modules: paths,
       sourceAstHashes: modules.map((module) => module.sourceAstHash),
       mode: requirements.length ? "unsupported" : mode,
-      reason: mode==="hybrid" ? web?"browser-wasm":"adaptive-host-functions" :
+      reason: phone?"android-native-quickjs":mode==="hybrid" ? web?"browser-wasm":"adaptive-host-functions" :
         mode === "native"
           ? "compiler-supported-numeric-ir"
           : mode === "node"
@@ -130,7 +132,7 @@ export function resolveExecution({
     };
   });
   if(bundle) {
-    const web=["web-static","web-live"].includes(target);
+    const web=["web-static","web-live","android"].includes(target);
     const strict=profile==="strict-native";
     const xr=["android-xr","pcvr"].includes(target)&&!!bundle.xr;
     const mixedXR=["android-xr","pcvr"].includes(target)&&!!bundle.mixedFrame&&!entry&&!strict&&profile==="native-preferred"&&!moduleGraph.modules.length;
@@ -156,12 +158,12 @@ export function resolveExecution({
           ? "node"
           : "javascript"
       : "native";
-  const runtimes = modes.has("hybrid")&&target!=="host-native" ?
-    [["web-live","web-static"].includes(target)?"browser":"quickjs-ng"] :
+  const runtimes = phone ? ["quickjs-ng"] : modes.has("hybrid")&&target!=="host-native" ?
+    [["web-live","web-static","android"].includes(target)?"browser":"quickjs-ng"] :
     modes.has("node")||modes.has("hybrid")
     ? ["node"]
     : modes.has("javascript")
-      ? [["web-live", "web-static"].includes(target) ? "browser" : "quickjs-ng"]
+      ? [["web-live", "web-static","android"].includes(target) ? "browser" : "quickjs-ng"]
       : [];
   const payload = {
     schema: "nexusengine.execution-resolution/1",

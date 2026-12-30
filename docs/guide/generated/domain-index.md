@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9`
+Registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -61,6 +61,7 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 - `n:build:target:web-live`: Own verified live ESM loading and content-hash browser caching.
 - `n:build:target:web-static`: Own self-contained static Web artifact materialization.
 - `n:build:target:openxr`: Own shared native OpenXR session, input, frame, view, swapchain, and submission contracts.
+- `n:build:target:android`: Own offline Android application packaging and verified deployment.
 - `n:build:target:android-xr`: Own Android ARM64 OpenXR host generation, Gradle packaging, and APK validation.
 - `n:build:target:pcvr`: Own Windows x64 OpenXR host generation, executable packaging, and validation.
 - `n:build:target:host-native`: Own local native and embedded Node contract proof on the build host.

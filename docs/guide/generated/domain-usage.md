@@ -115,6 +115,7 @@ Inspection does not install the Kit or exercise a device. For a runnable example
 | [`n:build:target:web-live`](../../../src/core-domains/build/target/web-live/README.md) | Own verified live ESM loading and content-hash browser caching. |
 | [`n:build:target:web-static`](../../../src/core-domains/build/target/web-static/README.md) | Own self-contained static Web artifact materialization. |
 | [`n:build:target:openxr`](../../../src/core-domains/build/target/openxr/README.md) | Own shared native OpenXR session, input, frame, view, swapchain, and submission contracts. |
+| [`n:build:target:android`](../../../src/core-domains/build/target/android/README.md) | Own offline Android application packaging and verified deployment. |
 | [`n:build:target:android-xr`](../../../src/core-domains/build/target/android-xr/README.md) | Own Android ARM64 OpenXR host generation, Gradle packaging, and APK validation. |
 | [`n:build:target:pcvr`](../../../src/core-domains/build/target/pcvr/README.md) | Own Windows x64 OpenXR host generation, executable packaging, and validation. |
 | [`n:build:target:host-native`](../../../src/core-domains/build/target/host-native/README.md) | Own local native and embedded Node contract proof on the build host. |

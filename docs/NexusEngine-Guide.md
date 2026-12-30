@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.8`<br>
-Core registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9`<br>
-Guide content SHA-256: `4e24c16e827c7388c1562e01ed17cc206b01865fc3da951096921d507db981a8`
+Core registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216`<br>
+Guide content SHA-256: `fd64ac0f93735a8f7e599fcf7b031954527e69a9bffd217e4f2fb89681313236`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1359,6 +1359,18 @@ with the Engine so projects do not own compiler, toolchain, platform host,
 packaging, artifact, or receipt logic. It is not installed by `createEngine()`
 and cannot be imported by runtime Domains.
 
+## Android phones
+
+Run `nexusengine build ./project --target android` to package local modules with
+the native ARM64 player. Use `--profile compatible` to request WebView.
+See the managed Android toolchain guide in `docs/ANDROID-TOOLCHAIN.md` for provisioning,
+supported APIs and device verification.
+
+Use `--target android-xr` for a tracked canvas in OpenXR or supply a native
+XR entry for a stereo scene. The Android native player shares its numeric
+lowering, bytecode and worker transfer path across both canvas targets.
+Measure initial load and submitted game frames separately.
+
 ## Boundary
 
 ```txt
@@ -1444,6 +1456,11 @@ pass semantic parity before native lowering can be accepted.
   worker that verifies every SHA-256 before populating a content cache.
 - `web-static` emits a self-contained local directory and rejects unresolved
   external browser packages.
+- `android` links the native player and offline project modules into a
+  signed debug APK. Run `nexusengine build ./project --target android`. A
+  locked npm application keeps its own compiler, workers and .nexus bindings.
+  Use `--install` to launch on one connected, authorized device. See
+  `docs/ANDROID-TOOLCHAIN.md` for setup and diagnostics.
 - `android-xr` shares OpenXR runtime, action, view, and submission contracts,
   then creates an external Android ARM64 Gradle/NDK stage and validates the APK
   closure without installing it on a device.
@@ -2214,7 +2231,7 @@ direct lights intact.
 
 # Domain Index
 
-Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9`
+Registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -2275,6 +2292,7 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 - `n:build:target:web-live`: Own verified live ESM loading and content-hash browser caching.
 - `n:build:target:web-static`: Own self-contained static Web artifact materialization.
 - `n:build:target:openxr`: Own shared native OpenXR session, input, frame, view, swapchain, and submission contracts.
+- `n:build:target:android`: Own offline Android application packaging and verified deployment.
 - `n:build:target:android-xr`: Own Android ARM64 OpenXR host generation, Gradle packaging, and APK validation.
 - `n:build:target:pcvr`: Own Windows x64 OpenXR host generation, executable packaging, and validation.
 - `n:build:target:host-native`: Own local native and embedded Node contract proof on the build host.
@@ -2474,7 +2492,7 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 
 # Core Dependency Table
 
-Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9`
+Registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -2537,6 +2555,7 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 | `n:build:target:web-live` | `n:build:target` | - |
 | `n:build:target:web-static` | `n:build:target` | - |
 | `n:build:target:openxr` | `n:build:target` | - |
+| `n:build:target:android` | `n:build:target` | - |
 | `n:build:target:android-xr` | `n:build:target` | - |
 | `n:build:target:pcvr` | `n:build:target` | - |
 | `n:build:target:host-native` | `n:build:target` | - |
@@ -2738,7 +2757,7 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9`
+Registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216`
 
 ## Domains
 
@@ -2803,6 +2822,7 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 | `n:build:target:web-live` | `n:build:target` | Own verified live ESM loading and content-hash browser caching. | stable-candidate |
 | `n:build:target:web-static` | `n:build:target` | Own self-contained static Web artifact materialization. | stable-candidate |
 | `n:build:target:openxr` | `n:build:target` | Own shared native OpenXR session, input, frame, view, swapchain, and submission contracts. | stable-candidate |
+| `n:build:target:android` | `n:build:target` | Own offline Android application packaging and verified deployment. | stable-candidate |
 | `n:build:target:android-xr` | `n:build:target` | Own Android ARM64 OpenXR host generation, Gradle packaging, and APK validation. | stable-candidate |
 | `n:build:target:pcvr` | `n:build:target` | Own Windows x64 OpenXR host generation, executable packaging, and validation. | stable-candidate |
 | `n:build:target:host-native` | `n:build:target` | Own local native and embedded Node contract proof on the build host. | stable-candidate |
@@ -3098,6 +3118,7 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 | `openxr-runtime-kit` | `n:build:target:openxr` | `nexusengine/domains/build/target/openxr/openxr-runtime` | Own OpenXR loader, session, spaces, frame timing, and lifecycle contracts. |
 | `openxr-input-kit` | `n:build:target:openxr` | `nexusengine/domains/build/target/openxr/openxr-input` | Own OpenXR action sets, bindings, haptics, and input snapshots. |
 | `openxr-render-kit` | `n:build:target:openxr` | `nexusengine/domains/build/target/openxr/openxr-render` | Own OpenXR views, swapchains, blend modes, and per-eye submission descriptors. |
+| `android-target-kit` | `n:build:target:android` | `nexusengine/domains/build/target/android/android-target` | Coordinate Android player selection, native linking and verified APK packaging. |
 | `android-xr-target-kit` | `n:build:target:android-xr` | `nexusengine/domains/build/target/android-xr/android-xr-target` | Own Android ARM64 lifecycle, SDK/NDK, Gradle, APK, and OpenXR binding stages. |
 | `pcvr-target-kit` | `n:build:target:pcvr` | `nexusengine/domains/build/target/pcvr/pcvr-target` | Own Windows x64 host, OpenXR loader, executable package, and runtime validation stages. |
 | `artifact-cache-kit` | `n:build:artifact` | `nexusengine/domains/build/artifact/artifact-cache` | Reuse successful immutable target artifacts by plan identity. |
@@ -3660,13 +3681,13 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9`
+Registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216`
 
-- Source modules: 2195
-- Manifest-proven public atoms: 651
-- Manifest-owned internal modules: 1427
+- Source modules: 2216
+- Manifest-proven public atoms: 652
+- Manifest-owned internal modules: 1438
 - Root contract modules: 34
-- Optional provider modules: 83
+- Optional provider modules: 92
 - Unreviewed modules: 0
 - Violations: 0
 
@@ -3699,13 +3720,20 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 | `kits/authoring/storage/indexeddb/index.js` | `n:authoring:persistence` | optional-provider-kit | NexusEngine optional IndexedDB storage host |
 | `kits/build/language-toolchains-kit/index.js` | `n:build` | optional-provider-kit | NexusEngine optional Language toolchain providers |
 | `kits/catalog.js` | `n:composition` | root-contract | NexusEngine optional Kit catalog |
+| `kits/compute/android/jobs.js` | `n:compute` | optional-provider-kit | NexusEngine optional Android worker provider |
 | `kits/development/ide-kit/client.mjs` | `n:authoring:code` | optional-provider-kit | NexusEngine optional IDE host |
 | `kits/development/ide-kit/index.js` | `n:authoring:code` | optional-provider-kit | NexusEngine optional IDE host |
 | `kits/development/ide-kit/language.js` | `n:authoring:code` | optional-provider-kit | NexusEngine optional IDE host |
 | `kits/development/ide-kit/protocol.js` | `n:authoring:code` | optional-provider-kit | NexusEngine optional IDE host |
 | `kits/development/ide-kit/server.mjs` | `n:authoring:code` | optional-provider-kit | NexusEngine optional IDE host |
+| `kits/interaction/android/input.js` | `n:interaction` | optional-provider-kit | NexusEngine optional Android input provider |
 | `kits/network/http/client.js` | `n:network:transport` | optional-provider-kit | NexusEngine optional HTTP multiplayer transport |
 | `kits/network/http/server.mjs` | `n:network:transport` | optional-provider-kit | NexusEngine optional HTTP multiplayer transport |
+| `kits/presentation/android/audio.js` | `n:presentation` | optional-provider-kit | NexusEngine optional Android presentation provider |
+| `kits/presentation/android/layout.js` | `n:presentation` | optional-provider-kit | NexusEngine optional Android presentation provider |
+| `kits/presentation/android/ui.js` | `n:presentation` | optional-provider-kit | NexusEngine optional Android presentation provider |
+| `kits/render/graphics-language-kit/android/graphics.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/render/graphics-language-kit/android/nexusgl.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/contracts.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/frame-ownership.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/frame-pacing.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
@@ -3725,6 +3753,8 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 | `kits/render/graphics-language-kit/spatial/webgl.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/views.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/webgl.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
+| `kits/runtime/android/persistence.js` | `n:runtime` | optional-provider-kit | NexusEngine optional Android lifecycle and persistence provider |
+| `kits/runtime/android/runtime.js` | `n:runtime` | optional-provider-kit | NexusEngine optional Android lifecycle and persistence provider |
 | `kits/simulation/configured-scene-runtime-kit/asset-library.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/feedback.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/hybrid.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
@@ -4060,6 +4090,7 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/effect-analysis-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/analysis/kits/javascript-ast-kit/buffers.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/frame.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/functions.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/analysis/kits/javascript-ast-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
@@ -4226,6 +4257,14 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 | `src/core-domains/build/target/android-xr/kits/android-xr-target-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/android-xr/kits/android-xr-target-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/android-xr/subdomain.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/android/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/android/kits/android-target-kit/deploy.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/android/kits/android-target-kit/host.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/android/kits/android-target-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
+| `src/core-domains/build/target/android/kits/android-target-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/android/kits/android-target-kit/native.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/android/kits/android-target-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/target/android/subdomain.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/index.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/kits/host-native-target-kit/bindings.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/target/host-native/kits/host-native-target-kit/bridge.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -4276,10 +4315,12 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 | `src/core-domains/build/toolchain/kits/process-execution-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/process-execution-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/process-execution-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/toolchain/kits/toolchain-discovery-kit/android-host.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-discovery-kit/android-profile.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-discovery-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-discovery-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-discovery-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/toolchain/kits/toolchain-provision-kit/android-host.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-provision-kit/android-sdk.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-provision-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-provision-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
@@ -4291,6 +4332,7 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 | `src/core-domains/build/toolchain/kits/toolchain-resolution-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-resolution-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-resolution-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/build/toolchain/kits/toolchain-source-kit/android-release.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-source-kit/index.js` | `n:build` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-source-kit/kit.manifest.js` | `n:build` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/build/toolchain/kits/toolchain-source-kit/services.js` | `n:build` | manifest-owned-internal | NexusEngine Core |

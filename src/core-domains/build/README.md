@@ -4,7 +4,7 @@ Generated from the Domain manifest and docs/guide/domain-usage.json. Do not edit
 
 - Path: `n:build`
 - Status: `stable-candidate`
-- Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
+- Registry SHA-256: `05b653cd9891a552be529ffb77c937c84e51db194006d1084769c38b9bb9f818`
 - Public entry: `nexusengine/domains/build`
 
 ## Try it
@@ -62,6 +62,7 @@ Own isolated build-time source analysis, compilation, toolchains, targets, artif
 | [`n:build:target:web-live`](target/web-live/README.md) | Own verified live ESM loading and content-hash browser caching. |
 | [`n:build:target:web-static`](target/web-static/README.md) | Own self-contained static Web artifact materialization. |
 | [`n:build:target:openxr`](target/openxr/README.md) | Own shared native OpenXR session, input, frame, view, swapchain, and submission contracts. |
+| [`n:build:target:android`](target/android/README.md) | Own offline Android application packaging and verified deployment. |
 | [`n:build:target:android-xr`](target/android-xr/README.md) | Own Android ARM64 OpenXR host generation, Gradle packaging, and APK validation. |
 | [`n:build:target:pcvr`](target/pcvr/README.md) | Own Windows x64 OpenXR host generation, executable packaging, and validation. |
 | [`n:build:target:host-native`](target/host-native/README.md) | Own local native and embedded Node contract proof on the build host. |
@@ -111,6 +112,7 @@ Own isolated build-time source analysis, compilation, toolchains, targets, artif
 | `openxr-runtime-kit` | `nexusengine/domains/build/target/openxr/openxr-runtime` | Own OpenXR loader, session, spaces, frame timing, and lifecycle contracts. |
 | `openxr-input-kit` | `nexusengine/domains/build/target/openxr/openxr-input` | Own OpenXR action sets, bindings, haptics, and input snapshots. |
 | `openxr-render-kit` | `nexusengine/domains/build/target/openxr/openxr-render` | Own OpenXR views, swapchains, blend modes, and per-eye submission descriptors. |
+| `android-target-kit` | `nexusengine/domains/build/target/android/android-target` | Coordinate Android player selection, native linking and verified APK packaging. |
 | `android-xr-target-kit` | `nexusengine/domains/build/target/android-xr/android-xr-target` | Own Android ARM64 lifecycle, SDK/NDK, Gradle, APK, and OpenXR binding stages. |
 | `pcvr-target-kit` | `nexusengine/domains/build/target/pcvr/pcvr-target` | Own Windows x64 host, OpenXR loader, executable package, and runtime validation stages. |
 | `artifact-cache-kit` | `nexusengine/domains/build/artifact/artifact-cache` | Reuse successful immutable target artifacts by plan identity. |

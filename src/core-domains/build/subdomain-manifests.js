@@ -11,6 +11,7 @@ import subdomain9 from "./proof/subdomain.manifest.js";
 import subdomain10 from "./target/web-live/subdomain.manifest.js";
 import subdomain11 from "./target/web-static/subdomain.manifest.js";
 import subdomain12 from "./target/openxr/subdomain.manifest.js";
+import android from "./target/android/subdomain.manifest.js";
 import subdomain13 from "./target/android-xr/subdomain.manifest.js";
 import subdomain14 from "./target/pcvr/subdomain.manifest.js";
 
@@ -30,6 +31,7 @@ export const BUILD_SUBDOMAIN_MANIFESTS = Object.freeze([
   subdomain10,
   subdomain11,
   subdomain12,
+  android,
   subdomain13,
   subdomain14,
   hostNative
@@ -50,6 +52,7 @@ export const BUILD_SUBDOMAIN_PUBLIC_ENTRIES = Object.freeze([
   { domainPath: "n:build:target:web-live", subpath: "./domains/build/target/web-live", module: "./src/core-domains/build/target/web-live/index.js" },
   { domainPath: "n:build:target:web-static", subpath: "./domains/build/target/web-static", module: "./src/core-domains/build/target/web-static/index.js" },
   { domainPath: "n:build:target:openxr", subpath: "./domains/build/target/openxr", module: "./src/core-domains/build/target/openxr/index.js" },
+  { domainPath: "n:build:target:android", subpath: "./domains/build/target/android", module: "./src/core-domains/build/target/android/index.js" },
   { domainPath: "n:build:target:android-xr", subpath: "./domains/build/target/android-xr", module: "./src/core-domains/build/target/android-xr/index.js" },
   { domainPath: "n:build:target:pcvr", subpath: "./domains/build/target/pcvr", module: "./src/core-domains/build/target/pcvr/index.js" }
 ]);

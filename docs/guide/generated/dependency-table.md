@@ -1,6 +1,6 @@
 # Core Dependency Table
 
-Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9`
+Registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -63,6 +63,7 @@ Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5
 | `n:build:target:web-live` | `n:build:target` | - |
 | `n:build:target:web-static` | `n:build:target` | - |
 | `n:build:target:openxr` | `n:build:target` | - |
+| `n:build:target:android` | `n:build:target` | - |
 | `n:build:target:android-xr` | `n:build:target` | - |
 | `n:build:target:pcvr` | `n:build:target` | - |
 | `n:build:target:host-native` | `n:build:target` | - |

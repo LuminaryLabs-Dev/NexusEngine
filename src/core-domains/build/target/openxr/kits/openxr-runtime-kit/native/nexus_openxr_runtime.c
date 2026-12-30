@@ -37,7 +37,9 @@ static jobject activity;
 
 static PFN_xrGetInstanceProcAddr nexus_get_instance_proc_addr;
 
+#ifndef NEXUS_XR_SURFACE
 #include "nexus_openxr_scene.h"
+#endif
 #ifdef NEXUS_NATIVE_FRAME
 typedef int (*NexusLifecycle)(uint32_t, double *, size_t);
 static NexusLifecycle application_lifecycle;
@@ -246,6 +248,21 @@ void nexus_openxr_shutdown(NexusOpenXrCore *core) {
     memset(core, 0, sizeof(*core));
 }
 
+#ifdef __ANDROID__
+XrResult nexus_openxr_android_loader(JNIEnv*env,jobject self){
+    (*env)->GetJavaVM(env,&vm);
+    activity=self;
+    PFN_xrInitializeLoaderKHR init=NULL;
+    XrResult result=nexus_openxr_proc(XR_NULL_HANDLE,"xrInitializeLoaderKHR",(PFN_xrVoidFunction*)&init);
+    if(XR_SUCCEEDED(result)){
+        XrLoaderInitInfoAndroidKHR options={XR_TYPE_LOADER_INIT_INFO_ANDROID_KHR,NULL,vm,self};
+        result=init((XrLoaderInitInfoBaseHeaderKHR*)&options);
+    }
+    return result;
+}
+#endif
+
+#ifndef NEXUS_XR_SURFACE
 #if defined(__ANDROID__) || (defined(_WIN32) && defined(NEXUS_PC_HOST))
 #include <math.h>
 #include <stdlib.h>
@@ -923,15 +940,8 @@ JNIEXPORT void JNICALL Java_dev_luminarylabs_nexusengine_MainActivity_nativeStop
     stopped=1;
 }
 JNIEXPORT jint JNICALL Java_dev_luminarylabs_nexusengine_MainActivity_nativeRun(JNIEnv *env,jobject self,jboolean ar){
-    (*env)->GetJavaVM(env,&vm);
-    activity=self;
-    PFN_xrInitializeLoaderKHR init=NULL;
-    XrResult result=nexus_openxr_proc(XR_NULL_HANDLE,"xrInitializeLoaderKHR",(PFN_xrVoidFunction*)&init);
-    if(XR_SUCCEEDED(result)){
-        XrLoaderInitInfoAndroidKHR options={XR_TYPE_LOADER_INIT_INFO_ANDROID_KHR,NULL,vm,self};
-        result=init((XrLoaderInitInfoBaseHeaderKHR*)&options);
-        if(XR_SUCCEEDED(result))result=run_session(ar);
-    }
+    XrResult result=nexus_openxr_android_loader(env,self);
+    if(XR_SUCCEEDED(result))result=run_session(ar);
     activity=NULL;
     return result;
 }
@@ -960,3 +970,5 @@ int main(int argc, char **argv) {
     return 3;
 }
 #endif
+
+#endif // NEXUS_XR_SURFACE

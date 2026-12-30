@@ -24,7 +24,7 @@ assert.deepEqual(engine.n.mcp.listTools().filter((tool) => tool.name.startsWith(
   "build_targets_list"
 ]);
 const targets = await engine.n.mcp.callTool("build_targets_list", {});
-assert.equal(targets.structuredContent.targets.length, 5);
+assert.equal(targets.structuredContent.targets.length, 6);
 const planned = await engine.n.mcp.callTool("build_plan", {
   project: fixture,
   targets: ["web-static"]

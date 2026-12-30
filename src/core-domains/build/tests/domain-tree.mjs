@@ -5,11 +5,11 @@ import { pathToFileURL } from "node:url";
 import buildDomainManifest from "../domain.manifest.js";
 
 assert.equal(buildDomainManifest.domainPath, "n:build");
-assert.equal(buildDomainManifest.subdomains.length, 16);
-assert.equal(buildDomainManifest.publicEntries.length, 16);
-assert.equal(buildDomainManifest.publicKits.length, 51);
-assert.equal(new Set(buildDomainManifest.publicKits.map((kit) => kit.id)).size, 51);
-assert.equal(new Set(buildDomainManifest.publicKits.map((kit) => kit.source.publicSubpath)).size, 51);
+assert.equal(buildDomainManifest.subdomains.length, 17);
+assert.equal(buildDomainManifest.publicEntries.length, 17);
+assert.equal(buildDomainManifest.publicKits.length, 52);
+assert.equal(new Set(buildDomainManifest.publicKits.map((kit) => kit.id)).size, 52);
+assert.equal(new Set(buildDomainManifest.publicKits.map((kit) => kit.source.publicSubpath)).size, 52);
 
 const providers = new Map();
 for (const kit of buildDomainManifest.publicKits) {
@@ -67,6 +67,10 @@ function dependencyClosure(kitId) {
   return selected;
 }
 
+const phone = dependencyClosure("android-target-kit");
+for (const name of ["target-registry-kit","toolchain-discovery-kit","toolchain-provision-kit","web-module-linker-kit"])
+  assert.ok(phone.has(name),name);
+assert.ok(!phone.has("openxr-runtime-kit"));
 const androidClosure = dependencyClosure("android-xr-target-kit");
 for (const requiredId of [
   "project-source-kit",
@@ -103,6 +107,7 @@ for (const pathName of [
   "n:build:target:web-live",
   "n:build:target:web-static",
   "n:build:target:openxr",
+  "n:build:target:android",
   "n:build:target:android-xr",
   "n:build:target:pcvr"
 ]) {
@@ -110,4 +115,4 @@ for (const pathName of [
   assert.equal(node.identity.parentDomainPath, "n:build:target");
 }
 
-console.log("Build Domain tree: 16 subdomains, 51 atomic Kit contracts, and acyclic dependency traversal ok");
+console.log("Build Domain tree: 17 subdomains, 52 atomic Kit contracts, and acyclic dependency traversal ok");

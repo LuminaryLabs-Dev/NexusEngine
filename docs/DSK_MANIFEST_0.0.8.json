@@ -5,15 +5,15 @@
   "stability": "stable-candidate",
   "generatedBy": "scripts/generate-dsk-manifest.mjs",
   "registrySchema": "nexusengine.composition-registry/3",
-  "registryHash": "sha256:6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9",
-  "compositionRegistryHash": "sha256:f31f36316a3d6c42f4fc5672605188fddab7c829c3673f334576635e05d70395",
+  "registryHash": "sha256:85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216",
+  "compositionRegistryHash": "sha256:44e8a308ea978638f9f02faf29cf2f3e3053212791fe292f7007ee66f6756a60",
   "sources": [
     {
       "registryId": "nexusengine-core",
       "package": "nexusengine",
       "version": "0.0.8",
-      "sourceCommit": "builtin:6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9",
-      "integrity": "sha256:6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9",
+      "sourceCommit": "builtin:85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216",
+      "integrity": "sha256:85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216",
       "status": "available",
       "environments": [
         "browser",
@@ -7219,6 +7219,36 @@
       }
     },
     {
+      "id": "target-android-build-domain",
+      "domainPath": "n:build:target:android",
+      "parentDomainPath": "n:build:target",
+      "label": "Android Target",
+      "status": "stable-candidate",
+      "responsibility": "Own offline Android application packaging and verified deployment.",
+      "ownedMeaning": [
+        "Own offline Android application packaging and verified deployment."
+      ],
+      "forbiddenResponsibilities": [
+        "application runtime ownership",
+        "authored product behavior",
+        "project source mutation"
+      ],
+      "requires": [
+        "n:build:target"
+      ],
+      "provides": [
+        "n:build:target:android"
+      ],
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "sourceRegistryId": "nexusengine-core",
+      "metadata": {
+        "core": true
+      }
+    },
+    {
       "id": "target-android-xr-build-domain",
       "domainPath": "n:build:target:android-xr",
       "parentDomainPath": "n:build:target",
@@ -9036,6 +9066,84 @@
             },
             {
               "id": "ambient-occlusion-kit-installed-consumer",
+              "description": "Installed Domain composition fixture.",
+              "schema": null,
+              "deterministic": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "android-target-kit",
+      "version": "0.0.4",
+      "status": "stable-candidate",
+      "kind": "domain-service-kit",
+      "responsibility": "Coordinate Android player selection, native linking and verified APK packaging.",
+      "domainPath": "n:build:target:android",
+      "parentDomainPath": "n:build:target",
+      "apiName": "androidTarget",
+      "apiVisibility": "public",
+      "requires": [
+        "build:process-execution",
+        "build:toolchain-discovery",
+        "build:toolchain-provision",
+        "build:web-module-linker",
+        "n:build:target"
+      ],
+      "provides": [
+        "build:android-target",
+        "n:build:target:android"
+      ],
+      "composes": [],
+      "defaults": {},
+      "settingsSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "source": {
+        "registryId": "nexusengine-core",
+        "subpath": "./domains/build/target/android/android-target",
+        "exportName": "createAndroidTargetKit",
+        "environments": [
+          "node"
+        ],
+        "permissions": [],
+        "installable": true
+      },
+      "metadata": {
+        "core": true,
+        "determinism": "deterministic",
+        "idempotency": {
+          "key": "kit-id-and-manifest-content",
+          "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id."
+        },
+        "reset": {
+          "supported": true,
+          "semantics": "Restore the configured baseline without duplicate state or systems."
+        },
+        "snapshot": {
+          "supported": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "proof": {
+          "status": "proven",
+          "references": [
+            "src/core-domains/build/tests/android-package.mjs",
+            "src/core-domains/build/tests/android-toolchain.mjs"
+          ],
+          "consumers": [
+            {
+              "id": "android-target-kit-direct-consumer",
+              "description": "Direct API contract fixture.",
+              "schema": null,
+              "deterministic": true
+            },
+            {
+              "id": "android-target-kit-installed-consumer",
               "description": "Installed Domain composition fixture.",
               "schema": null,
               "deterministic": true

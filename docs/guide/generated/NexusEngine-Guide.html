@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.8</strong><br>
-      Core registry SHA-256: 6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9<br>
-      Guide content SHA-256: 4e24c16e827c7388c1562e01ed17cc206b01865fc3da951096921d507db981a8<br><br>
+      Core registry SHA-256: 85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216<br>
+      Guide content SHA-256: fd64ac0f93735a8f7e599fcf7b031954527e69a9bffd217e4f2fb89681313236<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -1399,6 +1399,15 @@ for one-call installation, the shared baseline and failure behavior.</p>
 with the Engine so projects do not own compiler, toolchain, platform host,
 packaging, artifact, or receipt logic. It is not installed by <code>createEngine()</code>
 and cannot be imported by runtime Domains.</p>
+<h2>Android phones</h2>
+<p>Run <code>nexusengine build ./project --target android</code> to package local modules with
+the native ARM64 player. Use <code>--profile compatible</code> to request WebView.
+See the managed Android toolchain guide in <code>docs/ANDROID-TOOLCHAIN.md</code> for provisioning,
+supported APIs and device verification.</p>
+<p>Use <code>--target android-xr</code> for a tracked canvas in OpenXR or supply a native
+XR entry for a stereo scene. The Android native player shares its numeric
+lowering, bytecode and worker transfer path across both canvas targets.
+Measure initial load and submitted game frames separately.</p>
 <h2>Boundary</h2>
 <pre><code class="language-txt">project (read only)              ~/.nexusengine (Build owned)
 ├── src                          ├── sources/&lt;sha256&gt;
@@ -1469,6 +1478,11 @@ pass semantic parity before native lowering can be accepted.</p>
 worker that verifies every SHA-256 before populating a content cache.</li>
 <li><code>web-static</code> emits a self-contained local directory and rejects unresolved
 external browser packages.</li>
+<li><code>android</code> links the native player and offline project modules into a
+signed debug APK. Run <code>nexusengine build ./project --target android</code>. A
+locked npm application keeps its own compiler, workers and .nexus bindings.
+Use <code>--install</code> to launch on one connected, authorized device. See
+<code>docs/ANDROID-TOOLCHAIN.md</code> for setup and diagnostics.</li>
 <li><code>android-xr</code> shares OpenXR runtime, action, view, and submission contracts,
 then creates an external Android ARM64 Gradle/NDK stage and validates the APK
 closure without installing it on a device.</li>
@@ -2202,7 +2216,7 @@ direct lights intact.</p>
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9</code></p>
+<p>Registry SHA-256: <code>85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -2263,6 +2277,7 @@ direct lights intact.</p>
 <li><code>n:build:target:web-live</code>: Own verified live ESM loading and content-hash browser caching.</li>
 <li><code>n:build:target:web-static</code>: Own self-contained static Web artifact materialization.</li>
 <li><code>n:build:target:openxr</code>: Own shared native OpenXR session, input, frame, view, swapchain, and submission contracts.</li>
+<li><code>n:build:target:android</code>: Own offline Android application packaging and verified deployment.</li>
 <li><code>n:build:target:android-xr</code>: Own Android ARM64 OpenXR host generation, Gradle packaging, and APK validation.</li>
 <li><code>n:build:target:pcvr</code>: Own Windows x64 OpenXR host generation, executable packaging, and validation.</li>
 <li><code>n:build:target:host-native</code>: Own local native and embedded Node contract proof on the build host.</li>
@@ -2462,7 +2477,7 @@ direct lights intact.</p>
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9</code></p>
+<p>Registry SHA-256: <code>85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216</code></p>
 <table>
 <thead>
 <tr>
@@ -2763,6 +2778,11 @@ direct lights intact.</p>
 </tr>
 <tr>
 <td><code>n:build:target:openxr</code></td>
+<td><code>n:build:target</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>n:build:target:android</code></td>
 <td><code>n:build:target</code></td>
 <td>-</td>
 </tr>
@@ -3734,7 +3754,7 @@ direct lights intact.</p>
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9</code></p>
+<p>Registry SHA-256: <code>85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -4097,6 +4117,12 @@ direct lights intact.</p>
 <td><code>n:build:target:openxr</code></td>
 <td><code>n:build:target</code></td>
 <td>Own shared native OpenXR session, input, frame, view, swapchain, and submission contracts.</td>
+<td>stable-candidate</td>
+</tr>
+<tr>
+<td><code>n:build:target:android</code></td>
+<td><code>n:build:target</code></td>
+<td>Own offline Android application packaging and verified deployment.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -5849,6 +5875,12 @@ direct lights intact.</p>
 <td><code>n:build:target:openxr</code></td>
 <td><code>nexusengine/domains/build/target/openxr/openxr-render</code></td>
 <td>Own OpenXR views, swapchains, blend modes, and per-eye submission descriptors.</td>
+</tr>
+<tr>
+<td><code>android-target-kit</code></td>
+<td><code>n:build:target:android</code></td>
+<td><code>nexusengine/domains/build/target/android/android-target</code></td>
+<td>Coordinate Android player selection, native linking and verified APK packaging.</td>
 </tr>
 <tr>
 <td><code>android-xr-target-kit</code></td>
@@ -9176,13 +9208,13 @@ direct lights intact.</p>
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9</code></p>
+<p>Registry SHA-256: <code>85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216</code></p>
 <ul>
-<li>Source modules: 2195</li>
-<li>Manifest-proven public atoms: 651</li>
-<li>Manifest-owned internal modules: 1427</li>
+<li>Source modules: 2216</li>
+<li>Manifest-proven public atoms: 652</li>
+<li>Manifest-owned internal modules: 1438</li>
 <li>Root contract modules: 34</li>
-<li>Optional provider modules: 83</li>
+<li>Optional provider modules: 92</li>
 <li>Unreviewed modules: 0</li>
 <li>Violations: 0</li>
 </ul>
@@ -9358,6 +9390,12 @@ direct lights intact.</p>
 <td>NexusEngine optional Kit catalog</td>
 </tr>
 <tr>
+<td><code>kits/compute/android/jobs.js</code></td>
+<td><code>n:compute</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Android worker provider</td>
+</tr>
+<tr>
 <td><code>kits/development/ide-kit/client.mjs</code></td>
 <td><code>n:authoring:code</code></td>
 <td>optional-provider-kit</td>
@@ -9388,6 +9426,12 @@ direct lights intact.</p>
 <td>NexusEngine optional IDE host</td>
 </tr>
 <tr>
+<td><code>kits/interaction/android/input.js</code></td>
+<td><code>n:interaction</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Android input provider</td>
+</tr>
+<tr>
 <td><code>kits/network/http/client.js</code></td>
 <td><code>n:network:transport</code></td>
 <td>optional-provider-kit</td>
@@ -9398,6 +9442,36 @@ direct lights intact.</p>
 <td><code>n:network:transport</code></td>
 <td>optional-provider-kit</td>
 <td>NexusEngine optional HTTP multiplayer transport</td>
+</tr>
+<tr>
+<td><code>kits/presentation/android/audio.js</code></td>
+<td><code>n:presentation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Android presentation provider</td>
+</tr>
+<tr>
+<td><code>kits/presentation/android/layout.js</code></td>
+<td><code>n:presentation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Android presentation provider</td>
+</tr>
+<tr>
+<td><code>kits/presentation/android/ui.js</code></td>
+<td><code>n:presentation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Android presentation provider</td>
+</tr>
+<tr>
+<td><code>kits/render/graphics-language-kit/android/graphics.js</code></td>
+<td><code>n:render</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Graphics Language Kit</td>
+</tr>
+<tr>
+<td><code>kits/render/graphics-language-kit/android/nexusgl.js</code></td>
+<td><code>n:render</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Graphics Language Kit</td>
 </tr>
 <tr>
 <td><code>kits/render/graphics-language-kit/contracts.js</code></td>
@@ -9512,6 +9586,18 @@ direct lights intact.</p>
 <td><code>n:render</code></td>
 <td>optional-provider-kit</td>
 <td>NexusEngine optional Graphics Language Kit</td>
+</tr>
+<tr>
+<td><code>kits/runtime/android/persistence.js</code></td>
+<td><code>n:runtime</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Android lifecycle and persistence provider</td>
+</tr>
+<tr>
+<td><code>kits/runtime/android/runtime.js</code></td>
+<td><code>n:runtime</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Android lifecycle and persistence provider</td>
 </tr>
 <tr>
 <td><code>kits/simulation/configured-scene-runtime-kit/asset-library.js</code></td>
@@ -11524,6 +11610,12 @@ direct lights intact.</p>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/build/analysis/kits/javascript-ast-kit/buffers.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/build/analysis/kits/javascript-ast-kit/frame.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-owned-internal</td>
@@ -12520,6 +12612,54 @@ direct lights intact.</p>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/build/target/android/index.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/build/target/android/kits/android-target-kit/deploy.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/build/target/android/kits/android-target-kit/host.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/build/target/android/kits/android-target-kit/index.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-proven-public-atom</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/build/target/android/kits/android-target-kit/kit.manifest.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/build/target/android/kits/android-target-kit/native.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/build/target/android/kits/android-target-kit/services.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/build/target/android/subdomain.manifest.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/build/target/host-native/index.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-owned-internal</td>
@@ -12820,6 +12960,12 @@ direct lights intact.</p>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/build/toolchain/kits/toolchain-discovery-kit/android-host.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/build/toolchain/kits/toolchain-discovery-kit/android-profile.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-owned-internal</td>
@@ -12839,6 +12985,12 @@ direct lights intact.</p>
 </tr>
 <tr>
 <td><code>src/core-domains/build/toolchain/kits/toolchain-discovery-kit/services.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/build/toolchain/kits/toolchain-provision-kit/android-host.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -12905,6 +13057,12 @@ direct lights intact.</p>
 </tr>
 <tr>
 <td><code>src/core-domains/build/toolchain/kits/toolchain-resolution-kit/services.js</code></td>
+<td><code>n:build</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/build/toolchain/kits/toolchain-source-kit/android-release.js</code></td>
 <td><code>n:build</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>

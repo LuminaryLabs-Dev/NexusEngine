@@ -40,6 +40,8 @@ import { createModuleGraphService } from "./source/kits/module-graph-kit/service
 import { createProjectSourceService } from "./source/kits/project-source-kit/services.js";
 import { createSourceCacheService } from "./source/kits/source-cache-kit/services.js";
 import { createSourceFingerprintService } from "./source/kits/source-fingerprint-kit/services.js";
+import { createAndroidTargetProvider } from "./target/android/kits/android-target-kit/services.js";
+export {deployAndroid} from "./target/android/kits/android-target-kit/deploy.js";
 import { createAndroidXrTargetProvider } from "./target/android-xr/kits/android-xr-target-kit/services.js";
 import { createOpenXrInputService } from "./target/openxr/kits/openxr-input-kit/services.js";
 import { createOpenXrRenderService } from "./target/openxr/kits/openxr-render-kit/services.js";
@@ -88,7 +90,9 @@ export function createBuildDomain(config = {}) {
     toolchainProvision
   });
   const runtimeAbi = createRuntimeAbiService();
+  const dependencySource = createDependencySourceService();
   const webModuleLinker = createWebModuleLinkerService({
+    dependencySource,
     root: stateRoot,
     processExecution,
     rustLowering, toolchainDiscovery,
@@ -100,6 +104,7 @@ export function createBuildDomain(config = {}) {
       createHostNativeTargetProvider({...config.targets?.hostNative,webModuleLinker,processExecution,rustLowering,runtimeAbi,toolchainDiscovery}),
       createWebLiveTargetProvider({ ...config.targets?.webLive, linker: webModuleLinker }),
       createWebStaticTargetProvider({ ...config.targets?.webStatic, linker: webModuleLinker }),
+      createAndroidTargetProvider({...config.targets?.android,stateRoot,toolchainDiscovery,processExecution,webModuleLinker,toolchainSource,javascriptFallback}),
       createAndroidXrTargetProvider({
         ...config.targets?.androidXr,
         sourceRecords: toolchainSource.list(),
@@ -136,7 +141,7 @@ export function createBuildDomain(config = {}) {
   const services = Object.freeze({
     projectSource: createProjectSourceService(config.projectSource),
     sourceFingerprint: createSourceFingerprintService(),
-    dependencySource: createDependencySourceService(),
+    dependencySource,
     sourceCache,
     moduleGraph: createModuleGraphService(),
     javascriptAst: createJavascriptAstService(),

@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const QUICKJS_SOURCE_ID = "git:quickjs-ng@v0.15.0";
@@ -307,4 +307,82 @@ int nexus_mixed_step(int active,float x,float y,float z,float dt,float *out){
   return 1;
 }
 `;
+}
+
+export const bytecodeSource=String.raw`// Compile locally with the exact QuickJS sources used by the player. No project
+// module is executed here. Import resolution happens in the Android VM.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "quickjs.h"
+static int stub(JSContext *c,JSModuleDef*m){return 0;}
+static JSModuleDef *dependency(JSContext *c,const char *name,void *p){
+    return JS_NewCModule(c,name,stub);
+}
+int main(int argc,char **argv){
+    if(argc!=5)return 1;
+    FILE *in=fopen(argv[1],"rb");
+    if(!in || fseek(in,0,SEEK_END))return 2;
+    long n=ftell(in);
+    if(n<0||n>128*1024*1024)return 3;
+    rewind(in);
+    char *text=malloc((size_t)n+1);
+    if(!text||fread(text,1,n,in)!=(size_t)n)return 4;
+    text[n]=0;fclose(in);
+    JSRuntime *rt=JS_NewRuntime();
+    if(!rt)return 5;
+    JS_SetMemoryLimit(rt,512u<<20);
+    JS_SetMaxStackSize(rt,768*1024);
+    JS_SetModuleLoaderFunc(rt,NULL,dependency,NULL);
+    JSContext *c=JS_NewContext(rt);
+    if(!c)return 6;
+    int mode=strcmp(argv[4],"module")?JS_EVAL_TYPE_GLOBAL:JS_EVAL_TYPE_MODULE;
+    JSValue v=JS_Eval(c,text,n,argv[3],mode|JS_EVAL_FLAG_COMPILE_ONLY);
+    free(text);
+    if(JS_IsException(v)){
+        JSValue err=JS_GetException(c);
+        const char *s=JS_ToCString(c,err);fprintf(stderr,"%s: %s\n",argv[3],s?s:"unavailable");
+        return 7;
+    }
+    size_t size=0;
+    uint8_t *data=JS_WriteObject(c,&size,v,JS_WRITE_OBJ_BYTECODE);
+    if(!data)return 8;
+    FILE *out=fopen(argv[2],"wb");
+    if(!out||fwrite(data,1,size,out)!=size||fclose(out))return 9;
+    js_free(c,data);JS_FreeValue(c,v);JS_FreeContext(c);JS_FreeRuntime(rt);
+    return 0;
+}
+`;
+
+// The bytecode ABI belongs to the pinned provider. Only our compiler writes this
+// directory, outside application assets. Unsupported build hosts retain source.
+export async function precompileModules({work,site,quickjs,modules,run}){
+  if(!['arm64','x64'].includes(process.arch)||process.platform==='win32')
+    return {modules:[],fallback:'host architecture'};
+  const compiler=path.join(work,'nexus-qjsc');
+  const input=path.join(work,'compile.c');
+  await writeFile(input,bytecodeSource);
+  try {
+    await run('cc',['-O1','-D_GNU_SOURCE','-std=gnu11','-I',quickjs,input,
+      ...['quickjs.c','libregexp.c','libunicode.c','dtoa.c'].map(f=>path.join(quickjs,f)),
+      '-o',compiler,'-lm','-lpthread'],work);
+  }catch(error){
+    if(/ENOENT|not found|unable to find utility|no developer tools/i.test(error.message))
+      return {modules:[],fallback:'host compiler unavailable'};
+    throw error;
+  }
+  const output=path.join(site,'..','bytecode');
+  await mkdir(output);
+  const result={modules:[],sourceBytes:0,bytecodeBytes:0};
+  for(const name of [...new Set(modules)].sort()){
+    if(!name||name.startsWith('/')||name.split('/').some(s=>!s||s==='.'||s==='..')||name.includes('\\'))
+      throw Error('Unsafe module name');
+    const file=path.join(site,name),out=path.join(output,name+'.qbc');
+    await mkdir(path.dirname(out),{recursive:true});
+    await run(compiler,[file,out,name,['host.js','worker.js'].includes(name)?'global':'module'],work);
+    result.modules.push(name);
+    result.sourceBytes+=(await readFile(file)).length;
+    result.bytecodeBytes+=(await readFile(out)).length;
+  }
+  return result;
 }

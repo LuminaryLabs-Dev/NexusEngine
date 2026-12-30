@@ -1,3 +1,4 @@
+import {specializeBuffers} from "./buffers.js";
 import ts from "@typescript/typescript6";
 import { contentIntegrity, stableJson } from "../../../contracts.js";
 import { calculationType } from "../type-analysis-kit/services.js";
@@ -378,4 +379,176 @@ export function calculationRegions(owner, excluded=[]) {
   }
   inspect(owner);
   return found;
+}
+
+// Reuse the module AST and its lexical bindings. Only straight-line numeric
+// functions are eligible. All other calls keep the original function body.
+export function specializeArithmetic(source, ambient, emit) {
+  const edits=[], top=new Map(), changed=new Set(), math=new Set(['imul','floor','ceil','abs','sqrt','trunc','min','max']);
+  let count=0, folded=0;
+  if(source.text.includes('__nxIntrinsics')||source.text.includes('__nxNumber')||source.text.includes('__nxValue') || /\beval\s*\(/.test(source.text))return {edits,count,folded};
+  function scan(n){
+    if(ts.isBinaryExpression(n)&&n.operatorToken.kind>=ts.SyntaxKind.FirstAssignment&&n.operatorToken.kind<=ts.SyntaxKind.LastAssignment){
+      if(ts.isIdentifier(n.left))changed.add(n.left.text);
+      else if(ts.isArrayLiteralExpression(n.left)||ts.isObjectLiteralExpression(n.left))
+        for(const token of n.left.getText(source).matchAll(/[A-Za-z_$][\w$]*/g))changed.add(token[0]);
+    }
+    if((ts.isPostfixUnaryExpression(n)||ts.isPrefixUnaryExpression(n))&&ts.isIdentifier(n.operand)&&
+      [ts.SyntaxKind.PlusPlusToken,ts.SyntaxKind.MinusMinusToken].includes(n.operator))changed.add(n.operand.text);
+    ts.forEachChild(n,scan);
+  }
+  scan(source);
+  for(const n of source.statements) {
+    if(ts.isFunctionDeclaration(n)&&n.name&&!changed.has(n.name.text))top.set(n.name.text,{fn:n});
+    if(!ts.isVariableStatement(n)||!(n.declarationList.flags&ts.NodeFlags.Const))continue;
+    for(const d of n.declarationList.declarations){
+      const v=d.initializer;
+      if(!v)continue;
+      if(ts.isIdentifier(d.name)&&ts.isArrowFunction(v))top.set(d.name.text,{fn:v});
+      if(ts.isObjectBindingPattern(d.name)&&ts.isIdentifier(v)&&v.text==='Math'&&ambient(v))
+        for(const b of d.name.elements){
+          const method=(b.propertyName??b.name).text;
+          if(math.has(method)&&ts.isIdentifier(b.name)&&!b.initializer)top.set(b.name.text,{math:method});
+        }
+    }
+  }
+  const bits=new Set(['|','&','^','<<','>>','>>>']);
+  function compile(fn){
+    let cost=0, uid=0;
+    const lines=[], stack=new Set(), guards=new Set();
+    const no=()=>{throw unsupported};
+    const unsupported=Symbol();
+    function call(f,values,parent){
+      if(stack.has(f)||f.asteriskToken||f.modifiers?.some(m=>m.kind===ts.SyntaxKind.AsyncKeyword)||
+        values.length!==f.parameters.length||!f.body||stack.size>=10)no();
+      stack.add(f);
+      const here=new Map(parent);
+      f.parameters.forEach(({name,initializer,dotDotDotToken},i)=>{
+        if(!ts.isIdentifier(name)||initializer||dotDotDotToken)no();
+        here.set(name.text,{value:values[i]});
+      });
+      const slot=expr=>{
+        if(++uid>160)no();
+        const id='v'+uid;lines.push('const double '+id+'='+expr+';');return id;
+      };
+      function expr(n){
+        if(++cost>400)no();
+        if(ts.isParenthesizedExpression(n))return expr(n.expression);
+        if(ts.isIdentifier(n))return here.get(n.text)?.value??no();
+        if(ts.isNumericLiteral(n)){
+          const v=Number(n.text.replaceAll('_',''));if(!Number.isFinite(v))no();
+          return 'double('+v.toExponential()+')';
+        }
+        if(ts.isPrefixUnaryExpression(n)){
+          const op=ts.tokenToString(n.operator);
+          if(op==='-'||op==='+')return '('+op+expr(n.operand)+')';
+          if(op==='~')return slot('nxSigned(~nxU32('+expr(n.operand)+'))');
+          no();
+        }
+        if(ts.isBinaryExpression(n)){
+          const op=n.operatorToken.getText(source);
+          if(op===','){expr(n.left);return expr(n.right)}
+          if(op==='='&&ts.isIdentifier(n.left)&&here.get(n.left.text)?.mutable){
+            const val=expr(n.right);here.set(n.left.text,{value:val,mutable:true});return val;
+          }
+          if(!numeric.has(op)&&!bits.has(op))no();
+          const l=expr(n.left),r=expr(n.right);
+          if(bits.has(op)){
+            const a='nxU32('+l+')',b='nxU32('+r+')';
+            if(op==='>>>')return slot('double('+a+'>>('+b+'&31))');
+            if(op==='>>')return slot('double(int32_t('+a+')>>('+b+'&31))');
+            return slot('nxSigned('+a+op+(op==='<<'?'('+b+'&31)':b)+')');
+          }
+          if(op==='**')no();
+          return slot(op==='%'?'std::fmod('+l+','+r+')':'('+l+op+r+')');
+        }
+        if(!ts.isCallExpression(n)||n.questionDotToken)no();
+        const callee=n.expression;
+        let ref;
+        if(ts.isIdentifier(callee))ref=here.get(callee.text);
+        else if(ts.isPropertyAccessExpression(callee)&&!callee.questionDotToken&&ts.isIdentifier(callee.expression)&&
+           callee.expression.text==='Math'&&ambient(callee.expression)&&math.has(callee.name.text))ref={math:callee.name.text};
+        if(!ref)no();
+        const args=n.arguments.map(expr);
+        if(ref.fn)return call(ref.fn,args,ref.scope??top);
+        const m=ref.math;
+        if(!m)no();
+        if(ts.isIdentifier(callee)){
+          if(f!==fn && !top.has(callee.text))no();
+          guards.add(callee.text+'===__nxIntrinsics.'+m);
+        }else guards.add('Math.'+m+'===__nxIntrinsics.'+m);
+        if(args.length===2&&m==='imul')return slot('nxSigned(nxU32('+args[0]+')*nxU32('+args[1]+'))');
+        if(args.length===2&&(m==='max'||m==='min'))return slot((m==='min'?'nxMin':'nxMax')+'('+args.join(',')+')');
+        if(args.length===1&&unaryMath.has(m))return slot('std::'+m+'('+args[0]+')');
+        no();
+      }
+      let out;
+      if(!ts.isBlock(f.body))out=expr(f.body);
+      else {
+        // Reject shadowing and temporal dead zones before evaluating the body.
+        const locals=new Set();
+        for(const st of f.body.statements)if(ts.isVariableStatement(st)){
+          for(const d of st.declarationList.declarations){
+            if(!ts.isIdentifier(d.name)||d.name.text==='Math'||d.name.text.startsWith('__nx')||locals.has(d.name.text)||f.parameters.some(p=>p.name.text===d.name.text))no();
+            locals.add(d.name.text);here.set(d.name.text,{});
+          }
+        }
+        for(const st of f.body.statements){
+          if(ts.isReturnStatement(st)&&st.expression){out=expr(st.expression);break}
+          if(ts.isExpressionStatement(st)){expr(st.expression);continue}
+          if(!ts.isVariableStatement(st))no();
+          for(const d of st.declarationList.declarations){
+            if(!d.initializer)no();
+            const value=ts.isArrowFunction(d.initializer)?{fn:d.initializer,scope:new Map([...here].filter(([,ref])=>!ref.mutable))}:
+              {value:expr(d.initializer),mutable:!(st.declarationList.flags&ts.NodeFlags.Const)};
+            here.set(d.name.text,value);
+          }
+        }
+      }
+      stack.delete(f);return out??no();
+    }
+    try{
+      if(fn.parameters.some(p=>!ts.isIdentifier(p.name))||!fn.parameters.length||fn.parameters.length>8)return;
+      const args=fn.parameters.map(p=>p.name.text);
+      const result=call(fn,args.map((a,i)=>'x['+i+']'),top);
+      if([...guards].some(g=>fn.body.statements?.some(st=>ts.isVariableStatement(st)&&st.declarationList.declarations.some(d=>g.startsWith(d.name.text+'===')))))return;
+      if(lines.length<4||args.includes('Math')||args.some(a=>typeof a!=='string'||a.startsWith('__nx'))||
+        [...guards].some(g=>args.includes(g.split('===')[0])))return;
+      const id=emit({arity:args.length,lines,result});
+      if(id===null)return;
+      const valid=[...args.map(a=>'typeof '+a+'==="number"'),...guards].join('&&');
+      const run='__nxNumber('+id+','+args.join(',')+')';
+      const block=ts.isBlock(fn.body);
+      if(block)edits.push({start:fn.body.getStart(source)+1,text:'if('+valid+')return '+run+';'});
+      else {
+        edits.push({start:fn.body.getStart(source),text:'('+valid+'?'+run+':('});
+        edits.push({start:fn.body.end,text:'))'});
+      }
+      count++;
+    }catch(error){if(error!==unsupported)throw error}
+  }
+  for(const {fn} of top.values())if(fn)compile(fn);
+  count+=specializeBuffers(source,ambient,top,emit,edits);
+  // Fold only closed literal arithmetic. Never evaluate project code, getters,
+  // platform math, random values or expressions containing user input.
+  function constant(n){
+    if(!n)return;
+    if(ts.isNumericLiteral(n))return Number(n.text.replaceAll('_',''));
+    if(ts.isParenthesizedExpression(n))return constant(n.expression);
+    if(!ts.isBinaryExpression(n))return;
+    const op=n.operatorToken.getText(source);
+    if(!numeric.has(op)||op==='**')return;
+    const a=constant(n.left),b=constant(n.right);
+    if(!Number.isFinite(a)||!Number.isFinite(b))return;
+    return op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:op==='/'?a/b:a%b;
+  }
+  for(const n of source.statements)if(ts.isVariableStatement(n))
+    for(const d of n.declarationList.declarations){
+      const v=d.initializer;
+      if(!v||!ts.isBinaryExpression(v))continue;
+      const val=constant(v);
+      if(!Number.isFinite(val))continue;
+      edits.push({start:v.getStart(source),end:v.end,text:'('+(Object.is(val,-0)?'-0':val)+')'});folded++;
+    }
+  return {edits,count,folded};
 }

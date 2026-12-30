@@ -54,3 +54,39 @@ test('provisioning rejects escaping state roots and invalid package names',async
   await assert.rejects(()=>provisionAndroidSdk(config,{ndkVersion:'26.3.11579264'}),/escapes/);
   await assert.rejects(()=>provisionAndroidSdk({...config,stateRoot:root},{ndkVersion:'26.3.11579264',compileSdk:'35;evil'}),/package identifier/);
 }));
+
+import {provisionAndroidApp} from '../toolchain/kits/toolchain-provision-kit/android-host.js';
+test('Compatible Android requires no NDK or native compiler',async()=>withRoot(async root=>{
+  const sdk=await populated(root);
+  await rm(path.join(sdk,'ndk'),{recursive:true});
+  const options={variant:'webview',commands:['java','javac','gradle','node','npm'],restrictRoots:true,
+    sdkRoot:sdk,stateRoot:root,env:{},inspectCommand:found};
+  const profile=inspectAndroidToolchain(options);
+  assert.equal(profile.status,'ready');
+  assert.equal(profile.ndkRoot,null);
+  assert.equal((await provisionAndroidApp({inspect:()=>profile})).status,'cached');
+  assert.equal(inspectAndroidToolchain({...options,variant:'xr'}).status,'blocked');
+  const empty=()=>({...profile,status:'blocked',androidJar:null});
+  assert.equal((await provisionAndroidApp({inspect:empty})).status,'approval-required');
+  assert.equal((await provisionAndroidApp({inspect:empty},{allowNetwork:true})).status,'license-approval-required');
+}));
+
+test('native phone provisioning requires the approved NDK, CMake, platform tools and Rust',async()=>withRoot(async root=>{
+  const sdk=await populated(root);
+  const tools=Object.fromEntries(['node','java','javac','npm','gradle','rustc','cargo','cmake','ninja'].map(k=>[k,found()]));
+  const blocked={variant:'native',tools:{...tools,rustc:{available:false}},status:'blocked',sdkManager:'sdkmanager'};
+  const pending=await provisionAndroidApp({inspect:()=>blocked},{allowNetwork:true});
+  assert.equal(pending.status,'license-approval-required');
+  assert.deepEqual(new Set(pending.licenses),new Set(['rust-license','android-sdk-license']));
+  let installed=false;
+  const profile=()=>({tools,androidJar:installed,aapt2:installed,apksigner:installed,zipalign:installed,
+    ndkRoot:installed,ndkVersion:'28.2.13676358',id:'native-android'});
+  const result=await provisionAndroidSdk({stateRoot:root,sdkManager:path.join(sdk,'cmdline-tools/latest/bin/sdkmanager'),
+    inspectAndroid:profile,processExecution:{allowedRoot:root,run:async(command,args)=>{
+      for(const pkg of ['platform-tools','build-tools;36.0.0','ndk;28.2.13676358','cmake;3.22.1'])assert.ok(args.includes(pkg));
+      installed=true;
+      return {ok:true};
+    }}},{variant:'native',ndkVersion:'28.2.13676358',compileSdk:35,buildTools:'36.0.0',
+      allowNetwork:true,acceptedLicenses:['android-sdk-license']});
+  assert.equal(result.status,'provisioned');
+}));

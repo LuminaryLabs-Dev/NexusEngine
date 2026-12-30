@@ -99,6 +99,10 @@ for (const absolutePath of [...walk(sourceRoot), ...walk(path.join(root, "kits")
   let ownershipBasis = "none";
 
   const optional = [
+    ["kits/compute/android/", "n:compute", "Android worker provider", "kits/compute/android/jobs.js"],
+    ["kits/interaction/android/", "n:interaction", "Android input provider", "kits/interaction/android/input.js"],
+    ["kits/presentation/android/", "n:presentation", "Android presentation provider", "kits/presentation/android/ui.js"],
+    ["kits/runtime/android/", "n:runtime", "Android lifecycle and persistence provider", "kits/runtime/android/runtime.js"],
     ["kits/render/graphics-language-kit/", "n:render", "Graphics Language Kit", "kits/render/graphics-language-kit/manifest.js"],
     ["kits/agent/production/", "n:agent", "Agent production host", "kits/agent/production/manifest.js"],
     ["kits/agent/loop-host/", "n:agent:loop", "Agent loop host", "kits/agent/loop-host/index.mjs"],

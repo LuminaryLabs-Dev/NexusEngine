@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1427,
-    "manifestProvenPublicAtoms": 651,
-    "optionalProviderModules": 83,
+    "manifestOwnedInternalModules": 1438,
+    "manifestProvenPublicAtoms": 652,
+    "optionalProviderModules": 92,
     "rootContractModules": 34,
-    "sourceModules": 2195,
+    "sourceModules": 2216,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -583,6 +583,26 @@
     {
       "atomic": null,
       "currentConsumers": [],
+      "destination": "NexusEngine optional Android worker provider",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:compute",
+      "ownershipBasis": "kits/compute/android/jobs.js",
+      "packageEntrypoints": [],
+      "path": "kits/compute/android/jobs.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "globals",
+        "install",
+        "nativeCalculations"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
       "destination": "NexusEngine optional IDE host",
       "fullyReusable": null,
       "idempotency": null,
@@ -677,6 +697,25 @@
     },
     {
       "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Android input provider",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:interaction",
+      "ownershipBasis": "kits/interaction/android/input.js",
+      "packageEntrypoints": [],
+      "path": "kits/interaction/android/input.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "globals",
+        "install"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
       "currentConsumers": [
         "./kits/network/http/client"
       ],
@@ -715,6 +754,105 @@
       "proof": null,
       "publicExports": [
         "createMultiplayerHost"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Android presentation provider",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:presentation",
+      "ownershipBasis": "kits/presentation/android/ui.js",
+      "packageEntrypoints": [],
+      "path": "kits/presentation/android/audio.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "globals",
+        "install"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Android presentation provider",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:presentation",
+      "ownershipBasis": "kits/presentation/android/ui.js",
+      "packageEntrypoints": [],
+      "path": "kits/presentation/android/layout.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "globals",
+        "install"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Android presentation provider",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:presentation",
+      "ownershipBasis": "kits/presentation/android/ui.js",
+      "packageEntrypoints": [],
+      "path": "kits/presentation/android/ui.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "compile",
+        "globals",
+        "install"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Graphics Language Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "kits/render/graphics-language-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/render/graphics-language-kit/android/graphics.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "globals",
+        "install",
+        "replacesArtifact"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Graphics Language Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:render",
+      "ownershipBasis": "kits/render/graphics-language-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/render/graphics-language-kit/android/nexusgl.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "globals",
+        "install",
+        "linkFactory",
+        "nativeSources"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -1126,6 +1264,44 @@
       "publicExports": [
         "createWebGLRenderer",
         "mountGraphicsView"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Android lifecycle and persistence provider",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:runtime",
+      "ownershipBasis": "kits/runtime/android/runtime.js",
+      "packageEntrypoints": [],
+      "path": "kits/runtime/android/persistence.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "globals",
+        "install"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Android lifecycle and persistence provider",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:runtime",
+      "ownershipBasis": "kits/runtime/android/runtime.js",
+      "packageEntrypoints": [],
+      "path": "kits/runtime/android/runtime.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "globals",
+        "install"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -9152,7 +9328,26 @@
       "proof": null,
       "publicExports": [
         "calculationEffects",
-        "createEffectAnalysisService"
+        "createEffectAnalysisService",
+        "lowerPlatformGlobals"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/analysis/kits/javascript-ast-kit/buffers.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "specializeBuffers"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -9189,7 +9384,8 @@
       "proof": null,
       "publicExports": [
         "calculationRegions",
-        "functionGraph"
+        "functionGraph",
+        "specializeArithmetic"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -10296,7 +10492,9 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "bytecodeSource",
         "createJavascriptFallbackService",
+        "precompileModules",
         "writeMixedFrame"
       ],
       "responsibility": null,
@@ -11307,7 +11505,8 @@
       "proof": null,
       "publicExports": [
         "*",
-        "createBuildDomain"
+        "createBuildDomain",
+        "deployAndroid"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -13230,6 +13429,187 @@
     {
       "atomic": null,
       "currentConsumers": [
+        "./domains/build/target/android"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [
+        "./domains/build/target/android"
+      ],
+      "path": "src/core-domains/build/target/android/index.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "*"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/target/android/kits/android-target-kit/deploy.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "deployAndroid"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/target/android/kits/android-target-kit/host.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "androidPlayerFiles"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": true,
+      "currentConsumers": [
+        "./domains/build/target/android/android-target"
+      ],
+      "destination": "NexusEngine Core",
+      "fullyReusable": true,
+      "idempotency": {
+        "duplicateInstall": "Return the installed API for matching content; reject changed content for the same id.",
+        "key": "kit-id-and-manifest-content"
+      },
+      "owner": "n:build",
+      "ownershipBasis": "atomic-kit-manifest-v2",
+      "packageEntrypoints": [
+        "./domains/build/target/android/android-target"
+      ],
+      "path": "src/core-domains/build/target/android/kits/android-target-kit/index.js",
+      "productOrGenreSpecific": false,
+      "proof": {
+        "consumers": [
+          {
+            "description": "Direct API contract fixture.",
+            "deterministic": true,
+            "id": "android-target-kit-direct-consumer",
+            "schema": null
+          },
+          {
+            "description": "Installed Domain composition fixture.",
+            "deterministic": true,
+            "id": "android-target-kit-installed-consumer",
+            "schema": null
+          }
+        ],
+        "references": [
+          "src/core-domains/build/tests/android-package.mjs",
+          "src/core-domains/build/tests/android-toolchain.mjs"
+        ],
+        "status": "proven"
+      },
+      "publicExports": [
+        "*",
+        "createAndroidTargetKit",
+        "kitManifest"
+      ],
+      "responsibility": "Coordinate Android player selection, native linking and verified APK packaging.",
+      "reviewStatus": "manifest-proven-public-atom"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/target/android/kits/android-target-kit/kit.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "kitManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/target/android/kits/android-target-kit/native.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "compilePlayer",
+        "lowerProject",
+        "nativeBindings",
+        "nativePlayer"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/target/android/kits/android-target-kit/services.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "androidApplication",
+        "createAndroidTargetProvider"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/target/android/subdomain.manifest.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "subdomainManifest"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [
         "./domains/build/target/host-native"
       ],
       "destination": "NexusEngine Core",
@@ -14459,6 +14839,25 @@
       "owner": "n:build",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
+      "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/android-host.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "androidEnvironment",
+        "inspectAndroidApp"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
       "path": "src/core-domains/build/toolchain/kits/toolchain-discovery-kit/android-profile.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -14548,6 +14947,25 @@
       "proof": null,
       "publicExports": [
         "createToolchainDiscoveryService"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/toolchain/kits/toolchain-provision-kit/android-host.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "androidDistributions",
+        "provisionAndroidApp"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -14831,6 +15249,25 @@
       "proof": null,
       "publicExports": [
         "createToolchainResolutionService"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:build",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/build/toolchain/kits/toolchain-source-kit/android-release.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "nativeAndroid",
+        "rustDistributions"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -60728,7 +61165,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9",
+  "registrySha256": "85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

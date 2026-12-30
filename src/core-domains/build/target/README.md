@@ -28,6 +28,7 @@ Outside this domain — application runtime ownership, authored product behavior
 | [`n:build:target:web-live`](web-live/README.md) | Own verified live ESM loading and content-hash browser caching. |
 | [`n:build:target:web-static`](web-static/README.md) | Own self-contained static Web artifact materialization. |
 | [`n:build:target:openxr`](openxr/README.md) | Own shared native OpenXR session, input, frame, view, swapchain, and submission contracts. |
+| [`n:build:target:android`](android/README.md) | Own offline Android application packaging and verified deployment. |
 | [`n:build:target:android-xr`](android-xr/README.md) | Own Android ARM64 OpenXR host generation, Gradle packaging, and APK validation. |
 | [`n:build:target:pcvr`](pcvr/README.md) | Own Windows x64 OpenXR host generation, executable packaging, and validation. |
 | [`n:build:target:host-native`](host-native/README.md) | Own local native and embedded Node contract proof on the build host. |

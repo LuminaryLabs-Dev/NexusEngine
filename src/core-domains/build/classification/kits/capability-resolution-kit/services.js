@@ -6,7 +6,7 @@ export function createCapabilityResolutionService(config = {}) {
   const substitutions=new Map(Object.entries(config.substitutions??{}));
   function resolve(classification,target,options={}) {
     const {provider=config.registry?.get(target),bundle,execution,requirements=[]}=options;
-    const ports=provider?.bindings??[];
+    const ports=provider?.bindingsForProfile?.(options.profile,options)??provider?.bindings??[];
     const requested=new Map(), resolved=new Map(), missing=new Set(), active=new Set();
     function request(spec) {
       const {capability,version="1"}=typeof spec==="string"?{capability:spec}:spec;

@@ -1,3 +1,4 @@
+import {inspectAndroidApp} from './android-host.js';
 import {readdirSync} from "node:fs";
 import { spawnSync } from "node:child_process";
 import { contentIntegrity } from '../../../contracts.js';
@@ -61,6 +62,7 @@ export function createToolchainDiscoveryService(config = {}) {
     }catch{return;}
   }
   return Object.freeze({ inspect, inspectTool, discover, selectCpp, wasm,
+    inspectAndroidApp(options = {}) { return inspectAndroidApp({stateRoot:config.stateRoot,...config.android,...options}); },
     inspectAndroid(options = {}) { return inspectAndroidToolchain({ stateRoot: config.stateRoot, ...(config.android ?? {}), ...options, inspectCommand: inspect }); }
   });
 }

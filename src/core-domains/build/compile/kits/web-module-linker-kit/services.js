@@ -398,6 +398,26 @@ export function createWebModuleLinkerService(config = {}) {
     }
   }
 
+  // Run the approved application's own web compiler when it owns the HTML,
+  // worker modules, Wasm assets and custom recipe imports.
+  async function compileProject(context, {root, npm, env, network}) {
+    await materializeProject(context.projectSource, root);
+    const transport = createCanonicalGitTransportEnvironment(context.sourceRecords);
+    const options = {cwd:root,signal:context.signal,timeoutMs:600000,maxOutputBytes:8*1024*1024,
+      env:{...env,...transport,GIT_TERMINAL_PROMPT:"0",npm_config_fetch_retries:"1",npm_config_offline:network?"false":"true"}};
+    for (const args of [
+      ["ci","--ignore-scripts","--include=dev","--no-audit","--no-fund",network?"--prefer-offline":"--offline"],
+      ["--ignore-scripts","run","build"]
+    ]) {
+      const result=await processExecution.run(npm,args,options);
+      if(!result.ok)throw Error("Application "+args.at(0)+" failed: "+(result.error||result.stderr.slice(-3200)||result.stdout.slice(-1200)));
+    }
+    const packages=await config.dependencySource.discover({...context.projectSource,root});
+    const unresolved=packages.find(p=>p.resolutionStatus!=="resolved");
+    if(unresolved)throw Error("Application dependency unavailable: "+unresolved.id+" ("+unresolved.resolutionStatus+")");
+    return {dist:path.join(root,"dist"),packages};
+  }
+
   async function link(context, options = {}) {
     const closure = await buildClosure(context);
     await cp(path.join(root, "web-closures", closure.closureHash.slice("sha256:".length)), context.stage, {
@@ -410,7 +430,7 @@ export function createWebModuleLinkerService(config = {}) {
     return Object.freeze({ ...closure, mode: options.mode ?? "static" });
   }
 
-  return Object.freeze({ root, source: ESBUILD_WASM_SOURCE, plan, link, nodeLauncher, collectFiles, wasmCompiler, selectedCalculations });
+  return Object.freeze({ root, source: ESBUILD_WASM_SOURCE, plan, link, compileProject, nodeLauncher, collectFiles, wasmCompiler, selectedCalculations });
 }
 
 export default createWebModuleLinkerService;

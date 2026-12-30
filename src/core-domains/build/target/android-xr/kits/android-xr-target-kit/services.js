@@ -1,6 +1,8 @@
 import {writeMixedFrame} from "../../../../compile/kits/javascript-fallback-kit/services.js";
 import { copyFile, mkdir, mkdtemp, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import {createAndroidTargetProvider} from '../../../android/kits/android-target-kit/services.js';
+import {nativeBindings} from '../../../android/kits/android-target-kit/native.js';
 import { normalizeAndroidApplication, escapeAndroidXml, validateAndroidApk } from "../../../android-package.js";
 
 import { contentIntegrity, stableJson, stableValue } from "../../../../contracts.js";
@@ -284,15 +286,18 @@ async function createAndroidPackage(context, config) {
 }
 
 export function createAndroidXrTargetProvider(config = {}) {
+  const canvas=createAndroidTargetProvider({...config,xrSurface:true});
   const packageBuilder = config.packageBuilder ?? ((context) => createAndroidPackage(context, config));
   return defineBuildTargetProvider({
     id: "android-xr",
     label: "Android XR",
     environments: ["android-arm64", "node-build", "openxr"],
     bindings: xrBindings("OpenGL ES"),
+    bindingsForProfile:(_profile,options)=>options?.androidSurface?nativeBindings:xrBindings("OpenGL ES"),
     capabilities: ["apk", "no-runtime-validation", "openxr-loader", "openxr-stereo"],
     sourceRecords: config.sourceRecords ?? [],
     plan(context) {
+      if(context.androidSurface)return canvas.plan(context);
       const baseline = nativeTargetPlan(context, {
         id: "android-xr",
         commands: ["cargo", "cmake", "rustc"],
@@ -322,6 +327,7 @@ export function createAndroidXrTargetProvider(config = {}) {
       });
     },
     execute(context) {
+      if(context.targetPlan.xrSurface)return canvas.execute(context);
       return executeNativeTarget(context, packageBuilder);
     },
     validate(context) {

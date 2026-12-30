@@ -117,8 +117,10 @@
     "./domains/build/source/source-cache": "./src/core-domains/build/source/kits/source-cache-kit/index.js",
     "./domains/build/source/source-fingerprint": "./src/core-domains/build/source/kits/source-fingerprint-kit/index.js",
     "./domains/build/target": "./src/core-domains/build/target/index.js",
+    "./domains/build/target/android": "./src/core-domains/build/target/android/index.js",
     "./domains/build/target/android-xr": "./src/core-domains/build/target/android-xr/index.js",
     "./domains/build/target/android-xr/android-xr-target": "./src/core-domains/build/target/android-xr/kits/android-xr-target-kit/index.js",
+    "./domains/build/target/android/android-target": "./src/core-domains/build/target/android/kits/android-target-kit/index.js",
     "./domains/build/target/host-native": "./src/core-domains/build/target/host-native/index.js",
     "./domains/build/target/host-native/host-native-target": "./src/core-domains/build/target/host-native/kits/host-native-target-kit/index.js",
     "./domains/build/target/openxr": "./src/core-domains/build/target/openxr/index.js",
@@ -788,6 +790,6 @@
     "./release": "./src/release.js",
     "./runtime-kit": "./src/runtime-kit.js"
   },
-  "registryHash": "6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9",
+  "registryHash": "85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216",
   "schema": "nexusengine.package-exports/1"
 }

@@ -18,6 +18,7 @@ export function defineBuildTargetProvider(input = {}) {
     schema: BUILD_TARGET_PROVIDER_SCHEMA,
     id,
     implementation:contentIntegrity([input.plan,input.execute,input.validate].map(fn=>fn?.toString()??"").join("\n")),
+    ...(input.bindingsForProfile && {bindingsForProfile:input.bindingsForProfile}),
     bindings:Object.freeze((input.bindings??[]).map(port=>{
       if(!port.version||port.contract!==port.capability+"/"+port.version||
         !Array.isArray(port.requires)||!port.requires.every(s=>typeof s==="string"&&s))

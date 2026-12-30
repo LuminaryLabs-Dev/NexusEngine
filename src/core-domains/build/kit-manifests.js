@@ -39,6 +39,7 @@ import kit33 from "./target/web-static/kits/web-static-target-kit/kit.manifest.j
 import kit34 from "./target/openxr/kits/openxr-runtime-kit/kit.manifest.js";
 import kit35 from "./target/openxr/kits/openxr-input-kit/kit.manifest.js";
 import kit36 from "./target/openxr/kits/openxr-render-kit/kit.manifest.js";
+import android from "./target/android/kits/android-target-kit/kit.manifest.js";
 import kit37 from "./target/android-xr/kits/android-xr-target-kit/kit.manifest.js";
 import kit38 from "./target/pcvr/kits/pcvr-target-kit/kit.manifest.js";
 import kit39 from "./artifact/kits/artifact-cache-kit/kit.manifest.js";
@@ -90,6 +91,7 @@ export const BUILD_ATOMIC_KIT_MANIFESTS = Object.freeze([
   kit34,
   kit35,
   kit36,
+  android,
   kit37,
   kit38,
   kit39,

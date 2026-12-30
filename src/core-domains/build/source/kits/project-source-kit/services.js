@@ -86,6 +86,16 @@ export function createProjectSourceService(config = {}) {
   function targetEntry(projectSource, target) {
     const packageFile=projectSource.files.find(file=>file.path==='package.json');
     const configured = projectSource.buildConfig.entries[String(target)] ?? (target==='host-native' && packageFile ? JSON.parse(packageFile.bytes.toString('utf8')).module ?? null : null);
+    if (!configured && target === 'android' && !projectSource.buildConfig.document) {
+      // Only browser scripts are runtime inputs. Keep Node build scripts and tests
+      // in the project fingerprint without requesting Node on the device.
+      const html=projectSource.files.find(f=>f.path==='index.html')?.bytes.toString();
+      const src=html?.match(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
+      if(src) {
+        const module=src.split(/[?#]/)[0].replace(/^\.?\//,'');
+        if(projectSource.sourceFiles.some(f=>f.path===module))return module;
+      }
+    }
     if (!configured) return null;
     const file = projectSource.files.find((candidate) => candidate.path === configured);
     if (!file?.source) throw new Error(`Configured Build target entry is not an included source file: ${target} -> ${configured}.`);

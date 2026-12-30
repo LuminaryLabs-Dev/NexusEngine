@@ -108,7 +108,7 @@ export function createBuildExecutionService(services, config = {}) {
   async function plan(input = {}) {
     const request = services.buildRequest.normalize(input);
     const inspection = await inspectInternal(request.project,request.options);
-    const toolchains = services.toolchainDiscovery.discover();
+    const toolchains = request.targets.every(t=>t==="android") ? [] : services.toolchainDiscovery.discover();
     const toolchainSources = services.toolchainSource.list();
     const targets = [];
     const targetContexts = new Map();
@@ -116,12 +116,17 @@ export function createBuildExecutionService(services, config = {}) {
     for (const target of request.targets) {
       const provider = services.targetRegistry.get(target);
       if (!provider) throw new RangeError(`Build target has no provider: ${target}.`);
-      const entry = services.projectSource.targetEntry(inspection.projectSource, target);
+      const androidSurface=target==='android-xr'&&!inspection.bundle&&!inspection.projectSource.buildConfig.entries[target]&&
+        !inspection.projectSource.buildConfig.xrScene&&inspection.projectSource.files.some(f=>f.path==='index.html');
+      const executionTarget=androidSurface?'android':target;
+      const entry = services.projectSource.targetEntry(inspection.projectSource, executionTarget);
       const targetInspection = entry ? analyze(inspection, entry) : inspection;
       const webCompiler=["web-static","web-live"].includes(target)?services.webModuleLinker.wasmCompiler({...targetInspection,request}):undefined;
-      const executionResolution = services.fallbackSelection.resolve({webCompiler,bundle:inspection.bundle,entry,classification:targetInspection.classification,moduleGraph:targetInspection.moduleGraph,target,profile:request.profile,dependencyAnalysis:targetInspection.dependencyAnalysis});
+      // Ordinary canvas projects share Android lowering. Authored XR scenes
+      // and native frame entries keep their original stereo projection route.
+      const executionResolution = services.fallbackSelection.resolve({webCompiler,bundle:inspection.bundle,entry,classification:targetInspection.classification,moduleGraph:targetInspection.moduleGraph,target:executionTarget,profile:request.profile,dependencyAnalysis:targetInspection.dependencyAnalysis});
       const capabilityResolution=services.capabilityResolution.resolve(targetInspection.classification,target,{
-        provider,bundle:inspection.bundle,execution:executionResolution,
+        provider,androidSurface,profile:request.profile,bundle:inspection.bundle,execution:executionResolution,
         requirements:inspection.projectSource.buildConfig.capabilities
       });
       const linking=services.nativeRuntimeLink.resolve(target,capabilityResolution);
@@ -129,7 +134,7 @@ export function createBuildExecutionService(services, config = {}) {
         {mode:"unsupported",reason:"missing-capabilities",missing:capabilityResolution.missing} : webCompiler ? {mode:"hybrid",reason:"browser-wasm"} : (inspection.bundle?.xr||inspection.bundle?.mixedFrame) && ["pcvr","android-xr"].includes(target) ?
         {mode:executionResolution.mode,reason:"compiled-document-xr"} : target === 'host-native' ? {mode:executionResolution.mode,reason:'explicit-dependency-resolution'} : services.fallbackSelection.select(
         targetInspection.classification,
-        target,
+        executionTarget,
         capabilityResolution,
         request.profile
       );
@@ -146,7 +151,7 @@ export function createBuildExecutionService(services, config = {}) {
         }) : null;
       const resolved={...(deviceProfiles&&{deviceProfiles}),...(nativeLink&&{nativeLink})};
       const targetPlan = await provider.plan({
-        ...targetInspection,webCompiler,...resolved,
+        ...targetInspection,webCompiler,androidSurface,...resolved,
         request,
         capabilityResolution,linking,
         executionSelection,
@@ -182,7 +187,7 @@ export function createBuildExecutionService(services, config = {}) {
       });
       targets.push(targetRecord);
       targetContexts.set(target, Object.freeze({
-        ...targetInspection,webCompiler,...resolved,
+        ...targetInspection,webCompiler,androidSurface,...resolved,
         request,
         capabilityResolution,linking,
         executionSelection,

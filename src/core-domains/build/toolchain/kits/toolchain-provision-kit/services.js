@@ -1,3 +1,4 @@
+import {provisionAndroidApp} from './android-host.js';
 import { lstat, mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { provisionAndroidSdk } from "./android-sdk.js";
@@ -100,6 +101,9 @@ export function createToolchainProvisionService(config = {}) {
   }
 
   return Object.freeze({ provision, materialize,
+    provisionAndroidApp(request, inspect) {
+      return provisionAndroidApp({processExecution,cache,provision,inspect},request);
+    },
     provisionAndroid(request = {}, dependencies = {}) {
       return provisionAndroidSdk({
         stateRoot: processExecution?.allowedRoot,

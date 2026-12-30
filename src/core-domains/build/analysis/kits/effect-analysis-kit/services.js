@@ -35,10 +35,7 @@ export function createEffectAnalysisService() {
     // Resolve lexical bindings before classifying ambient APIs. An authoring
     // document variable is not the browser's global document object.
     const source=parsed.sourceFile;
-    const host={getSourceFile:name=>name===source.fileName?source:undefined,getDefaultLibFileName:()=>'',writeFile:()=>{},getCurrentDirectory:()=>'',getDirectories:()=>[],fileExists:name=>name===source.fileName,readFile:()=>undefined,getCanonicalFileName:name=>name,useCaseSensitiveFileNames:()=>true,getNewLine:()=> '\n'};
-    const checker=ts.createProgram([source.fileName],{allowJs:true,noLib:true,noResolve:true,types:[]},host).getTypeChecker();
-    const isAmbient=node=>!(ts.isShorthandPropertyAssignment(node.parent)?checker.getShorthandAssignmentValueSymbol(node.parent):checker.getSymbolAtLocation(node));
-
+    const isAmbient=resolveAmbient(source);
     const sites=[];
     function capability(node,name){
       effects.add(name);
@@ -96,4 +93,60 @@ export function calculationEffects(declaration) {
   }
   visit(declaration.body);
   return [...effects].sort();
+}
+
+function resolveAmbient(source) {
+    const host={getSourceFile:name=>name===source.fileName?source:undefined,getDefaultLibFileName:()=>'',writeFile:()=>{},getCurrentDirectory:()=>'',getDirectories:()=>[],fileExists:name=>name===source.fileName,readFile:()=>undefined,getCanonicalFileName:name=>name,useCaseSensitiveFileNames:()=>true,getNewLine:()=> '\n'};
+    const checker=ts.createProgram([source.fileName],{allowJs:true,noLib:true,noResolve:true,types:[]},host).getTypeChecker();
+    const isAmbient=node=>!(ts.isShorthandPropertyAssignment(node.parent)?checker.getShorthandAssignmentValueSymbol(node.parent):checker.getSymbolAtLocation(node));
+
+    return isAmbient;
+}
+
+// Only rewrite unbound references. Local names, object keys, imports and
+// comments must survive lowering even when they spell a platform API.
+export function lowerPlatformGlobals(text,filename,bindings,providers=[],specialize) {
+  const source=ts.createSourceFile(filename,text,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);
+  if(source.parseDiagnostics.length)throw Error(filename+': '+source.parseDiagnostics[0].messageText);
+  const isAmbient=resolveAmbient(source);
+  const uses={}, parts=[];
+  const numeric=specialize?.(source,isAmbient);
+  const edits=numeric?.edits??[];
+  if(numeric?.folded)uses['build:precomputed']=numeric.folded;
+  if(numeric?.count)uses['compute:native']=numeric.count;
+  const unsupported=new Set(['WebSocket','XMLHttpRequest','RTCPeerConnection','indexedDB','WebTransport','SharedWorker']);
+  let cursor=0;
+  function visit(node){
+    if(providers.length&&ts.isFunctionDeclaration(node)&&node.body&&
+      node.modifiers?.some(m=>m.kind===ts.SyntaxKind.AsyncKeyword)){
+      for(const provider of providers){
+        const linked=provider(node.getText(source));
+        if(!linked)continue;
+        edits.push({start:node.body.getStart(),end:node.body.end,text:linked.body});
+        uses[linked.capability]=(uses[linked.capability]??0)+1;
+        return;
+      }
+    }
+    if(ts.isIdentifier(node)&&(Object.hasOwn(bindings,node.text)||unsupported.has(node.text))&&isReferenceIdentifier(node)&&isAmbient(node)){
+      const key=node.text,parent=node.parent;
+      if(Object.hasOwn(bindings,key)){
+        if(ts.isBindingElement(parent)||ts.isMethodDeclaration(parent)||ts.isPropertyDeclaration(parent)||
+          ts.isExportSpecifier(parent)||ts.isLabeledStatement(parent))return;
+        edits.push({start:node.getStart(),end:node.end,text:(ts.isShorthandPropertyAssignment(parent)?key+':':'')+'__nx.'+bindings[key]});
+        uses[key]=(uses[key]??0)+1;
+      } else if(unsupported.has(key)&&
+        (ts.isNewExpression(parent)||ts.isCallExpression(parent)||ts.isPropertyAccessExpression(parent))){
+        throw Error('Missing platform provider for '+key+' in '+filename+' at '+node.getStart());
+      }
+    }
+    ts.forEachChild(node,visit);
+  }
+  visit(source);
+  for(const edit of edits.sort((a,b)=>a.start-b.start)){
+    if(edit.start<cursor)throw Error('Overlapping lowering operations in '+filename);
+    parts.push(text.slice(cursor,edit.start),edit.text);
+    cursor=edit.end??edit.start;
+  }
+  parts.push(text.slice(cursor));
+  return {code:parts.join(''),uses};
 }
