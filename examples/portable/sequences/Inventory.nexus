@@ -1,0 +1,15 @@
+{
+  "id": "Inventory", "version": "1",
+  "inputs": {"items":"array","collected":"array","actions":"array","radius":"number","ordered":"boolean"},
+  "defaults": {
+    "items": [{"id":"key","node":"post","position":[3,0,0]}], "collected":[],
+    "actions": [{"peerId":"p1","position":[3,0,0]}], "radius":1, "ordered":false
+  },
+  "steps": [
+    {"id":"claim","use":"cargoManifest.collectNearby","bind":{
+      "items":"input.items","collected":"input.collected","actions":"input.actions",
+      "radius":"input.radius","ordered":"input.ordered"
+    }}
+  ],
+  "outputs": {"collected":"claim.collected","pickups":"claim.pickups","afterCollection":"claim.afterCollection"}
+}

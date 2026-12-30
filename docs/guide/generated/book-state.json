@@ -1,8 +1,8 @@
 {
   "schema": "nexusengine.guide-book-state/1",
   "version": "0.0.8",
-  "registryHash": "7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38",
-  "contentHash": "sha256:0f90d4c994e73325abb9c9351b87efb866e13414d6f17e51fd0991665968e180",
+  "registryHash": "6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9",
+  "contentHash": "sha256:4e24c16e827c7388c1562e01ed17cc206b01865fc3da951096921d507db981a8",
   "chapters": [
     {
       "id": "start-here",
@@ -162,7 +162,7 @@
       "source": "docs/guide/chapters/18-playable-game.md",
       "googleDocTab": "18 Playable Game",
       "generated": false,
-      "contentHash": "sha256:38300c2a4b802b4d195ec39d8fd59cdad19e0b81858bf7f48e2f10e23fdb72ef"
+      "contentHash": "sha256:46bf670506a826fa9261b5924b146723a341411616d35c2bd34b7f0c5a6f0a1a"
     },
     {
       "id": "domain-index",
@@ -170,7 +170,7 @@
       "source": "docs/guide/generated/domain-index.md",
       "googleDocTab": "A Domain Index",
       "generated": true,
-      "contentHash": "sha256:71c8b4061f14084443057167b9f7b7d57ee5f73f7672b1b5e3df0421e4f3f57e"
+      "contentHash": "sha256:18086a964935ea47a52e8edb4d73a2b0a93729baf1db248dbb63c2ab6eac53c0"
     },
     {
       "id": "dependency-table",
@@ -178,7 +178,7 @@
       "source": "docs/guide/generated/dependency-table.md",
       "googleDocTab": "B Dependencies",
       "generated": true,
-      "contentHash": "sha256:6801814e1593e65834c9c5311b50894f19896e20176b93ecf3a18feb26067902"
+      "contentHash": "sha256:afe2e1e08c708a3f0f91268c675b5a343112e2d48bb828ff8a01c93828742128"
     },
     {
       "id": "api-reference",
@@ -186,7 +186,7 @@
       "source": "docs/generated/API-REFERENCE.md",
       "googleDocTab": "C API Reference",
       "generated": true,
-      "contentHash": "sha256:19cdaa240555030576f284bf5f3352f73924f531c3517a17dd7d9538cf3a41be"
+      "contentHash": "sha256:23b9cd851e471ec2d6d7c8176e412ad9dad294dc95b69fa64150ea83ad3425a1"
     },
     {
       "id": "ownership-ledger",
@@ -194,7 +194,7 @@
       "source": "docs/KIT-OWNERSHIP.md",
       "googleDocTab": "D Ownership",
       "generated": true,
-      "contentHash": "sha256:5cdc8883828eb47d30bb8f8e9d756c1b5e0d1d7b414f9a3976809a6dd69ae53a"
+      "contentHash": "sha256:bf7c363851c214e2c1ff958152206433f0dd614c9652437b4c355f344ac392e9"
     },
     {
       "id": "restored-behavior-migration",

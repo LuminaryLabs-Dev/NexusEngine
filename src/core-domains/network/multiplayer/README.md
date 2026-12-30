@@ -2,7 +2,7 @@
 
 `n:network:multiplayer` defines portable multiplayer truth without owning a transport SDK or game rules.
 
-Incoming provider callbacks must enqueue portable messages. The next deterministic engine tick drains that queue, validates sequences, applies game simulation through a consumer adapter, and only then emits outgoing commands.
+Incoming provider callbacks must enqueue portable messages. The next deterministic engine tick drains that queue, validates sequences, advances the prepared sequence or application callbacks, and only then emits outgoing commands.
 
 ## Boundaries
 
@@ -13,6 +13,23 @@ Incoming provider callbacks must enqueue portable messages. The next determinist
 - `transport` is the provider contract. PeerJS, WebSocket, WebTransport, and service-hosted implementations live outside Core.
 
 All state is JSON-portable and supports deterministic snapshot, reset, and replay through its atomic Domain Kit.
+
+## Authoritative input
+
+Use `acceptInputEnvelope(record, envelope, { peerId, minTick, maxTick, contiguous: true })`
+on the host for a reliable ordered channel. Bind `peerId` to the connection and
+derive both inclusive tick limits from the host clock. Contiguous streams start
+at sequence zero. A rejected packet increments the rejection count and does
+not advance the acknowledgement. Omit the policy for a channel that permits
+sequence gaps. Give a rejoining client a fresh identity and replication record.
+
+The [HTTP host](../../../../kits/network/http/server.mjs) and
+[browser client](../../../../kits/network/http/client.js) share this policy.
+Use `createMultiplayerHost({ sequence, inputs })` to advance a prepared
+sequence with host-owned `state`, `commands` and `dt`. A sequence returns
+`state` for the next frame. Applications with their own simulation can
+supply `applyInput` and optional `join`, `leave` and `tick` callbacks instead.
+Call `close()` on the host and each client when the session ends.
 
 <!-- Generated domain guide. Edit the manifest or docs/guide/domain-usage.json. -->
 ## Network Multiplayer · `n:network:multiplayer`

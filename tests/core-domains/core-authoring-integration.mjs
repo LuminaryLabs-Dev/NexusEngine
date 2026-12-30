@@ -494,3 +494,80 @@ console.log(
     edit("sequence.delete", "seq");
   }
 }
+
+// Direct placement and the installed Sequence share scene.compose's exact
+// hierarchy. A local connector aligns at the pivot even after slot scaling.
+{
+  const scene = {
+    assembly: { nodes: [
+      { id: "pivot", name: "Pivot", transform: { translation: [1, 0, 0] } },
+      { id: "part", name: "Part", parent: "pivot", meshId: "unit" },
+    ] },
+    meshes: { unit: createAuthoringCube({ size: 1 }) },
+    components: { part: { custom: { label: "source" } } },
+  };
+  const module = { id: "panel", scene, tags: ["wall"], connector: { position: [1, 0, 0] } };
+  const slot = (id, x, z = 0) => ({ id, position: [x, 2, z], size: [1, 1], tags: ["wall"] });
+  const input = {
+    modules: [module], seed: 9,
+    slots: [
+      { ...slot("first", 0), size: [2, 1], yaw: Math.PI / 2, scale: [2, 1, 1] },
+      slot("join", 0, 1.5), slot("overlap", 0, -1.4), slot("road", 4),
+      slot("end", 4, 2.9), slot("reserve", 8), slot("small", 10),
+      { ...slot("wrong", 12), tags: ["floor"] }, slot("omitted", 14),
+    ],
+    paths: [{ id: "trail", width: 1, points: [[4, 0, -2], [4, 0, 2]] }],
+    regions: [{ id: "park", position: [9, 0, 0], size: [1, 1], yaw: Math.PI / 4 }],
+    overrides: {
+      first: { moduleId: "panel", overrides: { part: { name: "Custom" } } },
+      small: { overrides: { part: { transform: { scale: [2, 1, 1] } } } },
+      omitted: { active: false },
+    },
+  };
+  const source = structuredClone(input), before = p.getSnapshot();
+  const direct = e.n.authoringAssembly.place(input);
+  assert.deepEqual(direct.instances.map(x => x.id), ["first", "join"]);
+  assert.deepEqual(direct.rejected.map(x => x.reason),
+    ["neighbor", "path", "path", "region", "size", "tags", "disabled"]);
+  assert.equal(direct.rejected[0].blocker, "first");
+  assert.equal(direct.rejected[2].blocker, "trail");
+  assert(Object.isFrozen(direct.instances[0].scene.assembly.nodes));
+  assert.deepEqual(input, source);
+  assert.equal(e.n.authoringAssembly.place({ ...input, clearance: 0.01 }).rejected[0].id, "join");
+  const doc = {
+    id: "StructuralAssembly", version: "1", inputs: { modules: "array", slots: "array" },
+    steps: [
+      { id: "layout", use: "assembly.place", bind: {
+        modules: "input.modules", slots: "input.slots", seed: { value: input.seed },
+        paths: { value: input.paths }, regions: { value: input.regions }, overrides: { value: input.overrides },
+      } },
+      { id: "built", use: "scene.compose", bind: { instances: "layout.instances" } },
+    ],
+    outputs: { scene: "built.scene", placed: "layout.placements", rejected: "layout.rejected" },
+  };
+  const { outputs, receipt } = await e.n.sequence.run(doc, { slots: input.slots, modules: input.modules }, { record: true });
+  assert.deepEqual(outputs.placed, direct.placements);
+  assert.deepEqual(outputs.rejected, direct.rejected);
+  assert.deepEqual((await e.n.sequence.reproduce(receipt)).outputs, outputs);
+  const part = outputs.scene.instances.find(n => n.id === "first/part");
+  assert.equal(part.name, "Custom");
+  part.worldMatrix.slice(12, 15).forEach((v, i) => near(v, input.slots[0].position[i]));
+  assert.equal(outputs.scene.instances.find(n => n.id === "join/part").name, "Part");
+  assert.equal(outputs.scene.components["first/part"].custom.label, "source");
+  assert.deepEqual(Object.keys(outputs.scene.meshes), ["unit"]);
+  const varied = {
+    slots: Array.from({ length: 12 }, (_, i) => slot("slot" + i, 3 * i)),
+    modules: [module, { ...module, id: "narrow", scaleRange: [0.5, 0.9], weight: 2 }],
+  };
+  const choose = (seed, options = varied) => e.n.authoringAssembly.place({ ...options, seed }).placements;
+  assert.deepEqual(choose(41), choose(41));
+  assert.notDeepEqual(choose(41), choose(42));
+  assert.deepEqual(choose(41).slice(1), choose(41, { ...varied, slots: varied.slots.slice(1) }));
+  const forced = { ...input, slots: input.slots.map(s => ({ ...s, required: s.id === "road" })) };
+  assert.throws(() => e.n.authoringAssembly.place(forced), { code: "AUTHORING_PLACEMENT_BLOCKED" });
+  await assert.rejects(e.n.sequence.run(doc, { slots: forced.slots, modules: forced.modules }));
+  assert.throws(() => e.n.authoringAssembly.place({ ...input, slots: [...input.slots, input.slots[0]] }));
+  assert.throws(() => e.n.authoringAssembly.place({ ...input, overrides: { first: { moduleId: "absent" } } }));
+  assert.throws(() => e.n.authoringAssembly.place({ ...input, overrides: { first: { overrides: { absent: {} } } } }));
+  assert.deepEqual(p.getSnapshot(), before);
+}

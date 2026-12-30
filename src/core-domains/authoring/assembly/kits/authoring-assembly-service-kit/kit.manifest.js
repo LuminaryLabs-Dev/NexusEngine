@@ -1,7 +1,7 @@
 import { atomicKit } from "../../../../manifest-input.js";
 const manifest = atomicKit({
   id: "authoring-assembly-service-kit",
-  responsibility: "Own assembly source operations.",
+  responsibility: "Own assembly source operations, modular placement and footprint clearance.",
   domainPath: "n:authoring:assembly",
   apiName: "authoringAssembly",
   requires: [

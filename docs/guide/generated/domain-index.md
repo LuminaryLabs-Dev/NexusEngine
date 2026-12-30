@@ -1,6 +1,6 @@
 # Domain Index
 
-Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38`
+Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -245,7 +245,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 - `n:world:navigation:pathfinding`: Own deterministic path requests, A* resolution, results, and graph adapters.
 - `n:world:navigation:route-field`: Own generic route marker and corridor descriptors plus deterministic proximity queries.
 - `n:world:navigation:landmark-guidance`: Own reusable landmark discovery, reach, completion, priority, and proximity state.
-- `n:world:generation`: Own deterministic generic region, connector, point, graph, and walkability generation.
+- `n:world:generation`: Own seeded regions, terrain-aware placement sites, corridors, connected graphs, and walkability generation.
 - `n:world:terrain`: Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence.
 - `n:world:water-surface`: Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries.
 - `n:xr`: Own portable XR session transitions and frame timing. Normalize tracked player state and device samples for optional immersive and flat applications.

@@ -40,6 +40,14 @@ Type `tunnel` and press Enter for the hidden landing, or enter `quit` to
 cancel. Run the command again for another attempt. This host accepts target
 names directly, so a browser key change leaves its controls intact.
 
+### Compose a shared session
+
+[Play.nexus](examples/portable/sequences/Play.nexus) combines movement,
+inventory, objectives, checkpoints, doors and a timer. Supply your own
+navigation graph or generate one with [District.nexus](examples/portable/District.nexus).
+See the [game guide](docs/guide/chapters/18-playable-game.md#host-a-shared-sequence)
+to connect players through the HTTP provider.
+
 ### Choose what to build
 
 | Goal | Start here | First result |

@@ -53,8 +53,8 @@
     </div>
     <div class="metadata">
       <strong>Version 0.0.8</strong><br>
-      Core registry SHA-256: 7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38<br>
-      Guide content SHA-256: 0f90d4c994e73325abb9c9351b87efb866e13414d6f17e51fd0991665968e180<br><br>
+      Core registry SHA-256: 6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9<br>
+      Guide content SHA-256: 4e24c16e827c7388c1562e01ed17cc206b01865fc3da951096921d507db981a8<br><br>
       Canonical source: modular Markdown declared by docs/guide/book.json
     </div>
   </section>
@@ -2156,13 +2156,53 @@ data. For an endless ferry route, change the game&#39;s end condition and
 record completed trips. Keep the same input and retry semantics. Ask a
 new player to get the ferry home unaided. Watch where the player looks
 after a miss before changing timing, feedback or difficulty.</p>
+<h2>Host a shared sequence</h2>
+<p>Open <code>examples/portable/sequences/Play.nexus</code> to follow one tick from
+input to a shared result. Its six imports handle spawning, inventory,
+objectives, checkpoints, doors and deadlines. Change the input bindings,
+speed, timing or item order independently. Supply a navigation graph and
+matching node IDs for the spawn, items and exit.</p>
+<p>From the checkout root, a local Node application can host the sequence.</p>
+<pre><code class="language-js">import { createServer } from &quot;node:http&quot;;
+import { resolve } from &quot;node:path&quot;;
+import { createEngine } from &quot;nexusengine&quot;;
+import { createMultiplayerHost } from &quot;nexusengine/kits/network/http/server&quot;;
+
+const source = resolve(&quot;examples/portable/sequences/Play.nexus&quot;);
+const session = await createEngine().open(source, { mount: false, inputs: { commands: [] } });
+const host = createMultiplayerHost({ sequence: session.prepared, maxPeers: 2 });
+const server = createServer((req, res) =&gt; {
+  if (!host.handle(req, res)) res.writeHead(404).end();
+});
+server.listen(4189, &quot;127.0.0.1&quot;);
+process.once(&quot;SIGINT&quot;, () =&gt; {
+  host.close();
+  server.close();
+  session.dispose();
+});
+</code></pre>
+<p>Serve your application from the same origin. Import <code>connectMultiplayer</code> from
+<code>nexusengine/kits/network/http/client</code> in the browser. Supply an
+<code>onSnapshot(frame, peerId)</code> callback and read <code>frame.state.players[peerId]</code>.
+After connection, send <code>client.send({ type: &quot;go&quot;, node: &quot;post&quot; })</code> and
+<code>client.send({ type: &quot;act&quot; })</code> on arrival. Close the client when leaving.
+The host assigns identities and advances time. Positions come from the
+navigation graph. Peer messages cannot set another player&#39;s position.</p>
+<p>Use <code>examples/portable/District.nexus</code> for seeded roads, planting, buildings
+and navigation. Inspect its placements and rejected slots. Set
+<code>&quot;edits&quot;: {&quot;lot-1-1&quot;: {&quot;moduleId&quot;: &quot;warehouse&quot;}}</code> to change a single lot.
+<code>examples/portable/Crew.nexus</code> supplies reusable scene pieces.</p>
+<p>Set <code>playback.quality.reflections</code> to <code>&quot;auto&quot;</code>, <code>&quot;on&quot;</code> or <code>&quot;off&quot;</code> in a
+configured scene. Auto adjusts local capture detail under frame pressure.
+On keeps the configured detail. Off releases local captures and leaves
+direct lights intact.</p>
 
     </article>
 
     <article class="chapter" id="domain-index">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Domain Index</h1>
-<p>Registry SHA-256: <code>7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38</code></p>
+<p>Registry SHA-256: <code>6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9</code></p>
 <ul>
 <li><code>n:actor</code>: Own neutral embodied actor identity and shared actor references.</li>
 <li><code>n:actor:creature</code>: Own neutral creature embodiment definitions and references.</li>
@@ -2407,7 +2447,7 @@ after a miss before changing timing, feedback or difficulty.</p>
 <li><code>n:world:navigation:pathfinding</code>: Own deterministic path requests, A* resolution, results, and graph adapters.</li>
 <li><code>n:world:navigation:route-field</code>: Own generic route marker and corridor descriptors plus deterministic proximity queries.</li>
 <li><code>n:world:navigation:landmark-guidance</code>: Own reusable landmark discovery, reach, completion, priority, and proximity state.</li>
-<li><code>n:world:generation</code>: Own deterministic generic region, connector, point, graph, and walkability generation.</li>
+<li><code>n:world:generation</code>: Own seeded regions, terrain-aware placement sites, corridors, connected graphs, and walkability generation.</li>
 <li><code>n:world:terrain</code>: Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence.</li>
 <li><code>n:world:water-surface</code>: Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries.</li>
 <li><code>n:xr</code>: Own portable XR session transitions and frame timing. Normalize tracked player state and device samples for optional immersive and flat applications.</li>
@@ -2422,7 +2462,7 @@ after a miss before changing timing, feedback or difficulty.</p>
     <article class="chapter" id="dependency-table">
       <div class="chapter-kicker">Generated reference</div>
       <h1>Core Dependency Table</h1>
-<p>Registry SHA-256: <code>7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38</code></p>
+<p>Registry SHA-256: <code>6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9</code></p>
 <table>
 <thead>
 <tr>
@@ -3694,7 +3734,7 @@ after a miss before changing timing, feedback or difficulty.</p>
       <div class="chapter-kicker">Generated reference</div>
       <h1>Generated Core API Reference</h1>
 <p>This file is generated from Domain manifest v2 records. Do not edit it directly.</p>
-<p>Registry SHA-256: <code>7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38</code></p>
+<p>Registry SHA-256: <code>6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9</code></p>
 <h2>Domains</h2>
 <table>
 <thead>
@@ -5166,7 +5206,7 @@ after a miss before changing timing, feedback or difficulty.</p>
 <tr>
 <td><code>n:world:generation</code></td>
 <td><code>n:world</code></td>
-<td>Own deterministic generic region, connector, point, graph, and walkability generation.</td>
+<td>Own seeded regions, terrain-aware placement sites, corridors, connected graphs, and walkability generation.</td>
 <td>stable-candidate</td>
 </tr>
 <tr>
@@ -5478,7 +5518,7 @@ after a miss before changing timing, feedback or difficulty.</p>
 <td><code>authoring-assembly-service-kit</code></td>
 <td><code>n:authoring:assembly</code></td>
 <td><code>nexusengine/domains/authoring/assembly</code></td>
-<td>Own assembly source operations.</td>
+<td>Own assembly source operations, modular placement and footprint clearance.</td>
 </tr>
 <tr>
 <td><code>authoring-animation-service-kit</code></td>
@@ -9090,7 +9130,7 @@ after a miss before changing timing, feedback or difficulty.</p>
 <td><code>procedural-generation-kit</code></td>
 <td><code>n:world:generation</code></td>
 <td><code>nexusengine/domains/world/generation</code></td>
-<td>Generate deterministic generic regions, connectors, points, graphs, and walkability from complete normalized configuration.</td>
+<td>Generate deterministic regions, plots, vegetation sites, connected roads, shore access, and walkability from seeded configuration and terrain.</td>
 </tr>
 <tr>
 <td><code>terrain-kit</code></td>
@@ -9136,13 +9176,13 @@ after a miss before changing timing, feedback or difficulty.</p>
       <div class="chapter-kicker">Generated reference</div>
       <h1>Kit Ownership Ledger</h1>
 <p>Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.</p>
-<p>Registry SHA-256: <code>7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38</code></p>
+<p>Registry SHA-256: <code>6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9</code></p>
 <ul>
-<li>Source modules: 2189</li>
+<li>Source modules: 2195</li>
 <li>Manifest-proven public atoms: 651</li>
-<li>Manifest-owned internal modules: 1424</li>
+<li>Manifest-owned internal modules: 1427</li>
 <li>Root contract modules: 34</li>
-<li>Optional provider modules: 80</li>
+<li>Optional provider modules: 83</li>
 <li>Unreviewed modules: 0</li>
 <li>Violations: 0</li>
 </ul>
@@ -9348,6 +9388,18 @@ after a miss before changing timing, feedback or difficulty.</p>
 <td>NexusEngine optional IDE host</td>
 </tr>
 <tr>
+<td><code>kits/network/http/client.js</code></td>
+<td><code>n:network:transport</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional HTTP multiplayer transport</td>
+</tr>
+<tr>
+<td><code>kits/network/http/server.mjs</code></td>
+<td><code>n:network:transport</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional HTTP multiplayer transport</td>
+</tr>
+<tr>
 <td><code>kits/render/graphics-language-kit/contracts.js</code></td>
 <td><code>n:render</code></td>
 <td>optional-provider-kit</td>
@@ -9499,6 +9551,12 @@ after a miss before changing timing, feedback or difficulty.</p>
 </tr>
 <tr>
 <td><code>kits/simulation/configured-scene-runtime-kit/browser/presentation.js</code></td>
+<td><code>n:simulation</code></td>
+<td>optional-provider-kit</td>
+<td>NexusEngine optional Configured scene runtime Kit</td>
+</tr>
+<tr>
+<td><code>kits/simulation/configured-scene-runtime-kit/browser/reflections.js</code></td>
 <td><code>n:simulation</code></td>
 <td>optional-provider-kit</td>
 <td>NexusEngine optional Configured scene runtime Kit</td>
@@ -10063,6 +10121,12 @@ after a miss before changing timing, feedback or difficulty.</p>
 </tr>
 <tr>
 <td><code>src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/kit.manifest.js</code></td>
+<td><code>n:authoring</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/authoring/assembly/placement.js</code></td>
 <td><code>n:authoring</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>
@@ -20628,6 +20692,12 @@ after a miss before changing timing, feedback or difficulty.</p>
 <td>NexusEngine Core</td>
 </tr>
 <tr>
+<td><code>src/core-domains/simulation/kits/simulation-kit/round.js</code></td>
+<td><code>n:simulation</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
 <td><code>src/core-domains/simulation/kits/simulation-kit/services.js</code></td>
 <td><code>n:simulation</code></td>
 <td>manifest-owned-internal</td>
@@ -21415,6 +21485,12 @@ after a miss before changing timing, feedback or difficulty.</p>
 </tr>
 <tr>
 <td><code>src/core-domains/world/generation/kits/procedural-generation-kit/kit.manifest.js</code></td>
+<td><code>n:world</code></td>
+<td>manifest-owned-internal</td>
+<td>NexusEngine Core</td>
+</tr>
+<tr>
+<td><code>src/core-domains/world/generation/kits/procedural-generation-kit/layout.js</code></td>
 <td><code>n:world</code></td>
 <td>manifest-owned-internal</td>
 <td>NexusEngine Core</td>

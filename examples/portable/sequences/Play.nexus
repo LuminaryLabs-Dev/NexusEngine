@@ -1,0 +1,81 @@
+{
+  "id": "Play", "version": "1", "flow": "Linear",
+  "imports": [
+    {"ref":"Spawn.nexus","version":"1"},
+    {"ref":"Inventory.nexus","version":"1"},
+    {"ref":"Objectives.nexus","version":"1"},
+    {"ref":"Checkpoint.nexus","version":"1"},
+    {"ref":"Door.nexus","version":"1"},
+    {"ref":"TimedEvent.nexus","version":"1"}
+  ],
+  "inputs": {"state":"object","commands":"array","dt":"number","config":"object","bindings":"object"},
+  "defaults": {
+    "state": {}, "commands": [{"type":"join","peerId":"p1"}], "dt":0.05,
+    "bindings": {
+      "go":{"action":"go","fields":["node"]},
+      "step":{"action":"step","fields":["x","z"]},
+      "act":{"action":"act","group":"choice"},
+      "respawn":{"action":"respawn","group":"choice"},
+      "restart":{"action":"restart","group":"choice"}
+    },
+    "config": {
+      "navigation": {
+        "nodes": [
+          {"id":"start","position":[0,0,0]},
+          {"id":"post","position":[3,0,0]},
+          {"id":"gate","position":[6,0,0]}
+        ],
+        "edges": [{"from":"start","to":"post"},{"from":"post","to":"gate"}]
+      },
+      "spawn":"start", "items":[{"id":"key","node":"post"}], "exit":"gate",
+      "speed":3, "seconds":30, "ordered":false, "checkpoint":true, "radius":1
+    }
+  },
+  "steps": [
+    {"id":"actions","use":"interaction.resolveCommands","bind":{
+      "commands":"input.commands","bindings":"input.bindings"
+    }},
+    {"id":"round","use":"simulation.roundInputs","bind":{
+      "state":"input.state","commands":"actions.value","config":"input.config"
+    }},
+    {"id":"route","use":"pathfinding.planRoutes","bind":{
+      "navigation":"round.navigation","requests":"round.requests","routes":"round.routes"
+    }},
+    {"id":"motion","use":"motion.advanceRoutes","bind":{
+      "routes":"route.value","points":"round.points","players":"round.players",
+      "speed":"round.speed","dt":"input.dt","commands":"round.commands"
+    }},
+    {"id":"spawn","use":"Spawn","bind":{
+      "players":"round.players","commands":"motion.commands","points":"round.points",
+      "spawn":"round.spawn","reset":"round.reset"
+    }},
+    {"id":"inventory","use":"Inventory","bind":{
+      "items":"round.targets","collected":"round.collected","actions":"spawn.actions",
+      "radius":"round.radius","ordered":"round.ordered"
+    }},
+    {"id":"objectives","use":"Objectives","bind":{
+      "required":"round.targets","completed":"inventory.collected"
+    }},
+    {"id":"save","use":"Checkpoint","bind":{
+      "players":"spawn.players","marks":"inventory.pickups","enabled":"round.checkpoint"
+    }},
+    {"id":"gate","use":"Door","bind":{
+      "unlocked":"objectives.complete","target":"round.exit",
+      "actions":"inventory.afterCollection","radius":"round.radius"
+    }},
+    {"id":"active","use":"sequence.select","bind":{
+      "condition":"spawn.engaged","ifTrue":{"value":true},"ifFalse":"round.running"
+    }},
+    {"id":"clock","use":"TimedEvent","bind":{
+      "remaining":"round.remaining","dt":"input.dt","running":"active.value"
+    }},
+    {"id":"result","use":"simulation.resolveRound","bind":{
+      "state":{"fields":{
+        "players":"save.players","routes":"motion.routes","remaining":"clock.remaining",
+        "collected":"inventory.collected","open":"gate.open"
+      }},
+      "phase":"round.phase","running":"active.value","won":"gate.entered","expired":"clock.expired"
+    }}
+  ],
+  "outputs": {"state":"result.value"}
+}

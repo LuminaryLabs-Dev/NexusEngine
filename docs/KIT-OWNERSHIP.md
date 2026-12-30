@@ -2,13 +2,13 @@
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38`
+Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9`
 
-- Source modules: 2189
+- Source modules: 2195
 - Manifest-proven public atoms: 651
-- Manifest-owned internal modules: 1424
+- Manifest-owned internal modules: 1427
 - Root contract modules: 34
-- Optional provider modules: 80
+- Optional provider modules: 83
 - Unreviewed modules: 0
 - Violations: 0
 
@@ -46,6 +46,8 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 | `kits/development/ide-kit/language.js` | `n:authoring:code` | optional-provider-kit | NexusEngine optional IDE host |
 | `kits/development/ide-kit/protocol.js` | `n:authoring:code` | optional-provider-kit | NexusEngine optional IDE host |
 | `kits/development/ide-kit/server.mjs` | `n:authoring:code` | optional-provider-kit | NexusEngine optional IDE host |
+| `kits/network/http/client.js` | `n:network:transport` | optional-provider-kit | NexusEngine optional HTTP multiplayer transport |
+| `kits/network/http/server.mjs` | `n:network:transport` | optional-provider-kit | NexusEngine optional HTTP multiplayer transport |
 | `kits/render/graphics-language-kit/contracts.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/frame-ownership.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/frame-pacing.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
@@ -72,6 +74,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 | `kits/simulation/configured-scene-runtime-kit/browser/particle-compute.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/player.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/presentation.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
+| `kits/simulation/configured-scene-runtime-kit/browser/reflections.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/scene.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/terrain.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/view.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
@@ -166,6 +169,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 | `src/core-domains/authoring/assembly/inspection.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/assembly/placement.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/assembly/scatter.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/assembly/services.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/assembly/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -1926,6 +1930,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 | `src/core-domains/simulation/kits/simulation-kit/pressure.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/kits/simulation-kit/resolution.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/kits/simulation-kit/resources.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/simulation/kits/simulation-kit/round.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/kits/simulation-kit/services.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/kits/simulation-kit/timers.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/motion/articulated-motion-domain/contracts.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
@@ -2058,6 +2063,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 | `src/core-domains/world/generation/kits/procedural-generation-kit/contracts.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/generation/kits/procedural-generation-kit/index.js` | `n:world` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/world/generation/kits/procedural-generation-kit/kit.manifest.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/world/generation/kits/procedural-generation-kit/layout.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/generation/kits/procedural-generation-kit/services.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/generation/kits/procedural-generation-kit/state.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/generation/subdomain.manifest.js` | `n:world` | manifest-owned-internal | NexusEngine Core |

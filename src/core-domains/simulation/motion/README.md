@@ -20,11 +20,11 @@ Public entry   `nexusengine/domains/simulation/motion`
 
 If installation reports `n:simulation` missing, check the provider in [`n:simulation`](../README.md) before changing the consumer.
 
-For a Sequence, inspect `motion.clearIntent` from `motion-contract-kit`. Match its ports before binding a step.
+For a Sequence, inspect `motion.advanceRoutes` from `motion-contract-kit`. Match its ports before binding a step.
 
-- Inputs — `id (data)`
+- Inputs — `routes (object)`, `players (object)`, `points (object)`, `speed (number)`, `dt (number)`, `commands (array)`
 - Optional inputs — None declared
-- Outputs — `value (data)`
+- Outputs — `routes (object)`, `commands (array)`
 
 Inspect the [operation catalog](../../../../docs/generated/NEXUS-OPERATIONS.json) for all ports. Check `engine.n.sequence.discoverOperations()` on the receiving engine before using a runtime operation.
 

@@ -1,0 +1,14 @@
+{
+  "id": "Checkpoint", "version": "1",
+  "inputs": {"players":"object","marks":"array","enabled":"boolean"},
+  "defaults": {
+    "players": {"p1":{"position":[3,0,0],"checkpoint":"start"}},
+    "marks": [{"peerId":"p1","node":"post"}], "enabled":true
+  },
+  "steps": [
+    {"id":"save","use":"simulation.markCheckpoints","when":"input.enabled",
+      "bind":{"players":"input.players","marks":"input.marks"},
+      "otherwise":{"value":"input.players"}}
+  ],
+  "outputs": {"players":"save.value"}
+}

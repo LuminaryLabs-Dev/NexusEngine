@@ -4,7 +4,7 @@ Generated from the Domain manifest and docs/guide/domain-usage.json. Do not edit
 
 - Path: `n:interaction`
 - Status: `stable-candidate`
-- Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
+- Registry SHA-256: `e91a2c026a3fa09c63328a9a3e4b629284aecf648616335164ddada61b9b286a`
 - Public entry: `nexusengine/domains/interaction`
 
 ## Try it
@@ -86,10 +86,10 @@ Own targets, affordances, activation progress, semantic requirements, prompts, a
 | --- | --- | --- |
 | [`interaction-kit`](kits/interaction-kit/index.js) | `createInteractionKit` from `nexusengine/domains/interaction/runtime` | None declared |
 
-For a Sequence, inspect `interaction.routeContacts` from `interaction-kit`. Match its ports before binding a step.
+For a Sequence, inspect `interaction.resolveCommands` from `interaction-kit`. Match its ports before binding a step.
 
-- Inputs — `transitions (data)`
+- Inputs — `commands (array)`, `bindings (object)`
 - Optional inputs — None declared
-- Outputs — `value (data)`
+- Outputs — `value (array)`
 
 Inspect the [operation catalog](../../../docs/generated/NEXUS-OPERATIONS.json) for all ports. Check `engine.n.sequence.discoverOperations()` on the receiving engine before using a runtime operation.

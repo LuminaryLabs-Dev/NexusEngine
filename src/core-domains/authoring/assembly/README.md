@@ -19,11 +19,11 @@ Public entry   `nexusengine/domains/authoring/assembly`
 
 If installation reports `n:authoring:animation` missing, check the provider in [`n:authoring:animation`](../animation/README.md) before changing the consumer.
 
-For a Sequence, inspect `scene.compose` from `authoring-assembly-service-kit`. Match its ports before binding a step.
+For a Sequence, inspect `assembly.place` from `authoring-assembly-service-kit`. Match its ports before binding a step.
 
-- Inputs — None declared
-- Optional inputs — `geometry (object)`, `particles (object)`, `nodes (array)`, `instances (array)`, `meshes (object)`, `materials (object)`, `effects (array)`, `lights (array)`, `components (object)`, `cameras (array)`, `animations (object)`
-- Outputs — `scene (object)`
+- Inputs — `slots (array)`, `modules (array)`
+- Optional inputs — `seed (integer)`, `clearance (number)`, `regions (array)`, `paths (array)`, `overrides (object)`
+- Outputs — `instances (array)`, `placements (array)`, `rejected (array)`
 
 Inspect the [operation catalog](../../../../docs/generated/NEXUS-OPERATIONS.json) for all ports. Check `engine.n.sequence.discoverOperations()` on the receiving engine before using a runtime operation.
 

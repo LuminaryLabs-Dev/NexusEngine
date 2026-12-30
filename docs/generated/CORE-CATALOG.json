@@ -25945,6 +25945,7 @@
         "generated connectors",
         "generated regions",
         "generation configuration",
+        "placement sites",
         "walkability output"
       ],
       "ownedState": [
@@ -25983,7 +25984,7 @@
       "requires": [
         "n:world"
       ],
-      "responsibility": "Own deterministic generic region, connector, point, graph, and walkability generation.",
+      "responsibility": "Own seeded regions, terrain-aware placement sites, corridors, connected graphs, and walkability generation.",
       "settingsSchema": {
         "additionalProperties": true,
         "type": "object"
@@ -29963,7 +29964,7 @@
         "semantics": "Reset transient service state; source documents and history are owned and reset by Authoring Project.",
         "supported": true
       },
-      "responsibility": "Own assembly source operations.",
+      "responsibility": "Own assembly source operations, modular placement and footprint clearance.",
       "schema": "nexusengine.atomic-kit-manifest/2",
       "settingsSchema": {
         "additionalProperties": true,
@@ -36672,6 +36673,13 @@
       },
       "kind": "domain-service-kit",
       "methods": {
+        "resolveCommands": {
+          "record": {
+            "bindings": "object",
+            "commands": "array"
+          },
+          "returns": "array"
+        },
         "routeContacts": [
           "transitions"
         ],
@@ -72055,6 +72063,33 @@
         "key": "kit-id-and-manifest-content"
       },
       "kind": "domain-service-kit",
+      "methods": {
+        "markCheckpoints": {
+          "record": {
+            "marks": "array",
+            "players": "object"
+          },
+          "returns": "object"
+        },
+        "resolveRound": {
+          "record": {
+            "expired": "boolean",
+            "phase": "string",
+            "running": "boolean",
+            "state": "object",
+            "won": "boolean"
+          },
+          "returns": "object"
+        },
+        "withinReach": {
+          "record": {
+            "actions": "array",
+            "radius": "number",
+            "target": "vector3"
+          },
+          "returns": "boolean"
+        }
+      },
       "parentDomainPath": null,
       "productNeutral": true,
       "proof": {
@@ -73627,6 +73662,13 @@
         "advance": [
           "command?"
         ],
+        "objectivesMet": {
+          "record": {
+            "completed": "array",
+            "required": "array"
+          },
+          "returns": "boolean"
+        },
         "start": [
           "command?"
         ]
@@ -76555,6 +76597,14 @@
       "methods": {
         "lastPath": [],
         "listPaths": [],
+        "planRoutes": {
+          "record": {
+            "navigation": "object",
+            "requests": "array",
+            "routes": "object"
+          },
+          "returns": "object"
+        },
         "requestPath": [
           "command?"
         ],
@@ -76844,7 +76894,7 @@
         "semantics": "Restore the configured baseline without duplicate state or systems.",
         "supported": true
       },
-      "responsibility": "Generate deterministic generic regions, connectors, points, graphs, and walkability from complete normalized configuration.",
+      "responsibility": "Generate deterministic regions, plots, vegetation sites, connected roads, shore access, and walkability from seeded configuration and terrain.",
       "schema": "nexusengine.atomic-kit-manifest/2",
       "settingsSchema": {
         "additionalProperties": true,
@@ -78072,7 +78122,7 @@
     "./domains/xr/rig": "./src/core-domains/xr/kits/xr-rig-kit/index.js",
     "./domains/xr/webxr-hand-adapter-dsk": "./src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js"
   },
-  "registryHash": "7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38",
+  "registryHash": "6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -78357,11 +78407,15 @@
     },
     {
       "path": "src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/index.js",
-      "sha256": "ccfc50eddd7af98fdfdaa9756920b05548a8b46185beb9b3bddb91138438ac83"
+      "sha256": "80647d3cd3215589256b8b4b367af7471846c42d5068c6afe25ad06e5c044995"
     },
     {
       "path": "src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/kit.manifest.js",
-      "sha256": "aa59edee3ccbc5f8efdfc26974be6a0aec5ac80100427f4900c8b08b6a9f99f3"
+      "sha256": "cdec959294725ff65ab21af41d127fc44d606f8b65328a1e1f055140db152a4f"
+    },
+    {
+      "path": "src/core-domains/authoring/assembly/placement.js",
+      "sha256": "a153e1d63cf83a21996b75bcb35599a3802ac8b2c696f4df6ae3e6f4af94bba8"
     },
     {
       "path": "src/core-domains/authoring/assembly/scatter.js",
@@ -81289,7 +81343,7 @@
     },
     {
       "path": "src/core-domains/interaction/domain.manifest.js",
-      "sha256": "09227fcf30257a7bc70498e73e35dd651633bb6e5960c9d5fda28d5c0b4702d6"
+      "sha256": "e5cad3addd12aa251131e845012492b56b83900e2a6389d394fc079091aa26e6"
     },
     {
       "path": "src/core-domains/interaction/environmental-affordance/index.js",
@@ -81345,7 +81399,7 @@
     },
     {
       "path": "src/core-domains/interaction/kits/interaction-kit/activation.js",
-      "sha256": "c63c09b782155386252fdb2c387af09126075d7ddff5a52770fa084441d1fc7c"
+      "sha256": "b4a8d791988e7113b890517974ab3f9696f61428fb38a24de9b2a985b9cce237"
     },
     {
       "path": "src/core-domains/interaction/kits/interaction-kit/affordances.js",
@@ -81353,7 +81407,7 @@
     },
     {
       "path": "src/core-domains/interaction/kits/interaction-kit/index.js",
-      "sha256": "bd00112406e56de3b380091f4db7f79a45e69d4b28d243e427bd091c61aafe8a"
+      "sha256": "127b56d4ae17ae70de478366c6c361ec6f5ba61e332ae7888cf4079756f29b70"
     },
     {
       "path": "src/core-domains/interaction/kits/interaction-kit/interactors.js",
@@ -81497,7 +81551,7 @@
     },
     {
       "path": "src/core-domains/manifest-kit-contract.js",
-      "sha256": "5c3e1784a7360bbc581c6d7532b8f338d0a0e182d6e5d97d7ca0684d6bd3cced"
+      "sha256": "a73b11b483b1cf4a6d13536d50fff0b42d99324445ac0b9627f9eab64e85ad89"
     },
     {
       "path": "src/core-domains/material/appearance.js",
@@ -81745,7 +81799,7 @@
     },
     {
       "path": "src/core-domains/network/multiplayer/replication/contracts.js",
-      "sha256": "f983ea2dae1b2ffcb84714a98db36bd223004bce1fa2070ff6ad7c3ce9b74bf6"
+      "sha256": "e2150549a7f93acd93429f4d2bd4a326de86cd4aa109d5dfa62f2d499dce3f79"
     },
     {
       "path": "src/core-domains/network/multiplayer/replication/index.js",
@@ -81801,11 +81855,11 @@
     },
     {
       "path": "src/core-domains/network/tests/multiplayer-composition.mjs",
-      "sha256": "65f95cc9e32219a7a29dce5425bf526665383d443469e6787cd1b60644124d41"
+      "sha256": "00f82c35eeaa9b504a49fac601d51c751ae43a0fabdf4305e45e5de5d7494203"
     },
     {
       "path": "src/core-domains/network/tests/multiplayer-contracts.mjs",
-      "sha256": "1a388086be1cfbf30cebc8349edab38d117956591e58baafa62a738ee429e33c"
+      "sha256": "350312b8c8039c859dc9e0e80dfff426d83122806aa25645609550a3682e7a35"
     },
     {
       "path": "src/core-domains/network/tests/multiplayer-replay.mjs",
@@ -84805,7 +84859,7 @@
     },
     {
       "path": "src/core-domains/render/pipeline/quality-profiles.js",
-      "sha256": "e869d9c72760d7004bdbec7ead8d316391ded8ea2e4843899070100e8e7d2f35"
+      "sha256": "0494594a832d9c49a6e8e224817a0479653f83f3029f812f3101711a10b451ef"
     },
     {
       "path": "src/core-domains/render/pipeline/render-descriptors.js",
@@ -85881,7 +85935,7 @@
     },
     {
       "path": "src/core-domains/simulation/domain.manifest.js",
-      "sha256": "80e08085322cf83053ba0f9ffcecead6d784b409c1385f18a26b4692d546c55d"
+      "sha256": "558e1afd09b934a0dab343578b339ef8f14797f33c2148e401bca740dc956b1b"
     },
     {
       "path": "src/core-domains/simulation/economy/accounts/index.js",
@@ -85917,7 +85971,7 @@
     },
     {
       "path": "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/index.js",
-      "sha256": "8cbb019dd3f5722eef9e6531e6eb1e9586d433e4bb76a63226c10a0a1fad4d83"
+      "sha256": "72a1ecb409630aafc3c895c118604ef974ee85a12c2b81f4034e32239766c4ef"
     },
     {
       "path": "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/kit.manifest.js",
@@ -85925,7 +85979,7 @@
     },
     {
       "path": "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js",
-      "sha256": "0159dbfea26523cd4509c792aa0dcb62a5d05246b542ee8352a7db0fefdbe631"
+      "sha256": "80cbae127cc1f2495e7b79331e57cc5441c73168026b64d8d31a781e59e2ebdf"
     },
     {
       "path": "src/core-domains/simulation/economy/cargo/subdomain.manifest.js",
@@ -85977,7 +86031,7 @@
     },
     {
       "path": "src/core-domains/simulation/kits/simulation-kit/index.js",
-      "sha256": "bd5b95d5e657a77f5a00f13eb41479ca3cc3bb0e1b173ca959545b2dd24b4118"
+      "sha256": "06b56db46e60c97c8172f4422a8d746f21341ef245c198847d5d79b60092baf4"
     },
     {
       "path": "src/core-domains/simulation/kits/simulation-kit/objectives.js",
@@ -85994,6 +86048,10 @@
     {
       "path": "src/core-domains/simulation/kits/simulation-kit/resources.js",
       "sha256": "f25e377b59f0eef158f1a8ba92cf69f79d34ec800bbf2a99e09fdc82cb4a696f"
+    },
+    {
+      "path": "src/core-domains/simulation/kits/simulation-kit/round.js",
+      "sha256": "449774d90649ced00bbc120a4577fb400703cdc02e66852c44f083e9051d6d2c"
     },
     {
       "path": "src/core-domains/simulation/kits/simulation-kit/services.js",
@@ -86017,11 +86075,11 @@
     },
     {
       "path": "src/core-domains/simulation/motion/kits/motion-kit/contracts.js",
-      "sha256": "284218c0ce6301794f83c46d721788e79facbb2ad64c3ab1b527c4b7fd887542"
+      "sha256": "2bea8b5f1b5f73a35cbe1803a031ade497c26a989b5f643c58881e247b0d5147"
     },
     {
       "path": "src/core-domains/simulation/motion/kits/motion-kit/index.js",
-      "sha256": "f79cebae000b52ba0e3f15997a717ae562c5a09bf7d41594a304f4a3b739cdd7"
+      "sha256": "721462954e71e207b5acf2089546c75ba023d7ed078e8131b6e86e9333f659ce"
     },
     {
       "path": "src/core-domains/simulation/motion/kits/two-bone-ik-kit/index.js",
@@ -86245,7 +86303,7 @@
     },
     {
       "path": "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/services.js",
-      "sha256": "927cfae05ccd841ce5b2e0986dd47e13c05c2286575472126032124b647fb9e3"
+      "sha256": "b2a7a99e6a1d5feefe491387653f904201b144114fb69b220a6ad57fc49d1ae6"
     },
     {
       "path": "src/core-domains/simulation/progression/lifecycle/subdomain.manifest.js",
@@ -86293,7 +86351,7 @@
     },
     {
       "path": "src/core-domains/simulation/recovery/soft-respawn/kits/soft-respawn-kit/index.js",
-      "sha256": "503aec0c1e47db013f50dfa9bafa7c9f9b8ff37c5b06a01d1ccc2f06796e3801"
+      "sha256": "4a082701317cfd9c9b009cb9e33531e1d857f31b4318c327e452638500427fbd"
     },
     {
       "path": "src/core-domains/simulation/recovery/soft-respawn/kits/soft-respawn-kit/kit.manifest.js",
@@ -86301,7 +86359,7 @@
     },
     {
       "path": "src/core-domains/simulation/recovery/soft-respawn/kits/soft-respawn-kit/services.js",
-      "sha256": "31e05bb9bd292465631b33ca118ed36dfce79cfaf42e8491053fa878cc0e7886"
+      "sha256": "d30f4033fea34cb98f3e98993ea323c297a4563f0957483ced0cf0c0f930b1e7"
     },
     {
       "path": "src/core-domains/simulation/recovery/soft-respawn/subdomain.manifest.js",
@@ -86333,7 +86391,7 @@
     },
     {
       "path": "src/core-domains/simulation/tests/restored-progression-pressure.mjs",
-      "sha256": "00738b1c25a22c8c1ba73ace2cfa887c5f9abd2149faa0452048b99220813073"
+      "sha256": "f170f9b92747f1e12baa63b441017b41df1f5704aa24894e613ace4165d17971"
     },
     {
       "path": "src/core-domains/spatial/distance/kits/distance-kit/index.js",
@@ -86541,7 +86599,7 @@
     },
     {
       "path": "src/core-domains/world/domain.manifest.js",
-      "sha256": "4dcdebfc3975b7fe276a36b8bcb119f9aa3b6727c3cb196bd9bbb73a385ac7c3"
+      "sha256": "d999b6fd17e12d69a09121f5b3d1781c84bbd23a848b4730375bab08cdf057b7"
     },
     {
       "path": "src/core-domains/world/generation/index.js",
@@ -86553,11 +86611,15 @@
     },
     {
       "path": "src/core-domains/world/generation/kits/procedural-generation-kit/index.js",
-      "sha256": "36eb4e198b1fa9defed017b67a186de4f8b605defc149d5cbafb8210d71a5773"
+      "sha256": "10443a22dd3cc391149289340546e196f2c962b2c1c59bebb099146c5069821c"
     },
     {
       "path": "src/core-domains/world/generation/kits/procedural-generation-kit/kit.manifest.js",
-      "sha256": "38690b3796eaa45c930c510e3ee2cb84e0320789bee21a4d8f61664fa8537ed5"
+      "sha256": "4d2f883ed7ec744bcafc5593c7750c56a705488344817579e2522ad795ccc725"
+    },
+    {
+      "path": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+      "sha256": "2b0dffbce0ea51094332a9bd8430ea979b0c421a291ad0c446aa76fdd3e853c3"
     },
     {
       "path": "src/core-domains/world/generation/kits/procedural-generation-kit/services.js",
@@ -86569,7 +86631,7 @@
     },
     {
       "path": "src/core-domains/world/generation/subdomain.manifest.js",
-      "sha256": "e8ee3f92cc7c2df97cf8e1b88b70d01b4bbb5a8e1ac99ac684cf60030941e220"
+      "sha256": "75fb497a136f9098d4656e05e035782a82f61f8290cff3ac3788d84b3ce63167"
     },
     {
       "path": "src/core-domains/world/index.js",
@@ -86665,7 +86727,7 @@
     },
     {
       "path": "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/contracts.js",
-      "sha256": "e939afa32376324b1912faab938752500012679953fb43ef86a16cf12e002728"
+      "sha256": "e9e9312fb6cb397b38dc7111161798762f79fd860801cc99b9608bc8698bfc00"
     },
     {
       "path": "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/index.js",
@@ -86677,7 +86739,7 @@
     },
     {
       "path": "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/services.js",
-      "sha256": "f37bcedaa36303402b1bdf30ff69a258a07813380a77f195248e28c368cd46e0"
+      "sha256": "7b1ed0f291c33e187b543f367cbeb43941f7b0177bbeaa53f2427fb5601affb0"
     },
     {
       "path": "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/state.js",
@@ -86821,7 +86883,7 @@
     },
     {
       "path": "src/core-domains/world/tests/restored-world-behaviors.mjs",
-      "sha256": "e3be342ba450d9dd4d9838b5d700615ada361c0339c5a7d1bc27596e06155e57"
+      "sha256": "bd275d3c9f69f4eece53e9110b729db8760f6e2dcc6f35e3b6585544b580f703"
     },
     {
       "path": "src/core-domains/world/validation.js",

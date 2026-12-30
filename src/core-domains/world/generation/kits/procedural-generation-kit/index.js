@@ -1,5 +1,6 @@
 import { defineEvent } from "../../../../../ecs.js";
 import { createDomainKit } from "../../../../domain-kit.js";
+import { worldLayout, worldLayoutOperation } from "./layout.js";
 import { createProceduralGenerationServices } from "./services.js";
 import { createProceduralGenerationState } from "./state.js";
 
@@ -11,6 +12,7 @@ export function createProceduralGenerationKit(config = {}) {
   return createDomainKit({
     ...config,
     manifestId: "procedural-generation-kit",
+    operations: [worldLayoutOperation, ...config.operations ?? []],
     id: config.id ?? "procedural-generation-kit",
     domain: "procedural-generation",
     domainPath: "n:world:generation",
@@ -25,6 +27,7 @@ export function createProceduralGenerationKit(config = {}) {
     createApi({ baseApi, engine }) {
       return {
         ...createProceduralGenerationServices(baseApi),
+        layout: worldLayout,
         sampleHeightfield(definition, { shape, ...options }) {
           const spatial = engine.n.spatial;
           if (!spatial?.restore || !spatial.sampling) throw new Error("Install procedural Spatial for heightfields");

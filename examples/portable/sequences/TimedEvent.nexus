@@ -1,0 +1,11 @@
+{
+  "id": "TimedEvent", "version": "1",
+  "inputs": {"remaining":"number","dt":"number","running":"boolean"},
+  "defaults": {"remaining":0.05,"dt":0.05,"running":true},
+  "steps": [
+    {"id":"clock","use":"simulation.countdown","bind":{
+      "remaining":"input.remaining","dt":"input.dt","running":"input.running"
+    }}
+  ],
+  "outputs": {"remaining":"clock.remaining","expired":"clock.expired"}
+}

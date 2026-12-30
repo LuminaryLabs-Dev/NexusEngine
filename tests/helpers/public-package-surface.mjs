@@ -13,6 +13,8 @@ export * from "../../kits/authoring/storage/indexeddb/index.js";
 export * from "../../kits/build/language-toolchains-kit/index.js";
 export * from "../../kits/catalog.js";
 export * from "../../kits/development/ide-kit/index.js";
+export * from "../../kits/network/http/client.js";
+export * from "../../kits/network/http/server.mjs";
 export * from "../../kits/render/graphics-language-kit/index.js";
 export * from "../../kits/simulation/configured-scene-runtime-kit/asset-library.js";
 export * from "../../kits/simulation/configured-scene-runtime-kit/browser/player.js";

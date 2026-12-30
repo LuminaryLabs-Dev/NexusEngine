@@ -1,0 +1,433 @@
+{
+  "id": "Crew",
+  "version": "1",
+  "inputs": {},
+  "steps": [
+    {"id": "unit", "use": "geometry.primitive", "bind": {"parameters": {"value": {"type": "box", "size": 1}}}},
+    {
+      "id": "post",
+      "use": "geometry.primitive",
+      "bind": {"parameters": {"value": {"type": "cylinder", "height": 1, "radius": 0.5, "segments": 12}}}
+    },
+    {
+      "id": "taper",
+      "use": "geometry.primitive",
+      "bind": {"parameters": {"value": {"type": "cylinder", "height": 1, "radius": 0.5, "topRadius": 0.395, "segments": 12}}}
+    },
+    {
+      "id": "tip",
+      "use": "geometry.primitive",
+      "bind": {"parameters": {"value": {"type": "cone", "height": 1, "radius": 0.5, "segments": 8}}}
+    },
+    {
+      "id": "stone",
+      "use": "geometry.primitive",
+      "bind": {"parameters": {"value": {"type": "sphere", "radius": 0.5, "segments": 8, "rings": 5}}}
+    },
+    {
+      "id": "ball",
+      "use": "geometry.primitive",
+      "bind": {"parameters": {"value": {"type": "sphere", "radius": 0.5, "segments": 22, "rings": 14}}}
+    },
+    {
+      "id": "ring",
+      "use": "geometry.primitive",
+      "bind": {"parameters": {"value": {"type": "torus", "radius": 0.5, "minorRadius": 0.042, "segments": 28, "rings": 6}}}
+    },
+    {
+      "id": "ridge",
+      "use": "geometry.primitive",
+      "bind": {
+        "parameters": {
+          "value": {
+            "type": "loft",
+            "sections": [[[-0.5, 0, -0.5], [0.5, 0, -0.5], [0, 1, -0.5]], [[-0.5, 0, 0.5], [0.5, 0, 0.5], [0, 1, 0.5]]]
+          }
+        }
+      }
+    },
+    {
+      "id": "gold",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {
+          "value": {"baseColor": [1.0, 0.42327, 0.00972, 1], "roughness": 0.23, "metallic": 0.5, "emissive": [0.3467, 0.08866, 0.00212]}
+        }
+      }
+    },
+    {
+      "id": "navy",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {"value": {"baseColor": [0.00518, 0.02029, 0.03955, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0}}
+      }
+    },
+    {
+      "id": "coat",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {
+          "value": {"baseColor": [0.86316, 0.05613, 0.03071, 1], "roughness": 0.5, "metallic": 0, "emissive": [0.39157, 0.00972, 0.00243]}
+        }
+      }
+    },
+    {
+      "id": "cloak",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {
+          "value": {"baseColor": [0.0319, 0.17144, 0.84687, 1], "roughness": 0.48, "metallic": 0, "emissive": [0.00605, 0.03071, 0.42869]}
+        }
+      }
+    },
+    {
+      "id": "brass",
+      "use": "material.describe",
+      "bind": {"parameters": {"value": {"baseColor": [0.93869, 0.73791, 0.29177, 1], "roughness": 0.25, "metallic": 0.68}}}
+    },
+    {
+      "id": "linen",
+      "use": "material.describe",
+      "bind": {"parameters": {"value": {"baseColor": [1.0, 1.0, 0.73046, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0}}}
+    },
+    {
+      "id": "face",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {"value": {"baseColor": [0.87962, 0.39157, 0.14703, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0}}
+      }
+    },
+    {
+      "id": "lamp",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {"value": {"baseColor": [1.0, 0.73791, 0.28744, 1], "roughness": 0.3, "metallic": 0.1, "emissive": [1.0, 0.7011, 0.22697]}}
+      }
+    },
+    {
+      "id": "pieces",
+      "use": "scene.compose",
+      "bind": {
+        "nodes": {
+          "value": [
+            {"id": "pawn0", "name": "pawn0", "transform": {"translation": [-0.46, 0, 0]}},
+            {
+              "id": "pawn0Lboot",
+              "name": "pawn0Lboot",
+              "transform": {"translation": [-0.13, 0.18, 0.04], "scale": [0.22, 0.34, 0.31]},
+              "meshId": "unit",
+              "materials": ["navy"],
+              "parent": "pawn0"
+            },
+            {
+              "id": "pawn0Rboot",
+              "name": "pawn0Rboot",
+              "transform": {"translation": [0.13, 0.18, 0.04], "scale": [0.22, 0.34, 0.31]},
+              "meshId": "unit",
+              "materials": ["navy"],
+              "parent": "pawn0"
+            },
+            {
+              "id": "pawn0body",
+              "name": "pawn0body",
+              "transform": {"translation": [0, 0.53, 0], "scale": [0.68, 0.59, 0.56]},
+              "meshId": "taper",
+              "materials": ["coat"],
+              "parent": "pawn0"
+            },
+            {
+              "id": "pawn0bag",
+              "name": "pawn0bag",
+              "transform": {"translation": [0, 0.56, -0.285], "scale": [0.42, 0.43, 0.23]},
+              "meshId": "unit",
+              "materials": ["brass"],
+              "parent": "pawn0"
+            },
+            {
+              "id": "pawn0kerchief",
+              "name": "pawn0kerchief",
+              "transform": {"translation": [0, 0.75, 0], "scale": [0.63, 0.13, 0.6]},
+              "meshId": "post",
+              "materials": ["linen"],
+              "parent": "pawn0"
+            },
+            {
+              "id": "pawn0head",
+              "name": "pawn0head",
+              "transform": {"translation": [0, 0.968, 0], "scale": [0.59, 0.595, 0.59]},
+              "meshId": "ball",
+              "materials": ["face"],
+              "parent": "pawn0"
+            },
+            {
+              "id": "pawn0visor",
+              "name": "pawn0visor",
+              "transform": {"translation": [0, 1, 0.231], "scale": [0.48, 0.18, 0.17]},
+              "meshId": "stone",
+              "materials": ["navy"],
+              "parent": "pawn0"
+            },
+            {
+              "id": "pawn0hat",
+              "name": "pawn0hat",
+              "transform": {"translation": [0, 1.18, 0], "scale": [0.84, 0.13, 0.84]},
+              "meshId": "post",
+              "materials": ["coat"],
+              "parent": "pawn0"
+            },
+            {
+              "id": "pawn0helmet",
+              "name": "pawn0helmet",
+              "transform": {"translation": [0, 1.28, 0], "scale": [0.65, 0.32, 0.65]},
+              "meshId": "taper",
+              "materials": ["coat"],
+              "parent": "pawn0"
+            },
+            {
+              "id": "pawn0ribbon",
+              "name": "pawn0ribbon",
+              "transform": {"translation": [0, 1.26, 0], "scale": [0.67, 0.1, 0.67]},
+              "meshId": "post",
+              "materials": ["gold"],
+              "parent": "pawn0"
+            },
+            {
+              "id": "pawn0mark",
+              "name": "pawn0mark",
+              "transform": {"translation": [0, 1.46, 0], "scale": [0.16, 0.14, 0.16]},
+              "meshId": "ball",
+              "materials": ["lamp"],
+              "parent": "pawn0"
+            },
+            {"id": "pawn1", "name": "pawn1", "transform": {"translation": [0.46, 0, 0]}},
+            {
+              "id": "pawn1Lboot",
+              "name": "pawn1Lboot",
+              "transform": {"translation": [-0.13, 0.18, 0.04], "scale": [0.22, 0.34, 0.31]},
+              "meshId": "unit",
+              "materials": ["navy"],
+              "parent": "pawn1"
+            },
+            {
+              "id": "pawn1Rboot",
+              "name": "pawn1Rboot",
+              "transform": {"translation": [0.13, 0.18, 0.04], "scale": [0.22, 0.34, 0.31]},
+              "meshId": "unit",
+              "materials": ["navy"],
+              "parent": "pawn1"
+            },
+            {
+              "id": "pawn1body",
+              "name": "pawn1body",
+              "transform": {"translation": [0, 0.53, 0], "scale": [0.68, 0.59, 0.56]},
+              "meshId": "taper",
+              "materials": ["cloak"],
+              "parent": "pawn1"
+            },
+            {
+              "id": "pawn1bag",
+              "name": "pawn1bag",
+              "transform": {"translation": [0, 0.56, -0.285], "scale": [0.42, 0.43, 0.23]},
+              "meshId": "unit",
+              "materials": ["brass"],
+              "parent": "pawn1"
+            },
+            {
+              "id": "pawn1kerchief",
+              "name": "pawn1kerchief",
+              "transform": {"translation": [0, 0.75, 0], "scale": [0.63, 0.13, 0.6]},
+              "meshId": "post",
+              "materials": ["linen"],
+              "parent": "pawn1"
+            },
+            {
+              "id": "pawn1head",
+              "name": "pawn1head",
+              "transform": {"translation": [0, 0.968, 0], "scale": [0.59, 0.595, 0.59]},
+              "meshId": "ball",
+              "materials": ["face"],
+              "parent": "pawn1"
+            },
+            {
+              "id": "pawn1visor",
+              "name": "pawn1visor",
+              "transform": {"translation": [0, 1, 0.231], "scale": [0.48, 0.18, 0.17]},
+              "meshId": "stone",
+              "materials": ["navy"],
+              "parent": "pawn1"
+            },
+            {
+              "id": "pawn1hat",
+              "name": "pawn1hat",
+              "transform": {"translation": [0, 1.18, 0], "scale": [0.84, 0.13, 0.84]},
+              "meshId": "post",
+              "materials": ["cloak"],
+              "parent": "pawn1"
+            },
+            {
+              "id": "pawn1helmet",
+              "name": "pawn1helmet",
+              "transform": {"translation": [0, 1.28, 0], "scale": [0.65, 0.32, 0.65]},
+              "meshId": "taper",
+              "materials": ["cloak"],
+              "parent": "pawn1"
+            },
+            {
+              "id": "pawn1ribbon",
+              "name": "pawn1ribbon",
+              "transform": {"translation": [0, 1.26, 0], "scale": [0.67, 0.1, 0.67]},
+              "meshId": "post",
+              "materials": ["linen"],
+              "parent": "pawn1"
+            },
+            {
+              "id": "pawn1mark",
+              "name": "pawn1mark",
+              "transform": {"translation": [0, 1.46, 0], "scale": [0.16, 0.14, 0.16]},
+              "meshId": "ball",
+              "materials": ["lamp"],
+              "parent": "pawn1"
+            },
+            {"id": "exit", "name": "exit", "transform": {"translation": [2.5, 0, -5]}},
+            {
+              "id": "pillar0",
+              "name": "pillar0",
+              "transform": {"translation": [-0.789, 0.955, 0], "scale": [0.235, 1.91, 0.31]},
+              "meshId": "unit",
+              "materials": ["navy"],
+              "parent": "exit"
+            },
+            {
+              "id": "torch0",
+              "name": "torch0",
+              "transform": {"translation": [-0.789, 1.67, 0.22], "scale": [0.175, 0.395, 0.2]},
+              "meshId": "unit",
+              "materials": ["lamp"],
+              "parent": "exit"
+            },
+            {
+              "id": "cap0",
+              "name": "cap0",
+              "transform": {"translation": [-0.789, 2.03, 0], "scale": [0.34, 0.36, 0.34]},
+              "meshId": "tip",
+              "materials": ["brass"],
+              "parent": "exit"
+            },
+            {
+              "id": "pillar1",
+              "name": "pillar1",
+              "transform": {"translation": [0.789, 0.955, 0], "scale": [0.235, 1.91, 0.31]},
+              "meshId": "unit",
+              "materials": ["navy"],
+              "parent": "exit"
+            },
+            {
+              "id": "torch1",
+              "name": "torch1",
+              "transform": {"translation": [0.789, 1.67, 0.22], "scale": [0.175, 0.395, 0.2]},
+              "meshId": "unit",
+              "materials": ["lamp"],
+              "parent": "exit"
+            },
+            {
+              "id": "cap1",
+              "name": "cap1",
+              "transform": {"translation": [0.789, 2.03, 0], "scale": [0.34, 0.36, 0.34]},
+              "meshId": "tip",
+              "materials": ["brass"],
+              "parent": "exit"
+            },
+            {
+              "id": "lintel",
+              "name": "lintel",
+              "transform": {"translation": [0, 1.93, 0], "scale": [1.9, 0.174, 0.328]},
+              "meshId": "unit",
+              "materials": ["gold"],
+              "parent": "exit"
+            },
+            {"id": "gate", "name": "gate", "transform": {"translation": [0, 0, 0]}, "parent": "exit"},
+            {
+              "id": "bars0",
+              "name": "bars0",
+              "transform": {"translation": [-0.57, 0.83, 0], "scale": [0.093, 1.65, 0.11]},
+              "meshId": "unit",
+              "materials": ["brass"],
+              "parent": "gate"
+            },
+            {
+              "id": "bars1",
+              "name": "bars1",
+              "transform": {"translation": [-0.285, 0.83, 0], "scale": [0.093, 1.65, 0.11]},
+              "meshId": "unit",
+              "materials": ["brass"],
+              "parent": "gate"
+            },
+            {
+              "id": "bars2",
+              "name": "bars2",
+              "transform": {"translation": [0.0, 0.83, 0], "scale": [0.093, 1.65, 0.11]},
+              "meshId": "unit",
+              "materials": ["brass"],
+              "parent": "gate"
+            },
+            {
+              "id": "bars3",
+              "name": "bars3",
+              "transform": {"translation": [0.285, 0.83, 0], "scale": [0.093, 1.65, 0.11]},
+              "meshId": "unit",
+              "materials": ["brass"],
+              "parent": "gate"
+            },
+            {
+              "id": "bars4",
+              "name": "bars4",
+              "transform": {"translation": [0.57, 0.83, 0], "scale": [0.093, 1.65, 0.11]},
+              "meshId": "unit",
+              "materials": ["brass"],
+              "parent": "gate"
+            },
+            {
+              "id": "bolt",
+              "name": "bolt",
+              "transform": {"translation": [0, 0.86, 0], "scale": [1.47, 0.17, 0.19]},
+              "meshId": "unit",
+              "materials": ["navy"],
+              "parent": "gate"
+            },
+            {
+              "id": "lock",
+              "name": "lock",
+              "transform": {"translation": [0, 0.87, 0.085], "scale": [0.47, 0.2, 0.47], "rotation": [0.7071068, 0, 0, 0.7071068]},
+              "meshId": "post",
+              "materials": ["gold"],
+              "parent": "gate"
+            }
+          ]
+        },
+        "materials": {
+          "fields": {
+            "brass": "brass.material",
+            "cloak": "cloak.material",
+            "coat": "coat.material",
+            "face": "face.material",
+            "gold": "gold.material",
+            "lamp": "lamp.material",
+            "linen": "linen.material",
+            "navy": "navy.material"
+          }
+        },
+        "meshes": {
+          "fields": {
+            "ball": "ball.mesh",
+            "post": "post.mesh",
+            "stone": "stone.mesh",
+            "taper": "taper.mesh",
+            "tip": "tip.mesh",
+            "unit": "unit.mesh"
+          }
+        }
+      }
+    }
+  ],
+  "outputs": {"scene": "pieces.scene"}
+}

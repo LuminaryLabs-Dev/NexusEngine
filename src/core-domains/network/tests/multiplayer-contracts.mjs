@@ -33,4 +33,20 @@ result = acceptSnapshotEnvelope(replication, snapshot);
 assert.equal(result.accepted, true);
 assert.equal(acceptSnapshotEnvelope(result.record, snapshot).reason, "stale");
 
+const policy = { peerId: "guest", contiguous: true, minTick: 10, maxTick: 11 };
+const initial = createReplicationRecord();
+const first = { ...input, sequence: 0 };
+for (const [patch, reason] of [
+  [{ peerId: "host" }, "peer"], [{ sequence: 1 }, "gap"], [{ tick: 9 }, "stale"], [{ tick: 12 }, "future"]
+]) {
+  const refused = acceptInputEnvelope(initial, { ...first, ...patch }, policy);
+  assert.equal(refused.reason, reason);
+  assert.deepEqual(refused.record, { ...initial, rejected: 1 });
+}
+const accepted = acceptInputEnvelope(initial, first, policy);
+assert.equal(accepted.accepted, true);
+assert.equal(acceptInputEnvelope(accepted.record, first, policy).reason, "stale");
+assert.equal(acceptInputEnvelope(accepted.record, { ...input, tick: 11 }, policy).accepted, true);
+assert.deepEqual(initial, createReplicationRecord());
+
 console.log("multiplayer-contracts ok");

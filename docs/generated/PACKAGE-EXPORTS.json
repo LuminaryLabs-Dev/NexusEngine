@@ -776,6 +776,8 @@
     "./kits/authoring/storage/indexeddb": "./kits/authoring/storage/indexeddb/index.js",
     "./kits/build/language-toolchains": "./kits/build/language-toolchains-kit/index.js",
     "./kits/development/ide": "./kits/development/ide-kit/index.js",
+    "./kits/network/http/client": "./kits/network/http/client.js",
+    "./kits/network/http/server": "./kits/network/http/server.mjs",
     "./kits/simulation/configured-scene-runtime": "./kits/simulation/configured-scene-runtime-kit/index.js",
     "./kits/simulation/configured-scene-runtime/assets": "./kits/simulation/configured-scene-runtime-kit/asset-library.js",
     "./kits/simulation/configured-scene-runtime/browser": "./kits/simulation/configured-scene-runtime-kit/browser/player.js",
@@ -786,6 +788,6 @@
     "./release": "./src/release.js",
     "./runtime-kit": "./src/runtime-kit.js"
   },
-  "registryHash": "7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38",
+  "registryHash": "6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9",
   "schema": "nexusengine.package-exports/1"
 }

@@ -1,5 +1,6 @@
 import { createDomainKit } from "../../../../domain-kit.js";
 import {
+  advanceRoutes,
   createMotionFrameDescriptor,
   createMotionIntentDescriptor,
   createMovementModeDescriptor,
@@ -34,6 +35,12 @@ export function createMotionKit(config = {}) {
   return createDomainKit({
     ...config,
     manifestId: "motion-contract-kit",
+    operations: [{
+      id: "motion.advanceRoutes", service: apiName, method: "advanceRoutes", version: "1", revision: "1", pure: true,
+      inputs: { routes: "object", players: "object", points: "object", speed: "number", dt: "number", commands: "array" },
+      outputs: { routes: "object", commands: "array" },
+      execute: (input, run) => run.engine.n[apiName].advanceRoutes(input)
+    }, ...(config.operations ?? [])],
     id: config.id ?? "motion-contract-kit",
     domain: "motion",
     domainPath: config.domainPath ?? "n:simulation:motion",
@@ -87,6 +94,7 @@ export function createMotionKit(config = {}) {
       const state = () => baseApi.getState();
       const commit = (patch, eventName) => baseApi.update(patch, eventName);
       const motionApi = {
+        advanceRoutes,
         registerMovementMode(input = {}) {
           const descriptor = createMovementModeDescriptor(input);
           commit({

@@ -4,7 +4,7 @@ Generated from the Domain manifest and docs/guide/domain-usage.json. Do not edit
 
 - Path: `n:simulation`
 - Status: `stable-candidate`
-- Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
+- Registry SHA-256: `282a6b2fc87185a80b7a0ef95ded85a69525336867d999dd8badf9a8f8f3921d`
 - Public entry: `nexusengine/domains/simulation`
 
 ## Try it
@@ -119,4 +119,10 @@ Own deterministic simulation objectives, resources, hazards, pressure, checkpoin
 
 If installation reports `n:runtime:realtime` missing, check the provider in [`n:runtime:realtime`](../runtime/realtime/README.md) before changing the consumer.
 
-No Sequence operation is listed for these Kits. Use the public service or host described in the linked source.
+For a Sequence, inspect `simulation.countdown` from `simulation-state-kit`. Match its ports before binding a step.
+
+- Inputs — `remaining (number)`, `dt (number)`, `running (boolean)`
+- Optional inputs — None declared
+- Outputs — `remaining (number)`, `expired (boolean)`
+
+Inspect the [operation catalog](../../../docs/generated/NEXUS-OPERATIONS.json) for all ports. Check `engine.n.sequence.discoverOperations()` on the receiving engine before using a runtime operation.

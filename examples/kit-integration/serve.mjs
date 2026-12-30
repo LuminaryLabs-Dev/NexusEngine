@@ -10,9 +10,9 @@ const pkg = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
 const imports = { three: "/three/three.module.js", "three/addons/lights/": "/three/lights/" };
 for (const [key, module] of Object.entries(pkg.exports))
   if (typeof module === "string" && !module.includes("*")) imports[pkg.name + key.slice(1)] = module.slice(1);
-const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".nexus": "application/json" };
+const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".nexus": "application/json" };
 
-export async function serveNexus({source,port=0}={}) {
+export async function serveNexus({source,port=0,handle}={}) {
 const files=new Map();
 if(source) {
   // Only expose resources actually linked by this bundle, never the parent directory.
@@ -23,6 +23,7 @@ if(source) {
 }
 const server = createServer(async (req, res) => {
   try {
+    if (handle?.(req,res)) return;
     let route = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
     if (route === "/") route = "/examples/kit-integration/composition.html";
     if (route==="/examples/kit-integration/index.html")route="/examples/kit-integration/composition.html";

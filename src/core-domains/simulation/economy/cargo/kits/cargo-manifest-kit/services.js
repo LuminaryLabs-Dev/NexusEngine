@@ -1,7 +1,55 @@
+import { requireNonemptyText, requireNumber } from "../../../../../../foundation/contract-fields.js";
 import { queryNearestCargo } from "./contracts.js";
+
+// A set of unique items shared by the supplied actors. Ties follow authored
+// order. A claim cannot also activate an interaction unlocked by that claim.
+function collectNearby({ items, collected, actions, radius, ordered }) {
+  requireNumber(radius, "radius", { minimum: 0 });
+  function point(position) {
+    if (!Array.isArray(position) || position.length !== 3 || !position.every(Number.isFinite))
+      throw TypeError("Expected a finite pickup position");
+    return position;
+  }
+  const ids = new Set();
+  for (const item of items) {
+    requireNonemptyText(item.id, "item id");
+    point(item.position);
+    if (ids.has(item.id)) throw TypeError("Duplicate item " + item.id);
+    ids.add(item.id);
+  }
+  const held = new Set(collected);
+  if (held.size !== collected.length || collected.some((id, index) =>
+      !ids.has(id) || (ordered && id !== items[index].id))) throw TypeError("Invalid collected items");
+  const pickups = [], afterCollection = [];
+  for (const { peerId, position } of actions) {
+    requireNonemptyText(peerId, "peerId");
+    const [x, y, z] = point(position);
+    if (held.size === items.length) {
+      afterCollection.push({ peerId, position: position.slice() });
+      continue;
+    }
+    let nearest = null, distance = Infinity;
+    for (const item of items) {
+      if (held.has(item.id)) continue;
+      const [a, b, c] = item.position;
+      const d = Math.hypot(a - x, b - y, c - z);
+      if (d <= radius && d < distance) {
+        nearest = item;
+        distance = d;
+      }
+      if (ordered) break;
+    }
+    if (nearest) {
+      held.add(nearest.id);
+      pickups.push({ peerId, id: nearest.id, node: nearest.node ?? nearest.id });
+    }
+  }
+  return { collected: [...held], pickups, afterCollection };
+}
 
 export function createCargoManifestServices(baseApi) {
   return {
+    collectNearby,
     availableItems: () => baseApi.getState().items.filter((item) => item.status === "available"),
     nearestAvailable: (point, radius) => queryNearestCargo(baseApi.getState(), point, radius),
     pickUp(command = {}) {

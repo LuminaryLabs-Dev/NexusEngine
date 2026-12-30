@@ -1,4 +1,4 @@
-import { finite } from "../../../../../../foundation/contract-fields.js";
+import { finite, requireNonemptyText, requireNumber } from "../../../../../../foundation/contract-fields.js";
 import { cloneSerializableState } from "../../../../../../foundation/serializable-state.js";
 
 function distance2(left = {}, right = {}) {
@@ -91,6 +91,13 @@ function nearest(records, point, position) {
     .sort((left, right) => left.distance - right.distance || String(left.record.id).localeCompare(String(right.record.id)))[0]?.record ?? null;
 }
 
+function graphPosition(position) {
+  if (!Array.isArray(position)) return position;
+  if (position.length !== 3) throw new TypeError("Expected a three-component navigation position.");
+  const [x, y, z] = position;
+  return { x: requireNumber(x, "x"), y: requireNumber(y, "y"), z: requireNumber(z, "z") };
+}
+
 export const navigationAdapters = Object.freeze({
   grid(input = {}, options = {}) {
     const source = input.walkability ?? input;
@@ -147,14 +154,33 @@ export const navigationAdapters = Object.freeze({
   navmesh3d(graph = {}) {
     const waypoints = new Map((graph.waypoints ?? []).map((waypoint) => [waypoint.id, cloneSerializableState(waypoint)]));
     const links = new Map();
-    for (const link of graph.links ?? []) {
+    function connect(link) {
       if (!links.has(link.from)) links.set(link.from, []);
-      links.get(link.from).push(cloneSerializableState(link));
+      links.get(link.from).push(link);
+    }
+    // Waypoint links retain their directed costs. World layout edges describe
+    // undirected streets with distances measured between the same endpoints.
+    if (graph.waypoints === undefined && graph.nodes !== undefined) {
+      for (const { id, position } of graph.nodes) {
+        requireNonemptyText(id, "navigation node");
+        if (waypoints.has(id)) throw new TypeError("Duplicate navigation node " + id);
+        if (!Array.isArray(position)) throw new TypeError("Expected a navigation position array.");
+        waypoints.set(id, { id, position: graphPosition(position) });
+      }
+      for (const { from, to } of graph.edges) {
+        if (!waypoints.has(from) || !waypoints.has(to) || from === to)
+          throw new TypeError("Invalid navigation edge " + from + " to " + to);
+        const cost = distance3(waypoints.get(from).position, waypoints.get(to).position);
+        connect({ from, to, cost });
+        connect({ from: to, to: from, cost });
+      }
+    } else {
+      for (const link of graph.links ?? []) connect(cloneSerializableState(link));
     }
     return {
       mode: "navmesh3d",
       key: (node) => node.id,
-      nodeFromPoint: (point) => nearest(waypoints.values(), point, (waypoint) => waypoint.position),
+      nodeFromPoint: (point) => nearest(waypoints.values(), graphPosition(point), (waypoint) => waypoint.position),
       equals: (left, right) => left.id === right.id,
       walkable: (node) => waypoints.has(node.id),
       neighbors: (node) => (links.get(node.id) ?? []).map((link) => ({ ...waypoints.get(link.to), __linkCost: link.cost })).filter((entry) => entry.id),

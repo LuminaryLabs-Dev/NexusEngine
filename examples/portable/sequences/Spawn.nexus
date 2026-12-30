@@ -1,0 +1,15 @@
+{
+  "id": "Spawn", "version": "1",
+  "inputs": {"players":"object","commands":"array","points":"object","spawn":"string","reset":"boolean"},
+  "defaults": {
+    "players": {}, "commands": [{"type":"join","peerId":"p1"}],
+    "points": {"start":[0,0,0]}, "spawn":"start", "reset":false
+  },
+  "steps": [
+    {"id":"place","use":"softRespawn.spawnSubjects","bind":{
+      "players":"input.players","commands":"input.commands","points":"input.points",
+      "spawn":"input.spawn","reset":"input.reset"
+    }}
+  ],
+  "outputs": {"players":"place.players","actions":"place.actions","engaged":"place.engaged"}
+}

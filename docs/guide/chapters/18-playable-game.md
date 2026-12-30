@@ -124,3 +124,51 @@ data. For an endless ferry route, change the game's end condition and
 record completed trips. Keep the same input and retry semantics. Ask a
 new player to get the ferry home unaided. Watch where the player looks
 after a miss before changing timing, feedback or difficulty.
+
+## Host a shared sequence
+
+Open `examples/portable/sequences/Play.nexus` to follow one tick from
+input to a shared result. Its six imports handle spawning, inventory,
+objectives, checkpoints, doors and deadlines. Change the input bindings,
+speed, timing or item order independently. Supply a navigation graph and
+matching node IDs for the spawn, items and exit.
+
+From the checkout root, a local Node application can host the sequence.
+
+```js
+import { createServer } from "node:http";
+import { resolve } from "node:path";
+import { createEngine } from "nexusengine";
+import { createMultiplayerHost } from "nexusengine/kits/network/http/server";
+
+const source = resolve("examples/portable/sequences/Play.nexus");
+const session = await createEngine().open(source, { mount: false, inputs: { commands: [] } });
+const host = createMultiplayerHost({ sequence: session.prepared, maxPeers: 2 });
+const server = createServer((req, res) => {
+  if (!host.handle(req, res)) res.writeHead(404).end();
+});
+server.listen(4189, "127.0.0.1");
+process.once("SIGINT", () => {
+  host.close();
+  server.close();
+  session.dispose();
+});
+```
+
+Serve your application from the same origin. Import `connectMultiplayer` from
+`nexusengine/kits/network/http/client` in the browser. Supply an
+`onSnapshot(frame, peerId)` callback and read `frame.state.players[peerId]`.
+After connection, send `client.send({ type: "go", node: "post" })` and
+`client.send({ type: "act" })` on arrival. Close the client when leaving.
+The host assigns identities and advances time. Positions come from the
+navigation graph. Peer messages cannot set another player's position.
+
+Use `examples/portable/District.nexus` for seeded roads, planting, buildings
+and navigation. Inspect its placements and rejected slots. Set
+`"edits": {"lot-1-1": {"moduleId": "warehouse"}}` to change a single lot.
+`examples/portable/Crew.nexus` supplies reusable scene pieces.
+
+Set `playback.quality.reflections` to `"auto"`, `"on"` or `"off"` in a
+configured scene. Auto adjusts local capture detail under frame pressure.
+On keeps the configured detail. Off releases local captures and leaves
+direct lights intact.

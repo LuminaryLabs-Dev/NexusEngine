@@ -42,6 +42,8 @@ const fixedPackageExports = Object.freeze({
   "./kits/simulation/configured-scene-runtime/browser": "./kits/simulation/configured-scene-runtime-kit/browser/player.js",
   "./kits/simulation/configured-scene-runtime/export": "./kits/simulation/configured-scene-runtime-kit/export.js",
   "./kits/build/language-toolchains": "./kits/build/language-toolchains-kit/index.js",
+  "./kits/network/http/server": "./kits/network/http/server.mjs",
+  "./kits/network/http/client": "./kits/network/http/client.js",
   "./kits/development/ide": "./kits/development/ide-kit/index.js",
   "./domains/agent/interaction": "./src/core-domains/agent/interaction/index.js",
   "./kits/agent/production": "./kits/agent/production/index.mjs",

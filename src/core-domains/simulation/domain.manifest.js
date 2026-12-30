@@ -48,7 +48,10 @@ export const simulationDomainManifest = defineCoreDomainManifest(manifestShell({
   "hazard-field-kit": { methods: { advance: ["command?"], checkCircle: ["circle"], setBounds: ["command?"] } },
   "lifecycle-economy-adapter-kit": { methods: { apply: ["command?"] } },
   "lifecycle-facility-adapter-kit": { methods: { apply: ["command?"] } },
-  "lifecycle-progression-kit": { methods: { add: ["command?"], advance: ["command?"], start: ["command?"] } },
+  "lifecycle-progression-kit": { methods: {
+    add: ["command?"], advance: ["command?"], start: ["command?"],
+    objectivesMet: { record: { required: "array", completed: "array" }, returns: "boolean" }
+  } },
   "locomotion-contact-response-adapter-kit": { methods: { correct: ["input?"] } },
   "motion-contract-kit": { methods: {
     clearIntent: ["id"],
@@ -68,6 +71,11 @@ export const simulationDomainManifest = defineCoreDomainManifest(manifestShell({
   "occupant-flow-kit": { methods: { advance: ["command?"], serve: ["command?"], spawn: ["command?"] } },
   "particle-system-kit": { activation: ["particles"], methods: { hasWork: [] } },
   "pursuit-pressure-kit": { methods: { adjust: ["command?"], advance: ["command?"], recover: ["command?"], setDistance: ["command?"] } },
+  "simulation-state-kit": { methods: {
+    markCheckpoints: { record: { players: "object", marks: "array" }, returns: "object" },
+    withinReach: { record: { actions: "array", target: "vector3", radius: "number" }, returns: "boolean" },
+    resolveRound: { record: { state: "object", phase: "string", running: "boolean", won: "boolean", expired: "boolean" }, returns: "object" }
+  } },
   "simulation-physics-contract-kit": { methods: { getFrame: [] } },
   "soft-respawn-kit": { methods: { getSubject: ["subjectId"], recover: ["command?"] } },
   "transport-route-kit": { methods: { advance: ["command?"], call: ["command?"] } },

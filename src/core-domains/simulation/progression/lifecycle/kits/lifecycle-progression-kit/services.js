@@ -2,6 +2,9 @@ import { advanceLifecycleProgression, normalizeLifecycleItem, prerequisitesMet }
 
 export function createLifecycleProgressionServices(baseApi) {
   return {
+    objectivesMet({ required, completed }) {
+      return prerequisitesMet({ prerequisites: required.map(item => item.id) }, { completed });
+    },
     start(command = {}) {
       return baseApi.applyCommand(command, (state, request) => {
         const itemId = String(request.itemId ?? request.id ?? "");

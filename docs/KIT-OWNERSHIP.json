@@ -1,11 +1,11 @@
 {
   "coreRule": "atomic, idempotent, deterministic, fully reusable, product-neutral, lifecycle-complete, and proven",
   "counts": {
-    "manifestOwnedInternalModules": 1424,
+    "manifestOwnedInternalModules": 1427,
     "manifestProvenPublicAtoms": 651,
-    "optionalProviderModules": 80,
+    "optionalProviderModules": 83,
     "rootContractModules": 34,
-    "sourceModules": 2189,
+    "sourceModules": 2195,
     "unreviewedModules": 0,
     "violations": 0
   },
@@ -677,6 +677,50 @@
     },
     {
       "atomic": null,
+      "currentConsumers": [
+        "./kits/network/http/client"
+      ],
+      "destination": "NexusEngine optional HTTP multiplayer transport",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:network:transport",
+      "ownershipBasis": "src/core-domains/network/transport/contracts.js",
+      "packageEntrypoints": [
+        "./kits/network/http/client"
+      ],
+      "path": "kits/network/http/client.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "connectMultiplayer"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [
+        "./kits/network/http/server"
+      ],
+      "destination": "NexusEngine optional HTTP multiplayer transport",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:network:transport",
+      "ownershipBasis": "src/core-domains/network/transport/contracts.js",
+      "packageEntrypoints": [
+        "./kits/network/http/server"
+      ],
+      "path": "kits/network/http/server.mjs",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "createMultiplayerHost"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
       "currentConsumers": [],
       "destination": "NexusEngine optional Graphics Language Kit",
       "fullyReusable": null,
@@ -1233,6 +1277,24 @@
         "releaseSceneResources",
         "rgb",
         "surfaceLibrary"
+      ],
+      "responsibility": null,
+      "reviewStatus": "optional-provider-kit"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine optional Configured scene runtime Kit",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "kits/simulation/configured-scene-runtime-kit/manifest.js",
+      "packageEntrypoints": [],
+      "path": "kits/simulation/configured-scene-runtime-kit/browser/reflections.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "sceneRadiance"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -3502,7 +3564,7 @@
         "sampleMeshSurface",
         "transformPoint"
       ],
-      "responsibility": "Own assembly source operations.",
+      "responsibility": "Own assembly source operations, modular placement and footprint clearance.",
       "reviewStatus": "manifest-proven-public-atom"
     },
     {
@@ -3518,6 +3580,25 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:authoring",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/authoring/assembly/placement.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "placeAssemblyOperation",
+        "placeAuthoringModules"
+      ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
     },
@@ -18427,7 +18508,8 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "createActivationProgress"
+        "createActivationProgress",
+        "resolveCommands"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -53714,6 +53796,29 @@
       "owner": "n:simulation",
       "ownershipBasis": "semantic-folder-and-domain-manifest",
       "packageEntrypoints": [],
+      "path": "src/core-domains/simulation/kits/simulation-kit/round.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "countdown",
+        "markCheckpoints",
+        "resolveRound",
+        "roundInputs",
+        "roundOperations",
+        "withinReach"
+      ],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:simulation",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
       "path": "src/core-domains/simulation/kits/simulation-kit/services.js",
       "productOrGenreSpecific": null,
       "proof": null,
@@ -53846,6 +53951,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "advanceRoutes",
         "createMotionFrameDescriptor",
         "createMotionIntentDescriptor",
         "createMovementModeDescriptor",
@@ -56989,7 +57095,7 @@
         "normalizeProceduralConfig",
         "proceduralAlgorithms"
       ],
-      "responsibility": "Generate deterministic generic regions, connectors, points, graphs, and walkability from complete normalized configuration.",
+      "responsibility": "Generate deterministic regions, plots, vegetation sites, connected roads, shore access, and walkability from seeded configuration and terrain.",
       "reviewStatus": "manifest-proven-public-atom"
     },
     {
@@ -57005,6 +57111,25 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [],
+      "responsibility": null,
+      "reviewStatus": "manifest-owned-internal"
+    },
+    {
+      "atomic": null,
+      "currentConsumers": [],
+      "destination": "NexusEngine Core",
+      "fullyReusable": null,
+      "idempotency": null,
+      "owner": "n:world",
+      "ownershipBasis": "semantic-folder-and-domain-manifest",
+      "packageEntrypoints": [],
+      "path": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+      "productOrGenreSpecific": null,
+      "proof": null,
+      "publicExports": [
+        "worldLayout",
+        "worldLayoutOperation"
+      ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
     },
@@ -60603,7 +60728,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38",
+  "registrySha256": "6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

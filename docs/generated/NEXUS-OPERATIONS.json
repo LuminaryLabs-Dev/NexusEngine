@@ -1,23 +1,23 @@
 {
   "summary": {
     "kits": 651,
-    "providers": 509,
+    "providers": 510,
     "roots": 28,
     "exposedRoots": 21,
-    "methods": 7753,
+    "methods": 7766,
     "commands": 80,
-    "operations": 1496
+    "operations": 1509
   },
   "decomposition": {
     "native": 39,
     "nativeImplementations": 25,
-    "mixed": 310,
-    "retained": 1147,
+    "mixed": 313,
+    "retained": 1157,
     "provider": 0,
-    "sourceSites": 427,
-    "regionImplementations": 181,
-    "uniqueCalculations": 203,
-    "located": 1494
+    "sourceSites": 455,
+    "regionImplementations": 192,
+    "uniqueCalculations": 214,
+    "located": 1507
   },
   "reasons": {
     "lifecycle": "Engine administration, clock ownership or save-state recovery.",
@@ -1960,12 +1960,14 @@
         "inspect": "service",
         "loadSnapshot": "service",
         "normalize": "service",
+        "place": "composition",
         "removeDescriptor": "internal",
         "reset": "service",
         "setDescriptor": "internal",
         "update": "internal"
       },
       "operations": [
+        "assembly.place",
         "scene.compose"
       ],
       "methods": {
@@ -1982,6 +1984,7 @@
         "inspect": "authoring",
         "loadSnapshot": "lifecycle",
         "normalize": "authoring",
+        "place": "assembly.place",
         "removeDescriptor": "infrastructure",
         "reset": "lifecycle",
         "setDescriptor": "infrastructure",
@@ -6016,6 +6019,7 @@
         "publishEvents": "service",
         "removeDescriptor": "internal",
         "reset": "service",
+        "resolveCommands": "composition",
         "routeContacts": "composition",
         "setDescriptor": "internal",
         "stepInteractor": "composition",
@@ -6023,6 +6027,7 @@
         "update": "internal"
       },
       "operations": [
+        "interaction.resolveCommands",
         "interaction.routeContacts",
         "interaction.stepInteractor",
         "interaction.stepInteractors",
@@ -6042,6 +6047,7 @@
         "publishEvents": "command",
         "removeDescriptor": "infrastructure",
         "reset": "lifecycle",
+        "resolveCommands": "interaction.resolveCommands",
         "routeContacts": "interaction.routeContacts",
         "setDescriptor": "infrastructure",
         "stepInteractor": "interaction.stepInteractor",
@@ -20931,6 +20937,7 @@
       "access": {
         "applyCommand": "internal",
         "configure": "internal",
+        "countdown": "composition",
         "emit": "internal",
         "getConfig": "internal",
         "getDescriptors": "internal",
@@ -20938,15 +20945,26 @@
         "getSnapshot": "service",
         "getState": "service",
         "loadSnapshot": "service",
+        "markCheckpoints": "composition",
         "removeDescriptor": "internal",
         "reset": "service",
+        "resolveRound": "composition",
+        "roundInputs": "composition",
         "setDescriptor": "internal",
-        "update": "internal"
+        "update": "internal",
+        "withinReach": "composition"
       },
-      "operations": [],
+      "operations": [
+        "simulation.countdown",
+        "simulation.markCheckpoints",
+        "simulation.resolveRound",
+        "simulation.roundInputs",
+        "simulation.withinReach"
+      ],
       "methods": {
         "applyCommand": "infrastructure",
         "configure": "infrastructure",
+        "countdown": "simulation.countdown",
         "emit": "infrastructure",
         "getConfig": "infrastructure",
         "getDescriptors": "infrastructure",
@@ -20954,10 +20972,14 @@
         "getSnapshot": "lifecycle",
         "getState": "lifecycle",
         "loadSnapshot": "lifecycle",
+        "markCheckpoints": "simulation.markCheckpoints",
         "removeDescriptor": "infrastructure",
         "reset": "lifecycle",
+        "resolveRound": "simulation.resolveRound",
+        "roundInputs": "simulation.roundInputs",
         "setDescriptor": "infrastructure",
-        "update": "infrastructure"
+        "update": "infrastructure",
+        "withinReach": "simulation.withinReach"
       }
     },
     {
@@ -21063,6 +21085,7 @@
       "domain": "n:simulation:motion",
       "api": "motion",
       "access": {
+        "advanceRoutes": "composition",
         "applyCommand": "internal",
         "clearIntent": "composition",
         "commitMotionFrame": "composition",
@@ -21092,6 +21115,7 @@
         "validateIntent": "composition"
       },
       "operations": [
+        "motion.advanceRoutes",
         "motion.clearIntent",
         "motion.commitMotionFrame",
         "motion.createRootMotionRequest",
@@ -21107,6 +21131,7 @@
         "motion.validateIntent"
       ],
       "methods": {
+        "advanceRoutes": "motion.advanceRoutes",
         "applyCommand": "infrastructure",
         "clearIntent": "motion.clearIntent",
         "commitMotionFrame": "motion.commitMotionFrame",
@@ -21491,11 +21516,13 @@
         "removeDescriptor": "internal",
         "reset": "service",
         "setDescriptor": "internal",
+        "spawnSubjects": "composition",
         "update": "internal"
       },
       "operations": [
         "softRespawn.getSubject",
-        "softRespawn.recover"
+        "softRespawn.recover",
+        "softRespawn.spawnSubjects"
       ],
       "methods": {
         "applyCommand": "infrastructure",
@@ -21512,6 +21539,7 @@
         "removeDescriptor": "infrastructure",
         "reset": "lifecycle",
         "setDescriptor": "infrastructure",
+        "spawnSubjects": "softRespawn.spawnSubjects",
         "update": "infrastructure"
       }
     },
@@ -21569,6 +21597,7 @@
         "advance": "composition",
         "applyCommand": "internal",
         "availableItems": "composition",
+        "collectNearby": "composition",
         "configure": "internal",
         "deposit": "composition",
         "emit": "internal",
@@ -21588,6 +21617,7 @@
       "operations": [
         "cargoManifest.advance",
         "cargoManifest.availableItems",
+        "cargoManifest.collectNearby",
         "cargoManifest.deposit",
         "cargoManifest.nearestAvailable",
         "cargoManifest.pickUp"
@@ -21596,6 +21626,7 @@
         "advance": "cargoManifest.advance",
         "applyCommand": "infrastructure",
         "availableItems": "cargoManifest.availableItems",
+        "collectNearby": "cargoManifest.collectNearby",
         "configure": "infrastructure",
         "deposit": "cargoManifest.deposit",
         "emit": "infrastructure",
@@ -21859,6 +21890,7 @@
         "getSnapshot": "service",
         "getState": "service",
         "loadSnapshot": "service",
+        "objectivesMet": "composition",
         "removeDescriptor": "internal",
         "reset": "service",
         "setDescriptor": "internal",
@@ -21868,6 +21900,7 @@
       "operations": [
         "lifecycleProgression.add",
         "lifecycleProgression.advance",
+        "lifecycleProgression.objectivesMet",
         "lifecycleProgression.start"
       ],
       "methods": {
@@ -21882,6 +21915,7 @@
         "getSnapshot": "lifecycle",
         "getState": "lifecycle",
         "loadSnapshot": "lifecycle",
+        "objectivesMet": "lifecycleProgression.objectivesMet",
         "removeDescriptor": "infrastructure",
         "reset": "lifecycle",
         "setDescriptor": "infrastructure",
@@ -23686,6 +23720,7 @@
         "lastPath": "composition",
         "listPaths": "composition",
         "loadSnapshot": "service",
+        "planRoutes": "composition",
         "removeDescriptor": "internal",
         "requestPath": "composition",
         "reset": "service",
@@ -23696,6 +23731,7 @@
       "operations": [
         "pathfinding.lastPath",
         "pathfinding.listPaths",
+        "pathfinding.planRoutes",
         "pathfinding.requestPath",
         "pathfinding.setMode"
       ],
@@ -23711,6 +23747,7 @@
         "lastPath": "pathfinding.lastPath",
         "listPaths": "pathfinding.listPaths",
         "loadSnapshot": "lifecycle",
+        "planRoutes": "pathfinding.planRoutes",
         "removeDescriptor": "infrastructure",
         "requestPath": "pathfinding.requestPath",
         "reset": "lifecycle",
@@ -23834,6 +23871,7 @@
         "getPolicy": "internal",
         "getSnapshot": "service",
         "getState": "service",
+        "layout": "composition",
         "loadSnapshot": "service",
         "query": "composition",
         "regenerate": "service",
@@ -23846,7 +23884,8 @@
       "operations": [
         "proceduralGeneration.getGeneratedSnapshot",
         "proceduralGeneration.query",
-        "proceduralGeneration.sampleHeightfield"
+        "proceduralGeneration.sampleHeightfield",
+        "world.layout"
       ],
       "methods": {
         "applyCommand": "infrastructure",
@@ -23858,6 +23897,7 @@
         "getPolicy": "infrastructure",
         "getSnapshot": "lifecycle",
         "getState": "lifecycle",
+        "layout": "world.layout",
         "loadSnapshot": "lifecycle",
         "query": "proceduralGeneration.query",
         "regenerate": "command",
@@ -24546,6 +24586,28 @@
       "inputs": {},
       "outputs": {
         "value": "data"
+      }
+    },
+    {
+      "id": "assembly.place",
+      "version": "1",
+      "owner": "authoring-assembly-service-kit",
+      "method": "place",
+      "inputs": {
+        "slots": "array",
+        "modules": "array"
+      },
+      "optionalInputs": {
+        "seed": "integer",
+        "clearance": "number",
+        "regions": "array",
+        "paths": "array",
+        "overrides": "object"
+      },
+      "outputs": {
+        "instances": "array",
+        "placements": "array",
+        "rejected": "array"
       }
     },
     {
@@ -27199,6 +27261,24 @@
       }
     },
     {
+      "id": "cargoManifest.collectNearby",
+      "version": "1",
+      "owner": "cargo-manifest-kit",
+      "method": "collectNearby",
+      "inputs": {
+        "items": "array",
+        "collected": "array",
+        "actions": "array",
+        "radius": "number",
+        "ordered": "boolean"
+      },
+      "outputs": {
+        "collected": "array",
+        "pickups": "array",
+        "afterCollection": "array"
+      }
+    },
+    {
       "id": "cargoManifest.deposit",
       "version": "1",
       "owner": "cargo-manifest-kit",
@@ -27984,6 +28064,19 @@
       }
     },
     {
+      "id": "interaction.resolveCommands",
+      "version": "1",
+      "owner": "interaction-kit",
+      "method": "resolveCommands",
+      "inputs": {
+        "commands": "array",
+        "bindings": "object"
+      },
+      "outputs": {
+        "value": "array"
+      }
+    },
+    {
       "id": "interaction.routeContacts",
       "version": "1",
       "owner": "interaction-kit",
@@ -28289,6 +28382,19 @@
       }
     },
     {
+      "id": "lifecycleProgression.objectivesMet",
+      "version": "1",
+      "owner": "lifecycle-progression-kit",
+      "method": "objectivesMet",
+      "inputs": {
+        "required": "array",
+        "completed": "array"
+      },
+      "outputs": {
+        "value": "boolean"
+      }
+    },
+    {
       "id": "lifecycleProgression.start",
       "version": "1",
       "owner": "lifecycle-progression-kit",
@@ -28482,6 +28588,24 @@
       "inputs": {},
       "outputs": {
         "value": "data"
+      }
+    },
+    {
+      "id": "motion.advanceRoutes",
+      "version": "1",
+      "owner": "motion-contract-kit",
+      "method": "advanceRoutes",
+      "inputs": {
+        "routes": "object",
+        "players": "object",
+        "points": "object",
+        "speed": "number",
+        "dt": "number",
+        "commands": "array"
+      },
+      "outputs": {
+        "routes": "object",
+        "commands": "array"
       }
     },
     {
@@ -29405,6 +29529,20 @@
       "inputs": {},
       "outputs": {
         "value": "data"
+      }
+    },
+    {
+      "id": "pathfinding.planRoutes",
+      "version": "1",
+      "owner": "pathfinding-kit",
+      "method": "planRoutes",
+      "inputs": {
+        "navigation": "object",
+        "requests": "array",
+        "routes": "object"
+      },
+      "outputs": {
+        "value": "object"
       }
     },
     {
@@ -41265,6 +41403,95 @@
       }
     },
     {
+      "id": "simulation.countdown",
+      "version": "1",
+      "owner": "simulation-state-kit",
+      "method": "countdown",
+      "inputs": {
+        "remaining": "number",
+        "dt": "number",
+        "running": "boolean"
+      },
+      "outputs": {
+        "remaining": "number",
+        "expired": "boolean"
+      }
+    },
+    {
+      "id": "simulation.markCheckpoints",
+      "version": "1",
+      "owner": "simulation-state-kit",
+      "method": "markCheckpoints",
+      "inputs": {
+        "players": "object",
+        "marks": "array"
+      },
+      "outputs": {
+        "value": "object"
+      }
+    },
+    {
+      "id": "simulation.resolveRound",
+      "version": "1",
+      "owner": "simulation-state-kit",
+      "method": "resolveRound",
+      "inputs": {
+        "state": "object",
+        "phase": "string",
+        "running": "boolean",
+        "won": "boolean",
+        "expired": "boolean"
+      },
+      "outputs": {
+        "value": "object"
+      }
+    },
+    {
+      "id": "simulation.roundInputs",
+      "version": "1",
+      "owner": "simulation-state-kit",
+      "method": "roundInputs",
+      "inputs": {
+        "state": "object",
+        "config": "object",
+        "commands": "array"
+      },
+      "outputs": {
+        "navigation": "object",
+        "routes": "object",
+        "requests": "array",
+        "speed": "number",
+        "players": "object",
+        "commands": "array",
+        "reset": "boolean",
+        "spawn": "string",
+        "points": "object",
+        "targets": "array",
+        "exit": "vector3",
+        "phase": "string",
+        "remaining": "number",
+        "collected": "array",
+        "running": "boolean",
+        "radius": "number",
+        "ordered": "boolean",
+        "checkpoint": "boolean"
+      }
+    },
+    {
+      "id": "simulation.withinReach",
+      "version": "1",
+      "owner": "simulation-state-kit",
+      "method": "withinReach",
+      "inputs": {
+        "actions": "array",
+        "target": "vector3",
+        "radius": "number"
+      },
+      "outputs": {
+        "value": "boolean"
+      }
+    },
+    {
       "id": "sky.compose",
       "version": "1",
       "owner": "sky-descriptor-kit",
@@ -41365,6 +41592,24 @@
       },
       "outputs": {
         "value": "data"
+      }
+    },
+    {
+      "id": "softRespawn.spawnSubjects",
+      "version": "1",
+      "owner": "soft-respawn-kit",
+      "method": "spawnSubjects",
+      "inputs": {
+        "players": "object",
+        "commands": "array",
+        "points": "object",
+        "spawn": "string",
+        "reset": "boolean"
+      },
+      "outputs": {
+        "players": "object",
+        "actions": "array",
+        "engaged": "boolean"
       }
     },
     {
@@ -43817,6 +44062,23 @@
       }
     },
     {
+      "id": "world.layout",
+      "version": "1",
+      "owner": "procedural-generation-kit",
+      "method": "layout",
+      "inputs": {
+        "seed": "integer",
+        "config": "object"
+      },
+      "outputs": {
+        "slots": "array",
+        "paths": "array",
+        "navigation": "object",
+        "pavement": "array",
+        "regions": "array"
+      }
+    },
+    {
       "id": "world.registerWorld",
       "version": "1",
       "owner": "world-state-kit",
@@ -44147,6 +44409,7 @@
     "articulatedPhysics.getArticulation": "javascript",
     "articulatedPhysics.getDiagnostics": "javascript",
     "articulatedPhysics.getFrame": "javascript",
+    "assembly.place": "javascript",
     "asset.getAsset": "javascript",
     "asset.getBundle": "javascript",
     "asset.getJob": "javascript",
@@ -44266,6 +44529,7 @@
     "capsuleShape.normalize": "javascript",
     "cargoManifest.advance": "javascript",
     "cargoManifest.availableItems": "javascript",
+    "cargoManifest.collectNearby": "javascript",
     "cargoManifest.deposit": "javascript",
     "cargoManifest.nearestAvailable": "javascript",
     "cargoManifest.pickUp": "javascript",
@@ -44329,6 +44593,7 @@
     "input.getDescriptors": "javascript",
     "input.removeDescriptor": "javascript",
     "input.setDescriptor": "javascript",
+    "interaction.resolveCommands": "javascript",
     "interaction.routeContacts": "javascript",
     "interaction.stepInteractor": "javascript",
     "interaction.stepInteractors": "javascript",
@@ -44353,6 +44618,7 @@
     "lifecycleFacility.apply": "javascript",
     "lifecycleProgression.add": "javascript",
     "lifecycleProgression.advance": "javascript",
+    "lifecycleProgression.objectivesMet": "javascript",
     "lifecycleProgression.start": "javascript",
     "lighting.bake": "javascript",
     "lighting.blend": "javascript",
@@ -44368,6 +44634,7 @@
     "materialDescriptions.removeDescriptor": "javascript",
     "materialDescriptions.setDescriptor": "javascript",
     "model.getModels": "javascript",
+    "motion.advanceRoutes": "javascript",
     "motion.clearIntent": "javascript",
     "motion.commitMotionFrame": "javascript",
     "motion.createRootMotionRequest": "javascript",
@@ -44441,6 +44708,7 @@
     "particles.sample": "javascript",
     "pathfinding.lastPath": "javascript",
     "pathfinding.listPaths": "javascript",
+    "pathfinding.planRoutes": "javascript",
     "pathfinding.requestPath": "javascript",
     "pathfinding.setMode": "javascript",
     "physics.contactImpulse": "javascript",
@@ -45380,6 +45648,11 @@
     "shapeRegistry.removeShape": "javascript",
     "shapeValidation.inspect": "javascript",
     "shapeValidation.normalize": "javascript",
+    "simulation.countdown": "javascript",
+    "simulation.markCheckpoints": "javascript",
+    "simulation.resolveRound": "javascript",
+    "simulation.roundInputs": "javascript",
+    "simulation.withinReach": "javascript",
     "sky.compose": "javascript",
     "sky.getActivePreset": "javascript",
     "sky.getComposition": "javascript",
@@ -45389,6 +45662,7 @@
     "sky.setPreset": "javascript",
     "softRespawn.getSubject": "javascript",
     "softRespawn.recover": "javascript",
+    "softRespawn.spawnSubjects": "javascript",
     "spatial.descriptorRevision": "javascript",
     "spatialDistance.box": "javascript",
     "spatialDistance.capsule": "javascript",
@@ -45579,6 +45853,7 @@
     "world.getEffects": "javascript",
     "world.getWorld": "javascript",
     "world.getWorldDefinition": "javascript",
+    "world.layout": "javascript",
     "world.registerWorld": "javascript",
     "world.setFocus": "javascript",
     "world.validateWorldState": "javascript",
@@ -46699,6 +46974,72 @@
       },
       "reason": "no verified static function contract",
       "executionOwner": "service"
+    },
+    "assembly.place": {
+      "identity": "sha256:df0211a0b0d05b6f43a8d740515ef913c39855b7c7fc0b0a2b00f8f6a83fa888",
+      "origin": {
+        "module": "src/core-domains/authoring/assembly/placement.js",
+        "offset": 7692,
+        "dependencies": [
+          "src/core-domains/authoring/assembly/placement.js",
+          "src/core-domains/authoring/contracts/value.js",
+          "src/core-domains/authoring/contracts/transforms.js",
+          "src/core-domains/authoring/mesh/vectors.js"
+        ]
+      },
+      "reason": "no verified static function contract",
+      "executionOwner": "operation",
+      "decomposition": "mixed",
+      "calculations": [
+        {
+          "module": "src/core-domains/authoring/assembly/placement.js",
+          "offset": 4061,
+          "implementation": "sha256:cde30039b1128dec404ad416b5a7cb6ae2db34952bdb56337cb7cd62e40d2cc1",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/authoring/assembly/placement.js",
+          "offset": 4076,
+          "implementation": "sha256:cde30039b1128dec404ad416b5a7cb6ae2db34952bdb56337cb7cd62e40d2cc1",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/authoring/assembly/placement.js",
+          "offset": 5190,
+          "implementation": "sha256:e2a2c6845dbb220584115209ca845a9f83c9645e83f991f892a4de54c223503e",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/authoring/assembly/placement.js",
+          "offset": 6655,
+          "implementation": "sha256:9983b938735321fc8404376d5de2cb667c5b6c710ab2d9f292473d319fa86a1d",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/authoring/contracts/transforms.js",
+          "offset": 3614,
+          "implementation": "sha256:146e283cdc097be3feb8b47464512272c2ab8788718c6f63728a39690b25da9d",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/authoring/mesh/vectors.js",
+          "offset": 283,
+          "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/authoring/assembly/placement.js",
+          "offset": 2582,
+          "implementation": "sha256:41a7cd5852d74309f5010dd579fab74e8b92ba827154b372be4aa95bae12072f",
+          "operations": 4
+        },
+        {
+          "module": "src/core-domains/authoring/assembly/placement.js",
+          "offset": 2631,
+          "implementation": "sha256:41a7cd5852d74309f5010dd579fab74e8b92ba827154b372be4aa95bae12072f",
+          "operations": 4
+        }
+      ]
     },
     "asset.getAsset": {
       "identity": "sha256:11acfc591bfc5c51d7a7824eaa147faf10109fac82065d713597b7ce08a11a6a",
@@ -48331,7 +48672,7 @@
       "method": "advance",
       "origin": {
         "module": "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js",
-        "offset": 2969,
+        "offset": 4847,
         "dependencies": [
           "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js"
         ]
@@ -48342,7 +48683,7 @@
       "calculations": [
         {
           "module": "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js",
-          "offset": 3444,
+          "offset": 5322,
           "implementation": "sha256:a29a18fc1496deb7102292a01acae61c37b3ce81b2534a32f31e646e916846a7",
           "operations": 2
         }
@@ -48354,12 +48695,27 @@
       "method": "availableItems",
       "origin": {
         "module": "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js",
-        "offset": 139,
+        "offset": 2017,
         "dependencies": [
           "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js"
         ]
       },
       "reason": "state access",
+      "executionOwner": "service"
+    },
+    "cargoManifest.collectNearby": {
+      "identity": "sha256:80a3b0fff89c25cbd088b74e59e4f123ce22c4f38077deeb4ec66d73861aa516",
+      "service": "cargoManifest",
+      "method": "collectNearby",
+      "origin": {
+        "module": "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js",
+        "offset": 310,
+        "dependencies": [
+          "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js",
+          "src/foundation/contract-fields.js"
+        ]
+      },
+      "reason": "no verified static function contract",
       "executionOwner": "service"
     },
     "cargoManifest.deposit": {
@@ -48368,7 +48724,7 @@
       "method": "deposit",
       "origin": {
         "module": "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js",
-        "offset": 1249,
+        "offset": 3127,
         "dependencies": [
           "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js"
         ]
@@ -48379,13 +48735,13 @@
       "calculations": [
         {
           "module": "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js",
-          "offset": 1727,
+          "offset": 3605,
           "implementation": "sha256:c48f85e9e2f3360336cee0dce12b07aa06e6c8eb155b5618955a3b6f2559a2b5",
           "operations": 6
         },
         {
           "module": "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js",
-          "offset": 2498,
+          "offset": 4376,
           "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
           "operations": 2
         }
@@ -48397,7 +48753,7 @@
       "method": "nearestAvailable",
       "origin": {
         "module": "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js",
-        "offset": 239,
+        "offset": 2117,
         "dependencies": [
           "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js",
           "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/contracts.js",
@@ -48414,7 +48770,7 @@
       "method": "pickUp",
       "origin": {
         "module": "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js",
-        "offset": 316,
+        "offset": 2194,
         "dependencies": [
           "src/core-domains/simulation/economy/cargo/kits/cargo-manifest-kit/services.js"
         ]
@@ -49871,13 +50227,27 @@
       "reason": "state access",
       "executionOwner": "service"
     },
+    "interaction.resolveCommands": {
+      "identity": "sha256:a20e1a214fff563e979a2227747730811284442a2328886ad936e4b4abc0e30d",
+      "service": "interaction",
+      "method": "resolveCommands",
+      "origin": {
+        "module": "src/core-domains/interaction/kits/interaction-kit/activation.js",
+        "offset": 568,
+        "dependencies": [
+          "src/core-domains/interaction/kits/interaction-kit/activation.js"
+        ]
+      },
+      "reason": "no verified static function contract",
+      "executionOwner": "service"
+    },
     "interaction.routeContacts": {
       "identity": "sha256:7670e8a9dcee212d33b5918abc0fe725b57a483ee63470def9c347d8744cdd34",
       "service": "interaction",
       "method": "routeContacts",
       "origin": {
         "module": "src/core-domains/interaction/kits/interaction-kit/index.js",
-        "offset": 3135,
+        "offset": 3211,
         "dependencies": [
           "src/core-domains/interaction/kits/interaction-kit/index.js"
         ]
@@ -49891,7 +50261,7 @@
       "method": "stepInteractor",
       "origin": {
         "module": "src/core-domains/interaction/kits/interaction-kit/index.js",
-        "offset": 3740,
+        "offset": 3816,
         "dependencies": [
           "src/core-domains/interaction/kits/interaction-kit/index.js",
           "src/core-domains/interaction/kits/interaction-kit/interactors.js"
@@ -49906,7 +50276,7 @@
       "method": "stepInteractors",
       "origin": {
         "module": "src/core-domains/interaction/kits/interaction-kit/index.js",
-        "offset": 3475,
+        "offset": 3551,
         "dependencies": [
           "src/core-domains/interaction/kits/interaction-kit/index.js",
           "src/core-domains/interaction/kits/interaction-kit/interactors.js"
@@ -49919,7 +50289,7 @@
       "identity": "sha256:aebd5e6d0a87ddedf0408651bf086cb146092a143e7f4f902d232b940c4f9f6b",
       "origin": {
         "module": "src/core-domains/interaction/kits/interaction-kit/index.js",
-        "offset": 662,
+        "offset": 713,
         "dependencies": [
           "src/core-domains/interaction/kits/interaction-kit/index.js"
         ]
@@ -49931,7 +50301,7 @@
       "identity": "sha256:0faa9ede2c5776cca2aebf03ea7264cb65ac6be887d5d4145b1bcfccbc38c4e2",
       "origin": {
         "module": "src/core-domains/interaction/kits/interaction-kit/index.js",
-        "offset": 1241,
+        "offset": 1292,
         "dependencies": [
           "src/core-domains/interaction/kits/interaction-kit/index.js"
         ]
@@ -50552,7 +50922,7 @@
       "method": "add",
       "origin": {
         "module": "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/services.js",
-        "offset": 1474,
+        "offset": 1622,
         "dependencies": [
           "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/services.js",
           "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/contracts.js",
@@ -50569,7 +50939,7 @@
       "method": "advance",
       "origin": {
         "module": "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/services.js",
-        "offset": 2109,
+        "offset": 2257,
         "dependencies": [
           "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/services.js",
           "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/contracts.js",
@@ -50579,13 +50949,28 @@
       "reason": "state access",
       "executionOwner": "service"
     },
+    "lifecycleProgression.objectivesMet": {
+      "identity": "sha256:ef0703354cf77005a0f630d8bdf0a707063c898bef3ee39e094b873a26898c70",
+      "service": "lifecycleProgression",
+      "method": "objectivesMet",
+      "origin": {
+        "module": "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/services.js",
+        "offset": 182,
+        "dependencies": [
+          "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/services.js",
+          "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/contracts.js"
+        ]
+      },
+      "reason": "no verified static function contract",
+      "executionOwner": "service"
+    },
     "lifecycleProgression.start": {
       "identity": "sha256:bfb23b0f871d1df83330f4e665625693acc12cc5da2d0f1fd355f22a2a61ea71",
       "service": "lifecycleProgression",
       "method": "start",
       "origin": {
         "module": "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/services.js",
-        "offset": 182,
+        "offset": 330,
         "dependencies": [
           "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/services.js",
           "src/core-domains/simulation/progression/lifecycle/kits/lifecycle-progression-kit/contracts.js"
@@ -50788,13 +51173,36 @@
       "reason": "no verified static function contract",
       "executionOwner": "service"
     },
+    "motion.advanceRoutes": {
+      "identity": "sha256:d108ea5d61e9f66e118d270036bd66ea78f615545a0cdc764599f49ee9444d3e",
+      "service": "motion",
+      "method": "advanceRoutes",
+      "origin": {
+        "module": "src/core-domains/simulation/motion/kits/motion-kit/contracts.js",
+        "offset": 5465,
+        "dependencies": [
+          "src/core-domains/simulation/motion/kits/motion-kit/contracts.js"
+        ]
+      },
+      "reason": "no verified static function contract",
+      "executionOwner": "service",
+      "decomposition": "mixed",
+      "calculations": [
+        {
+          "module": "src/core-domains/simulation/motion/kits/motion-kit/contracts.js",
+          "offset": 6418,
+          "implementation": "sha256:face597f63a5022d6f477b3d0709e89d8db9fbf367137dfb849602ba60472a1d",
+          "operations": 3
+        }
+      ]
+    },
     "motion.clearIntent": {
       "identity": "sha256:8924a20122dc1a773fa94de917132c9ad6fa07631f1af28f09203fcc09642884",
       "service": "motion",
       "method": "clearIntent",
       "origin": {
         "module": "src/core-domains/simulation/motion/kits/motion-kit/index.js",
-        "offset": 3700,
+        "offset": 4168,
         "dependencies": [
           "src/core-domains/simulation/motion/kits/motion-kit/index.js"
         ]
@@ -50808,7 +51216,7 @@
       "method": "commitMotionFrame",
       "origin": {
         "module": "src/core-domains/simulation/motion/kits/motion-kit/index.js",
-        "offset": 4400,
+        "offset": 4868,
         "dependencies": [
           "src/core-domains/simulation/motion/kits/motion-kit/index.js",
           "src/core-domains/simulation/motion/kits/motion-kit/contracts.js"
@@ -50837,7 +51245,7 @@
       "method": "getIntent",
       "origin": {
         "module": "src/core-domains/simulation/motion/kits/motion-kit/index.js",
-        "offset": 3602,
+        "offset": 4070,
         "dependencies": [
           "src/core-domains/simulation/motion/kits/motion-kit/index.js"
         ]
@@ -50851,7 +51259,7 @@
       "method": "getMotionFrame",
       "origin": {
         "module": "src/core-domains/simulation/motion/kits/motion-kit/index.js",
-        "offset": 5122,
+        "offset": 5590,
         "dependencies": [
           "src/core-domains/simulation/motion/kits/motion-kit/index.js"
         ]
@@ -50865,7 +51273,7 @@
       "method": "getMotionHistory",
       "origin": {
         "module": "src/core-domains/simulation/motion/kits/motion-kit/index.js",
-        "offset": 5214,
+        "offset": 5682,
         "dependencies": [
           "src/core-domains/simulation/motion/kits/motion-kit/index.js"
         ]
@@ -50879,7 +51287,7 @@
       "method": "getMovementMode",
       "origin": {
         "module": "src/core-domains/simulation/motion/kits/motion-kit/index.js",
-        "offset": 2872,
+        "offset": 3340,
         "dependencies": [
           "src/core-domains/simulation/motion/kits/motion-kit/index.js"
         ]
@@ -50893,7 +51301,7 @@
       "method": "getTrajectory",
       "origin": {
         "module": "src/core-domains/simulation/motion/kits/motion-kit/index.js",
-        "offset": 4260,
+        "offset": 4728,
         "dependencies": [
           "src/core-domains/simulation/motion/kits/motion-kit/index.js"
         ]
@@ -50907,7 +51315,7 @@
       "method": "listMovementModes",
       "origin": {
         "module": "src/core-domains/simulation/motion/kits/motion-kit/index.js",
-        "offset": 2982,
+        "offset": 3450,
         "dependencies": [
           "src/core-domains/simulation/motion/kits/motion-kit/index.js"
         ]
@@ -50921,7 +51329,7 @@
       "method": "submitIntent",
       "origin": {
         "module": "src/core-domains/simulation/motion/kits/motion-kit/index.js",
-        "offset": 3136,
+        "offset": 3604,
         "dependencies": [
           "src/core-domains/simulation/motion/kits/motion-kit/index.js",
           "src/core-domains/simulation/motion/kits/motion-kit/contracts.js"
@@ -50936,7 +51344,7 @@
       "method": "submitTrajectory",
       "origin": {
         "module": "src/core-domains/simulation/motion/kits/motion-kit/index.js",
-        "offset": 3963,
+        "offset": 4431,
         "dependencies": [
           "src/core-domains/simulation/motion/kits/motion-kit/index.js",
           "src/core-domains/simulation/motion/kits/motion-kit/contracts.js"
@@ -52834,7 +53242,7 @@
       "method": "lastPath",
       "origin": {
         "module": "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/services.js",
-        "offset": 1945,
+        "offset": 3440,
         "dependencies": [
           "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/services.js",
           "src/foundation/serializable-state.js"
@@ -52849,7 +53257,7 @@
       "method": "listPaths",
       "origin": {
         "module": "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/services.js",
-        "offset": 2035,
+        "offset": 3530,
         "dependencies": [
           "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/services.js",
           "src/foundation/serializable-state.js"
@@ -52858,13 +53266,30 @@
       "reason": "state access",
       "executionOwner": "service"
     },
+    "pathfinding.planRoutes": {
+      "identity": "sha256:77d0bff8055e5cdf852406877f4ad7617552311ceb0d8114e915eba684d2bdb3",
+      "service": "pathfinding",
+      "method": "planRoutes",
+      "origin": {
+        "module": "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/services.js",
+        "offset": 255,
+        "dependencies": [
+          "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/services.js",
+          "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/contracts.js",
+          "src/foundation/serializable-state.js",
+          "src/foundation/contract-fields.js"
+        ]
+      },
+      "reason": "no verified static function contract",
+      "executionOwner": "service"
+    },
     "pathfinding.requestPath": {
       "identity": "sha256:1366d7895973b4cfb99abf3d3f981dcd4aa45810be20cd41580a7246c2bcc08e",
       "service": "pathfinding",
       "method": "requestPath",
       "origin": {
         "module": "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/services.js",
-        "offset": 878,
+        "offset": 2373,
         "dependencies": [
           "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/services.js",
           "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/contracts.js",
@@ -52881,7 +53306,7 @@
       "method": "setMode",
       "origin": {
         "module": "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/services.js",
-        "offset": 538,
+        "offset": 2033,
         "dependencies": [
           "src/core-domains/world/navigation/pathfinding/kits/pathfinding-kit/services.js"
         ]
@@ -62347,7 +62772,7 @@
       "method": "sampleHeightfield",
       "origin": {
         "module": "src/core-domains/world/generation/kits/procedural-generation-kit/index.js",
-        "offset": 1239,
+        "offset": 1401,
         "dependencies": [
           "src/core-domains/world/generation/kits/procedural-generation-kit/index.js"
         ]
@@ -73393,6 +73818,81 @@
       "reason": "Runtime effects: runtime, write",
       "executionOwner": "service"
     },
+    "simulation.countdown": {
+      "identity": "sha256:e00a568164d50a5e6fc9cf5f306e258dae22414f0dc4ca9e3aa4223b71dad65b",
+      "service": "simulation",
+      "method": "countdown",
+      "origin": {
+        "module": "src/core-domains/simulation/kits/simulation-kit/round.js",
+        "offset": 3438,
+        "dependencies": [
+          "src/core-domains/simulation/kits/simulation-kit/round.js",
+          "src/foundation/contract-fields.js",
+          "src/core-domains/simulation/kits/simulation-kit/timers.js"
+        ]
+      },
+      "reason": "no verified static function contract",
+      "executionOwner": "service"
+    },
+    "simulation.markCheckpoints": {
+      "identity": "sha256:615b6c426238076f324b8871820ec075b1387fb1e690739cecf3aa3193600ab4",
+      "service": "simulation",
+      "method": "markCheckpoints",
+      "origin": {
+        "module": "src/core-domains/simulation/kits/simulation-kit/round.js",
+        "offset": 3937,
+        "dependencies": [
+          "src/core-domains/simulation/kits/simulation-kit/round.js",
+          "src/foundation/contract-fields.js"
+        ]
+      },
+      "reason": "no verified static function contract",
+      "executionOwner": "service"
+    },
+    "simulation.resolveRound": {
+      "identity": "sha256:acd5ebb4745c63301e3679fc7edd3e5d204a3752ce9d656cf7b46680f98c9252",
+      "service": "simulation",
+      "method": "resolveRound",
+      "origin": {
+        "module": "src/core-domains/simulation/kits/simulation-kit/round.js",
+        "offset": 4465,
+        "dependencies": [
+          "src/core-domains/simulation/kits/simulation-kit/round.js"
+        ]
+      },
+      "reason": "no verified static function contract",
+      "executionOwner": "service"
+    },
+    "simulation.roundInputs": {
+      "identity": "sha256:52109041d50b0ea2fc8c5ebbb0c355e7b5bc395cbb7a71a8380142a583d25df1",
+      "service": "simulation",
+      "method": "roundInputs",
+      "origin": {
+        "module": "src/core-domains/simulation/kits/simulation-kit/round.js",
+        "offset": 239,
+        "dependencies": [
+          "src/core-domains/simulation/kits/simulation-kit/round.js",
+          "src/foundation/contract-fields.js"
+        ]
+      },
+      "reason": "no verified static function contract",
+      "executionOwner": "service"
+    },
+    "simulation.withinReach": {
+      "identity": "sha256:d324bfdc768dae2df38aef7a0e7934773a73ccca1ab9fcbd724597b7a3e6abc5",
+      "service": "simulation",
+      "method": "withinReach",
+      "origin": {
+        "module": "src/core-domains/simulation/kits/simulation-kit/round.js",
+        "offset": 4206,
+        "dependencies": [
+          "src/core-domains/simulation/kits/simulation-kit/round.js",
+          "src/foundation/contract-fields.js"
+        ]
+      },
+      "reason": "no verified static function contract",
+      "executionOwner": "service"
+    },
     "sky.compose": {
       "identity": "sha256:d4f21147f192cdbcc4107eee46bd628433ce4ae208a2f917e95f3f68ed5eb436",
       "service": "sky",
@@ -73497,7 +73997,7 @@
       "method": "getSubject",
       "origin": {
         "module": "src/core-domains/simulation/recovery/soft-respawn/kits/soft-respawn-kit/services.js",
-        "offset": 591,
+        "offset": 2894,
         "dependencies": [
           "src/core-domains/simulation/recovery/soft-respawn/kits/soft-respawn-kit/services.js"
         ]
@@ -73511,7 +74011,7 @@
       "method": "recover",
       "origin": {
         "module": "src/core-domains/simulation/recovery/soft-respawn/kits/soft-respawn-kit/services.js",
-        "offset": 127,
+        "offset": 2430,
         "dependencies": [
           "src/core-domains/simulation/recovery/soft-respawn/kits/soft-respawn-kit/services.js",
           "src/core-domains/simulation/recovery/soft-respawn/kits/soft-respawn-kit/contracts.js",
@@ -73520,6 +74020,23 @@
         ]
       },
       "reason": "state access",
+      "executionOwner": "service"
+    },
+    "softRespawn.spawnSubjects": {
+      "identity": "sha256:ecb873e33f6d2807a96b2f2b68b682862e3ed9fc87628247a8634ceb43e9e213",
+      "service": "softRespawn",
+      "method": "spawnSubjects",
+      "origin": {
+        "module": "src/core-domains/simulation/recovery/soft-respawn/kits/soft-respawn-kit/services.js",
+        "offset": 292,
+        "dependencies": [
+          "src/core-domains/simulation/recovery/soft-respawn/kits/soft-respawn-kit/services.js",
+          "src/core-domains/simulation/recovery/soft-respawn/kits/soft-respawn-kit/contracts.js",
+          "src/foundation/contract-fields.js",
+          "src/foundation/serializable-state.js"
+        ]
+      },
+      "reason": "no verified static function contract",
       "executionOwner": "service"
     },
     "spatial.descriptorRevision": {
@@ -78757,6 +79274,250 @@
       },
       "reason": "no verified static function contract",
       "executionOwner": "service"
+    },
+    "world.layout": {
+      "identity": "sha256:fbbc2fcd4f8a3982e22d12b5d44dde42fa06de86c48232751a5d5f379fb31b43",
+      "origin": {
+        "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+        "offset": 8738,
+        "dependencies": [
+          "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "src/foundation/lifecycle-contracts.js",
+          "src/foundation/contract-fields.js",
+          "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "src/foundation/seeded-random.js",
+          "src/foundation/serializable-state.js",
+          "src/foundation/sha256.js",
+          "src/foundation/stable-values.js"
+        ]
+      },
+      "reason": "no verified static function contract",
+      "executionOwner": "operation",
+      "decomposition": "mixed",
+      "calculations": [
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 8820,
+          "implementation": "sha256:269ea7f012b14545cfd2e8b194061a818c7c8258bd4404346e7483cc3aaccbf4",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 8868,
+          "implementation": "sha256:269ea7f012b14545cfd2e8b194061a818c7c8258bd4404346e7483cc3aaccbf4",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 1768,
+          "implementation": "sha256:e80a98cb69b7bf60e04751883c83204207e8158cbcd766dc69fffd94a1205da9",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 1828,
+          "implementation": "sha256:6e63df6899abeda2fb0029b585d884ab3db2c5f08e9f7680d2f137bf86e86dde",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 3079,
+          "implementation": "sha256:68febb7081e9bce664187ebe7bac9e0c4b772676a3f5eb760fa8c06670b2af7d",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 3445,
+          "implementation": "sha256:d079ed5878d44c2206b2d7e2cefeaf055a901e5cf0e8aa50680e14d700d79310",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 3512,
+          "implementation": "sha256:e2a2c6845dbb220584115209ca845a9f83c9645e83f991f892a4de54c223503e",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 3539,
+          "implementation": "sha256:e2a2c6845dbb220584115209ca845a9f83c9645e83f991f892a4de54c223503e",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 4045,
+          "implementation": "sha256:5df4812e3a7b7b61c53560f20070653259e26fd5afacab0fdd366fd4d65215b3",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 4168,
+          "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 4202,
+          "implementation": "sha256:976f613217d2e621291f51ddd817caab7eb769110162c87be2e7f28cd3a133dd",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 4643,
+          "implementation": "sha256:d928114d4e4ffae0642a65afb9fc98632c1b35089499cf62663e185a01f89c92",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 6305,
+          "implementation": "sha256:e699d04e7c79f56a74a83f4043ecb82f7c7ac5f0e676d01b6de8baeb9cec4218",
+          "operations": 4
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 6371,
+          "implementation": "sha256:cde30039b1128dec404ad416b5a7cb6ae2db34952bdb56337cb7cd62e40d2cc1",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 6389,
+          "implementation": "sha256:73ef55dd12966fb8950801af12fc7198aeb1f2608d1817a61f0bd3e704dc2bfe",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 7042,
+          "implementation": "sha256:473a9e0d63d731cccf75919be15d0618b8e68bddbd1fe269056e48d94484862f",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 7079,
+          "implementation": "sha256:473a9e0d63d731cccf75919be15d0618b8e68bddbd1fe269056e48d94484862f",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 8223,
+          "implementation": "sha256:2728a78c1b711ce9d8bfc7f0f0533b4edac857666e734b34bd76d6538ec0ae2d",
+          "operations": 5
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 8422,
+          "implementation": "sha256:80308eac3436ea640f896599cb38b688d960b11a3fd2a591bc1e8b5af32cfb14",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/world/generation/kits/procedural-generation-kit/layout.js",
+          "offset": 8536,
+          "implementation": "sha256:75e52eacc47a9390d89f5b41ebf9d1aa9867b97a5cf76b90525218c3d311dcbc",
+          "operations": 5
+        },
+        {
+          "module": "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "offset": 9365,
+          "implementation": "sha256:5a0986bc3fbcc9728bc20410148721a1797f9114d8d89c7a386385e60083b8cb",
+          "operations": 2
+        },
+        {
+          "module": "src/foundation/sha256.js",
+          "offset": 1382,
+          "implementation": "sha256:91c1105cb83f8d16d6773f75de5010944469dd9a83542d77c5c4df9fd0304828",
+          "operations": 2
+        },
+        {
+          "module": "src/foundation/sha256.js",
+          "offset": 1923,
+          "implementation": "sha256:132489eef394ce30617461ab1248205920005b9d1650ffb8c696b41499e984fc",
+          "operations": 2
+        },
+        {
+          "module": "src/foundation/sha256.js",
+          "offset": 2633,
+          "implementation": "sha256:7491da3be83f726b510eebb2c85b81a2dd32132a5305912098d86262d17491c0",
+          "operations": 4
+        },
+        {
+          "module": "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "offset": 7355,
+          "implementation": "sha256:e55d7178f26e51e766f55c62b3ce585571b612627e6a3d0cebf63b08bdbd036e",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "offset": 7935,
+          "implementation": "sha256:0cadf34df7af62815bc3983fff42ba81d7442546e1f3b18398156d76b0057d33",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "offset": 4246,
+          "implementation": "sha256:44d10645c79f9dd4dc0e392dbe350de77611f0ea2bdc3f03e891ad5dad4b2a64",
+          "operations": 4
+        },
+        {
+          "module": "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "offset": 4348,
+          "implementation": "sha256:44d10645c79f9dd4dc0e392dbe350de77611f0ea2bdc3f03e891ad5dad4b2a64",
+          "operations": 4
+        },
+        {
+          "module": "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "offset": 4422,
+          "implementation": "sha256:21f778d8bed222375040503fdb4df2488ddccb44028a4bfe291a9236ccd56da5",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "offset": 4457,
+          "implementation": "sha256:21f778d8bed222375040503fdb4df2488ddccb44028a4bfe291a9236ccd56da5",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "offset": 4662,
+          "implementation": "sha256:68febb7081e9bce664187ebe7bac9e0c4b772676a3f5eb760fa8c06670b2af7d",
+          "operations": 2
+        },
+        {
+          "module": "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "offset": 4844,
+          "implementation": "sha256:1732c37fbb31edb1ef69d156e6c254ecac6f83c04cc1c2a7ff9786237c959a1d",
+          "operations": 4
+        },
+        {
+          "module": "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "offset": 3810,
+          "implementation": "sha256:fd2212abbd826480f77b5629ad8e7654240cc81116b2dfa9cad5695c4e5f0699",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "offset": 5197,
+          "implementation": "sha256:4a8db03f99d19d8646dbc54e1c7563c4589b2969851319b958bb931d0e909f85",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "offset": 5271,
+          "implementation": "sha256:4c5bad5c3940210c782ab6bdc32805a72e0f8cdcd7b5d35b293f84fb85c6e058",
+          "operations": 6
+        },
+        {
+          "module": "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "offset": 5337,
+          "implementation": "sha256:ba5711123cc0b67ff0fd89f327f0cf75b207589167be749ae89fc56e161a0963",
+          "operations": 3
+        },
+        {
+          "module": "src/core-domains/world/terrain/kits/terrain-kit/contracts.js",
+          "offset": 5357,
+          "implementation": "sha256:ba5711123cc0b67ff0fd89f327f0cf75b207589167be749ae89fc56e161a0963",
+          "operations": 3
+        }
+      ]
     },
     "world.registerWorld": {
       "identity": "sha256:173d57580b319b3843d0c2cc492af5cc5175a3cf13d6e5a38e23f2c14eff09d1",

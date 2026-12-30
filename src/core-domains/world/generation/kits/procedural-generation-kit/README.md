@@ -10,7 +10,7 @@ This file is generated from the Core manifest and the restoration ledger. Do not
 
 ## Responsibility
 
-Generate deterministic generic regions, connectors, points, graphs, and walkability from complete normalized configuration.
+Generate deterministic regions, plots, vegetation sites, connected roads, shore access, and walkability from seeded configuration and terrain.
 
 ## Contract
 

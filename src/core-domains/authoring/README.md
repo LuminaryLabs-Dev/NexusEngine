@@ -4,7 +4,7 @@ Generated from the Domain manifest and docs/guide/domain-usage.json. Do not edit
 
 - Path: `n:authoring`
 - Status: `stable-candidate`
-- Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
+- Registry SHA-256: `282a6b2fc87185a80b7a0ef95ded85a69525336867d999dd8badf9a8f8f3921d`
 - Public entry: `nexusengine/domains/authoring`
 
 ## Try it
@@ -111,7 +111,7 @@ Own canonical headless creation, import, editing, validation, persistence and pu
 | `authoring-publishing-service-kit` | `nexusengine/domains/authoring/publishing` | Own publishing source operations. |
 | `authoring-sequence-service-kit` | `nexusengine/domains/authoring/sequence` | Own sequence source operations. |
 | `authoring-domain-composition-service-kit` | `nexusengine/domains/authoring/domain-composition` | Own domain-composition source operations. |
-| `authoring-assembly-service-kit` | `nexusengine/domains/authoring/assembly` | Own assembly source operations. |
+| `authoring-assembly-service-kit` | `nexusengine/domains/authoring/assembly` | Own assembly source operations, modular placement and footprint clearance. |
 | `authoring-animation-service-kit` | `nexusengine/domains/authoring/animation` | Own animation source operations. |
 | `authoring-skin-service-kit` | `nexusengine/domains/authoring/skin` | Own skin source operations. |
 | `authoring-rig-service-kit` | `nexusengine/domains/authoring/rig` | Own rig source operations. |

@@ -7,6 +7,7 @@ import { startServer } from '../../../../examples/graphics-language/server.mjs';
 const {server,url}=await startServer();
 const browser=await chromium.launch({headless:true, executablePath:process.env.NEXUS_CHROMIUM_EXECUTABLE || undefined});
 const page=await browser.newPage({viewport:{width:1024,height:850}});
+let reflectionProof;
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 try {
   await mkdir('build/graphics-evidence',{recursive:true});
@@ -235,6 +236,88 @@ try {
     assert.deepEqual(physical.texel,[64,128,255,255]);
     assert(physical.red[0]>physical.green[0] && physical.green[1]>physical.red[1]);
     assert(Math.abs(framing.pixel[0]-137)<=1 && framing.pixel[1]===0 && framing.pixel[2]===255);
+    // Both receivers use the same authored metal. Their off-axis emitters
+    // are visible in the mirrors but outside the camera rays to the centers.
+    const reflections=await scene.evaluate(async()=>{
+      const T=await import("three");
+      const {resolveScenePresentation}=await import("/kits/simulation/configured-scene-runtime-kit/presentation.js");
+      const {configureView,surfaceLibrary}=await import("/kits/simulation/configured-scene-runtime-kit/browser/presentation.js");
+      const {sceneRadiance}=await import("/kits/simulation/configured-scene-runtime-kit/browser/reflections.js");
+      const settings=resolveScenePresentation({lights:[{kind:"ambient",intensity:.1}],lighting:false,
+        quality:{adaptive:false,shadows:false,surfaceDetail:0,bloom:0,ambientOcclusion:0,pixelRatioLimit:1},
+        probe:{materialIds:["chrome"],resolution:64,influenceRadius:2,
+          qualityBudget:{updateIntervalFrames:1,maximumDynamicProbes:2,maximumUpdatesPerFrame:1}}});
+      const renderer=new T.WebGLRenderer({preserveDrawingBuffer:true});
+      renderer.setSize(128,64);
+      const world=new T.Scene(),camera=new T.PerspectiveCamera(2*Math.atan(.5)*180/Math.PI,2,.01,20);
+      camera.position.z=4;
+      const library=surfaceLibrary(settings),geometry=new T.PlaneGeometry(1,1);
+      function plate(name,position,material,data){
+        const m=library.surface({...data,doubleSided:true},{},false,material,name);
+        const object=new T.Mesh(geometry,m);
+        object.name=name;object.position.fromArray(position);world.add(object);
+        return m;
+      }
+      const mirror={baseColor:[1,1,1,1],metallic:1,roughness:.04};
+      const left=plate("left",[-2,0,0],"chrome",mirror);
+      const right=plate("right",[2,0,0],"chrome",mirror);
+      const lamp=plate("red",[-2.5,0,1],"lamp",{emissive:[1,0,0]});
+      plate("green",[2.5,0,1],"lamp",{emissive:[0,1,0]});
+      const excluded=plate("muted",[0,0,0],"chrome",{...mirror,environmentIntensity:0});
+      const view=configureView(renderer,world,settings),gl=renderer.getContext();
+      const read=x=>{
+        const pixel=new Uint8Array(4);
+        gl.readPixels(x,32,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+        return [...pixel];
+      };
+      try{
+        view.fit(new T.Vector3(),4);
+        view.draw(camera);
+        const initial=view.reflections.inspect();
+        view.draw(camera);view.draw(camera);
+        const cached=view.reflections.inspect(),pair=[read(32),read(96)];
+        const independent=!!left.envMap && !!right.envMap && left.envMap!==right.envMap && !excluded.envMap;
+        lamp.emissive.setRGB(0,0,1);view.draw(camera);
+        const edited=view.reflections.inspect(),changed=[read(32),read(96)];
+        const off=view.setReflections("off"),disabled=read(32);
+        const detached=!left.envMap&&!right.envMap;
+        view.setReflections("on");view.draw(camera);
+        const on=view.reflections.inspect(),resumed=read(32);
+        view.setReflections("off");
+        // Supply both pacing outcomes directly to the same provider, without
+        // depending on how quickly the test host's graphics device runs.
+        const pressure=sceneRadiance(renderer,world,settings);
+        pressure.update(false);
+        const reduced=pressure.inspect();
+        pressure.update(true);
+        const recovered=pressure.inspect();
+        pressure.dispose();
+        return {initial,cached,independent,pair,edited,changed,off,disabled,detached,on,resumed,
+          reduced,recovered,error:gl.getError()};
+      }finally{view.dispose();geometry.dispose();library.dispose();renderer.dispose();}
+    });
+    reflectionProof=reflections;
+    assert.equal(reflections.error,0);
+    assert.equal(reflections.initial.mode,"auto");
+    assert.equal(reflections.initial.captures,1);
+    assert.equal(reflections.initial.pending,1);
+    assert.equal(reflections.cached.captures,2);
+    assert.equal(reflections.cached.cached,2);
+    assert(reflections.independent);
+    const [red,green]=reflections.pair;
+    assert(red[0]>red[1]+40 && green[1]>green[0]+40,JSON.stringify(reflections.pair));
+    assert.equal(reflections.edited.captures,3);
+    assert.deepEqual(reflections.edited.assignments.map(a=>[a.anchor,a.captures]),[["left",2],["right",1]]);
+    assert.deepEqual(reflections.changed[1],green);
+    assert(reflections.changed[0][2]>red[2]+40);
+    assert(reflections.detached && !reflections.off.cached && !reflections.off.bytes);
+    assert(reflections.disabled[2]<reflections.changed[0][2]-40);
+    assert.equal(reflections.on.cached,2);
+    assert.deepEqual(reflections.resumed,reflections.changed[0]);
+    assert.equal(reflections.reduced.resolution,32);
+    assert.equal(reflections.recovered.resolution,64);
+    assert(reflections.reduced.bytes<reflections.recovered.bytes);
+    console.log("Independent local reflection pixels, cache, switches and scale",reflections);
     // A valid GL frame can still be black if a nonfinite reflection was
     // filtered into every roughness level. Check the terrain at a fixed tick.
     await scene.goto('http://127.0.0.1:'+host.address().port+'/examples/kit-integration/composition.html?file=VolcanicIsland&tick=17',{timeout:90000});
@@ -297,11 +380,15 @@ try {
         await new Promise(requestAnimationFrame);
       }
       const updated=view.lighting.inspect();
+      view.setReflections("off");view.setReflections("on");
+      const mode=view.reflections.inspect().mode;
       const tick=session.frame.tick;
       view.dispose();session.dispose();mount.remove();
-      return {initial,updated,tick,mismatched};
+      return {initial,updated,tick,mismatched,mode,sourceMode:source.playback.quality.reflections??null};
     });
     assert(lighting.mismatched);
+    assert.equal(lighting.mode,"on");
+    assert.equal(lighting.sourceMode,null);
     assert.equal(lighting.initial.bundled,9);
     assert.equal(lighting.initial.completed,0);
     assert.equal(lighting.updated.pending,0);
@@ -315,6 +402,6 @@ try {
     await scene.close();
     console.log('Scene context recovery passed, pixels changed by more than five levels:',changed);
   }finally{host.closeAllConnections();host.close();}
-  await writeFile('build/graphics-evidence/browser-result.json',JSON.stringify({url,viewport:{width:1024,height:850},outcome,surface,pacing,errors},null,2)+'\n');
+  await writeFile('build/graphics-evidence/browser-result.json',JSON.stringify({url,viewport:{width:1024,height:850},outcome,surface,pacing,errors,reflections:reflectionProof},null,2)+'\n');
   console.log('Browser visible handover, movement, material update, rejection, resize, keyboard and canvas replacement: passed');
 }finally{await browser.close();await new Promise(r=>server.close(r));}

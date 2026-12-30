@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.8`<br>
-Core registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38`<br>
-Guide content SHA-256: `0f90d4c994e73325abb9c9351b87efb866e13414d6f17e51fd0991665968e180`
+Core registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9`<br>
+Guide content SHA-256: `4e24c16e827c7388c1562e01ed17cc206b01865fc3da951096921d507db981a8`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -2160,13 +2160,61 @@ record completed trips. Keep the same input and retry semantics. Ask a
 new player to get the ferry home unaided. Watch where the player looks
 after a miss before changing timing, feedback or difficulty.
 
+## Host a shared sequence
+
+Open `examples/portable/sequences/Play.nexus` to follow one tick from
+input to a shared result. Its six imports handle spawning, inventory,
+objectives, checkpoints, doors and deadlines. Change the input bindings,
+speed, timing or item order independently. Supply a navigation graph and
+matching node IDs for the spawn, items and exit.
+
+From the checkout root, a local Node application can host the sequence.
+
+```js
+import { createServer } from "node:http";
+import { resolve } from "node:path";
+import { createEngine } from "nexusengine";
+import { createMultiplayerHost } from "nexusengine/kits/network/http/server";
+
+const source = resolve("examples/portable/sequences/Play.nexus");
+const session = await createEngine().open(source, { mount: false, inputs: { commands: [] } });
+const host = createMultiplayerHost({ sequence: session.prepared, maxPeers: 2 });
+const server = createServer((req, res) => {
+  if (!host.handle(req, res)) res.writeHead(404).end();
+});
+server.listen(4189, "127.0.0.1");
+process.once("SIGINT", () => {
+  host.close();
+  server.close();
+  session.dispose();
+});
+```
+
+Serve your application from the same origin. Import `connectMultiplayer` from
+`nexusengine/kits/network/http/client` in the browser. Supply an
+`onSnapshot(frame, peerId)` callback and read `frame.state.players[peerId]`.
+After connection, send `client.send({ type: "go", node: "post" })` and
+`client.send({ type: "act" })` on arrival. Close the client when leaving.
+The host assigns identities and advances time. Positions come from the
+navigation graph. Peer messages cannot set another player's position.
+
+Use `examples/portable/District.nexus` for seeded roads, planting, buildings
+and navigation. Inspect its placements and rejected slots. Set
+`"edits": {"lot-1-1": {"moduleId": "warehouse"}}` to change a single lot.
+`examples/portable/Crew.nexus` supplies reusable scene pieces.
+
+Set `playback.quality.reflections` to `"auto"`, `"on"` or `"off"` in a
+configured scene. Auto adjusts local capture detail under frame pressure.
+On keeps the configured detail. Off releases local captures and leaves
+direct lights intact.
+
 ---
 
 <a id="domain-index"></a>
 
 # Domain Index
 
-Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38`
+Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -2411,7 +2459,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 - `n:world:navigation:pathfinding`: Own deterministic path requests, A* resolution, results, and graph adapters.
 - `n:world:navigation:route-field`: Own generic route marker and corridor descriptors plus deterministic proximity queries.
 - `n:world:navigation:landmark-guidance`: Own reusable landmark discovery, reach, completion, priority, and proximity state.
-- `n:world:generation`: Own deterministic generic region, connector, point, graph, and walkability generation.
+- `n:world:generation`: Own seeded regions, terrain-aware placement sites, corridors, connected graphs, and walkability generation.
 - `n:world:terrain`: Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence.
 - `n:world:water-surface`: Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries.
 - `n:xr`: Own portable XR session transitions and frame timing. Normalize tracked player state and device samples for optional immersive and flat applications.
@@ -2426,7 +2474,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 
 # Core Dependency Table
 
-Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38`
+Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -2690,7 +2738,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38`
+Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9`
 
 ## Domains
 
@@ -2939,7 +2987,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 | `n:world:navigation:pathfinding` | `n:world:navigation` | Own deterministic path requests, A* resolution, results, and graph adapters. | stable-candidate |
 | `n:world:navigation:route-field` | `n:world:navigation` | Own generic route marker and corridor descriptors plus deterministic proximity queries. | stable-candidate |
 | `n:world:navigation:landmark-guidance` | `n:world:navigation` | Own reusable landmark discovery, reach, completion, priority, and proximity state. | stable-candidate |
-| `n:world:generation` | `n:world` | Own deterministic generic region, connector, point, graph, and walkability generation. | stable-candidate |
+| `n:world:generation` | `n:world` | Own seeded regions, terrain-aware placement sites, corridors, connected graphs, and walkability generation. | stable-candidate |
 | `n:world:terrain` | `n:world` | Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence. | stable-candidate |
 | `n:world:water-surface` | `n:world` | Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries. | stable-candidate |
 | `n:xr` | - | Own portable XR session transitions and frame timing. Normalize tracked player state and device samples for optional immersive and flat applications. | stable-candidate |
@@ -2994,7 +3042,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 | `authoring-publishing-service-kit` | `n:authoring:publishing` | `nexusengine/domains/authoring/publishing` | Own publishing source operations. |
 | `authoring-sequence-service-kit` | `n:authoring:sequence` | `nexusengine/domains/authoring/sequence` | Own sequence source operations. |
 | `authoring-domain-composition-service-kit` | `n:authoring:domain-composition` | `nexusengine/domains/authoring/domain-composition` | Own domain-composition source operations. |
-| `authoring-assembly-service-kit` | `n:authoring:assembly` | `nexusengine/domains/authoring/assembly` | Own assembly source operations. |
+| `authoring-assembly-service-kit` | `n:authoring:assembly` | `nexusengine/domains/authoring/assembly` | Own assembly source operations, modular placement and footprint clearance. |
 | `authoring-animation-service-kit` | `n:authoring:animation` | `nexusengine/domains/authoring/animation` | Own animation source operations. |
 | `authoring-skin-service-kit` | `n:authoring:skin` | `nexusengine/domains/authoring/skin` | Own skin source operations. |
 | `authoring-rig-service-kit` | `n:authoring:rig` | `nexusengine/domains/authoring/rig` | Own rig source operations. |
@@ -3596,7 +3644,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 | `pathfinding-kit` | `n:world:navigation:pathfinding` | `nexusengine/domains/world/navigation/pathfinding` | Resolve deterministic A* path requests over portable grid and navigation graph adapters. |
 | `route-field-kit` | `n:world:navigation:route-field` | `nexusengine/domains/world/navigation/route-field` | Manage reusable route marker and corridor descriptors plus pure proximity queries. |
 | `landmark-guidance-kit` | `n:world:navigation:landmark-guidance` | `nexusengine/domains/world/navigation/landmark-guidance` | Manage deterministic landmark discovery, reach, completion, priority, and proximity state. |
-| `procedural-generation-kit` | `n:world:generation` | `nexusengine/domains/world/generation` | Generate deterministic generic regions, connectors, points, graphs, and walkability from complete normalized configuration. |
+| `procedural-generation-kit` | `n:world:generation` | `nexusengine/domains/world/generation` | Generate deterministic regions, plots, vegetation sites, connected roads, shore access, and walkability from seeded configuration and terrain. |
 | `terrain-kit` | `n:world:terrain` | `nexusengine/domains/world/terrain` | Evaluate deterministic terrain layers and manage portable sampled terrain cells without rendering ownership. |
 | `water-surface-kit` | `n:world:water-surface` | `nexusengine/domains/world/water-surface` | Manage renderer-neutral water zones, currents, drag, wave phase, hazards, and pure queries. |
 | `xr-rig-kit` | `n:xr:rig` | `nexusengine/domains/xr/rig` | Track poses and movement, and deliver normalized input to Interaction. |
@@ -3612,13 +3660,13 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38`
+Registry SHA-256: `6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9`
 
-- Source modules: 2189
+- Source modules: 2195
 - Manifest-proven public atoms: 651
-- Manifest-owned internal modules: 1424
+- Manifest-owned internal modules: 1427
 - Root contract modules: 34
-- Optional provider modules: 80
+- Optional provider modules: 83
 - Unreviewed modules: 0
 - Violations: 0
 
@@ -3656,6 +3704,8 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 | `kits/development/ide-kit/language.js` | `n:authoring:code` | optional-provider-kit | NexusEngine optional IDE host |
 | `kits/development/ide-kit/protocol.js` | `n:authoring:code` | optional-provider-kit | NexusEngine optional IDE host |
 | `kits/development/ide-kit/server.mjs` | `n:authoring:code` | optional-provider-kit | NexusEngine optional IDE host |
+| `kits/network/http/client.js` | `n:network:transport` | optional-provider-kit | NexusEngine optional HTTP multiplayer transport |
+| `kits/network/http/server.mjs` | `n:network:transport` | optional-provider-kit | NexusEngine optional HTTP multiplayer transport |
 | `kits/render/graphics-language-kit/contracts.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/frame-ownership.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
 | `kits/render/graphics-language-kit/frame-pacing.js` | `n:render` | optional-provider-kit | NexusEngine optional Graphics Language Kit |
@@ -3682,6 +3732,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 | `kits/simulation/configured-scene-runtime-kit/browser/particle-compute.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/player.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/presentation.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
+| `kits/simulation/configured-scene-runtime-kit/browser/reflections.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/scene.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/terrain.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
 | `kits/simulation/configured-scene-runtime-kit/browser/view.js` | `n:simulation` | optional-provider-kit | NexusEngine optional Configured scene runtime Kit |
@@ -3776,6 +3827,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 | `src/core-domains/authoring/assembly/inspection.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/index.js` | `n:authoring` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/authoring/assembly/kits/authoring-assembly-service-kit/kit.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/authoring/assembly/placement.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/assembly/scatter.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/assembly/services.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/authoring/assembly/subdomain.manifest.js` | `n:authoring` | manifest-owned-internal | NexusEngine Core |
@@ -5536,6 +5588,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 | `src/core-domains/simulation/kits/simulation-kit/pressure.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/kits/simulation-kit/resolution.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/kits/simulation-kit/resources.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/simulation/kits/simulation-kit/round.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/kits/simulation-kit/services.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/kits/simulation-kit/timers.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/simulation/motion/articulated-motion-domain/contracts.js` | `n:simulation` | manifest-owned-internal | NexusEngine Core |
@@ -5668,6 +5721,7 @@ Registry SHA-256: `7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50
 | `src/core-domains/world/generation/kits/procedural-generation-kit/contracts.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/generation/kits/procedural-generation-kit/index.js` | `n:world` | manifest-proven-public-atom | NexusEngine Core |
 | `src/core-domains/world/generation/kits/procedural-generation-kit/kit.manifest.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
+| `src/core-domains/world/generation/kits/procedural-generation-kit/layout.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/generation/kits/procedural-generation-kit/services.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/generation/kits/procedural-generation-kit/state.js` | `n:world` | manifest-owned-internal | NexusEngine Core |
 | `src/core-domains/world/generation/subdomain.manifest.js` | `n:world` | manifest-owned-internal | NexusEngine Core |

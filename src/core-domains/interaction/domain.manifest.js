@@ -20,7 +20,10 @@ export const interactionDomainManifest = defineCoreDomainManifest(manifestShell(
   "assistance-target-kit": { methods: { advance: ["command?"], attach: ["command"], complete: ["command"], nearest: ["point"], stabilize: ["command"] } },
   "environmental-affordance-kit": { methods: { activate: ["command?"], nearby: ["point", "radius"] } },
   "input-contract-kit": { methods: { getDescriptors: ["type"], removeDescriptor: ["type", "id"], setDescriptor: ["type", "id", "descriptorValue?"] } },
-  "interaction-kit": { methods: { routeContacts: ["transitions"], stepInteractor: ["request"], stepInteractors: ["request"] } },
+  "interaction-kit": { methods: {
+    resolveCommands: { record: { commands: "array", bindings: "object" }, returns: "array" },
+    routeContacts: ["transitions"], stepInteractor: ["request"], stepInteractors: ["request"]
+  } },
   "occupant-request-adapter-kit": { methods: { apply: ["command?"] } },
   "request-economy-adapter-kit": { methods: { apply: ["command?"] } },
   "request-fulfillment-kit": { methods: { advance: ["command?"], complete: ["command?"], create: ["command?"], nearestOpen: ["point", "radius"] } },

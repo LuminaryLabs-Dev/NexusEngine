@@ -85,6 +85,7 @@ export function createView(container, onSelect = () => {}, settings={}) {
  let tick=0;
  function render(){view.draw(camera,tick);frame=requestAnimationFrame(render);}render();
  return {load,objects:group.children,camera,effects,lighting:view.hybrid,setLightingTick(value){tick=value;},
+ reflections:view.reflections,setReflections:view.setReflections,
  play(){for(const o of group.children)if(!o.userData.meshId)o.material.visible=false;},
     environment(ocean = false) {
       const color=rgb(settings.backgroundColor??(ocean?"#9dc5e0":appearance.background));

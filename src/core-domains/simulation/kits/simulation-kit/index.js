@@ -1,4 +1,5 @@
 import { createDomainKit } from "../../../domain-kit.js";
+import { roundOperations, roundInputs, countdown, markCheckpoints, withinReach, resolveRound } from "./round.js";
 import { createSimulationResolutionExtension } from "./resolution.js";
 import {
   createActionWindowService,
@@ -45,6 +46,7 @@ export function createSimulationKit(config = {}) {
   return createDomainKit({
     ...config,
     manifestId: "simulation-state-kit",
+    operations: [...roundOperations, ...(config.operations ?? [])],
     id: config.id ?? "simulation-state-kit",
     domain: "simulation",
     domainPath: config.domainPath ?? "n:simulation",
@@ -93,6 +95,7 @@ export function createSimulationKit(config = {}) {
       }
 
       const api = {
+        roundInputs, countdown, markCheckpoints, withinReach, resolveRound,
         ...customApi,
         ...resolutionApi,
         resources,

@@ -128,3 +128,26 @@ export function validateMotionFrameDescriptor(value) {
   if (!value?.tickId) issues.push("tickId is required");
   return { valid: issues.length === 0, issues };
 }
+
+// Advance at most one edge per tick. Return a new cursor and movement command
+// so the owner can apply its existing collision or recovery policy.
+export function advanceRoutes({ routes, players, points, speed, dt, commands }) {
+  if (!Number.isFinite(dt) || dt < 0) throw RangeError("Expected a nonnegative dt");
+  if (!Number.isFinite(speed) || speed < 0) throw RangeError("Expected a nonnegative speed");
+  const next = clone(routes), moves = clone(commands);
+  const travel = speed * dt;
+  for (const [peerId, walk] of Object.entries(next)) {
+    if (!Object.hasOwn(players, peerId) || !walk.route.length || !travel) continue;
+    const start = players[peerId].position;
+    const goal = points[walk.route[0]];
+    if (!Array.isArray(goal)) throw TypeError("Missing route point " + walk.route[0]);
+    const delta = goal.map((v, i) => v - start[i]);
+    const distance = Math.hypot(...delta);
+    if (!Number.isFinite(distance)) throw TypeError("Invalid route position");
+    walk.yaw = Math.atan2(delta[0], delta[2]);
+    const position = distance <= travel ? goal.slice() : start.map((v, i) => v + delta[i] * travel / distance);
+    if (distance <= travel) walk.at = walk.route.shift();
+    moves.push({ type: "move", peerId, position });
+  }
+  return { routes: next, commands: moves };
+}

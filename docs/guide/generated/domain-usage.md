@@ -352,7 +352,7 @@ Inspection does not install the Kit or exercise a device. For a runnable example
 | [`n:world:navigation:pathfinding`](../../../src/core-domains/world/navigation/pathfinding/README.md) | Own deterministic path requests, A* resolution, results, and graph adapters. |
 | [`n:world:navigation:route-field`](../../../src/core-domains/world/navigation/route-field/README.md) | Own generic route marker and corridor descriptors plus deterministic proximity queries. |
 | [`n:world:navigation:landmark-guidance`](../../../src/core-domains/world/navigation/landmark-guidance/README.md) | Own reusable landmark discovery, reach, completion, priority, and proximity state. |
-| [`n:world:generation`](../../../src/core-domains/world/generation/README.md) | Own deterministic generic region, connector, point, graph, and walkability generation. |
+| [`n:world:generation`](../../../src/core-domains/world/generation/README.md) | Own seeded regions, terrain-aware placement sites, corridors, connected graphs, and walkability generation. |
 | [`n:world:terrain`](../../../src/core-domains/world/terrain/README.md) | Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence. |
 | [`n:world:water-surface`](../../../src/core-domains/world/water-surface/README.md) | Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries. |
 

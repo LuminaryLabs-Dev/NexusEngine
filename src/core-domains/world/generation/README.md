@@ -1,7 +1,7 @@
 <!-- Generated domain guide. Edit the manifest or docs/guide/domain-usage.json. -->
 # World Generation · `n:world:generation`
 
-Own deterministic generic region, connector, point, graph, and walkability generation.
+Own seeded regions, terrain-aware placement sites, corridors, connected graphs, and walkability generation.
 
 [World exercise](../README.md#try-it)   ·   [All domains](../../../../docs/guide/generated/domain-usage.md)
 

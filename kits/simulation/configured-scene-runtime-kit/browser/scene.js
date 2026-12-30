@@ -216,7 +216,9 @@ function releaseResources(){
 const canvas=renderer.domElement;
 canvas.addEventListener("webglcontextlost",releaseResources);
 canvas.addEventListener("webglcontextrestored",draw);
-return {draw,pick,canvas,lighting:viewSettings.hybrid,dispose(){
+return {draw,pick,canvas,lighting:viewSettings.hybrid,
+  project(position){return new T.Vector3().fromArray(position).project(camera).toArray();},
+  reflections:viewSettings.reflections,setReflections:viewSettings.setReflections,dispose(){
   observer?.disconnect();
   removeEventListener("resize",resize);
   canvas.removeEventListener("webglcontextlost",releaseResources);

@@ -9,6 +9,13 @@ export function createSoftRespawnKit(config = {}) {
   return createDomainKit({
     ...config,
     manifestId: "soft-respawn-kit",
+    operations: [{
+      id: "softRespawn.spawnSubjects", version: "1", revision: "1", pure: true,
+      service: "softRespawn", method: "spawnSubjects",
+      inputs: { players: "object", commands: "array", points: "object", spawn: "string", reset: "boolean" },
+      outputs: { players: "object", actions: "array", engaged: "boolean" },
+      execute: (input, run) => run.engine.n.softRespawn.spawnSubjects(input)
+    }, ...(config.operations ?? [])],
     id: config.id ?? "soft-respawn-kit",
     domain: "soft-respawn",
     domainPath: "n:simulation:recovery:soft-respawn",

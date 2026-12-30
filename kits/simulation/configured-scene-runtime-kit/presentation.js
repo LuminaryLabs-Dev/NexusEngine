@@ -12,7 +12,11 @@ export function resolveScenePresentation(settings={},quality=resolveRenderProfil
   const source=settings.probe??{};
   if(source!==false && (!source || typeof source!=="object" || Array.isArray(source)))
     throw TypeError("Expected probe settings or false");
-  const probe=source===false || !quality.probeStrength ? null : createReflectionDescriptor({
+  // Retain the authored switches when a viewer starts in off mode. The
+  // live quality choice belongs to the viewer, never to simulation state.
+  const reflectionOverrides={probeStrength:settings.quality?.probeStrength,
+    screenSpaceReflections:settings.quality?.screenSpaceReflections};
+  const probe=source===false || [false,0].includes(reflectionOverrides.probeStrength) ? null : createReflectionDescriptor({
     kind:"local-probe",resolution:64,...source,
     qualityBudget:{updateIntervalFrames:24,...source.qualityBudget}
   });
@@ -22,7 +26,7 @@ export function resolveScenePresentation(settings={},quality=resolveRenderProfil
   const lights=describeSceneLights(settings.lights,weather);
   const rigs=lighting.keyframes.map(f=>matchingLights(lights,describeSceneLights(f.lights??settings.lights,{...weather,...f.weather})));
   return {
-    lighting,rigs,quality, probe, camera:describeSceneCamera(settings), lights,
+    lighting,rigs,quality,probe,reflectionOverrides,camera:describeSceneCamera(settings), lights,
     material:normalizeAuthoringMaterial(settings.material??{}), fog,
     background:quality.background, exposure:quality.exposure, textures:settings.textures??{}
   };

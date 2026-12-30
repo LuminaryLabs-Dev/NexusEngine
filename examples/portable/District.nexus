@@ -1,0 +1,771 @@
+{
+  "id": "District",
+  "version": "1",
+  "inputs": {
+    "seed": "integer",
+    "layout": "object",
+    "edits": "object",
+    "facade": "object",
+    "tile": "object",
+    "canopy": "object",
+    "paving": "object",
+    "window": "object"
+  },
+  "defaults": {
+    "seed": 23,
+    "layout": {"columns": 4, "rows": 3, "spacing": 5, "width": 1.6, "shore": true},
+    "edits": {},
+    "facade": {"baseColor": [0.93011, 0.73791, 0.47353, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0},
+    "tile": {"baseColor": [0.62396, 0.06125, 0.02519, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0},
+    "canopy": {"baseColor": [0.02956, 0.29614, 0.18116, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0},
+    "paving": {"baseColor": [0.85499, 0.64448, 0.33716, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0},
+    "window": {"baseColor": [0.00913, 0.06663, 0.11697, 1], "roughness": 0.22, "metallic": 0.36}
+  },
+  "steps": [
+    {"id": "unit", "use": "geometry.primitive", "bind": {"parameters": {"value": {"type": "box", "size": 1}}}},
+    {
+      "id": "post",
+      "use": "geometry.primitive",
+      "bind": {"parameters": {"value": {"type": "cylinder", "height": 1, "radius": 0.5, "segments": 12}}}
+    },
+    {
+      "id": "taper",
+      "use": "geometry.primitive",
+      "bind": {"parameters": {"value": {"type": "cylinder", "height": 1, "radius": 0.5, "topRadius": 0.395, "segments": 12}}}
+    },
+    {
+      "id": "tip",
+      "use": "geometry.primitive",
+      "bind": {"parameters": {"value": {"type": "cone", "height": 1, "radius": 0.5, "segments": 8}}}
+    },
+    {
+      "id": "stone",
+      "use": "geometry.primitive",
+      "bind": {"parameters": {"value": {"type": "sphere", "radius": 0.5, "segments": 8, "rings": 5}}}
+    },
+    {
+      "id": "ball",
+      "use": "geometry.primitive",
+      "bind": {"parameters": {"value": {"type": "sphere", "radius": 0.5, "segments": 22, "rings": 14}}}
+    },
+    {
+      "id": "ring",
+      "use": "geometry.primitive",
+      "bind": {"parameters": {"value": {"type": "torus", "radius": 0.5, "minorRadius": 0.042, "segments": 28, "rings": 6}}}
+    },
+    {
+      "id": "ridge",
+      "use": "geometry.primitive",
+      "bind": {
+        "parameters": {
+          "value": {
+            "type": "loft",
+            "sections": [[[-0.5, 0, -0.5], [0.5, 0, -0.5], [0, 1, -0.5]], [[-0.5, 0, 0.5], [0.5, 0, 0.5], [0, 1, 0.5]]]
+          }
+        }
+      }
+    },
+    {"id": "facade", "use": "material.describe", "bind": {"parameters": "input.facade"}},
+    {"id": "tile", "use": "material.describe", "bind": {"parameters": "input.tile"}},
+    {"id": "canopy", "use": "material.describe", "bind": {"parameters": "input.canopy"}},
+    {"id": "paving", "use": "material.describe", "bind": {"parameters": "input.paving"}},
+    {"id": "window", "use": "material.describe", "bind": {"parameters": "input.window"}},
+    {
+      "id": "trim",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {"value": {"baseColor": [1.0, 0.88792, 0.65837, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0}}
+      }
+    },
+    {
+      "id": "slate",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {"value": {"baseColor": [0.01521, 0.05781, 0.09306, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0}}
+      }
+    },
+    {
+      "id": "dark",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {"value": {"baseColor": [0.00857, 0.02217, 0.03689, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0}}
+      }
+    },
+    {
+      "id": "beam",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {"value": {"baseColor": [0.22697, 0.05613, 0.02519, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0}}
+      }
+    },
+    {
+      "id": "oak",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {"value": {"baseColor": [0.45641, 0.18116, 0.07421, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0}}
+      }
+    },
+    {
+      "id": "cedar",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {"value": {"baseColor": [0.65141, 0.33245, 0.10946, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0}}
+      }
+    },
+    {
+      "id": "sand",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {"value": {"baseColor": [0.98225, 0.78354, 0.43415, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0}}
+      }
+    },
+    {
+      "id": "spruce",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {"value": {"baseColor": [0.00913, 0.10702, 0.08228, 1], "roughness": 0.79, "metallic": 0, "environmentIntensity": 0}}
+      }
+    },
+    {
+      "id": "copper",
+      "use": "material.describe",
+      "bind": {"parameters": {"value": {"baseColor": [0.67954, 0.26636, 0.03955, 1], "roughness": 0.29, "metallic": 0.68}}}
+    },
+    {
+      "id": "iron",
+      "use": "material.describe",
+      "bind": {"parameters": {"value": {"baseColor": [0.00972, 0.0356, 0.05781, 1], "roughness": 0.39, "metallic": 0.36}}}
+    },
+    {
+      "id": "lit",
+      "use": "material.describe",
+      "bind": {
+        "parameters": {"value": {"baseColor": [1.0, 0.65837, 0.12214, 1], "roughness": 0.52, "metallic": 0, "emissive": [1.0, 0.37124, 0.04374]}}
+      }
+    },
+    {
+      "id": "crossroads",
+      "use": "scene.compose",
+      "bind": {
+        "nodes": {
+          "value": [
+            {
+              "id": "cap",
+              "name": "cap",
+              "transform": {"translation": [0, -0.05, 0], "scale": [1, 0.1, 1]},
+              "meshId": "unit",
+              "materials": ["paving"]
+            },
+            {
+              "id": "medallion",
+              "name": "medallion",
+              "transform": {"translation": [0, 0.008, 0], "scale": [0.39, 0.012, 0.39]},
+              "meshId": "post",
+              "materials": ["sand"]
+            }
+          ]
+        },
+        "materials": {"fields": {"paving": "paving.material", "sand": "sand.material"}},
+        "meshes": {"fields": {"post": "post.mesh", "unit": "unit.mesh"}}
+      }
+    },
+    {
+      "id": "avenue",
+      "use": "scene.compose",
+      "bind": {
+        "nodes": {
+          "value": [
+            {
+              "id": "pavers",
+              "name": "pavers",
+              "transform": {"translation": [0, -0.052, 0], "scale": [1, 0.104, 1]},
+              "meshId": "unit",
+              "materials": ["paving"]
+            },
+            {
+              "id": "edge0",
+              "name": "edge0",
+              "transform": {"translation": [-0.461, 0.01, 0], "scale": [0.078, 0.029, 1]},
+              "meshId": "unit",
+              "materials": ["sand"]
+            },
+            {
+              "id": "edge1",
+              "name": "edge1",
+              "transform": {"translation": [0.461, 0.01, 0], "scale": [0.078, 0.029, 1]},
+              "meshId": "unit",
+              "materials": ["sand"]
+            }
+          ]
+        },
+        "materials": {"fields": {"paving": "paving.material", "sand": "sand.material"}},
+        "meshes": {"fields": {"unit": "unit.mesh"}}
+      }
+    },
+    {
+      "id": "timberDock",
+      "use": "scene.compose",
+      "bind": {
+        "nodes": {
+          "value": [
+            {
+              "id": "deck",
+              "name": "deck",
+              "transform": {"translation": [0, -0.085, 0], "scale": [1, 0.17, 1]},
+              "meshId": "unit",
+              "materials": ["cedar"]
+            },
+            {
+              "id": "plank0",
+              "name": "plank0",
+              "transform": {"translation": [0, 0.004, -0.375], "scale": [1, 0.009, 0.012]},
+              "meshId": "unit",
+              "materials": ["oak"]
+            },
+            {
+              "id": "plank1",
+              "name": "plank1",
+              "transform": {"translation": [0, 0.004, -0.25], "scale": [1, 0.009, 0.012]},
+              "meshId": "unit",
+              "materials": ["oak"]
+            },
+            {
+              "id": "plank2",
+              "name": "plank2",
+              "transform": {"translation": [0, 0.004, -0.125], "scale": [1, 0.009, 0.012]},
+              "meshId": "unit",
+              "materials": ["oak"]
+            },
+            {
+              "id": "plank3",
+              "name": "plank3",
+              "transform": {"translation": [0, 0.004, 0.0], "scale": [1, 0.009, 0.012]},
+              "meshId": "unit",
+              "materials": ["oak"]
+            },
+            {
+              "id": "plank4",
+              "name": "plank4",
+              "transform": {"translation": [0, 0.004, 0.125], "scale": [1, 0.009, 0.012]},
+              "meshId": "unit",
+              "materials": ["oak"]
+            },
+            {
+              "id": "plank5",
+              "name": "plank5",
+              "transform": {"translation": [0, 0.004, 0.25], "scale": [1, 0.009, 0.012]},
+              "meshId": "unit",
+              "materials": ["oak"]
+            },
+            {
+              "id": "plank6",
+              "name": "plank6",
+              "transform": {"translation": [0, 0.004, 0.375], "scale": [1, 0.009, 0.012]},
+              "meshId": "unit",
+              "materials": ["oak"]
+            },
+            {
+              "id": "bollard00",
+              "name": "bollard00",
+              "transform": {"translation": [-0.432, -0.21, -0.4], "scale": [0.125, 1.14, 0.09]},
+              "meshId": "post",
+              "materials": ["beam"]
+            },
+            {
+              "id": "cap00",
+              "name": "cap00",
+              "transform": {"translation": [-0.432, 0.34, -0.4], "scale": [0.13, 0.1, 0.092]},
+              "meshId": "post",
+              "materials": ["copper"]
+            },
+            {
+              "id": "bollard01",
+              "name": "bollard01",
+              "transform": {"translation": [-0.432, -0.21, 0.4], "scale": [0.125, 1.14, 0.09]},
+              "meshId": "post",
+              "materials": ["beam"]
+            },
+            {
+              "id": "cap01",
+              "name": "cap01",
+              "transform": {"translation": [-0.432, 0.34, 0.4], "scale": [0.13, 0.1, 0.092]},
+              "meshId": "post",
+              "materials": ["copper"]
+            },
+            {
+              "id": "bollard10",
+              "name": "bollard10",
+              "transform": {"translation": [0.432, -0.21, -0.4], "scale": [0.125, 1.14, 0.09]},
+              "meshId": "post",
+              "materials": ["beam"]
+            },
+            {
+              "id": "cap10",
+              "name": "cap10",
+              "transform": {"translation": [0.432, 0.34, -0.4], "scale": [0.13, 0.1, 0.092]},
+              "meshId": "post",
+              "materials": ["copper"]
+            },
+            {
+              "id": "bollard11",
+              "name": "bollard11",
+              "transform": {"translation": [0.432, -0.21, 0.4], "scale": [0.125, 1.14, 0.09]},
+              "meshId": "post",
+              "materials": ["beam"]
+            },
+            {
+              "id": "cap11",
+              "name": "cap11",
+              "transform": {"translation": [0.432, 0.34, 0.4], "scale": [0.13, 0.1, 0.092]},
+              "meshId": "post",
+              "materials": ["copper"]
+            }
+          ]
+        },
+        "materials": {"fields": {"beam": "beam.material", "cedar": "cedar.material", "copper": "copper.material", "oak": "oak.material"}},
+        "meshes": {"fields": {"post": "post.mesh", "unit": "unit.mesh"}}
+      }
+    },
+    {
+      "id": "warehouse",
+      "use": "scene.compose",
+      "bind": {
+        "nodes": {
+          "value": [
+            {
+              "id": "floor",
+              "name": "floor",
+              "transform": {"translation": [0, 0.13, 0], "scale": [2.5, 0.26, 2.18]},
+              "meshId": "unit",
+              "materials": ["slate"]
+            },
+            {
+              "id": "walls",
+              "name": "walls",
+              "transform": {"translation": [0, 0.88, 0], "scale": [2.36, 1.48, 2.1]},
+              "meshId": "unit",
+              "materials": ["facade"]
+            },
+            {
+              "id": "gable",
+              "name": "gable",
+              "transform": {"translation": [0, 1.61, 0], "scale": [2.35, 0.8, 2.1]},
+              "meshId": "ridge",
+              "materials": ["facade"]
+            },
+            {
+              "id": "flue",
+              "name": "flue",
+              "transform": {"translation": [0.58, 2, -0.56], "scale": [0.34, 1.04, 0.36]},
+              "meshId": "unit",
+              "materials": ["slate"]
+            },
+            {
+              "id": "rim",
+              "name": "rim",
+              "transform": {"translation": [0.58, 2.53, -0.56], "scale": [0.42, 0.13, 0.42]},
+              "meshId": "unit",
+              "materials": ["trim"]
+            },
+            {
+              "id": "eave0",
+              "name": "eave0",
+              "transform": {"translation": [-0.66, 2.025, 0], "scale": [1.61, 0.16, 2.47], "rotation": [0, 0, 0.2923717, 0.9563048]},
+              "meshId": "unit",
+              "materials": ["tile"]
+            },
+            {
+              "id": "rail0",
+              "name": "rail0",
+              "transform": {"translation": [-1.17, 0.87, 1.034], "scale": [0.12, 1.5, 0.13]},
+              "meshId": "unit",
+              "materials": ["beam"]
+            },
+            {
+              "id": "port00",
+              "name": "port00",
+              "transform": {"translation": [-1.181, 0.97, -0.53], "scale": [0.05, 0.57, 0.48]},
+              "meshId": "unit",
+              "materials": ["window"]
+            },
+            {
+              "id": "port01",
+              "name": "port01",
+              "transform": {"translation": [-1.181, 0.97, 0.35], "scale": [0.05, 0.57, 0.48]},
+              "meshId": "unit",
+              "materials": ["window"]
+            },
+            {
+              "id": "post0",
+              "name": "post0",
+              "transform": {"translation": [-0.58, 0.68, 1.09], "scale": [0.105, 1.31, 0.11]},
+              "meshId": "unit",
+              "materials": ["trim"]
+            },
+            {
+              "id": "eave1",
+              "name": "eave1",
+              "transform": {"translation": [0.66, 2.025, 0], "scale": [1.61, 0.16, 2.47], "rotation": [0, 0, -0.2923717, 0.9563048]},
+              "meshId": "unit",
+              "materials": ["tile"]
+            },
+            {
+              "id": "rail1",
+              "name": "rail1",
+              "transform": {"translation": [1.17, 0.87, 1.034], "scale": [0.12, 1.5, 0.13]},
+              "meshId": "unit",
+              "materials": ["beam"]
+            },
+            {
+              "id": "port10",
+              "name": "port10",
+              "transform": {"translation": [1.181, 0.97, -0.53], "scale": [0.05, 0.57, 0.48]},
+              "meshId": "unit",
+              "materials": ["window"]
+            },
+            {
+              "id": "port11",
+              "name": "port11",
+              "transform": {"translation": [1.181, 0.97, 0.35], "scale": [0.05, 0.57, 0.48]},
+              "meshId": "unit",
+              "materials": ["window"]
+            },
+            {
+              "id": "post1",
+              "name": "post1",
+              "transform": {"translation": [0.58, 0.68, 1.09], "scale": [0.105, 1.31, 0.11]},
+              "meshId": "unit",
+              "materials": ["trim"]
+            },
+            {
+              "id": "roof",
+              "name": "roof",
+              "transform": {"translation": [0, 2.474, 0], "scale": [0.18, 0.14, 2.49]},
+              "meshId": "unit",
+              "materials": ["tile"]
+            },
+            {
+              "id": "door",
+              "name": "door",
+              "transform": {"translation": [0, 0.667, 1.07], "scale": [1.08, 1.29, 0.08]},
+              "meshId": "unit",
+              "materials": ["oak"]
+            },
+            {
+              "id": "runner",
+              "name": "runner",
+              "transform": {"translation": [0, 0.66, 1.13], "scale": [0.065, 1.27, 0.05]},
+              "meshId": "unit",
+              "materials": ["beam"]
+            },
+            {
+              "id": "lintel",
+              "name": "lintel",
+              "transform": {"translation": [0, 1.38, 1.14], "scale": [1.62, 0.16, 0.35]},
+              "meshId": "unit",
+              "materials": ["slate"]
+            },
+            {
+              "id": "clock",
+              "name": "clock",
+              "transform": {"translation": [0, 1.879, 1.06], "scale": [0.46, 0.069, 0.46], "rotation": [0.7071068, 0, 0, 0.7071068]},
+              "meshId": "post",
+              "materials": ["window"]
+            },
+            {
+              "id": "tide",
+              "name": "tide",
+              "transform": {"translation": [0, 1.87, 1.11], "scale": [0.22, 0.027, 0.22], "rotation": [0.7071068, 0, 0, 0.7071068]},
+              "meshId": "post",
+              "materials": ["lit"]
+            }
+          ]
+        },
+        "materials": {
+          "fields": {
+            "beam": "beam.material",
+            "facade": "facade.material",
+            "lit": "lit.material",
+            "oak": "oak.material",
+            "slate": "slate.material",
+            "tile": "tile.material",
+            "trim": "trim.material",
+            "window": "window.material"
+          }
+        },
+        "meshes": {"fields": {"post": "post.mesh", "ridge": "ridge.mesh", "unit": "unit.mesh"}}
+      }
+    },
+    {
+      "id": "lookout",
+      "use": "scene.compose",
+      "bind": {
+        "nodes": {
+          "value": [
+            {
+              "id": "pad",
+              "name": "pad",
+              "transform": {"translation": [0, 0.11, 0], "scale": [2.49, 0.22, 2.47]},
+              "meshId": "post",
+              "materials": ["slate"]
+            },
+            {
+              "id": "tower",
+              "name": "tower",
+              "transform": {"translation": [0, 1.01, 0], "scale": [2.2, 1.77, 2.2]},
+              "meshId": "taper",
+              "materials": ["facade"]
+            },
+            {
+              "id": "balcony",
+              "name": "balcony",
+              "transform": {"translation": [0, 1.77, 0], "scale": [2.27, 0.28, 2.27]},
+              "meshId": "post",
+              "materials": ["tile"]
+            },
+            {
+              "id": "lantern",
+              "name": "lantern",
+              "transform": {"translation": [0, 2.16, 0], "scale": [1.43, 0.56, 1.43]},
+              "meshId": "post",
+              "materials": ["window"]
+            },
+            {
+              "id": "roof",
+              "name": "roof",
+              "transform": {"translation": [0, 2.748, 0], "scale": [2.08, 0.69, 2.08]},
+              "meshId": "tip",
+              "materials": ["slate"]
+            },
+            {
+              "id": "finial",
+              "name": "finial",
+              "transform": {"translation": [0, 3.12, 0], "scale": [0.24, 0.34, 0.24]},
+              "meshId": "ball",
+              "materials": ["copper"]
+            },
+            {
+              "id": "door",
+              "name": "door",
+              "transform": {"translation": [0, 0.62, 1.028], "scale": [0.73, 1.16, 0.16]},
+              "meshId": "unit",
+              "materials": ["beam"]
+            },
+            {
+              "id": "rib0",
+              "name": "rib0",
+              "transform": {"translation": [0.0, 2.14, 0.722], "scale": [0.082, 0.63, 0.082]},
+              "meshId": "post",
+              "materials": ["trim"]
+            },
+            {
+              "id": "rib1",
+              "name": "rib1",
+              "transform": {"translation": [0.6253, 2.14, 0.361], "scale": [0.082, 0.63, 0.082]},
+              "meshId": "post",
+              "materials": ["trim"]
+            },
+            {
+              "id": "rib2",
+              "name": "rib2",
+              "transform": {"translation": [0.6253, 2.14, -0.361], "scale": [0.082, 0.63, 0.082]},
+              "meshId": "post",
+              "materials": ["trim"]
+            },
+            {
+              "id": "rib3",
+              "name": "rib3",
+              "transform": {"translation": [0.0, 2.14, -0.722], "scale": [0.082, 0.63, 0.082]},
+              "meshId": "post",
+              "materials": ["trim"]
+            },
+            {
+              "id": "rib4",
+              "name": "rib4",
+              "transform": {"translation": [-0.6253, 2.14, -0.361], "scale": [0.082, 0.63, 0.082]},
+              "meshId": "post",
+              "materials": ["trim"]
+            },
+            {
+              "id": "rib5",
+              "name": "rib5",
+              "transform": {"translation": [-0.6253, 2.14, 0.361], "scale": [0.082, 0.63, 0.082]},
+              "meshId": "post",
+              "materials": ["trim"]
+            }
+          ]
+        },
+        "materials": {
+          "fields": {
+            "beam": "beam.material",
+            "copper": "copper.material",
+            "facade": "facade.material",
+            "slate": "slate.material",
+            "tile": "tile.material",
+            "trim": "trim.material",
+            "window": "window.material"
+          }
+        },
+        "meshes": {"fields": {"ball": "ball.mesh", "post": "post.mesh", "taper": "taper.mesh", "tip": "tip.mesh", "unit": "unit.mesh"}}
+      }
+    },
+    {
+      "id": "fir",
+      "use": "scene.compose",
+      "bind": {
+        "nodes": {
+          "value": [
+            {
+              "id": "trunk",
+              "name": "trunk",
+              "transform": {"translation": [0, 0.44, 0], "scale": [0.197, 0.89, 0.197]},
+              "meshId": "post",
+              "materials": ["beam"]
+            },
+            {
+              "id": "tier0",
+              "name": "tier0",
+              "transform": {"translation": [0, 0.86, 0], "scale": [0.97, 1.034, 0.97]},
+              "meshId": "tip",
+              "materials": ["spruce"]
+            },
+            {
+              "id": "tier1",
+              "name": "tier1",
+              "transform": {"translation": [0, 1.267, 0], "scale": [0.83, 1.034, 0.83]},
+              "meshId": "tip",
+              "materials": ["canopy"]
+            },
+            {
+              "id": "tier2",
+              "name": "tier2",
+              "transform": {"translation": [0, 1.674, 0], "scale": [0.69, 1.034, 0.69]},
+              "meshId": "tip",
+              "materials": ["canopy"]
+            }
+          ]
+        },
+        "materials": {"fields": {"beam": "beam.material", "canopy": "canopy.material", "spruce": "spruce.material"}},
+        "meshes": {"fields": {"post": "post.mesh", "tip": "tip.mesh"}}
+      }
+    },
+    {
+      "id": "orchard",
+      "use": "scene.compose",
+      "bind": {
+        "nodes": {
+          "value": [
+            {
+              "id": "bole",
+              "name": "bole",
+              "transform": {"translation": [0, 0.46, 0], "scale": [0.176, 0.93, 0.176]},
+              "meshId": "post",
+              "materials": ["beam"]
+            },
+            {
+              "id": "crown",
+              "name": "crown",
+              "transform": {"translation": [0, 1.05, 0], "scale": [0.98, 1.27, 0.98]},
+              "meshId": "stone",
+              "materials": ["canopy"]
+            },
+            {
+              "id": "shade",
+              "name": "shade",
+              "transform": {"translation": [-0.21, 0.67, 0.17], "scale": [0.55, 0.48, 0.62]},
+              "meshId": "stone",
+              "materials": ["spruce"]
+            }
+          ]
+        },
+        "materials": {"fields": {"beam": "beam.material", "canopy": "canopy.material", "spruce": "spruce.material"}},
+        "meshes": {"fields": {"post": "post.mesh", "stone": "stone.mesh"}}
+      }
+    },
+    {"id": "district", "use": "world.layout", "bind": {"seed": "input.seed", "config": "input.layout"}},
+    {
+      "id": "lanes",
+      "use": "assembly.place",
+      "bind": {
+        "slots": "district.pavement",
+        "seed": "input.seed",
+        "modules": {
+          "items": [
+            {"fields": {"id": {"value": "avenue"}, "scene": "avenue.scene", "tags": {"value": ["road"]}}},
+            {"fields": {"id": {"value": "crossroads"}, "scene": "crossroads.scene", "tags": {"value": ["junction"]}}},
+            {"fields": {"id": {"value": "timberDock"}, "scene": "timberDock.scene", "tags": {"value": ["pier"]}}}
+          ]
+        }
+      }
+    },
+    {
+      "id": "lots",
+      "use": "assembly.place",
+      "bind": {
+        "slots": "district.slots",
+        "seed": "input.seed",
+        "paths": "district.paths",
+        "regions": "district.regions",
+        "overrides": "input.edits",
+        "modules": {
+          "items": [
+            {
+              "fields": {
+                "id": {"value": "warehouse"},
+                "scene": "warehouse.scene",
+                "tags": {"value": ["lot"]},
+                "weight": {"value": 2},
+                "scaleRange": {"value": [0.81, 1.03]}
+              }
+            },
+            {
+              "fields": {
+                "id": {"value": "lookout"},
+                "scene": "lookout.scene",
+                "tags": {"value": ["lot"]},
+                "weight": {"value": 1},
+                "limit": {"value": 2},
+                "scaleRange": {"value": [0.73, 0.92]}
+              }
+            },
+            {
+              "fields": {"id": {"value": "fir"}, "scene": "fir.scene", "tags": {"value": ["tree"]}, "scaleRange": {"value": [0.65, 1.02]}}
+            },
+            {
+              "fields": {
+                "id": {"value": "orchard"},
+                "scene": "orchard.scene",
+                "tags": {"value": ["tree"]},
+                "scaleRange": {"value": [0.64, 1.03]}
+              }
+            }
+          ]
+        }
+      }
+    },
+    {"id": "roads", "use": "scene.compose", "bind": {"instances": "lanes.instances"}},
+    {"id": "streets", "use": "scene.compose", "bind": {"instances": "lots.instances"}},
+    {
+      "id": "village",
+      "use": "scene.compose",
+      "bind": {
+        "instances": {
+          "items": [
+            {"fields": {"id": {"value": "streets"}, "scene": "streets.scene"}},
+            {"fields": {"id": {"value": "roads"}, "scene": "roads.scene"}}
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "scene": "village.scene",
+    "navigation": "district.navigation",
+    "paths": "district.paths",
+    "regions": "district.regions",
+    "placements": "lots.placements",
+    "rejected": "lots.rejected",
+    "paving": "lanes.placements",
+    "unplaced": "lanes.rejected"
+  }
+}

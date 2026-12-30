@@ -4,7 +4,10 @@ import { displayColor } from "../postprocess/operations.js";
 import { check, scalar } from "../execution-values.js";
 
 export function createQualityProfile(config = {}) {
+  const reflections=config.reflections===undefined?"auto":config.reflections;
+  check(["off","auto","on"].includes(reflections),"Expected off, auto or on for reflections");
   return Object.freeze({
+    reflections,
     id: config.id ?? "quality-profile",
     renderScale: Number(config.renderScale ?? 1),
     shadows: config.shadows ?? "auto",
@@ -53,8 +56,12 @@ export function resolveRenderProfile(settings = {}) {
   const bloom = strength(q.bloom,0.09);
   const environment=scalar(q.environment ?? (settings.lights === undefined ? 0.58 : 0),0);
   const contactShadows=shadows ? strength(q.contactShadows,.36) : 0;
-  const screenSpaceReflections=strength(q.screenSpaceReflections,environment>0 ? .32 : 0);
-  const probeStrength=strength(q.probeStrength,environment>0 ? .55 : 0);
+  // Studio illumination and local scene captures are independent. Authored
+  // lights do not need a second sky to be visible in polished surfaces.
+  const trace=strength(q.screenSpaceReflections??(environment>0?undefined:false),.32);
+  const local=strength(q.probeStrength??(base.reflections==="on"?true:undefined),.55);
+  const screenSpaceReflections=base.reflections==="off"?0:trace;
+  const probeStrength=base.reflections==="off"?0:local;
   const cascades=q.cascades??"auto";
   check([true,false,"auto"].includes(cascades),"Expected a cascades switch");
   const detailSeed=scalar(q.detailSeed??0,0,4294967295);

@@ -1,0 +1,11 @@
+{
+  "id": "Objectives", "version": "1",
+  "inputs": {"required":"array","completed":"array"},
+  "defaults": {"required":[{"id":"key"}],"completed":["key"]},
+  "steps": [
+    {"id":"check","use":"lifecycleProgression.objectivesMet","bind":{
+      "required":"input.required","completed":"input.completed"
+    }}
+  ],
+  "outputs": {"complete":"check.value"}
+}

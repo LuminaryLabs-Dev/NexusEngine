@@ -4,6 +4,7 @@ export { advanceInteractor, advanceInteractors } from './interactors.js';
 
 export * from "./targets.js";
 export * from "./affordances.js";
+import { resolveCommands } from "./activation.js";
 export * from "./activation.js";
 export * from "./prompts.js";
 export * from "./results.js";
@@ -69,6 +70,7 @@ export function createInteractionKit(config = {}) {
         return structuredClone(result);
       };
       return {
+        resolveCommands,
         publishEvents,
         // Accept the existing Physics contact-persistence diff, including sensor transitions.
         routeContacts(transitions) {

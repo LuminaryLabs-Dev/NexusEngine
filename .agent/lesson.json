@@ -179,6 +179,12 @@
       "topic": "graphics",
       "lesson": "Compare Build and live lighting with a transformed prefab that owns lights. Include a hidden parent, a local edit and an unaffected receiver. Matching meshes alone can conceal a full lightmap cache miss.",
       "source": "nexus009-bounce.7qVybIGT"
+    },
+    {
+      "id": "L-multiplayer-identity",
+      "topic": "network",
+      "lesson": "Verify each client's own checkpoint and controls by peer identity. Reverse the connection order during a co-op playthrough so a first-player assumption cannot hide a broken second seat.",
+      "source": "NE009-expansion.NQH9h3yy"
     }
   ]
 }

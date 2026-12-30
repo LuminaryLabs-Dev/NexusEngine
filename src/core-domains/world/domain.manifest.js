@@ -57,7 +57,10 @@ export const worldDomainManifest = defineCoreDomainManifest(manifestShell({
     updateLayer: ["id", "patch?"],
   } },
   "navmesh-kit": { methods: { getGraph: [], getNavMesh: [], nearest: ["point?"], rebuild: ["command?"] } },
-  "pathfinding-kit": { methods: { lastPath: [], listPaths: [], requestPath: ["command?"], setMode: ["command?"] } },
+  "pathfinding-kit": { methods: {
+    planRoutes: { record: { navigation: "object", requests: "array", routes: "object" }, returns: "object" },
+    lastPath: [], listPaths: [], requestPath: ["command?"], setMode: ["command?"]
+  } },
   "procedural-generation-kit": { methods: { getGeneratedSnapshot: [], query: [], sampleHeightfield: ["definition", "options?"] } },
   "route-field-kit": { methods: { listCorridors: [], listMarkers: [], nearestMarker: ["point?", "options?"], setMarkerActive: ["command?"] } },
   "scene-lifecycle-kit": { methods: {

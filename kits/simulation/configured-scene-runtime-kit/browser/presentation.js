@@ -6,7 +6,9 @@ import { rasterPixels } from "nexusengine/domains/authoring/publishing";
 import { createMaterialDescriptor } from "nexusengine/domains/material";
 import { resolveAuthoringSurface,compileAuthoringMaterialGraph } from "nexusengine/domains/authoring/material";
 import * as T from "three";
-import { areaLightSamples,diffuseBounce } from "nexusengine/domains/render/lighting";
+import { areaLightSamples } from "nexusengine/domains/render/lighting";
+import { resolveRenderProfile } from "nexusengine/domains/render/pipeline/quality";
+import { sceneRadiance } from "./reflections.js";
 import { createViewPacing } from "../../../render/graphics-language-kit/frame-pacing.js";
 
 export const rgb = value => Array.isArray(value) ? new T.Color().fromArray(value) : new T.Color(value);
@@ -183,7 +185,7 @@ function screenPass(renderer,profile,key) {
       uniforms.pixel.value.set(1/size.x,1/size.y);
       uniforms.clipRange.value.set(camera.near,camera.far);
       const prior=renderer.getRenderTarget();
-      uniforms.reflection.value=full?profile.screenSpaceReflections:0;
+      uniforms.reflection.value=full||profile.reflections==="on"?profile.screenSpaceReflections:0;
       uniforms.contact.value=key?profile.contactShadows:0;
       try{
         if(surfaces && (uniforms.reflection.value || uniforms.contact.value)){
@@ -249,143 +251,9 @@ export function attachAssemblyLights(assembly,nodes) {
   }
 }
 
-// One bounded local capture, shared by eligible surfaces. Its capture
-// always sees the distant environment, never the previous probe texture.
-function sceneRadiance(renderer,scene,settings){
-  const {quality:q,probe,lights}=settings;
-  const bounce=q.indirect>0 && lights.length?new T.HemisphereLight(0,0,Math.PI*q.indirect):null;
-  if(bounce)scene.add(bounce);
-  const budget=probe?.qualityBudget;
-  const enabled=probe?.enabled && budget.maximumUpdatesPerFrame>0 &&
-    (probe.updateMode==="static" || budget.maximumDynamicProbes>0);
-  const center=new T.Vector3(),box=new T.Box3(),point=new T.Vector3(),extent=new T.Vector3();
-  let radius=1,target,cube,map,backgroundMix,frame=0,last=-Infinity,signature=null;
-  const bound=new Set();
-  const requested=enabled?Math.min(probe.resolution.width,probe.resolution.height)/(budget.halfResolution?2:1):0;
-  const size=enabled?Math.floor(Math.min(requested,budget.maximumResolution,
-    renderer.capabilities.maxCubemapSize,256,Math.sqrt(budget.maximumMemoryBytes/128))):0;
-  function bind(m,tex){
-    if(m.envMap!==tex){m.envMap=tex;m.needsUpdate=true;}
-    m.envMapIntensity=q.environment*(m.userData.environmentIntensity??1);
-    bound.add(m);
-  }
-  function measure(obj){
-    if(!obj.geometry.boundingBox)obj.geometry.computeBoundingBox();
-    box.copy(obj.geometry.boundingBox).applyMatrix4(obj.matrixWorld);
-    box.getCenter(point);box.getSize(extent);
-    return extent.x*extent.y+extent.z*(extent.x+extent.y);
-  }
-  function update(full){
-    if(!map&&!bounce&&!enabled)return;
-    const elapsed=frame++-last;
-    const mode=probe?.updateMode;
-    if(signature!==null && mode!=="every-frame" && elapsed<(budget?.updateIntervalFrames??24)*(full?1:3))return;
-    const receivers=new Set(),heightMaps=new Map(),surfaces=[],state=[];
-    let anchor,weight=0;
-    scene.updateMatrixWorld(true);
-    scene.traverseVisible(obj=>{
-      if(obj.isLight && obj!==bounce)state.push(obj.id,obj.intensity,...obj.color.toArray(),...obj.matrixWorld.elements);
-      if(!obj.isMesh || !obj.material)return;
-      for(const m of Array.isArray(obj.material)?obj.material:[obj.material]){
-        if(!m?.isMeshStandardMaterial || !m.visible || m.userData.environmentIntensity==null)continue;
-        if(m.bumpMap?.userData.generatedHeight)heightMaps.set(m,m.bumpMap);
-        const area=measure(obj);
-        if(!(area>0))continue;
-        state.push(obj.id,m.id,...obj.matrixWorld.elements,...m.color.toArray(),...m.emissive.toArray(),
-          m.emissiveIntensity,m.metalness,m.roughness,m.map?.version);
-        const diffuse=area*(1-m.metalness);
-        if(bounce && diffuse>0)surfaces.push({position:point.toArray(),area,normal:[0,1,0],
-          albedo:m.color.toArray(),metallic:m.metalness});
-        const gloss=Math.max(m.metalness, m.clearcoat??0, m.transmission??0, .28-m.roughness);
-        if(size>=16 && m.userData.environmentIntensity!==0 && gloss>0 &&
-           (!probe.materialIds.length || probe.materialIds.includes(m.name))){
-          receivers.add(m);
-          const score=area*gloss;
-          if(score>weight){anchor=obj;weight=score;}
-        }else if(m.userData.environmentIntensity!==1 && map)bind(m,map);
-      }
-    });
-    last=frame-1;
-    const next=state.join(",");
-    if(signature===next && mode!=="interval" && mode!=="every-frame")return;
-    signature=next;
-    if(bounce){
-      const tint=diffuseBounce(lights,surfaces);
-      bounce.groundColor.fromArray(tint);
-      bounce.color.copy(bounce.groundColor).multiplyScalar(.18);
-    }
-    for(const m of bound)if(!receivers.has(m) && m.envMap===target?.texture)bind(m,map);
-    if(!anchor)return;
-    if(!target){
-      const type=renderer.extensions.has("EXT_color_buffer_float")?T.HalfFloatType:T.UnsignedByteType;
-      target=new T.WebGLCubeRenderTarget(size,{type,generateMipmaps:false,minFilter:T.LinearFilter});
-      cube=new T.CubeCamera(Math.max(.001,radius*.002),Math.max(radius*12,1),target);
-      // Mix local and distant radiance in the linear capture before Three
-      // filters it by roughness. Probe strength must not scale the entire sky.
-      if(map && q.probeStrength<1){
-        const {vertexShader,fragmentShader}=T.ShaderLib.equirect;
-        backgroundMix=new T.Mesh(new T.BoxGeometry(1,1,1),new T.ShaderMaterial({
-          vertexShader,fragmentShader,uniforms:{tEquirect:{value:map}},side:T.BackSide,
-          depthTest:false,depthWrite:false,transparent:true,toneMapped:false,
-          blending:T.CustomBlending,blendSrc:T.ConstantAlphaFactor,blendDst:T.OneMinusConstantAlphaFactor,
-          blendAlpha:1-q.probeStrength
-        }));
-        backgroundMix.scale.setScalar(Math.max(radius,.05));
-        backgroundMix.renderOrder=Infinity;
-      }
-    }
-    if(mode!=="static" || !target.texture.userData.captured){
-      for(const m of bound)if(m.envMap===target.texture)bind(m,map);
-      measure(anchor);
-      if(probe.position)cube.position.fromArray(probe.position);
-      else cube.position.copy(probe.kind==="environment-probe"?center:point);
-      const background=scene.background,visible=anchor.visible,auto=renderer.shadowMap.autoUpdate;
-      const destination=renderer.getRenderTarget();
-      try{
-        // A small cubemap cannot resolve fine height gradients. At grazing
-        // angles their screen derivatives can be singular and poison an
-        // entire filtered reflection. Keep the authored normal maps active.
-        for(const m of heightMaps.keys()){m.bumpMap=null;m.needsUpdate=true;}
-        if(!probe.position)anchor.visible=false;
-        scene.background=map;
-        if(backgroundMix){backgroundMix.position.copy(cube.position);scene.add(backgroundMix);}
-        // Populate depth samplers before the first cube face, including
-        // after context restoration. Share that map across the other faces.
-        renderer.shadowMap.autoUpdate=false;
-        renderer.shadowMap.needsUpdate=true;
-        cube.update(renderer,scene);
-        target.texture.userData.captured=true;
-      }finally{
-        for(const [m,height] of heightMaps){m.bumpMap=height;m.needsUpdate=true;}
-        if(backgroundMix)scene.remove(backgroundMix);
-        scene.background=background;anchor.visible=visible;
-        renderer.shadowMap.autoUpdate=auto;
-        renderer.setRenderTarget(destination);
-      }
-    }
-    for(const m of receivers)bind(m,target.texture);
-  }
-  function reset(){
-    for(const m of bound){m.envMap=null;m.needsUpdate=true;}
-    bound.clear();
-    if(backgroundMix){backgroundMix.material.dispose();backgroundMix.geometry.dispose();backgroundMix=null;}
-    target?.dispose();target=cube=null;signature=null;last=-Infinity;
-  }
-  return {
-    fit(at,r){reset();center.copy(at);radius=r;},
-    environment(texture){
-      for(const material of bound)if(material.envMap===map)bind(material,texture);
-      if(backgroundMix)backgroundMix.material.uniforms.tEquirect.value=texture;
-      map=texture;
-      signature=null;
-    },
-    update,reset,
-    dispose(){reset();if(bounce)scene.remove(bounce);}
-  };
-}
-
 export function configureView(renderer,scene,settings) {
-  const {quality,lights,background,fog}=settings;
+  const {lights,background,fog}=settings;
+  let {quality}=settings;
   const pacing=createViewPacing(quality);
   const hybrid=hybridView(scene,settings);
   const lamps=[],directional=[],radiance=sceneRadiance(renderer,scene,hybrid?
@@ -495,6 +363,7 @@ export function configureView(renderer,scene,settings) {
       key=active;post?.dispose();post=screenPass(renderer,quality,key);
     }
     if(refit&&fitRadius)chooseShadows(fitRadius);
+    return !rigs.length || weight===0;
   }
   const shadowKey=()=>directional.find(entry=>entry.lamp.castShadow && entry.lamp.intensity>0)?.offset;
   let key=shadowKey();
@@ -565,13 +434,11 @@ export function configureView(renderer,scene,settings) {
   const canvas=renderer.domElement;
   canvas.addEventListener("webglcontextlost",release);
   canvas.addEventListener("webglcontextrestored",setup);
-  let lightTick=0,continuation;
+  let lightTick=0,continuation,working=false;
   // A paused still may need more presentation work. Yield to the caller's
   // own draw loop if present. Never advance a game tick to finish lighting.
   function continueLighting(){
-    if(!hybrid)return;
-    const {pending,blending,refresh,settling}=hybrid.inspect();
-    if((pending&&settings.lighting.budgetMs)||blending||refresh||settling)continuation=requestAnimationFrame(()=>{
+    if(working || radiance.pending)continuation=requestAnimationFrame(()=>{
       continuation=requestAnimationFrame(()=>draw(lastCamera));
     });
   }
@@ -583,15 +450,32 @@ export function configureView(renderer,scene,settings) {
     if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);
     const full=ratio>=.8*Math.min(globalThis.devicePixelRatio||1,quality.pixelRatioLimit)*quality.renderScale;
     lightTick=tick;
-    if(settings.lighting)applyRig(tick);
+    const changed=settings.lighting&&applyRig(tick);
     hybrid?.update(full,tick);
-    radiance.update(full);
+    const {pending,blending,refresh,settling}=hybrid?.inspect()??{};
+    const busy=!!((pending&&settings.lighting.budgetMs)||blending||refresh||settling);
+    // Retake affected captures when the final lightmaps are published,
+    // including for a paused document with no further simulation ticks.
+    radiance.update(full,changed || (working&&!busy));
+    working=busy;
     if(post)post.draw(scene,camera,full);
     else renderer.render(scene,camera);
     continueLighting();
   }
   return {
-    fit,draw,hybrid,
+    fit,draw,hybrid,reflections:Object.freeze({inspect:radiance.inspect}),
+    setReflections(mode){
+      if(disposed)throw Error("Cannot change a disposed view");
+      if(mode===undefined)throw TypeError("Expected a reflection mode");
+      if(mode!==quality.reflections){
+        quality=resolveRenderProfile({quality:{...quality,...settings.reflectionOverrides,reflections:mode}});
+        radiance.quality(quality);
+        post?.dispose();
+        post=renderer.getContext().isContextLost()?null:screenPass(renderer,quality,key);
+        if(lastCamera)draw(lastCamera);
+      }
+      return radiance.inspect();
+    },
     dispose(){
       disposed=true;
       if(continuation)cancelAnimationFrame(continuation);
@@ -763,6 +647,17 @@ export function surfaceLibrary(settings,images={}) {
     const physical=p.clearcoat>0 || p.transmission>0 || p.ior!=null || p.thickness!=null;
     const mat=physical?new T.MeshPhysicalMaterial({...params,clearcoat:p.clearcoat,clearcoatRoughness:p.clearcoatRoughness,
       transmission:p.transmission,ior:p.ior??1.5,thickness:p.thickness??0}):new T.MeshStandardMaterial(params);
+    // A probe can sit on a surface or a degenerate grazing triangle.
+    // Guard the linear HDR write before PMREM spreads an invalid sample
+    // across a whole roughness level and bloom magnifies the damage.
+    mat.onBeforeCompile=shader=>{
+      shader.fragmentShader=shader.fragmentShader.replace("#include <opaque_fragment>",`
+        if(any(isnan(outgoingLight)) || any(isinf(outgoingLight)))
+          outgoingLight=diffuseColor.rgb*RECIPROCAL_PI+totalEmissiveRadiance;
+        outgoingLight=min(outgoingLight,vec3(65504.));
+        #include <opaque_fragment>
+      `);
+    };
     mat.name=id??"";
     mat.userData.environmentIntensity=p.environmentIntensity;
     mat.envMapIntensity=p.environmentIntensity;

@@ -4,7 +4,7 @@ Generated from the Domain manifest and docs/guide/domain-usage.json. Do not edit
 
 - Path: `n:world`
 - Status: `stable-candidate`
-- Registry SHA-256: `25656aee71a755bedf45c4e8038917ae38ba5e915eb842a7afbe93f4a96b4f2c`
+- Registry SHA-256: `282a6b2fc87185a80b7a0ef95ded85a69525336867d999dd8badf9a8f8f3921d`
 - Public entry: `nexusengine/domains/world`
 
 ## Try it
@@ -62,7 +62,7 @@ Own world identity, cells, partitions, surfaces, deterministic assembly, and wor
 | [`n:world:navigation:pathfinding`](navigation/pathfinding/README.md) | Own deterministic path requests, A* resolution, results, and graph adapters. |
 | [`n:world:navigation:route-field`](navigation/route-field/README.md) | Own generic route marker and corridor descriptors plus deterministic proximity queries. |
 | [`n:world:navigation:landmark-guidance`](navigation/landmark-guidance/README.md) | Own reusable landmark discovery, reach, completion, priority, and proximity state. |
-| [`n:world:generation`](generation/README.md) | Own deterministic generic region, connector, point, graph, and walkability generation. |
+| [`n:world:generation`](generation/README.md) | Own seeded regions, terrain-aware placement sites, corridors, connected graphs, and walkability generation. |
 | [`n:world:terrain`](terrain/README.md) | Own deterministic terrain layer evaluation, sampling, cell preparation, streaming state, and portable cell evidence. |
 | [`n:world:water-surface`](water-surface/README.md) | Own renderer-neutral water zones, currents, drag, depth, wave phase, hazards, and spatial queries. |
 
@@ -86,7 +86,7 @@ Own world identity, cells, partitions, surfaces, deterministic assembly, and wor
 | `pathfinding-kit` | `nexusengine/domains/world/navigation/pathfinding` | Resolve deterministic A* path requests over portable grid and navigation graph adapters. |
 | `route-field-kit` | `nexusengine/domains/world/navigation/route-field` | Manage reusable route marker and corridor descriptors plus pure proximity queries. |
 | `landmark-guidance-kit` | `nexusengine/domains/world/navigation/landmark-guidance` | Manage deterministic landmark discovery, reach, completion, priority, and proximity state. |
-| `procedural-generation-kit` | `nexusengine/domains/world/generation` | Generate deterministic generic regions, connectors, points, graphs, and walkability from complete normalized configuration. |
+| `procedural-generation-kit` | `nexusengine/domains/world/generation` | Generate deterministic regions, plots, vegetation sites, connected roads, shore access, and walkability from seeded configuration and terrain. |
 | `terrain-kit` | `nexusengine/domains/world/terrain` | Evaluate deterministic terrain layers and manage portable sampled terrain cells without rendering ownership. |
 | `water-surface-kit` | `nexusengine/domains/world/water-surface` | Manage renderer-neutral water zones, currents, drag, wave phase, hazards, and pure queries. |
 

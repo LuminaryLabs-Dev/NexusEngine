@@ -5,15 +5,15 @@
   "stability": "stable-candidate",
   "generatedBy": "scripts/generate-dsk-manifest.mjs",
   "registrySchema": "nexusengine.composition-registry/3",
-  "registryHash": "sha256:7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38",
-  "compositionRegistryHash": "sha256:4ad217b82aef7386557c3bd8857df6527b4e2c38cac666c4ac937e777774d906",
+  "registryHash": "sha256:6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9",
+  "compositionRegistryHash": "sha256:f31f36316a3d6c42f4fc5672605188fddab7c829c3673f334576635e05d70395",
   "sources": [
     {
       "registryId": "nexusengine-core",
       "package": "nexusengine",
       "version": "0.0.8",
-      "sourceCommit": "builtin:7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38",
-      "integrity": "sha256:7e4758c03a0dad945ed6dbf4a7e0a89f425e4f491c8a276f3e6a790828d50e38",
+      "sourceCommit": "builtin:6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9",
+      "integrity": "sha256:6e24fee7c44e0d0bd258f647d02f70ccfbf083a4f00b08765e2a6c537efd5ee9",
       "status": "available",
       "environments": [
         "browser",
@@ -7754,11 +7754,12 @@
       "parentDomainPath": "n:world",
       "label": "World Generation",
       "status": "stable-candidate",
-      "responsibility": "Own deterministic generic region, connector, point, graph, and walkability generation.",
+      "responsibility": "Own seeded regions, terrain-aware placement sites, corridors, connected graphs, and walkability generation.",
       "ownedMeaning": [
         "generated connectors",
         "generated regions",
         "generation configuration",
+        "placement sites",
         "walkability output"
       ],
       "forbiddenResponsibilities": [
@@ -10951,7 +10952,7 @@
       "version": "0.0.4",
       "status": "stable-candidate",
       "kind": "domain-service-kit",
-      "responsibility": "Own assembly source operations.",
+      "responsibility": "Own assembly source operations, modular placement and footprint clearance.",
       "domainPath": "n:authoring:assembly",
       "parentDomainPath": "n:authoring",
       "apiName": "authoringAssembly",
@@ -38440,7 +38441,7 @@
       "version": "0.0.4",
       "status": "stable-candidate",
       "kind": "domain-service-kit",
-      "responsibility": "Generate deterministic generic regions, connectors, points, graphs, and walkability from complete normalized configuration.",
+      "responsibility": "Generate deterministic regions, plots, vegetation sites, connected roads, shore access, and walkability from seeded configuration and terrain.",
       "domainPath": "n:world:generation",
       "parentDomainPath": "n:world",
       "apiName": "proceduralGeneration",

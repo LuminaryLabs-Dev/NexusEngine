@@ -1,0 +1,13 @@
+{
+  "id": "Door", "version": "1",
+  "inputs": {"unlocked":"boolean","target":"vector3","actions":"array","radius":"number"},
+  "defaults": {
+    "unlocked":true, "target":[6,0,0], "actions":[{"peerId":"p1","position":[6,0,0]}], "radius":1
+  },
+  "steps": [
+    {"id":"enter","use":"simulation.withinReach","when":"input.unlocked",
+      "bind":{"actions":"input.actions","target":"input.target","radius":"input.radius"},
+      "otherwise":{"value":{"value":false}}}
+  ],
+  "outputs": {"open":"input.unlocked","entered":"enter.value"}
+}
