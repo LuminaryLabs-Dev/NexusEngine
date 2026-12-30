@@ -150,3 +150,83 @@ export function lowerPlatformGlobals(text,filename,bindings,providers=[],special
   parts.push(text.slice(cursor));
   return {code:parts.join(''),uses};
 }
+
+// Use the same pinned TypeScript transforms for suspending functions as the
+// source frontend. Their lexical state, switch arms and closures are then
+// compiled by the normal Rust application lowering, never shipped as scripts.
+export function prepareApplicationModule(text, filename, {resource, globals = {}} = {}) {
+  const source = ts.createSourceFile(filename,text,ts.ScriptTarget.ESNext,true,ts.ScriptKind.JS);
+  const edits = [], ambient = resolveAmbient(source);
+  let suspending = false;
+  const words = new Set();
+  function collect(n) {
+    if (ts.isIdentifier(n)) words.add(n.text);
+    if (ts.isFunctionLike(n) && (n.asteriskToken || n.modifiers?.some(m=>m.kind===ts.SyntaxKind.AsyncKeyword))) suspending=true;
+    ts.forEachChild(n,collect);
+  }
+  collect(source);
+  const imports=new Map();
+  function fresh(base) {
+    let key=base;
+    while(words.has(key))key+='_';
+    words.add(key);
+    return key;
+  }
+  function replace(n,value){edits.push({from:n.getStart(source),to:n.end,value})}
+  function reject(n,reason){
+    const {line,character}=source.getLineAndCharacterOfPosition(n.getStart(source));
+    throw new Error(`${filename}:${line+1}:${character+1} ${reason}`);
+  }
+  function visit(n){
+    if(ts.isCallExpression(n)&&n.expression.kind===ts.SyntaxKind.ImportKeyword){
+      if(n.arguments.length!==1)reject(n,'Native imports require a single specifier');
+      if(!ts.isStringLiteralLike(n.arguments[0])){
+        if(!ts.isNewExpression(n.arguments[0])||n.arguments[0].expression.getText(source)!=='URL')
+          reject(n,'A dynamic import must resolve within the packaged module table');
+        visit(n.arguments[0]);
+      }
+      return;
+    }
+    if(ts.isPropertyAccessExpression(n)&&ts.isMetaProperty(n.expression)&&n.name.text==='url'){
+      if(!resource)reject(n,'Module URL requires a packaged resource');
+      replace(n,JSON.stringify(resource));return;
+    }
+    if(ts.isCallExpression(n)&&ts.isPropertyAccessExpression(n.expression)&&n.expression.expression.kind===ts.SyntaxKind.SuperKeyword){
+      let method=n.parent;
+      while(method&&!ts.isMethodDeclaration(method))method=method.parent;
+      const home=method?.parent;
+      if(!home||!ts.isClassLike(home)||!home.name)reject(n,'Super requires a named class method');
+      const proto=home.name.text+(method.modifiers?.some(m=>m.kind===ts.SyntaxKind.StaticKeyword)?'':'.prototype');
+      const open=n.arguments.pos;
+      edits.push({from:n.getStart(source),to:open,value:'Object.getPrototypeOf('+proto+').'+n.expression.name.text+'.call(this'+(n.arguments.length?',':'')});
+      n.arguments.forEach(visit);return;
+    }
+    if(ts.isIdentifier(n)&&Object.hasOwn(globals,n.text)&&isReferenceIdentifier(n)&&ambient(n)){
+      const name=globals[n.text];
+      if(!imports.has(name))imports.set(name,fresh('__nexus_'+name));
+      replace(n,(ts.isShorthandPropertyAssignment(n.parent)?n.text+':':'')+imports.get(name));
+    }
+    ts.forEachChild(n,visit);
+  }
+  visit(source);
+  let i=0, normalized='';
+  for(const e of edits.sort((a,b)=>a.from-b.from)){
+    if(e.from<i)throw Error('Overlapping source operations at '+filename);
+    normalized+=text.slice(i,e.from)+e.value;i=e.to;
+  }
+  normalized+=text.slice(i);
+  if(imports.size)normalized='import {'+[...imports].map(([k,v])=>k+' as '+v).join(',')+'} from "nexus:platform";\n'+normalized;
+  if(!suspending)return normalized;
+  const emit=transforms=>ts.transpileModule(normalized,{
+    fileName:filename, compilerOptions:{allowJs:true,verbatimModuleSyntax:true,module:ts.ModuleKind.ESNext,
+      target:ts.ScriptTarget.ESNext,removeComments:true,sourceMap:false},
+    transformers:{before:transforms}
+  }).outputText;
+  const lower=[ts.transformES2019,ts.transformES2018,ts.transformES2017];
+  try {return emit([...lower,ts.transformGenerators]);}
+  catch(error){
+    // Older syntax containing binding patterns also needs the destructuring pass.
+    if(!String(error.message).includes('ObjectBindingPattern')&&!String(error.message).includes('ArrayBindingPattern'))throw error;
+    return emit([...lower,ts.transformES2015,ts.transformGenerators]);
+  }
+}

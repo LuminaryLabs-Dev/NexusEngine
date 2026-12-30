@@ -28,6 +28,18 @@ function collectSpecifiers(sourceFile) {
       if (node.moduleSpecifier && ts.isStringLiteralLike(node.moduleSpecifier)) {
         add(node.moduleSpecifier.text, ts.isImportDeclaration(node) ? "import" : "export", node.pos);
       }
+    } else if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) &&
+               ['Worker','SharedWorker'].includes(node.expression.text)) {
+      // A worker is rooted in its own execution scope but still part of the build closure.
+      const url = node.arguments?.[0];
+      if (url && ts.isNewExpression(url) && ts.isIdentifier(url.expression) && url.expression.text === 'URL') {
+        const [file, base] = url.arguments ?? [];
+        if (file && ts.isStringLiteralLike(file) && base && ts.isPropertyAccessExpression(base) &&
+            base.name.text === 'url' && ts.isMetaProperty(base.expression) &&
+            base.expression.keywordToken === ts.SyntaxKind.ImportKeyword) {
+          add(file.text, 'worker', node.pos);
+        }
+      }
     } else if (ts.isCallExpression(node)) {
       if (node.expression.kind === ts.SyntaxKind.ImportKeyword && ts.isStringLiteralLike(node.arguments[0])) {
         add(node.arguments[0].text, "dynamic-import", node.pos);
@@ -47,7 +59,11 @@ function packageName(specifier) {
 }
 
 async function resolveRelative(projectRoot, fromPath, specifier) {
-  const base = path.resolve(projectRoot, path.dirname(fromPath), specifier);
+  // Keep the exact import specifier for the linker. Only the file lookup strips a resource query.
+  const pathname = specifier.replace(/\?(?:raw|url|worker|inline)$/, '');
+  const base = pathname.startsWith('/') ? path.resolve(projectRoot, '.' + pathname)
+    : path.resolve(projectRoot, path.dirname(fromPath), pathname);
+  if (!base.startsWith(projectRoot + path.sep)) return null;
   for (const suffix of RESOLUTION_SUFFIXES) {
     const candidate = `${base}${suffix}`;
     try {
@@ -68,7 +84,7 @@ export function createModuleGraphService() {
     for (const [modulePath, parsed] of [...byPath].sort(([left], [right]) => left.localeCompare(right))) {
       const imports = [];
       for (const record of collectSpecifiers(parsed.sourceFile)) {
-        if (record.specifier.startsWith(".") || record.specifier.startsWith("/")) {
+        if (record.kind === "worker" || record.specifier.startsWith(".") || record.specifier.startsWith("/")) {
           const resolved = await resolveRelative(projectSource.root, modulePath, record.specifier);
           imports.push({ ...record, resolved, external: false });
           if (!resolved || !projectSource.files.some(file => file.path === resolved)) missing.push({ from: modulePath, specifier: record.specifier });

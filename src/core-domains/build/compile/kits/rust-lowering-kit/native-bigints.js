@@ -17,7 +17,26 @@ fn bigint_uint_n(heap:&mut Heap,environment:Handle,_this:Value,args:&[Value])->R
 fn bigint_int_n(heap:&mut Heap,environment:Handle,_this:Value,args:&[Value])->Result<Value,Value>{bigint_bits(heap,environment,args,true)}
 fn bigint_number(value:&BigInteger)->f64{use num_traits::ToPrimitive;bigint_value(value).to_f64().unwrap_or(if value.negative(){f64::NEG_INFINITY}else{f64::INFINITY})}
 fn bigint_compare_number(integer:&BigInteger,number:f64)->Option<std::cmp::Ordering>{use num_traits::FromPrimitive;if number.is_nan(){return None}if number.is_infinite(){return Some(if number.is_sign_positive(){std::cmp::Ordering::Less}else{std::cmp::Ordering::Greater})}let truncated=num_bigint::BigInt::from_f64(number.trunc())?;let order=bigint_value(integer).cmp(&truncated);Some(if order==std::cmp::Ordering::Equal&&number.fract()!=0.0{if number>0.0{std::cmp::Ordering::Less}else{std::cmp::Ordering::Greater}}else{order})}
+fn abstract_equal(heap:&mut Heap,left:&Value,right:&Value)->Result<bool,Value>{
+ use Value::*;
+ if std::mem::discriminant(left)==std::mem::discriminant(right){return Ok(left.strict_equal(right))}
+ match (left,right){
+  (Null,Undefined)|(Undefined,Null)=>Ok(true),
+  (Null|Undefined,_)|(_,Null|Undefined)=>Ok(false),
+  (Bool(b),v)|(v,Bool(b))=>abstract_equal(heap,&Number(if *b{1.0}else{0.0}),v),
+  (Ref(_),v)|(v,Ref(_))=>{
+    let obj=if matches!(left,Ref(_)){left}else{right};
+    let primitive=to_primitive(heap,obj,false)?;
+    abstract_equal(heap,&primitive,v)
+  },
+  (BigInt(a),String(s))|(String(s),BigInt(a))=>Ok(bigint_parse(s).is_some_and(|b|bigint_value(a)==b)),
+  (BigInt(a),Number(b))|(Number(b),BigInt(a))=>Ok(bigint_compare_number(a,*b).is_some_and(|o|o.is_eq())),
+  (Number(a),b @ String(_))|(b @ String(_),Number(a))=>Ok(*a==number(b)?),
+  _=>Ok(false)
+ }
+}
 pub fn numeric_binary(heap:&mut Heap,environment:Handle,operator:&str,left:Value,right:Value)->Result<Value,Value>{
+ if operator=="=="||operator=="!="{return Ok(Value::Bool(abstract_equal(heap,&left,&right)?==(operator=="==")))}
  if operator=="==="||operator=="!=="{return Ok(Value::Bool(left.strict_equal(&right)==(operator=="===")))}
  let left=to_primitive(heap,&left,false)?;let right=to_primitive(heap,&right,false)?;
  if operator=="+"&&(matches!(left,Value::String(_))||matches!(right,Value::String(_))){let mut result=text(&left)?;result.extend(text(&right)?);return Ok(Value::utf16(result))}

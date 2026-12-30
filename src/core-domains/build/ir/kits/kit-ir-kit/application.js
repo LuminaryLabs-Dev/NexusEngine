@@ -3,10 +3,18 @@ import {contentIntegrity,stableJson} from '../../../contracts.js';
 
 // Application source becomes normalized IR here. The target receives emitted Rust
 // functions, never AST nodes or a source interpreter.
-export function createApplicationKitIr({parsed,entry=parsed.record.path}={}){
+export function createApplicationKitIr({parsed,entry=parsed.record.path,platformGlobals=[]}={}){
+ const argumentScopes=[];
  const functions=[],diagnostics=[...parsed.record.diagnostics],source=parsed.sourceFile;
  let symbol=100,sequence=0,functionDepth=0,loopDepth=0,switchDepth=0;
  const globals=new Map([['Object',{id:2}],['undefined',{id:3,literal:'undefined'}],['NaN',{id:4,literal:'nan'}],['Infinity',{id:5,literal:'infinity'}],['Math',{id:6}],['Number',{id:7}],['String',{id:8}],['Boolean',{id:9}],['Array',{id:15}],['Error',{id:16}],['TypeError',{id:17}],['RangeError',{id:18}],['Map',{id:25}],['Set',{id:26}],['WeakMap',{id:27}],['WeakSet',{id:28}],['structuredClone',{id:24}],['Function',{id:20}],['JSON',{id:23}],['SyntaxError',{id:31}],['RegExp',{id:40}],['AggregateError',{id:42}],['BigInt',{id:43}],['ReferenceError',{id:44}],['ArrayBuffer',{id:45}],['Uint8Array',{id:46}],['Uint32Array',{id:47}],['DataView',{id:48}],['TextEncoder',{id:49}],['URL',{id:82}],['Date',{id:81}],['Promise',{id:87}]]);
+ // Keep intrinsic slots distinct from user lexical identifiers and from one another.
+ for(const [index,name] of ['Float32Array','Float64Array','Int32Array','Uint16Array','Uint8ClampedArray','Int8Array','Int16Array','parseInt'].entries())
+  globals.set(name,{id:0x100000+index});
+ for(const [index,name] of platformGlobals.entries()){
+  if(globals.has(name))throw new TypeError('Duplicate application global: '+name);
+  globals.set(name,{id:0x110000+index});
+ }
  const scopes=[globals],exports=[],imports=[],varFrames=[];
  const at=node=>{const location=source.getLineAndCharacterOfPosition(node.getStart(source));return {line:location.line+1,column:location.character+1};};
  const unsupported=(node,message)=>{diagnostics.push({code:'application-native-profile',category:'error',message,...at(node)});return {kind:'undefined'};};
@@ -39,7 +47,24 @@ export function createApplicationKitIr({parsed,entry=parsed.record.path}={}){
    if(ts.isBinaryExpression(value)&&value.operatorToken.kind===ts.SyntaxKind.EqualsToken){if(rest)unsupported(value,'Assignment rest cannot have a default');fallback=expression(value.right);value=value.left;}
    return {rest,pattern:assignmentPattern(value),default:fallback};
   })};
-  return unsupported(node,'Assignment patterns require arrays, identifiers or property targets');
+  if(ts.isObjectLiteralExpression(node))return {kind:'object-pattern',properties:node.properties.map((property,index)=>{
+   if(ts.isSpreadAssignment(property)){
+    if(index!==node.properties.length-1)unsupported(property,'Object assignment rest must be final');
+    return {rest:assignmentPattern(property.expression)};
+   }
+   if(!ts.isShorthandPropertyAssignment(property)&&!ts.isPropertyAssignment(property)){
+    unsupported(property,'Invalid object assignment property');
+    return {key:{kind:'undefined'},pattern:{kind:'undefined'}};
+   }
+   const name=property.name;
+   const key=ts.isComputedPropertyName(name)?expression(name.expression):ts.isNumericLiteral(name)?expression(name):
+    {kind:'string',units:Array.from({length:name.text.length},(_,i)=>name.text.charCodeAt(i))};
+   let target=ts.isShorthandPropertyAssignment(property)?name:property.initializer;
+   let fallback=property.objectAssignmentInitializer;
+   if(ts.isBinaryExpression(target)&&target.operatorToken.kind===ts.SyntaxKind.EqualsToken){fallback=target.right;target=target.left;}
+   return {key,pattern:assignmentPattern(target),default:fallback?expression(fallback):null};
+  })};
+  return unsupported(node,'Invalid assignment target');
  }
  function parameterExpressions(node){let found=false;function visit(current){if(ts.isComputedPropertyName(current)||ts.isBindingElement(current)&&current.initializer){found=true;return;}ts.forEachChild(current,visit);}visit(node);return found;}
  function collectVars(nodes,frame){
@@ -65,7 +90,14 @@ export function createApplicationKitIr({parsed,entry=parsed.record.path}={}){
   if(node.kind===ts.SyntaxKind.TrueKeyword||node.kind===ts.SyntaxKind.FalseKeyword)return {kind:'boolean',value:node.kind===ts.SyntaxKind.TrueKeyword};
   if(node.kind===ts.SyntaxKind.NullKeyword)return {kind:'null'};
   if(node.kind===ts.SyntaxKind.ThisKeyword)return {kind:'binding',id:0};
-  if(ts.isIdentifier(node)){const binding=find(node.text);if(!binding)return unsupported(node,'Unresolved application global: '+node.text);if(binding.literal)return {kind:binding.literal};if(binding.intrinsic)return unsupported(node,'Intrinsic namespace cannot escape as a value');return {kind:'binding',id:binding.id};}
+  if(ts.isIdentifier(node)){let binding=find(node.text);
+   if(node.text==='arguments'&&argumentScopes.length){
+    const owner=argumentScopes.at(-1);
+    if(!binding||!scopes.slice(scopes.indexOf(owner.scope)).some(s=>s.has('arguments'))){
+     owner.id??=++symbol;binding={id:owner.id};
+    }
+   }
+   if(!binding)return unsupported(node,'Unresolved application global: '+node.text);if(binding.literal)return {kind:binding.literal};if(binding.intrinsic)return unsupported(node,'Intrinsic namespace cannot escape as a value');return {kind:'binding',id:binding.id};}
   if(ts.isClassExpression(node))return compileClass(node);
   if(ts.isArrowFunction(node)||ts.isFunctionExpression(node))return {kind:'function',id:compileFunction(node)};
   if(ts.isAwaitExpression(node)){
@@ -86,7 +118,10 @@ export function createApplicationKitIr({parsed,entry=parsed.record.path}={}){
     if(ts.isShorthandPropertyAssignment(property)){properties.push({key:{kind:'string',units:Array.from({length:property.name.text.length},(_,index)=>property.name.text.charCodeAt(index))},value:expression(property.name)});continue;}
     if(ts.isPropertyAssignment(property)||ts.isMethodDeclaration(property)||ts.isGetAccessorDeclaration(property)||ts.isSetAccessorDeclaration(property)){
      if(!ts.isIdentifier(property.name)&&!ts.isStringLiteral(property.name)&&!ts.isNumericLiteral(property.name)&&!ts.isComputedPropertyName(property.name)){unsupported(property,'Unsupported application object key');continue;}
-     if(!ts.isComputedPropertyName(property.name)&&ts.isPropertyAssignment(property)&&property.name.text==='__proto__'){unsupported(property,'Object prototype literal requires the prototype provider');continue;}
+     if(!ts.isComputedPropertyName(property.name)&&ts.isPropertyAssignment(property)&&property.name.text==='__proto__'){
+     if(properties.some(item=>item.proto))unsupported(property,'Duplicate object prototype');
+     properties.push({proto:expression(property.initializer)});continue;
+    }
      properties.push({key:ts.isComputedPropertyName(property.name)?expression(property.name.expression):ts.isNumericLiteral(property.name)?expression(property.name):{kind:'string',units:Array.from({length:property.name.text.length},(_,index)=>property.name.text.charCodeAt(index))},accessor:ts.isGetAccessorDeclaration(property)?'get':ts.isSetAccessorDeclaration(property)?'set':null,value:!ts.isPropertyAssignment(property)?{kind:'function',id:compileFunction(property)}:expression(property.initializer)});continue;
     }
     unsupported(property,'Unsupported application object element');
@@ -97,6 +132,15 @@ export function createApplicationKitIr({parsed,entry=parsed.record.path}={}){
   if(ts.isPropertyAccessExpression(node))return {kind:'get',object:expression(node.expression),key:{kind:'string',units:Array.from({length:node.name.text.length},(_,index)=>node.name.text.charCodeAt(index))}};
   if(ts.isElementAccessExpression(node))return {kind:'get',object:expression(node.expression),key:expression(node.argumentExpression)};
   if(ts.isNewExpression(node))return {kind:'construct',callee:expression(node.expression),args:[...(node.arguments??[])].map(expression)};
+  if(ts.isCallExpression(node)&&node.expression.kind===ts.SyntaxKind.ImportKeyword){
+   if(node.arguments.length!==1)return unsupported(node,'Dynamic module name is not statically known');
+   if(ts.isNewExpression(node.arguments[0])&&node.arguments[0].arguments?.length===2)
+    return {kind:'packaged-import',url:expression(node.arguments[0])};
+   if(!ts.isStringLiteralLike(node.arguments[0]))return unsupported(node,'Dynamic module name is not statically known');
+   const specifier=node.arguments[0].text;
+   imports.push({specifier,kind:'dynamic'});
+   return {kind:'dynamic-import',specifier};
+  }
   if(ts.isCallExpression(node)){
    const callee=expression(node.expression);return {kind:'call',callee,args:node.arguments.map(expression)};
   }
@@ -122,11 +166,11 @@ export function createApplicationKitIr({parsed,entry=parsed.record.path}={}){
    if(['==','!='].includes(operator)&&[node.left,node.right].some(value=>value.kind===ts.SyntaxKind.NullKeyword))return {kind:'nullish-equality',value:expression(node.left.kind===ts.SyntaxKind.NullKeyword?node.right:node.left),equal:operator==='=='};
    if(operator==='instanceof')return {kind:'instanceof',value:expression(node.left),constructor:expression(node.right)};
    if(operator==='in')return {kind:'has',key:expression(node.left),object:expression(node.right)};
-   if(operator==='='&&ts.isArrayLiteralExpression(node.left))return {kind:'assign-pattern',pattern:assignmentPattern(node.left),right:expression(node.right)};
+   if(operator==='='&&(ts.isArrayLiteralExpression(node.left)||ts.isObjectLiteralExpression(node.left)))return {kind:'assign-pattern',pattern:assignmentPattern(node.left),right:expression(node.right)};
    if(['=','+=','-=','*=','/=','%=','**=','&=','|=','^=','<<=','>>=','>>>=','&&=','||=','??='].includes(operator)){
     const left=expression(node.left);if(!['binding','get'].includes(left.kind))return unsupported(node,'Application assignment requires a binding or property');return {kind:'assign',left,right:expression(node.right),operator};
    }
-   if(['+','-','*','/','%','===','!==','<','<=','>','>=','&&','||','??','**','&','|','^','<<','>>','>>>'].includes(operator))return {kind:'binary',left:expression(node.left),right:expression(node.right),operator};
+   if(['+','-','*','/','%','==','!=','===','!==','<','<=','>','>=','&&','||','??','**','&','|','^','<<','>>','>>>'].includes(operator))return {kind:'binary',left:expression(node.left),right:expression(node.right),operator};
   }
   if(ts.isPrefixUnaryExpression(node)&&[ts.SyntaxKind.ExclamationToken,ts.SyntaxKind.PlusToken,ts.SyntaxKind.MinusToken,ts.SyntaxKind.TildeToken].includes(node.operator))return {kind:'unary',operator:ts.tokenToString(node.operator),value:expression(node.operand)};
   return unsupported(node,'Unsupported application expression: '+ts.SyntaxKind[node.kind]);
@@ -145,6 +189,8 @@ export function createApplicationKitIr({parsed,entry=parsed.record.path}={}){
  }
  function compileFunction(node){
   const id=++sequence;const selfScope=ts.isFunctionExpression(node)&&node.name?new Map([[node.name.text,{id:++symbol}]]):null;if(selfScope)scopes.push(selfScope);const scope=new Map(),parentLoopDepth=loopDepth,parentSwitchDepth=switchDepth;loopDepth=0;switchDepth=0;scopes.push(scope);functionDepth++;
+  const ownArguments=ts.isArrowFunction(node)?null:{scope};
+  if(ownArguments)argumentScopes.push(ownArguments);
   const asynchronous=!!node.modifiers?.some(modifier=>modifier.kind===ts.SyntaxKind.AsyncKeyword);
   if(!node.body||node.asteriskToken)unsupported(node,'Generator functions and declarations without bodies require a later function provider');
   try{
@@ -158,8 +204,8 @@ export function createApplicationKitIr({parsed,entry=parsed.record.path}={}){
    }
    const body=!node.body?{declarations:[],functions:[],statements:[]}:ts.isBlock(node.body)?compileBlock(node.body.statements,frame.scope):{declarations:[],functions:[],statements:[{kind:'return',value:expression(node.body)}]};
    body.declarations.unshift(...frame.declarations);varFrames.pop();
-   functions.push({id,source:functionSource(node),asynchronous,constructible:!asynchronous&&(ts.isFunctionDeclaration(node)||ts.isFunctionExpression(node)),selfBinding:selfScope?.get(node.name.text)?.id??null,name:node.name&&ts.isIdentifier(node.name)?node.name.text:'',length:node.parameters.findIndex(parameter=>parameter.initializer||parameter.dotDotDotToken)<0?node.parameters.length:node.parameters.findIndex(parameter=>parameter.initializer||parameter.dotDotDotToken),arrow:ts.isArrowFunction(node),separateParameterEnvironment,parameters,body,...at(node)});return id;
-  }finally{loopDepth=parentLoopDepth;switchDepth=parentSwitchDepth;functionDepth--;scopes.pop();if(selfScope)scopes.pop();}
+   functions.push({id,source:functionSource(node),asynchronous,...(ownArguments?.id&&{argumentsId:ownArguments.id}),constructible:!asynchronous&&(ts.isFunctionDeclaration(node)||ts.isFunctionExpression(node)),selfBinding:selfScope?.get(node.name.text)?.id??null,name:node.name&&ts.isIdentifier(node.name)?node.name.text:'',length:node.parameters.findIndex(parameter=>parameter.initializer||parameter.dotDotDotToken)<0?node.parameters.length:node.parameters.findIndex(parameter=>parameter.initializer||parameter.dotDotDotToken),arrow:ts.isArrowFunction(node),separateParameterEnvironment,parameters,body,...at(node)});return id;
+  }finally{if(ownArguments)argumentScopes.pop();loopDepth=parentLoopDepth;switchDepth=parentSwitchDepth;functionDepth--;scopes.pop();if(selfScope)scopes.pop();}
  }
  function branch(node){return ts.isBlock(node)?compileBlock(node.statements):compileBlock([node]);}
  function loop(node){
@@ -232,8 +278,20 @@ export function createApplicationKitIr({parsed,entry=parsed.record.path}={}){
     if(ts.isExpressionStatement(node)){statements.push({kind:'expression',value:expression(node.expression)});continue;}
     if(ts.isBlock(node)){statements.push({kind:'block',body:compileBlock(node.statements)});continue;}
     if(ts.isIfStatement(node)){const branch=node=>ts.isBlock(node)?compileBlock(node.statements):compileBlock([node]);statements.push({kind:'if',condition:expression(node.expression),yes:branch(node.thenStatement),no:node.elseStatement?branch(node.elseStatement):null});continue;}
-    if(ts.isForStatement(node)||ts.isWhileStatement(node)||ts.isDoStatement(node)||ts.isForOfStatement(node)||ts.isForInStatement(node)){statements.push(loop(node));continue;}
-    if(ts.isBreakStatement(node)||ts.isContinueStatement(node)){if(node.label||!(loopDepth||ts.isBreakStatement(node)&&switchDepth))unsupported(node,'Break/continue requires an enclosing owner and no label');statements.push({kind:ts.isBreakStatement(node)?'break':'continue'});continue;}
+    if(ts.isLabeledStatement(node)){
+     const inner=node.statement;
+     if(!ts.isIterationStatement(inner,false)){unsupported(node,'Label must identify a loop');continue;}
+     statements.push({...loop(inner),label:node.label.text});continue;
+    }
+    if(ts.isIterationStatement(node,false)){statements.push(loop(node));continue;}
+    if(ts.isBreakStatement(node)||ts.isContinueStatement(node)){
+     if(node.label){
+      let owner=node.parent;
+      while(owner&&!ts.isFunctionLike(owner)&&!(ts.isLabeledStatement(owner)&&owner.label.text===node.label.text)) owner=owner.parent;
+      if(!owner||!ts.isLabeledStatement(owner))unsupported(node,'Unknown loop label');
+     }else if(!(loopDepth||ts.isBreakStatement(node)&&switchDepth))unsupported(node,'Break/continue requires an enclosing statement');
+     statements.push({kind:ts.isBreakStatement(node)?'break':'continue',label:node.label?.text??null});continue;
+    }
     if(ts.isSwitchStatement(node)){
      const discriminant=expression(node.expression),scope=new Map(),groups=new Map(),nodes=node.caseBlock.clauses.flatMap((clause,index)=>{for(const statement of clause.statements)groups.set(statement,index);return [...clause.statements];});
      scopes.push(scope);switchDepth++;try{const body=compileBlock(nodes,scope,groups);const clauses=node.caseBlock.clauses.map(clause=>ts.isCaseClause(clause)?expression(clause.expression):null);if(clauses.filter(item=>item===null).length>1)unsupported(node,'Switch has multiple defaults');statements.push({kind:'switch',discriminant,clauses,body});}finally{switchDepth--;scopes.pop();}continue;
