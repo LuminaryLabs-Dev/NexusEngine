@@ -16,7 +16,7 @@ export function install(N){
   function key(code,down){
     if(buttons.has(code)===down)return;
     if(down)buttons.add(code);else buttons.delete(code);
-    nxSignal(down?'keydown':'keyup',0,0,0,code);
+    globalThis.nxSignal(down?'keydown':'keyup',0,0,0,code);
   }
   globalThis.nxControllers=(lx,ly,rx,ry,trigger,a,b,x,y,tracked)=>{
     const now=nxNow(),scale=Math.min(50,Math.max(0,now-previous))*N.width/1150;
@@ -27,7 +27,7 @@ export function install(N){
     if(Math.abs(rx)>.12)pt.x=Math.max(0,Math.min(N.width-1,pt.x+rx*scale));
     if(Math.abs(ry)>.12)pt.y=Math.max(0,Math.min(N.height-1,pt.y-ry*scale));
     const down=trigger>.5&&!!tracked;
-    if(down||pressed)nxSignal(!tracked?'pointercancel':!pressed?'pointerdown':down?'pointermove':'pointerup',8001,pt.x,pt.y,0);
+    if(down||pressed)globalThis.nxSignal(!tracked?'pointercancel':!pressed?'pointerdown':down?'pointermove':'pointerup',8001,pt.x,pt.y,0);
     pressed=down;
   };
 
@@ -61,3 +61,19 @@ export function install(N){
     }
   };
 }
+
+export const compiledInput={
+  globals,
+  source:`
+    if(N.ui)(${install.toString()})(N);
+    export function event(type,pointerId,x,y,keyCode){
+      if(N.ui)return globalThis.nxSignal(type,pointerId,x,y,keyCode);
+      if(type==='resize'){N.width=x;N.height=y}
+      N.emit(new N.event(type,{pointerId,x,y,clientX:x,clientY:y,keyCode}))
+    }
+    export function controllers(lx,ly,rx,ry,trigger,a,b,x,y,tracked){
+      if(N.ui)return globalThis.nxControllers(lx,ly,rx,ry,trigger,a,b,x,y,tracked);
+      N.emit(new N.event('controllers',{lx,ly,rx,ry,trigger,a,b,x,y,tracked}));
+    }
+  `
+};

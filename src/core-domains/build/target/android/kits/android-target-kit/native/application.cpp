@@ -14,6 +14,7 @@ using namespace std;
 #define LOG(...) __android_log_print(ANDROID_LOG_INFO,"NexusNative",__VA_ARGS__)
 #define ERR(...) __android_log_print(ANDROID_LOG_ERROR,"NexusNative",__VA_ARGS__)
 #include "target.inc"
+#include "activity.inc"
 #ifdef NEXUS_XR_SURFACE
 #include "surface.inc"
 #endif
@@ -60,6 +61,7 @@ extern "C" int nx_width(){return width;}
 extern "C" int nx_height(){return height;}
 #define JNI(name) extern "C" JNIEXPORT
 JNI(start) jlong JNICALL Java_dev_nexusengine_player_MainActivity_start(JNIEnv*env,jobject host,jobject manager){
+  ActivityCall call(env,host);
   resources=AAssetManager_fromJava(env,manager);
   auto p=new Player();
   auto cls=env->GetObjectClass(host);
@@ -76,6 +78,7 @@ JNI(start) jlong JNICALL Java_dev_nexusengine_player_MainActivity_start(JNIEnv*e
 }
 JNI(frame) void JNICALL Java_dev_nexusengine_player_MainActivity_frame(JNIEnv*env,jobject host,jlong id){
   auto p=(Player*)id;if(!p||!p->ready)return;
+  ActivityCall call(env,host);
 #ifdef NEXUS_XR_SURFACE
   float hands[38]={};
   if(!p->xr.startFrame(hands))return;
@@ -87,8 +90,9 @@ JNI(frame) void JNICALL Java_dev_nexusengine_player_MainActivity_frame(JNIEnv*en
   p->xr.finish(env,host,p->target);
 #endif
 }
-JNI(signal) void JNICALL Java_dev_nexusengine_player_MainActivity_signal(JNIEnv*env,jobject,jlong id,jstring name,jint pointer,jfloat x,jfloat y,jint key){
+JNI(signal) void JNICALL Java_dev_nexusengine_player_MainActivity_signal(JNIEnv*env,jobject host,jlong id,jstring name,jint pointer,jfloat x,jfloat y,jint key){
   auto p=(Player*)id;if(!p||!p->ready)return;
+  ActivityCall call(env,host);
   const char* event=env->GetStringUTFChars(name,nullptr);
   if(!event)return;
   if(strcmp(event,"resize")==0){width=int(x);height=int(y);}

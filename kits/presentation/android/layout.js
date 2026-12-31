@@ -153,6 +153,8 @@ export function install(N){
       cmd('box',N.cursor.x/scale-4,N.cursor.y/scale-4,8,8,'#ffffff',4);
     }
     const data=JSON.stringify(cmds);
-    if(last!==data){nxPlatform('panels',data);last=data}
+    if(last!==data){N.presentPanels(data);last=data}
   };
 }
+
+export const compiledLayout={source:`if(N.ui)(${install.toString()})(N);`};

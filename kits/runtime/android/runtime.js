@@ -163,7 +163,7 @@ export const compiledRuntime={
   },
   source:`
     const globalThis={},nxClone=structuredClone,encodeURIComponent=nxEncode,decodeURIComponent=nxDecode;
-    const N={main:true,resolution:[nxWidth(),nxHeight(),1],quality:androidQuality,nodeProcess:undefined};
+    const N={main:nxMain(),resolution:[nxWidth(),nxHeight(),1],quality:androidQuality,nodeProcess:undefined};
     (${install.toString()})(N);
     N.decode64=nxAtob;N.encodePart=nxEncode;N.decodePart=nxDecode;
     N.blob=class{

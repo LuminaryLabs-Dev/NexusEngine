@@ -225,6 +225,10 @@ export function lowerApplicationBundle(bundle,{provider='',install='',entrypoint
  if(bundle.schema!=='nexusengine.application-bundle-ir/1'||bundle.diagnostics.length)throw new Error('Valid application bundle IR is required');
  const modules=[...bundle.modules].sort((a,b)=>a.entry<b.entry?-1:a.entry>b.entry?1:0),indices=new Map(modules.map((module,index)=>[module.entry,index]));
  const lowered=modules.map(module=>lowerApplication({...module,schema:'nexusengine.application-execution-ir/1'},{moduleOnly:true,retainSource,dynamic:new Map(bundle.links.filter(l=>l.from===module.entry&&l.kind==='dynamic').map(l=>[l.specifier,indices.get(l.to)]))}));
+ if(install&&indices.has('nexus:platform')){
+  const workers=(bundle.workers??[]).map(name=>`(${rustString(name)},${indices.get(name)})`);
+  provider+='\nconst NX_PLATFORM:u32='+indices.get('nexus:platform')+';\nconst NX_WORKERS:&[(&str,u32)]=&['+workers.join(',')+'];';
+ }
  const entry=indices.get(bundle.entry);if(entry===undefined)throw new Error('Unknown application bundle entry');
  const exports=modules[entry].exports;
  const exported=`const EXPORTS:&[(&str,u32)]=&[${[...exports].sort((a,b)=>Buffer.compare(Buffer.from(a.name),Buffer.from(b.name))).map(item=>`(${rustString(item.name)},${item.id})`).join(',')}];let index=EXPORTS.binary_search_by(|(candidate,_)|candidate.cmp(&name)).map_err(|_|Value::string("Unknown application export"))?;self.heap.binding(environment,EXPORTS[index].1).map_err(fault)`;

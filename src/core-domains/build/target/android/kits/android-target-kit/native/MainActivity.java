@@ -30,19 +30,34 @@ public final class MainActivity extends Activity implements GLSurfaceView.Render
     private int frames;
     private android.widget.TextView loading;
     private String budget;
-    private byte[] dispatch(String op,byte[] bytes) throws Exception {
-        if(op.startsWith("pixels/")){raster.upload(op,bytes);return null;}
-        String payload = new String(bytes,StandardCharsets.UTF_8);
-        switch (op) {
-            case "budget": return budget.getBytes(StandardCharsets.UTF_8);
-            case "surface": return ("["+width+","+height+","+getResources().getDisplayMetrics().density+"]").getBytes(StandardCharsets.UTF_8);
-            case "storage": return storage.perform(payload);
-            case "panels": panels.drawCommands(payload);return null;
-            case "raster": return raster.execute(payload);
-            case "bitmap": panels.present(raster.frame(Integer.parseInt(payload)));return null;
-            default: throw new UnsupportedOperationException(op);
-        }
+    private byte[] persist(String request)throws Exception{return storage.perform(request);}
+    private void renderPanels(String commands)throws Exception{panels.drawCommands(commands);}
+    private volatile android.app.AlertDialog activePrompt;
+    private final java.util.concurrent.atomic.AtomicReference<java.util.concurrent.CountDownLatch> waiting =
+        new java.util.concurrent.atomic.AtomicReference<>();
+    private boolean confirmAction(String prompt)throws InterruptedException{
+        java.util.concurrent.CountDownLatch done=new java.util.concurrent.CountDownLatch(1);
+        java.util.concurrent.atomic.AtomicBoolean accepted=new java.util.concurrent.atomic.AtomicBoolean();
+        if(!waiting.compareAndSet(null,done))return false;
+        try{
+            runOnUiThread(()->{
+                if(isFinishing()||isDestroyed()||waiting.get()!=done){done.countDown();return;}
+                activePrompt=new android.app.AlertDialog.Builder(this).setMessage(prompt)
+                    .setPositiveButton(android.R.string.ok,(d,id)->accepted.set(true))
+                    .setNegativeButton(android.R.string.cancel,null)
+                    .setOnDismissListener(d->done.countDown()).show();
+            });
+            done.await();
+            return accepted.get();
+        }finally{waiting.compareAndSet(done,null);}
     }
+    private void dismissPrompt(){
+        java.util.concurrent.CountDownLatch done=waiting.getAndSet(null);
+        if(done!=null)done.countDown();
+        if(activePrompt!=null){activePrompt.dismiss();activePrompt=null;}
+    }
+
+    // __DEVELOPMENT_COMMANDS__
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -96,6 +111,7 @@ public final class MainActivity extends Activity implements GLSurfaceView.Render
     }
     @Override protected void onResume(){super.onResume();surface.onResume();surface.queueEvent(()->signal(id,"resume",0,0,0,0));}
     @Override protected void onPause(){
+        dismissPrompt();
         boolean finish=isFinishing();
         surface.queueEvent(()->{
             signal(id,"pause",0,0,0,0);

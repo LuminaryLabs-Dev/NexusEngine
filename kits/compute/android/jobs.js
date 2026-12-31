@@ -1,8 +1,9 @@
 export const globals={Worker:'job',postMessage:'reply'};
 export function install(N){
-  const views=[ArrayBuffer,Int8Array,Uint8Array,Uint8ClampedArray,Int16Array,Uint16Array,
-    Int32Array,Uint32Array,Float32Array,Float64Array,BigInt64Array,BigUint64Array,DataView];
+  const views=N.nativeMessages?null:[ArrayBuffer,Int8Array,Uint8Array,Uint8ClampedArray,Int16Array,Uint16Array,
+    Int32Array,Uint32Array,Float32Array,Float64Array,globalThis.BigInt64Array,globalThis.BigUint64Array,DataView];
   function post(id,data,transfer){
+    if(N.nativeMessages)return nxSend(id,data);
     const buffers=Array.isArray(transfer)?transfer:transfer?.transfer;
     if(!buffers?.length)return nxSend(id,data);
     const ix=new Map(buffers.map((b,i)=>[b,i]));
@@ -30,6 +31,7 @@ export function install(N){
     nxSend(id,[pack(data),slots],...buffers);
   }
   function unpack(data){
+    if(N.nativeMessages)return data;
     if(!data[1].length)return data[0];
     const [payload,buffers]=data;
     const [root,slots]=payload,replacements=new Map(),seen=new Set();
@@ -81,3 +83,17 @@ export function nativeCalculations(){
   }
   return {emit,source:()=>cases.join('\n'),size:()=>cases.length,bufferCount:()=>buffers};
 }
+
+export const compiledJobs={
+  globals,
+  functions:{
+    nxMain:'Ok(Value::Bool(WORKER_REPLY.with(|tx|tx.borrow().is_none())))',
+    nxLaunch:'start_worker(&String::from_utf16_lossy(&to_text(heap,argument(args,0))?))',
+    nxSend:'worker_send(heap,args)'
+  },
+  source:`
+    N.nativeMessages=true;
+    (${install.toString()})(N);
+    export const workerResult=globalThis.nxResult,workerReceive=globalThis.nxReceive;
+  `
+};

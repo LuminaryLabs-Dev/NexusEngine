@@ -38,7 +38,7 @@ function androidBindings(runtime,provider){
 export const nativeBindings=androidBindings('runtime:rust','Rust');
 export const developmentBindings=androidBindings('runtime:quickjs-ng','QuickJS-NG');
 const files={
-  'player.cpp':'native/', 'CMakeLists.txt':'native/', 'MainActivity.java':'native/',
+  'player.cpp':'native/', 'activity.inc':'native/', 'CMakeLists.txt':'native/', 'MainActivity.java':'native/',
   'target.inc':'render/graphics-language-kit/', 'render.inc':'render/graphics-language-kit/', 'Raster.java':'render/graphics-language-kit/',
   'compute.inc':'compute/', 'audio.inc':'presentation/', 'Panels.java':'presentation/',
   'Touch.java':'interaction/', 'Storage.java':'runtime/'
@@ -55,6 +55,7 @@ function bootstrap(quality,worker=false){
     'globalThis.__nxIntrinsics=Object.freeze({...Object.fromEntries(Object.getOwnPropertyNames(Math).map(k=>[k,Math[k]])),integer:Number.isInteger,u8:Uint8Array,entries:Array.prototype.entries});',
     'globalThis.__nx={quality:'+JSON.stringify(quality)+',main:'+!worker+
       (worker?',resolution:[1,1,1]':',resolution:JSON.parse(nxPlatform("surface","")),budget:nxPlatform("budget","")')+'};',
+    ...(worker?[]:[`Object.assign(__nx,{layout:nxRead('layout.json'),confirm:()=>false,presentPanels:d=>nxPlatform('panels',d),persist:d=>nxPlatform('storage',d)});`]),
     ...domains.map(d=>'('+d.install.toString()+')(__nx);'),
     'for(const [key,property] of Object.entries('+JSON.stringify(names)+')){',
     ' if(__nx[property]!==undefined){__nx.app[key]=__nx[property];globalThis[key]=__nx[property];}',
@@ -62,10 +63,11 @@ function bootstrap(quality,worker=false){
   ].join('\n');
 }
 export function nativePlayer(app,tools,quality,xr=false,compiled=false){
-  const gradle=androidPlayerFiles(app,tools,quality,source('MainActivity.java').replace('__XR_SURFACE__',String(xr)),xr);
+  const gradle=androidPlayerFiles(app,tools,quality,source('MainActivity.java').replace('__XR_SURFACE__',String(xr))
+    .replace('    // __DEVELOPMENT_COMMANDS__',compiled?'':readFileSync(new URL('./native/development.inc',import.meta.url),'utf8')),xr);
   const cpp=compiled?{'application.cpp':readFileSync(new URL('./native/application.cpp',import.meta.url),'utf8')}:nexusGL.nativeSources();
   for (const name of Object.keys(files)) {
-    if(compiled&&!name.endsWith('.java')&&!['CMakeLists.txt','target.inc'].includes(name))continue;
+    if(compiled&&!name.endsWith('.java')&&!['CMakeLists.txt','target.inc','activity.inc'].includes(name))continue;
     if(name==='MainActivity.java')continue; // Already configured by androidPlayerFiles.
     if(name.endsWith('.java'))gradle['src/main/java/dev/nexusengine/player/'+name]=source(name);
     else cpp[name]=source(name);
@@ -198,7 +200,7 @@ async function linkPlayer({config,tools,work,app,cpp,run,network,qjs,record,byte
   return {record,bytecode,xr,library:'lib/'+abi+'/'+lib,identity:contentIntegrity(bytes)};
 }
 
-const compiledDomains=[runtime.compiledRuntime,render.compiledGraphics];
+const compiledDomains=[runtime.compiledRuntime,render.compiledGraphics,jobs.compiledJobs,storage.compiledStorage,panels.compiledPanels,layout.compiledLayout,input.compiledInput];
 function androidApplicationAbi(quality){
   const functions=Object.assign({},...compiledDomains.map(d=>d.functions));
   const globals=Object.assign({},...compiledDomains.map(d=>d.globals));
@@ -207,13 +209,13 @@ function androidApplicationAbi(quality){
   const source=[
     'const androidQuality='+JSON.stringify(quality)+';',
     ...compiledDomains.map(d=>d.source),
-    'export function event(type,pointerId,x,y,keyCode){if(type==="resize"){N.width=x;N.height=y}N.emit(new N.event(type,{pointerId,x,y,clientX:x,clientY:y,keyCode}))}',
-    'export function controllers(lx,ly,rx,ry,trigger,a,b,x,y,tracked){N.emit(new N.event("controllers",{lx,ly,rx,ry,trigger,a,b,x,y,tracked}))}',
     ...exports
   ].join('\n');
   const entries=Object.entries(functions);
   const entrypoints=readFileSync(new URL('./native/application.rs',import.meta.url),'utf8');
+  const workerSource=readFileSync(new URL('../../../../../../../kits/compute/android/workers.rs',import.meta.url),'utf8');
   const provider=`
+    ${workerSource}
     fn android_vector<const N:usize>(heap:&mut Heap,args:&[Value])->Result<[f64;N],Value>{
       let mut output=[0.;N];
       for (i,value) in output.iter_mut().enumerate(){*value=to_number(heap,argument(args,i))?;}
@@ -234,7 +236,7 @@ function androidApplicationAbi(quality){
 
 export async function compileApplication({config,tools,work,app,site,cpp,run,network,assets,html,abi}){
   const sources=new Map(),workers=[],entries=[];
-  const remove=[];
+  const remove=[],styles=[];
   for(const [,attrs,body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
     if(/\btype\s*=/.test(attrs)&&!/["'](?:module|text\/javascript)["']/.test(attrs))continue;
     const src=attrs.match(/\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
@@ -252,6 +254,7 @@ export async function compileApplication({config,tools,work,app,site,cpp,run,net
   if(!entries.length)throw Error('Native Android needs an executable module entry');
   for(const name of assets){
     const file=assertInside(site,path.join(site,name),'Android resource');
+    if(/\.css$/i.test(name))styles.push(await readFile(file,"utf8"));
     if(/\.(?:html?|css|map)$/i.test(name)||render.replacesArtifact(name)){remove.push(file);continue}
     if(/\.(?:wasm|qbc|[cm]?tsx?)$/i.test(name))throw Error('Uncompiled executable asset '+name);
     if(!/\.[cm]?js$/i.test(name))continue;
@@ -283,6 +286,10 @@ export async function compileApplication({config,tools,work,app,site,cpp,run,net
   const archiveHash=contentIntegrity(await readFile(archive));
   const linked=await linkPlayer({config,tools,work,app,cpp,run,network,archive,record:{archiveHash}});
   for(const file of remove)await rm(file);
+  const css=[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(m=>m[1]);
+  const layoutData=panels.compile(html,[...css,...styles].join('\n'));
+  if(layoutData.body.trim()||Object.values(uses).some(uses=>uses.document||uses.confirm))
+    await writeFile(path.join(site,'layout.json'),JSON.stringify(layoutData),{flag:'wx'});
   await writeFile(path.join(site,'native-notices.json'),stableJson(lowered.nativeNotices)+'\n',{flag:'wx'});
   return {proof:{entry,compiler:'rust',moduleHashes:bundle.sourceHashes,translations:uses,workers:bundle.workers,
     ir:bundle.contentHash,source:contentIntegrity(lowered.source),archive:archiveHash,

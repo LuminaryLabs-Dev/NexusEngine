@@ -31,6 +31,7 @@ pub extern "C" fn nexus_application_start()->*mut NexusApplication{
 }
 #[no_mangle]
 pub unsafe extern "C" fn nexus_application_frame(app:*mut NexusApplication)->bool{
+ if let Err(e)=nexus_standard::pump_workers(&mut *app){android_log(&(*app).error_text(&e));return false}
  android_call(&mut *app,"frame",&[Value::Number(nx_clock())])
 }
 #[no_mangle]
@@ -45,4 +46,4 @@ pub unsafe extern "C" fn nexus_application_controllers(app:*mut NexusApplication
  android_call(&mut *app,"controllers",&args)
 }
 #[no_mangle]
-pub unsafe extern "C" fn nexus_application_drop(app:*mut NexusApplication){if !app.is_null(){drop(Box::from_raw(app))}}
+pub unsafe extern "C" fn nexus_application_drop(app:*mut NexusApplication){if !app.is_null(){nexus_standard::close_workers();drop(Box::from_raw(app))}}

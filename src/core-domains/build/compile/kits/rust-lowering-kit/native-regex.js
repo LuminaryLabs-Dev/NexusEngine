@@ -21,6 +21,30 @@ fn regex_flags(heap:&mut Heap,_environment:Handle,this:Value,_args:&[Value])->Re
 fn regex_string(heap:&mut Heap,_environment:Handle,this:Value,_args:&[Value])->Result<Value,Value>{let object=reference(&this)?;let source=read_property(heap,object,&Key::text("source"))?;let source=to_text(heap,&source)?;let flags=read_property(heap,object,&Key::text("flags"))?;let flags=to_text(heap,&flags)?;let mut result=vec![47];result.extend(source);result.push(47);result.extend(flags);Ok(Value::utf16(result))}
 fn regex_advance(units:&[u16],index:usize,unicode:bool)->usize{if unicode&&index+1<units.len()&&(0xd800..=0xdbff).contains(&units[index])&&(0xdc00..=0xdfff).contains(&units[index+1]){index+2}else{index+1}}
 fn regex_substitute(replacement:&[u16],matched:&regress::Match,units:&[u16])->Vec<u16>{let mut result=Vec::new();let mut index=0;let has_names=matched.named_groups().next().is_some();while index<replacement.len(){if replacement[index]==36&&index+1<replacement.len(){match replacement[index+1]{36=>{result.push(36);index+=2;continue},38=>{result.extend_from_slice(&units[matched.range.clone()]);index+=2;continue},96=>{result.extend_from_slice(&units[..matched.range.start]);index+=2;continue},39=>{result.extend_from_slice(&units[matched.range.end..]);index+=2;continue},60 if has_names=>{if let Some(end)=replacement[index+2..].iter().position(|unit|*unit==62){let end=index+2+end;let name=String::from_utf16_lossy(&replacement[index+2..end]);if let Some(range)=matched.named_group(&name){result.extend_from_slice(&units[range]);}index=end+1;continue}},digit@48..=57=>{let mut number=(digit-48)as usize;let mut count=2;if index+2<replacement.len()&&(48..=57).contains(&replacement[index+2]){let combined=number*10+(replacement[index+2]-48)as usize;if combined>0&&combined<=matched.captures.len(){number=combined;count=3}}if number>0&&number<=matched.captures.len(){if let Some(range)=matched.captures[number-1].clone(){result.extend_from_slice(&units[range]);}index+=count;continue}},_=>{}}}result.push(replacement[index]);index+=1;}result}
+fn string_match_all(heap:&mut Heap,environment:Handle,this:Value,args:&[Value])->Result<Value,Value>{
+ let units=string_units(heap,&this)?;
+ let search=argument(args,0);
+ let (copy,initial)=if let Some(payload)=regex_payload(heap,search){
+   if !regex_data(&payload).global{return Err(Value::fault(NativeFaultKind::TypeError,"matchAll requires a global RegExp"))}
+   let initial=read_property(heap,reference(search)?,&Key::text("lastIndex"))?;
+   (regex_object(heap,environment,payload,None)?,initial)
+ }else{
+   let pattern=if matches!(search,Value::Undefined){vec![]}else{to_text(heap,search)?};
+   (regex_literal(heap,environment,pattern,vec![103])?,Value::Number(0.0))
+ };
+ let object=reference(&copy)?;
+ let payload=regex_payload(heap,&copy).ok_or_else(||Value::string("Invalid RegExp"))?;
+ let data=regex_data(&payload);
+ put_property(heap,object,Key::text("lastIndex"),initial)?;
+ let mut values=Vec::new();
+ while let Some(found)=regex_builtin_match(heap,object,data,&units)?{
+   values.push(regex_result(heap,environment,&found,&units,data.indices)?);
+   heap.check_array_length(values.len()).map_err(fault)?;
+   if found.range.is_empty(){put_property(heap,object,Key::text("lastIndex"),Value::Number(regex_advance(&units,found.range.end,data.unicode)as f64))?;}
+ }
+ let target=native_array(heap,environment,values)?;
+ make_iterator(heap,environment,target,IteratorKind::ArrayValues)
+}
 fn string_match(heap:&mut Heap,environment:Handle,this:Value,args:&[Value])->Result<Value,Value>{
  let units=string_units(heap,&this)?;
  let mut search=argument(args,0).clone();

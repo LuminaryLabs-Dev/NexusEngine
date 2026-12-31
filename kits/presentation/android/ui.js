@@ -43,7 +43,7 @@ export function compile(html,css){
   return {body,rules};
 }
 export function install(N){
-  const {body,rules}=JSON.parse(nxRead('layout.json'));
+  const {body,rules}=JSON.parse(N.layout);
   const decode=s=>s.replace(/&(amp|gt|lt|quot|#39|nbsp);/g,(_,k)=>({amp:'&',gt:'>',lt:'<',quot:'"','#39':"'",nbsp:' '})[k]);
   const dataKey=k=>k.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase());
   const voids=new Set(['input','meta','img','br','hr','link','source','wbr','path']);
@@ -195,7 +195,7 @@ export function install(N){
   doc.body=new Node('body');doc.head=new Node('head');
   doc.documentElement.append(doc.head,doc.body);
   doc.body.innerHTML=body;doc.baseURI='asset:///index.html';doc.location=N.location;
-  Object.assign(N.app,{document:doc,confirm:()=>false});
+  Object.assign(N.app,{document:doc,confirm:N.confirm});
   N.observer=class{observe(){} disconnect(){}};
   N.hits=[];
   const cache=new Map();
@@ -219,3 +219,29 @@ export function install(N){
   N.readyView=()=>dirty;
   N.clearDirty=()=>{dirty=false};
 }
+
+export const compiledPanels={
+  globals:{...globals,confirm:'confirm'},
+  functions:{
+    nxPresent:`
+      extern "C"{fn nx_panels(text:*const u16,n:usize)->i32;}
+      let units=to_text(heap,argument(args,0))?;
+      if unsafe{nx_panels(units.as_ptr(),units.len())}==0{return Err(Value::string("UI submission failed"))}
+      Ok(Value::Undefined)
+    `,
+    nxConfirm:`
+      extern "C"{fn nx_confirm(text:*const u16,n:usize)->i32;}
+      let units=to_text(heap,argument(args,0))?;
+      match unsafe{nx_confirm(units.as_ptr(),units.len())}{0=>Ok(Value::Bool(false)),1=>Ok(Value::Bool(true)),_=>Err(Value::string("Dialog unavailable"))}
+    `
+  },
+  source:`
+    if(N.main){
+      N.layout=nxRead('layout.json');
+      if(N.layout){
+        N.confirm=nxConfirm;N.presentPanels=nxPresent;
+        (${install.toString()})(N);
+      }
+    }
+  `
+};
