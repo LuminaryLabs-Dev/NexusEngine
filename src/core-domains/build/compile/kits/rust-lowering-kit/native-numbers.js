@@ -5,6 +5,24 @@ fn number_receiver(heap:&Heap,environment:Handle,value:&Value)->Result<f64,Value
 fn number_value(heap:&mut Heap,environment:Handle,this:Value,_args:&[Value])->Result<Value,Value>{Ok(Value::Number(number_receiver(heap,environment,&this)?))}
 fn number_string(heap:&mut Heap,environment:Handle,this:Value,args:&[Value])->Result<Value,Value>{let value=number_receiver(heap,environment,&this)?;let radix=if matches!(argument(args,0),Value::Undefined){10.0}else{string_integer(heap,argument(args,0))?};if !(2.0..=36.0).contains(&radix){return Err(json_failure(heap,environment,52,"Number radix must be between 2 and 36"))}if radix==10.0||!value.is_finite(){return text(&Value::Number(value)).map(Value::utf16)}Ok(Value::utf16(format_radix(value,radix as u32)))}
 fn number_fixed(heap:&mut Heap,environment:Handle,this:Value,args:&[Value])->Result<Value,Value>{let value=number_receiver(heap,environment,&this)?;let fraction=string_integer(heap,argument(args,0))?;if !(0.0..=100.0).contains(&fraction){return Err(json_failure(heap,environment,52,"Number fraction digits must be between 0 and 100"))}if !value.is_finite()||value.abs()>=1e21{return text(&Value::Number(value)).map(Value::utf16)}Ok(Value::string(ryu_js::Buffer::new().format_to_fixed(if value==0.0{0.0}else{value},fraction as u8)))}
+fn parse_float(heap:&mut Heap,_env:Handle,_this:Value,args:&[Value])->Result<Value,Value>{
+ let units=to_text(heap,argument(args,0))?;
+ let skip=units.iter().take_while(|v|white(**v)).count();
+ let text=String::from_utf16_lossy(&units[skip..]);
+ let bytes=text.as_bytes();
+ let mut i=if matches!(bytes.first(),Some(b'+')|Some(b'-')){1}else{0};
+ if text[i..].starts_with("Infinity"){return Ok(Value::Number(if bytes.first()==Some(&b'-'){f64::NEG_INFINITY}else{f64::INFINITY}))}
+ while bytes.get(i).is_some_and(u8::is_ascii_digit){i+=1}
+ if bytes.get(i)==Some(&b'.'){i+=1;while bytes.get(i).is_some_and(u8::is_ascii_digit){i+=1}}
+ if matches!(bytes.get(i),Some(b'e')|Some(b'E')){
+  let end=i;i+=1;
+  if matches!(bytes.get(i),Some(b'+')|Some(b'-')){i+=1}
+  let digits=i;
+  while bytes.get(i).is_some_and(u8::is_ascii_digit){i+=1}
+  if digits==i{i=end}
+ }
+ Ok(Value::Number(text[..i].parse().unwrap_or(f64::NAN)))
+}
 fn parse_integer(heap:&mut Heap,_env:Handle,_this:Value,args:&[Value])->Result<Value,Value>{
  let units=to_text(heap,argument(args,0))?;
  let text=String::from_utf16_lossy(&units);
@@ -22,6 +40,10 @@ fn parse_integer(heap:&mut Heap,_env:Handle,_this:Value,args:&[Value])->Result<V
  Ok(Value::Number(if negative{-number}else{number}))
 }
 fn setup_numbers(heap:&mut Heap,environment:Handle,constructor:Handle)->Result<(),Value>{
+ method(heap,constructor,environment,"parseFloat",1,parse_float)?;
+ let float=read_property(heap,constructor,&Key::text("parseFloat"))?;
+ heap.declare(environment,0x100009,true).map_err(fault)?;
+ heap.initialize(environment,0x100009,float).map_err(fault)?;
  method(heap,constructor,environment,"parseInt",2,parse_integer)?;
  let parser=read_property(heap,constructor,&Key::text("parseInt"))?;
  heap.declare(environment,0x100007,true).map_err(fault)?;

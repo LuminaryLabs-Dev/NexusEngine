@@ -1,6 +1,8 @@
 // The GL thread owns the Rust application. Only typed lifecycle calls cross
 // the device boundary. No code, serialized program or function lookup crosses it.
 #include <jni.h>
+#include <android/asset_manager_jni.h>
+#include <cstddef>
 #include <android/log.h>
 #include <GLES3/gl3.h>
 #include <chrono>
@@ -25,6 +27,26 @@ extern "C" {
   double nx_clock(){return chrono::duration<double,milli>(chrono::steady_clock::now().time_since_epoch()).count();}
   void nx_log(const char* data,size_t len){LOG("%.*s",int(min(len,size_t(4096))),data);}
 }
+
+static thread_local AAssetManager* resources;
+extern "C" ptrdiff_t nx_asset(const char* name,size_t length,void* bytes,size_t cap){
+  if(!resources)return -1;
+  string key="player/"+string(name,length);
+  auto asset=AAssetManager_open(resources,key.c_str(),AASSET_MODE_BUFFER);
+  if(!asset)return -1;
+  ptrdiff_t n=AAsset_getLength64(asset);
+  if(bytes){
+    if(n<0||size_t(n)!=cap)n=-1;
+    else if(n){
+      const void* p=AAsset_getBuffer(asset);
+      if(p)memcpy(bytes,p,cap);else n=-1;
+    }
+  }
+  AAsset_close(asset);
+  return n;
+}
+
+
 struct Player{
   Application* app=nullptr;
   SurfaceTarget target;
@@ -37,7 +59,8 @@ static thread_local int width,height;
 extern "C" int nx_width(){return width;}
 extern "C" int nx_height(){return height;}
 #define JNI(name) extern "C" JNIEXPORT
-JNI(start) jlong JNICALL Java_dev_nexusengine_player_MainActivity_start(JNIEnv*env,jobject host,jobject){
+JNI(start) jlong JNICALL Java_dev_nexusengine_player_MainActivity_start(JNIEnv*env,jobject host,jobject manager){
+  resources=AAssetManager_fromJava(env,manager);
   auto p=new Player();
   auto cls=env->GetObjectClass(host);
   width=env->GetIntField(host,env->GetFieldID(cls,"width","I"));

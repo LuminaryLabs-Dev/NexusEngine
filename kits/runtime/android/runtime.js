@@ -9,8 +9,8 @@ export const globals={
   CustomEvent:'event',addEventListener:'listen',removeEventListener:'unlisten',dispatchEvent:'emit'
 };
 export function install(N){
-  const env=globalThis,main=typeof nxPlatform==='function';
-  const [w,h,d]=main?JSON.parse(nxPlatform('surface','')):[1,1,1];
+  const env=globalThis,main=N.main;
+  const [w,h,d]=N.resolution;
   const logger={log:nxPrint,warn:nxPrint,error:nxPrint,debug:nxPrint,info:nxPrint,
     time(){},timeEnd(){},assert(test,...a){if(!test)nxPrint(...a)}};
   const escape=s=>encodeURIComponent(String(s));
@@ -78,7 +78,7 @@ export function install(N){
   };
   const app=main?makeTarget({}):makeTarget(env);
   N.adaptive=N.quality==='auto';
-  if(N.quality==='auto'&&main&&nxPlatform('budget','')==='low')N.quality='low';
+  if(N.quality==='auto'&&main&&N.budget==='low')N.quality='low';
   const location=new Asset('asset:///index.html?quality='+N.quality);
   const device={maxTouchPoints:10,hardwareConcurrency:4,userAgent:'Nexus Android',platform:'Android',language:'en-US'};
   Object.assign(N,{width:w,height:h,scale:1,density:d,device,main,app,event:Notice,target:makeTarget,
@@ -102,67 +102,81 @@ export function install(N){
   env.nxFrame=()=>{
     const now=nxNow();
     for(const [id,t] of [...timers])if(now>=t.at){if(t.repeat)t.at=now+t.repeat;else timers.delete(id);t.fn(...t.args)}
-    const current=[...frames.values()];frames.clear();
-    for(const fn of current)fn(now);
+    const current=[...frames];
+    for(const [id,fn] of current)if(frames.delete(id))fn(now);
     N.flushGraphics?.();
     N.present?.();
     if(current.length&&lastFrame++===0)nxPrint('First native animation frame');
   };
 }
 
-// Compiled with the application. Keep lifecycle state in the same heap as the
-// callbacks so closing one player releases its subscriptions and pending jobs.
+// Compile the same timing, URL, event and offline resource services into the
+// application. Typed device operations are supplied by the Android linker.
 export const compiledRuntime={
-  globals:{performance:'clock',console:'logger',requestAnimationFrame:'scheduleFrame',cancelAnimationFrame:'cancel',
-    addEventListener:'listen',removeEventListener:'unlisten',innerWidth:'width',innerHeight:'height',
-    setTimeout:'timeout',clearTimeout:'cancel',setInterval:'interval',clearInterval:'cancel'},
-  functions:{nxNow:'Ok(Value::Number(unsafe{crate::nx_clock()}))',
+  globals:{...globals,globalThis:'app',atob:'decode64',encodeURIComponent:'encodePart',decodeURIComponent:'decodePart',
+    Blob:'blob',process:'nodeProcess'},
+  functions:{
+    nxNow:'Ok(Value::Number(unsafe{crate::nx_clock()}))',
     nxWidth:'Ok(Value::Number(unsafe{crate::nx_width()} as f64))',
     nxHeight:'Ok(Value::Number(unsafe{crate::nx_height()} as f64))',
-    nxLog:`let mut items=Vec::new();
+    nxPrint:`let mut items=Vec::new();
       for v in args{let primitive=to_primitive(heap,v,true)?;items.push(String::from_utf16_lossy(&text(&primitive)?));}
-      crate::android_log(&items.join(" "));Ok(Value::Undefined)`},
+      crate::android_log(&items.join(" "));Ok(Value::Undefined)`,
+    nxRead:`
+      extern "C" {fn nx_asset(name:*const u8,len:usize,bytes:*mut u8,cap:usize)->isize;}
+      let key=String::from_utf16_lossy(&to_text(heap,argument(args,0))?);
+      if key.split('/').any(|s|s.is_empty()||s==".."||s==".")||key.contains('\\0')||key.contains('\\\\'){return Err(Value::string("Invalid packaged asset"))}
+      let size=unsafe{nx_asset(key.as_ptr(),key.len(),std::ptr::null_mut(),0)};
+      if size<0{return Ok(Value::Null)}
+      check_byte_length(size as usize)?;
+      let mut bytes=vec![0u8;size as usize];
+      if unsafe{nx_asset(key.as_ptr(),key.len(),bytes.as_mut_ptr(),bytes.len())}!=size{return Err(Value::string("Asset changed during read"))}
+      if argument(args,1).truthy(){make_buffer(heap,environment,bytes,None)}else{Ok(Value::string(&String::from_utf8_lossy(&bytes)))}
+    `,
+    nxEncode:`
+      let value=String::from_utf16(&to_text(heap,argument(args,0))?).map_err(|_|Value::string("Invalid component"))?;
+      let mut out=String::new();
+      for byte in value.bytes(){if byte.is_ascii_alphanumeric()||b"-_.!~*'()".contains(&byte){out.push(byte as char)}else{out.push_str(&format!("%{:02X}",byte));}}
+      Ok(Value::string(&out))
+    `,
+    nxDecode:`
+      let value=String::from_utf16_lossy(&to_text(heap,argument(args,0))?);let mut bytes=value.bytes();let mut out=Vec::new();
+      while let Some(b)=bytes.next(){
+        if b!=37{out.push(b);continue}
+        let mut digit=||bytes.next().and_then(|ch|(ch as char).to_digit(16)).ok_or_else(||Value::string("Invalid URL escape"));
+        out.push((digit()?*16+digit()?)as u8);
+      }
+      Ok(Value::string(std::str::from_utf8(&out).map_err(|_|Value::string("Invalid encoded text"))?))
+    `,
+    nxAtob:`
+      let mut units=Vec::new();let mut bits=0;let mut data=0u32;let mut pad=0;
+      for unit in to_text(heap,argument(args,0))?{
+        match unit{9|10|12|13|32=>continue,61=>{pad+=1;continue},_=>()}
+        if pad>0{return Err(Value::string("Invalid base64 padding"))}
+        let v=match unit{65..=90=>unit-65,97..=122=>unit-71,48..=57=>unit+4,43=>62,47=>63,_=>return Err(Value::string("Invalid base64"))};
+        data=(data<<6)|v as u32;bits+=6;
+        if bits>=8{bits-=8;units.push(((data>>bits)&255) as u16)}
+      }
+      if bits==6||pad>2||pad!=0&&bits!=pad*2{return Err(Value::string("Invalid base64 length"))}
+      Ok(Value::utf16(units))
+    `
+  },
   source:`
-    export const clock={now:nxNow},logger={log:nxLog,info:nxLog,debug:nxLog,error:nxLog,warn:nxLog};
-    export let width=nxWidth(),height=nxHeight();
-    let serial=0;
-    const frames=new Map(),timers=new Map(),listeners=new Map();
-    export function scheduleFrame(fn){const id=++serial;frames.set(id,fn);return id}
-    export function cancel(id){frames.delete(id);timers.delete(id)}
-    function timer(fn,ms,repeat,args){
-      const id=++serial;timers.set(id,{fn,at:nxNow()+ms,repeat,args});return id
-    }
-    export function timeout(fn,delay=0,...args){return timer(fn,Math.max(0,delay),0,args)}
-    export function interval(fn,delay=0,...args){const t=Math.max(1,delay);return timer(fn,t,t,args)}
-    export function frame(now){
-      for(const [id,item] of [...timers]){
-        if(item.at>now||!timers.has(id))continue;
-        if(item.repeat)item.at=now+item.repeat;else timers.delete(id);
-        item.fn(...item.args);
+    const globalThis={},nxClone=structuredClone,encodeURIComponent=nxEncode,decodeURIComponent=nxDecode;
+    const N={main:true,resolution:[nxWidth(),nxHeight(),1],quality:androidQuality,nodeProcess:undefined};
+    (${install.toString()})(N);
+    N.decode64=nxAtob;N.encodePart=nxEncode;N.decodePart=nxDecode;
+    N.blob=class{
+      constructor(parts=[],options={}){
+        this.type=String(options.type??'').toLowerCase();
+        const chunks=parts.map(v=>v instanceof N.blob?v.data:v instanceof ArrayBuffer?new Uint8Array(v):
+          ArrayBuffer.isView(v)?new Uint8Array(v.buffer,v.byteOffset,v.byteLength):new TextEncoder().encode(String(v)));
+        this.size=chunks.reduce((n,v)=>n+v.length,0);this.data=new Uint8Array(this.size);
+        let offset=0;for(const chunk of chunks){this.data.set(chunk,offset);offset+=chunk.length}
       }
-      for(const [id,fn] of [...frames])if(frames.delete(id))fn(now);
-    }
-    export function listen(type,fn,options){
-      if(!listeners.has(type))listeners.set(type,new Map());
-      const handlers=listeners.get(type);
-      if(!handlers.has(fn))handlers.set(fn,!!options?.once);
-    }
-    export function unlisten(type,fn){listeners.get(type)?.delete(fn)}
-    function deliver(e){
-      const handlers=listeners.get(e.type);
-      if(!handlers)return;
-      for(const [fn,once] of [...handlers]){
-        if(!handlers.has(fn))continue;
-        if(once)handlers.delete(fn);
-        fn(e);
-      }
-    }
-    export function event(type,pointerId,x,y,keyCode){
-      if(type==='resize'){width=x;height=y}
-      deliver({type,pointerId,x,y,clientX:x,clientY:y,keyCode});
-    }
-    export function controllers(lx,ly,rx,ry,trigger,a,b,x,y,tracked){
-      deliver({type:'controllers',lx,ly,rx,ry,trigger,a,b,x,y,tracked});
-    }
+      async arrayBuffer(){return this.data.slice().buffer}
+      async text(){return new N.decoder().decode(this.data)}
+    };
+    export const frame=globalThis.nxFrame;
   `
 };

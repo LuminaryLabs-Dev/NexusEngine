@@ -5,7 +5,14 @@ fn same_key(left:&Value,right:&Value)->bool{left.strict_equal(right)||matches!((
 fn positive_zero(value:Value)->Value{match value{Value::Number(number)if number==0.0=>Value::Number(0.0),value=>value}}
 fn collection_handle(heap:&Heap,value:&Value,brand:&str)->Result<Handle,Value>{let handle=reference(value)?;let valid=match(heap.node(handle).map_err(fault)?,brand){(Node::Map{..},"Map")|(Node::Set{..},"Set")|(Node::WeakMap{..},"WeakMap")|(Node::WeakSet{..},"WeakSet")=>true,_=>false};if valid{Ok(handle)}else{Err(Value::fault(NativeFaultKind::TypeError,"incompatible collection receiver"))}}
 pub fn make_iterator(heap:&mut Heap,environment:Handle,target:Value,kind:IteratorKind)->Result<Value,Value>{let prototype=intrinsic(heap,environment,64)?;Ok(Value::Ref(heap.allocate(Node::Iterator{prototype:Some(prototype),extensible:true,properties:vec![],environment,target,kind,index:0,done:false}).map_err(fault)?))}
-pub fn iterable(heap:&mut Heap,environment:Handle,source:Value)->Result<Option<Value>,Value>{let kind=match &source{Value::String(_)=>IteratorKind::StringValues,Value::Ref(handle)=>match heap.node(*handle).map_err(fault)?{Node::Array{..}=>IteratorKind::ArrayValues,Node::Map{..}=>IteratorKind::MapEntries,Node::Set{..}=>IteratorKind::SetValues,Node::Iterator{..}=>return Ok(Some(source)),Node::NativeObject{payload,..}if payload.as_any().downcast_ref::<ViewPayload>().is_some_and(|view|view.kind!=ViewKind::Data)=>IteratorKind::TypedValues,_=>return Ok(None)},_=>return Ok(None)};Ok(Some(make_iterator(heap,environment,source,kind)?))}
+pub fn iterable(heap:&mut Heap,environment:Handle,source:Value)->Result<Option<Value>,Value>{let kind=match &source{Value::String(_)=>IteratorKind::StringValues,Value::Ref(handle)=>match heap.node(*handle).map_err(fault)?{Node::Array{..}=>IteratorKind::ArrayValues,Node::Map{..}=>IteratorKind::MapEntries,Node::Set{..}=>IteratorKind::SetValues,Node::Iterator{..}=>return Ok(Some(source)),Node::NativeObject{payload,..}if payload.as_any().downcast_ref::<ViewPayload>().is_some_and(|view|view.kind!=ViewKind::Data)=>IteratorKind::TypedValues,_=>{
+  let method=read_property(heap,*handle,&Key::Symbol(1))?;
+  if matches!(method,Value::Undefined|Value::Null){return Ok(None)}
+  let code=callable(heap,&method)?;
+  let result=heap.call(code,source.clone(),&[])?;
+  reference(&result)?;
+  return Ok(Some(result))
+ }},_=>return Ok(None)};Ok(Some(make_iterator(heap,environment,source,kind)?))}
 pub fn iterator_value(heap:&mut Heap,iterator:Handle)->Result<Option<Value>,Value>{
  let(environment,target,kind,mut index,done)=match heap.node(iterator).map_err(fault)?{Node::Iterator{environment,target,kind,index,done,..}=>(*environment,target.clone(),*kind,*index,*done),_=>return Err(Value::fault(NativeFaultKind::TypeError,"iterator receiver required"))};if done{return Ok(None)}
  let mut result=None;

@@ -82,8 +82,39 @@ fn number_nan(_heap:&mut Heap,_environment:Handle,_this:Value,args:&[Value])->Re
 fn string_constructor(heap:&mut Heap,_environment:Handle,_this:Value,args:&[Value])->Result<Value,Value>{Ok(Value::utf16(if args.is_empty(){vec![]}else{to_text(heap,&args[0])?}))}
 fn boolean_constructor(_heap:&mut Heap,_environment:Handle,_this:Value,args:&[Value])->Result<Value,Value>{Ok(Value::Bool(argument(args,0).truthy()))}
 fn from_char_code(_heap:&mut Heap,_environment:Handle,_this:Value,args:&[Value])->Result<Value,Value>{Ok(Value::utf16(args.iter().map(|value|number(value).map(|value|nexus_uint32(value)as u16)).collect::<Result<Vec<_>,_>>()?))}
+
+fn native_symbol(_heap:&mut Heap,_environment:Handle,_this:Value,_args:&[Value])->Result<Value,Value>{
+ static NEXT:std::sync::atomic::AtomicU64=std::sync::atomic::AtomicU64::new(16);
+ let id=NEXT.fetch_update(std::sync::atomic::Ordering::Relaxed,std::sync::atomic::Ordering::Relaxed,|n|n.checked_add(1))
+   .map_err(|_|Value::fault(NativeFaultKind::RangeError,"Symbol identity exhausted"))?;
+ Ok(Value::Symbol(id))
+}
+fn native_iterator_self(_heap:&mut Heap,_env:Handle,this:Value,_args:&[Value])->Result<Value,Value>{Ok(this)}
+fn native_iterable(heap:&mut Heap,env:Handle,this:Value,_args:&[Value])->Result<Value,Value>{
+ iterable(heap,env,this)?.ok_or_else(||Value::fault(NativeFaultKind::TypeError,"Not an iterable"))
+}
+fn setup_symbols(heap:&mut Heap,environment:Handle)->Result<(),Value>{
+ let symbol=function(heap,environment,native_symbol,"Symbol",0)?;
+ let handle=reference(&symbol)?;
+ for (id,name) in [(1,"iterator"),(2,"asyncIterator"),(3,"toStringTag"),(4,"species"),(5,"toPrimitive")]{
+  heap.define(handle,Property{key:Key::text(name),value:Value::Symbol(id),enumerable:false,writable:false,configurable:false,accessor:None}).map_err(fault)?;
+ }
+ heap.declare(environment,0x100008,true).map_err(fault)?;
+ heap.initialize(environment,0x100008,symbol).map_err(fault)?;
+ let identity=function(heap,environment,native_iterator_self,"[Symbol.iterator]",0)?;
+ let built_in=function(heap,environment,native_iterable,"values",0)?;
+ for id in [13,60,61,64,77,78,1048832,1048833,1048834,1048835,1048836,1048837,1048838]{
+  let target=intrinsic(heap,environment,id)?;
+  let method=if id==64{identity.clone()}else if id==60{read_property(heap,target,&Key::text("entries"))?}
+   else{let value=read_property(heap,target,&Key::text("values"))?;if matches!(value,Value::Undefined){built_in.clone()}else{value}};
+  heap.define(target,Property{key:Key::Symbol(1),value:method,enumerable:false,writable:true,configurable:true,accessor:None}).map_err(fault)?;
+ }
+ Ok(())
+}
+
+
 pub fn create(heap:&mut Heap)->Result<Handle,Value>{
- let environment=heap.environment(None).map_err(fault)?;setup_objects(heap,environment)?;setup_arrays(heap,environment)?;setup_errors(heap,environment)?;heap.bind_fault_factory(environment,native_fault_object).map_err(fault)?;setup_collections(heap,environment)?;setup_clone(heap,environment)?;setup_json(heap,environment)?;setup_array_advanced(heap,environment)?;setup_strings(heap,environment)?;setup_regex(heap,environment)?;setup_bigint(heap,environment)?;setup_buffers(heap,environment)?;setup_url(heap,environment)?;setup_date(heap,environment)?;setup_promises(heap,environment)?;let math=heap.allocate(Node::Object{prototype:Some(intrinsic(heap,environment,11)?),extensible:true,properties:vec![]}).map_err(fault)?;
+ let environment=heap.environment(None).map_err(fault)?;setup_objects(heap,environment)?;setup_arrays(heap,environment)?;setup_errors(heap,environment)?;heap.bind_fault_factory(environment,native_fault_object).map_err(fault)?;setup_collections(heap,environment)?;setup_clone(heap,environment)?;setup_json(heap,environment)?;setup_array_advanced(heap,environment)?;setup_strings(heap,environment)?;setup_regex(heap,environment)?;setup_bigint(heap,environment)?;setup_buffers(heap,environment)?;setup_url(heap,environment)?;setup_date(heap,environment)?;setup_promises(heap,environment)?;setup_symbols(heap,environment)?;let math=heap.allocate(Node::Object{prototype:Some(intrinsic(heap,environment,11)?),extensible:true,properties:vec![]}).map_err(fault)?;
  let methods:&[(&str,usize,NativeCode)]=&[("max",2,math_max),("min",2,math_min),("abs",1,math_abs),("floor",1,math_floor),("ceil",1,math_ceil),("trunc",1,math_trunc),("round",1,math_round),("sign",1,math_sign),("sqrt",1,math_sqrt),("sin",1,math_sin),("cos",1,math_cos),("tan",1,math_tan),("asin",1,math_asin),("acos",1,math_acos),("atan",1,math_atan),("atan2",2,math_atan2),("exp",1,math_exp),("log",1,math_log),("log2",1,math_log2),("log10",1,math_log10),("pow",2,math_pow),("hypot",2,math_hypot),("imul",2,math_imul),("clz32",1,math_clz32),("fround",1,math_fround)];
  for(name,length,code)in methods{method(heap,math,environment,name,*length,*code)?;}method(heap,math,environment,"random",0,math_random)?;
  for(name,value)in [("E",std::f64::consts::E),("PI",std::f64::consts::PI),("LN2",std::f64::consts::LN_2),("LN10",std::f64::consts::LN_10),("LOG2E",std::f64::consts::LOG2_E),("LOG10E",std::f64::consts::LOG10_E),("SQRT2",std::f64::consts::SQRT_2),("SQRT1_2",std::f64::consts::FRAC_1_SQRT_2)]{constant(heap,math,name,value)?;}

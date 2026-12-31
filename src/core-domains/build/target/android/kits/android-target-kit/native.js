@@ -53,7 +53,8 @@ function bootstrap(quality,worker=false){
   if(worker)delete names.window;
   return [
     'globalThis.__nxIntrinsics=Object.freeze({...Object.fromEntries(Object.getOwnPropertyNames(Math).map(k=>[k,Math[k]])),integer:Number.isInteger,u8:Uint8Array,entries:Array.prototype.entries});',
-    'globalThis.__nx={quality:'+JSON.stringify(quality)+'};',
+    'globalThis.__nx={quality:'+JSON.stringify(quality)+',main:'+!worker+
+      (worker?',resolution:[1,1,1]':',resolution:JSON.parse(nxPlatform("surface","")),budget:nxPlatform("budget","")')+'};',
     ...domains.map(d=>'('+d.install.toString()+')(__nx);'),
     'for(const [key,property] of Object.entries('+JSON.stringify(names)+')){',
     ' if(__nx[property]!==undefined){__nx.app[key]=__nx[property];globalThis[key]=__nx[property];}',
@@ -76,7 +77,7 @@ export function nativePlayer(app,tools,quality,xr=false,compiled=false){
     }))for(const name of names)
         cpp[name]=readFileSync(new URL('../../../openxr/kits/openxr-'+kit+'-kit/native/'+name,import.meta.url),'utf8');
   }
-  if(compiled)return {gradle,cpp,abi:androidApplicationAbi()};
+  if(compiled)return {gradle,cpp,abi:androidApplicationAbi(quality)};
   const player={'host.js':bootstrap(quality),'worker.js':bootstrap(quality,true)};
   const compiler=contentIntegrity([panels.compile,lowerPlatformGlobals,specializeArithmetic,specializeBuffers,jobs.nativeCalculations,bytecodeSource,precompileModules,compilePlayer,lowerProject,nexusGL.linkFactory,render.replacesArtifact].join('\n'));
   return {gradle,cpp,player,compiler};
@@ -198,10 +199,18 @@ async function linkPlayer({config,tools,work,app,cpp,run,network,qjs,record,byte
 }
 
 const compiledDomains=[runtime.compiledRuntime,render.compiledGraphics];
-function androidApplicationAbi(){
+function androidApplicationAbi(quality){
   const functions=Object.assign({},...compiledDomains.map(d=>d.functions));
   const globals=Object.assign({},...compiledDomains.map(d=>d.globals));
-  const source=compiledDomains.map(d=>d.source).join('\n');
+  const exports=[...new Set(Object.values(globals))].map(key=>'export const port_'+key+'=N.'+key+';');
+  for(const key of Object.keys(globals))globals[key]='port_'+globals[key];
+  const source=[
+    'const androidQuality='+JSON.stringify(quality)+';',
+    ...compiledDomains.map(d=>d.source),
+    'export function event(type,pointerId,x,y,keyCode){if(type==="resize"){N.width=x;N.height=y}N.emit(new N.event(type,{pointerId,x,y,clientX:x,clientY:y,keyCode}))}',
+    'export function controllers(lx,ly,rx,ry,trigger,a,b,x,y,tracked){N.emit(new N.event("controllers",{lx,ly,rx,ry,trigger,a,b,x,y,tracked}))}',
+    ...exports
+  ].join('\n');
   const entries=Object.entries(functions);
   const entrypoints=readFileSync(new URL('./native/application.rs',import.meta.url),'utf8');
   const provider=`
@@ -275,7 +284,7 @@ export async function compileApplication({config,tools,work,app,site,cpp,run,net
   const linked=await linkPlayer({config,tools,work,app,cpp,run,network,archive,record:{archiveHash}});
   for(const file of remove)await rm(file);
   await writeFile(path.join(site,'native-notices.json'),stableJson(lowered.nativeNotices)+'\n',{flag:'wx'});
-  return {proof:{entry,compiler:'rust',moduleHashes:bundle.sourceHashes,translations:uses,workers,
+  return {proof:{entry,compiler:'rust',moduleHashes:bundle.sourceHashes,translations:uses,workers:bundle.workers,
     ir:bundle.contentHash,source:contentIntegrity(lowered.source),archive:archiveHash,
     identity:linked.identity,library:linked.library,...(linked.xr&&{openxr:'tracked-canvas'})},
     records:[...lowered.nativeSources,...(linked.xr?[linked.xr]:[])]};

@@ -1,3 +1,4 @@
+import {collectSpecifiers} from "../../../source/kits/module-graph-kit/services.js";
 import {prepareApplicationModule} from "../../../analysis/kits/effect-analysis-kit/services.js";
 import path from "node:path";
 import {
@@ -96,7 +97,8 @@ export function createExecutionIrService() {
   // compiled module, never permission to execute the contents of an asset.
   function linkApplication({sources,entry,workers=[],platform,ir,validation}){
     const records=[],modules=[],pending=[entry,...workers];
-    const visited=new Set(),uses={};
+    const visited=new Set(),uses={},roots=new Set(workers);
+    const diagnostics=[];
     while(pending.length){
       const file=pending.shift();
       if(visited.has(file))continue;
@@ -111,11 +113,26 @@ export function createExecutionIrService() {
       });
       uses[file]=translations;
       const parsed=ir.parseApplication(code,file);
+      if(!builtIn){
+        const workerNames=new Set(Object.entries(platform.globals).filter(([name])=>name==='Worker').map(([,name])=>name));
+        const aliases=new Set(),urlAliases=new Set();
+        for(const stmt of parsed.sourceFile.statements){
+          if(stmt.moduleSpecifier?.text!=='nexus:platform')continue;
+          for(const spec of stmt.importClause?.namedBindings?.elements??[])
+            if(workerNames.has(spec.propertyName?.text??spec.name.text))aliases.add(spec.name.text);
+            else if(platform.globals.URL&&(spec.propertyName?.text??spec.name.text)===platform.globals.URL)urlAliases.add(spec.name.text);
+        }
+        for(const ref of collectSpecifiers(parsed.sourceFile,{workerAliases:aliases,urlAliases,resource:'asset:///'+file})){
+          if(ref.kind!=='worker')continue;
+          const worker=ref.specifier.startsWith('/')?ref.specifier.slice(1):path.posix.join(path.posix.dirname(file),ref.specifier);
+          if(!sources.has(worker))throw Error(file+': missing packaged worker '+worker);
+          roots.add(worker);pending.push(worker);
+        }
+      }
       const module=ir.application({parsed,platformGlobals:builtIn?platform.functions:[]});
       const executable=application(module);
       const checked=validation.application(module,executable);
-      if(!checked.ok)throw Error(file+': '+checked.errors.slice(0,12).map(
-        e=>[e.line,e.column,e.message??e.code].filter(Boolean).join(':')).join(', '));
+      if(!checked.ok)for(const error of checked.errors)diagnostics.push({...error,path:file});
       const imports=[];
       for(const {specifier} of module.imports){
         const resolved=specifier==='nexus:platform'?specifier:
@@ -129,7 +146,16 @@ export function createExecutionIrService() {
       records.push({path:file,imports});
       modules.push(executable);
     }
-    const bundle=applicationBundle({modules,entry,moduleGraph:{modules:records},workers});
+    if(diagnostics.length){
+      const unique=new Map();
+      for(const item of diagnostics){
+        const reason=item.message??item.code;
+        if(!unique.has(reason))unique.set(reason,[item.path,item.line,item.column,reason].filter(Boolean).join(':'));
+      }
+      throw Error('Native application requires '+unique.size+' capabilities across '+modules.length+
+        ' modules ('+roots.size+' workers): '+[...unique.values()].slice(0,32).join(', '));
+    }
+    const bundle=applicationBundle({modules,entry,moduleGraph:{modules:records},workers:[...roots]});
     const checked=validation.applicationBundle(bundle);
     if(!checked.ok)throw Error('Native module linking failed: '+JSON.stringify(checked.errors.slice(0,4)));
     return {bundle,uses};

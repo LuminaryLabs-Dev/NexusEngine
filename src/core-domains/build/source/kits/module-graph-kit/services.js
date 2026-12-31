@@ -18,7 +18,23 @@ const RESOLUTION_SUFFIXES = Object.freeze([
   "/index.js", "/index.mjs", "/index.ts", "/index.tsx"
 ]);
 
-function collectSpecifiers(sourceFile) {
+// A bundler may wrap a module-relative worker URL in a string conversion
+// and a second URL. Only follow literal paths based on this module.
+function packagedWorker(url,aliases,resource) {
+  if(!url||!ts.isNewExpression(url)||!ts.isIdentifier(url.expression)||url.expression.text!=='URL'&&!aliases.has(url.expression.text))return;
+  let [file,base]=url.arguments??[];
+  if(!file||!base)return;
+  const local=ts.isPropertyAccessExpression(base)&&base.name.text==='url'&&
+      ts.isMetaProperty(base.expression)&&base.expression.keywordToken===ts.SyntaxKind.ImportKeyword;
+  if(!local&&!(resource&&ts.isStringLiteralLike(base)&&base.text===resource))return;
+  if(ts.isBinaryExpression(file)&&file.operatorToken.kind===ts.SyntaxKind.PlusToken&&
+    ts.isStringLiteralLike(file.left)&&file.left.text==='')file=file.right;
+  if(ts.isPropertyAccessExpression(file)&&file.name.text==='href')return packagedWorker(file.expression,aliases,resource);
+  if(!ts.isStringLiteralLike(file)||/^[a-z]+:|^\/\//i.test(file.text))return;
+  return /^[./]/.test(file.text)?file.text:'./'+file.text;
+}
+
+export function collectSpecifiers(sourceFile,{workerAliases=new Set(),urlAliases=new Set(),resource}={}) {
   const records = [];
   function add(specifier, kind, position) {
     records.push({ specifier, kind, position });
@@ -29,17 +45,10 @@ function collectSpecifiers(sourceFile) {
         add(node.moduleSpecifier.text, ts.isImportDeclaration(node) ? "import" : "export", node.pos);
       }
     } else if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) &&
-               ['Worker','SharedWorker'].includes(node.expression.text)) {
+               (['Worker','SharedWorker'].includes(node.expression.text)||workerAliases.has(node.expression.text))) {
       // A worker is rooted in its own execution scope but still part of the build closure.
-      const url = node.arguments?.[0];
-      if (url && ts.isNewExpression(url) && ts.isIdentifier(url.expression) && url.expression.text === 'URL') {
-        const [file, base] = url.arguments ?? [];
-        if (file && ts.isStringLiteralLike(file) && base && ts.isPropertyAccessExpression(base) &&
-            base.name.text === 'url' && ts.isMetaProperty(base.expression) &&
-            base.expression.keywordToken === ts.SyntaxKind.ImportKeyword) {
-          add(file.text, 'worker', node.pos);
-        }
-      }
+      const file=packagedWorker(node.arguments?.[0],urlAliases,resource);
+      if(file)add(file,'worker',node.pos);
     } else if (ts.isCallExpression(node)) {
       if (node.expression.kind === ts.SyntaxKind.ImportKeyword && ts.isStringLiteralLike(node.arguments[0])) {
         add(node.arguments[0].text, "dynamic-import", node.pos);

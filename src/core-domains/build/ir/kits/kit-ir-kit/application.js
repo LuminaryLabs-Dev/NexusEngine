@@ -20,7 +20,7 @@ export function createApplicationKitIr({parsed,entry=parsed.record.path,platform
  let symbol=100,sequence=0,functionDepth=0,loopDepth=0,switchDepth=0;
  const globals=new Map([['Object',{id:2}],['undefined',{id:3,literal:'undefined'}],['NaN',{id:4,literal:'nan'}],['Infinity',{id:5,literal:'infinity'}],['Math',{id:6}],['Number',{id:7}],['String',{id:8}],['Boolean',{id:9}],['Array',{id:15}],['Error',{id:16}],['TypeError',{id:17}],['RangeError',{id:18}],['Map',{id:25}],['Set',{id:26}],['WeakMap',{id:27}],['WeakSet',{id:28}],['structuredClone',{id:24}],['Function',{id:20}],['JSON',{id:23}],['SyntaxError',{id:31}],['RegExp',{id:40}],['AggregateError',{id:42}],['BigInt',{id:43}],['ReferenceError',{id:44}],['ArrayBuffer',{id:45}],['Uint8Array',{id:46}],['Uint32Array',{id:47}],['DataView',{id:48}],['TextEncoder',{id:49}],['URL',{id:82}],['Date',{id:81}],['Promise',{id:87}]]);
  // Keep intrinsic slots distinct from user lexical identifiers and from one another.
- for(const [index,name] of ['Float32Array','Float64Array','Int32Array','Uint16Array','Uint8ClampedArray','Int8Array','Int16Array','parseInt'].entries())
+ for(const [index,name] of ['Float32Array','Float64Array','Int32Array','Uint16Array','Uint8ClampedArray','Int8Array','Int16Array','parseInt','Symbol','parseFloat'].entries())
   globals.set(name,{id:0x100000+index});
  for(const [index,name] of platformGlobals.entries()){
   if(globals.has(name))throw new TypeError('Duplicate application global: '+name);

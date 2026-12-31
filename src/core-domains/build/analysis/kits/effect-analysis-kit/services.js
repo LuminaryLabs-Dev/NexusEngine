@@ -100,7 +100,8 @@ function resolveAmbient(source) {
     const checker=ts.createProgram([source.fileName],{allowJs:true,noLib:true,noResolve:true,types:[]},host).getTypeChecker();
     const isAmbient=node=>{
       const symbol=ts.isShorthandPropertyAssignment(node.parent)?checker.getShorthandAssignmentValueSymbol(node.parent):checker.getSymbolAtLocation(node);
-      return !symbol?.declarations?.some(d=>d.getSourceFile()===source);
+      return !symbol?.declarations?.some(d=>d.getSourceFile()===source&&
+        !ts.isPropertyAccessExpression(d)&&!ts.isBinaryExpression(d)&&!ts.isIdentifier(d));
     };
 
     return isAmbient;
@@ -241,10 +242,26 @@ export function prepareApplicationModule(text, filename, {resource, globals = {}
     transformers:{before:transforms}
   }).outputText;
   const lower=[ts.transformES2019,ts.transformES2018,ts.transformES2017];
-  try {return emit([...lower,ts.transformGenerators]);}
+  // The TS generator helpers probe optional globals that are absent in the
+  // native realm. Limit the specialization to generated helper code.
+  function specializeHelpers(output){
+    function specialize(name,pattern,value){
+      if(words.has(name))return;
+      const start=output.indexOf('var '+name+' = ');
+      if(start<0)return;
+      const end=output.indexOf('\n};',start);
+      if(end<0)return;
+      output=output.slice(0,start)+output.slice(start,end).replace(pattern,value)+output.slice(end);
+    }
+    specialize('__generator','(typeof Iterator === "function" ? Iterator : Object).prototype','Object.prototype');
+    if(!output.includes('var __values = ')&&!words.has('__values'))
+      specialize('__asyncValues','typeof __values === "function" ? __values(o) : o[Symbol.iterator]()','o[Symbol.iterator]()');
+    return output;
+  }
+  try {return specializeHelpers(emit([...lower,ts.transformGenerators]));}
   catch(error){
     // Older syntax containing binding patterns also needs the destructuring pass.
     if(!String(error.message).includes('ObjectBindingPattern')&&!String(error.message).includes('ArrayBindingPattern'))throw error;
-    return emit([...lower,ts.transformES2015,ts.transformGenerators]);
+    return specializeHelpers(emit([...lower,ts.transformES2015,ts.transformGenerators]));
   }
 }
