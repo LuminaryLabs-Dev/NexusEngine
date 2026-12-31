@@ -203,6 +203,12 @@
       "topic": "build",
       "lesson": "Measure startup and flight separately. For hot typed array loops, stage only the declared range, compare unchanged neighbors, and commit after all bounds checks pass so JavaScript can safely handle unsupported inputs.",
       "source": "NE009-lower.AewenUnz"
+    },
+    {
+      "id": "L-android-compiled-application-evidence",
+      "topic": "build",
+      "lesson": "Verify the generated Rust and linked APK separately from device startup. Count only completed frames and distinguish provider smoke tests from gameplay evidence.",
+      "source": "NE009-rust.f4Y6bzQ4"
     }
   ]
 }
