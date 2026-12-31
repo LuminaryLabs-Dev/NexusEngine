@@ -30,14 +30,16 @@ const phone=JSON.parse(phonePlan.stdout).targets[0];
 assert.equal(phone.compiler,"linker");
 assert.equal(phone.androidToolchain.variant,"native");
 assert.equal(phone.player,"native");
-assert.deepEqual(phone.executionResolution.runtimes,["quickjs-ng"]);
+assert.deepEqual(phone.executionResolution.runtimes,["rust"]);
+assert.equal(phone.runtime,"rust");
+assert.equal(phone.executionSelection.reason,"android-rust-application");
 const compatible=run(["plan",fixture,"--target","android","--profile","compatible","--state-root",stateRoot,"--json"]);
 assert.equal(compatible.status,0,compatible.stderr);
 const webPhone=JSON.parse(compatible.stdout).targets[0];
 assert.equal(webPhone.androidToolchain.ndkRoot,null);
 assert.equal(webPhone.player,"webview");
 assert.equal(webPhone.executionSelection.mode,"javascript");
-assert.equal(phone.executionSelection.mode,"javascript");
+assert.equal(phone.executionSelection.mode,"native");
 assert.equal(run(["plan",fixture,"--target","android","--quality","invalid"]).status,1);
 const provisionWithoutApproval = run([
   "toolchain", "provision", "android", "--state-root", stateRoot, "--ndk-version", "26.3.11579264"

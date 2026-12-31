@@ -78,6 +78,8 @@ export function createBuildDomain(config = {}) {
   const openxrInput = createOpenXrInputService();
   const openxrRender = createOpenXrRenderService();
   const rustLowering = createRustLoweringService();
+  const kitIr=createKitIrService(),executionIr=createExecutionIrService(),irValidation=createIrValidationService();
+  const applicationCompiler={kitIr,executionIr,irValidation,rustLowering,toolchainProvision};
   const toolchainDiscovery = createToolchainDiscoveryService({ ...(config.toolchainDiscovery ?? {}), stateRoot });
   const toolchainRegistry=createToolchainRegistryService(config.toolchainRegistry);
   const toolchainResolution=createToolchainResolutionService({registry:toolchainRegistry,discovery:toolchainDiscovery});
@@ -104,9 +106,9 @@ export function createBuildDomain(config = {}) {
       createHostNativeTargetProvider({...config.targets?.hostNative,webModuleLinker,processExecution,rustLowering,runtimeAbi,toolchainDiscovery}),
       createWebLiveTargetProvider({ ...config.targets?.webLive, linker: webModuleLinker }),
       createWebStaticTargetProvider({ ...config.targets?.webStatic, linker: webModuleLinker }),
-      createAndroidTargetProvider({...config.targets?.android,stateRoot,toolchainDiscovery,processExecution,webModuleLinker,toolchainSource,javascriptFallback}),
+      createAndroidTargetProvider({...config.targets?.android,...applicationCompiler,stateRoot,toolchainDiscovery,processExecution,webModuleLinker,toolchainSource,javascriptFallback}),
       createAndroidXrTargetProvider({
-        ...config.targets?.androidXr,
+        ...config.targets?.androidXr,...applicationCompiler,
         sourceRecords: toolchainSource.list(),
         stateRoot,
         processExecution,
@@ -148,9 +150,7 @@ export function createBuildDomain(config = {}) {
     typeAnalysis: createTypeAnalysisService(),
     effectAnalysis: createEffectAnalysisService(),
     dependencyAnalysis: createDependencyAnalysisService(),
-    kitIr: createKitIrService(),
-    executionIr: createExecutionIrService(),
-    irValidation: createIrValidationService(),
+    kitIr, executionIr, irValidation,
     sourceMap: createSourceMapService(),
     portabilityClassifier: createPortabilityClassifierService(),
     capabilityResolution: createCapabilityResolutionService({...config.capabilities,registry:targetRegistry}),

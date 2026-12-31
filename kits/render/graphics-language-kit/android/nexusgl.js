@@ -8,7 +8,7 @@ export function linkFactory(declaration){
      !declaration.includes('_ng_render')||!declaration.includes('_nx_scene_commit')||
      !declaration.includes('nexusgl.wasm')||!declaration.includes('NexusGL runtime ABI mismatch'))return;
   if(!/\._nx_get_abi_version\(\)\s*!==?\s*2\b/.test(declaration))throw Error('Unsupported NexusGL Android ABI');
-  return {capability:'graphics:nexusgl-2',body:'{return globalThis.__nx.nexusGL()}'};
+  return {capability:'graphics:nexusgl-2',operation:'nexusGL',body:'{return globalThis.__nx.nexusGL()}'};
 }
 
 export function nativeSources(){

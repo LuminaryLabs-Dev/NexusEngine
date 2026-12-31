@@ -2,8 +2,7 @@ import {writeMixedFrame} from "../../../../compile/kits/javascript-fallback-kit/
 import { copyFile, mkdir, mkdtemp, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import {createAndroidTargetProvider} from '../../../android/kits/android-target-kit/services.js';
-import {nativeBindings} from '../../../android/kits/android-target-kit/native.js';
-import { normalizeAndroidApplication, escapeAndroidXml, validateAndroidApk } from "../../../android-package.js";
+import { androidLinker, normalizeAndroidApplication, escapeAndroidXml, validateAndroidApk } from "../../../android-package.js";
 
 import { contentIntegrity, stableJson, stableValue } from "../../../../contracts.js";
 import { defineBuildTargetProvider, xrBindings } from "../../../kits/target-registry-kit/services.js";
@@ -166,13 +165,6 @@ ${fallbackDeclaration}  @Override protected void onCreate(Bundle state) {
 `;
 }
 
-async function androidLinker(ndkRoot) {
-  const prebuiltRoot = path.join(ndkRoot, "toolchains", "llvm", "prebuilt");
-  const entries = (await readdir(prebuiltRoot, { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
-  if (entries.length !== 1) throw new Error(`Expected one Android NDK prebuilt toolchain, received ${entries.length}.`);
-  return path.join(prebuiltRoot, entries[0], "bin", `aarch64-linux-android${ANDROID_API}-clang`);
-}
-
 async function createAndroidPackage(context, config) {
   const approved = context.targetPlan?.androidToolchain;
   if (!approved || approved.status !== "ready") return { ok:false, error:"Approved Android toolchain is required." };
@@ -205,7 +197,7 @@ async function createAndroidPackage(context, config) {
   let quickJsRoot = mixed?.path??null;
   if (context.executionSelection.mode === "native" || mixed) {
     const generated = await config.rustLowering.write(work,mixed?.lowering??context.rustLowering,context.bundle);
-    const linker = await androidLinker(ndkRoot);
+    const linker = await androidLinker(ndkRoot,ANDROID_API);
     const rust = await processExecution.run("cargo", [
       "build",
       "--manifest-path", path.join(generated, "Cargo.toml"),
@@ -293,7 +285,7 @@ export function createAndroidXrTargetProvider(config = {}) {
     label: "Android XR",
     environments: ["android-arm64", "node-build", "openxr"],
     bindings: xrBindings("OpenGL ES"),
-    bindingsForProfile:(_profile,options)=>options?.androidSurface?nativeBindings:xrBindings("OpenGL ES"),
+    bindingsForProfile:(_profile,options)=>options?.androidSurface?canvas.bindingsForProfile(_profile,options):xrBindings("OpenGL ES"),
     capabilities: ["apk", "no-runtime-validation", "openxr-loader", "openxr-stereo"],
     sourceRecords: config.sourceRecords ?? [],
     plan(context) {

@@ -45,13 +45,13 @@ fn nexus_property_key(value:&Value)->Result<Key,Value>{match value{Value::Symbol
 fn get(heap:&mut Heap,environment:Handle,object:Value,name:Value)->Result<Value,Value>{let key=nexus_property_key(&name)?;match object{Value::Ref(handle)=>crate::nexus_standard::read_property(heap,handle,&key),Value::String(text)=>{if key==Key::text("length"){return Ok(Value::Number(text.len() as f64))}if let Key::String(units)=&key{let index=String::from_utf16(units).ok().and_then(|value|value.parse::<usize>().ok().filter(|index|index.to_string()==value));if let Some(unit)=index.and_then(|index|text.get(index)){return Ok(Value::utf16(vec![*unit]))}}heap.get_property(crate::nexus_standard::intrinsic(heap,environment,14)?,&key,Value::String(text))},Value::Null|Value::Undefined=>Err(Value::fault(NativeFaultKind::TypeError,"cannot read null or undefined")),value@Value::BigInt(_)=>heap.get_property(crate::nexus_standard::intrinsic(heap,environment,74)?,&key,value),value@Value::Number(_)=>heap.get_property(crate::nexus_standard::intrinsic(heap,environment,70)?,&key,value),_=>Ok(Value::Undefined)}}
 fn binary(heap:&mut Heap,environment:Handle,operator:&str,left:Value,right:Value)->Result<Value,Value>{crate::nexus_standard::numeric_binary(heap,environment,operator,left,right)}
 `+nativeCollections+applicationFlow;
-export function lowerApplication(executionIr,{moduleOnly=false,dynamic=new Map()}={}){
+export function lowerApplication(executionIr,{moduleOnly=false,dynamic=new Map(),retainSource=true}={}){
  if(executionIr.imports?.length&&!moduleOnly)throw new Error('Imported application source requires a linked bundle');
  if(executionIr.schema!=='nexusengine.application-execution-ir/1'||executionIr.diagnostics.length)throw new Error('Valid application Execution IR is required');
  let chainSequence=0;
  const functions=new Map(executionIr.functions.map(record=>[record.id,record]));
  const code=id=>`nexus_application_function_${Number(id)}::invoke`;
- const allocation=(id,environment='environment')=>{const fn=functions.get(id);if(!fn)throw new Error('Unknown application function');return `crate::nexus_standard::source_function(heap,${environment},${code(id)},${rustString(fn.source??'')},${rustString(fn.name??'')},${fn.length??fn.parameters.length},${!!fn.constructible},${fn.selfBinding===null||fn.selfBinding===undefined?'None':`Some(${fn.selfBinding})`})?`;};
+ const allocation=(id,environment='environment')=>{const fn=functions.get(id);if(!fn)throw new Error('Unknown application function');return `crate::nexus_standard::source_function(heap,${environment},${code(id)},${rustString(retainSource?fn.source??'':'')},${rustString(fn.name??'')},${fn.length??fn.parameters.length},${!!fn.constructible},${fn.selfBinding===null||fn.selfBinding===undefined?'None':`Some(${fn.selfBinding})`})?`;};
  function expression(value){
   if(value.kind==='object'||value.kind==='array'){const data=literalData(value);if(data!==null&&data.length>=4096)return `crate::nexus_standard::transport_parse(heap,environment,${rustString(data)})?`;}
   switch(value.kind){
@@ -221,10 +221,10 @@ fn nexus_import(heap:&mut Heap,environment:Handle,index:u32)->Result<Value,Value
 }
 
 
-export function lowerApplicationBundle(bundle,{provider='',install='',entrypoints=''}={}){
+export function lowerApplicationBundle(bundle,{provider='',install='',entrypoints='',retainSource=true}={}){
  if(bundle.schema!=='nexusengine.application-bundle-ir/1'||bundle.diagnostics.length)throw new Error('Valid application bundle IR is required');
  const modules=[...bundle.modules].sort((a,b)=>a.entry<b.entry?-1:a.entry>b.entry?1:0),indices=new Map(modules.map((module,index)=>[module.entry,index]));
- const lowered=modules.map(module=>lowerApplication({...module,schema:'nexusengine.application-execution-ir/1'},{moduleOnly:true,dynamic:new Map(bundle.links.filter(l=>l.from===module.entry&&l.kind==='dynamic').map(l=>[l.specifier,indices.get(l.to)]))}));
+ const lowered=modules.map(module=>lowerApplication({...module,schema:'nexusengine.application-execution-ir/1'},{moduleOnly:true,retainSource,dynamic:new Map(bundle.links.filter(l=>l.from===module.entry&&l.kind==='dynamic').map(l=>[l.specifier,indices.get(l.to)]))}));
  const entry=indices.get(bundle.entry);if(entry===undefined)throw new Error('Unknown application bundle entry');
  const exports=modules[entry].exports;
  const exported=`const EXPORTS:&[(&str,u32)]=&[${[...exports].sort((a,b)=>Buffer.compare(Buffer.from(a.name),Buffer.from(b.name))).map(item=>`(${rustString(item.name)},${item.id})`).join(',')}];let index=EXPORTS.binary_search_by(|(candidate,_)|candidate.cmp(&name)).map_err(|_|Value::string("Unknown application export"))?;self.heap.binding(environment,EXPORTS[index].1).map_err(fault)`;

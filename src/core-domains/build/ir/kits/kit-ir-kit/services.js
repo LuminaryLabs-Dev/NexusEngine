@@ -1,5 +1,5 @@
 import { resolveCalculations } from "../../../analysis/kits/dependency-analysis-kit/services.js";
-import {createApplicationKitIr} from "./application.js";
+import {createApplicationKitIr,parseApplication} from "./application.js";
 import {
   KIT_IR_SCHEMA,
   contentIntegrity,
@@ -89,7 +89,7 @@ export function createKitIrService() {
     });
   }
 
-  return Object.freeze({ create,application:createApplicationKitIr });
+  return Object.freeze({ create,parseApplication,application:createApplicationKitIr });
 }
 
 export default createKitIrService;

@@ -1,3 +1,4 @@
+import {androidLinker} from '../../../android-package.js';
 import {readFileSync} from 'node:fs';
 import {copyFile,mkdir,writeFile,readFile,rm,rename} from 'node:fs/promises';
 import path from 'node:path';
@@ -21,9 +22,10 @@ import * as input from '../../../../../../../kits/interaction/android/input.js';
 
 const providers=[runtime,nexusGL,storage,render,panels,layout,jobs,audio,input];
 const globals=Object.assign({},...providers.map(domain=>domain.globals));
-const dependencies=['runtime:quickjs-ng'];
-export const nativeBindings=[
-  binding('runtime:quickjs-ng','QuickJS-NG',[],true),
+function androidBindings(runtime,provider){
+ const dependencies=[runtime];
+ return [
+  binding(runtime,provider,[],true),
   binding('graphics:draw','OpenGL ES 3',dependencies,true),
   binding('browser:document','Presentation',dependencies),
   binding('browser:window','Runtime',dependencies),
@@ -31,7 +33,10 @@ export const nativeBindings=[
   binding('browser:storage','Persistence',dependencies),
   binding('audio:playback','AAudio',dependencies),
   binding('network:fetch','Android packaged assets',dependencies)
-];
+ ];
+}
+export const nativeBindings=androidBindings('runtime:rust','Rust');
+export const developmentBindings=androidBindings('runtime:quickjs-ng','QuickJS-NG');
 const files={
   'player.cpp':'native/', 'CMakeLists.txt':'native/', 'MainActivity.java':'native/',
   'target.inc':'render/graphics-language-kit/', 'render.inc':'render/graphics-language-kit/', 'Raster.java':'render/graphics-language-kit/',
@@ -55,10 +60,11 @@ function bootstrap(quality,worker=false){
     '}'
   ].join('\n');
 }
-export function nativePlayer(app,tools,quality,xr=false){
+export function nativePlayer(app,tools,quality,xr=false,compiled=false){
   const gradle=androidPlayerFiles(app,tools,quality,source('MainActivity.java').replace('__XR_SURFACE__',String(xr)),xr);
-  const cpp=nexusGL.nativeSources();
+  const cpp=compiled?{'application.cpp':readFileSync(new URL('./native/application.cpp',import.meta.url),'utf8')}:nexusGL.nativeSources();
   for (const name of Object.keys(files)) {
+    if(compiled&&!name.endsWith('.java')&&!['CMakeLists.txt','target.inc'].includes(name))continue;
     if(name==='MainActivity.java')continue; // Already configured by androidPlayerFiles.
     if(name.endsWith('.java'))gradle['src/main/java/dev/nexusengine/player/'+name]=source(name);
     else cpp[name]=source(name);
@@ -70,6 +76,7 @@ export function nativePlayer(app,tools,quality,xr=false){
     }))for(const name of names)
         cpp[name]=readFileSync(new URL('../../../openxr/kits/openxr-'+kit+'-kit/native/'+name,import.meta.url),'utf8');
   }
+  if(compiled)return {gradle,cpp,abi:androidApplicationAbi()};
   const player={'host.js':bootstrap(quality),'worker.js':bootstrap(quality,true)};
   const compiler=contentIntegrity([panels.compile,lowerPlatformGlobals,specializeArithmetic,specializeBuffers,jobs.nativeCalculations,bytecodeSource,precompileModules,compilePlayer,lowerProject,nexusGL.linkFactory,render.replacesArtifact].join('\n'));
   return {gradle,cpp,player,compiler};
@@ -129,6 +136,10 @@ export async function compilePlayer({config,tools,work,app,site,cpp,run,network,
   if(!['cached','provisioned'].includes(qjs.status))throw Error('QuickJS source unavailable: '+qjs.status);
   await copyFile(path.join(qjs.path,'LICENSE'),path.join(site,'QuickJS-LICENSE'));
   const bytecode=await precompileModules({work,site,quickjs:qjs.path,modules,run});
+  return linkPlayer({config,tools,work,app,cpp,run,network,qjs,record,bytecode});
+}
+
+async function linkPlayer({config,tools,work,app,cpp,run,network,qjs,record,bytecode,archive}){
   const {abi,api}=nativeAndroid;
   const jni=path.join(app,'src/main/jniLibs',abi);
   await mkdir(jni,{recursive:true});
@@ -167,7 +178,7 @@ export async function compilePlayer({config,tools,work,app,site,cpp,run,network,
     await run(cmake,['-S',src,'-B',out,'-G','Ninja','-DCMAKE_MAKE_PROGRAM='+tools.tools.ninja.path,
       '-DCMAKE_TOOLCHAIN_FILE='+path.join(tools.ndkRoot,'build/cmake/android.toolchain.cmake'),
       '-DANDROID_ABI='+abi,'-DANDROID_PLATFORM=android-'+api,'-DANDROID_STL=c++_static',
-      '-DCMAKE_BUILD_TYPE=Release','-DQUICKJS_ROOT='+qjs.path,...defines],work);
+      '-DCMAKE_BUILD_TYPE=Release',archive?'-DNEXUS_APPLICATION='+archive:'-DQUICKJS_ROOT='+qjs.path,...defines],work);
     await run(cmake,['--build',out,'--target','nexus_player','--parallel','4'],work);
     bytes=await readFile(path.join(out,lib));
     await mkdir(cache,{recursive:true});
@@ -179,7 +190,93 @@ export async function compilePlayer({config,tools,work,app,site,cpp,run,network,
       await rename(temp,path.join(cache,name));
     }
   }
+  if(archive&&(!bytes.includes(Buffer.from('nexus_application_start'))||bytes.includes(Buffer.from('JS_NewRuntime'))||
+     bytes.includes(Buffer.from('JS_Eval'))))throw Error('Invalid Rust application library');
   await writeFile(output,bytes);
   if(xr)await writeFile(path.join(jni,loader),loaderBytes);
   return {record,bytecode,xr,library:'lib/'+abi+'/'+lib,identity:contentIntegrity(bytes)};
+}
+
+const compiledDomains=[runtime.compiledRuntime,render.compiledGraphics];
+function androidApplicationAbi(){
+  const functions=Object.assign({},...compiledDomains.map(d=>d.functions));
+  const globals=Object.assign({},...compiledDomains.map(d=>d.globals));
+  const source=compiledDomains.map(d=>d.source).join('\n');
+  const entries=Object.entries(functions);
+  const entrypoints=readFileSync(new URL('./native/application.rs',import.meta.url),'utf8');
+  const provider=`
+    fn android_vector<const N:usize>(heap:&mut Heap,args:&[Value])->Result<[f64;N],Value>{
+      let mut output=[0.;N];
+      for (i,value) in output.iter_mut().enumerate(){*value=to_number(heap,argument(args,i))?;}
+      Ok(output)
+    }
+    ${entries.map(([name,body])=>`fn ${name}(heap:&mut Heap,environment:Handle,this:Value,args:&[Value])->Result<Value,Value>{${body}}`).join('\n')}
+    pub fn android_install(heap:&mut Heap,globals:Handle)->Result<(),Value>{
+      ${entries.map(([name],i)=>`{
+        let v=function(heap,globals,${name},"${name}",0)?;
+        heap.declare(globals,${0x110000+i},false).map_err(fault)?;
+        heap.initialize(globals,${0x110000+i},v).map_err(fault)?;
+      }`).join('\n')}
+      Ok(())
+    }`;
+  return {functions:Object.keys(functions),globals,source,provider,entrypoints,
+    install:'nexus_standard::android_install(&mut heap,globals)?;',retainSource:false};
+}
+
+export async function compileApplication({config,tools,work,app,site,cpp,run,network,assets,html,abi}){
+  const sources=new Map(),workers=[],entries=[];
+  const remove=[];
+  for(const [,attrs,body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+    if(/\btype\s*=/.test(attrs)&&!/["'](?:module|text\/javascript)["']/.test(attrs))continue;
+    const src=attrs.match(/\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
+    if(!src&&!body.trim())continue;
+    if(src){
+      const name=path.posix.normalize(decodeURIComponent(src.split(/[?#]/)[0]).replace(/^\/+/,''));
+      if(!assets.includes(name))throw Error('Unavailable Android module '+name);
+      entries.push(name);
+    }else{
+      const name='nexus-inline-'+entries.length+'.mjs';
+      if(assets.includes(name))throw Error('Reserved Android module '+name);
+      sources.set(name,body);entries.push(name);
+    }
+  }
+  if(!entries.length)throw Error('Native Android needs an executable module entry');
+  for(const name of assets){
+    const file=assertInside(site,path.join(site,name),'Android resource');
+    if(/\.(?:html?|css|map)$/i.test(name)||render.replacesArtifact(name)){remove.push(file);continue}
+    if(/\.(?:wasm|qbc|[cm]?tsx?)$/i.test(name))throw Error('Uncompiled executable asset '+name);
+    if(!/\.[cm]?js$/i.test(name))continue;
+    const code=await readFile(file,'utf8');
+    sources.set(name,code);remove.push(file);
+  }
+  if(sources.has('nexus-entry.mjs')||sources.has('nexus:platform'))throw Error('Reserved Android module name');
+  const entry='nexus-entry.mjs';
+  sources.set(entry,'export {frame,event,controllers} from "nexus:platform";\n'+entries.map(n=>'import '+JSON.stringify('./'+n)+';').join('\n'));
+  sources.set('nexus:platform',abi.source);
+  const {bundle,uses}=config.executionIr.linkApplication({sources,entry,workers,
+    platform:{...abi,providers:[nexusGL.linkFactory]},ir:config.kitIr,validation:config.irValidation});
+  const lowered=config.rustLowering.applicationBundle(bundle,abi);
+  const nativeDependencies=[];
+  for(const record of lowered.nativeSources){
+    const found=await config.toolchainProvision.materialize(record,{destination:path.join(work,'native-dependencies',record.package),
+      allowNetwork:network,acceptedLicenses:[record.license]});
+    if(!['cached','provisioned'].includes(found.status))throw Error(record.id+' unavailable: '+found.status);
+    nativeDependencies.push(found);
+  }
+  const crate=await config.rustLowering.write(work,lowered,{nativeDependencies,crateTypes:['staticlib']});
+  const triple='aarch64-linux-android';
+  const linker=await androidLinker(tools.ndkRoot,nativeAndroid.api);
+  await run(tools.tools.cargo.path,['build','--offline','--locked','--release','--target',triple,'-j','2'],crate,{
+    RUSTC:tools.tools.rustc.path,CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER:linker,
+    CARGO_TARGET_DIR:path.join(crate,'target'),RUSTFLAGS:'-Awarnings -Cpanic=abort', CARGO_PROFILE_RELEASE_OPT_LEVEL:'1'
+  });
+  const archive=path.join(crate,'target',triple,'release/libnexus_generated_runtime.a');
+  const archiveHash=contentIntegrity(await readFile(archive));
+  const linked=await linkPlayer({config,tools,work,app,cpp,run,network,archive,record:{archiveHash}});
+  for(const file of remove)await rm(file);
+  await writeFile(path.join(site,'native-notices.json'),stableJson(lowered.nativeNotices)+'\n',{flag:'wx'});
+  return {proof:{entry,compiler:'rust',moduleHashes:bundle.sourceHashes,translations:uses,workers,
+    ir:bundle.contentHash,source:contentIntegrity(lowered.source),archive:archiveHash,
+    identity:linked.identity,library:linked.library,...(linked.xr&&{openxr:'tracked-canvas'})},
+    records:[...lowered.nativeSources,...(linked.xr?[linked.xr]:[])]};
 }

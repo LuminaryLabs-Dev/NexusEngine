@@ -1,3 +1,5 @@
+import {prepareApplicationModule} from "../../../analysis/kits/effect-analysis-kit/services.js";
+import path from "node:path";
 import {
   EXECUTION_IR_SCHEMA,
   contentIntegrity,
@@ -89,7 +91,52 @@ export function createExecutionIrService() {
    const selected=modules.filter(module=>visited.has(module.entry));const payload={schema:'nexusengine.application-bundle-ir/1',entry,workers,modules:selected,links:links.filter(link=>visited.has(link.from)),order,diagnostics:diagnostics.filter(item=>!item.path||visited.has(item.path)),sourceHashes:selected.map(module=>({path:module.entry,hash:module.contentHash}))};return Object.freeze({...payload,contentHash:contentIntegrity(stableJson(payload))});
   }
 
-  return Object.freeze({ create,application,applicationBundle });
+
+  // Link only the packaged closure. A dynamic import is a reference to a
+  // compiled module, never permission to execute the contents of an asset.
+  function linkApplication({sources,entry,workers=[],platform,ir,validation}){
+    const records=[],modules=[],pending=[entry,...workers];
+    const visited=new Set(),uses={};
+    while(pending.length){
+      const file=pending.shift();
+      if(visited.has(file))continue;
+      visited.add(file);
+      const source=sources.get(file);
+      if(typeof source!=='string')throw Error('Missing packaged application module '+file);
+      const builtIn=file==='nexus:platform';
+      const translations={};
+      const code=prepareApplicationModule(source,builtIn?'platform.mjs':file,{
+        resource:'asset:///'+file,globals:builtIn?{}:platform.globals,
+        providers:builtIn?[]:platform.providers,uses:translations
+      });
+      uses[file]=translations;
+      const parsed=ir.parseApplication(code,file);
+      const module=ir.application({parsed,platformGlobals:builtIn?platform.functions:[]});
+      const executable=application(module);
+      const checked=validation.application(module,executable);
+      if(!checked.ok)throw Error(file+': '+checked.errors.slice(0,12).map(
+        e=>[e.line,e.column,e.message??e.code].filter(Boolean).join(':')).join(', '));
+      const imports=[];
+      for(const {specifier} of module.imports){
+        const resolved=specifier==='nexus:platform'?specifier:
+          specifier.startsWith('/')?path.posix.normalize(specifier).slice(1):
+          specifier.startsWith('.')?path.posix.join(path.posix.dirname(file),specifier):null;
+        if(!resolved||resolved.startsWith('../')||!sources.has(resolved))
+          throw Error(file+': unresolved native import '+specifier);
+        imports.push({specifier,resolved,external:false});
+        pending.push(resolved);
+      }
+      records.push({path:file,imports});
+      modules.push(executable);
+    }
+    const bundle=applicationBundle({modules,entry,moduleGraph:{modules:records},workers});
+    const checked=validation.applicationBundle(bundle);
+    if(!checked.ok)throw Error('Native module linking failed: '+JSON.stringify(checked.errors.slice(0,4)));
+    return {bundle,uses};
+  }
+
+
+  return Object.freeze({ create,application,applicationBundle,linkApplication });
 }
 
 export default createExecutionIrService;

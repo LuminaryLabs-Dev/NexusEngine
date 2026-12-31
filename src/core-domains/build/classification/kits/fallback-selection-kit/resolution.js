@@ -47,6 +47,7 @@ export function resolveExecution({
   dependencyAnalysis,
 }) {
   const phone=target==="android"&&profile!=="compatible";
+  const compiled=phone&&profile!=="development";
   const records = new Map(
     classification.modules.map((module) => [module.modulePath, module]),
   );
@@ -66,7 +67,7 @@ export function resolveExecution({
     const web = ["web-live", "web-static","android"].includes(target);
     if (target==="host-native" && profile==="native-preferred" && paths.length===1 &&
         modules[0].split && /\.m?js$/.test(paths[0]))mode="hybrid";
-    if (phone) mode="javascript";
+    if (phone) mode=compiled?"native":"javascript";
     else if (web) mode = webCompiler&&paths.length===1&&(modules[0].split||modules[0].mode==="native")&&/\.[mc]?[jt]s$/.test(paths[0])?"hybrid":"javascript";
     else if (
       mode === "node" &&
@@ -86,6 +87,7 @@ export function resolveExecution({
     for (const edge of imports.filter(
       (edge) =>
         edge.external &&
+        !(compiled&&edge.specifier==="nexus:platform") &&
         !edge.builtin &&
         (target === "host-native" ||
           dependencyAnalysis?.unresolved.includes(edge.package)),
@@ -117,7 +119,7 @@ export function resolveExecution({
       modules: paths,
       sourceAstHashes: modules.map((module) => module.sourceAstHash),
       mode: requirements.length ? "unsupported" : mode,
-      reason: phone?"android-native-quickjs":mode==="hybrid" ? web?"browser-wasm":"adaptive-host-functions" :
+      reason: compiled?"android-rust-application":phone?"android-development":mode==="hybrid" ? web?"browser-wasm":"adaptive-host-functions" :
         mode === "native"
           ? "compiler-supported-numeric-ir"
           : mode === "node"
@@ -158,7 +160,7 @@ export function resolveExecution({
           ? "node"
           : "javascript"
       : "native";
-  const runtimes = phone ? ["quickjs-ng"] : modes.has("hybrid")&&target!=="host-native" ?
+  const runtimes = phone ? [compiled?"rust":"quickjs-ng"] : modes.has("hybrid")&&target!=="host-native" ?
     [["web-live","web-static","android"].includes(target)?"browser":"quickjs-ng"] :
     modes.has("node")||modes.has("hybrid")
     ? ["node"]

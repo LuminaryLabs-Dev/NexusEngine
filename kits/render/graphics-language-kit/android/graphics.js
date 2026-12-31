@@ -123,3 +123,24 @@ export function install(N){
 export function replacesArtifact(name){
   return /(?:^|\/)artifacts\/nexusgl\.(wasm|mjs)$/i.test(name);
 }
+
+// Direct GLES calls for compiled surfaces. Only exported entry points can be
+// referenced by the application linker. No string-based graphics dispatcher.
+export const compiledGraphics={
+  globals:{},
+  functions:{
+    nxClearColor:`extern "C"{fn glClearColor(r:f32,g:f32,b:f32,a:f32);}
+      let [r,g,b,a]=android_vector(heap,args)?;
+      unsafe{glClearColor(r as f32,g as f32,b as f32,a as f32)};Ok(Value::Undefined)`,
+    nxClear:`extern "C"{fn glClear(mask:u32);}
+      let [mask]=android_vector(heap,args)?;
+      unsafe{glClear(nexus_uint32(mask))};Ok(Value::Undefined)`,
+    nxViewport:`extern "C"{fn glViewport(x:i32,y:i32,w:i32,h:i32);}
+      let [x,y,w,h]=android_vector(heap,args)?;
+      unsafe{glViewport(x as i32,y as i32,w as i32,h as i32)};Ok(Value::Undefined)`
+  },
+  source:`
+    export const graphics={clearColor:nxClearColor,clear:nxClear,viewport:nxViewport,
+      COLOR_BUFFER_BIT:16384,DEPTH_BUFFER_BIT:256,STENCIL_BUFFER_BIT:1024};
+  `
+};

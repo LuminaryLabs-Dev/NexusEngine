@@ -98,7 +98,10 @@ export function calculationEffects(declaration) {
 function resolveAmbient(source) {
     const host={getSourceFile:name=>name===source.fileName?source:undefined,getDefaultLibFileName:()=>'',writeFile:()=>{},getCurrentDirectory:()=>'',getDirectories:()=>[],fileExists:name=>name===source.fileName,readFile:()=>undefined,getCanonicalFileName:name=>name,useCaseSensitiveFileNames:()=>true,getNewLine:()=> '\n'};
     const checker=ts.createProgram([source.fileName],{allowJs:true,noLib:true,noResolve:true,types:[]},host).getTypeChecker();
-    const isAmbient=node=>!(ts.isShorthandPropertyAssignment(node.parent)?checker.getShorthandAssignmentValueSymbol(node.parent):checker.getSymbolAtLocation(node));
+    const isAmbient=node=>{
+      const symbol=ts.isShorthandPropertyAssignment(node.parent)?checker.getShorthandAssignmentValueSymbol(node.parent):checker.getSymbolAtLocation(node);
+      return !symbol?.declarations?.some(d=>d.getSourceFile()===source);
+    };
 
     return isAmbient;
 }
@@ -154,7 +157,7 @@ export function lowerPlatformGlobals(text,filename,bindings,providers=[],special
 // Use the same pinned TypeScript transforms for suspending functions as the
 // source frontend. Their lexical state, switch arms and closures are then
 // compiled by the normal Rust application lowering, never shipped as scripts.
-export function prepareApplicationModule(text, filename, {resource, globals = {}} = {}) {
+export function prepareApplicationModule(text, filename, {resource, globals = {}, providers = [], uses = {}} = {}) {
   const source = ts.createSourceFile(filename,text,ts.ScriptTarget.ESNext,true,ts.ScriptKind.JS);
   const edits = [], ambient = resolveAmbient(source);
   let suspending = false;
@@ -177,7 +180,20 @@ export function prepareApplicationModule(text, filename, {resource, globals = {}
     const {line,character}=source.getLineAndCharacterOfPosition(n.getStart(source));
     throw new Error(`${filename}:${line+1}:${character+1} ${reason}`);
   }
+  function port(name){
+    if(!imports.has(name))imports.set(name,fresh('__nexus_'+name));
+    return imports.get(name);
+  }
   function visit(n){
+    if(providers.length&&ts.isFunctionDeclaration(n)&&n.body&&n.modifiers?.some(m=>m.kind===ts.SyntaxKind.AsyncKeyword)){
+      for(const provider of providers){
+        const linked=provider(n.getText(source));
+        if(!linked?.operation)continue;
+        replace(n.body,'{return '+port(linked.operation)+'()}');
+        uses[linked.capability]=(uses[linked.capability]??0)+1;
+        return;
+      }
+    }
     if(ts.isCallExpression(n)&&n.expression.kind===ts.SyntaxKind.ImportKeyword){
       if(n.arguments.length!==1)reject(n,'Native imports require a single specifier');
       if(!ts.isStringLiteralLike(n.arguments[0])){
@@ -203,8 +219,10 @@ export function prepareApplicationModule(text, filename, {resource, globals = {}
     }
     if(ts.isIdentifier(n)&&Object.hasOwn(globals,n.text)&&isReferenceIdentifier(n)&&ambient(n)){
       const name=globals[n.text];
-      if(!imports.has(name))imports.set(name,fresh('__nexus_'+name));
-      replace(n,(ts.isShorthandPropertyAssignment(n.parent)?n.text+':':'')+imports.get(name));
+      if(ts.isBindingElement(n.parent)||ts.isMethodDeclaration(n.parent)||ts.isPropertyDeclaration(n.parent)||
+         ts.isExportSpecifier(n.parent)||ts.isLabeledStatement(n.parent))return;
+      uses[n.text]=(uses[n.text]??0)+1;
+      replace(n,(ts.isShorthandPropertyAssignment(n.parent)?n.text+':':'')+port(name));
     }
     ts.forEachChild(n,visit);
   }

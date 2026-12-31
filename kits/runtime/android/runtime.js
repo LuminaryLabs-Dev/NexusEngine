@@ -109,3 +109,60 @@ export function install(N){
     if(current.length&&lastFrame++===0)nxPrint('First native animation frame');
   };
 }
+
+// Compiled with the application. Keep lifecycle state in the same heap as the
+// callbacks so closing one player releases its subscriptions and pending jobs.
+export const compiledRuntime={
+  globals:{performance:'clock',console:'logger',requestAnimationFrame:'scheduleFrame',cancelAnimationFrame:'cancel',
+    addEventListener:'listen',removeEventListener:'unlisten',innerWidth:'width',innerHeight:'height',
+    setTimeout:'timeout',clearTimeout:'cancel',setInterval:'interval',clearInterval:'cancel'},
+  functions:{nxNow:'Ok(Value::Number(unsafe{crate::nx_clock()}))',
+    nxWidth:'Ok(Value::Number(unsafe{crate::nx_width()} as f64))',
+    nxHeight:'Ok(Value::Number(unsafe{crate::nx_height()} as f64))',
+    nxLog:`let mut items=Vec::new();
+      for v in args{let primitive=to_primitive(heap,v,true)?;items.push(String::from_utf16_lossy(&text(&primitive)?));}
+      crate::android_log(&items.join(" "));Ok(Value::Undefined)`},
+  source:`
+    export const clock={now:nxNow},logger={log:nxLog,info:nxLog,debug:nxLog,error:nxLog,warn:nxLog};
+    export let width=nxWidth(),height=nxHeight();
+    let serial=0;
+    const frames=new Map(),timers=new Map(),listeners=new Map();
+    export function scheduleFrame(fn){const id=++serial;frames.set(id,fn);return id}
+    export function cancel(id){frames.delete(id);timers.delete(id)}
+    function timer(fn,ms,repeat,args){
+      const id=++serial;timers.set(id,{fn,at:nxNow()+ms,repeat,args});return id
+    }
+    export function timeout(fn,delay=0,...args){return timer(fn,Math.max(0,delay),0,args)}
+    export function interval(fn,delay=0,...args){const t=Math.max(1,delay);return timer(fn,t,t,args)}
+    export function frame(now){
+      for(const [id,item] of [...timers]){
+        if(item.at>now||!timers.has(id))continue;
+        if(item.repeat)item.at=now+item.repeat;else timers.delete(id);
+        item.fn(...item.args);
+      }
+      for(const [id,fn] of [...frames])if(frames.delete(id))fn(now);
+    }
+    export function listen(type,fn,options){
+      if(!listeners.has(type))listeners.set(type,new Map());
+      const handlers=listeners.get(type);
+      if(!handlers.has(fn))handlers.set(fn,!!options?.once);
+    }
+    export function unlisten(type,fn){listeners.get(type)?.delete(fn)}
+    function deliver(e){
+      const handlers=listeners.get(e.type);
+      if(!handlers)return;
+      for(const [fn,once] of [...handlers]){
+        if(!handlers.has(fn))continue;
+        if(once)handlers.delete(fn);
+        fn(e);
+      }
+    }
+    export function event(type,pointerId,x,y,keyCode){
+      if(type==='resize'){width=x;height=y}
+      deliver({type,pointerId,x,y,clientX:x,clientY:y,keyCode});
+    }
+    export function controllers(lx,ly,rx,ry,trigger,a,b,x,y,tracked){
+      deliver({type:'controllers',lx,ly,rx,ry,trigger,a,b,x,y,tracked});
+    }
+  `
+};

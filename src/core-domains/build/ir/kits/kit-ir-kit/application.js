@@ -1,6 +1,17 @@
 import ts from '@typescript/typescript6';
 import {contentIntegrity,stableJson} from '../../../contracts.js';
 
+// The application front end needs syntax and identity only. Avoid retaining the
+// general analysis tree a second time for large, already linked project inputs.
+export function parseApplication(text,file){
+ const sourceFile=ts.createSourceFile(file,text,ts.ScriptTarget.ESNext,true,ts.ScriptKind.JS);
+ const diagnostics=sourceFile.parseDiagnostics.map(d=>{
+  const {line,character}=sourceFile.getLineAndCharacterOfPosition(d.start??0);
+  return {code:'application-syntax',line:line+1,column:character+1,message:ts.flattenDiagnosticMessageText(d.messageText,' ')};
+ });
+ return {sourceFile,record:{path:file,diagnostics,astHash:contentIntegrity(text)}};
+}
+
 // Application source becomes normalized IR here. The target receives emitted Rust
 // functions, never AST nodes or a source interpreter.
 export function createApplicationKitIr({parsed,entry=parsed.record.path,platformGlobals=[]}={}){

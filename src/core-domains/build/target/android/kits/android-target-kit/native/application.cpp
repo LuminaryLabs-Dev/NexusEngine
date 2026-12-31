@@ -1,0 +1,82 @@
+// The GL thread owns the Rust application. Only typed lifecycle calls cross
+// the device boundary. No code, serialized program or function lookup crosses it.
+#include <jni.h>
+#include <android/log.h>
+#include <GLES3/gl3.h>
+#include <chrono>
+#include <algorithm>
+#include <vector>
+#include <cstring>
+#include <cmath>
+using namespace std;
+#define LOG(...) __android_log_print(ANDROID_LOG_INFO,"NexusNative",__VA_ARGS__)
+#define ERR(...) __android_log_print(ANDROID_LOG_ERROR,"NexusNative",__VA_ARGS__)
+#include "target.inc"
+#ifdef NEXUS_XR_SURFACE
+#include "surface.inc"
+#endif
+extern "C" {
+  struct Application;
+  Application* nexus_application_start();
+  bool nexus_application_frame(Application*);
+  bool nexus_application_event(Application*,const char*,int,float,float,int);
+  bool nexus_application_controllers(Application*,const float*);
+  void nexus_application_drop(Application*);
+  double nx_clock(){return chrono::duration<double,milli>(chrono::steady_clock::now().time_since_epoch()).count();}
+  void nx_log(const char* data,size_t len){LOG("%.*s",int(min(len,size_t(4096))),data);}
+}
+struct Player{
+  Application* app=nullptr;
+  SurfaceTarget target;
+  bool ready=false;
+#ifdef NEXUS_XR_SURFACE
+  XRSurface xr;
+#endif
+};
+static thread_local int width,height;
+extern "C" int nx_width(){return width;}
+extern "C" int nx_height(){return height;}
+#define JNI(name) extern "C" JNIEXPORT
+JNI(start) jlong JNICALL Java_dev_nexusengine_player_MainActivity_start(JNIEnv*env,jobject host,jobject){
+  auto p=new Player();
+  auto cls=env->GetObjectClass(host);
+  width=env->GetIntField(host,env->GetFieldID(cls,"width","I"));
+  height=env->GetIntField(host,env->GetFieldID(cls,"height","I"));
+  env->DeleteLocalRef(cls);
+#ifdef NEXUS_XR_SURFACE
+  if(!p->xr.open(env,host))return (jlong)p;
+#endif
+  p->app=nexus_application_start();
+  p->ready=p->app!=nullptr;
+  LOG("Rust application ready=%d",p->ready);
+  return (jlong)p;
+}
+JNI(frame) void JNICALL Java_dev_nexusengine_player_MainActivity_frame(JNIEnv*env,jobject host,jlong id){
+  auto p=(Player*)id;if(!p||!p->ready)return;
+#ifdef NEXUS_XR_SURFACE
+  float hands[38]={};
+  if(!p->xr.startFrame(hands))return;
+  p->ready=nexus_application_controllers(p->app,hands);
+  p->target.viewport(0,0,width,height,width,height,width,height,false,true);
+#endif
+  if(p->ready)p->ready=nexus_application_frame(p->app);
+#ifdef NEXUS_XR_SURFACE
+  p->xr.finish(env,host,p->target);
+#endif
+}
+JNI(signal) void JNICALL Java_dev_nexusengine_player_MainActivity_signal(JNIEnv*env,jobject,jlong id,jstring name,jint pointer,jfloat x,jfloat y,jint key){
+  auto p=(Player*)id;if(!p||!p->ready)return;
+  const char* event=env->GetStringUTFChars(name,nullptr);
+  if(!event)return;
+  if(strcmp(event,"resize")==0){width=int(x);height=int(y);}
+  p->ready=nexus_application_event(p->app,event,pointer,x,y,key);
+  env->ReleaseStringUTFChars(name,event);
+}
+JNI(dispose) void JNICALL Java_dev_nexusengine_player_MainActivity_dispose(JNIEnv*,jobject,jlong id){
+  auto p=(Player*)id;if(!p)return;
+  nexus_application_drop(p->app);
+#ifdef NEXUS_XR_SURFACE
+  p->target.release();p->xr.close();
+#endif
+  delete p;
+}

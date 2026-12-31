@@ -48,7 +48,7 @@ function usage() {
   nexusengine toolchain provision android --ndk-version <exact> --allow-network --accept-license android-sdk-license [--state-root <directory>]
   nexusengine toolchain inspect android-app [--state-root <directory>] [--json]
   nexusengine toolchain provision android-app --allow-network [--accept-license <id> ...]
-  nexusengine build <project> --target android [--profile native-preferred|compatible] [--quality auto|low|high] [--allow-network] [--install] [--device SERIAL]
+  nexusengine build <project> --target android [--profile native-preferred|strict-native|compatible] [--quality auto|low|high] [--allow-network] [--install] [--device SERIAL]
   nexusengine inspect <project> [--state-root <directory>] [--json]
   nexusengine plan <project> --target <target> [--target <target> ...] [--profile <profile>] [--json]
   nexusengine build <project> --target <target> [--target <target> ...] [--profile <profile>] [--out <directory>] [--approve-plan <hash>] [--json]

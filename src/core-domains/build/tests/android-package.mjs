@@ -23,6 +23,11 @@ test('APK verifier checks entries, alignment and v2+ signature, not META-INF',as
     assert.equal(result.ok,true);assert.equal(result.signed,true);assert.equal(calls.length,3);
     assert.deepEqual(calls.map(([command])=>command),['unzip','/sdk/zipalign','/sdk/apksigner']);
     assert.equal(calls[2][1][0],'verify');
+    for(const payload of ['assets/main.js','assets/bytecode/main.qbc','lib/arm64-v8a/libquickjs.so','assets/index.html']){
+      const checked=await validateAndroidApk({processExecution:{run:async()=>({ok:true,stdout:'lib/arm64-v8a/libnexus_player.so\n'+payload})},
+        apk,stage:root,toolchain:{apksigner:'sign',zipalign:'align'},compiled:true,requiredEntries:[]});
+      assert.equal(checked.ok,false);assert.match(checked.error,/Non-native Android payload/);
+    }
     const noEntries=await validateAndroidApk({processExecution,apk,stage:root,toolchain:{apksigner:'/sdk/apksigner',zipalign:'/sdk/zipalign'},requiredEntries:['lib/missing.so']});
     assert.equal(noEntries.ok,false);assert.equal(noEntries.error,'APK missing required entries');
   }finally{await rm(root,{recursive:true,force:true})}
@@ -54,6 +59,12 @@ test('Android player selection, scoped bindings and offline privileges',async()=
   assert.match(JSON.stringify(native.gradle),/GLSurfaceView/);
   assert.match(native.cpp['CMakeLists.txt'],/GLESv3 aaudio/);
   assert.doesNotMatch(native.player['worker.js'],/nxGraphics\(/);
+  const rust=nativePlayer(app,{androidGradlePlugin:'9.1.1',buildTools:'36.0.0'},'auto',false,true);
+  assert(!rust.player);
+  assert(!rust.cpp['player.cpp']);
+  assert.doesNotMatch(rust.cpp['application.cpp'],/JS_Eval|quickjs|JSContext/);
+  assert.match(rust.cpp['application.cpp'],/nexus_application_frame/);
+  assert.match(rust.abi.entrypoints,/NexusApplication::new/);
   const sample='function f(window){return window.x} const x={window, document:4};';
   const lowered=lowerPlatformGlobals(sample,'main.js',{window:'app',document:'ui'});
   assert.equal(lowered.code,'function f(window){return window.x} const x={window:__nx.app, document:4};');

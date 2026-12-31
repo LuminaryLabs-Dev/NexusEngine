@@ -5,7 +5,7 @@ export const kitManifest = defineBuildAtomicKitManifest({
   responsibility: "Coordinate Android player selection, native linking and verified APK packaging.",
   domainPath: "n:build:target:android",
   apiName: "androidTarget",
-  requires: ["n:build:target", "build:web-module-linker", "build:toolchain-discovery", "build:toolchain-provision", "build:process-execution"],
+  requires: ["n:build:target", "build:web-module-linker", "build:toolchain-discovery", "build:toolchain-provision", "build:process-execution", "build:kit-ir", "build:execution-ir", "build:ir-validation", "build:rust-lowering"],
   provides: ["n:build:target:android", "build:android-target"],
   module: "./src/core-domains/build/target/android/kits/android-target-kit/index.js",
   exportName: "createAndroidTargetKit",
