@@ -7,14 +7,15 @@ and cannot be imported by runtime Domains.
 
 ## Android phones
 
-Run `nexusengine build ./project --target android` to package local modules with
-the native ARM64 player. Use `--profile compatible` to request WebView.
+Run `nexusengine build ./project --target android` to compile supported modules
+to Rust and link an ARM64 player. Native builds reject uncompiled scripts.
+Use `--profile development` for QuickJS or `--profile compatible` for WebView.
 See the managed Android toolchain guide in `docs/ANDROID-TOOLCHAIN.md` for provisioning,
 supported APIs and device verification.
 
 Use `--target android-xr` for a tracked canvas in OpenXR or supply a native
-XR entry for a stereo scene. The Android native player shares its numeric
-lowering, bytecode and worker transfer path across both canvas targets.
+XR entry for a stereo scene. Both canvas targets use the same Rust compiler,
+worker graph and native device providers. Verify supported behavior on hardware.
 Measure initial load and submitted game frames separately.
 
 ## Boundary

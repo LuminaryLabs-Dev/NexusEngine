@@ -121,6 +121,18 @@ export function createRustLoweringService() {
       if(receipt.source.id!==source.id||receipt.source.integrity!==source.integrity||receipt.archiveIntegrity!==source.integrity||receipt.source.exactVersion!==source.exactVersion)throw new Error('Native library source identity mismatch: '+source.id);
       dependencies.push({source,path:path.relative(path.join(root,'generated-runtime'),dependency).split(path.sep).join('/')});
     }
+    if(result.units?.length){
+      const dir=path.join(stage,'generated-runtime','units');
+      await mkdir(dir,{recursive:true});
+      for(const {name,identity,source} of result.units){
+        if(!/^nx_module_\d+_unit_\d+$/.test(name)||identity!==contentIntegrity(source))throw Error('Invalid generated unit');
+        await writeGenerated(path.join(dir,name+'.rs'),source);
+      }
+      await writeGenerated(path.join(dir,'application.rs'),[
+        'pub use nexus_generated_runtime::*;',
+        ...result.units.map(u=>'extern crate '+u.name+' as _;')
+      ].join('\n'));
+    }
     const sourceRoot = path.join(stage, "generated-runtime", "src");
     await mkdir(sourceRoot, { recursive: true });
     const libraries=nativeLibraryManifest(dependencies,result.nativeLibraries);
@@ -134,7 +146,35 @@ export function createRustLoweringService() {
     return path.join(stage, "generated-runtime");
   }
 
-  return Object.freeze({ lower, write,application:lowerApplication,applicationBundle:lowerApplicationBundle });
+  return Object.freeze({ lower, write,compileRustArchive,application:lowerApplication,applicationBundle:lowerApplicationBundle });
 }
 
 export default createRustLoweringService;
+
+// All units are emitted with the same Rust toolchain, target and panic ABI.
+// Cross-unit references use Rust symbols resolved at link time.
+export async function compileRustArchive({run,tools,lowered,crate,triple,linker}){
+  const units=lowered.units??[];
+  const output=path.join(crate,'target',triple,'release');
+  const archive=path.join(output,'libnexus_generated_runtime.a');
+  const rustc=tools.tools.rustc.path;
+  await run(tools.tools.cargo.path,['build','--offline','--locked','--release','--target',triple,'-j','2'],crate,{
+    RUSTC:rustc,CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER:linker,
+    CARGO_TARGET_DIR:path.join(crate,'target'),RUSTFLAGS:'-Awarnings -Cpanic=abort',CARGO_PROFILE_RELEASE_OPT_LEVEL:'1'
+  });
+  if(!units.length)return archive;
+  const dir=path.join(crate,'units');
+  const flags=['--edition=2021','--target',triple,'-Awarnings','-Cpanic=abort','-Cdebuginfo=0',
+    '-L','dependency='+path.join(output,'deps'),'-L','dependency='+dir,
+    '--extern','nexus_generated_runtime='+path.join(output,'libnexus_generated_runtime.rlib')];
+  const libraries=[];
+  for(const {name} of units){
+    const library=path.join(dir,'lib'+name+'.rlib');
+    await run(rustc,[...flags,'--crate-type=rlib','-Ccodegen-units=1','-Cdebug-assertions=no','--crate-name',name,
+      path.join(dir,name+'.rs'),'-o',library],crate);
+    libraries.push('--extern',name+'='+library);
+  }
+  await run(rustc,[...flags,...libraries,'--crate-type=staticlib','--crate-name','nexus_application',
+    path.join(dir,'application.rs'),'-o',archive],crate);
+  return archive;
+}

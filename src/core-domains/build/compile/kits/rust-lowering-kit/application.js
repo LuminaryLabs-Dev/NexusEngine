@@ -45,12 +45,63 @@ fn nexus_property_key(value:&Value)->Result<Key,Value>{match value{Value::Symbol
 fn get(heap:&mut Heap,environment:Handle,object:Value,name:Value)->Result<Value,Value>{let key=nexus_property_key(&name)?;match object{Value::Ref(handle)=>crate::nexus_standard::read_property(heap,handle,&key),Value::String(text)=>{if key==Key::text("length"){return Ok(Value::Number(text.len() as f64))}if let Key::String(units)=&key{let index=String::from_utf16(units).ok().and_then(|value|value.parse::<usize>().ok().filter(|index|index.to_string()==value));if let Some(unit)=index.and_then(|index|text.get(index)){return Ok(Value::utf16(vec![*unit]))}}heap.get_property(crate::nexus_standard::intrinsic(heap,environment,14)?,&key,Value::String(text))},Value::Null|Value::Undefined=>Err(Value::fault(NativeFaultKind::TypeError,"cannot read null or undefined")),value@Value::BigInt(_)=>heap.get_property(crate::nexus_standard::intrinsic(heap,environment,74)?,&key,value),value@Value::Number(_)=>heap.get_property(crate::nexus_standard::intrinsic(heap,environment,70)?,&key,value),_=>Ok(Value::Undefined)}}
 fn binary(heap:&mut Heap,environment:Handle,operator:&str,left:Value,right:Value)->Result<Value,Value>{crate::nexus_standard::numeric_binary(heap,environment,operator,left,right)}
 `+nativeCollections+applicationFlow;
-export function lowerApplication(executionIr,{moduleOnly=false,dynamic=new Map(),retainSource=true}={}){
+
+// Rustc retains type-checking data for a crate. Emit bounded native
+// compilation units for large applications. The only shared state is the
+// original Heap. All callbacks are resolved by the static linker.
+function compilationUnits(index){
+ const prefix='nx_module_'+index+'_';
+ const units=[],symbols=new Set();
+ let pending='',sequence=0;
+ function reference(id){
+  const symbol=prefix+'function_'+id;
+  symbols.add(symbol);
+  return 'unsafe{'+symbol+'}';
+ }
+ function flush(){
+  if(!pending)return;
+  const declarations=[...symbols].map(name=>'static '+name+':NativeCode;').join('\n');
+  const source=`use nexus_generated_runtime::{nexus_standard,nexus_values,nexus_import,nexus_import_url};
+${helpers}
+extern "Rust"{${declarations}}
+${pending}`;
+  const name=prefix+'unit_'+sequence++;
+  units.push({name,source,identity:contentIntegrity(source)});
+  pending='';symbols.clear();
+ }
+ return {units,reference,
+  begin(){if(pending.length>=480*1024)flush()},
+  emit(id,body,fragments){
+    const symbol=prefix+'function_'+id;
+    pending+=`mod owner_${id}{use super::*;
+     ${fragments.splice(0).join('\n')}
+     ${body}
+     #[export_name="${symbol}"] pub static CALLBACK:NativeCode=nexus_application_function_${id}::invoke;
+    }\n`;
+  },
+  finish(initializer){
+    // Export names are based solely on the numeric identity in the emitted graph.
+    pending+='mod init{use super::*;'+initializer.replace('pub fn declare_module(',`#[export_name="${prefix}declare"] pub fn declare_module(`)
+      .replace('pub fn evaluate_module(',`#[export_name="${prefix}evaluate"] pub fn evaluate_module(`)+'}';
+    flush();
+    return `use crate::nexus_values::*;
+     extern "Rust"{
+      fn ${prefix}declare(heap:&mut Heap,globals:Handle)->Result<Handle,Value>;
+      fn ${prefix}evaluate(heap:&mut Heap,env:Handle)->Result<Value,Value>;
+     }
+     pub fn declare_module(heap:&mut Heap,globals:Handle)->Result<Handle,Value>{unsafe{${prefix}declare(heap,globals)}}
+     pub fn evaluate_module(heap:&mut Heap,env:Handle)->Result<Value,Value>{unsafe{${prefix}evaluate(heap,env)}}`;
+  }
+ };
+}
+
+
+export function lowerApplication(executionIr,{moduleOnly=false,dynamic=new Map(),retainSource=true,parts}={}){
  if(executionIr.imports?.length&&!moduleOnly)throw new Error('Imported application source requires a linked bundle');
  if(executionIr.schema!=='nexusengine.application-execution-ir/1'||executionIr.diagnostics.length)throw new Error('Valid application Execution IR is required');
  let chainSequence=0;
  const functions=new Map(executionIr.functions.map(record=>[record.id,record]));
- const code=id=>`nexus_application_function_${Number(id)}::invoke`;
+ const code=id=>parts?parts.reference(id):`nexus_application_function_${Number(id)}::invoke`;
  const allocation=(id,environment='environment')=>{const fn=functions.get(id);if(!fn)throw new Error('Unknown application function');return `crate::nexus_standard::source_function(heap,${environment},${code(id)},${rustString(retainSource?fn.source??'':'')},${rustString(fn.name??'')},${fn.length??fn.parameters.length},${!!fn.constructible},${fn.selfBinding===null||fn.selfBinding===undefined?'None':`Some(${fn.selfBinding})`})?`;};
  function expression(value){
   if(value.kind==='object'||value.kind==='array'){const data=literalData(value);if(data!==null&&data.length>=4096)return `crate::nexus_standard::transport_parse(heap,environment,${rustString(data)})?`;}
@@ -147,6 +198,7 @@ export function lowerApplication(executionIr,{moduleOnly=false,dynamic=new Map()
   heap.initialize(environment,${fn.argumentsId},Value::Ref(list)).map_err(fault)?;
  }`:''}${fn.arrow?'':'heap.declare(environment,0,false).map_err(fault)?;heap.initialize(environment,0,this).map_err(fault)?;'}${fn.parameters.flatMap(parameter=>parameter.pattern?parameter.bindings:[parameter.id]).map(id=>`heap.declare(environment,${id},true).map_err(fault)?;`).join('')}${fn.parameters.map((parameter,index)=>`{let mut value=${parameter.rest?`{let values=arguments.get(${index}..).unwrap_or(&[]);heap.check_array_length(values.len()).map_err(fault)?;Value::Ref(heap.allocate(Node::Array{prototype:Some(crate::nexus_standard::intrinsic(heap,environment,13)?),extensible:true,frozen:false,elements:values.to_vec(),properties:vec![]}).map_err(fault)?)}`:`arguments.get(${index}).cloned().unwrap_or(Value::Undefined)`};${parameter.default?`if matches!(&value,Value::Undefined){value=${expression(parameter.default)};}`:''}${parameter.pattern?bind(parameter.pattern,'value',true):`heap.initialize(environment,${parameter.id},value).map_err(fault)?;`}}`).join('')}`;
  const bodies=executionIr.functions.map(fn=>{
+  parts?.begin();
   asyncLowering.begin(fn);canPartition=!fn.asynchronous;
   const release=!scopeCreatesCapture({parameters:fn.parameters,body:fn.body});
   const parameters=parameterSetup(fn);
@@ -155,13 +207,18 @@ export function lowerApplication(executionIr,{moduleOnly=false,dynamic=new Map()
   const cleanup='heap.compiler_release_environment(function_environment).map_err(fault)?;';
   const body=fn.asynchronous?`let target=crate::nexus_standard::async_promise_new(heap,environment)?;heap.declare(environment,97,false).map_err(fault)?;heap.initialize(environment,97,Value::Ref(target)).map_err(fault)?;let function_result=(||->Result<NexusApplicationFlow,Value>{${parameters}${prelude}Ok(${flow})})();match function_result{Ok(NexusApplicationFlow::Suspend)=>{},Ok(NexusApplicationFlow::Normal)=>crate::nexus_standard::async_promise_complete(heap,environment,target,Value::Undefined,false)?,Ok(NexusApplicationFlow::Return(value))=>crate::nexus_standard::async_promise_complete(heap,environment,target,value,false)?,Ok(NexusApplicationFlow::Throw(value))|Err(value)=>crate::nexus_standard::async_promise_complete(heap,environment,target,value,true)?,_=>return Err(Value::fault(NativeFaultKind::TypeError,"Invalid compiled async flow"))}${cleanup}Ok(Value::Ref(target))`:`let function_result=(||->Result<Value,Value>{${parameters}${prelude}nexus_finish(${flow})})();${cleanup}function_result`;
   const resumes=asyncLowering.finish();
-  return `mod nexus_application_function_${Number(fn.id)}{use super::*;#[allow(unused_variables,unused_mut,unused_assignments,unreachable_code)]\n#[inline(never)]pub(super) fn invoke(heap:&mut Heap,parent:Handle,this:Value,arguments:&[Value])->Result<Value,Value>{let function_environment=heap.environment(Some(parent)).map_err(fault)?;let environment=function_environment;${body}}${resumes}}`;
+  const bodySource=`mod nexus_application_function_${Number(fn.id)}{use super::*;#[allow(unused_variables,unused_mut,unused_assignments,unreachable_code)]\n#[inline(never)]pub(super) fn invoke(heap:&mut Heap,parent:Handle,this:Value,arguments:&[Value])->Result<Value,Value>{let function_environment=heap.environment(Some(parent)).map_err(fault)?;let environment=function_environment;${body}}${resumes}}`;
+  if(!parts)return bodySource;
+  parts.emit(fn.id,bodySource,fragments);
+  return '';
  }).join('\n');
  canPartition=true;
  const exportLookup=records=>{const sorted=[...records].sort((a,b)=>Buffer.compare(Buffer.from(a.name),Buffer.from(b.name)));return `const EXPORTS:&[(&str,u32)]=&[${sorted.map(item=>`(${rustString(item.name)},${item.id})`).join(',')}];let index=EXPORTS.binary_search_by(|(candidate,_)|candidate.cmp(&name)).map_err(|_|Value::string("Unknown application export"))?;self.heap.binding(environment,EXPORTS[index].1).map_err(fault)`;};
  const exported=exportLookup(executionIr.exports);
- let moduleSource=`${helpers}\n${bodies}\npub fn declare_module(heap:&mut Heap,globals:Handle)->Result<Handle,Value>{let environment=heap.environment(Some(globals)).map_err(fault)?;heap.declare(environment,0,false).map_err(fault)?;heap.initialize(environment,0,Value::Undefined).map_err(fault)?;${definitions(executionIr.body)}Ok(environment)}\n#[allow(unused_variables)]\npub fn evaluate_module(heap:&mut Heap,environment:Handle)->Result<Value,Value>{nexus_finish(${completion({declarations:[],functions:[],statements:executionIr.body.statements})})}\n`;
+ parts?.begin();
+ let moduleSource=`${parts?'':helpers}\n${bodies}\npub fn declare_module(heap:&mut Heap,globals:Handle)->Result<Handle,Value>{let environment=heap.environment(Some(globals)).map_err(fault)?;heap.declare(environment,0,false).map_err(fault)?;heap.initialize(environment,0,Value::Undefined).map_err(fault)?;${definitions(executionIr.body)}Ok(environment)}\n#[allow(unused_variables)]\npub fn evaluate_module(heap:&mut Heap,environment:Handle)->Result<Value,Value>{nexus_finish(${completion({declarations:[],functions:[],statements:executionIr.body.statements})})}\n`;
  moduleSource=fragments.join('\n')+'\n'+moduleSource;
+ if(parts)return {moduleSource:parts.finish(moduleSource)};
  const source=`pub mod nexus_values;\nmod nexus_standard{${nativeStandardRuntime}}\npub use nexus_standard::NfcCodepointStringHost;\n${moduleSource}\npub struct NexusApplication{pub heap:Heap,module:Root,globals:Handle}\nimpl NexusApplication{pub fn new(limits:Limits)->Result<Self,Value>{Self::from_heap(Heap::new(limits).map_err(fault)?)}pub fn from_heap(mut heap:Heap)->Result<Self,Value>{let initialized=(||->Result<(Handle,Root),Value>{let globals=nexus_standard::create(&mut heap)?;let environment=declare_module(&mut heap,globals)?;let module=heap.root(Value::Ref(environment)).map_err(fault)?;evaluate_module(&mut heap,environment).map_err(|value|heap.normalize_fault(value))?;Ok((globals,module))})();match initialized{Ok((globals,module))=>Ok(Self{heap,module,globals}),Err(error)=>{if matches!(&error,Value::Ref(_)){Err(Value::string(&nexus_standard::transport_error_text(&mut heap,&error)))}else{Err(error)}}}}#[inline(never)]pub fn export(&self,name:&str)->Result<Value,Value>{let environment=reference(self.heap.rooted(self.module).map_err(fault)?)?;${exported}}${transportMethods}}\n`;
  const payload={schema:'nexusengine.application-rust/1',sourceExecutionIrHash:executionIr.contentHash,status:'experimental-native-application',semanticParity:false,nativeSources,nativeLibraries,nativeNotices,requirements:['complete-native-stdlib','application-target-and-transport-provider'],exports:executionIr.exports,valueRuntimeIntegrity:contentIntegrity(nativeValueRuntime),sourceIntegrity:contentIntegrity(source)};
  return Object.freeze({...payload,source,moduleSource,contentHash:contentIntegrity(stableJson(payload))});
@@ -197,7 +254,7 @@ fn nexus_start(heap:&mut Heap,globals:Handle,index:u32)->Result<Value,Value>{
  }
  Ok(namespace)
 }
-fn nexus_import_url(heap:&mut Heap,environment:Handle,address:Value)->Result<Value,Value>{
+pub fn nexus_import_url(heap:&mut Heap,environment:Handle,address:Value)->Result<Value,Value>{
  let value=nexus_standard::to_primitive(heap,&address,true)?;
  let text=String::from_utf16_lossy(&nexus_standard::text(&value)?);
  let index=match text.strip_prefix("asset:///").unwrap_or(&text){
@@ -210,7 +267,7 @@ fn nexus_import_url(heap:&mut Heap,environment:Handle,address:Value)->Result<Val
  };
  nexus_import(heap,environment,index)
 }
-fn nexus_import(heap:&mut Heap,environment:Handle,index:u32)->Result<Value,Value>{
+pub fn nexus_import(heap:&mut Heap,environment:Handle,index:u32)->Result<Value,Value>{
  let target=nexus_standard::async_promise_new(heap,environment)?;
  let globals=nexus_standard::intrinsic(heap,environment,0x6fffffff)?;
  let result=nexus_start(heap,globals,index);
@@ -221,10 +278,11 @@ fn nexus_import(heap:&mut Heap,environment:Handle,index:u32)->Result<Value,Value
 }
 
 
-export function lowerApplicationBundle(bundle,{provider='',install='',entrypoints='',retainSource=true}={}){
+export function lowerApplicationBundle(bundle,{provider='',install='',entrypoints='',retainSource=true,split=false}={}){
  if(bundle.schema!=='nexusengine.application-bundle-ir/1'||bundle.diagnostics.length)throw new Error('Valid application bundle IR is required');
  const modules=[...bundle.modules].sort((a,b)=>a.entry<b.entry?-1:a.entry>b.entry?1:0),indices=new Map(modules.map((module,index)=>[module.entry,index]));
- const lowered=modules.map(module=>lowerApplication({...module,schema:'nexusengine.application-execution-ir/1'},{moduleOnly:true,retainSource,dynamic:new Map(bundle.links.filter(l=>l.from===module.entry&&l.kind==='dynamic').map(l=>[l.specifier,indices.get(l.to)]))}));
+ const partitions=split?modules.map((_,i)=>compilationUnits(i)):[];
+ const lowered=modules.map((module,index)=>lowerApplication({...module,schema:'nexusengine.application-execution-ir/1'},{moduleOnly:true,retainSource,parts:partitions[index],dynamic:new Map(bundle.links.filter(l=>l.from===module.entry&&l.kind==='dynamic').map(l=>[l.specifier,indices.get(l.to)]))}));
  if(install&&indices.has('nexus:platform')){
   const workers=(bundle.workers??[]).map(name=>`(${rustString(name)},${indices.get(name)})`);
   provider+='\nconst NX_PLATFORM:u32='+indices.get('nexus:platform')+';\nconst NX_WORKERS:&[(&str,u32)]=&['+workers.join(',')+'];';
@@ -232,7 +290,7 @@ export function lowerApplicationBundle(bundle,{provider='',install='',entrypoint
  const entry=indices.get(bundle.entry);if(entry===undefined)throw new Error('Unknown application bundle entry');
  const exports=modules[entry].exports;
  const exported=`const EXPORTS:&[(&str,u32)]=&[${[...exports].sort((a,b)=>Buffer.compare(Buffer.from(a.name),Buffer.from(b.name))).map(item=>`(${rustString(item.name)},${item.id})`).join(',')}];let index=EXPORTS.binary_search_by(|(candidate,_)|candidate.cmp(&name)).map_err(|_|Value::string("Unknown application export"))?;self.heap.binding(environment,EXPORTS[index].1).map_err(fault)`;
- const source=`pub mod nexus_values;\nmod nexus_standard{${nativeStandardRuntime}\n${provider}}\n${moduleInitializers(bundle,modules,indices)}\n${entrypoints}\npub use nexus_standard::NfcCodepointStringHost;\nuse nexus_values::*;\n${lowered.map((item,index)=>`mod nexus_module_${index}{${item.moduleSource}}`).join('\n')}\n#[inline(never)]
+ const source=`pub mod nexus_values;\npub mod nexus_standard{${nativeStandardRuntime}\n${provider}}\n${moduleInitializers(bundle,modules,indices)}\n${entrypoints}\npub use nexus_standard::NfcCodepointStringHost;\nuse nexus_values::*;\n${lowered.map((item,index)=>`mod nexus_module_${index}{${item.moduleSource}}`).join('\n')}\n#[inline(never)]
 fn fault(error:HeapError)->Value{Value::heap_fault(error)}\npub struct NexusApplication{pub heap:Heap,modules:Vec<Root>,globals:Handle}\nimpl NexusApplication{pub fn new(limits:Limits)->Result<Self,Value>{Self::from_heap(Heap::new(limits).map_err(fault)?)}pub fn from_heap(heap:Heap)->Result<Self,Value>{Self::with_entry(heap,${entry})} pub fn with_entry(mut heap:Heap,entry:u32)->Result<Self,Value>{let initialized=(||->Result<(Handle,Vec<Root>),Value>{let globals=nexus_standard::create(&mut heap)?;
 heap.declare(globals,0x6fffffff,false).map_err(fault)?;
 heap.initialize(globals,0x6fffffff,Value::Ref(globals)).map_err(fault)?;
@@ -246,5 +304,6 @@ let mut environments=Vec::new();let mut namespaces=Vec::new();let mut roots=Vec:
 }
 nexus_start(&mut heap,globals,entry)?;
 Ok((globals,roots))})();match initialized{Ok((globals,roots))=>Ok(Self{heap,modules:roots,globals}),Err(error)=>{if matches!(&error,Value::Ref(_)){Err(Value::string(&nexus_standard::transport_error_text(&mut heap,&error)))}else{Err(error)}}}}#[inline(never)]pub fn export(&self,name:&str)->Result<Value,Value>{let environment=match self.heap.rooted(self.modules[${entry}]).map_err(fault)?{Value::Ref(value)=>value,_=>return Err(Value::string("Invalid module root"))};${exported}}${transportMethods}}\n`;
- const payload={schema:'nexusengine.application-rust/1',sourceExecutionIrHash:bundle.contentHash,status:'experimental-native-application',semanticParity:false,nativeSources,nativeLibraries,nativeNotices,requirements:['complete-native-stdlib','application-target-and-transport-provider'],exports,valueRuntimeIntegrity:contentIntegrity(nativeValueRuntime),sourceIntegrity:contentIntegrity(source)};return Object.freeze({...payload,source,contentHash:contentIntegrity(stableJson(payload))});
+ const emitted=partitions.flatMap(p=>p.units);
+ const payload={schema:'nexusengine.application-rust/1',sourceExecutionIrHash:bundle.contentHash,status:'experimental-native-application',semanticParity:false,nativeSources,nativeLibraries,nativeNotices,requirements:['complete-native-stdlib','application-target-and-transport-provider'],exports,valueRuntimeIntegrity:contentIntegrity(nativeValueRuntime),sourceIntegrity:contentIntegrity(source),unitHashes:emitted.map(u=>u.identity)};return Object.freeze({...payload,source,units:emitted,contentHash:contentIntegrity(stableJson(payload))});
 }

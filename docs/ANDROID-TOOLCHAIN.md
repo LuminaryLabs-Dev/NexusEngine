@@ -16,38 +16,35 @@ projects. A self-contained static directory can supply index.html directly.
 A configured Nexus document uses the existing web linker. Keep custom kit
 registration in the application's own entry point.
 
-The default Android player targets ARM64 on API 29 and newer. Build rewrites
-supported ambient references after bundling. Lexical variables and application
-logic stay in the modules. The NDK links QuickJS-NG, OpenGL ES 3 and AAudio.
-Compute owns worker queues. Presentation converts supported templates and CSS
-into local drawing commands. Interaction delivers touch and Runtime stores
-application data in private preferences. The activity has no internet permission.
-The generated module mapping and library identity are in the package receipt.
+The default Android build compiles supported JavaScript to Rust for ARM64
+on API 29 and newer. `--profile strict-native` uses the same compilation path.
+Build resolves the module graph, including worker entry points and local assets.
+The Rust Lowering Kit emits native functions and splits large applications into
+separately compiled units. The NDK links these with the native device providers.
+The application has no internet permission. The package verifier rejects script
+files, bytecode and WebAssembly in a compiled APK.
 
-Use `--profile compatible` for the existing WebView target including browser
-WebAssembly. Strict native rejects JavaScript. The native player supports a
-subset of the platform APIs. It cannot run arbitrary DOM, CSS, remote services,
-or general Wasm programs. An unbound Wasm asset stops packaging. The graphics
-kit uses GLES for the native surface. For NexusGL ABI 2 the compiler links the
-kit’s C++ renderer in place of the browser software distribution. Unsupported dynamic calls can still fail at runtime.
-Use `--quality low`, `--quality high` or the default auto.
+The package receipt identifies the module sources, worker entries, generated
+Rust, archive and linked library. A successful build proves compilation and
+packaging. Check startup and gameplay on the device separately. Unsupported
+dynamic behavior can still fail at runtime.
+
+Use `--profile development` to explicitly request the QuickJS development player
+or `--profile compatible` for the WebView player with browser WebAssembly.
+A failed Rust build never retries through another player.
 
 ### Native execution and Quest
 
-Build recognizes straight-line arithmetic, bounded procedural Uint8Array
-generators and counted Float32Array transforms. Compute executes eligible
-loops as native kernels. A transform stages the affected range and commits
-only after every access succeeds. Unsupported calls, dynamic values and
-out-of-range accesses keep the original JavaScript behavior.
-Closed numeric constants are folded at build time. The pinned QuickJS provider
-precompiles local modules on supported 64-bit hosts with a C compiler. Source
-remains available for fallback. Only the signed compiler output is loaded as
-bytecode. The receipt lists compiled modules, kernels and the subset operating on buffers.
+Render owns GLES 3 commands, raster textures and the NexusGL ABI 2 renderer.
+Presentation converts supported templates and CSS into local drawing commands
+and routes supported audio operations to AAudio. Compute runs linked workers
+on native threads. Interaction delivers touch and Persistence stores data in
+private preferences. Runtime reads local assets and schedules frame callbacks.
+Use `--quality low`, `--quality high` or the default auto.
 
-Render batches ordered draws, respects partial buffer ranges and scales the
-scene independently of the HUD. Auto quality adjusts the backing resolution.
-Compute transfers explicitly listed worker buffers separately from message
-metadata. Native logs separate initial load, evaluation and pending work.
+The supported APIs cover a subset of browser behaviors. Arbitrary DOM and CSS,
+remote services and general Wasm programs require another target. An unbound
+Wasm asset stops native packaging.
 
 For a conventional canvas use `nexusengine build ./project --target android-xr`.
 The native player submits a shared game view and transparent HUD to OpenXR on

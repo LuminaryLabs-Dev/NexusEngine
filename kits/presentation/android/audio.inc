@@ -52,12 +52,9 @@ static void stopAudio(){
   if(stream){AAudioStream_requestStop(stream);AAudioStream_close(stream);stream=nullptr;}
   lock_guard g(guard);voices={};
 }
-static JSValue audio(JSContext*c,JSValueConst,int n,JSValueConst*a){
+extern "C" int nx_audio_open(){
   using namespace nxmix;
-  if(n<2)return JS_ThrowTypeError(c,"Expected audio command");
-  auto f=[&](int i){double v=0;if(i<n)JS_ToFloat64(c,&v,a[i]);return isfinite(v)?float(v):0.f;};
-  auto op=stringOf(c,a[0]);int id=(int)f(1);
-  if(op=="open"&&!stream){
+  if(!stream){
     AAudioStreamBuilder* builder=nullptr;
     if(AAudio_createStreamBuilder(&builder)==AAUDIO_OK){
       AAudioStreamBuilder_setSampleRate(builder,48000);
@@ -71,24 +68,44 @@ static JSValue audio(JSContext*c,JSValueConst,int n,JSValueConst*a){
       else ERR("AAudio unavailable %d",rc);
     }
   }
-  if(id<=0)return JS_UNDEFINED;
+  return stream?1:0;
+}
+extern "C" void nx_audio_start(const float* data,const unsigned char* samples,size_t count,float offset){
+  using namespace nxmix;
   Voice start;
-  if(op=="start"&&n>10&&!JS_IsNull(a[10])){
-    View v(c,a[10]);if(!v.data||v.size%4)return JS_ThrowTypeError(c,"PCM buffer");
-    start.samples=make_shared<vector<float>>(v.size/4);
-    memcpy(start.samples->data(),v.data,v.size);
+  start.id=int(data[0]);start.kind=int(data[1]);start.level=data[2];start.freq=data[3];start.res=data[4];
+  start.age=-int(48000*clamp(data[5],0.f,60.f));start.peak=data[6];start.attack=data[7];start.release=data[8];
+  start.offset=int(48000*clamp(offset,0.f,60.f));
+  if(samples&&count){
+    start.samples=make_shared<vector<float>>(count);
+    memcpy(start.samples->data(),samples,count*sizeof(float));
   }
   lock_guard g(guard);
-  if(op=="start"){
-    start.id=id;start.kind=(int)f(2);start.level=f(3);start.freq=f(4);start.res=f(5);
-    start.age=-int(48000*clamp(f(6),0.f,60.f));start.peak=f(7);start.attack=f(8);start.release=f(9);
-    start.offset=int(48000*clamp(f(11),0.f,60.f));
-    for(auto &v:voices)if(!v.id){v=move(start);break;}
-  }else for(auto &v:voices)if(v.id==id){
-    if(op=="stop")v.duration=max(1,v.age+int(48000*clamp(f(2),0.f,60.f)));
-    if(op=="level")v.level=f(2);
-    if(op=="pitch")v.freq=f(2);
-    if(op=="res")v.res=f(2);
+  for(auto &v:voices)if(!v.id){v=move(start);break;}
+}
+extern "C" void nx_audio_adjust(int op,int id,float value){
+  using namespace nxmix;
+  lock_guard g(guard);
+  for(auto &v:voices)if(v.id==id&&id>0){
+    if(op==0)v.duration=max(1,v.age+int(48000*clamp(value,0.f,60.f)));
+    if(op==1)v.level=value;
+    if(op==2)v.freq=value;
+    if(op==3)v.res=value;
   }
+}
+#ifndef NEXUS_APPLICATION
+static JSValue audio(JSContext*c,JSValueConst,int n,JSValueConst*a){
+  if(n<2)return JS_ThrowTypeError(c,"Expected audio command");
+  auto f=[&](int i){double v=0;if(i<n)JS_ToFloat64(c,&v,a[i]);return isfinite(v)?float(v):0.f;};
+  auto op=stringOf(c,a[0]);int id=(int)f(1);
+  if(op=="open")nx_audio_open();
+  else if(op=="start"&&id>0){
+    float params[9];for(int i=0;i<9;i++)params[i]=f(i+1);
+    if(n>10&&!JS_IsNull(a[10])){
+      View v(c,a[10]);if(!v.data||v.size%4)return JS_ThrowTypeError(c,"PCM buffer");
+      nx_audio_start(params,(const unsigned char*)v.data,v.size/4,f(11));
+    }else nx_audio_start(params,nullptr,0,f(11));
+  }else nx_audio_adjust(op=="stop"?0:op=="level"?1:op=="pitch"?2:op=="res"?3:-1,id,f(2));
   return JS_UNDEFINED;
 }
+#endif

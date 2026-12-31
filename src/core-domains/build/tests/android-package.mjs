@@ -65,6 +65,12 @@ test('Android player selection, scoped bindings and offline privileges',async()=
   assert.doesNotMatch(rust.cpp['application.cpp'],/JS_Eval|quickjs|JSContext/);
   assert.match(rust.cpp['application.cpp'],/nexus_application_frame/);
   assert.match(rust.abi.entrypoints,/NexusApplication::new/);
+  assert.match(rust.abi.provider,/fn glShaderSource/);
+  assert.match(rust.abi.provider,/fn nx_audio_start/);
+  assert.match(rust.abi.provider,/fn nx_raster/);
+  assert.match(rust.abi.provider,/fn ng_render_into/);
+  assert.doesNotMatch(rust.abi.source,/\bnx(?:Graphics|Platform|Audio)\(/);
+  assert.equal(new Set(rust.abi.functions).size,rust.abi.functions.length);
   const sample='function f(window){return window.x} const x={window, document:4};';
   const lowered=lowerPlatformGlobals(sample,'main.js',{window:'app',document:'ui'});
   assert.equal(lowered.code,'function f(window){return window.x} const x={window:__nx.app, document:4};');

@@ -8,6 +8,8 @@
 #include <chrono>
 #include <algorithm>
 #include <vector>
+#include <mutex>
+#include <memory>
 #include <cstring>
 #include <cmath>
 using namespace std;
@@ -15,6 +17,7 @@ using namespace std;
 #define ERR(...) __android_log_print(ANDROID_LOG_ERROR,"NexusNative",__VA_ARGS__)
 #include "target.inc"
 #include "activity.inc"
+#include "audio.inc"
 #ifdef NEXUS_XR_SURFACE
 #include "surface.inc"
 #endif
@@ -56,6 +59,18 @@ struct Player{
   XRSurface xr;
 #endif
 };
+static thread_local SurfaceTarget* surface;
+extern "C" unsigned nx_framebuffer(){return surface?surface->fbo:0;}
+extern "C" void nx_viewport(const double* v){
+  if(!surface)return;
+  auto i=[&](int n){return isfinite(v[n])?int(clamp(v[n],-2147483648.,2147483647.)):0;};
+#ifdef NEXUS_XR_SURFACE
+  constexpr bool force=true;
+#else
+  constexpr bool force=false;
+#endif
+  surface->viewport(i(0),i(1),i(2),i(3),i(4),i(5),i(6),i(7),v[8]>0,force);
+}
 static thread_local int width,height;
 extern "C" int nx_width(){return width;}
 extern "C" int nx_height(){return height;}
@@ -71,6 +86,7 @@ JNI(start) jlong JNICALL Java_dev_nexusengine_player_MainActivity_start(JNIEnv*e
 #ifdef NEXUS_XR_SURFACE
   if(!p->xr.open(env,host))return (jlong)p;
 #endif
+  surface=&p->target;
   p->app=nexus_application_start();
   p->ready=p->app!=nullptr;
   LOG("Rust application ready=%d",p->ready);
@@ -88,6 +104,8 @@ JNI(frame) void JNICALL Java_dev_nexusengine_player_MainActivity_frame(JNIEnv*en
   if(p->ready)p->ready=nexus_application_frame(p->app);
 #ifdef NEXUS_XR_SURFACE
   p->xr.finish(env,host,p->target);
+#else
+  p->target.present(0,width,height);
 #endif
 }
 JNI(signal) void JNICALL Java_dev_nexusengine_player_MainActivity_signal(JNIEnv*env,jobject host,jlong id,jstring name,jint pointer,jfloat x,jfloat y,jint key){
@@ -96,14 +114,19 @@ JNI(signal) void JNICALL Java_dev_nexusengine_player_MainActivity_signal(JNIEnv*
   const char* event=env->GetStringUTFChars(name,nullptr);
   if(!event)return;
   if(strcmp(event,"resize")==0){width=int(x);height=int(y);}
+  if(strcmp(event,"pause")==0)pauseAudio(true);
+  if(strcmp(event,"resume")==0)pauseAudio(false);
   p->ready=nexus_application_event(p->app,event,pointer,x,y,key);
   env->ReleaseStringUTFChars(name,event);
 }
 JNI(dispose) void JNICALL Java_dev_nexusengine_player_MainActivity_dispose(JNIEnv*,jobject,jlong id){
   auto p=(Player*)id;if(!p)return;
   nexus_application_drop(p->app);
+  stopAudio();
+  surface=nullptr;
+  p->target.release();
 #ifdef NEXUS_XR_SURFACE
-  p->target.release();p->xr.close();
+  p->xr.close();
 #endif
   delete p;
 }

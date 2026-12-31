@@ -30,6 +30,9 @@ public final class MainActivity extends Activity implements GLSurfaceView.Render
     private int frames;
     private android.widget.TextView loading;
     private String budget;
+    private byte[] rasterize(String data)throws Exception{return raster.execute(data);}
+    private void uploadPixels(int id,int w,int h,byte[] data){raster.upload(id,w,h,data);}
+    private void presentBitmap(int id){panels.present(raster.frame(id));}
     private byte[] persist(String request)throws Exception{return storage.perform(request);}
     private void renderPanels(String commands)throws Exception{panels.drawCommands(commands);}
     private volatile android.app.AlertDialog activePrompt;

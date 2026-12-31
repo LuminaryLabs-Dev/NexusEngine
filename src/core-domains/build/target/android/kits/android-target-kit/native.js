@@ -55,7 +55,14 @@ function bootstrap(quality,worker=false){
     'globalThis.__nxIntrinsics=Object.freeze({...Object.fromEntries(Object.getOwnPropertyNames(Math).map(k=>[k,Math[k]])),integer:Number.isInteger,u8:Uint8Array,entries:Array.prototype.entries});',
     'globalThis.__nx={quality:'+JSON.stringify(quality)+',main:'+!worker+
       (worker?',resolution:[1,1,1]':',resolution:JSON.parse(nxPlatform("surface","")),budget:nxPlatform("budget","")')+'};',
-    ...(worker?[]:[`Object.assign(__nx,{layout:nxRead('layout.json'),confirm:()=>false,presentPanels:d=>nxPlatform('panels',d),persist:d=>nxPlatform('storage',d)});`]),
+    ...(worker?[]:[`Object.assign(__nx,{
+        audioPorts:Object.fromEntries(['start','stop','level','pitch','res','open'].map(k=>[k,(...args)=>nxAudio(k,...(k==='open'?[0]:args))])),
+        gpu:Object.fromEntries(${JSON.stringify(render.graphicsCommands)}.map(k=>[k,(...args)=>nxGraphics(k,...args)])),
+        submit:(a,n)=>nxGraphics('submit',a,n),
+        upload:(i,w,h,b)=>nxPlatform('pixels/'+i+'/'+w+'/'+h,b),
+        raster:d=>nxPlatform('raster',d,true),display:id=>nxPlatform('bitmap',String(id)),
+        layout:nxRead('layout.json'),confirm:()=>false,presentPanels:d=>nxPlatform('panels',d),persist:d=>nxPlatform('storage',d)});`]),
+    '__nx.connectGraphics=('+nexusGL.connectGraphics.toString()+');',
     ...domains.map(d=>'('+d.install.toString()+')(__nx);'),
     'for(const [key,property] of Object.entries('+JSON.stringify(names)+')){',
     ' if(__nx[property]!==undefined){__nx.app[key]=__nx[property];globalThis[key]=__nx[property];}',
@@ -67,7 +74,7 @@ export function nativePlayer(app,tools,quality,xr=false,compiled=false){
     .replace('    // __DEVELOPMENT_COMMANDS__',compiled?'':readFileSync(new URL('./native/development.inc',import.meta.url),'utf8')),xr);
   const cpp=compiled?{'application.cpp':readFileSync(new URL('./native/application.cpp',import.meta.url),'utf8')}:nexusGL.nativeSources();
   for (const name of Object.keys(files)) {
-    if(compiled&&!name.endsWith('.java')&&!['CMakeLists.txt','target.inc','activity.inc'].includes(name))continue;
+    if(compiled&&!name.endsWith('.java')&&!['CMakeLists.txt','target.inc','activity.inc','audio.inc'].includes(name))continue;
     if(name==='MainActivity.java')continue; // Already configured by androidPlayerFiles.
     if(name.endsWith('.java'))gradle['src/main/java/dev/nexusengine/player/'+name]=source(name);
     else cpp[name]=source(name);
@@ -79,7 +86,10 @@ export function nativePlayer(app,tools,quality,xr=false,compiled=false){
     }))for(const name of names)
         cpp[name]=readFileSync(new URL('../../../openxr/kits/openxr-'+kit+'-kit/native/'+name,import.meta.url),'utf8');
   }
-  if(compiled)return {gradle,cpp,abi:androidApplicationAbi(quality)};
+  if(compiled){
+    const {['nexus.inc']:legacy,...graphics}=nexusGL.nativeSources();
+    return {gradle,cpp:{...cpp,...graphics},abi:androidApplicationAbi(quality)};
+  }
   const player={'host.js':bootstrap(quality),'worker.js':bootstrap(quality,true)};
   const compiler=contentIntegrity([panels.compile,lowerPlatformGlobals,specializeArithmetic,specializeBuffers,jobs.nativeCalculations,bytecodeSource,precompileModules,compilePlayer,lowerProject,nexusGL.linkFactory,render.replacesArtifact].join('\n'));
   return {gradle,cpp,player,compiler};
@@ -200,8 +210,9 @@ async function linkPlayer({config,tools,work,app,cpp,run,network,qjs,record,byte
   return {record,bytecode,xr,library:'lib/'+abi+'/'+lib,identity:contentIntegrity(bytes)};
 }
 
-const compiledDomains=[runtime.compiledRuntime,render.compiledGraphics,jobs.compiledJobs,storage.compiledStorage,panels.compiledPanels,layout.compiledLayout,input.compiledInput];
-function androidApplicationAbi(quality){
+const baseDomains=[runtime.compiledRuntime,render.compiledGraphics,jobs.compiledJobs,storage.compiledStorage,panels.compiledPanels,layout.compiledLayout,audio.compiledAudio,input.compiledInput];
+export function androidApplicationAbi(quality,graphics=true){
+  const compiledDomains=graphics?[...baseDomains,nexusGL.compiledNexusGL]:baseDomains;
   const functions=Object.assign({},...compiledDomains.map(d=>d.functions));
   const globals=Object.assign({},...compiledDomains.map(d=>d.globals));
   const exports=[...new Set(Object.values(globals))].map(key=>'export const port_'+key+'=N.'+key+';');
@@ -216,6 +227,7 @@ function androidApplicationAbi(quality){
   const workerSource=readFileSync(new URL('../../../../../../../kits/compute/android/workers.rs',import.meta.url),'utf8');
   const provider=`
     ${workerSource}
+    ${compiledDomains.map(d=>d.native??'').join('\n')}
     fn android_vector<const N:usize>(heap:&mut Heap,args:&[Value])->Result<[f64;N],Value>{
       let mut output=[0.;N];
       for (i,value) in output.iter_mut().enumerate(){*value=to_number(heap,argument(args,i))?;}
@@ -267,7 +279,8 @@ export async function compileApplication({config,tools,work,app,site,cpp,run,net
   sources.set('nexus:platform',abi.source);
   const {bundle,uses}=config.executionIr.linkApplication({sources,entry,workers,
     platform:{...abi,providers:[nexusGL.linkFactory]},ir:config.kitIr,validation:config.irValidation});
-  const lowered=config.rustLowering.applicationBundle(bundle,abi);
+  const split=bundle.modules.reduce((sum,m)=>sum+m.functions.length,0)>256;
+  const lowered=config.rustLowering.applicationBundle(bundle,{...abi,split});
   const nativeDependencies=[];
   for(const record of lowered.nativeSources){
     const found=await config.toolchainProvision.materialize(record,{destination:path.join(work,'native-dependencies',record.package),
@@ -275,14 +288,10 @@ export async function compileApplication({config,tools,work,app,site,cpp,run,net
     if(!['cached','provisioned'].includes(found.status))throw Error(record.id+' unavailable: '+found.status);
     nativeDependencies.push(found);
   }
-  const crate=await config.rustLowering.write(work,lowered,{nativeDependencies,crateTypes:['staticlib']});
+  const crate=await config.rustLowering.write(work,lowered,{nativeDependencies,crateTypes:[split?'rlib':'staticlib']});
   const triple='aarch64-linux-android';
   const linker=await androidLinker(tools.ndkRoot,nativeAndroid.api);
-  await run(tools.tools.cargo.path,['build','--offline','--locked','--release','--target',triple,'-j','2'],crate,{
-    RUSTC:tools.tools.rustc.path,CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER:linker,
-    CARGO_TARGET_DIR:path.join(crate,'target'),RUSTFLAGS:'-Awarnings -Cpanic=abort', CARGO_PROFILE_RELEASE_OPT_LEVEL:'1'
-  });
-  const archive=path.join(crate,'target',triple,'release/libnexus_generated_runtime.a');
+  const archive=await config.rustLowering.compileRustArchive({run,tools,lowered,crate,triple,linker});
   const archiveHash=contentIntegrity(await readFile(archive));
   const linked=await linkPlayer({config,tools,work,app,cpp,run,network,archive,record:{archiveHash}});
   for(const file of remove)await rm(file);
@@ -292,7 +301,7 @@ export async function compileApplication({config,tools,work,app,site,cpp,run,net
     await writeFile(path.join(site,'layout.json'),JSON.stringify(layoutData),{flag:'wx'});
   await writeFile(path.join(site,'native-notices.json'),stableJson(lowered.nativeNotices)+'\n',{flag:'wx'});
   return {proof:{entry,compiler:'rust',moduleHashes:bundle.sourceHashes,translations:uses,workers:bundle.workers,
-    ir:bundle.contentHash,source:contentIntegrity(lowered.source),archive:archiveHash,
+    ir:bundle.contentHash,source:lowered.sourceIntegrity,units:lowered.unitHashes,archive:archiveHash,
     identity:linked.identity,library:linked.library,...(linked.xr&&{openxr:'tracked-canvas'})},
     records:[...lowered.nativeSources,...(linked.xr?[linked.xr]:[])]};
 }

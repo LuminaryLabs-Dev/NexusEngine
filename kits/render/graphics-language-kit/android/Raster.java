@@ -48,6 +48,9 @@ final class Raster {
     void upload(String command,byte[] data){
         String[] parts=command.split("/");
         int id=Integer.parseInt(parts[1]),w=Integer.parseInt(parts[2]),h=Integer.parseInt(parts[3]);
+        upload(id,w,h,data);
+    }
+    void upload(int id,int w,int h,byte[] data){
         if(w<1||h<1||w>16384||h>16384||(long)w*h*4!=data.length)throw new IllegalArgumentException("Pixel bounds");
         Bitmap image=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);
         image.copyPixelsFromBuffer(ByteBuffer.wrap(data));
