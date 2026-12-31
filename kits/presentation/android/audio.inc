@@ -93,19 +93,3 @@ extern "C" void nx_audio_adjust(int op,int id,float value){
     if(op==3)v.res=value;
   }
 }
-#ifndef NEXUS_APPLICATION
-static JSValue audio(JSContext*c,JSValueConst,int n,JSValueConst*a){
-  if(n<2)return JS_ThrowTypeError(c,"Expected audio command");
-  auto f=[&](int i){double v=0;if(i<n)JS_ToFloat64(c,&v,a[i]);return isfinite(v)?float(v):0.f;};
-  auto op=stringOf(c,a[0]);int id=(int)f(1);
-  if(op=="open")nx_audio_open();
-  else if(op=="start"&&id>0){
-    float params[9];for(int i=0;i<9;i++)params[i]=f(i+1);
-    if(n>10&&!JS_IsNull(a[10])){
-      View v(c,a[10]);if(!v.data||v.size%4)return JS_ThrowTypeError(c,"PCM buffer");
-      nx_audio_start(params,(const unsigned char*)v.data,v.size/4,f(11));
-    }else nx_audio_start(params,nullptr,0,f(11));
-  }else nx_audio_adjust(op=="stop"?0:op=="level"?1:op=="pitch"?2:op=="res"?3:-1,id,f(2));
-  return JS_UNDEFINED;
-}
-#endif

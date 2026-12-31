@@ -13,7 +13,7 @@ import javax.microedition.khronos.egl.EGLConfig;
 public final class MainActivity extends Activity implements GLSurfaceView.Renderer {
     static { System.loadLibrary("nexus_player"); }
     private native long start(AssetManager assets);
-    private native void frame(long id);
+    private native boolean frame(long id);
     private native void signal(long id,String event,int pointer,float x,float y,int key);
     private native void dispose(long id);
     private static final boolean XR=__XR_SURFACE__;
@@ -60,7 +60,6 @@ public final class MainActivity extends Activity implements GLSurfaceView.Render
         if(activePrompt!=null){activePrompt.dismiss();activePrompt=null;}
     }
 
-    // __DEVELOPMENT_COMMANDS__
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -102,9 +101,9 @@ public final class MainActivity extends Activity implements GLSurfaceView.Render
         // Let the UI thread complete SurfaceView creation before loading a world.
         if(firstSwap){firstSwap=false;return;}
         if(closing)return;
-        if(id==0){id=start(getAssets());since=System.nanoTime();}
+        if(id==0){id=start(getApplicationContext().getAssets());since=System.nanoTime();}
         if(id==0)return;
-        frame(id);
+        if(!frame(id))return;
         if(frames==0)loading.post(()->loading.setVisibility(View.GONE));
         if(++frames%60==0&&!XR){
             long now=System.nanoTime();

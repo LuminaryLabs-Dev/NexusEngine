@@ -3,8 +3,8 @@
 Core architecture, composition, integration, and migration reference
 
 Version: `0.0.8`<br>
-Core registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216`<br>
-Guide content SHA-256: `fd64ac0f93735a8f7e599fcf7b031954527e69a9bffd217e4f2fb89681313236`
+Core registry SHA-256: `b19d661305723fe88dd9cc33ad85aa47f72d5878ba4b209c8e8d2ce5e8119a00`<br>
+Guide content SHA-256: `ce4d9515cf12a6424a86f2cb9493f4ee862cdb80a035cf31bc6aab14250795df`
 
 This combined file is generated from `docs/guide/book.json` and modular Markdown chapters. Edit the chapter sources, not this file.
 
@@ -1361,14 +1361,15 @@ and cannot be imported by runtime Domains.
 
 ## Android phones
 
-Run `nexusengine build ./project --target android` to package local modules with
-the native ARM64 player. Use `--profile compatible` to request WebView.
+Run `nexusengine build ./project --target android` to compile supported modules
+to Rust and link an ARM64 player. Native builds reject uncompiled scripts.
+Development builds also use Rust. Select `--profile compatible` for WebView.
 See the managed Android toolchain guide in `docs/ANDROID-TOOLCHAIN.md` for provisioning,
 supported APIs and device verification.
 
 Use `--target android-xr` for a tracked canvas in OpenXR or supply a native
-XR entry for a stereo scene. The Android native player shares its numeric
-lowering, bytecode and worker transfer path across both canvas targets.
+XR entry for a stereo scene. Both canvas targets use the same Rust compiler,
+worker graph and native device providers. Verify supported behavior on hardware.
 Measure initial load and submitted game frames separately.
 
 ## Boundary
@@ -2231,7 +2232,7 @@ direct lights intact.
 
 # Domain Index
 
-Registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216`
+Registry SHA-256: `b19d661305723fe88dd9cc33ad85aa47f72d5878ba4b209c8e8d2ce5e8119a00`
 
 - `n:actor`: Own neutral embodied actor identity and shared actor references.
 - `n:actor:creature`: Own neutral creature embodiment definitions and references.
@@ -2492,7 +2493,7 @@ Registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54
 
 # Core Dependency Table
 
-Registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216`
+Registry SHA-256: `b19d661305723fe88dd9cc33ad85aa47f72d5878ba4b209c8e8d2ce5e8119a00`
 
 | Owner | Requires | Optional |
 | --- | --- | --- |
@@ -2757,7 +2758,7 @@ Registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54
 
 This file is generated from Domain manifest v2 records. Do not edit it directly.
 
-Registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216`
+Registry SHA-256: `b19d661305723fe88dd9cc33ad85aa47f72d5878ba4b209c8e8d2ce5e8119a00`
 
 ## Domains
 
@@ -3681,7 +3682,7 @@ Registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54
 
 Generated from Domain manifest v2 and the production source inventory. Null compliance fields are intentionally unproven; they are never inferred as true.
 
-Registry SHA-256: `85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216`
+Registry SHA-256: `b19d661305723fe88dd9cc33ad85aa47f72d5878ba4b209c8e8d2ce5e8119a00`
 
 - Source modules: 2216
 - Manifest-proven public atoms: 652

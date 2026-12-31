@@ -34202,7 +34202,11 @@
         "n:build:target:android"
       ],
       "requires": [
+        "build:execution-ir",
+        "build:ir-validation",
+        "build:kit-ir",
         "build:process-execution",
+        "build:rust-lowering",
         "build:toolchain-discovery",
         "build:toolchain-provision",
         "build:web-module-linker",
@@ -78286,7 +78290,7 @@
     "./domains/xr/rig": "./src/core-domains/xr/kits/xr-rig-kit/index.js",
     "./domains/xr/webxr-hand-adapter-dsk": "./src/core-domains/xr/kits/webxr-hand-adapter-dsk/index.js"
   },
-  "registryHash": "85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216",
+  "registryHash": "b19d661305723fe88dd9cc33ad85aa47f72d5878ba4b209c8e8d2ce5e8119a00",
   "schema": "nexusengine.core-domain-catalog/2",
   "sourceFiles": [
     {
@@ -79511,7 +79515,7 @@
     },
     {
       "path": "src/core-domains/build/analysis/kits/effect-analysis-kit/services.js",
-      "sha256": "5b9d3d29d8c688adf86349f89bca47312c39a3f680772ed19f396a9d89f2f30e"
+      "sha256": "6fe1f7eb1bb351ccdcfad220f67f61850272cbba058017d24e86330bd8e7a1f7"
     },
     {
       "path": "src/core-domains/build/analysis/kits/effect-analysis-kit/sources.json",
@@ -79675,11 +79679,11 @@
     },
     {
       "path": "src/core-domains/build/classification/kits/fallback-selection-kit/resolution.js",
-      "sha256": "99f5884e40e781faea25d9176b18856dc791292c3aaba23946d8e5ac0fdd9c9f"
+      "sha256": "62f270086115fa53f20edd6566987b775cee9e752b8c05875d2e0b9090e21e68"
     },
     {
       "path": "src/core-domains/build/classification/kits/fallback-selection-kit/services.js",
-      "sha256": "e61b8c152ed23cf458a8a4204bc20bb03c9a438c69817e6942533904ae11076f"
+      "sha256": "b13f7116014bb7454afa19a4a13f8a6d8eeb7cabec40dc7755e866a2f4afa188"
     },
     {
       "path": "src/core-domains/build/classification/kits/fallback-selection-kit/sources.json",
@@ -79783,15 +79787,15 @@
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/application-patterns.js",
-      "sha256": "e130e37630bb1f04afaf3e646be60356cdecc264d95e248d30d5b840ccf8a320"
+      "sha256": "047c10b766dd3abc83f42f7ff025efba0ca7b1eae25f550714a1acc98a8c6959"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/application-statements.js",
-      "sha256": "f06229eedafb47cdd3cd1756b9f14fb9807cac92d02d01a689a0c80919341eea"
+      "sha256": "973a23e82986463610793c2f76067ea90e4b2381d77086603178ab5463008680"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/application.js",
-      "sha256": "a07ebbfdaab0cf3705a4b5988627c8036d5b30f55f665d3111cbd2200a141153"
+      "sha256": "59d9f286d41ba852358c48ed8791edae85be7f77e78830eca150dee0ae888133"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/checked.js",
@@ -79831,11 +79835,11 @@
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-bigints.js",
-      "sha256": "9a7abf1f3fd80c08b38f5a727f43e9188182c05c040ef6f77aa2cfbc78cdde3e"
+      "sha256": "8a4e73e88dc722bb000ddb8b4be50fbce133909f4b0ea6da4482391a0aa88e03"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-buffers.js",
-      "sha256": "71794c131be889992489ea2ae4dc6b38674e1eb82c576c23bb06f1fb009c991c"
+      "sha256": "a85006d2fd91ff34d0af6ab64899e721ad7ee6d495dafd57aa2767464c06e678"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-clone.js",
@@ -79871,7 +79875,7 @@
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-map-set.js",
-      "sha256": "50d28df0dbdd61da4a4e7a4b2477b8c5fb8dffa492ef71c8ee1e0f3afd205923"
+      "sha256": "bd28ce86420fa2cf0701b7d25d07f537a74aa19e4c62e2477d6150869fd40bcf"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-number-radix.js",
@@ -79879,7 +79883,7 @@
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-numbers.js",
-      "sha256": "45a2993e3389bdace6d37e4624f66603aa8be6463967c4eba1227e13ce061d27"
+      "sha256": "add93041928fa4838ab1083950f36da5a4fa5008de3ef3f23cb8b2841c98456e"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-objects.js",
@@ -79891,15 +79895,15 @@
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-regex.js",
-      "sha256": "39efe70e8dec188ed545b7a2a78e77ed709f672218e892225ea4f87ec61ea9ab"
+      "sha256": "6c395f03100608027035949d8898a6099e610c4d3600f98573d086cd5beaa1c3"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-standard.js",
-      "sha256": "0b6469dead8e99fba7056abcc2342050770d520160496e092851a772a171681b"
+      "sha256": "16e7a7d21b164939b222bb91d8b1c3a93bf947e9c2703acd63a368af8ba27bcb"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-strings.js",
-      "sha256": "1167d20079d779aaa9a5bdbc26b605810541d701bc9e382b9292caa7f7febbc5"
+      "sha256": "e5d02d4c8a25af9ac77631e3d3c2641362aa735c177304ce720066d7f9d70028"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/native-url.js",
@@ -79911,7 +79915,7 @@
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/services.js",
-      "sha256": "9b4b647fa218bf22d9248aa5bccff29ab8a3a06fd691eaaa994e6915515f0acd"
+      "sha256": "e00bb16700ef9ad4ff549e95f17c71d1a27bb17034f6237829e95af95a835596"
     },
     {
       "path": "src/core-domains/build/compile/kits/rust-lowering-kit/sources.json",
@@ -79951,7 +79955,7 @@
     },
     {
       "path": "src/core-domains/build/index.js",
-      "sha256": "02a3cb67eaca72c6c0272375fd461860e07d8b044c734f150721b2f16d505053"
+      "sha256": "fb969383fda6e37812a872bc2427091d732e369d83b191999b1f99d0f8915e97"
     },
     {
       "path": "src/core-domains/build/ir/index.js",
@@ -79967,7 +79971,7 @@
     },
     {
       "path": "src/core-domains/build/ir/kits/execution-ir-kit/services.js",
-      "sha256": "c94c301797c15ab3905bc3ab193711edf67a69603f8bc6a10779da48dd2dff04"
+      "sha256": "71a864845f8b737860a8c50ad7a387d0edd2d5ba83ae67924bf3f97db737aa6e"
     },
     {
       "path": "src/core-domains/build/ir/kits/execution-ir-kit/sources.json",
@@ -79991,7 +79995,7 @@
     },
     {
       "path": "src/core-domains/build/ir/kits/kit-ir-kit/application.js",
-      "sha256": "8b541c6d3b36012ecc267c617795319524c93d7da021e9d059c7c958792be174"
+      "sha256": "fad6524107557408022e16b995a5d9ae5cb4a44406cabf5177a6af551a0bed70"
     },
     {
       "path": "src/core-domains/build/ir/kits/kit-ir-kit/index.js",
@@ -80003,7 +80007,7 @@
     },
     {
       "path": "src/core-domains/build/ir/kits/kit-ir-kit/services.js",
-      "sha256": "4918c4ee52b595fc7f23cf89547f7aec6c6004dac303177940fc1574e7917bbd"
+      "sha256": "e0d34789e08865b32efd8ae4beacc884d6c737c94ff2ec9491d7a9a5db90f79b"
     },
     {
       "path": "src/core-domains/build/ir/kits/kit-ir-kit/sources.json",
@@ -80227,7 +80231,7 @@
     },
     {
       "path": "src/core-domains/build/source/kits/module-graph-kit/services.js",
-      "sha256": "6cc8d7508409f09d3fe2cef186d50193fc3fde07301fa8fbf1105d573af00e11"
+      "sha256": "c5f24a3067bdde018b818e81043ac53717a572c3994b3cc58c8f7527ce7957b1"
     },
     {
       "path": "src/core-domains/build/source/kits/module-graph-kit/sources.json",
@@ -80295,7 +80299,7 @@
     },
     {
       "path": "src/core-domains/build/target/android-package.js",
-      "sha256": "aa5fa433dd9a24d87b8d17b516d7eea9597980294e7289d14673e69d471b6a84"
+      "sha256": "256bcebf5d19f3528a22c7c357c7ec8c30715d9ebdf8bbe7e0c51354cf44a117"
     },
     {
       "path": "src/core-domains/build/target/android-xr/index.js",
@@ -80315,7 +80319,7 @@
     },
     {
       "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/services.js",
-      "sha256": "1c9d4a0d8dd8759e56969b43bb754ff3c60caf2226e5b73fc185b00aea6e9790"
+      "sha256": "e55ff2eab92ae0a23044dc3b4837645f03938e0c416f0ecfb170502f3308289c"
     },
     {
       "path": "src/core-domains/build/target/android-xr/kits/android-xr-target-kit/sources.json",
@@ -80343,19 +80347,23 @@
     },
     {
       "path": "src/core-domains/build/target/android/kits/android-target-kit/kit.manifest.js",
-      "sha256": "7bc957d4f4b5b283d9f29edebd005a9ca4a0595757eaaf8786cb01afce3f4e58"
+      "sha256": "6e5f2994572a91a19b310fd2d75076f2fbce7e39e408cf888a8d564ba83001cc"
     },
     {
       "path": "src/core-domains/build/target/android/kits/android-target-kit/native.js",
-      "sha256": "0f0f5c2375de2b92f2eb6eab4636b0233a6776c3bf463804ed78f1bd760b94e3"
+      "sha256": "d6495f60cb816f12d7da6979aab0de62b41795f08f6ac5312074b0a5d8ab3144"
     },
     {
-      "path": "src/core-domains/build/target/android/kits/android-target-kit/native/player.cpp",
-      "sha256": "f183871e3dcfbf1b95d8ca38de368c873f4c9df52bf96a26673509626b7a7186"
+      "path": "src/core-domains/build/target/android/kits/android-target-kit/native/application.cpp",
+      "sha256": "f8635970256c5ed783cc52b105b0e9a0583f1a6c05dd6f2fb88b22ea1624f3ad"
+    },
+    {
+      "path": "src/core-domains/build/target/android/kits/android-target-kit/native/application.rs",
+      "sha256": "cf7e1241053558b33fea36e6d50319323b8dae3e41d54350bfbcb545a6875d4b"
     },
     {
       "path": "src/core-domains/build/target/android/kits/android-target-kit/services.js",
-      "sha256": "40fb1628d8f80030897abe17bb8f7910e70a10eda4a3f33799f6f45dd2652570"
+      "sha256": "342c6cf09bef578b3313fa1c36ec3cc70655614e7ed09b36d798cdf840db99cf"
     },
     {
       "path": "src/core-domains/build/target/android/subdomain.manifest.js",
@@ -80583,7 +80591,7 @@
     },
     {
       "path": "src/core-domains/build/tests/android-package.mjs",
-      "sha256": "00a23692081c831cc003b4adccc560bbb89f2f2ffabcd36f34b4a7ac44f95da0"
+      "sha256": "e02557738ff5064afc378921378f49e7df5cdbf2761848c579a2da1effb9a861"
     },
     {
       "path": "src/core-domains/build/tests/android-toolchain.mjs",
@@ -80591,7 +80599,7 @@
     },
     {
       "path": "src/core-domains/build/tests/cli-contract.mjs",
-      "sha256": "0fcd4fcee14abd2ee111a599ebcea5cbc391d62db88494b7294cce2a35bde383"
+      "sha256": "057c84ac07505ea7c9d6e8ca2d76cc6d82ca51477303bb3bc684b85c6cd2f3c6"
     },
     {
       "path": "src/core-domains/build/tests/dependency-resolution.mjs",

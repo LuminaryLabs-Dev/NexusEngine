@@ -34,7 +34,7 @@ test('APK verifier checks entries, alignment and v2+ signature, not META-INF',as
 });
 
 import {androidApplication} from '../target/android/kits/android-target-kit/services.js';
-import {nativePlayer,lowerProject} from '../target/android/kits/android-target-kit/native.js';
+import {nativePlayer,compileApplication} from '../target/android/kits/android-target-kit/native.js';
 import {lowerPlatformGlobals} from '../analysis/kits/effect-analysis-kit/services.js';
 import {androidPlayerFiles} from '../target/android/kits/android-target-kit/host.js';
 import {deployAndroid} from '../target/android/kits/android-target-kit/deploy.js';
@@ -58,8 +58,8 @@ test('Android player selection, scoped bindings and offline privileges',async()=
   assert.doesNotMatch(JSON.stringify(native.gradle),/android\.webkit|WebView/);
   assert.match(JSON.stringify(native.gradle),/GLSurfaceView/);
   assert.match(native.cpp['CMakeLists.txt'],/GLESv3 aaudio/);
-  assert.doesNotMatch(native.player['worker.js'],/nxGraphics\(/);
-  const rust=nativePlayer(app,{androidGradlePlugin:'9.1.1',buildTools:'36.0.0'},'auto',false,true);
+  const rust=native;
+  assert.doesNotMatch(JSON.stringify(rust.cpp),/quickjs|JSContext|JS_Eval/i);
   assert(!rust.player);
   assert(!rust.cpp['player.cpp']);
   assert.doesNotMatch(rust.cpp['application.cpp'],/JS_Eval|quickjs|JSContext/);
@@ -75,7 +75,7 @@ test('Android player selection, scoped bindings and offline privileges',async()=
   const lowered=lowerPlatformGlobals(sample,'main.js',{window:'app',document:'ui'});
   assert.equal(lowered.code,'function f(window){return window.x} const x={window:__nx.app, document:4};');
   assert.throws(()=>lowerPlatformGlobals('new WebSocket(url)','main.js',{}),/Missing platform provider/);
-  await assert.rejects(lowerProject('.',[],'<script src="missing.js"></script>',{}),/Unavailable Android module/);
+  await assert.rejects(compileApplication({assets:[],html:'<script src="missing.js"></script>'}),/Unavailable Android module/);
   assert.throws(()=>androidPlayerFiles(app,{},'"invalid'),/Invalid Android quality/);
 });
 
@@ -125,7 +125,8 @@ test('Only selected Android XR canvases receive OpenXR dependencies',()=>{
   assert(b.cpp['surface.inc']);
   assert.match(b.gradle['src/main/AndroidManifest.xml'],/IMMERSIVE_HMD/);
   assert.doesNotMatch(a.gradle['src/main/AndroidManifest.xml'],/IMMERSIVE_HMD/);
-  assert.equal(a.player['host.js'],b.player['host.js']);
+  assert.equal(a.abi.source,b.abi.source);
+  assert(!a.player&&!b.player);
 });
 
 test('Counted buffer kernels retain fallback and preserve JavaScript side effects',()=>{

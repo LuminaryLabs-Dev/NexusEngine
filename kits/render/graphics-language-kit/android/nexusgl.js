@@ -8,13 +8,12 @@ export function linkFactory(declaration){
      !declaration.includes('_ng_render')||!declaration.includes('_nx_scene_commit')||
      !declaration.includes('nexusgl.wasm')||!declaration.includes('NexusGL runtime ABI mismatch'))return;
   if(!/\._nx_get_abi_version\(\)\s*!==?\s*2\b/.test(declaration))throw Error('Unsupported NexusGL Android ABI');
-  return {capability:'graphics:nexusgl-2',operation:'nexusGL',body:'{return globalThis.__nx.nexusGL()}'};
+  return {capability:'graphics:nexusgl-2',operation:'nexusGL'};
 }
 
 export function nativeSources(){
   const root=new URL('../runtime/',import.meta.url);
-  const result={'nexus.inc':readFileSync(new URL('./nexus.inc',import.meta.url),'utf8'),
-    'runtime/bridge.cpp':readFileSync(new URL('bridge.cpp',root),'utf8')};
+  const result={'runtime/bridge.cpp':readFileSync(new URL('bridge.cpp',root),'utf8')};
   function walk(relative){
     for(const item of readdirSync(new URL(relative,root),{withFileTypes:true})){
       const file=relative+item.name;
@@ -25,14 +24,6 @@ export function nativeSources(){
   }
   walk('source/');
   return result;
-}
-
-export const globals={};
-export function install(N){
-  const gpu={};
-  for(const method of ['abi','deviceCreate','deviceDestroy','sceneCreate','sceneDestroy','sceneRevision','beginUpdate','commitUpdate','abortUpdate','materialResource','textureResource','limits','shadowCacheLimit','background','clearGeometry','view','light','mesh','instance','releaseInstance','draw','renderInto','releaseMaterial','releaseTexture','releaseMesh','defaults','statistics'])gpu[method]=(...args)=>nxGL(method,...args);
-  gpu.instanceOrder=(d,s,ids)=>nxGL('instanceOrder',d,s,new BigUint64Array(ids));
-  N.connectGraphics(N,gpu);
 }
 
 export function connectGraphics(N,gpu){

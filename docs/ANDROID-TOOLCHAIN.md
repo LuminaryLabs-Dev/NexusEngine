@@ -29,9 +29,9 @@ Rust, archive and linked library. A successful build proves compilation and
 packaging. Check startup and gameplay on the device separately. Unsupported
 dynamic behavior can still fail at runtime.
 
-Use `--profile development` to explicitly request the QuickJS development player
-or `--profile compatible` for the WebView player with browser WebAssembly.
-A failed Rust build never retries through another player.
+Development builds also compile the application to Rust. Use `--profile compatible`
+to explicitly request the WebView player with browser WebAssembly. A failed Rust
+build never retries through another player.
 
 ### Native execution and Quest
 

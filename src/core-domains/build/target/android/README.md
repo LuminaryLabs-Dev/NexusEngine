@@ -15,9 +15,9 @@ Public entry   `nexusengine/domains/build/target/android`
 
 | Kit | Public export | Requires |
 | --- | --- | --- |
-| [`android-target-kit`](kits/android-target-kit/index.js) | `createAndroidTargetKit` from `nexusengine/domains/build/target/android/android-target` | `build:process-execution`, `build:toolchain-discovery`, `build:toolchain-provision`, `build:web-module-linker`, `n:build:target` |
+| [`android-target-kit`](kits/android-target-kit/index.js) | `createAndroidTargetKit` from `nexusengine/domains/build/target/android/android-target` | `build:execution-ir`, `build:ir-validation`, `build:kit-ir`, `build:process-execution`, `build:rust-lowering`, `build:toolchain-discovery`, `build:toolchain-provision`, `build:web-module-linker`, `n:build:target` |
 
-If installation reports `build:process-execution` missing, check the provider in [`n:build:toolchain`](../../toolchain/README.md) before changing the consumer.
+If installation reports `build:execution-ir` missing, check the provider in [`n:build:ir`](../../ir/README.md) before changing the consumer.
 
 No Sequence operation is listed for these Kits. Use the public service or host described in the linked source.
 

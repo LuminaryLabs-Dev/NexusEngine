@@ -119,7 +119,7 @@ export function install(N){
 }
 
 // The GLES provider owns the GPU route. Its optional software renderer
-// distribution is a browser asset and cannot be loaded by QuickJS.
+// distribution is replaced by the linked renderer in native applications.
 export function replacesArtifact(name){
   return /(?:^|\/)artifacts\/nexusgl\.(wasm|mjs)$/i.test(name);
 }

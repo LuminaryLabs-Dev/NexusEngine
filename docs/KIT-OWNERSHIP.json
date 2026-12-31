@@ -593,9 +593,11 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "compiledJobs",
         "globals",
         "install",
-        "nativeCalculations"
+        "nativeCalculations",
+        "workerResult"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -708,6 +710,9 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "compiledInput",
+        "controllers",
+        "event",
         "globals",
         "install"
       ],
@@ -771,6 +776,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "compiledAudio",
         "globals",
         "install"
       ],
@@ -790,6 +796,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "compiledLayout",
         "globals",
         "install"
       ],
@@ -810,6 +817,7 @@
       "proof": null,
       "publicExports": [
         "compile",
+        "compiledPanels",
         "globals",
         "install"
       ],
@@ -829,7 +837,10 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "compiledGraphics",
         "globals",
+        "graphics",
+        "graphicsCommands",
         "install",
         "replacesArtifact"
       ],
@@ -849,10 +860,11 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "globals",
-        "install",
+        "compiledNexusGL",
+        "connectGraphics",
         "linkFactory",
-        "nativeSources"
+        "nativeSources",
+        "nexusGL"
       ],
       "responsibility": null,
       "reviewStatus": "optional-provider-kit"
@@ -1281,6 +1293,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "compiledStorage",
         "globals",
         "install"
       ],
@@ -1300,6 +1313,8 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "compiledRuntime",
+        "frame",
         "globals",
         "install"
       ],
@@ -9329,7 +9344,8 @@
       "publicExports": [
         "calculationEffects",
         "createEffectAnalysisService",
-        "lowerPlatformGlobals"
+        "lowerPlatformGlobals",
+        "prepareApplicationModule"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -11318,6 +11334,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "compileRustArchive",
         "createRustLoweringService"
       ],
       "responsibility": null,
@@ -11713,7 +11730,8 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "createApplicationKitIr"
+        "createApplicationKitIr",
+        "parseApplication"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -12953,6 +12971,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "collectSpecifiers",
         "createModuleGraphService",
         "nativeSolvers"
       ],
@@ -13277,6 +13296,7 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
+        "androidLinker",
         "escapeAndroidXml",
         "normalizeAndroidApplication",
         "validateAndroidApk"
@@ -13562,10 +13582,14 @@
       "productOrGenreSpecific": null,
       "proof": null,
       "publicExports": [
-        "compilePlayer",
-        "lowerProject",
+        "androidApplicationAbi",
+        "compileApplication",
+        "controllers",
+        "event",
+        "frame",
         "nativeBindings",
-        "nativePlayer"
+        "nativePlayer",
+        "port_"
       ],
       "responsibility": null,
       "reviewStatus": "manifest-owned-internal"
@@ -61165,7 +61189,7 @@
       "reviewStatus": "root-contract"
     }
   ],
-  "registrySha256": "85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216",
+  "registrySha256": "b19d661305723fe88dd9cc33ad85aa47f72d5878ba4b209c8e8d2ce5e8119a00",
   "schema": "nexusengine.kit-ownership-ledger/2",
   "violations": []
 }

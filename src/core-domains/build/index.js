@@ -106,7 +106,7 @@ export function createBuildDomain(config = {}) {
       createHostNativeTargetProvider({...config.targets?.hostNative,webModuleLinker,processExecution,rustLowering,runtimeAbi,toolchainDiscovery}),
       createWebLiveTargetProvider({ ...config.targets?.webLive, linker: webModuleLinker }),
       createWebStaticTargetProvider({ ...config.targets?.webStatic, linker: webModuleLinker }),
-      createAndroidTargetProvider({...config.targets?.android,...applicationCompiler,stateRoot,toolchainDiscovery,processExecution,webModuleLinker,toolchainSource,javascriptFallback}),
+      createAndroidTargetProvider({...config.targets?.android,...applicationCompiler,stateRoot,toolchainDiscovery,processExecution,webModuleLinker}),
       createAndroidXrTargetProvider({
         ...config.targets?.androidXr,...applicationCompiler,
         sourceRecords: toolchainSource.list(),

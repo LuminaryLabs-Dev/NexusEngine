@@ -9,7 +9,7 @@ and cannot be imported by runtime Domains.
 
 Run `nexusengine build ./project --target android` to compile supported modules
 to Rust and link an ARM64 player. Native builds reject uncompiled scripts.
-Use `--profile development` for QuickJS or `--profile compatible` for WebView.
+Development builds also use Rust. Select `--profile compatible` for WebView.
 See the managed Android toolchain guide in `docs/ANDROID-TOOLCHAIN.md` for provisioning,
 supported APIs and device verification.
 

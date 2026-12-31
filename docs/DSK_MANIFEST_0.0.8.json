@@ -5,15 +5,15 @@
   "stability": "stable-candidate",
   "generatedBy": "scripts/generate-dsk-manifest.mjs",
   "registrySchema": "nexusengine.composition-registry/3",
-  "registryHash": "sha256:85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216",
-  "compositionRegistryHash": "sha256:44e8a308ea978638f9f02faf29cf2f3e3053212791fe292f7007ee66f6756a60",
+  "registryHash": "sha256:b19d661305723fe88dd9cc33ad85aa47f72d5878ba4b209c8e8d2ce5e8119a00",
+  "compositionRegistryHash": "sha256:26d1dded1b830cc59f1e2c541d3568ad755d5d05e2edebf6cc5c4d679dc6d43a",
   "sources": [
     {
       "registryId": "nexusengine-core",
       "package": "nexusengine",
       "version": "0.0.8",
-      "sourceCommit": "builtin:85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216",
-      "integrity": "sha256:85fc6e7c24ae6ae5c78b47c6cdf3941dcb13bbf186cee5093a3c0bf40ba54216",
+      "sourceCommit": "builtin:b19d661305723fe88dd9cc33ad85aa47f72d5878ba4b209c8e8d2ce5e8119a00",
+      "integrity": "sha256:b19d661305723fe88dd9cc33ad85aa47f72d5878ba4b209c8e8d2ce5e8119a00",
       "status": "available",
       "environments": [
         "browser",
@@ -9085,7 +9085,11 @@
       "apiName": "androidTarget",
       "apiVisibility": "public",
       "requires": [
+        "build:execution-ir",
+        "build:ir-validation",
+        "build:kit-ir",
         "build:process-execution",
+        "build:rust-lowering",
         "build:toolchain-discovery",
         "build:toolchain-provision",
         "build:web-module-linker",

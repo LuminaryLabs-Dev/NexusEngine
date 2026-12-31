@@ -6,6 +6,7 @@
 #include <android/log.h>
 #include <GLES3/gl3.h>
 #include <chrono>
+#include <atomic>
 #include <algorithm>
 #include <vector>
 #include <mutex>
@@ -32,11 +33,13 @@ extern "C" {
   void nx_log(const char* data,size_t len){LOG("%.*s",int(min(len,size_t(4096))),data);}
 }
 
-static thread_local AAssetManager* resources;
+// Packaged assets belong to the application, including its native workers.
+// AAssetManager can be shared. Each read opens and closes its own AAsset.
+static atomic<AAssetManager*> resources{nullptr};
 extern "C" ptrdiff_t nx_asset(const char* name,size_t length,void* bytes,size_t cap){
-  if(!resources)return -1;
+  auto manager=resources.load();if(!manager)return -1;
   string key="player/"+string(name,length);
-  auto asset=AAssetManager_open(resources,key.c_str(),AASSET_MODE_BUFFER);
+  auto asset=AAssetManager_open(manager,key.c_str(),AASSET_MODE_BUFFER);
   if(!asset)return -1;
   ptrdiff_t n=AAsset_getLength64(asset);
   if(bytes){
@@ -55,6 +58,8 @@ struct Player{
   Application* app=nullptr;
   SurfaceTarget target;
   bool ready=false;
+  int frames=0;
+  double workMs=0;
 #ifdef NEXUS_XR_SURFACE
   XRSurface xr;
 #endif
@@ -92,21 +97,29 @@ JNI(start) jlong JNICALL Java_dev_nexusengine_player_MainActivity_start(JNIEnv*e
   LOG("Rust application ready=%d",p->ready);
   return (jlong)p;
 }
-JNI(frame) void JNICALL Java_dev_nexusengine_player_MainActivity_frame(JNIEnv*env,jobject host,jlong id){
-  auto p=(Player*)id;if(!p||!p->ready)return;
+JNI(frame) jboolean JNICALL Java_dev_nexusengine_player_MainActivity_frame(JNIEnv*env,jobject host,jlong id){
+  auto p=(Player*)id;if(!p||!p->ready)return JNI_FALSE;
   ActivityCall call(env,host);
 #ifdef NEXUS_XR_SURFACE
   float hands[38]={};
-  if(!p->xr.startFrame(hands))return;
+  if(!p->xr.startFrame(hands))return JNI_FALSE;
   p->ready=nexus_application_controllers(p->app,hands);
   p->target.viewport(0,0,width,height,width,height,width,height,false,true);
 #endif
+  const double begin=nx_clock();
   if(p->ready)p->ready=nexus_application_frame(p->app);
 #ifdef NEXUS_XR_SURFACE
   p->xr.finish(env,host,p->target);
 #else
   p->target.present(0,width,height);
 #endif
+  p->workMs+=nx_clock()-begin;
+  if(p->ready&&++p->frames==60){
+    p->target.adapt(p->workMs/p->frames);
+    LOG("Average Rust frame work %.2f ms",p->workMs/p->frames);
+    p->workMs=0;p->frames=0;
+  }
+  return p->ready?JNI_TRUE:JNI_FALSE;
 }
 JNI(signal) void JNICALL Java_dev_nexusengine_player_MainActivity_signal(JNIEnv*env,jobject host,jlong id,jstring name,jint pointer,jfloat x,jfloat y,jint key){
   auto p=(Player*)id;if(!p||!p->ready)return;

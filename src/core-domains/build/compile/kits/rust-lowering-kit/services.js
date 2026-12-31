@@ -6,7 +6,7 @@ import {nativeValueRuntime} from "./native-values.js";
 import {rustIdentifier,rustString} from "./identifiers.js";
 import {checkedFunctions,checkedRuntime} from "./checked.js";
 import {lowerFrames,frameFunctions} from "./frame.js";
-import { mkdir, writeFile,readFile,realpath } from "node:fs/promises";
+import { mkdir, writeFile,readFile,realpath,unlink } from "node:fs/promises";
 import path from "node:path";
 
 import { contentIntegrity, stableJson,assertInside } from "../../../contracts.js";
@@ -167,14 +167,28 @@ export async function compileRustArchive({run,tools,lowered,crate,triple,linker}
   const flags=['--edition=2021','--target',triple,'-Awarnings','-Cpanic=abort','-Cdebuginfo=0',
     '-L','dependency='+path.join(output,'deps'),'-L','dependency='+dir,
     '--extern','nexus_generated_runtime='+path.join(output,'libnexus_generated_runtime.rlib')];
-  const libraries=[];
-  for(const {name} of units){
-    const library=path.join(dir,'lib'+name+'.rlib');
-    await run(rustc,[...flags,'--crate-type=rlib','-Ccodegen-units=1','-Cdebug-assertions=no','--crate-name',name,
-      path.join(dir,name+'.rs'),'-o',library],crate);
-    libraries.push('--extern',name+'='+library);
+  const libraries=[],outputs=[];
+  // Match the Cargo job limit. Give oversized module initializers the whole
+  // budget and settle both processes before releasing a failed build stage.
+  for(let i=0;i<units.length;){
+    const batch=[units[i++]];
+    if(batch[0].source.length<=600*1024&&units[i]?.source.length<=600*1024)batch.push(units[i++]);
+    const results=await Promise.allSettled(batch.map(async({name})=>{
+      if(!/^nx_module_\d+_unit_\d+$/.test(name))throw Error('Invalid generated unit');
+      const library=path.join(dir,'lib'+name+'.rlib');
+      await run(rustc,[...flags,'--crate-type=rlib','-Ccodegen-units=1','-Cdebug-assertions=no','--crate-name',name,
+        path.join(dir,name+'.rs'),'-o',library],crate);
+      return {name,library};
+    }));
+    for(const result of results){
+      if(result.status==='rejected')throw result.reason;
+      const {name,library}=result.value;
+      libraries.push('--extern',name+'='+library);
+      outputs.push(library);
+    }
   }
   await run(rustc,[...flags,...libraries,'--crate-type=staticlib','--crate-name','nexus_application',
     path.join(dir,'application.rs'),'-o',archive],crate);
+  for(const output of outputs)await unlink(output);
   return archive;
 }

@@ -8,7 +8,6 @@ export function createFallbackSelectionService(config = {}) {
     if (!capabilityResolution.ok) {
       return Object.freeze({ mode: "unsupported", reason: "missing-capabilities", missing: capabilityResolution.missing });
     }
-    if(target==='android'&&profile==='development')return Object.freeze({mode:'javascript',reason:'android-development'});
     if(target==='android'&&profile!=='compatible')return Object.freeze({mode:'native',reason:'android-rust-application'});
     if (["web-live", "web-static","android"].includes(target)) {
       if(profile==='strict-native')return Object.freeze({mode:'unsupported',reason:'strict-native-rejects-web-javascript'});
